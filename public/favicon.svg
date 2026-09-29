@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Outer Gold Bevel/Rim Gradient -->
+    <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5B8" />
+      <stop offset="20%" stop-color="#F3C340" />
+      <stop offset="45%" stop-color="#C88E14" />
+      <stop offset="70%" stop-color="#E5B22D" />
+      <stop offset="90%" stop-color="#8C5403" />
+      <stop offset="100%" stop-color="#4A2B00" />
+    </linearGradient>
+
+    <!-- Inner 3D Heart Metallic Gradient -->
+    <radialGradient id="goldHeartBody" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFFBD4" />
+      <stop offset="18%" stop-color="#FFE875" />
+      <stop offset="38%" stop-color="#EBB428" />
+      <stop offset="65%" stop-color="#B87D09" />
+      <stop offset="88%" stop-color="#734900" />
+      <stop offset="100%" stop-color="#3D2400" />
+    </radialGradient>
+
+    <!-- Top Specular Gloss Highlight -->
+    <linearGradient id="topGloss" x1="20%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+      <stop offset="40%" stop-color="#FFF8D1" stop-opacity="0.6" />
+      <stop offset="85%" stop-color="#E8B020" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Deep Outer Drop Shadow -->
+    <filter id="heartShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="12" />
+      <feOffset dx="0" dy="8" result="offsetblur" />
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.8" />
+      </feComponentTransfer>
+      <feMerge> 
+        <feMergeNode />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas: Solid Black -->
+  <rect width="512" height="512" rx="96" fill="#000000" />
+
+  <!-- Heart Group with 3D Metallic Layers -->
+  <g filter="url(#heartShadow)">
+    <!-- 1. Outer Metallic Beveled Rim Base -->
+    <path d="M 256 438 C 248 432 108 322 84 246 C 56 168 100 96 178 96 C 218 96 244 118 256 134 C 268 118 294 96 334 96 C 412 96 456 168 428 246 C 404 322 264 432 256 438 Z" fill="url(#goldRim)" stroke="#3A2000" stroke-width="3" />
+
+    <!-- 2. Dark Bevel Shadow Groove -->
+    <path d="M 256 430 C 249 424 114 317 91 243 C 65 168 106 102 178 102 C 216 102 241 123 256 138 C 271 123 296 102 334 102 C 406 102 447 168 421 243 C 398 317 263 424 256 430 Z" fill="#422500" opacity="0.8" />
+
+    <!-- 3. Inner 3D Raised Metallic Gold Heart Face -->
+    <path d="M 256 422 C 250 416 120 312 98 240 C 74 168 112 108 178 108 C 214 108 238 128 256 142 C 274 128 298 108 334 108 C 400 108 438 168 414 240 C 392 312 262 416 256 422 Z" fill="url(#goldHeartBody)" />
+
+    <!-- 4. Top Curved Specular Highlight -->
+    <path d="M 256 142 C 240 126 214 110 178 110 C 122 110 90 156 104 218 C 114 262 174 326 220 372 C 190 320 124 256 116 210 C 106 160 132 120 178 120 C 210 120 238 134 256 150 Z" fill="url(#topGloss)" />
+
+    <!-- 5. Intense Specular Highlights -->
+    <ellipse cx="160" cy="165" rx="36" ry="22" transform="rotate(-30 160 165)" fill="#FFFFFF" opacity="0.55" />
+    <ellipse cx="152" cy="158" rx="18" ry="10" transform="rotate(-30 152 158)" fill="#FFFFFF" opacity="0.85" />
+  </g>
+</svg>
