@@ -9,6 +9,8 @@ export default function Footer() {
   const { siteConfig } = useSiteConfig();
   const siteName = siteConfig?.branding?.siteName || 'PreciousWishes';
 
+  const isWishCardEnabled = siteConfig?.features?.interactiveWishCardEnabled !== false;
+
   const linksGroup1 = [
     { label: 'About Us', path: '/#about' },
     { label: 'Contact Support', path: '/#contact' },
@@ -18,6 +20,7 @@ export default function Footer() {
   ];
 
   const linksGroup2 = [
+    ...(isWishCardEnabled ? [{ label: '🎄 Christmas Wish Card', path: '/wish' }] : []),
     { label: 'Privacy Policy', path: '/privacy-policy' },
     { label: 'Terms of Service', path: '/terms-of-service' },
     { label: 'Greeting Card Blog', path: '/blog' },

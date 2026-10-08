@@ -51,6 +51,9 @@ interface SiteConfig {
     logoSvg: string; // SVG code or image URL / base64
     faviconSvg: string; // SVG code or image URL / base64
   };
+  features: {
+    interactiveWishCardEnabled: boolean;
+  };
   templates: any[];
   elements: any[];
   adminUsers: AdminUser[];
@@ -62,6 +65,9 @@ const DEFAULT_CONFIG: SiteConfig = {
     tagline: "Digital Greeting Cards & Personalized Wishes",
     logoSvg: "", // empty defaults to WishLogo component
     faviconSvg: "" // empty defaults to /favicon.svg
+  },
+  features: {
+    interactiveWishCardEnabled: true
   },
   templates: [],
   elements: [],
@@ -87,6 +93,7 @@ try {
     const parsed = JSON.parse(raw || "{}");
     siteConfig = {
       branding: { ...DEFAULT_CONFIG.branding, ...(parsed.branding || {}) },
+      features: { ...DEFAULT_CONFIG.features, ...(parsed.features || {}) },
       templates: parsed.templates || [],
       elements: parsed.elements || [],
       adminUsers: (parsed.adminUsers && parsed.adminUsers.length > 0) ? parsed.adminUsers : DEFAULT_CONFIG.adminUsers
@@ -146,10 +153,11 @@ function verifyAdminToken(req: express.Request, res: express.Response, next: exp
   next();
 }
 
-// PUBLIC API: Get dynamic site config (Branding, Custom Templates, Custom Elements)
+// PUBLIC API: Get dynamic site config (Branding, Features, Custom Templates, Custom Elements)
 app.get("/api/site-config", (req, res) => {
   return res.json({
     branding: siteConfig.branding,
+    features: siteConfig.features,
     templates: siteConfig.templates,
     elements: siteConfig.elements,
     stats: {
@@ -323,6 +331,23 @@ app.put("/api/admin/branding", verifyAdminToken, (req, res) => {
   });
 });
 
+// ADMIN API: Update Feature Toggles
+app.put("/api/admin/features", verifyAdminToken, (req, res) => {
+  const { features } = req.body;
+  if (features && typeof features === "object") {
+    siteConfig.features = {
+      ...siteConfig.features,
+      ...features
+    };
+    saveConfigToDisk();
+  }
+
+  return res.json({
+    message: "Feature toggles updated successfully.",
+    features: siteConfig.features
+  });
+});
+
 // ADMIN API: Create New Card Template
 app.post("/api/admin/templates", verifyAdminToken, (req, res) => {
   const { title, occasion, description, tag, keywords, design } = req.body;
@@ -460,6 +485,53 @@ app.post("/api/share", (req, res) => {
   writeShares(shares);
 
   return res.json({ id: shortId });
+});
+
+// Interactive Wishes Storage (Fixed Wishes with Sender Names)
+const WISHES_FILE = path.join(os.tmpdir(), "preciouswishes_interactive_wishes.json");
+const wishesCache: Record<string, any> = {};
+
+try {
+  if (fs.existsSync(WISHES_FILE)) {
+    const rawWishes = fs.readFileSync(WISHES_FILE, "utf8");
+    Object.assign(wishesCache, JSON.parse(rawWishes || "{}"));
+  }
+} catch (e) {
+  console.warn("Failed to read interactive wishes file:", e);
+}
+
+// API: Save Interactive Wish
+app.post("/api/interactive-wishes", (req, res) => {
+  const { id, senderName, theme } = req.body;
+  if (!id || !senderName) {
+    return res.status(400).json({ error: "Missing wish id or sender name." });
+  }
+
+  const wishRecord = {
+    id,
+    senderName,
+    theme: theme || "christmas",
+    createdAt: new Date().toISOString()
+  };
+
+  wishesCache[id] = wishRecord;
+  try {
+    fs.writeFileSync(WISHES_FILE, JSON.stringify(wishesCache, null, 2), "utf8");
+  } catch (err) {
+    console.error("Non-fatal: Failed to persist interactive wish to disk:", err);
+  }
+
+  return res.json(wishRecord);
+});
+
+// API: Retrieve Interactive Wish
+app.get("/api/interactive-wishes/:id", (req, res) => {
+  const { id } = req.params;
+  const wish = wishesCache[id];
+  if (!wish) {
+    return res.status(404).json({ error: "Wish not found." });
+  }
+  return res.json(wish);
 });
 
 // API: Retrieve shared card layout by short ID

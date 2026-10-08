@@ -4,7 +4,6 @@ import {
   Heart,
   Smile,
   PartyPopper,
-  Sparkles,
   Gift,
   GraduationCap,
   HeartHandshake,

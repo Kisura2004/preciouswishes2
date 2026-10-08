@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Eye, ArrowRight, Music, Tag, PlusCircle, Heart, Search, Sparkles, SlidersHorizontal, X } from 'lucide-react';
+import { Eye, ArrowRight, Music, Tag, PlusCircle, Heart, Search, SlidersHorizontal, X } from 'lucide-react';
 import { db, collection, onSnapshot } from '../lib/firebase';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import CardOpeningSimulation from '../components/CardOpeningSimulation';

@@ -23,7 +23,6 @@ import {
   Maximize2,
   Palette,
   Image as ImageIcon,
-  Sparkles,
   Check,
   Smile,
   Send

@@ -22,6 +22,7 @@ import Blog from './pages/Blog';
 import BlogPost from './pages/BlogPost';
 import Gallery from './pages/Gallery';
 import Admin from './pages/Admin';
+import WishCard from './pages/WishCard';
 import NotFound from './pages/NotFound';
 
 // Core types & utilities
@@ -298,6 +299,8 @@ export default function App() {
               <Route path="/templates" element={<Templates />} />
               <Route path="/templates/:category" element={<TemplateCategory />} />
               <Route path="/gallery" element={<Gallery />} />
+              <Route path="/wish" element={<WishCard />} />
+              <Route path="/christmas-card" element={<WishCard />} />
               <Route path="/pricing" element={<Templates />} />
               <Route path="/about" element={<Home />} />
               <Route path="/contact" element={<Home />} />

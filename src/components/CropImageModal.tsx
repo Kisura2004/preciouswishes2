@@ -12,8 +12,7 @@ import {
   Square, 
   Circle, 
   Image as ImageIcon,
-  RotateCcw as ResetIcon,
-  Sparkles
+  RotateCcw as ResetIcon
 } from 'lucide-react';
 import { compressImageBase64 } from '../utils';
 

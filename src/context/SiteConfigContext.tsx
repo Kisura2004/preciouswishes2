@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { QuickTemplate } from '../constants';
-import { db, doc, getDoc, collection, getDocs, onSnapshot } from '../lib/firebase';
+import { db, doc, getDoc, setDoc, collection, getDocs, onSnapshot } from '../lib/firebase';
 
 export interface SiteBranding {
   siteName: string;
@@ -18,8 +18,17 @@ export interface CustomElement {
   createdAt?: string;
 }
 
+export interface SiteFeatures {
+  interactiveWishCardEnabled: boolean;
+}
+
+export const DEFAULT_FEATURES: SiteFeatures = {
+  interactiveWishCardEnabled: true,
+};
+
 export interface SiteConfigState {
   branding: SiteBranding;
+  features: SiteFeatures;
   templates: QuickTemplate[];
   elements: CustomElement[];
   stats?: {
@@ -35,6 +44,7 @@ interface SiteConfigContextType {
   loading: boolean;
   refreshSiteConfig: () => Promise<void>;
   updateFavicon: (faviconContent: string) => void;
+  updateFeatures: (newFeatures: Partial<SiteFeatures>) => Promise<boolean>;
 }
 
 const DEFAULT_BRANDING: SiteBranding = {
@@ -46,6 +56,7 @@ const DEFAULT_BRANDING: SiteBranding = {
 
 const getInitialSiteConfig = (): SiteConfigState => {
   let branding = DEFAULT_BRANDING;
+  let features = DEFAULT_FEATURES;
   let templates: QuickTemplate[] = [];
   let elements: CustomElement[] = [];
 
@@ -57,6 +68,9 @@ const getInitialSiteConfig = (): SiteConfigState => {
         if (parsed.branding) {
           branding = { ...DEFAULT_BRANDING, ...parsed.branding };
         }
+        if (parsed.features) {
+          features = { ...DEFAULT_FEATURES, ...parsed.features };
+        }
         if (Array.isArray(parsed.templates)) templates = parsed.templates;
         if (Array.isArray(parsed.elements)) elements = parsed.elements;
       }
@@ -65,7 +79,7 @@ const getInitialSiteConfig = (): SiteConfigState => {
     console.warn('Error reading initial site config from localStorage:', e);
   }
 
-  return { branding, templates, elements };
+  return { branding, features, templates, elements };
 };
 
 const SiteConfigContext = createContext<SiteConfigContextType>({
@@ -73,6 +87,7 @@ const SiteConfigContext = createContext<SiteConfigContextType>({
   loading: false,
   refreshSiteConfig: async () => {},
   updateFavicon: () => {},
+  updateFeatures: async () => false,
 });
 
 export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -131,6 +146,7 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   const fetchConfig = async () => {
     // Read local cache first for instant initial load
     let localBranding = DEFAULT_BRANDING;
+    let localFeatures = DEFAULT_FEATURES;
     let localTemplates: any[] = [];
     let localElements: any[] = [];
 
@@ -139,6 +155,7 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       try {
         const parsed = JSON.parse(cached);
         if (parsed.branding) localBranding = { ...DEFAULT_BRANDING, ...parsed.branding };
+        if (parsed.features) localFeatures = { ...DEFAULT_FEATURES, ...parsed.features };
         if (Array.isArray(parsed.templates)) localTemplates = parsed.templates;
         if (Array.isArray(parsed.elements)) localElements = parsed.elements;
       } catch (e) {
@@ -147,6 +164,7 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     }
 
     let fsBranding: any = null;
+    let fsFeatures: any = null;
     let firestoreTemplates: any[] = [];
     let firestoreElements: any[] = [];
     let fsFetched = false;
@@ -155,7 +173,9 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       const docRef = doc(db, 'site_config', 'main');
       const docSnap = await getDoc(docRef);
       if (docSnap.exists()) {
-        fsBranding = docSnap.data().branding || null;
+        const data = docSnap.data();
+        fsBranding = data.branding || null;
+        fsFeatures = data.features || null;
       }
 
       const templatesSnap = await getDocs(collection(db, 'templates'));
@@ -170,6 +190,7 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     }
 
     let apiBranding: any = null;
+    let apiFeatures: any = null;
     let apiTemplates: any[] = [];
     let apiElements: any[] = [];
 
@@ -178,6 +199,7 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       if (res.ok) {
         const data = await res.json();
         if (data.branding) apiBranding = data.branding;
+        if (data.features) apiFeatures = data.features;
         if (Array.isArray(data.templates)) apiTemplates = data.templates;
         if (Array.isArray(data.elements)) apiElements = data.elements;
       }
@@ -213,6 +235,13 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       finalElements = Array.from(map.values());
     }
 
+    const finalFeatures: SiteFeatures = {
+      ...DEFAULT_FEATURES,
+      ...localFeatures,
+      ...apiFeatures,
+      ...fsFeatures,
+    };
+
     const finalBranding = {
       ...DEFAULT_BRANDING,
       ...localBranding,
@@ -230,6 +259,7 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
 
     const mergedConfig: SiteConfigState = {
       branding: finalBranding,
+      features: finalFeatures,
       templates: finalTemplates,
       elements: finalElements,
       stats: {
@@ -252,27 +282,45 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   useEffect(() => {
     fetchConfig();
 
-    // Subscribe to real-time changes in Firestore
+    // Subscribe to real-time changes in Firestore (Branding & Feature Toggles)
     const unsubBranding = onSnapshot(doc(db, 'site_config', 'main'), (docSnap) => {
       if (docSnap.exists()) {
         const data = docSnap.data();
-        if (data && data.branding) {
-          setSiteConfig((prev) => {
-            const newBranding = {
+        setSiteConfig((prev) => {
+          let hasChanges = false;
+          let newBranding = prev.branding;
+          let newFeatures = prev.features;
+
+          if (data && data.branding) {
+            newBranding = {
               ...DEFAULT_BRANDING,
               ...prev.branding,
               ...data.branding,
               logoSvg: (data.branding.logoSvg && data.branding.logoSvg.trim()) || prev.branding.logoSvg || DEFAULT_BRANDING.logoSvg,
               faviconSvg: (data.branding.faviconSvg && data.branding.faviconSvg.trim()) || prev.branding.faviconSvg || DEFAULT_BRANDING.faviconSvg,
             };
-            const updated = { ...prev, branding: newBranding };
+            hasChanges = true;
+          }
+
+          if (data && data.features) {
+            newFeatures = {
+              ...DEFAULT_FEATURES,
+              ...prev.features,
+              ...data.features,
+            };
+            hasChanges = true;
+          }
+
+          if (hasChanges) {
+            const updated = { ...prev, branding: newBranding, features: newFeatures };
             localStorage.setItem('preciouswishes_site_config', JSON.stringify(updated));
             if (newBranding.faviconSvg) updateFavicon(newBranding.faviconSvg);
             return updated;
-          });
-        }
+          }
+          return prev;
+        });
       }
-    }, (err) => console.warn('Realtime branding listener error:', err));
+    }, (err) => console.warn('Realtime config listener error:', err));
 
     const unsubTemplates = onSnapshot(collection(db, 'templates'), (querySnap) => {
       const liveTemplates: any[] = [];
@@ -309,8 +357,51 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     };
   }, []);
 
+  const updateFeatures = async (newFeatures: Partial<SiteFeatures>): Promise<boolean> => {
+    try {
+      const updatedFeatures: SiteFeatures = {
+        ...siteConfig.features,
+        ...newFeatures,
+      };
+
+      // 1. Immediately update state and local cache for instant UI response
+      setSiteConfig((prev) => {
+        const next = { ...prev, features: updatedFeatures };
+        localStorage.setItem('preciouswishes_site_config', JSON.stringify(next));
+        return next;
+      });
+
+      // 2. Persist to Firestore
+      try {
+        await setDoc(doc(db, 'site_config', 'main'), { features: updatedFeatures }, { merge: true });
+      } catch (fbErr) {
+        console.warn('Firestore feature toggle save warning:', fbErr);
+      }
+
+      // 3. Persist to server API
+      try {
+        const token = localStorage.getItem('preciouswishes_admin_token') || '';
+        await fetch('/api/admin/features', {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            ...(token ? { Authorization: `Bearer ${token}` } : {})
+          },
+          body: JSON.stringify({ features: updatedFeatures })
+        });
+      } catch (apiErr) {
+        console.warn('API feature toggle save warning:', apiErr);
+      }
+
+      return true;
+    } catch (err) {
+      console.error('Failed to update features:', err);
+      return false;
+    }
+  };
+
   return (
-    <SiteConfigContext.Provider value={{ siteConfig, loading, refreshSiteConfig: fetchConfig, updateFavicon }}>
+    <SiteConfigContext.Provider value={{ siteConfig, loading, refreshSiteConfig: fetchConfig, updateFavicon, updateFeatures }}>
       {children}
     </SiteConfigContext.Provider>
   );

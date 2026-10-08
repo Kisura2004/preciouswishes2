@@ -10,9 +10,12 @@ export default function Navbar() {
   const { siteConfig } = useSiteConfig();
   const siteName = siteConfig?.branding?.siteName || 'PreciousWishes';
 
+  const isWishCardEnabled = siteConfig?.features?.interactiveWishCardEnabled !== false;
+
   const navItems = [
     { label: 'Home', path: '/' },
     { label: 'Create Card', path: '/create' },
+    ...(isWishCardEnabled ? [{ label: '🎄 Wish Card', path: '/wish' }] : []),
     { label: 'Templates', path: '/templates' },
     { label: 'Gallery', path: '/gallery' },
     { label: 'Blog', path: '/blog' },

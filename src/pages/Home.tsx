@@ -24,8 +24,11 @@ import CardWorkspace from '../components/CardWorkspace';
 import StarryBackground3D from '../components/three/StarryBackground3D';
 import ScrollFade from '../components/common/ScrollFade';
 import Interactive3DTiltCard from '../components/common/Interactive3DTiltCard';
+import { useSiteConfig } from '../context/SiteConfigContext';
 
 export default function Home() {
+  const { siteConfig } = useSiteConfig();
+  const isWishCardEnabled = siteConfig.features?.interactiveWishCardEnabled !== false;
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -127,17 +130,25 @@ export default function Home() {
               </p>
             </div>
             
-            {/* Clear 2-Option Card Builder Action Buttons */}
-            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto">
+            {/* Action Buttons */}
+            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3 max-w-xl mx-auto">
+              {isWishCardEnabled && (
+                <Link
+                  to="/wish"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-red-600 via-rose-600 to-amber-500 hover:from-red-500 hover:to-amber-400 text-white px-7 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer shadow-lg hover:shadow-red-500/30 border border-red-400/50"
+                >
+                  <span>🎄 Send Wish Card</span>
+                </Link>
+              )}
               <Link
                 to="/templates"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-amber-400 hover:bg-amber-300 text-stone-950 px-8 py-4 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer shadow-lg hover:shadow-amber-400/20"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-amber-400 hover:bg-amber-300 text-stone-950 px-7 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer shadow-lg hover:shadow-amber-400/20"
               >
                 <span>Quick Build</span>
               </Link>
               <Link
                 to="/create?mode=customize"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white/10 hover:bg-white/20 text-white backdrop-blur-md px-8 py-4 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer border border-white/20 shadow-md"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white/10 hover:bg-white/20 text-white backdrop-blur-md px-7 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer border border-white/20 shadow-md"
               >
                 <span>Customize Studio</span>
               </Link>
@@ -146,6 +157,85 @@ export default function Home() {
         </div>
 
       </section>
+
+      {/* DEDICATED SECTION: INTERACTIVE CHRISTMAS & HOLIDAY WISH SENDER */}
+      {isWishCardEnabled && (
+        <section id="interactive-wish" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#2a0e17] via-[#1a1424] to-[#0c1824] border border-amber-500/30 shadow-2xl p-6 sm:p-10 text-white">
+            <div className="absolute top-0 right-0 w-80 h-80 bg-red-600/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-80 h-80 bg-emerald-600/10 rounded-full blur-3xl pointer-events-none" />
+
+            <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+              <div className="space-y-4 max-w-xl text-center md:text-left">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/80 border border-red-500/40 text-red-200 text-xs font-semibold">
+                  <Gift size={13} className="text-amber-300" />
+                  <span>Special Feature • Interactive Wish Card</span>
+                </div>
+
+                <h2 className="text-2xl sm:text-4xl font-serif font-bold text-white tracking-tight leading-tight">
+                  Send an Interactive Christmas Wish in 5 Seconds
+                </h2>
+
+                <p className="text-xs sm:text-sm text-stone-300 font-light leading-relaxed">
+                  No complex customization needed! Just type your name, and send an elegant animated wish card that says <strong>"[Your Name] wished you Merry Christmas"</strong> with snowfall, gentle Jingle Bells melody, and an unwrapping envelope.
+                </p>
+
+                <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-1 text-xs text-amber-200/90 font-medium">
+                  <span className="flex items-center gap-1.5">
+                    <span className="text-emerald-400">✓</span> Instant share link & WhatsApp
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <span className="text-emerald-400">✓</span> Recipients can click "Make Your Own"
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <span className="text-emerald-400">✓</span> 100% Free & No Sign-up
+                  </span>
+                </div>
+
+                <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
+                  <Link
+                    to="/wish"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-stone-950 text-xs font-extrabold uppercase tracking-wider transition shadow-lg hover:shadow-amber-400/20 active:scale-97 cursor-pointer"
+                  >
+                    <span>Open Interactive Wish Card</span>
+                    <ArrowRight size={14} />
+                  </Link>
+                  <Link
+                    to="/wish?from=Santa"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition border border-white/20 cursor-pointer"
+                  >
+                    <span>Preview Card Envelope</span>
+                  </Link>
+                </div>
+              </div>
+
+              {/* Interactive Preview Teaser Card Graphic */}
+              <div className="w-full max-w-xs shrink-0 transform hover:scale-102 transition duration-300">
+                <Link to="/wish" className="block relative group cursor-pointer">
+                  <div className="absolute -inset-2 bg-gradient-to-r from-red-500 via-amber-400 to-emerald-500 rounded-3xl opacity-50 blur-lg group-hover:opacity-80 transition duration-300" />
+                  <div className="relative bg-[#3b0a12] border border-amber-400/40 rounded-3xl p-5 shadow-2xl text-center space-y-3">
+                    <div className="text-4xl">🎄</div>
+                    <div className="text-xs uppercase tracking-widest text-amber-300 font-bold">
+                      Holiday Wish Card
+                    </div>
+                    <div className="text-sm font-serif font-bold text-white">
+                      "Sarah wished you Merry Christmas!"
+                    </div>
+                    <div className="text-[11px] text-stone-300 font-light">
+                      Tap to open sealed envelope with falling snow & music
+                    </div>
+                    <div className="pt-2">
+                      <span className="inline-block px-4 py-1.5 rounded-full bg-amber-400 text-stone-950 font-bold text-[11px] uppercase tracking-wider shadow">
+                        Make Your Wish &rarr;
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* QUICK BUILD & SEARCH TEMPLATES SECTION */}
       <section id="quick-build" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 pt-2">

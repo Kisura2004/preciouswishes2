@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, Sparkles, MousePointer, Download, Send, Cake, Palette, Undo2, Check } from 'lucide-react';
+import { X, MousePointer, Download, Send, Cake, Palette, Undo2, Check } from 'lucide-react';
 
 interface BeginnerGuideModalProps {
   isOpen: boolean;

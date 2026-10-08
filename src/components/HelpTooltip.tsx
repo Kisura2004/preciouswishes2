@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { HelpCircle, X, Sparkles } from 'lucide-react';
+import { HelpCircle, X } from 'lucide-react';
 
 interface HelpTooltipProps {
   text: string;
@@ -85,7 +85,7 @@ export function HelpTooltip({
         >
           <div className="flex items-start justify-between gap-1 mb-1">
             <span className="text-[11px] font-bold text-amber-300 font-serif tracking-wide flex items-center gap-1.5">
-              <Sparkles size={11} className="text-amber-400 shrink-0" />
+              <HelpCircle size={11} className="text-amber-400 shrink-0" />
               <span>{title}</span>
             </span>
             <button

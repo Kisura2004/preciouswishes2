@@ -2,7 +2,7 @@ import React from 'react';
 import { CardDesign } from '../types';
 import { RATIO_PROFILES, FONTS_LIST } from '../constants';
 import EmojiImage from './EmojiImage';
-import { Eye, Sparkles } from 'lucide-react';
+import { Eye, Music } from 'lucide-react';
 
 interface GalleryCardThumbnailProps {
   design: CardDesign;
@@ -145,7 +145,7 @@ export const GalleryCardThumbnail: React.FC<GalleryCardThumbnailProps> = ({
           <span>Open Envelope Preview</span>
         </span>
         <span className="text-[10px] text-amber-200/90 font-mono tracking-wide flex items-center gap-1">
-          <Sparkles size={10} />
+          <Music size={10} />
           <span>Tap to test sound & physics</span>
         </span>
       </div>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Sparkles, Check, Upload, RefreshCw, Cake as CakeIcon, Heart } from 'lucide-react';
+import { Check, Upload, RefreshCw, Cake as CakeIcon, Heart } from 'lucide-react';
 import { BIRTHDAY_CAKES_LIST, BirthdayCakeOption } from '../constants';
 import { CardDesign, CardElement } from '../types';
 import { HelpTooltip } from './HelpTooltip';

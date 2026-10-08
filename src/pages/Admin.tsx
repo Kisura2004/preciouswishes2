@@ -32,9 +32,11 @@ import {
   RotateCcw,
   Copy,
   Heart,
-  Sparkles,
   Search,
-  Filter
+  Filter,
+  ToggleLeft,
+  ToggleRight,
+  ExternalLink
 } from 'lucide-react';
 import { useSiteConfig } from '../context/SiteConfigContext';
 import { ColorAndStyleStudio } from '../components/ColorAndStyleStudio';
@@ -68,7 +70,7 @@ export interface AdminAccount {
 }
 
 export default function Admin() {
-  const { siteConfig, refreshSiteConfig, updateFavicon } = useSiteConfig();
+  const { siteConfig, refreshSiteConfig, updateFavicon, updateFeatures } = useSiteConfig();
 
   // Auth State (Clean login without public credential disclosures)
   const [token, setToken] = useState<string>(() => localStorage.getItem('preciouswishes_admin_token') || '');
@@ -79,8 +81,12 @@ export default function Admin() {
   const [authSuccess, setAuthSuccess] = useState<string>('');
   const [authLoading, setAuthLoading] = useState<boolean>(false);
 
-  // Tab Navigation: 'overview' | 'branding' | 'templates' | 'gallery' | 'elements' | 'admins'
-  const [activeTab, setActiveTab] = useState<'overview' | 'branding' | 'templates' | 'gallery' | 'elements' | 'admins'>('overview');
+  // Tab Navigation: 'overview' | 'features' | 'branding' | 'templates' | 'gallery' | 'elements' | 'admins'
+  const [activeTab, setActiveTab] = useState<'overview' | 'features' | 'branding' | 'templates' | 'gallery' | 'elements' | 'admins'>('overview');
+
+  // Feature Toggle State
+  const [featureToggleLoading, setFeatureToggleLoading] = useState<boolean>(false);
+  const [featureToggleMsg, setFeatureToggleMsg] = useState<string>('');
 
   // Gallery Cards Live State
   const [galleryCards, setGalleryCards] = useState<any[]>([]);
@@ -1420,6 +1426,7 @@ export default function Admin() {
         <div className="flex items-center gap-2 border-b border-stone-200/80 pb-2 overflow-x-auto">
           {[
             { id: 'overview', label: 'System Overview', icon: Globe },
+            { id: 'features', label: 'Feature Switches', icon: Sliders },
             { id: 'templates', label: 'Template Studio', icon: Layout },
             { id: 'gallery', label: 'Public Gallery Cards', icon: Heart },
             { id: 'branding', label: 'Logo & Favicon Branding', icon: Palette },
@@ -1502,6 +1509,100 @@ export default function Admin() {
               </div>
             </div>
 
+            {/* FEATURE SWITCHES & MODULE TOGGLES (PROMINENT ADMIN SWITCH) */}
+            <div className="bg-white border border-stone-200 rounded-3xl p-6 shadow-sm space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-150 pb-4">
+                <div>
+                  <h2 className="text-base sm:text-lg font-serif font-bold text-stone-900 flex items-center gap-2">
+                    <Sliders size={20} className="text-amber-600" />
+                    <span>Website Feature Switches & Module Controls</span>
+                  </h2>
+                  <p className="text-xs text-stone-500 mt-0.5">
+                    Turn special greeting cards and platform features on or off with instant global updates.
+                  </p>
+                </div>
+                {featureToggleMsg && (
+                  <div className="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-1.5 animate-fadeIn">
+                    <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
+                    <span>{featureToggleMsg}</span>
+                  </div>
+                )}
+              </div>
+
+              {/* SWITCH: INTERACTIVE CHRISTMAS WISH CARD */}
+              <div className="p-5 rounded-2xl bg-stone-50/90 border border-stone-200 flex flex-col md:flex-row md:items-center justify-between gap-4 transition hover:bg-stone-50">
+                <div className="space-y-1.5 max-w-2xl">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-sm font-bold text-stone-900">
+                      🎄 Interactive Christmas Wish Card Feature
+                    </span>
+                    {siteConfig.features?.interactiveWishCardEnabled !== false ? (
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                        <span>Enabled & Visible on Site</span>
+                      </span>
+                    ) : (
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-rose-100 text-rose-800 border border-rose-300 flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
+                        <span>Disabled & Hidden</span>
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-xs text-stone-600 leading-relaxed">
+                    Controls visibility of the interactive fixed Christmas wish card (at <code>/wish</code> and <code>/christmas-card</code>). When enabled, visitors see the holiday banner on the Home page, the hero action button, and navigation links. When switched off, the banner and links are hidden completely from visitors.
+                  </p>
+                  <div className="flex items-center gap-3 pt-1 text-[11px] text-stone-500">
+                    <a
+                      href="/wish"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-amber-700 hover:text-amber-900 font-semibold inline-flex items-center gap-1 underline"
+                    >
+                      <span>Preview /wish page</span>
+                      <ExternalLink size={11} />
+                    </a>
+                  </div>
+                </div>
+
+                <div className="shrink-0 flex items-center gap-3">
+                  <button
+                    type="button"
+                    disabled={featureToggleLoading}
+                    onClick={async () => {
+                      const current = siteConfig.features?.interactiveWishCardEnabled !== false;
+                      const next = !current;
+                      setFeatureToggleLoading(true);
+                      try {
+                        await updateFeatures({ interactiveWishCardEnabled: next });
+                        setFeatureToggleMsg(`Interactive Wish Card is now ${next ? 'TURNED ON' : 'TURNED OFF'}`);
+                        setTimeout(() => setFeatureToggleMsg(''), 4000);
+                      } finally {
+                        setFeatureToggleLoading(false);
+                      }
+                    }}
+                    className={`relative inline-flex items-center h-8 w-16 shrink-0 cursor-pointer rounded-full transition-colors duration-200 ease-in-out focus:outline-none border-2 ${
+                      siteConfig.features?.interactiveWishCardEnabled !== false
+                        ? 'bg-emerald-600 border-emerald-700'
+                        : 'bg-stone-300 border-stone-400'
+                    }`}
+                    role="switch"
+                    aria-checked={siteConfig.features?.interactiveWishCardEnabled !== false}
+                    title="Toggle Interactive Wish Card On / Off"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
+                        siteConfig.features?.interactiveWishCardEnabled !== false ? 'translate-x-8' : 'translate-x-1'
+                      }`}
+                    />
+                  </button>
+                  <span className="text-xs font-bold text-stone-800 w-12 text-left">
+                    {siteConfig.features?.interactiveWishCardEnabled !== false ? 'ON' : 'OFF'}
+                  </span>
+                </div>
+              </div>
+            </div>
+
             {/* Quick Feature Guide Box */}
             <div className="bg-white border border-stone-200 rounded-3xl p-6 shadow-sm space-y-4">
               <h2 className="text-base font-serif font-bold text-stone-900 flex items-center gap-2">
@@ -1537,6 +1638,104 @@ export default function Admin() {
                   <p className="text-stone-600 leading-relaxed">
                     Update current credentials or invite additional administrators to help manage content and templates.
                   </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB: FEATURE SWITCHES */}
+        {activeTab === 'features' && (
+          <div className="bg-white border border-stone-200 rounded-3xl p-6 shadow-sm space-y-6 animate-fadeIn">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-150 pb-4">
+              <div>
+                <h2 className="text-lg font-serif font-bold text-stone-900 flex items-center gap-2">
+                  <Sliders size={20} className="text-amber-600" />
+                  <span>Platform Feature Switches</span>
+                </h2>
+                <p className="text-xs text-stone-500 mt-0.5">
+                  Turn specific greeting modules, promotional banners, and special features on or off with one click.
+                </p>
+              </div>
+              {featureToggleMsg && (
+                <div className="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-1.5 animate-fadeIn">
+                  <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
+                  <span>{featureToggleMsg}</span>
+                </div>
+              )}
+            </div>
+
+            <div className="space-y-4">
+              {/* SWITCH: INTERACTIVE CHRISTMAS WISH CARD */}
+              <div className="p-6 rounded-2xl bg-stone-50 border border-stone-200 flex flex-col md:flex-row md:items-center justify-between gap-5">
+                <div className="space-y-2 max-w-2xl">
+                  <div className="flex items-center gap-2.5 flex-wrap">
+                    <span className="text-base font-bold text-stone-900">
+                      🎄 Interactive Christmas Wish Card Feature
+                    </span>
+                    {siteConfig.features?.interactiveWishCardEnabled !== false ? (
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                        <span>Enabled & Active</span>
+                      </span>
+                    ) : (
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-rose-100 text-rose-800 border border-rose-300 flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
+                        <span>Disabled & Hidden</span>
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-xs text-stone-600 leading-relaxed">
+                    When switched <strong>ON</strong>, visitors can send interactive fixed greeting cards with personal names, open animated envelopes with snowfall and music, and view links across the Home page, Navbar, and Footer. When switched <strong>OFF</strong>, these buttons and banners are hidden from visitors.
+                  </p>
+                  <div className="flex items-center gap-4 pt-1 text-xs text-stone-500">
+                    <a
+                      href="/wish"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-amber-700 hover:text-amber-900 font-semibold inline-flex items-center gap-1 underline"
+                    >
+                      <span>Open Live /wish Page</span>
+                      <ExternalLink size={12} />
+                    </a>
+                  </div>
+                </div>
+
+                <div className="shrink-0 flex items-center gap-4">
+                  <button
+                    type="button"
+                    disabled={featureToggleLoading}
+                    onClick={async () => {
+                      const current = siteConfig.features?.interactiveWishCardEnabled !== false;
+                      const next = !current;
+                      setFeatureToggleLoading(true);
+                      try {
+                        await updateFeatures({ interactiveWishCardEnabled: next });
+                        setFeatureToggleMsg(`Interactive Wish Card is now ${next ? 'TURNED ON' : 'TURNED OFF'}`);
+                        setTimeout(() => setFeatureToggleMsg(''), 4000);
+                      } finally {
+                        setFeatureToggleLoading(false);
+                      }
+                    }}
+                    className={`relative inline-flex items-center h-9 w-18 shrink-0 cursor-pointer rounded-full transition-colors duration-200 ease-in-out focus:outline-none border-2 ${
+                      siteConfig.features?.interactiveWishCardEnabled !== false
+                        ? 'bg-emerald-600 border-emerald-700'
+                        : 'bg-stone-300 border-stone-400'
+                    }`}
+                    role="switch"
+                    aria-checked={siteConfig.features?.interactiveWishCardEnabled !== false}
+                    title="Toggle Interactive Wish Card On / Off"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none inline-block h-7 w-7 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
+                        siteConfig.features?.interactiveWishCardEnabled !== false ? 'translate-x-9' : 'translate-x-1'
+                      }`}
+                    />
+                  </button>
+                  <span className="text-sm font-extrabold text-stone-900 w-12 text-left">
+                    {siteConfig.features?.interactiveWishCardEnabled !== false ? 'ON' : 'OFF'}
+                  </span>
                 </div>
               </div>
             </div>
@@ -1851,7 +2050,7 @@ export default function Admin() {
             {siteConfig.templates.some((t: any) => !galleryCards.some((g: any) => g.id === t.id)) && (
               <div className="pt-6 border-t border-stone-200 space-y-4">
                 <h3 className="text-sm font-serif font-bold text-stone-900 flex items-center gap-2">
-                  <Sparkles size={16} className="text-amber-600" />
+                  <Layout size={16} className="text-amber-600" />
                   <span>Available Templates Not Yet in Gallery</span>
                 </h3>
                 <p className="text-xs text-stone-500">
@@ -2415,7 +2614,7 @@ export default function Admin() {
 
                   {publishToGallery ? (
                     <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300/80 flex items-center gap-1">
-                      <Sparkles size={11} className="text-amber-600" />
+                      <Check size={11} className="text-amber-600" />
                       Will be published to Gallery
                     </span>
                   ) : (

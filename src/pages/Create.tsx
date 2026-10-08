@@ -27,7 +27,7 @@ import {
   X,
   Cake as CakeIcon,
   LayoutTemplate,
-  Sparkles,
+  Smile,
   HelpCircle,
   ZoomIn,
   ZoomOut,
@@ -784,7 +784,7 @@ export default function Create() {
                 <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-1 rounded-md bg-stone-900 text-amber-400 font-mono shrink-0 flex items-center gap-1">
                   {selectedElement.type === 'text' && <Type size={11} />}
                   {selectedElement.type === 'image' && <ImageIcon size={11} />}
-                  {selectedElement.type === 'sticker' && <Sparkles size={11} />}
+                  {selectedElement.type === 'sticker' && <Smile size={11} />}
                   <span>{selectedElement.type}</span>
                 </span>
 
@@ -1182,7 +1182,7 @@ export default function Create() {
                 { id: 'inspector' as StudioPanelTab, label: 'Inspector', icon: SlidersHorizontal },
                 { id: 'text' as StudioPanelTab, label: 'Text', icon: Type },
                 { id: 'photos' as StudioPanelTab, label: 'Photos', icon: ImageIcon },
-                { id: 'graphics' as StudioPanelTab, label: 'Graphics', icon: Sparkles },
+                { id: 'graphics' as StudioPanelTab, label: 'Graphics', icon: Smile },
                 { id: 'style' as StudioPanelTab, label: 'Paper & Color', icon: Palette },
                 { id: 'audio' as StudioPanelTab, label: 'Soundtrack', icon: Music },
                 { id: 'templates' as StudioPanelTab, label: 'Templates', icon: LayoutTemplate },
