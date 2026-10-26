@@ -29,6 +29,7 @@ import { useSiteConfig } from '../context/SiteConfigContext';
 export default function Home() {
   const { siteConfig } = useSiteConfig();
   const isWishCardEnabled = siteConfig.features?.interactiveWishCardEnabled !== false;
+  const isHalloweenEnabled = siteConfig.features?.halloweenWishCardEnabled !== false;
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -131,13 +132,21 @@ export default function Home() {
             </div>
             
             {/* Action Buttons */}
-            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3 max-w-xl mx-auto">
+            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3 max-w-2xl mx-auto flex-wrap">
+              {isHalloweenEnabled && (
+                <Link
+                  to="/halloween-card"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-orange-600 via-amber-500 to-purple-600 hover:from-orange-500 hover:to-purple-500 text-white px-7 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer shadow-lg hover:shadow-orange-500/30 border border-orange-400/50"
+                >
+                  <span>🎃 Send Halloween Wish</span>
+                </Link>
+              )}
               {isWishCardEnabled && (
                 <Link
                   to="/wish"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-red-600 via-rose-600 to-amber-500 hover:from-red-500 hover:to-amber-400 text-white px-7 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer shadow-lg hover:shadow-red-500/30 border border-red-400/50"
                 >
-                  <span>🎄 Send Wish Card</span>
+                  <span>🎄 Send Holiday Wish</span>
                 </Link>
               )}
               <Link
@@ -157,6 +166,81 @@ export default function Home() {
         </div>
 
       </section>
+
+      {/* DEDICATED SECTION: INTERACTIVE HALLOWEEN SPECIAL EVENT SENDER */}
+      {isHalloweenEnabled && (
+        <section id="interactive-halloween" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#2a0e2e] via-[#1c082b] to-[#0d0417] border border-orange-500/40 shadow-2xl p-6 sm:p-10 text-white">
+            <div className="absolute top-0 right-0 w-80 h-80 bg-orange-600/15 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-80 h-80 bg-purple-600/15 rounded-full blur-3xl pointer-events-none" />
+
+            <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+              <div className="space-y-4 max-w-xl text-center md:text-left">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-950/80 border border-orange-500/40 text-orange-200 text-xs font-semibold">
+                  <span>🎃 Halloween Special Event 2026</span>
+                </div>
+
+                <h2 className="text-2xl sm:text-4xl font-serif font-bold text-white tracking-tight leading-tight">
+                  Send a Spooky Halloween E-Card in 5 Seconds
+                </h2>
+
+                <p className="text-xs sm:text-sm text-stone-300 font-light leading-relaxed">
+                  Halloween is just around the corner! Send your friends, classmates, and family an enchanting animated wish card that says <strong>"[Your Name] wished you Happy Halloween"</strong> with floating bats, glowing jack-o-lanterns, eerie gothic chimes, and an interactive unwrapping envelope.
+                </p>
+
+                <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-1 text-xs text-orange-200 font-medium">
+                  <span className="flex items-center gap-1.5">
+                    <span className="text-orange-400">✓</span> Instant WhatsApp & share link
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <span className="text-orange-400">✓</span> Gothic minor-key melody
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <span className="text-orange-400">✓</span> 100% Free & No Sign-up
+                  </span>
+                </div>
+
+                <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
+                  <Link
+                    to="/halloween-card"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-orange-500 via-amber-400 to-orange-600 hover:from-orange-400 hover:to-orange-500 text-stone-950 text-xs font-extrabold uppercase tracking-wider transition shadow-lg hover:shadow-orange-500/30 active:scale-97 cursor-pointer"
+                  >
+                    <span>Send Halloween Card</span>
+                    <ArrowRight size={14} />
+                  </Link>
+                  <Link
+                    to="/halloween-card?from=A+Secret+Ghost"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition border border-white/20 cursor-pointer"
+                  >
+                    <span>Preview Halloween Envelope</span>
+                  </Link>
+                </div>
+              </div>
+
+              {/* Interactive Preview Teaser Card Graphic */}
+              <div className="w-full max-w-xs shrink-0 transform hover:scale-102 transition duration-300">
+                <Link to="/halloween-card" className="block relative group cursor-pointer">
+                  <div className="absolute -inset-2 bg-gradient-to-r from-orange-500 via-amber-400 to-purple-600 rounded-3xl opacity-50 blur-lg group-hover:opacity-80 transition duration-300" />
+                  <div className="relative bg-[#250930] border border-orange-400/50 rounded-3xl p-5 shadow-2xl text-center space-y-3">
+                    <div className="text-4xl animate-bounce">🎃</div>
+                    <div className="text-xs uppercase tracking-widest text-orange-300 font-bold">
+                      Halloween Wish Card
+                    </div>
+                    <p className="text-[11px] text-stone-300">
+                      "Wishing you a night of sweet treats, spooky fun, and witchy brews!"
+                    </p>
+                    <div className="pt-1">
+                      <span className="inline-block px-4 py-1.5 rounded-full bg-orange-500 text-stone-950 text-[10px] font-bold uppercase tracking-wider">
+                        Tap to Try 👻
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* DEDICATED SECTION: INTERACTIVE CHRISTMAS & HOLIDAY WISH SENDER */}
       {isWishCardEnabled && (

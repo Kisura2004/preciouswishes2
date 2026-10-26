@@ -10,17 +10,19 @@ export default function Footer() {
   const siteName = siteConfig?.branding?.siteName || 'PreciousWishes';
 
   const isWishCardEnabled = siteConfig?.features?.interactiveWishCardEnabled !== false;
+  const isHalloweenEnabled = siteConfig?.features?.halloweenWishCardEnabled !== false;
 
   const linksGroup1 = [
-    { label: 'About Us', path: '/#about' },
-    { label: 'Contact Support', path: '/#contact' },
-    { label: 'Share Feedback', path: '/#feedback' },
-    { label: 'Frequently Asked Questions', path: '/#faq' },
+    { label: 'About Us', path: '/about' },
+    { label: 'Pricing & Plans', path: '/pricing' },
+    { label: 'Contact Support', path: '/contact' },
+    { label: 'Frequently Asked Questions', path: '/faq' },
     { label: 'Curated E-Card Gallery', path: '/gallery' },
   ];
 
   const linksGroup2 = [
-    ...(isWishCardEnabled ? [{ label: '🎄 Christmas Wish Card', path: '/wish' }] : []),
+    ...(isHalloweenEnabled ? [{ label: '🎃 Halloween E-Card', path: '/halloween-card' }] : []),
+    ...(isWishCardEnabled ? [{ label: '🎄 Holiday Wish Card', path: '/wish' }] : []),
     { label: 'Privacy Policy', path: '/privacy-policy' },
     { label: 'Terms of Service', path: '/terms-of-service' },
     { label: 'Greeting Card Blog', path: '/blog' },

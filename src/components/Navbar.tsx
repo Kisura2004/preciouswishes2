@@ -11,16 +11,18 @@ export default function Navbar() {
   const siteName = siteConfig?.branding?.siteName || 'PreciousWishes';
 
   const isWishCardEnabled = siteConfig?.features?.interactiveWishCardEnabled !== false;
+  const isHalloweenEnabled = siteConfig?.features?.halloweenWishCardEnabled !== false;
 
   const navItems = [
     { label: 'Home', path: '/' },
     { label: 'Create Card', path: '/create' },
-    ...(isWishCardEnabled ? [{ label: '🎄 Wish Card', path: '/wish' }] : []),
+    ...(isHalloweenEnabled ? [{ label: '🎃 Halloween', path: '/halloween-card' }] : []),
+    ...(isWishCardEnabled ? [{ label: '🎄 Holiday Card', path: '/wish' }] : []),
     { label: 'Templates', path: '/templates' },
     { label: 'Gallery', path: '/gallery' },
     { label: 'Blog', path: '/blog' },
-    { label: 'About', path: '/#about' },
-    { label: 'Feedback', path: '/#feedback' },
+    { label: 'About', path: '/about' },
+    { label: 'FAQ', path: '/faq' },
   ];
 
   const isActive = (path: string) => {

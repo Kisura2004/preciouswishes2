@@ -9,6 +9,7 @@ export interface UserPhoto {
 export type CardOccasion =
   | 'birthday'
   | 'mothersday'
+  | 'halloween'
   | 'christmas'
   | 'wedding'
   | 'goodluck'

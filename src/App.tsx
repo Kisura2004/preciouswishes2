@@ -280,6 +280,27 @@ export default function App() {
     );
   }
 
+  // Check if current hostname is the dedicated admin subdomain (admin.preciouswishes.com)
+  const isSubdomainAdmin = typeof window !== 'undefined' && 
+    (window.location.hostname === 'admin.preciouswishes.com' || window.location.hostname.startsWith('admin.'));
+
+  // Dedicated Standalone Admin Layout for admin.preciouswishes.com
+  if (isSubdomainAdmin) {
+    return (
+      <SiteConfigProvider>
+        <BrowserRouter>
+          <div className="min-h-screen bg-stone-100 font-sans text-stone-900">
+            <Routes>
+              <Route path="/" element={<Admin />} />
+              <Route path="/admin" element={<Admin />} />
+              <Route path="*" element={<Admin />} />
+            </Routes>
+          </div>
+        </BrowserRouter>
+      </SiteConfigProvider>
+    );
+  }
+
   // Standard Multi-Page Site Navigation Layout
   return (
     <SiteConfigProvider>
@@ -300,11 +321,13 @@ export default function App() {
               <Route path="/templates/:category" element={<TemplateCategory />} />
               <Route path="/gallery" element={<Gallery />} />
               <Route path="/wish" element={<WishCard />} />
-              <Route path="/christmas-card" element={<WishCard />} />
-              <Route path="/pricing" element={<Templates />} />
-              <Route path="/about" element={<Home />} />
-              <Route path="/contact" element={<Home />} />
-              <Route path="/faq" element={<Home />} />
+              <Route path="/christmas-card" element={<WishCard defaultTheme="christmas" />} />
+              <Route path="/halloween-card" element={<WishCard defaultTheme="halloween" />} />
+              <Route path="/halloween" element={<WishCard defaultTheme="halloween" />} />
+              <Route path="/pricing" element={<Pricing />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/faq" element={<FAQ />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/terms-of-service" element={<TermsOfService />} />
               <Route path="/blog" element={<Blog />} />

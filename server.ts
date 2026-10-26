@@ -669,12 +669,34 @@ Requirements:
 
 // SEO & Protocol Redirect Middleware
 app.use((req, res, next) => {
-  // 1. HTTP to HTTPS redirect for production domains
-  if (req.headers['x-forwarded-proto'] === 'http' && req.headers.host && !req.headers.host.includes('localhost') && !req.headers.host.includes('127.0.0.1')) {
-    return res.redirect(301, `https://${req.headers.host}${req.url}`);
+  const rawHost = (req.headers.host || "").toLowerCase();
+  const host = rawHost.split(":")[0]; // strip port
+
+  // 1. If accessing via admin subdomain (admin.preciouswishes.com or admin.*), do not redirect to apex
+  if (host === "admin.preciouswishes.com" || host.startsWith("admin.")) {
+    return next();
   }
 
-  // 2. Trailing slash normalization for non-root paths (e.g. /about/ -> /about)
+  // 2. Redirect www.preciouswishes.com to apex domain https://preciouswishes.com
+  // Resolves Google Search Console's "Alternative page with proper canonical tag" issue!
+  if (host === "www.preciouswishes.com") {
+    return res.redirect(301, `https://preciouswishes.com${req.url}`);
+  }
+
+  // 3. HTTP to HTTPS redirect for production domains
+  if (req.headers['x-forwarded-proto'] === 'http' && host && !host.includes('localhost') && !host.includes('127.0.0.1')) {
+    return res.redirect(301, `https://${host}${req.url}`);
+  }
+
+  // 4. Eliminate duplicate paths that cause GSC duplicate/alternative page flags
+  if (req.path === "/templates/girlfriends-day" || req.path === "/templates/girlfriend-day") {
+    return res.redirect(301, "/templates/girlfriend");
+  }
+  if (req.path === "/halloween") {
+    return res.redirect(301, "/halloween-card");
+  }
+
+  // 5. Trailing slash normalization for non-root paths (e.g. /about/ -> /about)
   if (req.path.length > 1 && req.path.endsWith('/')) {
     const query = req.url.slice(req.path.length);
     const safePath = req.path.slice(0, -1);
@@ -702,13 +724,13 @@ const ROUTE_SEO: Record<string, { title: string; description: string }> = {
     title: "National Girlfriend's Day Cards | Free Aesthetic E-Cards | PreciousWishes",
     description: "Send beautiful National Girlfriend's Day digital e-cards today! Free Canva-inspired layouts, Studio Ghibli anime sunset watercolor art, Y2K retro pop, cottagecore, and romantic music."
   },
-  "/templates/girlfriends-day": {
-    title: "National Girlfriend's Day Cards | Free Aesthetic E-Cards | PreciousWishes",
-    description: "Send beautiful National Girlfriend's Day digital e-cards today! Free Canva-inspired layouts, Studio Ghibli anime sunset watercolor art, Y2K retro pop, cottagecore, and romantic music."
+  "/halloween-card": {
+    title: "Free Halloween E-Cards & Spooky Wish Cards | PreciousWishes",
+    description: "Create and send free Halloween e-cards online with spooky 3D folding envelopes, fluttering bats, glowing jack-o'-lanterns, gothic audio chimes, and instant link sharing."
   },
-  "/templates/girlfriend-day": {
-    title: "National Girlfriend's Day Cards | Free Aesthetic E-Cards | PreciousWishes",
-    description: "Send beautiful National Girlfriend's Day digital e-cards today! Free Canva-inspired layouts, Studio Ghibli anime sunset watercolor art, Y2K retro pop, cottagecore, and romantic music."
+  "/christmas-card": {
+    title: "Free Christmas & Holiday E-Cards | PreciousWishes",
+    description: "Send warm, festive digital Christmas e-cards with falling snow, cozy ambient music, wax seals, and instant shareable links."
   },
   "/templates/birthday": {
     title: "Free Birthday E-Cards & Wish Card Templates | PreciousWishes",
@@ -793,6 +815,10 @@ const ROUTE_SEO: Record<string, { title: string; description: string }> = {
   "/blog/comforting-get-well-soon-wishes-sympathy-guide": {
     title: "Comforting Get Well Soon Wishes & Sympathy Card Guide | PreciousWishes",
     description: "Learn how to express genuine empathy, quiet strength, and comforting encouragement during difficult times with get well e-cards."
+  },
+  "/blog/halloween-wishes-greetings-messages-guide": {
+    title: "100+ Best Halloween Wishes, Spooky Greetings & Rhymes 2026 | PreciousWishes",
+    description: "Discover over 100 spooky, funny, cute, and witchy Halloween wishes, quotes, puns, and rhymes for digital e-cards and autumn greetings."
   }
 };
 
@@ -937,6 +963,84 @@ function getPreRenderedBodyHtml(cleanPath: string): string {
             <li><strong>Share Instantly:</strong> Click "Make 3D & Share" to generate a short, secure share link under 50 characters. Send via WhatsApp, SMS, iMessage, or Email.</li>
           </ol>
         </article>
+      </main>
+      ${footerHtml}
+    `;
+  }
+
+  // 1b. HALLOWEEN CARD PAGE
+  if (p === "/halloween-card" || p === "/halloween") {
+    const halloweenFaqs = [
+      { q: "How do I create and send a Halloween wish card?", a: "Enter your recipient's name, choose a spooky message or write your own, and click 'Share Halloween Card'. You will receive an instant link to share via WhatsApp, SMS, or social media." },
+      { q: "Are Halloween e-cards on PreciousWishes completely free?", a: "Yes, 100% free with unlimited card generation, interactive animations, and zero app downloads." },
+      { q: "What music plays with the Halloween card?", a: "We feature an eerie, procedural minor-key gothic chime melody that evokes cozy haunted autumn nights." }
+    ];
+
+    const halloweenFaqLd = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": halloweenFaqs.map(item => ({
+        "@type": "Question",
+        "name": item.q,
+        "acceptedAnswer": { "@type": "Answer", "text": item.a }
+      }))
+    };
+
+    const halloweenBreadcrumbLd = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://preciouswishes.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Halloween E-Cards", "item": "https://preciouswishes.com/halloween-card" }
+      ]
+    };
+
+    return `
+      ${headerHtml}
+      <script type="application/ld+json">${JSON.stringify(halloweenFaqLd)}</script>
+      <script type="application/ld+json">${JSON.stringify(halloweenBreadcrumbLd)}</script>
+      <main style="max-width: 900px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
+        <div style="text-align: center; margin-bottom: 24px;">
+          <span style="display: inline-block; background: #fff7ed; color: #ea580c; border: 1px solid #ffedd5; font-size: 12px; font-weight: bold; padding: 6px 14px; border-radius: 99px; text-transform: uppercase; letter-spacing: 0.05em;">🎃 Special Seasonal Event</span>
+        </div>
+        <h1 style="font-size: 38px; font-weight: 300; font-family: serif; text-align: center; margin-bottom: 16px; color: #1c1917;">
+          Free Halloween E-Cards & Spooky 3D Wish Cards
+        </h1>
+        <p style="font-size: 16px; color: #57534e; text-align: center; max-width: 720px; margin: 0 auto 36px;">
+          Send an atmospheric Halloween digital greeting with animated floating bats, glowing jack-o'-lanterns, gothic audio melodies, and an interactive 3D envelope unboxing experience.
+        </p>
+
+        <section style="background: #18181b; color: #fafafa; border-radius: 20px; padding: 32px; margin-bottom: 36px; border: 1px solid #27272a;">
+          <h2 style="font-size: 22px; font-weight: bold; margin-bottom: 12px; color: #fb923c; font-family: serif;">Interactive Halloween Features</h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 20px;">
+            <div style="background: #27272a; padding: 16px; border-radius: 12px;">
+              <h3 style="font-size: 15px; color: #f97316; margin-bottom: 6px;">🦇 Floating Spooky Particles</h3>
+              <p style="font-size: 13px; color: #a1a1aa;">Animated fluttering bats, drifting ghosts, and glowing embers fill the screen.</p>
+            </div>
+            <div style="background: #27272a; padding: 16px; border-radius: 12px;">
+              <h3 style="font-size: 15px; color: #c084fc; margin-bottom: 6px;">🕯️ Gothic Sound Chimes</h3>
+              <p style="font-size: 13px; color: #a1a1aa;">Atmospheric minor-key chimes play gently upon opening the virtual envelope.</p>
+            </div>
+            <div style="background: #27272a; padding: 16px; border-radius: 12px;">
+              <h3 style="font-size: 15px; color: #34d399; margin-bottom: 6px;">🍬 Instant WhatsApp Sharing</h3>
+              <p style="font-size: 13px; color: #a1a1aa;">Generates clean, short links that recipients can open on mobile with zero app installs.</p>
+            </div>
+          </div>
+        </section>
+
+        <section style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px; margin-bottom: 36px;">
+          <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 16px;">Frequently Asked Questions</h2>
+          ${halloweenFaqs.map(f => `
+            <div style="margin-bottom: 16px;">
+              <h3 style="font-size: 15px; font-weight: bold; color: #1c1917; margin-bottom: 4px;">${f.q}</h3>
+              <p style="font-size: 14px; color: #57534e; margin: 0;">${f.a}</p>
+            </div>
+          `).join('')}
+        </section>
+
+        <div style="text-align: center; margin-bottom: 40px;">
+          <a href="/create?template=halloween_spooky_haunted_eve" style="display: inline-block; background: #ea580c; color: #fff; padding: 14px 28px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 16px;">Create a Spooky Halloween Card Now →</a>
+        </div>
       </main>
       ${footerHtml}
     `;
@@ -1124,6 +1228,40 @@ function getPreRenderedBodyHtml(cleanPath: string): string {
         ],
         ctaLink: "/templates/get-well",
         ctaText: "Create a Get Well Soon Card →"
+      },
+      {
+        slug: "halloween-wishes-greetings-messages-guide",
+        title: "100+ Best Halloween Wishes, Spooky Greetings & Rhymes for 2026",
+        category: "Halloween Season",
+        author: "Rowan Blackwood, Seasonal Folklore Editor",
+        date: "October 10, 2026",
+        readTime: "8 min read",
+        content: `
+          <p style="font-size: 18px; font-weight: 300; color: #1c1917; line-height: 1.6; margin-bottom: 20px;">
+            Halloween is the season of mysterious shadows, glowing jack-o'-lanterns, sweet treats, and playful chills. Whether you're sending a spooky greeting to friends, a sweet note to family, or an eerie romantic wish to your partner, personalized digital cards make autumn celebrations unforgettable.
+          </p>
+          <h2 style="font-size: 22px; font-weight: bold; font-family: serif; margin-top: 28px; margin-bottom: 12px;">1. The Rise of Interactive 3D Halloween E-Cards</h2>
+          <p>Traditional paper cards often arrive late or sit forgotten on a shelf. In 2026, interactive 3D digital cards featuring fluttering animated bats, floating ghosts, candlelit unboxing envelopes, and minor-key gothic chimes have made Halloween one of the most exciting digital greeting traditions.</p>
+          <h2 style="font-size: 22px; font-weight: bold; font-family: serif; margin-top: 28px; margin-bottom: 12px;">2. Curated Halloween Greetings & Messages</h2>
+          <h3 style="font-size: 18px; font-weight: bold; margin-top: 20px; color: #ea580c;">Playful & Cute Wishes for Friends</h3>
+          <div style="border-left: 4px solid #ea580c; background: #fff7ed; padding: 16px; margin: 16px 0; border-radius: 0 12px 12px 0; font-style: italic;">
+            "Wishing you a night filled with sweet treats, spooky giggles, and zero tricks! Happy Halloween 2026! 🎃🍬 May your candy bag overflow and your autumn night be magical!"
+          </div>
+          <h3 style="font-size: 18px; font-weight: bold; margin-top: 20px; color: #9333ea;">Romantic 'Spooky Soulmate' Wishes</h3>
+          <div style="border-left: 4px solid #9333ea; background: #faf5ff; padding: 16px; margin: 16px 0; border-radius: 0 12px 12px 0; font-style: italic;">
+            "You've cast an eternal spell on my heart, and I never want the magic to end. Happy Halloween to my favorite ghoul, my soulmate, and my forever adventure partner! 🦇💜"
+          </div>
+          <h3 style="font-size: 18px; font-weight: bold; margin-top: 20px; color: #475569;">Gothic & Autumn Folklore Blessings</h3>
+          <div style="border-left: 4px solid #475569; background: #f8fafc; padding: 16px; margin: 16px 0; border-radius: 0 12px 12px 0; font-style: italic;">
+            "When witches go riding and black cats are seen, the moon laughs and whispers, 'tis near Halloween. May the golden glow of jack-o'-lanterns guide peace and wonder to your home tonight."
+          </div>
+        `,
+        faqs: [
+          { question: "When should I send a Halloween e-card?", answer: "Anytime between mid-October through October 31st is the ideal window to share Halloween greetings and spooky wishes." },
+          { question: "Can I customize the audio chimes and stickers?", answer: "Yes! PreciousWishes includes procedural gothic bell chimes, pumpkin and ghost stickers, and allows you to upload custom audio." }
+        ],
+        ctaLink: "/halloween-card",
+        ctaText: "Send a Free Halloween Wish Card Now →"
       }
     ];
 
@@ -1451,15 +1589,29 @@ function getPreRenderedBodyHtml(cleanPath: string): string {
   `;
 }
 
-function renderHtmlWithSeo(reqPath: string, rawHtml: string): string {
+function renderHtmlWithSeo(reqPath: string, rawHtml: string, hostHeader?: string): string {
+  const host = (hostHeader || "").toLowerCase().split(":")[0];
+  const isAdminSubdomain = host === "admin.preciouswishes.com" || host.startsWith("admin.");
   const cleanPath = reqPath === "/" ? "" : reqPath.replace(/\/+$/, "");
+
+  let html = rawHtml;
+
+  // If accessing through admin subdomain or /admin path, inject noindex, nofollow to prevent indexation
+  if (isAdminSubdomain || cleanPath === "/admin") {
+    html = html.replace(/<title>.*?<\/title>/s, `<title>Admin Control Center | PreciousWishes</title>`);
+    if (html.includes('name="robots"')) {
+      html = html.replace(/<meta name="robots" content=".*?" \/>/s, `<meta name="robots" content="noindex, nofollow" />`);
+    } else {
+      html = html.replace("</head>", `\n    <meta name="robots" content="noindex, nofollow" />\n  </head>`);
+    }
+    return html;
+  }
+
   const canonicalUrl = `https://preciouswishes.com${cleanPath || "/"}`;
   const seo = ROUTE_SEO[cleanPath || "/"] || {
     title: "E Cards & Wish Cards Maker | Free Digital Greeting Cards & E-Wish Cards",
     description: "Create and send free e cards, wish cards, and custom digital greeting cards online with music and instant link sharing."
   };
-
-  let html = rawHtml;
 
   if (html.includes("<title>")) {
     html = html.replace(/<title>.*?<\/title>/s, `<title>${seo.title}</title>`);
@@ -1467,6 +1619,11 @@ function renderHtmlWithSeo(reqPath: string, rawHtml: string): string {
 
   if (html.includes('name="description"')) {
     html = html.replace(/<meta name="description" content=".*?" \/>/s, `<meta name="description" content="${seo.description}" />`);
+  }
+
+  // Ensure robots tag allows indexing of public pages
+  if (html.includes('name="robots"')) {
+    html = html.replace(/<meta name="robots" content=".*?" \/>/s, `<meta name="robots" content="index, follow" />`);
   }
 
   const faviconHtml = `
@@ -1479,11 +1636,26 @@ function renderHtmlWithSeo(reqPath: string, rawHtml: string): string {
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   `;
 
-  const canonicalTag = `<link rel="canonical" href="${canonicalUrl}" />`;
-  const ogUrlTag = `<meta property="og:url" content="${canonicalUrl}" />`;
-  const twUrlTag = `<meta property="twitter:url" content="${canonicalUrl}" />`;
+  // Always replace or insert clean canonical and social url tags
+  if (html.includes('<link rel="canonical"')) {
+    html = html.replace(/<link rel="canonical" href=".*?" \/>/s, `<link rel="canonical" href="${canonicalUrl}" />`);
+  } else {
+    html = html.replace("</head>", `\n    <link rel="canonical" href="${canonicalUrl}" />\n  </head>`);
+  }
 
-  const headInjection = `\n    ${faviconHtml}\n    ${canonicalTag}\n    ${ogUrlTag}\n    ${twUrlTag}\n  </head>`;
+  if (html.includes('property="og:url"')) {
+    html = html.replace(/<meta property="og:url" content=".*?" \/>/s, `<meta property="og:url" content="${canonicalUrl}" />`);
+  } else {
+    html = html.replace("</head>", `\n    <meta property="og:url" content="${canonicalUrl}" />\n  </head>`);
+  }
+
+  if (html.includes('property="twitter:url"')) {
+    html = html.replace(/<meta property="twitter:url" content=".*?" \/>/s, `<meta property="twitter:url" content="${canonicalUrl}" />`);
+  } else {
+    html = html.replace("</head>", `\n    <meta property="twitter:url" content="${canonicalUrl}" />\n  </head>`);
+  }
+
+  const headInjection = `\n    ${faviconHtml}\n  </head>`;
   html = html.replace("</head>", headInjection);
 
   // PRE-RENDER HTML INTO <div id="root"> FOR ADSENSE CRAWLERS AND SEARCH ENGINES
@@ -1501,8 +1673,8 @@ function renderHtmlWithSeo(reqPath: string, rawHtml: string): string {
 async function run() {
   if (process.env.NODE_ENV !== "production" && !process.env.VERCEL) {
     const vite = await createViteServer({
-      server: { middlewareMode: true },
-      appType: "spa",
+      server: { middlewareMode: true, allowedHosts: true },
+      appType: "custom",
     });
     app.use(vite.middlewares);
     app.use("*", async (req, res, next) => {
@@ -1511,7 +1683,8 @@ async function run() {
         const indexPath = path.join(process.cwd(), "index.html");
         let template = fs.readFileSync(indexPath, "utf8");
         template = await vite.transformIndexHtml(req.originalUrl, template);
-        const html = renderHtmlWithSeo(req.path, template);
+        const requestPath = (req.originalUrl || req.url || "/").split("?")[0];
+        const html = renderHtmlWithSeo(requestPath, template, req.headers.host);
         res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(html);
       } catch (e: any) {
         vite.ssrFixStacktrace(e);
@@ -1522,11 +1695,12 @@ async function run() {
     const distPath = path.join(process.cwd(), "dist");
     app.use(express.static(distPath, { index: false }));
     app.get("*", (req, res, next) => {
-      if (req.path.startsWith("/api")) return next();
+      if (req.originalUrl.startsWith("/api")) return next();
       const indexPath = path.join(distPath, "index.html");
       if (fs.existsSync(indexPath)) {
         const template = fs.readFileSync(indexPath, "utf8");
-        const html = renderHtmlWithSeo(req.path, template);
+        const requestPath = (req.originalUrl || req.url || "/").split("?")[0];
+        const html = renderHtmlWithSeo(requestPath, template, req.headers.host);
         return res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(html);
       }
       res.sendFile(indexPath);

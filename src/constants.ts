@@ -2,6 +2,7 @@ import { CardDesign, CardOccasion } from './types';
 
 export const OCCASIONS_LIST = [
   { id: 'birthday', label: 'Birthday', icon: 'birthday', description: 'Warm birthday wishes for loved ones' },
+  { id: 'halloween', label: 'Halloween', icon: 'halloween', description: 'Spooky greetings, costume parties & haunted wishes' },
   { id: 'mothersday', label: "Mother's Day", icon: 'mothersday', description: "Honor mom with loving Mother's Day wishes" },
   { id: 'anniversary', label: 'Anniversary', icon: 'anniversary', description: 'Celebrate love and lasting milestones' },
   { id: 'thankyou', label: 'Thank You', icon: 'thankyou', description: 'Express heartfelt gratitude & appreciation' },
@@ -647,6 +648,15 @@ export const BIRTHDAY_CAKES_LIST: BirthdayCakeOption[] = [
 
 export const STICKERS_GALLERY = [
   { id: 'st_balloon', emoji: '🎈', category: 'birthday', label: 'Balloon' },
+  { id: 'st_pumpkin', emoji: '🎃', category: 'halloween', label: 'Pumpkin' },
+  { id: 'st_ghost', emoji: '👻', category: 'halloween', label: 'Ghost' },
+  { id: 'st_bat', emoji: '🦇', category: 'halloween', label: 'Bat' },
+  { id: 'st_spider', emoji: '🕷️', category: 'halloween', label: 'Spider' },
+  { id: 'st_web', emoji: '🕸️', category: 'halloween', label: 'Spiderweb' },
+  { id: 'st_candy', emoji: '🍬', category: 'halloween', label: 'Candy' },
+  { id: 'st_witch', emoji: '🧙‍♀️', category: 'halloween', label: 'Witch' },
+  { id: 'st_skull', emoji: '💀', category: 'halloween', label: 'Skull' },
+  { id: 'st_cat_black', emoji: '🐈‍⬛', category: 'halloween', label: 'Black Cat' },
   { id: 'st_cake', emoji: '🎂', category: 'birthday', label: 'Cake' },
   { id: 'st_gift', emoji: '🎁', category: 'birthday', label: 'Present' },
   { id: 'st_popper', emoji: '🎉', category: 'birthday', label: 'Popper' },
@@ -680,6 +690,54 @@ export interface QuickTemplate {
 }
 
 export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
+  // ==========================================
+  // HALLOWEEN SPECIAL EVENT TEMPLATES
+  // ==========================================
+  {
+    id: 'halloween_spooky_haunted_eve',
+    title: 'Spooky Haunted Halloween Eve',
+    occasion: 'halloween',
+    tag: 'Halloween Special 🎃',
+    keywords: ['halloween', 'spooky', 'pumpkin', 'ghost', 'haunted', 'bats', 'trick or treat', 'october', 'autumn'],
+    description: 'Eerie midnight skies with glowing carved pumpkins, spooky bats, and gothic Halloween typography',
+    design: {
+      occasion: 'halloween',
+      backgroundColor: '#09090b',
+      backgroundImage: 'https://images.unsplash.com/photo-1508361001413-7a9dca21d08a?auto=format&fit=crop&w=1200&q=80',
+      aspectRatio: 'portrait',
+      musicTrack: 'halloween',
+      elements: [
+        { id: 'hlw1', type: 'text', x: 50, y: 18, rotation: 0, zIndex: 1, text: 'HAPPY HALLOWEEN', fontFamily: 'font-cinzel', fontSize: 34, color: '#f97316', align: 'center', bold: true, textGlowColor: '#ea580c', textGlowRadius: 16 },
+        { id: 'hlw2', type: 'text', x: 50, y: 44, rotation: -2, zIndex: 2, text: 'Trick or Treat & Spooky Screams! 👻', fontFamily: 'font-dancing', fontSize: 26, color: '#fef08a', align: 'center', bold: true },
+        { id: 'hlw3', type: 'text', x: 50, y: 74, rotation: 0, zIndex: 3, text: 'Wishing you a night full of witchy brews, sweet candy treats, and thrilling autumn chills!', fontFamily: 'font-sans', fontSize: 15, color: '#f4f4f5', align: 'center' },
+        { id: 'hlw4', type: 'sticker', x: 18, y: 28, rotation: -12, zIndex: 4, src: '🦇' },
+        { id: 'hlw5', type: 'sticker', x: 82, y: 28, rotation: 12, zIndex: 5, src: '🎃' },
+        { id: 'hlw6', type: 'sticker', x: 50, y: 56, rotation: 0, zIndex: 6, src: '🕷️' }
+      ]
+    }
+  },
+  {
+    id: 'halloween_cozy_pumpkin_patch',
+    title: 'Autumn Pumpkin Patch & Sweet Boo',
+    occasion: 'halloween',
+    tag: 'Cozy Halloween 🍂',
+    keywords: ['halloween', 'pumpkin patch', 'cute ghost', 'boo', 'candy', 'cozy autumn', 'fall', 'spooky'],
+    description: 'Warm golden autumn harvest palette with cute ghosts, pumpkin spice aesthetic, and playful vibes',
+    design: {
+      occasion: 'halloween',
+      backgroundColor: '#451a03',
+      backgroundImage: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80',
+      aspectRatio: 'portrait',
+      musicTrack: 'halloween',
+      elements: [
+        { id: 'hlc1', type: 'text', x: 50, y: 20, rotation: 0, zIndex: 1, text: 'JUST CREEPIN’ IT REAL', fontFamily: 'font-caveat', fontSize: 40, color: '#fed7aa', align: 'center', bold: true },
+        { id: 'hlc2', type: 'text', x: 50, y: 48, rotation: 0, zIndex: 2, text: 'HAVE A FA-BOO-LOUS HALLOWEEN', fontFamily: 'font-serif', fontSize: 22, color: '#fbbf24', align: 'center', bold: true },
+        { id: 'hlc3', type: 'text', x: 50, y: 76, rotation: 0, zIndex: 3, text: 'May your cauldron bubble with happiness, sweet laughter, and mounds of chocolate candy!', fontFamily: 'font-sans', fontSize: 14, color: '#ffedd5', align: 'center' },
+        { id: 'hlc4', type: 'sticker', x: 20, y: 35, rotation: -15, zIndex: 4, src: '👻' },
+        { id: 'hlc5', type: 'sticker', x: 80, y: 35, rotation: 15, zIndex: 5, src: '🍬' }
+      ]
+    }
+  },
   // ==========================================
   // FEATURED AESTHETIC & HUMAN-CRAFTED TEMPLATES
   // ==========================================

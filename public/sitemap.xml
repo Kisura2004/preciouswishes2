@@ -20,15 +20,21 @@
   </url>
   <url>
     <loc>https://preciouswishes.com/templates/girlfriend</loc>
-    <lastmod>2026-08-05</lastmod>
+    <lastmod>2026-10-15</lastmod>
     <changefreq>daily</changefreq>
-    <priority>1.0</priority>
+    <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://preciouswishes.com/templates/girlfriends-day</loc>
-    <lastmod>2026-08-05</lastmod>
+    <loc>https://preciouswishes.com/halloween-card</loc>
+    <lastmod>2026-10-15</lastmod>
     <changefreq>daily</changefreq>
-    <priority>1.0</priority>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://preciouswishes.com/christmas-card</loc>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://preciouswishes.com/templates/birthday</loc>
@@ -152,8 +158,14 @@
   </url>
   <url>
     <loc>https://preciouswishes.com/blog/choosing-ambient-soundscapes-for-greetings</loc>
-    <lastmod>2026-08-05</lastmod>
+    <lastmod>2026-10-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://preciouswishes.com/blog/halloween-wishes-greetings-messages-guide</loc>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
 </urlset>

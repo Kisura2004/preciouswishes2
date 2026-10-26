@@ -1601,6 +1601,79 @@ export default function Admin() {
                   </span>
                 </div>
               </div>
+
+              {/* SWITCH: INTERACTIVE HALLOWEEN WISH CARD */}
+              <div className="p-5 rounded-2xl bg-orange-50/50 border border-orange-200/80 flex flex-col md:flex-row md:items-center justify-between gap-4 transition hover:bg-orange-50/80">
+                <div className="space-y-1.5 max-w-2xl">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-sm font-bold text-stone-900">
+                      🎃 Interactive Halloween Special Event Card
+                    </span>
+                    {siteConfig.features?.halloweenWishCardEnabled !== false ? (
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                        <span>Enabled & Active for October</span>
+                      </span>
+                    ) : (
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-rose-100 text-rose-800 border border-rose-300 flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
+                        <span>Disabled & Hidden</span>
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-xs text-stone-600 leading-relaxed">
+                    Controls visibility of the Halloween special event card (at <code>/halloween-card</code> or <code>/wish?theme=halloween</code>) with floating bats, pumpkin glow, and gothic soundscapes. When switched on, the Halloween seasonal button and banner appear on the homepage and navbar.
+                  </p>
+                  <div className="flex items-center gap-3 pt-1 text-[11px] text-stone-500">
+                    <a
+                      href="/halloween-card"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-orange-700 hover:text-orange-900 font-semibold inline-flex items-center gap-1 underline"
+                    >
+                      <span>Preview /halloween-card page</span>
+                      <ExternalLink size={11} />
+                    </a>
+                  </div>
+                </div>
+
+                <div className="shrink-0 flex items-center gap-3">
+                  <button
+                    type="button"
+                    disabled={featureToggleLoading}
+                    onClick={async () => {
+                      const current = siteConfig.features?.halloweenWishCardEnabled !== false;
+                      const next = !current;
+                      setFeatureToggleLoading(true);
+                      try {
+                        await updateFeatures({ halloweenWishCardEnabled: next });
+                        setFeatureToggleMsg(`Halloween Special Card is now ${next ? 'TURNED ON' : 'TURNED OFF'}`);
+                        setTimeout(() => setFeatureToggleMsg(''), 4000);
+                      } finally {
+                        setFeatureToggleLoading(false);
+                      }
+                    }}
+                    className={`relative inline-flex items-center h-8 w-16 shrink-0 cursor-pointer rounded-full transition-colors duration-200 ease-in-out focus:outline-none border-2 ${
+                      siteConfig.features?.halloweenWishCardEnabled !== false
+                        ? 'bg-orange-600 border-orange-700'
+                        : 'bg-stone-300 border-stone-400'
+                    }`}
+                    role="switch"
+                    aria-checked={siteConfig.features?.halloweenWishCardEnabled !== false}
+                    title="Toggle Halloween Special Card On / Off"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
+                        siteConfig.features?.halloweenWishCardEnabled !== false ? 'translate-x-8' : 'translate-x-1'
+                      }`}
+                    />
+                  </button>
+                  <span className="text-xs font-bold text-stone-800 w-12 text-left">
+                    {siteConfig.features?.halloweenWishCardEnabled !== false ? 'ON' : 'OFF'}
+                  </span>
+                </div>
+              </div>
             </div>
 
             {/* Quick Feature Guide Box */}
@@ -1735,6 +1808,79 @@ export default function Admin() {
                   </button>
                   <span className="text-sm font-extrabold text-stone-900 w-12 text-left">
                     {siteConfig.features?.interactiveWishCardEnabled !== false ? 'ON' : 'OFF'}
+                  </span>
+                </div>
+              </div>
+
+              {/* SWITCH: INTERACTIVE HALLOWEEN WISH CARD */}
+              <div className="p-6 rounded-2xl bg-orange-50 border border-orange-200 flex flex-col md:flex-row md:items-center justify-between gap-5">
+                <div className="space-y-2 max-w-2xl">
+                  <div className="flex items-center gap-2.5 flex-wrap">
+                    <span className="text-base font-bold text-stone-900">
+                      🎃 Interactive Halloween Special Event Card
+                    </span>
+                    {siteConfig.features?.halloweenWishCardEnabled !== false ? (
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                        <span>Enabled & Active for October</span>
+                      </span>
+                    ) : (
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-rose-100 text-rose-800 border border-rose-300 flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
+                        <span>Disabled & Hidden</span>
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-xs text-stone-600 leading-relaxed">
+                    When switched <strong>ON</strong>, visitors can send spooky Halloween cards with custom names, open floating-bat animated envelopes with minor-key gothic chimes, and find Halloween highlights on the Home page, Navbar, and Footer. When switched <strong>OFF</strong>, these links are deactivated.
+                  </p>
+                  <div className="flex items-center gap-4 pt-1 text-xs text-stone-500">
+                    <a
+                      href="/halloween-card"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-orange-700 hover:text-orange-900 font-semibold inline-flex items-center gap-1 underline"
+                    >
+                      <span>Open Live /halloween-card Page</span>
+                      <ExternalLink size={12} />
+                    </a>
+                  </div>
+                </div>
+
+                <div className="shrink-0 flex items-center gap-4">
+                  <button
+                    type="button"
+                    disabled={featureToggleLoading}
+                    onClick={async () => {
+                      const current = siteConfig.features?.halloweenWishCardEnabled !== false;
+                      const next = !current;
+                      setFeatureToggleLoading(true);
+                      try {
+                        await updateFeatures({ halloweenWishCardEnabled: next });
+                        setFeatureToggleMsg(`Halloween Special Card is now ${next ? 'TURNED ON' : 'TURNED OFF'}`);
+                        setTimeout(() => setFeatureToggleMsg(''), 4000);
+                      } finally {
+                        setFeatureToggleLoading(false);
+                      }
+                    }}
+                    className={`relative inline-flex items-center h-9 w-18 shrink-0 cursor-pointer rounded-full transition-colors duration-200 ease-in-out focus:outline-none border-2 ${
+                      siteConfig.features?.halloweenWishCardEnabled !== false
+                        ? 'bg-orange-600 border-orange-700'
+                        : 'bg-stone-300 border-stone-400'
+                    }`}
+                    role="switch"
+                    aria-checked={siteConfig.features?.halloweenWishCardEnabled !== false}
+                    title="Toggle Halloween Special Card On / Off"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none inline-block h-7 w-7 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
+                        siteConfig.features?.halloweenWishCardEnabled !== false ? 'translate-x-9' : 'translate-x-1'
+                      }`}
+                    />
+                  </button>
+                  <span className="text-sm font-extrabold text-stone-900 w-12 text-left">
+                    {siteConfig.features?.halloweenWishCardEnabled !== false ? 'ON' : 'OFF'}
                   </span>
                 </div>
               </div>

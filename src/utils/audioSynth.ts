@@ -66,6 +66,19 @@ export const MELODIES: Record<string, { title: string; bpm: number; notes: Synth
       { note: 'REST', duration: 1.0 }
     ]
   },
+  halloween: {
+    title: 'Spooky Haunted Eve (Gothic Chimes)',
+    bpm: 105,
+    notes: [
+      { note: 'D4', duration: 1.0 }, { note: 'F4', duration: 1.0 }, { note: 'A4', duration: 1.0 }, { note: 'G#4', duration: 1.5 },
+      { note: 'E4', duration: 0.5 }, { note: 'F4', duration: 2.0 },
+      { note: 'D4', duration: 1.0 }, { note: 'F4', duration: 1.0 }, { note: 'G#4', duration: 1.0 }, { note: 'A4', duration: 1.5 },
+      { note: 'D5', duration: 0.5 }, { note: 'C#5', duration: 2.0 },
+      { note: 'D5', duration: 1.0 }, { note: 'A#4', duration: 1.0 }, { note: 'A4', duration: 1.0 }, { note: 'F4', duration: 1.0 },
+      { note: 'D#4', duration: 1.5 }, { note: 'D4', duration: 2.5 },
+      { note: 'REST', duration: 1.0 }
+    ]
+  },
   wedding: {
     title: 'Pachelbel Canon in D (Serene)',
     bpm: 75,
