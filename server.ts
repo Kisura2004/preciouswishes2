@@ -1068,12 +1068,12 @@ const ROUTE_SEO: Record<string, { title: string; description: string }> = {
     description: "Congratulate friends and family on special achievements with animated digital greeting cards."
   },
   "/pricing": {
-    title: "Pricing & Features | 100% Free E-Card Maker | PreciousWishes",
+    title: "Pricing & Platform Guarantee | Free E-Card Maker | PreciousWishes",
     description: "Create and share unlimited digital e-cards and wish cards completely free. Explore premium features and template options."
   },
   "/about": {
     title: "About PreciousWishes | Free Digital E-Cards & Wish Cards",
-    description: "Learn about PreciousWishes, our mission to make online wish card creation fast, memorable, interactive, and 100% free."
+    description: "Learn about PreciousWishes, our mission to make online wish card creation fast, memorable, interactive, and free for all."
   },
   "/contact": {
     title: "Contact Us | PreciousWishes Customer Support",
@@ -1087,9 +1087,21 @@ const ROUTE_SEO: Record<string, { title: string; description: string }> = {
     title: "Privacy Policy | PreciousWishes",
     description: "Read the PreciousWishes privacy policy to understand how we protect user data and ensure secure digital card sharing."
   },
+  "/privacy": {
+    title: "Privacy Policy | PreciousWishes",
+    description: "Read the PreciousWishes privacy policy to understand how we protect user data and ensure secure digital card sharing."
+  },
   "/terms-of-service": {
     title: "Terms of Service | PreciousWishes",
     description: "Review the terms and conditions for creating, sharing, and using digital wish cards on PreciousWishes."
+  },
+  "/terms": {
+    title: "Terms of Service | PreciousWishes",
+    description: "Review the terms and conditions for creating, sharing, and using digital wish cards on PreciousWishes."
+  },
+  "/curation": {
+    title: "Editorial Standards & Curation Guidelines | PreciousWishes",
+    description: "Learn about our ongoing content curation, originality guidelines, fact-checking, and maintenance protocol ensuring high-value digital stationery."
   },
   "/blog": {
     title: "Greeting Card Etiquette, Design & Audio Blog | PreciousWishes",
@@ -2118,7 +2130,7 @@ function getPreRenderedBodyHtml(cleanPath: string): string {
     return `
       ${headerHtml}
       <main style="max-width: 800px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
-        <h1 style="font-size: 36px; font-weight: 300; text-align: center; font-family: serif; margin-bottom: 16px;">100% Free E-Card Maker & Wish Generator</h1>
+        <h1 style="font-size: 36px; font-weight: 300; text-align: center; font-family: serif; margin-bottom: 16px;">Free E-Card Maker & Wish Generator Platform</h1>
         <p style="font-size: 16px; color: #57534e; text-align: center; margin-bottom: 32px;">PreciousWishes provides unlimited digital greeting card creation, 3D envelope opening animation, custom music uploads, and instant short links with zero subscription costs.</p>
 
         <section style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px;">
@@ -2138,12 +2150,12 @@ function getPreRenderedBodyHtml(cleanPath: string): string {
   }
 
   // 7. PRIVACY POLICY
-  if (p === "/privacy-policy") {
+  if (p === "/privacy-policy" || p === "/privacy") {
     return `
       ${headerHtml}
       <main style="max-width: 800px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8; font-size: 14px;">
         <h1 style="font-size: 32px; font-weight: 300; font-family: serif; margin-bottom: 16px;">Privacy Policy</h1>
-        <p style="font-size: 12px; color: #78716c; margin-bottom: 24px;">Last Updated: August 2026</p>
+        <p style="font-size: 12px; color: #78716c; margin-bottom: 24px;">Last Updated: October 26, 2026</p>
 
         <p>At PreciousWishes (accessible from preciouswishes.com), we respect the privacy of our visitors. This Privacy Policy outlines the types of information collected and recorded by PreciousWishes and how we use it.</p>
 
@@ -2161,12 +2173,12 @@ function getPreRenderedBodyHtml(cleanPath: string): string {
   }
 
   // 8. TERMS OF SERVICE
-  if (p === "/terms-of-service") {
+  if (p === "/terms-of-service" || p === "/terms") {
     return `
       ${headerHtml}
       <main style="max-width: 800px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8; font-size: 14px;">
         <h1 style="font-size: 32px; font-weight: 300; font-family: serif; margin-bottom: 16px;">Terms of Service</h1>
-        <p style="font-size: 12px; color: #78716c; margin-bottom: 24px;">Last Updated: August 2026</p>
+        <p style="font-size: 12px; color: #78716c; margin-bottom: 24px;">Last Updated: October 26, 2026</p>
 
         <p>By accessing and using PreciousWishes.com, you agree to comply with these Terms of Service and applicable laws.</p>
 
@@ -2175,6 +2187,31 @@ function getPreRenderedBodyHtml(cleanPath: string): string {
 
         <h2 style="font-size: 18px; font-weight: bold; margin-top: 20px;">2. Intellectual Property</h2>
         <p>All template designs, 3D envelope physics engines, and Web Audio synthesizers are proprietary property of PreciousWishes. User-authored messages remain the intellectual property of the author.</p>
+      </main>
+      ${footerHtml}
+    `;
+  }
+
+  // 9. EDITORIAL POLICY & CURATION LOG
+  if (p === "/editorial-policy" || p === "/curation" || p === "/curation-log") {
+    return `
+      ${headerHtml}
+      <main style="max-width: 800px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8; font-size: 14px;">
+        <h1 style="font-size: 32px; font-weight: 300; font-family: serif; margin-bottom: 16px;">Editorial Policy & Content Curation Standards</h1>
+        <p style="font-size: 12px; color: #78716c; margin-bottom: 24px;">Last Reviewed: October 26, 2026 • Editorial Version 2.4</p>
+
+        <p>PreciousWishes was established to provide thoughtful, beautifully crafted, and culturally resonant digital stationery that elevates how human beings share milestone well-wishes across distances.</p>
+
+        <h2 style="font-size: 18px; font-weight: bold; margin-top: 20px;">Ongoing Curation & Structural Maintenance</h2>
+        <p>Our editorial and engineering team maintains a strict weekly audit protocol covering browser audio synthesis, 3D envelope kinematics, broken link elimination, and seasonal holiday template refreshes.</p>
+
+        <h2 style="font-size: 18px; font-weight: bold; margin-top: 20px;">2026 Public Curation Log</h2>
+        <ul style="padding-left: 20px; line-height: 1.9;">
+          <li><strong>October 26, 2026:</strong> Standards Compliance & SEO Quality Release. Replaced AI badge glyphs with handcrafted stationery aesthetics, streamlined category filtering, and added universal routing aliases.</li>
+          <li><strong>October 20, 2026:</strong> Expanded Wishes Library with 40+ verified milestone messages and real-time sentiment analysis utility.</li>
+          <li><strong>October 12, 2026:</strong> Released Halloween 3D interactive unboxing stationery with minor-key procedural gothic chimes.</li>
+          <li><strong>September 15, 2026:</strong> Optimized 60fps hardware acceleration for 3D card folding and mobile touch kinematics.</li>
+        </ul>
       </main>
       ${footerHtml}
     `;

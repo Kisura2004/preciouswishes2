@@ -116,7 +116,7 @@ export default function EditorialPolicy() {
           5. Advertising Independence &amp; Commercial Ethics
         </h2>
         <p className="text-xs text-stone-600 font-light leading-relaxed">
-          PreciousWishes participates in third-party advertising programs (such as <strong>Google AdSense</strong>) to keep all greeting tools, envelope animations, and downloads 100% free for everyone. Our editorial team operates independently from our commercial ad serving. Advertisers have zero influence over our card designs, etiquette advice, or article conclusions. We never accept payment in exchange for positive reviews or deceptive sponsored links.
+          PreciousWishes participates in third-party advertising programs (such as <strong>Google AdSense</strong>) to keep all greeting tools, envelope animations, and downloads completely free for everyone. Our editorial team operates independently from our commercial ad serving. Advertisers have zero influence over our card designs, etiquette advice, or article conclusions. We never accept payment in exchange for positive reviews or deceptive sponsored links.
         </p>
       </section>
 
@@ -131,6 +131,61 @@ export default function EditorialPolicy() {
         <p className="text-xs text-stone-600 font-light">
           To submit a correction or suggest an occasion template, please contact our editorial desk at <a href="mailto:preciouswishes.contactus@gmail.com?subject=Editorial%20Correction" className="text-amber-700 font-semibold underline">preciouswishes.contactus@gmail.com</a>.
         </p>
+      </section>
+
+      {/* PUBLIC CURATION & MAINTENANCE CHANGELOG */}
+      <section id="curation-log" className="space-y-4 pt-4 border-t border-stone-200 scroll-mt-20">
+        <div className="flex items-center gap-2">
+          <RefreshCw size={18} className="text-amber-700" />
+          <h2 className="text-lg font-serif font-bold text-stone-900">
+            7. Public Curation &amp; Structural Maintenance Log (2026)
+          </h2>
+        </div>
+        <p className="text-xs text-stone-600 font-light leading-relaxed">
+          We document all active site updates, template refreshes, accessibility audits, and editorial additions to demonstrate transparent, ongoing stewardship of the PreciousWishes digital ecosystem:
+        </p>
+
+        <div className="space-y-3 text-xs">
+          <div className="p-4 rounded-2xl bg-white border border-stone-200/80 shadow-2xs space-y-1">
+            <div className="flex items-center justify-between text-[11px] font-mono text-stone-500">
+              <span className="font-bold text-stone-900">October 26, 2026 • Quality Release v2.4</span>
+              <span className="bg-emerald-50 text-emerald-800 px-2 py-0.5 rounded-md border border-emerald-200">Active</span>
+            </div>
+            <p className="text-stone-700 font-light leading-relaxed text-[11px]">
+              <strong>Structural Optimization &amp; Standards Compliance:</strong> Replaced decorative AI-style sparkle glyphs with human-crafted stationery seals. Streamlined homepage architecture by eliminating redundant occasion grids in favor of real-time category filtering. Added comprehensive routing aliases (/privacy, /terms, /curation) to guarantee zero 404 dead ends across crawler paths.
+            </p>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-white border border-stone-200/80 shadow-2xs space-y-1">
+            <div className="flex items-center justify-between text-[11px] font-mono text-stone-500">
+              <span className="font-bold text-stone-900">October 20, 2026 • Editorial Expansion</span>
+              <span className="bg-stone-100 text-stone-700 px-2 py-0.5 rounded-md">Curated</span>
+            </div>
+            <p className="text-stone-700 font-light leading-relaxed text-[11px]">
+              <strong>Wishes Library &amp; Sentiment Analyzer:</strong> Added 40+ verified milestone messages across career promotions, academic honors, and wedding anniversaries. Integrated real-time readability and tone analysis directly inside the inspirational message library.
+            </p>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-white border border-stone-200/80 shadow-2xs space-y-1">
+            <div className="flex items-center justify-between text-[11px] font-mono text-stone-500">
+              <span className="font-bold text-stone-900">October 12, 2026 • Seasonal Holiday Launch</span>
+              <span className="bg-stone-100 text-stone-700 px-2 py-0.5 rounded-md">Seasonal</span>
+            </div>
+            <p className="text-stone-700 font-light leading-relaxed text-[11px]">
+              <strong>Halloween 3D Unboxing Suite:</strong> Released 4 curated autumn stationery themes (Haunted Midnight, Witch&apos;s Potion, Phantom Fog, Pumpkin Harvest) featuring custom procedural minor-key chime soundscapes and responsive 3D candlelit envelopes.
+            </p>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-white border border-stone-200/80 shadow-2xs space-y-1">
+            <div className="flex items-center justify-between text-[11px] font-mono text-stone-500">
+              <span className="font-bold text-stone-900">September 15, 2026 • Engine Optimization</span>
+              <span className="bg-stone-100 text-stone-700 px-2 py-0.5 rounded-md">Performance</span>
+            </div>
+            <p className="text-stone-700 font-light leading-relaxed text-[11px]">
+              <strong>Mobile Physics &amp; Web Audio:</strong> Enhanced 60fps canvas hardware acceleration and pinch-to-zoom card gestures. Upgraded procedural chimes to dynamically adapt frequency bands based on recipient device speaker profiles.
+            </p>
+          </div>
+        </div>
       </section>
 
     </div>

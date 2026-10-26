@@ -25,8 +25,9 @@ export default function Footer() {
   const editorialLinks = [
     { label: 'Our Story & Design Craft', path: '/about' },
     { label: 'Editorial & Quality Policy', path: '/editorial-policy' },
+    { label: 'Curation & Updates Log', path: '/curation' },
     { label: 'Greeting Card Blog & Guides', path: '/blog' },
-    { label: '100% Free Platform Guarantee', path: '/pricing' },
+    { label: 'Free Platform Guarantee', path: '/pricing' },
     { label: 'Frequently Asked Questions', path: '/faq' },
     { label: 'Contact & Support Desk', path: '/contact' },
   ];
@@ -131,7 +132,8 @@ export default function Footer() {
             <Link to="/privacy-policy" className="hover:text-stone-900 underline">Privacy Policy &amp; Cookies</Link>
             <Link to="/terms-of-service" className="hover:text-stone-900 underline">Terms of Service</Link>
             <Link to="/editorial-policy" className="hover:text-stone-900 underline">Editorial Standards</Link>
-            <Link to="/pricing" className="hover:text-stone-900 underline">100% Free Model</Link>
+            <Link to="/curation" className="hover:text-stone-900 underline">Curation Log</Link>
+            <Link to="/pricing" className="hover:text-stone-900 underline">Free Platform Guarantee</Link>
             <Link to="/contact" className="hover:text-stone-900 underline">Contact Support</Link>
             <a href="/googlec2e2e0415fd16888.html" className="hover:text-stone-900" target="_blank" rel="noreferrer">Google Verification</a>
           </div>
