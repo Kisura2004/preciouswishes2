@@ -31,7 +31,7 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-stone-200 bg-stone-50 py-12 sm:py-16 text-stone-600 font-sans">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-[1700px] px-4 sm:px-6 lg:px-10 xl:px-14">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           
           {/* Brand Col */}

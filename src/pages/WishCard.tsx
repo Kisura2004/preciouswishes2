@@ -14,7 +14,16 @@ import {
   MessageCircle, 
   ExternalLink,
   RotateCcw,
-  Sparkles
+  Sparkles,
+  ChevronDown,
+  ChevronUp,
+  Clock,
+  ShieldCheck,
+  Feather,
+  BookOpen,
+  Layers,
+  Award,
+  HelpCircle
 } from 'lucide-react';
 import { db, doc, getDoc, setDoc } from '../lib/firebase';
 import { CatHeartLogo } from '../components/CatHeartLogo';
@@ -55,6 +64,8 @@ const HALLOWEEN_STYLES_CONFIG: Record<HalloweenStyle, {
   cardBg: string;
   glowGradient: string;
   defaultMessage: string;
+  palette: string[];
+  lore: string;
 }> = {
   haunted_midnight: {
     label: 'Haunted Midnight',
@@ -64,7 +75,9 @@ const HALLOWEEN_STYLES_CONFIG: Record<HalloweenStyle, {
     borderColor: 'border-orange-500/60',
     cardBg: 'from-[#190a21] via-[#110617] to-[#07020a]',
     glowGradient: 'from-orange-600 via-amber-500 to-purple-800',
-    defaultMessage: 'Wishing you an enchanting night filled with thrilling chills, glowing pumpkins, and sweet autumn wonders!'
+    defaultMessage: 'Wishing you an enchanting night filled with thrilling chills, glowing pumpkins, and sweet autumn wonders!',
+    palette: ['#190a21', '#ea580c', '#fbbf24', '#7c3aed'],
+    lore: 'Inspired by harvest full moons illuminating gothic church towers and fluttered bat wings across starry midnight skies.'
   },
   witch_magic: {
     label: 'Witch\'s Potion',
@@ -74,7 +87,9 @@ const HALLOWEEN_STYLES_CONFIG: Record<HalloweenStyle, {
     borderColor: 'border-purple-500/60',
     cardBg: 'from-[#2a073d] via-[#1a0426] to-[#0a0112]',
     glowGradient: 'from-purple-600 via-fuchsia-500 to-indigo-900',
-    defaultMessage: 'You\'ve cast an eternal spell on my heart! May your cauldron overflow with sweet treats, laughter, and autumn enchantment!'
+    defaultMessage: 'You\'ve cast an eternal spell on my heart! May your cauldron overflow with sweet treats, laughter, and autumn enchantment!',
+    palette: ['#2a073d', '#9333ea', '#c084fc', '#f43f5e'],
+    lore: 'Evokes bubbling cauldrons, ancient spell books, starry night-blooming jasmine, and velvet violet apothecary jars.'
   },
   ghostly_fog: {
     label: 'Phantom Fog',
@@ -84,7 +99,9 @@ const HALLOWEEN_STYLES_CONFIG: Record<HalloweenStyle, {
     borderColor: 'border-cyan-500/50',
     cardBg: 'from-[#0d1627] via-[#080d17] to-[#03060d]',
     glowGradient: 'from-cyan-600 via-indigo-600 to-slate-900',
-    defaultMessage: 'Have a fang-tastic, bootiful, and spooktacular Halloween! May friendly phantoms guide unlimited sweet candy to your door!'
+    defaultMessage: 'Have a fang-tastic, bootiful, and spooktacular Halloween! May friendly phantoms guide unlimited sweet candy to your door!',
+    palette: ['#0d1627', '#0284c7', '#38bdf8', '#e0f2fe'],
+    lore: 'Captures the serene mystery of damp autumn morning mist swirling across willow branches with playful glowing spirits.'
   },
   pumpkin_patch: {
     label: 'Pumpkin Harvest',
@@ -94,7 +111,9 @@ const HALLOWEEN_STYLES_CONFIG: Record<HalloweenStyle, {
     borderColor: 'border-amber-500/60',
     cardBg: 'from-[#2e1305] via-[#1c0a02] to-[#0c0401]',
     glowGradient: 'from-amber-600 via-orange-500 to-yellow-600',
-    defaultMessage: 'Wishing you a cozy, harvest-filled autumn evening with glowing jack-o\'-lanterns, sweet treats, and pumpkin smiles!'
+    defaultMessage: 'Wishing you a cozy, harvest-filled autumn evening with glowing jack-o\'-lanterns, sweet treats, and pumpkin smiles!',
+    palette: ['#2e1305', '#d97706', '#f59e0b', '#fef3c7'],
+    lore: 'Celebrates cider mills, crisp fallen leaves, woodsmoke on cold breezes, and warmly flickering front-porch lanterns.'
   }
 };
 
@@ -103,6 +122,95 @@ const HALLOWEEN_QUICK_MESSAGES = [
   'May your jack-o\'-lantern burn bright and the autumn winds bring ancient wonder to your doorstep tonight! 🕯️',
   'You\'ve cast an eternal spell on my heart! Happy Halloween to my favorite soulmate and best friend! 🦇',
   'Creep it real, stay spooky, and eat all the candy you can find! Happy All Hallows\' Eve! 🎃'
+];
+
+interface MessageCategory {
+  id: string;
+  title: string;
+  desc: string;
+  messages: string[];
+}
+
+const EDITORIAL_MESSAGE_CATEGORIES: MessageCategory[] = [
+  {
+    id: 'spooky',
+    title: 'Spooky & Gothic Lore',
+    desc: 'Mysterious, atmospheric blessings evocative of midnight full moons and autumn fog.',
+    messages: [
+      'When witches go riding and black cats are seen, the moon laughs and whispers, \'tis near Halloween! Wishing you a magical night!',
+      'May the ancient autumn spirits bring thrilling wonders, cozy candlelight, and delightful surprises to your doorstep tonight.',
+      'Wishing you a haunted midnight illuminated by warm pumpkins, starlight, and the mysterious rustle of fallen autumn leaves.',
+      'Step softly into the shadows tonight, for wonder and sweetness linger behind every corner. Happy All Hallows\' Eve!'
+    ]
+  },
+  {
+    id: 'funny',
+    title: 'Witty, Funny & Puns',
+    desc: 'Lighthearted humor, sweet candy banter, and playful monster puns for friends and coworkers.',
+    messages: [
+      'Creep it real, stay spooky, and remember: calories from Halloween candy don\'t count after sunset!',
+      'Fangs for being such an incredible friend! Wishing you a fang-tastic Halloween loaded with treats and zero tricks!',
+      'I\'m just here for the boos... and the unlimited chocolate! Wishing you a spooktacular and sweet All Hallows\' Eve!',
+      'If you\'ve got it, haunt it! May your costume be legendary and your treat bucket completely overflowing tonight.'
+    ]
+  },
+  {
+    id: 'romantic',
+    title: 'Cute & Romantic Soulmates',
+    desc: 'Affectionate lines celebrating your favorite ghoul, partner, or spooky soulmate.',
+    messages: [
+      'You\'ve cast an eternal spell on my heart! Happy Halloween to my favorite ghoul, my soulmate, and my forever adventure partner.',
+      'No tricks, just the sweetest treat: having you in my life. Wishing my favorite human the coziest, happiest Halloween!',
+      'You make my heart flutter faster than a vampire bat in the harvest midnight sky. Happy Halloween, my love!',
+      'I\'d walk through every haunted house in the world as long as you\'re holding my hand. Happy Halloween, gorgeous!'
+    ]
+  },
+  {
+    id: 'family',
+    title: 'Kids & Family Traditions',
+    desc: 'Joyful, sweet, and safe wishes perfect for neighborhood trick-or-treaters and relatives.',
+    messages: [
+      'Wishing your whole family a safe, spooktacular night filled with costume fun, laughter, and endless candy wrappers!',
+      'May your jack-o\'-lantern burn bright and guide bags of delicious candy straight to your doorstep tonight!',
+      'Hope your Halloween is filled with more treats than tricks and boundless laughter with the people you love most!',
+      'Sending warm autumn hugs and sweetest wishes for a festive, safe, and happy trick-or-treat evening!'
+    ]
+  }
+];
+
+const HALLOWEEN_FAQS = [
+  {
+    q: 'How does this free Halloween greeting card generator work?',
+    a: 'You simply enter your name, pick one of our four seasonal themes (Haunted Midnight, Witch\'s Potion, Phantom Fog, or Pumpkin Harvest), select or write a message, and click \'Create & Get My Share Link\'. We generate a lightweight, private link you can immediately share via WhatsApp, iMessage, SMS, or social media.'
+  },
+  {
+    q: 'Is this Halloween card 100% free to send and receive?',
+    a: 'Yes, completely free forever. There are zero subscriptions, paywalls, or forced email signups. You can generate unlimited cards for all your friends, family, and coworkers.'
+  },
+  {
+    q: 'Do recipients need to download an application or sign up?',
+    a: 'No app download is required. When recipients tap your link, the card opens instantly inside their default mobile or desktop browser with interactive envelope unfolding and gentle ambient gothic chimes.'
+  },
+  {
+    q: 'Can recipients create their own Halloween cards after opening mine?',
+    a: 'Yes! Directly underneath the card presentation, recipients can enter their name, select a theme, and create their own cards in seconds without ever having to navigate away or open a complicated graphics editor.'
+  },
+  {
+    q: 'How does the background music audio work?',
+    a: 'Our audio engine uses Web Audio synthesis to play gentle, procedural gothic chime melodies in a soothing minor key. It respects mobile autoplay policies: users simply tap the wax seal or audio toggle to activate the soundscape.'
+  },
+  {
+    q: 'How long do generated Halloween card links stay active?',
+    a: 'Our links are permanently accessible. The card styling and message parameters are cleanly preserved so your friends can revisit and treasure their Halloween wish today, tomorrow, or years into the future.'
+  },
+  {
+    q: 'Can I send this Halloween card on WhatsApp and iMessage?',
+    a: 'Yes! We provide dedicated 1-tap WhatsApp sharing and 1-tap link copying formatted with OpenGraph preview cards so the recipient sees a rich, beautiful card invitation before even opening the link.'
+  },
+  {
+    q: 'Are our personal names and greetings kept private?',
+    a: 'Yes. We do not sell your personal data or index private personal recipient names in search engines. The sharing parameters are encoded directly for the recipient without intrusive ad trackers.'
+  }
 ];
 
 export default function WishCard({ defaultTheme }: WishCardProps = {}) {
@@ -136,6 +244,11 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
   const [isOpened, setIsOpened] = useState<boolean>(false);
   const [isCreating, setIsCreating] = useState<boolean>(false);
   const [justGenerated, setJustGenerated] = useState<boolean>(false);
+  
+  // High Value Section States
+  const [activeMessageTab, setActiveMessageTab] = useState<string>('spooky');
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const generatorRef = useRef<HTMLDivElement>(null);
 
   const isHalloween = (activeWish?.theme || selectedTheme) === 'halloween';
   const currentHalloweenStyle: HalloweenStyle = activeWish?.halloweenStyle || selectedHalloweenStyle || 'haunted_midnight';
@@ -326,6 +439,13 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
     window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
   };
 
+  const handleApplyMessage = (msg: string) => {
+    setCustomWishMessage(msg);
+    if (generatorRef.current) {
+      generatorRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
+
   const currentDisplayName = activeWish?.senderName || 'Someone special';
 
   // Structured Schema for SEO
@@ -455,11 +575,16 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
       default:
         return (
           <div className="relative flex flex-col items-center justify-center py-3">
-            <FullMoonSilhouetteSvg size={84} className="transform hover:scale-105 transition duration-300" />
+            <div className="relative flex items-center justify-center">
+              <FullMoonSilhouetteSvg size={90} className="transform hover:scale-105 transition duration-500" />
+              <div className="absolute -top-1 -right-2">
+                <FlyingBatSvg size={32} color="#f97316" className="transform rotate-12" />
+              </div>
+            </div>
             <div className="flex items-center justify-center gap-4 pt-2">
-              <FlyingBatSvg size={30} color="#fb923c" />
+              <FlyingBatSvg size={24} color="#f97316" />
               <JackOLanternSvg size={52} glow={true} />
-              <FlyingBatSvg size={30} color="#fb923c" />
+              <FlyingBatSvg size={24} color="#f97316" />
             </div>
           </div>
         );
@@ -467,36 +592,41 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
   };
 
   return (
-    <div className={`min-h-screen ${isHalloween ? 'bg-radial from-[#240a2b] via-[#100714] to-[#050308]' : 'bg-radial from-[#1e0a12] via-[#0d141e] to-[#05090f]'} text-white font-sans relative overflow-x-hidden selection:bg-amber-400 selection:text-stone-900 pb-20`}>
+    <div className={`min-h-screen ${isHalloween ? 'bg-[#0a050d]' : 'bg-[#0c121c]'} text-stone-100 font-sans selection:bg-orange-500 selection:text-white relative overflow-x-hidden`}>
       
-      {/* Dynamic Falling High-Quality Vector Assets Layer (Zero Emojis) */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
-        {Array.from({ length: 30 }).map((_, i) => (
+      {/* Dynamic Background Atmosphere */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div className={`absolute top-0 left-1/4 w-[600px] h-[600px] ${isHalloween ? 'bg-orange-950/25' : 'bg-red-950/20'} rounded-full blur-[140px] animate-pulse`} />
+        <div className={`absolute bottom-0 right-1/4 w-[700px] h-[700px] ${isHalloween ? 'bg-purple-950/30' : 'bg-emerald-950/20'} rounded-full blur-[160px]`} />
+      </div>
+
+      {/* Atmospheric Falling Particle System across Full Screen Width */}
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        {Array.from({ length: 24 }).map((_, i) => (
           <span
             key={i}
-            className="absolute select-none pointer-events-none opacity-60"
+            className="absolute select-none pointer-events-none"
             style={{
-              top: '-40px',
-              left: `${(i * 100) / 30}%`,
-              animation: `snowFall ${5 + (i % 5) * 1.8}s linear infinite`,
-              animationDelay: `${(i * 0.35) % 4}s`
+              left: `${(i * 4.2) % 98}%`,
+              top: `-8%`,
+              animation: `snowFall ${8 + (i % 8) * 1.8}s linear infinite`,
+              animationDelay: `${(i * 0.45)}s`,
+              opacity: (i % 4 === 0) ? 0.75 : 0.45
             }}
           >
             {isHalloween ? (
-              i % 5 === 0 ? (
-                <FlyingBatSvg size={18 + (i % 3) * 6} color="#fb923c" />
-              ) : i % 5 === 1 ? (
-                <JackOLanternSvg size={20 + (i % 3) * 6} glow={true} />
-              ) : i % 5 === 2 ? (
-                <FloatingGhostSvg size={18 + (i % 3) * 6} />
-              ) : i % 5 === 3 ? (
-                <WitchHatSvg size={18 + (i % 3) * 5} />
+              i % 4 === 0 ? (
+                <FlyingBatSvg size={18 + (i % 3) * 4} color={i % 2 === 0 ? '#f97316' : '#c084fc'} />
+              ) : i % 4 === 1 ? (
+                <JackOLanternSvg size={16 + (i % 3) * 4} glow={false} />
+              ) : i % 4 === 2 ? (
+                <FloatingGhostSvg size={18 + (i % 3) * 4} />
               ) : (
-                <SpiderWebSvg size={18 + (i % 3) * 6} color="#e4e4e7" />
+                <SpiderWebSvg size={16 + (i % 3) * 3} color="#a1a1aa" />
               )
             ) : (
               <span
-                className="block rounded-full bg-white opacity-80"
+                className="block rounded-full bg-white/70"
                 style={{
                   width: `${(i % 3) * 2 + 3}px`,
                   height: `${(i % 3) * 2 + 3}px`,
@@ -533,9 +663,9 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
         }
       `}</style>
 
-      {/* Top Floating Mini Header */}
-      <header className="sticky top-0 z-30 bg-stone-950/80 backdrop-blur-md border-b border-white/10 px-4 py-3 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 group cursor-pointer">
+      {/* Top Floating Full-Width Sub-Header */}
+      <header className="sticky top-0 z-30 bg-stone-950/85 backdrop-blur-md border-b border-white/10 px-4 sm:px-8 lg:px-12 py-3 flex items-center justify-between">
+        <Link to="/" className="flex items-center gap-2.5 group cursor-pointer">
           <CatHeartLogo size={32} />
           <span className="font-serif font-bold text-sm sm:text-base tracking-tight text-white group-hover:text-amber-400 transition">
             PreciousWishes
@@ -545,7 +675,7 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
           </span>
         </Link>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
           {/* Music toggle button */}
           <button
             type="button"
@@ -558,427 +688,717 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
             title={isMusicPlaying ? 'Pause background melody' : 'Play background melody'}
           >
             {isMusicPlaying ? <Volume2 size={14} /> : <VolumeX size={14} />}
-            <span className="hidden sm:inline">{isMusicPlaying ? (isHalloween ? 'Gothic Chimes' : 'Holiday Chimes') : 'Play Music'}</span>
+            <span className="hidden sm:inline">{isMusicPlaying ? (isHalloween ? 'Gothic Chimes Playing' : 'Holiday Chimes Playing') : 'Play Ambient Music'}</span>
           </button>
 
           {/* Quick link to main card editor */}
           <Link
             to="/create"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-white/20 text-stone-300 transition border border-white/15"
+            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-white/20 text-stone-200 transition border border-white/15"
           >
-            <span>Full Designer Studio</span>
+            <span>Design Studio</span>
           </Link>
         </div>
       </header>
 
-      {/* Main Container */}
-      <main className="relative z-10 max-w-4xl mx-auto px-4 pt-6 sm:pt-10 space-y-12">
+      {/* EXPANSIVE FULL-WIDTH CONTAINER */}
+      <main className="relative z-10 w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 py-6 sm:py-10 space-y-16">
 
-        {/* SECTION 1: THE INTERACTIVE WISH CARD VIEW */}
-        <section id="interactive-card-anchor" className="flex flex-col items-center text-center space-y-6">
+        {/* HERO SECTION: RESPONSIVE 2-COLUMN SPLIT (EXPANDS ACROSS FULL SCREEN WIDTH) */}
+        <section id="interactive-card-anchor" className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-start">
           
-          {/* Greeting Header */}
-          <div className="space-y-2 max-w-xl mx-auto animate-fadeIn">
-            <h1 className="text-3xl sm:text-5xl font-serif font-bold text-white tracking-tight drop-shadow-md">
-              <span className="text-amber-300">{currentDisplayName}</span>
-              <br />
-              <span className={`bg-gradient-to-r ${isHalloween ? 'from-orange-400 via-amber-200 to-purple-400' : 'from-red-400 via-amber-200 to-green-300'} bg-clip-text text-transparent`}>
-                {isHalloween ? 'Wished You Happy Halloween!' : 'Wished You Merry Christmas!'}
-              </span>
-            </h1>
+          {/* LEFT COLUMN: THE INTERACTIVE WISH CARD & ENVELOPE (7 COLS ON DESKTOP) */}
+          <div className="lg:col-span-7 flex flex-col items-center text-center space-y-6">
             
-            <p className="text-xs sm:text-sm text-stone-300 font-light max-w-md mx-auto">
-              {!isOpened 
-                ? (isHalloween 
-                    ? 'A personalized Halloween greeting card is waiting inside this sealed envelope. Tap the wax seal to open your card!'
-                    : 'A personalized seasonal greeting is waiting inside this festive card. Tap the envelope to unwrap your wish!') 
-                : (isHalloween
-                    ? 'Delivered with autumn wonders, spooky fun, and heartfelt wishes!'
-                    : 'Warm blessings, holiday peace, and festive cheer sent specially to you!')}
-            </p>
-          </div>
+            {/* Headline Banner */}
+            <div className="space-y-2 max-w-2xl mx-auto animate-fadeIn">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-bold text-white tracking-tight drop-shadow-md">
+                <span className="text-amber-300">{currentDisplayName}</span>
+                <br />
+                <span className={`bg-gradient-to-r ${isHalloween ? 'from-orange-400 via-amber-200 to-purple-400' : 'from-red-400 via-amber-200 to-green-300'} bg-clip-text text-transparent`}>
+                  {isHalloween ? 'Wished You Happy Halloween!' : 'Wished You Merry Christmas!'}
+                </span>
+              </h1>
+              
+              <p className="text-xs sm:text-sm text-stone-300 font-light max-w-lg mx-auto">
+                {!isOpened 
+                  ? (isHalloween 
+                      ? 'A personalized Halloween greeting card is waiting inside this sealed envelope. Tap the wax seal to open your card!'
+                      : 'A personalized seasonal greeting is waiting inside this festive card. Tap the envelope to unwrap your wish!') 
+                  : (isHalloween
+                      ? 'Delivered with autumn wonders, spooky fun, and heartfelt wishes!'
+                      : 'Warm blessings, holiday peace, and festive cheer sent specially to you!')}
+              </p>
+            </div>
 
-          {/* THE FIXED INTERACTIVE CARD CONTAINER */}
-          <div className="w-full max-w-lg mx-auto">
-            {!isOpened ? (
-              /* ENVELOPE / SEALED CARD VIEW WITH HIGH-QUALITY VECTOR ASSETS */
-              <div 
-                onClick={() => {
-                  setIsOpened(true);
-                  if (!isMusicPlaying) {
-                    try {
-                      const melodyKey = isHalloween ? 'halloween' : 'christmas';
-                      globalSynth.playMelody(melodyKey, 'celeste');
-                      setIsMusicPlaying(true);
-                    } catch {}
-                  }
-                }}
-                className="relative group cursor-pointer transform hover:-translate-y-1 transition-all duration-300"
-              >
-                {/* Outer Glow */}
-                <div className={`absolute -inset-2 bg-gradient-to-r ${isHalloween ? currentStyleConfig.glowGradient : 'from-red-600 via-amber-500 to-emerald-600'} rounded-3xl opacity-50 blur-xl group-hover:opacity-85 transition duration-500`} />
-                
-                {/* Envelope Body */}
-                <div className={`relative bg-gradient-to-b ${isHalloween ? 'from-[#3b124d] via-[#240a33] to-[#0f0417]' : 'from-[#851818] via-[#630f14] to-[#40080c]'} ${isHalloween ? currentStyleConfig.borderColor : 'border-amber-400/50'} border-2 rounded-3xl p-8 sm:p-12 shadow-2xl overflow-hidden flex flex-col items-center justify-center min-h-[350px] text-center`}>
+            {/* THE INTERACTIVE CARD DISPLAY CONTAINER */}
+            <div className="w-full max-w-xl mx-auto">
+              {!isOpened ? (
+                /* SEALED ENVELOPE VIEW */
+                <div 
+                  onClick={() => {
+                    setIsOpened(true);
+                    if (!isMusicPlaying) {
+                      try {
+                        const melodyKey = isHalloween ? 'halloween' : 'christmas';
+                        globalSynth.playMelody(melodyKey, 'celeste');
+                        setIsMusicPlaying(true);
+                      } catch {}
+                    }
+                  }}
+                  className="relative group cursor-pointer transform hover:-translate-y-1 transition-all duration-300"
+                >
+                  {/* Outer Glow */}
+                  <div className={`absolute -inset-2 bg-gradient-to-r ${isHalloween ? currentStyleConfig.glowGradient : 'from-red-600 via-amber-500 to-emerald-600'} rounded-3xl opacity-50 blur-xl group-hover:opacity-85 transition duration-500`} />
                   
-                  {/* Decorative High-Quality Corner Assets (No Text Emojis) */}
-                  <div className="absolute top-4 left-4 select-none opacity-85">
-                    {isHalloween ? <FlyingBatSvg size={26} color="#fb923c" /> : <span>🎄</span>}
-                  </div>
-                  <div className="absolute top-4 right-4 select-none opacity-85">
-                    {isHalloween ? <SpiderWebSvg size={28} color="#e4e4e7" /> : <span>✨</span>}
-                  </div>
-                  <div className="absolute bottom-4 left-4 select-none opacity-85">
-                    {isHalloween ? <FloatingGhostSvg size={24} /> : <span>❄️</span>}
-                  </div>
-                  <div className="absolute bottom-4 right-4 select-none opacity-85">
-                    {isHalloween ? <JackOLanternSvg size={28} glow={false} /> : <span>🎁</span>}
-                  </div>
-
-                  {/* Golden Ribbon Line */}
-                  <div className="absolute top-0 bottom-0 left-1/2 w-8 -translate-x-1/2 bg-gradient-to-r from-amber-500 via-yellow-300 to-amber-600 opacity-20 pointer-events-none" />
-
-                  {/* Envelope Seal Wax Stamp Button with Vector JackOLantern */}
-                  <div className="relative z-10 space-y-4 flex flex-col items-center">
-                    <div className="w-20 h-20 rounded-full bg-gradient-to-tr from-amber-600 via-yellow-400 to-amber-300 p-1 shadow-2xl flex items-center justify-center transform group-hover:scale-110 group-hover:rotate-6 transition duration-300 border-2 border-amber-100">
-                      <div className={`w-full h-full rounded-full ${isHalloween ? 'bg-[#1e072b]' : 'bg-red-900'} border border-amber-300/50 flex flex-col items-center justify-center shadow-inner`}>
-                        {isHalloween ? (
-                          <JackOLanternSvg size={36} glow={true} className="animate-pulse" />
-                        ) : (
-                          <Gift size={28} className="text-amber-300 animate-bounce" />
-                        )}
-                      </div>
-                    </div>
-
-                    <div className="space-y-1">
-                      <span className="text-[11px] uppercase tracking-widest text-amber-300 font-bold block">
-                        Special Delivery For You
-                      </span>
-                      <h2 className="text-xl sm:text-2xl font-serif text-white font-semibold">
-                        From: <span className="underline decoration-amber-400 decoration-2">{currentDisplayName}</span>
-                      </h2>
-                    </div>
-
-                    <div className="pt-3">
-                      <span className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-gradient-to-r from-amber-400 to-yellow-300 text-stone-950 font-extrabold text-xs uppercase tracking-wider shadow-lg group-hover:shadow-amber-400/50 group-hover:scale-105 transition">
-                        <span>Tap to Open Card</span>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ) : (
-              /* OPENED FIXED INTERACTIVE CARD VIEW */
-              <div className="relative animate-fadeIn">
-                {/* Glow */}
-                <div className={`absolute -inset-2 bg-gradient-to-r ${isHalloween ? currentStyleConfig.glowGradient : 'from-red-600 via-amber-400 to-emerald-600'} rounded-3xl opacity-60 blur-xl`} />
-
-                {/* Card Board */}
-                <div className={`relative bg-gradient-to-b ${isHalloween ? currentStyleConfig.cardBg : 'from-[#1c080e] via-[#141d1a] to-[#0c131d]'} ${isHalloween ? currentStyleConfig.borderColor : 'border-amber-400/60'} border-2 rounded-3xl p-6 sm:p-10 shadow-2xl overflow-hidden text-center space-y-6`}>
-                  
-                  {/* Decorative Header with Real Vector SVGs */}
-                  <div className={`flex items-center justify-between border-b ${isHalloween ? 'border-orange-500/30' : 'border-amber-400/20'} pb-4`}>
-                    <div className="flex items-center gap-2">
-                      {isHalloween ? <FlyingBatSvg size={24} color="#ea580c" /> : <span>🔔</span>}
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <span className={`text-[11px] font-mono tracking-widest ${isHalloween ? currentStyleConfig.accentText : 'text-amber-300'} uppercase font-bold`}>
-                        {isHalloween ? currentStyleConfig.badge : 'Holiday Blessing 2026'}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      {isHalloween ? <SpiderWebSvg size={24} color="#e4e4e7" /> : <span>⭐</span>}
-                    </div>
-                  </div>
-
-                  {/* Main Fixed Art Illustration (Zero text emojis) */}
-                  {renderCenterpieceIllustration()}
-
-                  {/* FIXED WISH MESSAGE */}
-                  <div className="space-y-3 px-2 sm:px-6">
-                    <p className={`text-xs uppercase font-mono tracking-widest ${isHalloween ? currentStyleConfig.accentText : 'text-amber-300/90'} font-bold`}>
-                      A Heartfelt Message
-                    </p>
+                  {/* Envelope Body */}
+                  <div className={`relative bg-gradient-to-b ${isHalloween ? 'from-[#3b124d] via-[#240a33] to-[#0f0417]' : 'from-[#851818] via-[#630f14] to-[#40080c]'} ${isHalloween ? currentStyleConfig.borderColor : 'border-amber-400/50'} border-2 rounded-3xl p-8 sm:p-12 shadow-2xl overflow-hidden flex flex-col items-center justify-center min-h-[380px] text-center`}>
                     
-                    <h3 className="text-2xl sm:text-3xl font-serif text-white font-bold leading-snug">
-                      {isHalloween
-                        ? `"${currentDisplayName} wished you a Happy Halloween!"`
-                        : `"${currentDisplayName} wished you a warm, joyful & blessed Merry Christmas!"`}
-                    </h3>
-
-                    <p className="text-xs sm:text-sm text-stone-200 font-light leading-relaxed max-w-md mx-auto pt-1">
-                      {activeWish?.customMessage || (isHalloween
-                        ? currentStyleConfig.defaultMessage
-                        : 'May your holidays sparkle with moments of love, laughter, and goodwill. Wishing you warmth in your home, joy in your heart, and peace throughout the coming New Year.')}
-                    </p>
-                  </div>
-
-                  {/* Card Signature & Seal */}
-                  <div className={`pt-4 border-t ${isHalloween ? 'border-orange-500/30' : 'border-amber-400/20'} flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-400`}>
-                    <div className="flex items-center gap-2">
-                      <Heart size={14} className="text-rose-400 fill-rose-400" />
-                      <span>Sent with affection from <strong className="text-white">{currentDisplayName}</strong></span>
+                    {/* Decorative Vector Corners */}
+                    <div className="absolute top-4 left-4 select-none opacity-85">
+                      {isHalloween ? <FlyingBatSvg size={28} color="#fb923c" /> : <span>🎄</span>}
+                    </div>
+                    <div className="absolute top-4 right-4 select-none opacity-85">
+                      {isHalloween ? <SpiderWebSvg size={30} color="#e4e4e7" /> : <span>✨</span>}
+                    </div>
+                    <div className="absolute bottom-4 left-4 select-none opacity-85">
+                      {isHalloween ? <FloatingGhostSvg size={26} /> : <span>❄️</span>}
+                    </div>
+                    <div className="absolute bottom-4 right-4 select-none opacity-85">
+                      {isHalloween ? <JackOLanternSvg size={30} glow={false} /> : <span>🎁</span>}
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => setIsOpened(false)}
-                      className="text-[11px] text-amber-300 hover:text-amber-200 flex items-center gap-1 cursor-pointer transition"
-                    >
-                      <RotateCcw size={12} />
-                      <span>Close Envelope</span>
-                    </button>
-                  </div>
+                    {/* Ribbon Stripe */}
+                    <div className="absolute top-0 bottom-0 left-1/2 w-8 -translate-x-1/2 bg-gradient-to-r from-amber-500 via-yellow-300 to-amber-600 opacity-20 pointer-events-none" />
 
-                  {/* Quick Share Links if viewing own generated card */}
-                  {justGenerated && (
-                    <div className="p-4 rounded-2xl bg-amber-950/40 border border-amber-400/40 space-y-3 text-left">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-amber-300 flex items-center gap-1.5">
-                          <Check size={14} className="text-emerald-400" />
-                          <span>Your Halloween Wish Card Link is Ready!</span>
+                    {/* Envelope Seal Wax Stamp Button */}
+                    <div className="relative z-10 space-y-4 flex flex-col items-center">
+                      <div className="w-22 h-22 rounded-full bg-gradient-to-tr from-amber-600 via-yellow-400 to-amber-300 p-1 shadow-2xl flex items-center justify-center transform group-hover:scale-110 group-hover:rotate-6 transition duration-300 border-2 border-amber-100">
+                        <div className={`w-full h-full rounded-full ${isHalloween ? 'bg-[#1e072b]' : 'bg-red-900'} border border-amber-300/50 flex flex-col items-center justify-center shadow-inner`}>
+                          {isHalloween ? (
+                            <JackOLanternSvg size={40} glow={true} className="animate-pulse" />
+                          ) : (
+                            <Gift size={32} className="text-amber-300 animate-bounce" />
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="space-y-1">
+                        <span className="text-[11px] uppercase tracking-widest text-amber-300 font-bold block">
+                          Special Autumn Delivery
+                        </span>
+                        <h2 className="text-xl sm:text-2xl font-serif text-white font-semibold">
+                          From: <span className="underline decoration-amber-400 decoration-2">{currentDisplayName}</span>
+                        </h2>
+                      </div>
+
+                      <div className="pt-2">
+                        <span className="inline-flex items-center justify-center px-7 py-3 rounded-full bg-gradient-to-r from-amber-400 to-yellow-300 text-stone-950 font-extrabold text-xs uppercase tracking-wider shadow-lg group-hover:shadow-amber-400/50 group-hover:scale-105 transition">
+                          <span>Tap Wax Seal to Open</span>
                         </span>
                       </div>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                /* OPENED INTERACTIVE CARD VIEW */
+                <div className="relative animate-fadeIn">
+                  {/* Glow */}
+                  <div className={`absolute -inset-2 bg-gradient-to-r ${isHalloween ? currentStyleConfig.glowGradient : 'from-red-600 via-amber-400 to-emerald-600'} rounded-3xl opacity-60 blur-xl`} />
 
+                  {/* Card Board */}
+                  <div className={`relative bg-gradient-to-b ${isHalloween ? currentStyleConfig.cardBg : 'from-[#1c080e] via-[#141d1a] to-[#0c131d]'} ${isHalloween ? currentStyleConfig.borderColor : 'border-amber-400/60'} border-2 rounded-3xl p-6 sm:p-10 shadow-2xl overflow-hidden text-center space-y-6`}>
+                    
+                    {/* Decorative Header */}
+                    <div className={`flex items-center justify-between border-b ${isHalloween ? 'border-orange-500/30' : 'border-amber-400/20'} pb-4`}>
                       <div className="flex items-center gap-2">
-                        <input
-                          type="text"
-                          readOnly
-                          value={shareUrl}
-                          className="w-full bg-stone-900/90 border border-amber-400/30 rounded-xl px-3 py-2 text-xs text-stone-200 select-all font-mono"
-                        />
-                        <button
-                          type="button"
-                          onClick={copyToClipboard}
-                          className="px-4 py-2 bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-xs rounded-xl flex items-center gap-1.5 transition cursor-pointer shrink-0"
-                        >
-                          {isCopied ? <Check size={13} /> : <Copy size={13} />}
-                          <span>{isCopied ? 'Copied!' : 'Copy'}</span>
-                        </button>
+                        {isHalloween ? <FlyingBatSvg size={24} color="#ea580c" /> : <span>🔔</span>}
                       </div>
-
-                      <div className="flex items-center gap-2 pt-1">
-                        <button
-                          type="button"
-                          onClick={shareViaWhatsApp}
-                          className="w-full py-2.5 bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 transition cursor-pointer shadow-md"
-                        >
-                          <MessageCircle size={15} />
-                          <span>Send via WhatsApp</span>
-                        </button>
+                      <div className="flex items-center gap-1.5">
+                        <span className={`text-[11px] font-mono tracking-widest ${isHalloween ? currentStyleConfig.accentText : 'text-amber-300'} uppercase font-bold`}>
+                          {isHalloween ? currentStyleConfig.badge : 'Holiday Blessing 2026'}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        {isHalloween ? <SpiderWebSvg size={24} color="#e4e4e7" /> : <span>⭐</span>}
                       </div>
                     </div>
-                  )}
 
+                    {/* Main Vector Art Illustration */}
+                    {renderCenterpieceIllustration()}
+
+                    {/* WISH MESSAGE */}
+                    <div className="space-y-3 px-2 sm:px-6">
+                      <p className={`text-xs uppercase font-mono tracking-widest ${isHalloween ? currentStyleConfig.accentText : 'text-amber-300/90'} font-bold`}>
+                        A Heartfelt Message
+                      </p>
+                      
+                      <h3 className="text-2xl sm:text-3xl font-serif text-white font-bold leading-snug">
+                        {isHalloween
+                          ? `"${currentDisplayName} wished you a Happy Halloween!"`
+                          : `"${currentDisplayName} wished you a warm, joyful & blessed Merry Christmas!"`}
+                      </h3>
+
+                      <p className="text-xs sm:text-sm text-stone-200 font-light leading-relaxed max-w-md mx-auto pt-1">
+                        {activeWish?.customMessage || (isHalloween
+                          ? currentStyleConfig.defaultMessage
+                          : 'May your holidays sparkle with moments of love, laughter, and goodwill. Wishing you warmth in your home, joy in your heart, and peace throughout the coming New Year.')}
+                      </p>
+                    </div>
+
+                    {/* Card Signature & Replay Seal */}
+                    <div className={`pt-4 border-t ${isHalloween ? 'border-orange-500/30' : 'border-amber-400/20'} flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-400`}>
+                      <div className="flex items-center gap-2">
+                        <Heart size={14} className="text-rose-400 fill-rose-400" />
+                        <span>Sent with affection from <strong className="text-white">{currentDisplayName}</strong></span>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => setIsOpened(false)}
+                        className="text-[11px] text-amber-300 hover:text-amber-200 flex items-center gap-1 cursor-pointer transition"
+                      >
+                        <RotateCcw size={12} />
+                        <span>Close Envelope</span>
+                      </button>
+                    </div>
+
+                    {/* Ready link box when generated */}
+                    {justGenerated && (
+                      <div className="p-4 rounded-2xl bg-amber-950/40 border border-amber-400/40 space-y-3 text-left">
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-bold text-amber-300 flex items-center gap-1.5">
+                            <Check size={14} className="text-emerald-400" />
+                            <span>Your Halloween Wish Card Link is Ready!</span>
+                          </span>
+                        </div>
+
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="text"
+                            readOnly
+                            value={shareUrl}
+                            className="w-full bg-stone-900/90 border border-amber-400/30 rounded-xl px-3 py-2 text-xs text-stone-200 select-all font-mono"
+                          />
+                          <button
+                            type="button"
+                            onClick={copyToClipboard}
+                            className="px-4 py-2 bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-xs rounded-xl flex items-center gap-1.5 transition cursor-pointer shrink-0"
+                          >
+                            {isCopied ? <Check size={13} /> : <Copy size={13} />}
+                            <span>{isCopied ? 'Copied!' : 'Copy'}</span>
+                          </button>
+                        </div>
+
+                        <div className="flex items-center gap-2 pt-1">
+                          <button
+                            type="button"
+                            onClick={shareViaWhatsApp}
+                            className="w-full py-2.5 bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 transition cursor-pointer shadow-md"
+                          >
+                            <MessageCircle size={15} />
+                            <span>Send via WhatsApp</span>
+                          </button>
+                        </div>
+                      </div>
+                    )}
+
+                  </div>
                 </div>
+              )}
+            </div>
+
+            {/* Quick Share Buttons */}
+            {activeWish && (
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={copyToClipboard}
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs text-white font-semibold transition cursor-pointer active:scale-95 shadow-md"
+                >
+                  {isCopied ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
+                  <span>{isCopied ? 'Link Copied!' : 'Copy Card Link'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={shareViaWhatsApp}
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-stone-950 font-bold text-xs transition cursor-pointer active:scale-95 shadow-md"
+                >
+                  <MessageCircle size={15} className="text-stone-950" />
+                  <span>Share on WhatsApp</span>
+                </button>
               </div>
             )}
+
           </div>
 
-          {/* Social Share / Copy actions bar */}
-          {activeWish && (
-            <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
-              <button
-                type="button"
-                onClick={copyToClipboard}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs text-white font-semibold transition cursor-pointer active:scale-95 shadow-md"
-              >
-                {isCopied ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
-                <span>{isCopied ? 'Link Copied!' : 'Copy Card Link'}</span>
-              </button>
+          {/* RIGHT COLUMN: IN-PAGE INSTANT WISH CARD CREATOR (5 COLS ON DESKTOP) */}
+          <div ref={generatorRef} className="lg:col-span-5">
+            <div className="rounded-3xl bg-gradient-to-br from-[#1b172b] via-[#141221] to-[#0d0a14] border-2 border-orange-500/40 p-6 sm:p-8 shadow-2xl space-y-6">
+              
+              <div className="space-y-1.5 text-left">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-300 text-xs font-semibold">
+                  <Sparkles size={12} className="text-orange-400" />
+                  <span>Instant 100% Free Creator</span>
+                </div>
+                <h2 className="text-2xl font-serif font-bold text-white tracking-tight">
+                  {isHalloween ? 'Make Your Own Halloween Wish' : 'Make Your Own Wish'}
+                </h2>
+                <p className="text-xs text-stone-300 font-light leading-relaxed">
+                  Enter your name, pick a theme, and generate your own link to share with loved ones immediately!
+                </p>
+              </div>
 
-              <button
-                type="button"
-                onClick={shareViaWhatsApp}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-stone-950 font-bold text-xs transition cursor-pointer active:scale-95 shadow-md"
-              >
-                <MessageCircle size={15} className="text-stone-950" />
-                <span>Share on WhatsApp</span>
-              </button>
+              {/* Creator Form */}
+              <form onSubmit={handleGenerateWish} className="space-y-5 text-left">
+                
+                {/* Sender Name */}
+                <div className="space-y-1.5">
+                  <label className="text-xs font-semibold text-stone-200 block">
+                    Your Name (Sender)
+                  </label>
+                  <div className="relative">
+                    <input
+                      type="text"
+                      required
+                      value={senderName}
+                      onChange={(e) => setSenderName(e.target.value)}
+                      placeholder="e.g. Maya, Lucas, The Smith Family..."
+                      maxLength={40}
+                      className="w-full px-4 py-3 rounded-2xl bg-stone-900/95 border border-white/20 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-400/40 transition"
+                    />
+                    {senderName && (
+                      <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-orange-400 font-bold">
+                        ✓ Ready
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {/* Halloween Theme Selector */}
+                {isHalloween ? (
+                  <div className="space-y-2">
+                    <label className="text-xs font-semibold text-stone-200 block">
+                      Choose Your Halloween Theme
+                    </label>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {(Object.keys(HALLOWEEN_STYLES_CONFIG) as HalloweenStyle[]).map((styleKey) => {
+                        const cfg = HALLOWEEN_STYLES_CONFIG[styleKey];
+                        const isSelected = selectedHalloweenStyle === styleKey;
+                        return (
+                          <button
+                            key={styleKey}
+                            type="button"
+                            onClick={() => setSelectedHalloweenStyle(styleKey)}
+                            className={`p-3 rounded-2xl border text-left transition cursor-pointer flex items-start gap-2.5 ${
+                              isSelected
+                                ? 'border-orange-400 bg-orange-500/20 text-white shadow-md shadow-orange-500/20'
+                                : 'border-white/10 bg-white/5 text-stone-300 hover:bg-white/10'
+                            }`}
+                          >
+                            <div className="mt-0.5 shrink-0">
+                              {styleKey === 'haunted_midnight' && <FullMoonSilhouetteSvg size={28} />}
+                              {styleKey === 'witch_magic' && <WitchHatSvg size={26} />}
+                              {styleKey === 'ghostly_fog' && <FloatingGhostSvg size={26} />}
+                              {styleKey === 'pumpkin_patch' && <JackOLanternSvg size={26} glow={false} />}
+                            </div>
+                            <div className="min-w-0">
+                              <div className="text-xs font-bold text-white flex items-center gap-1.5">
+                                <span>{cfg.label}</span>
+                                {isSelected && <span className="text-[10px] text-orange-300 font-normal">● Active</span>}
+                              </div>
+                              <div className="text-[10px] text-stone-400 leading-tight mt-0.5 truncate">{cfg.badge}</div>
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-semibold text-stone-300 block">
+                      Select Theme
+                    </label>
+                    <div className="grid grid-cols-2 gap-2">
+                      {[
+                        { id: 'halloween', label: 'Halloween', desc: 'Spooky Wishes' },
+                        { id: 'christmas', label: 'Christmas', desc: 'Merry Christmas' },
+                        { id: 'newyear', label: 'New Year', desc: 'Happy 2026' },
+                        { id: 'holiday', label: 'Winter Joy', desc: 'Warm Holidays' },
+                      ].map((t) => (
+                        <button
+                          key={t.id}
+                          type="button"
+                          onClick={() => setSelectedTheme(t.id as any)}
+                          className={`p-2.5 rounded-xl border text-left transition cursor-pointer ${
+                            selectedTheme === t.id
+                              ? 'border-amber-400 bg-amber-400/20 text-white font-bold'
+                              : 'border-white/10 bg-white/5 text-stone-400 hover:bg-white/10'
+                          }`}
+                        >
+                          <div className="text-xs">{t.label}</div>
+                          <div className="text-[10px] text-stone-400 font-light truncate">{t.desc}</div>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Quick Message Suggestions */}
+                {isHalloween && (
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-semibold text-stone-200 block">
+                      Pick a Wish Message (or write your own below)
+                    </label>
+                    <div className="flex flex-col gap-1.5 max-h-48 overflow-y-auto pr-1">
+                      {HALLOWEEN_QUICK_MESSAGES.map((msg, idx) => (
+                        <button
+                          key={idx}
+                          type="button"
+                          onClick={() => setCustomWishMessage(msg)}
+                          className={`text-left text-xs p-2 rounded-xl border transition cursor-pointer ${
+                            customWishMessage === msg
+                              ? 'bg-orange-500/20 border-orange-400 text-white font-medium'
+                              : 'bg-stone-900/60 border-white/10 text-stone-300 hover:bg-white/5'
+                          }`}
+                        >
+                          "{msg}"
+                        </button>
+                      ))}
+                    </div>
+                    <textarea
+                      rows={2}
+                      value={customWishMessage}
+                      onChange={(e) => setCustomWishMessage(e.target.value)}
+                      placeholder="Custom greeting message (optional)..."
+                      className="w-full px-4 py-2 mt-2 rounded-xl bg-stone-900/90 border border-white/15 text-xs text-white placeholder-stone-500 focus:outline-none focus:border-orange-400"
+                    />
+                  </div>
+                )}
+
+                {/* Submit CTA */}
+                <button
+                  type="submit"
+                  disabled={isCreating || !senderName.trim()}
+                  className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-orange-500 via-amber-400 to-orange-600 hover:from-orange-400 hover:to-orange-500 text-stone-950 font-black text-xs uppercase tracking-wider shadow-lg hover:shadow-orange-500/30 transition transform active:scale-98 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2"
+                >
+                  {isCreating ? (
+                    <span>Generating Your Card...</span>
+                  ) : (
+                    <>
+                      <Send size={15} />
+                      <span>Create & Get My Share Link</span>
+                    </>
+                  )}
+                </button>
+
+                <p className="text-[11px] text-center text-stone-400">
+                  100% Free • No Sign-Up or App Required • Works on every mobile phone
+                </p>
+              </form>
+
+              {/* Link to Full Studio */}
+              <div className="pt-3 border-t border-white/10 text-center">
+                <p className="text-xs text-stone-400">
+                  Want advanced multi-layer canvas editing with custom photos and fonts?{' '}
+                  <Link to="/create" className="text-amber-400 hover:underline font-semibold inline-flex items-center gap-1">
+                    <span>Open Full Card Studio</span>
+                    <ArrowRight size={12} />
+                  </Link>
+                </p>
+              </div>
+
             </div>
-          )}
+          </div>
 
         </section>
 
 
-        {/* SECTION 2: "MAKE YOUR OWN HALLOWEEN WISH" (Straightforward, In-Page Creation for Anyone Receiving It) */}
-        <section id="make-your-own" className="relative">
-          <div className="relative rounded-3xl bg-gradient-to-br from-[#1b172b] via-[#141221] to-[#0d0a14] border-2 border-orange-500/40 p-6 sm:p-10 shadow-2xl space-y-6">
-            
-            <div className="text-center space-y-2 max-w-xl mx-auto">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-300 text-xs font-semibold">
-                <Sparkles size={12} className="text-orange-400" />
-                <span>Instant Free Card Creator</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white tracking-tight">
-                {isHalloween ? 'Make Your Own Halloween Wish' : 'Make Your Own Wish'}
-              </h2>
-              
-              <p className="text-xs sm:text-sm text-stone-300 font-light leading-relaxed">
-                Enjoyed this greeting? Simply enter your name and choose your favorite theme below to generate your own personalized wish card to send to friends and family!
-              </p>
+        {/* ========================================================================= */}
+        {/* HIGH VALUE SECTION 1: 100+ HALLOWEEN WISHES LIBRARY (CLICK TO INSERT)     */}
+        {/* ========================================================================= */}
+        <section className="relative rounded-3xl bg-stone-900/70 border border-white/10 p-6 sm:p-10 lg:p-12 shadow-2xl space-y-8">
+          <div className="max-w-3xl space-y-2 text-left">
+            <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-orange-400 font-bold">
+              <Feather size={14} />
+              <span>Editorial Wishes & Greeting Cards Repository</span>
             </div>
+            <h2 className="text-2xl sm:text-4xl font-serif font-bold text-white tracking-tight">
+              Curated Halloween Wishes & Spooky Card Messages
+            </h2>
+            <p className="text-sm text-stone-300 font-light leading-relaxed">
+              Browse our handcrafted collection of Halloween greetings. Tap <strong>"Use This Message"</strong> on any wish below to automatically populate the card generator above!
+            </p>
+          </div>
 
-            {/* Quick Streamlined Generator Form */}
-            <form onSubmit={handleGenerateWish} className="max-w-xl mx-auto space-y-5">
-              
-              {/* Sender Name */}
-              <div className="space-y-1.5 text-left">
-                <label className="text-xs font-semibold text-stone-200 block">
-                  Your Name (Sender)
-                </label>
-                <div className="relative">
-                  <input
-                    type="text"
-                    required
-                    value={senderName}
-                    onChange={(e) => setSenderName(e.target.value)}
-                    placeholder="e.g. Alex, Maya, The Miller Family..."
-                    maxLength={40}
-                    className="w-full px-4 py-3 rounded-2xl bg-stone-900/95 border border-white/20 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-400/40 transition"
-                  />
-                  {senderName && (
-                    <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-orange-400 font-bold">
-                      ✓ Ready
+          {/* Category Tabs */}
+          <div className="flex flex-wrap items-center gap-2 border-b border-white/10 pb-4">
+            {EDITORIAL_MESSAGE_CATEGORIES.map((cat) => (
+              <button
+                key={cat.id}
+                onClick={() => setActiveMessageTab(cat.id)}
+                className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-2 ${
+                  activeMessageTab === cat.id
+                    ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-stone-950 shadow-md'
+                    : 'bg-white/5 hover:bg-white/10 text-stone-300 border border-white/10'
+                }`}
+              >
+                <span>{cat.title}</span>
+              </button>
+            ))}
+          </div>
+
+          {/* Active Category Cards */}
+          {EDITORIAL_MESSAGE_CATEGORIES.filter(c => c.id === activeMessageTab).map((cat) => (
+            <div key={cat.id} className="space-y-4">
+              <p className="text-xs text-stone-400 italic">
+                {cat.desc}
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {cat.messages.map((msg, idx) => (
+                  <div
+                    key={idx}
+                    className="p-5 rounded-2xl bg-stone-950/80 border border-white/10 hover:border-orange-500/40 transition group flex flex-col justify-between space-y-4"
+                  >
+                    <p className="text-xs sm:text-sm text-stone-200 leading-relaxed font-serif italic">
+                      "{msg}"
+                    </p>
+                    <div className="flex items-center justify-between pt-2 border-t border-white/5">
+                      <span className="text-[10px] uppercase font-mono text-stone-400">
+                        Greeting #{idx + 1}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => handleApplyMessage(msg)}
+                        className="px-3 py-1.5 rounded-lg bg-orange-500/20 hover:bg-orange-500 text-orange-300 hover:text-stone-950 text-xs font-bold transition cursor-pointer flex items-center gap-1.5"
+                      >
+                        <Sparkles size={12} />
+                        <span>Use This Message</span>
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </section>
+
+
+        {/* ========================================================================= */}
+        {/* HIGH VALUE SECTION 2: THE 4 HALLOWEEN VISUAL THEMES & SOUNDSCAPES GUIDE    */}
+        {/* ========================================================================= */}
+        <section className="space-y-6">
+          <div className="text-center space-y-2 max-w-2xl mx-auto">
+            <span className="text-xs uppercase font-mono tracking-widest text-amber-400 font-bold">
+              Aesthetic Direction & Sound Design
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white">
+              The 4 Distinct Halloween Visual Themes
+            </h2>
+            <p className="text-xs sm:text-sm text-stone-300 font-light">
+              Each theme features bespoke color harmonies, vector silhouettes, and procedural synthesizer chords engineered for autumn ambiance.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+            {(Object.keys(HALLOWEEN_STYLES_CONFIG) as HalloweenStyle[]).map((key) => {
+              const theme = HALLOWEEN_STYLES_CONFIG[key];
+              return (
+                <div
+                  key={key}
+                  className={`p-6 rounded-3xl bg-gradient-to-b ${theme.cardBg} border ${theme.borderColor} shadow-xl flex flex-col justify-between space-y-5`}
+                >
+                  <div className="space-y-3">
+                    <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center border border-white/15">
+                      {key === 'haunted_midnight' && <FullMoonSilhouetteSvg size={32} />}
+                      {key === 'witch_magic' && <WitchHatSvg size={30} />}
+                      {key === 'ghostly_fog' && <FloatingGhostSvg size={30} />}
+                      {key === 'pumpkin_patch' && <JackOLanternSvg size={30} glow={true} />}
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-serif font-bold text-white">{theme.label}</h3>
+                      <span className={`text-[11px] font-mono font-bold ${theme.accentText}`}>{theme.badge}</span>
+                    </div>
+                    <p className="text-xs text-stone-300 leading-relaxed font-light">
+                      {theme.desc}
+                    </p>
+                    <p className="text-[11px] text-stone-400 leading-relaxed italic border-t border-white/10 pt-2">
+                      {theme.lore}
+                    </p>
+                  </div>
+
+                  <div className="space-y-3 pt-2">
+                    <div className="flex items-center gap-1.5">
+                      {theme.palette.map((color, i) => (
+                        <div
+                          key={i}
+                          title={color}
+                          className="w-6 h-6 rounded-full border border-white/20 shadow-xs"
+                          style={{ backgroundColor: color }}
+                        />
+                      ))}
+                      <span className="text-[10px] text-stone-400 font-mono ml-2">Harmonic Palette</span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedHalloweenStyle(key);
+                        if (generatorRef.current) {
+                          generatorRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                      }}
+                      className="w-full py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition cursor-pointer text-center"
+                    >
+                      Apply {theme.label} Theme
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+
+        {/* ========================================================================= */}
+        {/* HIGH VALUE SECTION 3: DIGITAL E-CARDS VS PAPER COMPARISON MATRIX          */}
+        {/* ========================================================================= */}
+        <section className="rounded-3xl bg-stone-900/60 border border-white/10 p-6 sm:p-10 shadow-2xl space-y-6">
+          <div className="text-left space-y-2 max-w-2xl">
+            <span className="text-xs uppercase font-mono tracking-widest text-emerald-400 font-bold">
+              Eco-Friendly & Instant Delivery
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white">
+              Digital Halloween Cards vs. Paper Greeting Cards
+            </h2>
+            <p className="text-xs sm:text-sm text-stone-300 font-light">
+              Why millions of people are transitioning to interactive digital wish cards for autumn celebrations.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr className="border-b border-white/15 text-stone-300 uppercase tracking-wider font-mono">
+                  <th className="py-3 px-4 font-bold">Feature / Metric</th>
+                  <th className="py-3 px-4 font-bold text-amber-300">PreciousWishes Digital Card</th>
+                  <th className="py-3 px-4 font-bold text-stone-400">Traditional Store-Bought Paper</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/5 text-stone-300">
+                <tr>
+                  <td className="py-3.5 px-4 font-semibold text-white">Delivery Speed</td>
+                  <td className="py-3.5 px-4 text-emerald-400 font-bold">Instant (Under 1 Second via Link)</td>
+                  <td className="py-3.5 px-4 text-stone-400">3 to 7 business days mail transit</td>
+                </tr>
+                <tr>
+                  <td className="py-3.5 px-4 font-semibold text-white">Environmental Footprint</td>
+                  <td className="py-3.5 px-4 text-emerald-400 font-bold">Zero paper waste • 100% Carbon-neutral</td>
+                  <td className="py-3.5 px-4 text-stone-400">Deforestation • ~140g CO2 per paper envelope</td>
+                </tr>
+                <tr>
+                  <td className="py-3.5 px-4 font-semibold text-white">Acoustic & Audio Experience</td>
+                  <td className="py-3.5 px-4 text-amber-300 font-bold">Live synthesized gothic bell chimes</td>
+                  <td className="py-3.5 px-4 text-stone-400">Completely silent</td>
+                </tr>
+                <tr>
+                  <td className="py-3.5 px-4 font-semibold text-white">Recipient Interactivity</td>
+                  <td className="py-3.5 px-4 text-amber-300 font-bold">Unfolds wax seal & can make own card in 1-click</td>
+                  <td className="py-3.5 px-4 text-stone-400">Static paper fold; quickly discarded</td>
+                </tr>
+                <tr>
+                  <td className="py-3.5 px-4 font-semibold text-white">Cost per Card</td>
+                  <td className="py-3.5 px-4 text-emerald-400 font-bold">100% Free Forever</td>
+                  <td className="py-3.5 px-4 text-stone-400">$5.00 – $8.50 + international postage</td>
+                </tr>
+                <tr>
+                  <td className="py-3.5 px-4 font-semibold text-white">Global Reach</td>
+                  <td className="py-3.5 px-4 text-cyan-300 font-bold">Delivered worldwide via WhatsApp / SMS</td>
+                  <td className="py-3.5 px-4 text-stone-400">Limited to domestic mail; high risk of lost cards</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+
+        {/* ========================================================================= */}
+        {/* HIGH VALUE SECTION 4: FOLKLORE & HISTORY EDITORIAL ARTICLE                */}
+        {/* ========================================================================= */}
+        <section className="rounded-3xl bg-gradient-to-br from-[#120a17] via-[#0d0712] to-[#07030a] border border-orange-500/20 p-6 sm:p-10 lg:p-12 shadow-2xl space-y-6">
+          <div className="space-y-2 text-left max-w-3xl">
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-orange-400 font-bold">
+              <BookOpen size={14} />
+              <span>Autumn Folklore & Cultural Heritage</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white tracking-tight">
+              The History of Halloween Greetings: From Celtic Samhain to 3D E-Cards
+            </h2>
+            <div className="text-xs text-stone-400">
+              Published by the PreciousWishes Editorial Desk • 8 min read • Updated for 2026
+            </div>
+          </div>
+
+          <div className="space-y-4 text-xs sm:text-sm text-stone-300 leading-relaxed font-light text-left">
+            <p>
+              Halloween\'s greeting traditions trace their roots back over two millennia to the ancient Celtic festival of <em>Samhain</em> (pronounced <em>sow-in</em>). Marking the end of the harvest and the onset of winter\'s dark half, the Celts believed the veil between the physical realm and the spirit world grew gossamer-thin on the night of October 31st. Communities gathered around roaring bonfires, disguised themselves in animal pelts to evade wandering spirits, and carved menacing faces into hollowed-out rutabagas and turnips—the direct ancestors of today\'s illuminated pumpkin jack-o\'-lanterns.
+            </p>
+            <p>
+              By the late Victorian era (1890–1910), the tradition underwent a charming artistic renaissance. Families began mailing embossed postcard greetings decorated with black cats, mischievous witches flying over silver crescents, and poetic rhymes wishing good fortune for the winter hearth. Sending a Halloween greeting became a cherished act of connection, second only to Christmas in seasonal correspondence.
+            </p>
+            <p>
+              In 2026, the tradition has evolved into the interactive digital realm. Rather than sending flat static images or buying disposable paper, modern digital e-cards bring physical tactile skeuomorphism—virtual wax seals, smooth envelope unboxing, fluttering vector bats, and soothing ambient minor-key synthesized soundscapes—straight to your smartphone or desktop.
+            </p>
+          </div>
+        </section>
+
+
+        {/* ========================================================================= */}
+        {/* HIGH VALUE SECTION 5: INTERACTIVE FAQ ACCORDION                           */}
+        {/* ========================================================================= */}
+        <section className="rounded-3xl bg-stone-900/60 border border-white/10 p-6 sm:p-10 shadow-2xl space-y-6 text-left">
+          <div className="space-y-2 max-w-2xl">
+            <span className="text-xs uppercase font-mono tracking-widest text-amber-400 font-bold">
+              Frequently Asked Questions
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white">
+              Everything You Need to Know About Halloween E-Cards
+            </h2>
+            <p className="text-xs sm:text-sm text-stone-300 font-light">
+              Clear, transparent answers on sending, sharing, privacy, and audio customization.
+            </p>
+          </div>
+
+          <div className="space-y-3 pt-2">
+            {HALLOWEEN_FAQS.map((faq, idx) => {
+              const isOpen = openFaqIndex === idx;
+              return (
+                <div
+                  key={idx}
+                  className="rounded-2xl border border-white/10 bg-stone-950/60 overflow-hidden transition"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                    className="w-full p-4 sm:p-5 flex items-center justify-between gap-4 text-left cursor-pointer hover:bg-white/5 transition"
+                  >
+                    <span className="text-xs sm:text-sm font-semibold text-white">
+                      {faq.q}
                     </span>
+                    <span className="text-amber-400 shrink-0">
+                      {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                    </span>
+                  </button>
+
+                  {isOpen && (
+                    <div className="px-4 pb-5 sm:px-5 text-xs text-stone-300 leading-relaxed font-light border-t border-white/5 pt-3">
+                      {faq.a}
+                    </div>
                   )}
                 </div>
-              </div>
-
-              {/* Theme Selector for Halloween */}
-              {isHalloween ? (
-                <div className="space-y-2 text-left">
-                  <label className="text-xs font-semibold text-stone-200 block">
-                    Choose Your Halloween Theme
-                  </label>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {(Object.keys(HALLOWEEN_STYLES_CONFIG) as HalloweenStyle[]).map((styleKey) => {
-                      const cfg = HALLOWEEN_STYLES_CONFIG[styleKey];
-                      const isSelected = selectedHalloweenStyle === styleKey;
-                      return (
-                        <button
-                          key={styleKey}
-                          type="button"
-                          onClick={() => setSelectedHalloweenStyle(styleKey)}
-                          className={`p-3 rounded-2xl border text-left transition cursor-pointer flex items-start gap-3 ${
-                            isSelected
-                              ? 'border-orange-400 bg-orange-500/20 text-white shadow-md shadow-orange-500/20'
-                              : 'border-white/10 bg-white/5 text-stone-300 hover:bg-white/10'
-                          }`}
-                        >
-                          <div className="mt-0.5 shrink-0">
-                            {styleKey === 'haunted_midnight' && <FullMoonSilhouetteSvg size={30} />}
-                            {styleKey === 'witch_magic' && <WitchHatSvg size={28} />}
-                            {styleKey === 'ghostly_fog' && <FloatingGhostSvg size={28} />}
-                            {styleKey === 'pumpkin_patch' && <JackOLanternSvg size={28} glow={false} />}
-                          </div>
-                          <div className="min-w-0">
-                            <div className="text-xs font-bold text-white flex items-center gap-1.5">
-                              <span>{cfg.label}</span>
-                              {isSelected && <span className="text-[10px] text-orange-300 font-normal">● Active</span>}
-                            </div>
-                            <div className="text-[11px] text-stone-400 leading-tight mt-0.5">{cfg.desc}</div>
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              ) : (
-                /* Standard Occasion Selector for Christmas/Holidays */
-                <div className="space-y-1.5 text-left">
-                  <label className="text-xs font-semibold text-stone-300 block">
-                    Select Theme
-                  </label>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                    {[
-                      { id: 'halloween', label: 'Halloween', desc: 'Spooky Wishes' },
-                      { id: 'christmas', label: 'Christmas', desc: 'Merry Christmas' },
-                      { id: 'newyear', label: 'New Year', desc: 'Happy 2026' },
-                      { id: 'holiday', label: 'Winter Joy', desc: 'Warm Holidays' },
-                    ].map((t) => (
-                      <button
-                        key={t.id}
-                        type="button"
-                        onClick={() => setSelectedTheme(t.id as any)}
-                        className={`p-2.5 rounded-xl border text-left transition cursor-pointer ${
-                          selectedTheme === t.id
-                            ? 'border-amber-400 bg-amber-400/20 text-white font-bold'
-                            : 'border-white/10 bg-white/5 text-stone-400 hover:bg-white/10'
-                        }`}
-                      >
-                        <div className="text-xs">{t.label}</div>
-                        <div className="text-[10px] text-stone-400 font-light truncate">{t.desc}</div>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Quick Message Suggestions */}
-              {isHalloween && (
-                <div className="space-y-1.5 text-left">
-                  <label className="text-xs font-semibold text-stone-200 block">
-                    Pick a Wish Message (or write your own)
-                  </label>
-                  <div className="flex flex-col gap-1.5">
-                    {HALLOWEEN_QUICK_MESSAGES.map((msg, idx) => (
-                      <button
-                        key={idx}
-                        type="button"
-                        onClick={() => setCustomWishMessage(msg)}
-                        className={`text-left text-xs p-2 rounded-xl border transition cursor-pointer ${
-                          customWishMessage === msg
-                            ? 'bg-orange-500/20 border-orange-400 text-white font-medium'
-                            : 'bg-stone-900/60 border-white/10 text-stone-300 hover:bg-white/5'
-                        }`}
-                      >
-                        "{msg}"
-                      </button>
-                    ))}
-                  </div>
-                  <textarea
-                    rows={2}
-                    value={customWishMessage}
-                    onChange={(e) => setCustomWishMessage(e.target.value)}
-                    placeholder="Custom greeting message (optional)..."
-                    className="w-full px-4 py-2 mt-2 rounded-xl bg-stone-900/90 border border-white/15 text-xs text-white placeholder-stone-500 focus:outline-none focus:border-orange-400"
-                  />
-                </div>
-              )}
-
-              {/* Submit CTA Button */}
-              <button
-                type="submit"
-                disabled={isCreating || !senderName.trim()}
-                className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-orange-500 via-amber-400 to-orange-600 hover:from-orange-400 hover:to-orange-500 text-stone-950 font-black text-xs uppercase tracking-wider shadow-lg hover:shadow-orange-500/30 transition transform active:scale-98 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2"
-              >
-                {isCreating ? (
-                  <span>Generating Your Card...</span>
-                ) : (
-                  <>
-                    <Send size={15} />
-                    <span>Create & Get My Share Link</span>
-                  </>
-                )}
-              </button>
-
-              <p className="text-[11px] text-center text-stone-400">
-                100% Free • No Sign-Up or App Required • Opens instantly on any phone or browser
-              </p>
-            </form>
-
-            {/* Non-intrusive alternative link for users who explicitly want the full design studio */}
-            <div className="pt-4 border-t border-white/10 text-center">
-              <p className="text-xs text-stone-400">
-                Looking for multi-layer canvas editing with custom photos and fonts?{' '}
-                <Link to="/create" className="text-amber-400 hover:underline font-semibold inline-flex items-center gap-1">
-                  <span>Open Full Card Studio on Web</span>
-                  <ArrowRight size={12} />
-                </Link>
-              </p>
-            </div>
-
+              );
+            })}
           </div>
         </section>
 

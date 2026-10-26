@@ -107,7 +107,7 @@ export default function Home() {
     <div className="space-y-16 py-12 font-sans select-none overflow-x-hidden bg-paper-texture">
       
       {/* HERO SECTION WITH 3D STARRY NIGHT BACKGROUND */}
-      <section className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center animate-fadeIn my-4">
+      <section className="relative w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 text-center animate-fadeIn my-4">
         
         <div className="relative rounded-3xl overflow-hidden border border-amber-500/20 shadow-2xl p-8 sm:p-12 space-y-8 bg-stone-950">
           {/* Three.js 3D Cosmic Background Layer */}
@@ -170,7 +170,7 @@ export default function Home() {
 
       {/* DEDICATED SECTION: INTERACTIVE HALLOWEEN GREETING CARDS & WISHES */}
       {isHalloweenEnabled && (
-        <section id="interactive-halloween" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section id="interactive-halloween" className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
           <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#2a0e2e] via-[#1c082b] to-[#0d0417] border border-orange-500/40 shadow-2xl p-6 sm:p-10 text-white">
             <div className="absolute top-0 right-0 w-80 h-80 bg-orange-600/15 rounded-full blur-3xl pointer-events-none" />
             <div className="absolute bottom-0 left-0 w-80 h-80 bg-purple-600/15 rounded-full blur-3xl pointer-events-none" />
@@ -247,7 +247,7 @@ export default function Home() {
 
       {/* DEDICATED SECTION: INTERACTIVE CHRISTMAS & HOLIDAY WISH SENDER */}
       {isWishCardEnabled && (
-        <section id="interactive-wish" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section id="interactive-wish" className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
           <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#2a0e17] via-[#1a1424] to-[#0c1824] border border-amber-500/30 shadow-2xl p-6 sm:p-10 text-white">
             <div className="absolute top-0 right-0 w-80 h-80 bg-red-600/10 rounded-full blur-3xl pointer-events-none" />
             <div className="absolute bottom-0 left-0 w-80 h-80 bg-emerald-600/10 rounded-full blur-3xl pointer-events-none" />
@@ -325,7 +325,7 @@ export default function Home() {
       )}
 
       {/* QUICK BUILD & SEARCH TEMPLATES SECTION */}
-      <section id="quick-build" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 pt-2">
+      <section id="quick-build" className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 space-y-6 pt-2">
         
         <div className="border border-stone-200/80 bg-white/90 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
           
@@ -410,7 +410,7 @@ export default function Home() {
           </div>
 
           {/* Templates Grid with Interactive 3D Card Physics & Scroll Fade */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 pt-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 pt-2">
             {displayedTemplates.map((template, index) => (
               <ScrollFade key={template.id} delayMs={(index % 3) * 80}>
                 <Interactive3DTiltCard className="h-full">
@@ -508,7 +508,7 @@ export default function Home() {
 
       {/* OCCASIONS GRID */}
       <section className="bg-white border-y border-stone-200/60 py-12">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 space-y-8">
           <div className="text-center space-y-1">
             <h2 className="text-2xl sm:text-3xl font-serif text-stone-900">
               Cards for Every Occasion
@@ -539,7 +539,7 @@ export default function Home() {
       </section>
 
       {/* DELIVERING SENTIMENT: SIMPLE, CALM */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <section className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 space-y-8">
         <div className="text-center space-y-1">
           <h2 className="text-2xl sm:text-3xl font-serif text-stone-900">
             Thoughtful digital delivery made simple
@@ -598,7 +598,7 @@ export default function Home() {
       </section>
 
       {/* SEO KEYWORD FEATURE SECTION FOR SEARCH ENGINE INDEXING */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+      <section className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 pt-4">
         <div className="border border-stone-200/60 bg-stone-50/80 rounded-3xl p-8 space-y-6">
           <div className="text-center space-y-2 max-w-2xl mx-auto">
             <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-amber-800 bg-amber-100/80 px-3 py-1 rounded-full border border-amber-200">
@@ -638,7 +638,7 @@ export default function Home() {
       </section>
 
       {/* HISTORICAL & CREATIVE GUIDES SECTION */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <section className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 space-y-8">
         <div className="bg-white border border-stone-200 rounded-3xl p-8 sm:p-10 space-y-8 shadow-xs">
           <div className="space-y-3 border-b border-stone-100 pb-6">
             <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-stone-500 bg-stone-100 px-3 py-1 rounded-full border border-stone-200">
@@ -677,7 +677,7 @@ export default function Home() {
       </section>
 
       {/* ABOUT US SECTION */}
-      <section id="about" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-8 scroll-mt-24">
+      <section id="about" className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 pt-8 space-y-8 scroll-mt-24">
         <div className="bg-white border border-stone-200 rounded-3xl p-8 sm:p-10 space-y-10 shadow-xs">
           <div className="text-center space-y-3 max-w-2xl mx-auto">
             <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-stone-500 bg-stone-100 px-3 py-1 rounded-full border border-stone-200">
@@ -726,7 +726,7 @@ export default function Home() {
       </section>
 
       {/* CONTACT & FEEDBACK SECTION */}
-      <section id="contact" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-8 scroll-mt-24">
+      <section id="contact" className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 pt-8 space-y-8 scroll-mt-24">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Direct Email Contact Card */}
           <div className="bg-white border border-stone-200 rounded-3xl p-8 sm:p-10 space-y-6 shadow-xs flex flex-col justify-between">
@@ -819,7 +819,7 @@ export default function Home() {
       </section>
 
       {/* FREQUENTLY ASKED QUESTIONS SECTION */}
-      <section id="faq" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-8 scroll-mt-24">
+      <section id="faq" className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 pt-8 space-y-8 scroll-mt-24">
         <div className="bg-white border border-stone-200 rounded-3xl p-8 sm:p-10 space-y-8 shadow-xs">
           <div className="text-center space-y-3 max-w-xl mx-auto">
             <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-stone-500 bg-stone-100 px-3 py-1 rounded-full border border-stone-200">
