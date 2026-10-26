@@ -725,8 +725,8 @@ const ROUTE_SEO: Record<string, { title: string; description: string }> = {
     description: "Send beautiful National Girlfriend's Day digital e-cards today! Free Canva-inspired layouts, Studio Ghibli anime sunset watercolor art, Y2K retro pop, cottagecore, and romantic music."
   },
   "/halloween-card": {
-    title: "Free Halloween E-Cards & Spooky Wish Cards | PreciousWishes",
-    description: "Create and send free Halloween e-cards online with spooky 3D folding envelopes, fluttering bats, glowing jack-o'-lanterns, gothic audio chimes, and instant link sharing."
+    title: "Free Halloween Cards, Greetings & Spooky E-Cards 2026 | PreciousWishes",
+    description: "Send free animated Halloween cards, spooky greetings, and personalized wishes online. Choose themes, enter your name, and share instantly via WhatsApp or SMS with no app needed."
   },
   "/christmas-card": {
     title: "Free Christmas & Holiday E-Cards | PreciousWishes",
@@ -866,6 +866,7 @@ function getPreRenderedBodyHtml(cleanPath: string): string {
       <a href="/" style="font-size: 20px; font-weight: bold; color: #1c1917; text-decoration: none;">PreciousWishes</a>
       <nav style="display: flex; gap: 16px; font-size: 13px;">
         <a href="/templates" style="color: #44403c; text-decoration: none;">Templates</a>
+        <a href="/halloween-card" style="color: #ea580c; font-weight: bold; text-decoration: none;">Halloween</a>
         <a href="/templates/girlfriend" style="color: #e11d48; font-weight: bold; text-decoration: none;">Girlfriend's Day</a>
         <a href="/templates/birthday" style="color: #44403c; text-decoration: none;">Birthday</a>
         <a href="/templates/wedding" style="color: #44403c; text-decoration: none;">Wedding</a>
@@ -888,6 +889,7 @@ function getPreRenderedBodyHtml(cleanPath: string): string {
         <div>
           <h4 style="color: #1c1917; font-size: 13px; font-weight: bold; margin-bottom: 8px;">Quick Links</h4>
           <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
+            <li><a href="/halloween-card" style="color: #ea580c; font-weight: bold;">Halloween Greeting Cards</a></li>
             <li><a href="/templates/girlfriend" style="color: #57534e;">National Girlfriend's Day Cards</a></li>
             <li><a href="/templates/birthday" style="color: #57534e;">Birthday Wishes E-Cards</a></li>
             <li><a href="/templates/wedding" style="color: #57534e;">Wedding & Anniversary Cards</a></li>
@@ -1001,45 +1003,55 @@ function getPreRenderedBodyHtml(cleanPath: string): string {
       <script type="application/ld+json">${JSON.stringify(halloweenBreadcrumbLd)}</script>
       <main style="max-width: 900px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
         <div style="text-align: center; margin-bottom: 24px;">
-          <span style="display: inline-block; background: #fff7ed; color: #ea580c; border: 1px solid #ffedd5; font-size: 12px; font-weight: bold; padding: 6px 14px; border-radius: 99px; text-transform: uppercase; letter-spacing: 0.05em;">🎃 Special Seasonal Event</span>
+          <span style="display: inline-block; background: #fff7ed; color: #ea580c; border: 1px solid #ffedd5; font-size: 11px; font-weight: bold; padding: 6px 16px; border-radius: 99px; text-transform: uppercase; letter-spacing: 0.08em;">Free Halloween Cards & Greetings Online 2026</span>
         </div>
         <h1 style="font-size: 38px; font-weight: 300; font-family: serif; text-align: center; margin-bottom: 16px; color: #1c1917;">
-          Free Halloween E-Cards & Spooky 3D Wish Cards
+          Free Halloween Cards, Greetings & Spooky E-Cards
         </h1>
         <p style="font-size: 16px; color: #57534e; text-align: center; max-width: 720px; margin: 0 auto 36px;">
-          Send an atmospheric Halloween digital greeting with animated floating bats, glowing jack-o'-lanterns, gothic audio melodies, and an interactive 3D envelope unboxing experience.
+          Send personalized animated Halloween greeting cards and spooky wishes in seconds. Choose from Haunted Midnight, Witch's Potion, Phantom Fog, and Pumpkin Patch themes with atmospheric gothic soundscapes, fluttering bats, glowing jack-o'-lanterns, and an interactive 3D unboxing envelope.
         </p>
 
         <section style="background: #18181b; color: #fafafa; border-radius: 20px; padding: 32px; margin-bottom: 36px; border: 1px solid #27272a;">
-          <h2 style="font-size: 22px; font-weight: bold; margin-bottom: 12px; color: #fb923c; font-family: serif;">Interactive Halloween Features</h2>
+          <h2 style="font-size: 22px; font-weight: bold; margin-bottom: 12px; color: #fb923c; font-family: serif;">Interactive Halloween Card Features</h2>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 20px;">
             <div style="background: #27272a; padding: 16px; border-radius: 12px;">
-              <h3 style="font-size: 15px; color: #f97316; margin-bottom: 6px;">🦇 Floating Spooky Particles</h3>
-              <p style="font-size: 13px; color: #a1a1aa;">Animated fluttering bats, drifting ghosts, and glowing embers fill the screen.</p>
+              <h3 style="font-size: 15px; color: #f97316; margin-bottom: 6px;">4 Atmospheric Themes</h3>
+              <p style="font-size: 13px; color: #a1a1aa;">Choose between Haunted Midnight, Witch's Potion, Phantom Fog, and Cozy Pumpkin Patch.</p>
             </div>
             <div style="background: #27272a; padding: 16px; border-radius: 12px;">
-              <h3 style="font-size: 15px; color: #c084fc; margin-bottom: 6px;">🕯️ Gothic Sound Chimes</h3>
-              <p style="font-size: 13px; color: #a1a1aa;">Atmospheric minor-key chimes play gently upon opening the virtual envelope.</p>
+              <h3 style="font-size: 15px; color: #c084fc; margin-bottom: 6px;">Gothic Synthesizer Chimes</h3>
+              <p style="font-size: 13px; color: #a1a1aa;">Atmospheric minor-key chimes play gently upon opening the virtual sealed envelope.</p>
             </div>
             <div style="background: #27272a; padding: 16px; border-radius: 12px;">
-              <h3 style="font-size: 15px; color: #34d399; margin-bottom: 6px;">🍬 Instant WhatsApp Sharing</h3>
+              <h3 style="font-size: 15px; color: #34d399; margin-bottom: 6px;">Instant WhatsApp Sharing</h3>
               <p style="font-size: 13px; color: #a1a1aa;">Generates clean, short links that recipients can open on mobile with zero app installs.</p>
+            </div>
+            <div style="background: #27272a; padding: 16px; border-radius: 12px;">
+              <h3 style="font-size: 15px; color: #38bdf8; margin-bottom: 6px;">Make Your Own Instantly</h3>
+              <p style="font-size: 13px; color: #a1a1aa;">Anyone who receives a wish card can type their name and create their own without complex tools.</p>
             </div>
           </div>
         </section>
 
         <section style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px; margin-bottom: 36px;">
           <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 16px;">Frequently Asked Questions</h2>
-          ${halloweenFaqs.map(f => `
-            <div style="margin-bottom: 16px;">
-              <h3 style="font-size: 15px; font-weight: bold; color: #1c1917; margin-bottom: 4px;">${f.q}</h3>
-              <p style="font-size: 14px; color: #57534e; margin: 0;">${f.a}</p>
-            </div>
-          `).join('')}
+          <div style="margin-bottom: 16px;">
+            <h3 style="font-size: 15px; font-weight: bold; color: #1c1917; margin-bottom: 4px;">How do I create and send a Halloween wish card?</h3>
+            <p style="font-size: 14px; color: #57534e; margin: 0;">Enter your name, pick an eerie theme (like Haunted Midnight or Witch's Potion), and click 'Create & Get My Share Link'. You will receive an instant link to share via WhatsApp, SMS, or social media.</p>
+          </div>
+          <div style="margin-bottom: 16px;">
+            <h3 style="font-size: 15px; font-weight: bold; color: #1c1917; margin-bottom: 4px;">Are Halloween cards on PreciousWishes completely free?</h3>
+            <p style="font-size: 14px; color: #57534e; margin: 0;">Yes, 100% free with unlimited card generation, interactive animations, and zero app downloads or accounts required.</p>
+          </div>
+          <div style="margin-bottom: 16px;">
+            <h3 style="font-size: 15px; font-weight: bold; color: #1c1917; margin-bottom: 4px;">Can the person who receives my card create one too?</h3>
+            <p style="font-size: 14px; color: #57534e; margin: 0;">Yes! Right below the card, any recipient can enter their name and send their own card to friends and family in seconds without needing to open the full design studio.</p>
+          </div>
         </section>
 
         <div style="text-align: center; margin-bottom: 40px;">
-          <a href="/create?template=halloween_spooky_haunted_eve" style="display: inline-block; background: #ea580c; color: #fff; padding: 14px 28px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 16px;">Create a Spooky Halloween Card Now →</a>
+          <a href="/halloween-card" style="display: inline-block; background: #ea580c; color: #fff; padding: 14px 28px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 16px;">Create a Spooky Halloween Card Now →</a>
         </div>
       </main>
       ${footerHtml}

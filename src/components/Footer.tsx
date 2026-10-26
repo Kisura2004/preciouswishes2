@@ -21,7 +21,7 @@ export default function Footer() {
   ];
 
   const linksGroup2 = [
-    ...(isHalloweenEnabled ? [{ label: '🎃 Halloween E-Card', path: '/halloween-card' }] : []),
+    ...(isHalloweenEnabled ? [{ label: 'Halloween Greeting Cards', path: '/halloween-card' }] : []),
     ...(isWishCardEnabled ? [{ label: '🎄 Holiday Wish Card', path: '/wish' }] : []),
     { label: 'Privacy Policy', path: '/privacy-policy' },
     { label: 'Terms of Service', path: '/terms-of-service' },

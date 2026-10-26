@@ -16,7 +16,7 @@ export default function Navbar() {
   const navItems = [
     { label: 'Home', path: '/' },
     { label: 'Create Card', path: '/create' },
-    ...(isHalloweenEnabled ? [{ label: '🎃 Halloween', path: '/halloween-card' }] : []),
+    ...(isHalloweenEnabled ? [{ label: 'Halloween', path: '/halloween-card', isHalloween: true }] : []),
     ...(isWishCardEnabled ? [{ label: '🎄 Holiday Card', path: '/wish' }] : []),
     { label: 'Templates', path: '/templates' },
     { label: 'Gallery', path: '/gallery' },
@@ -50,20 +50,38 @@ export default function Navbar() {
         </Link>
 
         {/* DESKTOP NAV */}
-        <nav className="hidden md:flex items-center gap-1 bg-stone-200/50 p-1 rounded-full border border-stone-200/60">
-          {navItems.map((item) => (
-            <Link
-              key={item.path}
-              to={item.path}
-              className={`rounded-full px-4 py-1.5 text-xs font-medium tracking-wide transition-all duration-150 cursor-pointer ${
-                isActive(item.path)
-                  ? 'bg-stone-900 text-stone-50 shadow-xs font-semibold'
-                  : 'text-stone-600 hover:text-stone-900 hover:bg-stone-200/60'
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
+        <nav className="hidden md:flex items-center gap-1.5 bg-stone-200/50 p-1 rounded-full border border-stone-200/60">
+          {navItems.map((item) => {
+            if (item.isHalloween) {
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={`rounded-full px-4 py-1.5 text-xs font-bold tracking-wide transition-all duration-200 cursor-pointer shadow-sm ${
+                    isActive(item.path)
+                      ? 'bg-gradient-to-r from-orange-600 via-amber-500 to-purple-600 text-white ring-2 ring-orange-400 shadow-orange-500/40 scale-105'
+                      : 'bg-gradient-to-r from-orange-500 via-amber-500 to-purple-600 text-white hover:brightness-115 hover:shadow-orange-500/30 hover:scale-105 border border-orange-300/40'
+                  }`}
+                >
+                  <span className="tracking-wide uppercase text-[11px] font-black">{item.label}</span>
+                </Link>
+              );
+            }
+
+            return (
+              <Link
+                key={item.path}
+                to={item.path}
+                className={`rounded-full px-4 py-1.5 text-xs font-medium tracking-wide transition-all duration-150 cursor-pointer ${
+                  isActive(item.path)
+                    ? 'bg-stone-900 text-stone-50 shadow-xs font-semibold'
+                    : 'text-stone-600 hover:text-stone-900 hover:bg-stone-200/60'
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* CTA BUTTONS */}
@@ -90,20 +108,35 @@ export default function Navbar() {
       {/* MOBILE DRAWER */}
       {isOpen && (
         <div className="md:hidden border-t border-stone-200 bg-stone-50 px-4 py-4 space-y-2 animate-fadeIn shadow-lg">
-          {navItems.map((item) => (
-            <Link
-              key={item.path}
-              to={item.path}
-              onClick={() => setIsOpen(false)}
-              className={`block rounded-xl px-4 py-2.5 text-xs font-medium tracking-wide transition ${
-                isActive(item.path)
-                  ? 'bg-stone-900 text-white font-bold'
-                  : 'text-stone-600 hover:bg-stone-200/50 hover:text-stone-900'
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {navItems.map((item) => {
+            if (item.isHalloween) {
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  onClick={() => setIsOpen(false)}
+                  className="block rounded-xl px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white bg-gradient-to-r from-orange-500 via-amber-500 to-purple-600 shadow-md text-center"
+                >
+                  {item.label}
+                </Link>
+              );
+            }
+
+            return (
+              <Link
+                key={item.path}
+                to={item.path}
+                onClick={() => setIsOpen(false)}
+                className={`block rounded-xl px-4 py-2.5 text-xs font-medium tracking-wide transition ${
+                  isActive(item.path)
+                    ? 'bg-stone-900 text-white font-bold'
+                    : 'text-stone-600 hover:bg-stone-200/50 hover:text-stone-900'
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
           <div className="pt-2 border-t border-stone-200">
             <Link
               to="/create"

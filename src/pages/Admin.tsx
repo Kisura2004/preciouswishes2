@@ -1602,17 +1602,17 @@ export default function Admin() {
                 </div>
               </div>
 
-              {/* SWITCH: INTERACTIVE HALLOWEEN WISH CARD */}
+              {/* SWITCH: INTERACTIVE HALLOWEEN GREETING CARDS */}
               <div className="p-5 rounded-2xl bg-orange-50/50 border border-orange-200/80 flex flex-col md:flex-row md:items-center justify-between gap-4 transition hover:bg-orange-50/80">
                 <div className="space-y-1.5 max-w-2xl">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-sm font-bold text-stone-900">
-                      🎃 Interactive Halloween Special Event Card
+                      Interactive Halloween Greeting Cards & Wishes
                     </span>
                     {siteConfig.features?.halloweenWishCardEnabled !== false ? (
                       <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                        <span>Enabled & Active for October</span>
+                        <span>Enabled & Active</span>
                       </span>
                     ) : (
                       <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-rose-100 text-rose-800 border border-rose-300 flex items-center gap-1">
@@ -1622,7 +1622,7 @@ export default function Admin() {
                     )}
                   </div>
                   <p className="text-xs text-stone-600 leading-relaxed">
-                    Controls visibility of the Halloween special event card (at <code>/halloween-card</code> or <code>/wish?theme=halloween</code>) with floating bats, pumpkin glow, and gothic soundscapes. When switched on, the Halloween seasonal button and banner appear on the homepage and navbar.
+                    Controls visibility of Halloween greeting cards (at <code>/halloween-card</code> or <code>/wish?theme=halloween</code>) with multi-theme selection, floating vector animations, and gothic soundscapes. When switched on, the Halloween button and navigation links appear across the site.
                   </p>
                   <div className="flex items-center gap-3 pt-1 text-[11px] text-stone-500">
                     <a
@@ -1647,7 +1647,7 @@ export default function Admin() {
                       setFeatureToggleLoading(true);
                       try {
                         await updateFeatures({ halloweenWishCardEnabled: next });
-                        setFeatureToggleMsg(`Halloween Special Card is now ${next ? 'TURNED ON' : 'TURNED OFF'}`);
+                        setFeatureToggleMsg(`Halloween Greeting Cards feature is now ${next ? 'TURNED ON' : 'TURNED OFF'}`);
                         setTimeout(() => setFeatureToggleMsg(''), 4000);
                       } finally {
                         setFeatureToggleLoading(false);
@@ -1660,7 +1660,7 @@ export default function Admin() {
                     }`}
                     role="switch"
                     aria-checked={siteConfig.features?.halloweenWishCardEnabled !== false}
-                    title="Toggle Halloween Special Card On / Off"
+                    title="Toggle Halloween Greeting Cards On / Off"
                   >
                     <span
                       aria-hidden="true"
@@ -1812,17 +1812,17 @@ export default function Admin() {
                 </div>
               </div>
 
-              {/* SWITCH: INTERACTIVE HALLOWEEN WISH CARD */}
+              {/* SWITCH: INTERACTIVE HALLOWEEN GREETING CARDS */}
               <div className="p-6 rounded-2xl bg-orange-50 border border-orange-200 flex flex-col md:flex-row md:items-center justify-between gap-5">
                 <div className="space-y-2 max-w-2xl">
                   <div className="flex items-center gap-2.5 flex-wrap">
                     <span className="text-base font-bold text-stone-900">
-                      🎃 Interactive Halloween Special Event Card
+                      Interactive Halloween Greeting Cards & Wishes
                     </span>
                     {siteConfig.features?.halloweenWishCardEnabled !== false ? (
                       <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                        <span>Enabled & Active for October</span>
+                        <span>Enabled & Active</span>
                       </span>
                     ) : (
                       <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-rose-100 text-rose-800 border border-rose-300 flex items-center gap-1">
@@ -1857,7 +1857,7 @@ export default function Admin() {
                       setFeatureToggleLoading(true);
                       try {
                         await updateFeatures({ halloweenWishCardEnabled: next });
-                        setFeatureToggleMsg(`Halloween Special Card is now ${next ? 'TURNED ON' : 'TURNED OFF'}`);
+                        setFeatureToggleMsg(`Halloween Greeting Cards feature is now ${next ? 'TURNED ON' : 'TURNED OFF'}`);
                         setTimeout(() => setFeatureToggleMsg(''), 4000);
                       } finally {
                         setFeatureToggleLoading(false);
