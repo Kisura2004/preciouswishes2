@@ -212,6 +212,36 @@ export default function Create() {
     }
   }, [selectedElementId]);
 
+  // Support pre-populating design from Wishes Library query params
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const customMsg = params.get('msg');
+    const customTitle = params.get('title');
+    const customOcc = params.get('occ');
+
+    if (customMsg || customTitle || customOcc) {
+      setDesignState((prev) => {
+        const nextElements = [...(prev.elements || [])];
+        const msgIdx = nextElements.findIndex((el) => el.id === 'init_msg' || el.text?.toLowerCase().includes('wishing'));
+        const titleIdx = nextElements.findIndex((el) => el.id === 'init_title' || el.bold);
+
+        if (customMsg && msgIdx !== -1) {
+          nextElements[msgIdx] = { ...nextElements[msgIdx], text: customMsg };
+        }
+        if (customTitle && titleIdx !== -1) {
+          nextElements[titleIdx] = { ...nextElements[titleIdx], text: customTitle.toUpperCase() };
+        }
+
+        return {
+          ...prev,
+          occasion: (customOcc as any) || prev.occasion,
+          elements: nextElements
+        };
+      });
+    }
+  }, []);
+
   // History State for Undo / Redo
   const [historyPast, setHistoryPast] = useState<CardDesign[]>([]);
   const [historyFuture, setHistoryFuture] = useState<CardDesign[]>([]);

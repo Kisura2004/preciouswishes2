@@ -23,7 +23,11 @@ import BlogPost from './pages/BlogPost';
 import Gallery from './pages/Gallery';
 import Admin from './pages/Admin';
 import WishCard from './pages/WishCard';
+import WishesLibrary from './pages/WishesLibrary';
+import EditorialPolicy from './pages/EditorialPolicy';
+import KeywordLanding from './pages/KeywordLanding';
 import NotFound from './pages/NotFound';
+import { usePageTracker } from './hooks/usePageTracker';
 
 // Core types & utilities
 import { CardDesign } from './types';
@@ -301,10 +305,16 @@ export default function App() {
     );
   }
 
+function PageTrackerRunner() {
+  usePageTracker();
+  return null;
+}
+
   // Standard Multi-Page Site Navigation Layout
   return (
     <SiteConfigProvider>
       <BrowserRouter>
+        <PageTrackerRunner />
         <div className="min-h-screen bg-[#faf9f6] flex flex-col font-sans text-stone-850">
           
           {/* RESPONSIVE HEADER NAVIGATION */}
@@ -324,6 +334,17 @@ export default function App() {
               <Route path="/christmas-card" element={<WishCard defaultTheme="christmas" />} />
               <Route path="/halloween-card" element={<WishCard defaultTheme="halloween" />} />
               <Route path="/halloween" element={<WishCard defaultTheme="halloween" />} />
+              
+              {/* TOP SEARCH INTENT LANDING PAGES (HIGH-VALUE KEYWORDS) */}
+              <Route path="/greeting-card-generator" element={<KeywordLanding pageType="greeting-card-generator" />} />
+              <Route path="/birthday-card-generator" element={<KeywordLanding pageType="birthday-card-generator" />} />
+              <Route path="/congratulations-card-generator" element={<KeywordLanding pageType="congratulations-card-generator" />} />
+              <Route path="/wish-generator" element={<KeywordLanding pageType="wish-generator" />} />
+
+              {/* CURATED WISHES & EDITORIAL HUBS */}
+              <Route path="/wishes" element={<WishesLibrary />} />
+              <Route path="/editorial-policy" element={<EditorialPolicy />} />
+
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact />} />

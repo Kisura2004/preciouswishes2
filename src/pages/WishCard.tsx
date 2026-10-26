@@ -14,7 +14,6 @@ import {
   MessageCircle, 
   ExternalLink,
   RotateCcw,
-  Sparkles,
   ChevronDown,
   ChevronUp,
   Clock,
@@ -526,9 +525,9 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
             🎄
           </div>
           <div className="flex items-center justify-center gap-3 pt-2 text-amber-300">
-            <Sparkles size={20} className="animate-spin" />
+            <Heart size={20} className="animate-pulse" />
             <Gift size={22} className="animate-bounce" />
-            <Sparkles size={20} className="animate-spin" />
+            <Heart size={20} className="animate-pulse" />
           </div>
         </div>
       );
@@ -939,8 +938,8 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
               
               <div className="space-y-1.5 text-left">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-300 text-xs font-semibold">
-                  <Sparkles size={12} className="text-orange-400" />
-                  <span>Instant 100% Free Creator</span>
+                  <Heart size={12} className="text-orange-400" />
+                  <span>Instant Wish Creator</span>
                 </div>
                 <h2 className="text-2xl font-serif font-bold text-white tracking-tight">
                   {isHalloween ? 'Make Your Own Halloween Wish' : 'Make Your Own Wish'}
@@ -1173,7 +1172,7 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
                         onClick={() => handleApplyMessage(msg)}
                         className="px-3 py-1.5 rounded-lg bg-orange-500/20 hover:bg-orange-500 text-orange-300 hover:text-stone-950 text-xs font-bold transition cursor-pointer flex items-center gap-1.5"
                       >
-                        <Sparkles size={12} />
+                        <Heart size={12} />
                         <span>Use This Message</span>
                       </button>
                     </div>

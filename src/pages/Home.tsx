@@ -82,24 +82,41 @@ export default function Home() {
 
   const displayedTemplates = filteredTemplates.slice(0, visibleCount);
 
-  // SEO Structured Schema
+  // SEO Structured Schema for Top Search Intent
   const homeSchema = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "PreciousWishes - Free E-Card Generator & Free Wish Sender",
-    "description": "Create and send free e-cards, free e-wishes, birthday wishes, and Mother's Day e-cards online with gentle ambient soundtrack music.",
+    "name": "PreciousWishes - Free Greeting Card Generator & Online Wish Maker",
+    "description": "Free greeting card generator and online wish maker. Create custom birthday card generator designs, congratulations cards, and e-cards with music and instant shareable links. No sign-up, no hidden fees, zero data stored.",
     "url": window.location.origin,
+    "applicationCategory": "GreetingCardGenerator",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "Greeting Card Generator",
+      "Birthday Card Generator with Music",
+      "Congratulations Card Generator",
+      "Free Online Wish Maker",
+      "Make Wishes Online",
+      "Instant Shareable Links",
+      "Zero Personal Data Stored",
+      "No Hidden Fees"
+    ],
     "potentialAction": {
       "@type": "CreateAction",
-      "name": "Create a Free E-Card",
+      "name": "Create a Free Greeting Card",
       "target": `${window.location.origin}/create`
     }
   };
 
   useDocumentMetadata({
-    title: "Free E-Card Generator & Wish Sender | Free E-Cards, Birthday Wishes & Mother's Day",
-    description: "The top free e-card generator and free wish sender. Send birthday wishes, Mother's Day cards, anniversaries, and holidays with custom music and instant short link sharing.",
-    keywords: "free E card generator, free wish sender, free e card, free e wish, birthday wishes, mothers day, free e-cards, ecard maker, birthday wishes e-card, free online e-card maker, send free e-card",
+    title: "Free Greeting Card Generator & Online Wish Maker | PreciousWishes",
+    description: "Free greeting card generator and online wish maker. Create custom birthday card generator designs, congratulations cards, and e-cards with music and instant shareable links. No sign-up, no hidden fees, zero data stored.",
+    keywords: "greeting card generator, birthday card generator, free wish card, congratulations card generator, free online wish maker, wish generator, make wishes online, free e-cards, free greeting card maker, send wishes online",
     structuredData: homeSchema
   });
 
@@ -124,15 +141,49 @@ export default function Home() {
             </div>
 
             <div className="space-y-4 max-w-3xl mx-auto pt-1">
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-serif text-white leading-[1.15] tracking-tight font-medium drop-shadow-md">
-                Create and send meaningful digital greeting cards with effortless elegance.
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-amber-300 text-xs font-bold uppercase tracking-wider shadow-sm">
+                <Heart size={13} className="text-amber-400" />
+                <span>Free Greeting Card Generator & Online Wish Maker</span>
+              </div>
+              
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif text-white leading-[1.15] tracking-tight font-medium drop-shadow-md">
+                Free Greeting Card Generator & Online Wish Maker
               </h1>
+              
               <p className="text-sm sm:text-base text-stone-300 font-light max-w-xl mx-auto leading-relaxed">
-                Choose a template or craft your own personalized card with gentle ambient music against a live 3D cosmic background.
+                Create and send custom birthday cards, congratulations greetings, and holiday e-cards with gentle ambient music against a live 3D cosmic background. Free with instant shareable links and zero personal data stored.
               </p>
             </div>
+
+            {/* HIGH-INTENT KEYWORD SHORTCUT PILLS */}
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-1 max-w-3xl mx-auto">
+              <Link
+                to="/birthday-card-generator"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold transition"
+              >
+                <span>🎂 Birthday Card Generator</span>
+              </Link>
+              <Link
+                to="/congratulations-card-generator"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold transition"
+              >
+                <span>🎉 Congratulations Card Generator</span>
+              </Link>
+              <Link
+                to="/wish-generator"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold transition"
+              >
+                <span>💌 Free Online Wish Maker</span>
+              </Link>
+              <Link
+                to="/greeting-card-generator"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold transition"
+              >
+                <span>💌 Greeting Card Generator</span>
+              </Link>
+            </div>
             
-            {/* Action Buttons */}
+            {/* Primary Action Buttons */}
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3 max-w-2xl mx-auto flex-wrap">
               {isHalloweenEnabled && (
                 <Link
@@ -275,7 +326,7 @@ export default function Home() {
                     <span className="text-emerald-400">✓</span> Recipients can click "Make Your Own"
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span className="text-emerald-400">✓</span> 100% Free & No Sign-up
+                    <span className="text-emerald-400">✓</span> Free & No Sign-up
                   </span>
                 </div>
 
@@ -504,38 +555,6 @@ export default function Home() {
 
         </div>
 
-      </section>
-
-      {/* OCCASIONS GRID */}
-      <section className="bg-white border-y border-stone-200/60 py-12">
-        <div className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 space-y-8">
-          <div className="text-center space-y-1">
-            <h2 className="text-2xl sm:text-3xl font-serif text-stone-900">
-              Cards for Every Occasion
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
-            {OCCASIONS_LIST.filter(o => o.id !== 'custom').map((occ, index) => (
-              <motion.button
-                key={occ.id}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-30px" }}
-                transition={{ duration: 0.35, delay: (index % 5) * 0.08 }}
-                onClick={() => navigate(`/create?occasion=${occ.id}`)}
-                className="border border-stone-200 rounded-2xl bg-stone-50/50 hover:bg-white p-4 text-left transition-all hover:border-amber-400 hover:shadow-xs group cursor-pointer"
-              >
-                <h3 className="text-xs font-bold text-stone-900 font-serif">
-                  {occ.label}
-                </h3>
-                <p className="text-[10px] text-stone-400 font-light mt-0.5 truncate">
-                  {occ.description}
-                </p>
-              </motion.button>
-            ))}
-          </div>
-        </div>
       </section>
 
       {/* DELIVERING SENTIMENT: SIMPLE, CALM */}

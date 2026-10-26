@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Heart, ShieldCheck } from 'lucide-react';
+import { Mail, Heart, ShieldCheck, BookOpen, ExternalLink } from 'lucide-react';
 import { useSiteConfig } from '../context/SiteConfigContext';
 import { CatHeartLogo } from './CatHeartLogo';
 
@@ -12,54 +12,74 @@ export default function Footer() {
   const isWishCardEnabled = siteConfig?.features?.interactiveWishCardEnabled !== false;
   const isHalloweenEnabled = siteConfig?.features?.halloweenWishCardEnabled !== false;
 
-  const linksGroup1 = [
-    { label: 'About Us', path: '/about' },
-    { label: 'Pricing & Plans', path: '/pricing' },
-    { label: 'Contact Support', path: '/contact' },
-    { label: 'Frequently Asked Questions', path: '/faq' },
-    { label: 'Curated E-Card Gallery', path: '/gallery' },
+  const toolsLinks = [
+    { label: 'Greeting Card Studio', path: '/create' },
+    { label: 'Wishes & Messages Library', path: '/wishes' },
+    { label: 'Greeting Card Generator', path: '/greeting-card-generator' },
+    { label: 'Birthday Card Generator', path: '/birthday-card-generator' },
+    { label: 'Congratulations Card Generator', path: '/congratulations-card-generator' },
+    { label: 'Free Online Wish Maker', path: '/wish-generator' },
+    { label: 'Card Templates Gallery', path: '/templates' },
   ];
 
-  const linksGroup2 = [
-    ...(isHalloweenEnabled ? [{ label: 'Halloween Greeting Cards', path: '/halloween-card' }] : []),
-    ...(isWishCardEnabled ? [{ label: '🎄 Holiday Wish Card', path: '/wish' }] : []),
-    { label: 'Privacy Policy', path: '/privacy-policy' },
-    { label: 'Terms of Service', path: '/terms-of-service' },
-    { label: 'Greeting Card Blog', path: '/blog' },
-    { label: 'All Occasions', path: '/templates' },
+  const editorialLinks = [
+    { label: 'Our Story & Design Craft', path: '/about' },
+    { label: 'Editorial & Quality Policy', path: '/editorial-policy' },
+    { label: 'Greeting Card Blog & Guides', path: '/blog' },
+    { label: '100% Free Platform Guarantee', path: '/pricing' },
+    { label: 'Frequently Asked Questions', path: '/faq' },
+    { label: 'Contact & Support Desk', path: '/contact' },
+  ];
+
+  const occasionLinks = [
+    ...(isHalloweenEnabled ? [{ label: '🎃 Halloween Greeting Cards', path: '/halloween-card' }] : []),
+    ...(isWishCardEnabled ? [{ label: '🎄 Holiday & Christmas Wishes', path: '/wish' }] : []),
+    { label: 'Birthday Cards & Wishes', path: '/templates/birthday' },
+    { label: 'Wedding & Anniversary Cards', path: '/templates/wedding' },
+    { label: 'Thank You Cards', path: '/templates/thankyou' },
+    { label: 'Get Well Soon Cards', path: '/templates/getwell' },
+    { label: 'Congratulations Cards', path: '/templates/congratulations' },
   ];
 
   return (
-    <footer className="border-t border-stone-200 bg-stone-50 py-12 sm:py-16 text-stone-600 font-sans">
+    <footer className="border-t border-stone-200 bg-stone-50 py-14 text-stone-600 font-sans">
       <div className="mx-auto w-full max-w-[1700px] px-4 sm:px-6 lg:px-10 xl:px-14">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
+        
+        {/* 4-COLUMN MAIN FOOTER DIRECTORY */}
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-5">
           
-          {/* Brand Col */}
-          <div className="space-y-4">
-            <Link to="/" className="flex items-center gap-2">
-              <CatHeartLogo size={32} />
-              <span className="text-base font-serif font-bold text-stone-900 block leading-tight">
+          {/* Brand & Publisher Mission */}
+          <div className="space-y-4 lg:col-span-2">
+            <Link to="/" className="flex items-center gap-2.5">
+              <CatHeartLogo size={36} />
+              <span className="text-xl font-serif font-bold text-stone-900 block leading-tight">
                 {siteName}
               </span>
             </Link>
-            <p className="text-xs text-stone-500 font-light leading-relaxed max-w-xs">
-              Digital greeting cards, custom ambient melodies, and beautiful folding experiences to send heartfelt thoughts instantly.
+            <p className="text-xs text-stone-600 font-light leading-relaxed max-w-sm">
+              PreciousWishes is an independent digital stationery publisher dedicated to authentic human connection. We provide free personalized greeting cards with 3D envelope physics, procedural audio synthesis, and zero server-side message storing.
             </p>
-            <div className="flex items-center gap-1.5 text-[10px] text-emerald-800 bg-emerald-50/80 border border-emerald-200/60 rounded-lg px-2.5 py-1.5 max-w-xs">
-              <ShieldCheck size={13} className="shrink-0 text-emerald-600" />
-              <span>Safe Browsing Verified: Zero software downloads or credential collection.</span>
+            <div className="space-y-2 pt-1">
+              <div className="flex items-center gap-1.5 text-[11px] text-emerald-800 bg-emerald-50 border border-emerald-200/80 rounded-xl px-3 py-2 max-w-sm">
+                <ShieldCheck size={14} className="shrink-0 text-emerald-600" />
+                <span>Zero Data Storage: Personal card messages remain strictly client-side.</span>
+              </div>
+              <div className="flex items-center gap-1.5 text-[11px] text-amber-800 bg-amber-50 border border-amber-200/80 rounded-xl px-3 py-2 max-w-sm">
+                <Heart size={14} className="shrink-0 text-amber-600" />
+                <span>Free Platform Guarantee: Supported by non-intrusive advertising.</span>
+              </div>
             </div>
           </div>
 
-          {/* Quick Links Column 1 */}
+          {/* Column 2: Free Card Generators */}
           <div className="space-y-3">
-            <h4 className="text-[10px] uppercase font-bold tracking-widest text-stone-950 font-mono">Company</h4>
-            <ul className="space-y-2.5">
-              {linksGroup1.map((link) => (
+            <h4 className="text-[10px] uppercase font-bold tracking-widest text-stone-950 font-mono">Card Tools</h4>
+            <ul className="space-y-2.5 text-xs">
+              {toolsLinks.map((link) => (
                 <li key={link.path}>
                   <Link
                     to={link.path}
-                    className="text-xs text-stone-500 hover:text-stone-950 transition-colors"
+                    className="text-stone-600 hover:text-stone-950 transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -68,15 +88,15 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Quick Links Column 2 */}
+          {/* Column 3: Occasions & Seasons */}
           <div className="space-y-3">
-            <h4 className="text-[10px] uppercase font-bold tracking-widest text-stone-950 font-mono">Resources</h4>
-            <ul className="space-y-2.5">
-              {linksGroup2.map((link) => (
+            <h4 className="text-[10px] uppercase font-bold tracking-widest text-stone-950 font-mono">Occasions</h4>
+            <ul className="space-y-2.5 text-xs">
+              {occasionLinks.map((link) => (
                 <li key={link.path}>
                   <Link
                     to={link.path}
-                    className="text-xs text-stone-500 hover:text-stone-950 transition-colors"
+                    className="text-stone-600 hover:text-stone-950 transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -85,39 +105,38 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Socials & Commitment */}
-          <div className="space-y-4">
-            <h4 className="text-[10px] uppercase font-bold tracking-widest text-stone-950 font-mono">Follow Us</h4>
-            <div className="flex gap-3 text-stone-500 text-xs">
-              {['Twitter', 'Instagram', 'Pinterest', 'Facebook'].map((soc) => (
-                <span
-                  key={soc}
-                  className="hover:text-stone-950 cursor-pointer border-b border-stone-200 hover:border-stone-950 transition pb-0.5 text-[11px]"
-                >
-                  {soc}
-                </span>
+          {/* Column 4: Editorial & Standards */}
+          <div className="space-y-3">
+            <h4 className="text-[10px] uppercase font-bold tracking-widest text-stone-950 font-mono">About &amp; Standards</h4>
+            <ul className="space-y-2.5 text-xs">
+              {editorialLinks.map((link) => (
+                <li key={link.path}>
+                  <Link
+                    to={link.path}
+                    className="text-stone-600 hover:text-stone-950 transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
               ))}
-            </div>
-            <div className="pt-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-stone-200 px-3.5 py-1 text-[10px] font-mono font-medium text-stone-700">
-                <span>Made with</span>
-                <Heart size={10} className="text-rose-500 fill-rose-500 animate-pulse" />
-                <span>for genuine human bonds</span>
-              </span>
-            </div>
+            </ul>
           </div>
 
         </div>
 
-        {/* Bottom copyright line */}
-        <div className="mt-12 pt-8 border-t border-stone-200/50 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-stone-400 font-light">
-          <p>© {currentYear} preciouswishes.com. All rights reserved.</p>
-          <div className="flex gap-6">
-            <Link to="/privacy-policy" className="hover:text-stone-700">Privacy Policy</Link>
-            <Link to="/terms-of-service" className="hover:text-stone-700">Terms of Service</Link>
-            <a href="/googlec2e2e0415fd16888.html" className="hover:text-stone-700" target="_blank">Google Site Verification</a>
+        {/* BOTTOM LEGAL & COMPLIANCE BAR */}
+        <div className="mt-12 pt-8 border-t border-stone-200 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-stone-500 font-light">
+          <p>© {currentYear} PreciousWishes Digital Publishing. All rights reserved.</p>
+          <div className="flex flex-wrap items-center gap-5 text-[11px]">
+            <Link to="/privacy-policy" className="hover:text-stone-900 underline">Privacy Policy &amp; Cookies</Link>
+            <Link to="/terms-of-service" className="hover:text-stone-900 underline">Terms of Service</Link>
+            <Link to="/editorial-policy" className="hover:text-stone-900 underline">Editorial Standards</Link>
+            <Link to="/pricing" className="hover:text-stone-900 underline">100% Free Model</Link>
+            <Link to="/contact" className="hover:text-stone-900 underline">Contact Support</Link>
+            <a href="/googlec2e2e0415fd16888.html" className="hover:text-stone-900" target="_blank" rel="noreferrer">Google Verification</a>
           </div>
         </div>
+
       </div>
     </footer>
   );

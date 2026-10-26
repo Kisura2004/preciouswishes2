@@ -19,10 +19,9 @@ export default function Navbar() {
     ...(isHalloweenEnabled ? [{ label: 'Halloween', path: '/halloween-card', isHalloween: true }] : []),
     ...(isWishCardEnabled ? [{ label: '🎄 Holiday Card', path: '/wish' }] : []),
     { label: 'Templates', path: '/templates' },
-    { label: 'Gallery', path: '/gallery' },
-    { label: 'Blog', path: '/blog' },
+    { label: 'Wishes Library', path: '/wishes' },
+    { label: 'Blog & Guides', path: '/blog' },
     { label: 'About', path: '/about' },
-    { label: 'FAQ', path: '/faq' },
   ];
 
   const isActive = (path: string) => {
