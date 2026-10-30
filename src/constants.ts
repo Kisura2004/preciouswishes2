@@ -738,6 +738,72 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       ]
     }
   },
+  {
+    id: 'halloween_midnight_pumpkin_cat',
+    title: 'Midnight Pumpkin & Shadow Cat',
+    occasion: 'halloween',
+    tag: 'Spooky & Cozy 🐈‍⬛',
+    keywords: ['halloween', 'black cat', 'pumpkin', 'jack-o-lantern', 'candle', 'autumn', 'spooky'],
+    description: 'Flickering warm candle glow, carved jack-o\'-lantern, and charming black cat under starry midnight skies',
+    design: {
+      occasion: 'halloween',
+      backgroundColor: '#1c0a02',
+      backgroundImage: 'https://images.unsplash.com/photo-1508361001413-7a9dca21d08a?auto=format&fit=crop&w=1200&q=80',
+      aspectRatio: 'portrait',
+      musicTrack: 'halloween',
+      elements: [
+        { id: 'hmp1', type: 'text', x: 50, y: 16, rotation: 0, zIndex: 1, text: 'HAPPY HALLOWEEN', fontFamily: 'font-cinzel', fontSize: 32, color: '#f97316', align: 'center', bold: true, textGlowColor: '#ea580c', textGlowRadius: 14 },
+        { id: 'hmp2', type: 'text', x: 50, y: 44, rotation: -1, zIndex: 2, text: 'Wicked Whispers & Candlelight 🕯️', fontFamily: 'font-dancing', fontSize: 24, color: '#fed7aa', align: 'center', bold: true },
+        { id: 'hmp3', type: 'text', x: 50, y: 76, rotation: 0, zIndex: 3, text: 'May your night be blessed with cozy autumn magic, sweet treats, and feline curiosity!', fontFamily: 'font-sans', fontSize: 14, color: '#ffedd5', align: 'center' },
+        { id: 'hmp4', type: 'sticker', x: 22, y: 30, rotation: -10, zIndex: 4, src: '🐈‍⬛' },
+        { id: 'hmp5', type: 'sticker', x: 78, y: 30, rotation: 10, zIndex: 5, src: '🎃' }
+      ]
+    }
+  },
+  {
+    id: 'autumn_harvest_cozy_blessings',
+    title: 'Warm Autumn Harvest & Thanksgiving Blessings',
+    occasion: 'thankyou',
+    tag: 'Thanksgiving & Autumn 🍂',
+    keywords: ['thanksgiving', 'autumn', 'harvest', 'gratitude', 'blessings', 'pumpkin spice', 'leaves', 'thank you'],
+    description: 'Golden autumnal leaves, rustic harvest textures, and warm grateful sentiments for loved ones',
+    design: {
+      occasion: 'thankyou',
+      backgroundColor: '#2e1807',
+      backgroundImage: 'https://images.unsplash.com/photo-1507371341162-763b5e419408?auto=format&fit=crop&w=1200&q=80',
+      aspectRatio: 'portrait',
+      musicTrack: 'acoustic',
+      elements: [
+        { id: 'ath1', type: 'text', x: 50, y: 18, rotation: 0, zIndex: 1, text: 'Grateful & Blessed', fontFamily: 'font-serif', fontSize: 36, color: '#fef3c7', align: 'center', bold: true },
+        { id: 'ath2', type: 'text', x: 50, y: 46, rotation: 0, zIndex: 2, text: 'Warm Autumn Harvest Wishes', fontFamily: 'font-dancing', fontSize: 26, color: '#fbbf24', align: 'center' },
+        { id: 'ath3', type: 'text', x: 50, y: 74, rotation: 0, zIndex: 3, text: 'Wishing you cozy evenings, laughter around the dinner table, and hearts full of gratitude this season.', fontFamily: 'font-sans', fontSize: 14, color: '#ffedd5', align: 'center' },
+        { id: 'ath4', type: 'sticker', x: 50, y: 32, rotation: 0, zIndex: 4, src: '🍂' },
+        { id: 'ath5', type: 'sticker', x: 80, y: 60, rotation: 12, zIndex: 5, src: '🌻' }
+      ]
+    }
+  },
+  {
+    id: 'cozy_coffee_warm_healing',
+    title: 'Steaming Coffee & Gentle Healing',
+    occasion: 'getwell',
+    tag: 'Cozy Rest & Get Well ☕',
+    keywords: ['get well', 'coffee', 'rest', 'healing', 'comfort', 'tea', 'warmth'],
+    description: 'Warm steaming ceramic mug, soft bookish textures, and gentle comfort for quiet healing days',
+    design: {
+      occasion: 'getwell',
+      backgroundColor: '#1f1610',
+      backgroundImage: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=1200&q=80',
+      aspectRatio: 'portrait',
+      musicTrack: 'meditation',
+      elements: [
+        { id: 'ccw1', type: 'text', x: 50, y: 18, rotation: 0, zIndex: 1, text: 'REST & HEAL GENTLY', fontFamily: 'font-serif', fontSize: 32, color: '#fef3c7', align: 'center', bold: true },
+        { id: 'ccw2', type: 'text', x: 50, y: 46, rotation: -1, zIndex: 2, text: 'Sending Warm Thoughts & Cozy Hugs ☕', fontFamily: 'font-caveat', fontSize: 26, color: '#fdba74', align: 'center', bold: true },
+        { id: 'ccw3', type: 'text', x: 50, y: 76, rotation: 0, zIndex: 3, text: 'Take all the quiet time you need to rest and recover. You are held closely in my heart and thoughts.', fontFamily: 'font-sans', fontSize: 14, color: '#f5f5f4', align: 'center' },
+        { id: 'ccw4', type: 'sticker', x: 50, y: 32, rotation: 0, zIndex: 4, src: '☕' },
+        { id: 'ccw5', type: 'sticker', x: 20, y: 62, rotation: -8, zIndex: 5, src: '🌸' }
+      ]
+    }
+  },
   // ==========================================
   // FEATURED AESTHETIC & HUMAN-CRAFTED TEMPLATES
   // ==========================================

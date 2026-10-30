@@ -253,3 +253,125 @@ export function FullMoonSilhouetteSvg({ size = 56, className = '' }: { size?: nu
     </svg>
   );
 }
+
+export function CuteBlackCatSvg({ size = 48, className = '' }: { size?: number; className?: string }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 64 64"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      style={{ filter: 'drop-shadow(0 0 10px rgba(249, 115, 22, 0.45))' }}
+    >
+      {/* Ears */}
+      <polygon points="16,8 24,24 12,22" fill="#18181b" />
+      <polygon points="48,8 52,22 40,24" fill="#18181b" />
+      <polygon points="18,12 23,22 15,21" fill="#f472b6" opacity="0.6" />
+      <polygon points="46,12 49,21 41,22" fill="#f472b6" opacity="0.6" />
+
+      {/* Head */}
+      <ellipse cx="32" cy="30" rx="18" ry="15" fill="#18181b" />
+
+      {/* Big Cute Glowing Amber Eyes */}
+      <ellipse cx="25" cy="28" rx="4.5" ry="5.5" fill="#f59e0b" />
+      <ellipse cx="39" cy="28" rx="4.5" ry="5.5" fill="#f59e0b" />
+      <ellipse cx="25" cy="28" rx="2" ry="4.5" fill="#09090b" />
+      <ellipse cx="39" cy="28" rx="2" ry="4.5" fill="#09090b" />
+      <circle cx="26" cy="26" r="1.5" fill="#ffffff" />
+      <circle cx="40" cy="26" r="1.5" fill="#ffffff" />
+
+      {/* Cute Nose and Whiskers */}
+      <polygon points="32,34 30.5,32 33.5,32" fill="#fda4af" />
+      <line x1="16" y1="33" x2="6" y2="31" stroke="#a1a1aa" strokeWidth="0.8" />
+      <line x1="16" y1="35" x2="7" y2="36" stroke="#a1a1aa" strokeWidth="0.8" />
+      <line x1="48" y1="33" x2="58" y2="31" stroke="#a1a1aa" strokeWidth="0.8" />
+      <line x1="48" y1="35" x2="57" y2="36" stroke="#a1a1aa" strokeWidth="0.8" />
+
+      {/* Body & Paws */}
+      <ellipse cx="32" cy="48" rx="14" ry="12" fill="#18181b" />
+      <ellipse cx="27" cy="56" rx="4" ry="3" fill="#27272a" />
+      <ellipse cx="37" cy="56" rx="4" ry="3" fill="#27272a" />
+    </svg>
+  );
+}
+
+export function SmilingSkeletonSvg({ size = 48, className = '' }: { size?: number; className?: string }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 64 64"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      style={{ filter: 'drop-shadow(0 0 10px rgba(254, 240, 138, 0.45))' }}
+    >
+      {/* Cranium */}
+      <ellipse cx="32" cy="24" rx="14" ry="13" fill="#f4f4f5" />
+      <rect x="25" y="32" width="14" height="8" rx="3" fill="#f4f4f5" />
+
+      {/* Large Dark Eye Sockets */}
+      <ellipse cx="27" cy="24" rx="3.5" ry="4" fill="#18181b" />
+      <ellipse cx="37" cy="24" rx="3.5" ry="4" fill="#18181b" />
+
+      {/* Inverted Heart Nose */}
+      <polygon points="32,29 30.5,32 33.5,32" fill="#18181b" />
+
+      {/* Smiling Teeth */}
+      <line x1="27" y1="36" x2="37" y2="36" stroke="#18181b" strokeWidth="1" />
+      <line x1="29" y1="33" x2="29" y2="38" stroke="#18181b" strokeWidth="1" />
+      <line x1="32" y1="33" x2="32" y2="38" stroke="#18181b" strokeWidth="1" />
+      <line x1="35" y1="33" x2="35" y2="38" stroke="#18181b" strokeWidth="1" />
+
+      {/* Spine & Ribs */}
+      <line x1="32" y1="41" x2="32" y2="56" stroke="#f4f4f5" strokeWidth="3" />
+      <path d="M24 45 Q 32 43 40 45" stroke="#f4f4f5" strokeWidth="2.2" fill="none" />
+      <path d="M25 49 Q 32 47 39 49" stroke="#f4f4f5" strokeWidth="2.2" fill="none" />
+      <path d="M26 53 Q 32 51 38 53" stroke="#f4f4f5" strokeWidth="2.2" fill="none" />
+    </svg>
+  );
+}
+
+export function GothicHauntedManorSvg({ size = 56, className = '' }: { size?: number; className?: string }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 64 64"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      style={{ filter: 'drop-shadow(0 0 12px rgba(168, 85, 247, 0.45))' }}
+    >
+      {/* Harvest Moon Backdrop */}
+      <circle cx="44" cy="20" r="14" fill="#fde047" opacity="0.85" />
+      
+      {/* Flying Bat near Moon */}
+      <path d="M46 14 C44 13 42 15 40 14 C42 16 44 16 46 14 Z" fill="#18181b" />
+
+      {/* Gothic Manor Base and Spires */}
+      <polygon points="12,58 52,58 50,38 14,38" fill="#18181b" />
+      
+      {/* Central Gothic Tower */}
+      <rect x="26" y="24" width="12" height="24" fill="#18181b" />
+      <polygon points="24,24 32,8 40,24" fill="#09090b" />
+      <line x1="32" y1="8" x2="32" y2="3" stroke="#18181b" strokeWidth="1.2" />
+
+      {/* Left Turret */}
+      <rect x="14" y="32" width="8" height="16" fill="#18181b" />
+      <polygon points="12,32 18,18 24,32" fill="#09090b" />
+
+      {/* Right Turret */}
+      <rect x="42" y="32" width="8" height="16" fill="#18181b" />
+      <polygon points="40,32 46,18 52,32" fill="#09090b" />
+
+      {/* Glowing Eerie Amber Windows */}
+      <path d="M30 28 A 2 2 0 0 1 34 28 L 34 32 L 30 32 Z" fill="#f59e0b" />
+      <path d="M16 36 A 1.5 1.5 0 0 1 19 36 L 19 40 L 16 40 Z" fill="#f59e0b" />
+      <path d="M45 36 A 1.5 1.5 0 0 1 48 36 L 48 40 L 45 40 Z" fill="#f59e0b" />
+      <path d="M29 46 A 3 3 0 0 1 35 46 L 35 58 L 29 58 Z" fill="#ea580c" />
+    </svg>
+  );
+}

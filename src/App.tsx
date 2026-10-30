@@ -34,6 +34,7 @@ import { CardDesign } from './types';
 import { deserializeCard } from './utils';
 import CardWorkspace from './components/CardWorkspace';
 import CardOpeningSimulation from './components/CardOpeningSimulation';
+import RecipientReturnCard from './components/RecipientReturnCard';
 import { db, doc, getDoc } from './lib/firebase';
 
 export default function App() {
@@ -245,6 +246,12 @@ export default function App() {
             <CardOpeningSimulation design={design} onUpdateDesign={setDesign} readOnly={true} />
           )}
 
+          {/* Quick Return Wish Generator for the Recipient */}
+          <RecipientReturnCard 
+            senderName={design.title || 'Your Friend'} 
+            defaultOccasion={design.occasion || 'general'} 
+          />
+
           {/* Direct CTA back to main app */}
           <div className="mt-8 text-center">
             <a
@@ -333,7 +340,22 @@ function PageTrackerRunner() {
               <Route path="/wish" element={<WishCard />} />
               <Route path="/christmas-card" element={<WishCard defaultTheme="christmas" />} />
               <Route path="/halloween-card" element={<WishCard defaultTheme="halloween" />} />
+              <Route path="/halloween-cards" element={<WishCard defaultTheme="halloween" />} />
               <Route path="/halloween" element={<WishCard defaultTheme="halloween" />} />
+
+              {/* DEDICATED CARD TYPE SEO ROUTES (GOOGLE INDEXED) */}
+              <Route path="/birthday-cards" element={<TemplateCategory />} />
+              <Route path="/wedding-cards" element={<TemplateCategory />} />
+              <Route path="/anniversary-cards" element={<TemplateCategory />} />
+              <Route path="/christmas-cards" element={<TemplateCategory />} />
+              <Route path="/thank-you-cards" element={<TemplateCategory />} />
+              <Route path="/get-well-cards" element={<TemplateCategory />} />
+              <Route path="/congratulations-cards" element={<TemplateCategory />} />
+              <Route path="/mothers-day-cards" element={<TemplateCategory />} />
+              <Route path="/mothersday" element={<TemplateCategory />} />
+              <Route path="/baby-cards" element={<TemplateCategory />} />
+              <Route path="/sympathy-cards" element={<TemplateCategory />} />
+              <Route path="/thanksgiving-cards" element={<TemplateCategory />} />
               
               {/* TOP SEARCH INTENT LANDING PAGES (HIGH-VALUE KEYWORDS) */}
               <Route path="/greeting-card-generator" element={<KeywordLanding pageType="greeting-card-generator" />} />

@@ -3,6 +3,8 @@ import path from "path";
 import dotenv from "dotenv";
 import { GoogleGenAI, Type } from "@google/genai";
 import { createServer as createViteServer } from "vite";
+import { generateSitemap, writeSitemapToFile } from "./src/utils/sitemapGenerator";
+import { generateRobotsTxt, writeRobotsToFile, CORE_KEYWORD_LANDING_PAGES } from "./src/utils/robotsGenerator";
 
 dotenv.config();
 
@@ -834,6 +836,98 @@ app.get("/api/share/:id", (req, res) => {
   return res.json({ design });
 });
 
+// DYNAMIC SITEMAP.XML ROUTE (Optimized search engine crawling & real-time route scanning)
+app.get("/sitemap.xml", (req, res) => {
+  const host = req.headers.host || "preciouswishes.com";
+  const protocol = req.headers["x-forwarded-proto"] || "https";
+  const baseUrl = host.includes("localhost") ? `http://${host}` : `${protocol}://${host}`;
+
+  try {
+    const result = generateSitemap({ baseUrl });
+    res.setHeader("Content-Type", "application/xml; charset=utf-8");
+    res.setHeader("Cache-Control", "public, max-age=3600, s-maxage=86400");
+    return res.status(200).send(result.xml);
+  } catch (err) {
+    console.error("[Sitemap Route] Generation error:", err);
+    const fallbackPath = path.join(process.cwd(), "public", "sitemap.xml");
+    if (fs.existsSync(fallbackPath)) {
+      res.setHeader("Content-Type", "application/xml; charset=utf-8");
+      return res.sendFile(fallbackPath);
+    }
+    return res.status(500).send("Error generating sitemap");
+  }
+});
+
+// AUTOMATED ROBOTS.TXT ROUTE (Directs Googlebot & crawlers to all keyword landing pages)
+app.get("/robots.txt", (req, res) => {
+  const host = req.headers.host || "preciouswishes.com";
+  const protocol = req.headers["x-forwarded-proto"] || "https";
+  const baseUrl = host.includes("localhost") ? `http://${host}` : `${protocol}://${host}`;
+
+  try {
+    const content = generateRobotsTxt({ baseUrl });
+    res.setHeader("Content-Type", "text/plain; charset=utf-8");
+    res.setHeader("Cache-Control", "public, max-age=3600, s-maxage=86400");
+    return res.status(200).send(content);
+  } catch (err) {
+    console.error("[Robots Route] Generation error:", err);
+    const fallbackPath = path.join(process.cwd(), "public", "robots.txt");
+    if (fs.existsSync(fallbackPath)) {
+      res.setHeader("Content-Type", "text/plain; charset=utf-8");
+      return res.sendFile(fallbackPath);
+    }
+    return res.status(500).send("User-agent: *\nAllow: /\nSitemap: https://preciouswishes.com/sitemap.xml\n");
+  }
+});
+
+// SITEMAP API: Retrieve current stats
+app.get("/api/sitemap/stats", (req, res) => {
+  try {
+    const result = generateSitemap({ baseUrl: "https://preciouswishes.com" });
+    const breakdown: Record<string, number> = {};
+    for (const r of result.routes) {
+      const cat = r.category || "other";
+      breakdown[cat] = (breakdown[cat] || 0) + 1;
+    }
+    return res.json({
+      urlCount: result.urlCount,
+      timestamp: result.timestamp,
+      breakdown,
+      sampleUrls: result.routes.slice(0, 8).map(r => ({ loc: r.loc, priority: r.priority, changefreq: r.changefreq })),
+      robotsConfig: {
+        keywordPagesCount: CORE_KEYWORD_LANDING_PAGES.length,
+        disallowedCount: 5,
+        sitemapUrl: "https://preciouswishes.com/sitemap.xml"
+      }
+    });
+  } catch (err: any) {
+    return res.status(500).json({ error: err.message || "Failed to retrieve sitemap stats" });
+  }
+});
+
+// SITEMAP & ROBOTS API: Trigger full re-scan & regeneration on disk
+app.post("/api/admin/generate-sitemap", verifyAdminToken, async (req, res) => {
+  try {
+    const startTime = Date.now();
+    const writeResult = await writeSitemapToFile();
+    const robotsResult = await writeRobotsToFile();
+    const stats = generateSitemap({ baseUrl: "https://preciouswishes.com" });
+    const durationMs = Date.now() - startTime;
+
+    return res.json({
+      success: true,
+      message: `sitemap.xml (${writeResult.urlCount} routes) and robots.txt (${robotsResult.allowedCount} keyword landing pages) regenerated successfully.`,
+      urlCount: writeResult.urlCount,
+      sitemapFilePath: writeResult.filePath,
+      robotsFilePath: robotsResult.filePath,
+      durationMs,
+      timestamp: stats.timestamp
+    });
+  } catch (err: any) {
+    return res.status(500).json({ error: err.message || "Failed to regenerate SEO crawling files" });
+  }
+});
+
 // Initialize Gemini API Client
 let ai: GoogleGenAI | null = null;
 const apiKey = process.env.GEMINI_API_KEY;
@@ -996,8 +1090,8 @@ app.use((req, res, next) => {
 // Route SEO Metadata Map
 const ROUTE_SEO: Record<string, { title: string; description: string }> = {
   "/": {
-    title: "Free Greeting Card Generator & Online Wish Maker | PreciousWishes",
-    description: "Free greeting card generator and online wish maker. Create custom birthday card generator designs, congratulations cards, and e-cards with music and instant shareable links. No sign-up, no hidden fees, zero data stored."
+    title: "Greeting Card Generator & Wish Maker | PreciousWishes",
+    description: "Create custom birthday cards, congratulations wishes, and greeting cards with 3D folding animations, music, and instant shareable links on PreciousWishes."
   },
   "/greeting-card-generator": {
     title: "Free Greeting Card Generator: Custom E-Cards Online | PreciousWishes",
@@ -1158,6 +1252,86 @@ const ROUTE_SEO: Record<string, { title: string; description: string }> = {
   "/blog/digital-ecards-vs-traditional-paper-cards": {
     title: "Digital E-Cards vs. Traditional Paper Cards: Cost, Carbon Footprint & Practical Guide | PreciousWishes",
     description: "In-depth environmental, financial, and interactive comparison between modern digital greeting cards and store-bought paper cards."
+  },
+  "/halloween-cards": {
+    title: "Halloween Greeting Cards & Spooky Wishes Online | PreciousWishes",
+    description: "Send personalized animated Halloween greeting cards and spooky wishes with gothic audio chimes, glowing pumpkins, and 1-tap WhatsApp sharing."
+  },
+  "/birthday-cards": {
+    title: "Birthday Greeting Cards & Custom Wishes Online | PreciousWishes",
+    description: "Create beautiful personalized birthday greeting cards with music, custom messages, and interactive 3D envelope opening."
+  },
+  "/wedding-cards": {
+    title: "Wedding Congratulations Cards & Custom E-Cards | PreciousWishes",
+    description: "Celebrate the happy couple with elegant digital wedding greeting cards, ambient music, and heartfelt blessings."
+  },
+  "/anniversary-cards": {
+    title: "Anniversary Celebration Cards & Romantic Wishes | PreciousWishes",
+    description: "Send romantic digital anniversary cards with custom music, elegant typography, and interactive envelope animation."
+  },
+  "/christmas-cards": {
+    title: "Christmas & Holiday Greeting Cards Online | PreciousWishes",
+    description: "Spread festive cheer with digital Christmas e-cards, snowy animations, cozy soundscapes, and digital envelopes."
+  },
+  "/thank-you-cards": {
+    title: "Thank You & Gratitude E-Cards Online | PreciousWishes",
+    description: "Express sincere gratitude with custom digital thank you cards, elegant designs, and instant sharing links."
+  },
+  "/get-well-cards": {
+    title: "Get Well Soon & Comforting Wish Cards | PreciousWishes",
+    description: "Send warm, comforting get-well e-cards with soothing soundscapes and heartfelt encouragement."
+  },
+  "/congratulations-cards": {
+    title: "Congratulations E-Cards & Celebration Wishes | PreciousWishes",
+    description: "Celebrate milestones, promotions, and achievements with animated digital greeting cards."
+  },
+  "/mothers-day-cards": {
+    title: "Mother's Day Cards & Warm Gratitude Wishes | PreciousWishes",
+    description: "Honor Mom with loving Mother's Day cards, floral watercolor styles, and gentle acoustic chimes."
+  },
+  "/mothersday": {
+    title: "Mother's Day Cards & Warm Gratitude Wishes | PreciousWishes",
+    description: "Honor Mom with loving Mother's Day cards, floral watercolor styles, and gentle acoustic chimes."
+  },
+  "/baby-cards": {
+    title: "New Baby & Baby Shower Congratulations Cards | PreciousWishes",
+    description: "Welcome a precious newborn with sweet pastel and lullaby-themed digital greeting cards."
+  },
+  "/sympathy-cards": {
+    title: "Sympathy & Thinking of You Comfort Cards | PreciousWishes",
+    description: "Send sincere condolence and sympathy cards with serene nature artwork and calming ambient piano melodies."
+  },
+  "/thanksgiving-cards": {
+    title: "Thanksgiving & Autumn Gratitude Cards | PreciousWishes",
+    description: "Send warm Thanksgiving wishes, harvest blessings, and gratitude notes with cozy autumn hues and ambient music."
+  },
+  "/templates/halloween": {
+    title: "Halloween Greeting Cards & Spooky Wishes Online | PreciousWishes",
+    description: "Send personalized animated Halloween greeting cards and spooky wishes with gothic audio chimes, glowing pumpkins, and 1-tap WhatsApp sharing."
+  },
+  "/templates/mothersday": {
+    title: "Mother's Day Cards & Warm Gratitude Wishes | PreciousWishes",
+    description: "Honor Mom with loving Mother's Day cards, floral watercolor styles, and gentle acoustic chimes."
+  },
+  "/templates/baby": {
+    title: "New Baby & Baby Shower Congratulations Cards | PreciousWishes",
+    description: "Welcome a precious newborn with sweet pastel and lullaby-themed digital greeting cards."
+  },
+  "/templates/sympathy": {
+    title: "Sympathy & Thinking of You Comfort Cards | PreciousWishes",
+    description: "Send sincere condolence and sympathy cards with serene nature artwork and calming ambient piano melodies."
+  },
+  "/templates/thanksgiving": {
+    title: "Thanksgiving & Autumn Gratitude Cards | PreciousWishes",
+    description: "Send warm Thanksgiving wishes, harvest blessings, and gratitude notes with cozy autumn hues and ambient music."
+  },
+  "/blog/how-to-send-digital-greeting-card-instantly": {
+    title: "How to Create and Send a Custom Digital Greeting Card in 30 Seconds | PreciousWishes",
+    description: "Learn how to build, personalize, and send interactive digital wish cards directly over WhatsApp, SMS, or iMessage in under 30 seconds."
+  },
+  "/blog/autumn-thanksgiving-wishes-gratitude-guide": {
+    title: "Autumn & Thanksgiving Gratitude Wishes: 45 Heartfelt Messages | PreciousWishes",
+    description: "Express deep appreciation and seasonal warmth with our curated collection of Thanksgiving messages, autumn quotes, and family gratitude wishes."
   }
 };
 
@@ -1332,13 +1506,13 @@ function getPreRenderedBodyHtml(cleanPath: string): string {
   // 1b. HALLOWEEN CARD PAGE
   if (p === "/halloween-card" || p === "/halloween") {
     const halloweenFaqs = [
-      { q: "How do I create and send a Halloween wish card?", a: "Enter your recipient's name, choose one of our four seasonal themes (Haunted Midnight, Witch's Potion, Phantom Fog, or Pumpkin Harvest), select a spooky wish or write your own, and click 'Create & Get My Share Link'. You will receive an instant link to share via WhatsApp, iMessage, SMS, or social media." },
+      { q: "How do I create and send a Halloween wish card?", a: "Choose your card greeting format (Your Name as sender or addressed to a Recipient), enter your name, pick one of our 6 atmospheric themes (Midnight Pumpkin & Cat, Friendly Witch Ghost, Gothic Manor & Moon, Witch's Familiar, Autumn Skeleton Woods, or Cobweb Midnight Glow), and click 'Send Wish'. You will receive an instant private link to share via WhatsApp, iMessage, SMS, or social media." },
+      { q: "Can I choose between sending with my name or dedicating it to someone?", a: "Yes! Use the Card Greeting Format switch: Choose 'Your Name (Sender)' so cards say '[Your Name] wishes you a Happy Halloween!', or choose 'Recipient's Name' so cards say 'Wishing you a Happy Halloween, [Name]!' You can also optionally add both names." },
+      { q: "Can the person who receives my card create one too?", a: "Yes! Directly underneath the card presentation, any recipient can enter their name, select a theme, and immediately send their own card back to friends in seconds without installing any apps." },
       { q: "Are Halloween e-cards on PreciousWishes completely free?", a: "Yes, 100% free with unlimited card generation, interactive animations, and zero app downloads or account registrations required." },
       { q: "What music plays with the Halloween card?", a: "We feature an atmospheric procedural minor-key gothic chime soundscape synthesized via the Web Audio API that evokes cozy haunted autumn nights." },
-      { q: "Can the person who receives my card create one too?", a: "Yes! Directly underneath the card presentation, any recipient can enter their name, select a theme, and create their own card in seconds without needing to open the full design studio." },
       { q: "Can I send Halloween cards on WhatsApp and iMessage?", a: "Yes! We provide dedicated 1-tap WhatsApp sharing and 1-tap link copying formatted with OpenGraph preview cards so the recipient sees a rich, beautiful card invitation." },
       { q: "How long do generated Halloween card links stay active?", a: "Our links are permanently accessible. The card styling and message parameters are cleanly preserved so your friends can revisit and treasure their Halloween wish today, tomorrow, or years into the future." },
-      { q: "How do digital Halloween cards compare to paper greeting cards?", a: "Digital cards deliver instantly worldwide, produce zero paper waste, cost nothing ($0 vs $5-$8), include interactive virtual wax seals and ambient music, and let recipients create their own cards with one tap." },
       { q: "Are our personal names and greetings kept private?", a: "Yes. We do not sell your personal data or index private personal recipient names in search engines. The sharing parameters are encoded directly for the recipient without intrusive ad trackers." }
     ];
 
@@ -1368,37 +1542,45 @@ function getPreRenderedBodyHtml(cleanPath: string): string {
       <main style="max-width: 1400px; margin: 0 auto; padding: 40px 24px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
         
         <div style="text-align: center; margin-bottom: 24px;">
-          <span style="display: inline-block; background: #fff7ed; color: #ea580c; border: 1px solid #ffedd5; font-size: 11px; font-weight: bold; padding: 6px 18px; border-radius: 99px; text-transform: uppercase; letter-spacing: 0.08em;">Free Halloween Cards, Greetings & E-Cards Online 2026</span>
+          <span style="display: inline-block; background: #fff7ed; color: #ea580c; border: 1px solid #ffedd5; font-size: 11px; font-weight: bold; padding: 6px 18px; border-radius: 99px; text-transform: uppercase; letter-spacing: 0.08em;">Halloween Greetings & Digital Wishes 2026</span>
         </div>
         
         <h1 style="font-size: 42px; font-weight: 300; font-family: serif; text-align: center; margin-bottom: 16px; color: #1c1917; line-height: 1.2;">
-          Free Halloween Cards, Greetings & Spooky E-Cards
+          Send a Halloween Wish Card & Spooky Greetings
         </h1>
         
         <p style="font-size: 17px; color: #57534e; text-align: center; max-width: 800px; margin: 0 auto 40px;">
-          Send personalized animated Halloween greeting cards and spooky wishes in seconds. Choose from Haunted Midnight, Witch's Potion, Phantom Fog, and Pumpkin Harvest themes with atmospheric gothic soundscapes, fluttering bats, glowing jack-o'-lanterns, and an interactive 3D unboxing envelope.
+          Send personalized animated Halloween greeting cards and spooky wishes in seconds. Choose from 6 curated themes with atmospheric gothic soundscapes, black cats, fluttering bats, smiling skeletons, glowing jack-o'-lanterns, and an interactive 3D unboxing envelope.
         </p>
 
-        <!-- 4 THEMES SHOWCASE -->
+        <!-- 6 THEMES SHOWCASE -->
         <section style="background: #18181b; color: #fafafa; border-radius: 24px; padding: 36px; margin-bottom: 40px; border: 1px solid #27272a;">
-          <h2 style="font-size: 24px; font-weight: bold; margin-bottom: 8px; color: #fb923c; font-family: serif;">4 Atmospheric Halloween Visual Themes</h2>
-          <p style="font-size: 14px; color: #a1a1aa; margin-bottom: 24px;">Each theme features bespoke color harmonies, vector silhouettes, and procedural synthesizer chords engineered for autumn ambiance.</p>
+          <h2 style="font-size: 24px; font-weight: bold; margin-bottom: 8px; color: #fb923c; font-family: serif;">6 Curated Halloween Visual Themes</h2>
+          <p style="font-size: 14px; color: #a1a1aa; margin-bottom: 24px;">Each theme features bespoke color harmonies, vector illustrations, and procedural synthesizer chords engineered for autumn ambiance.</p>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
             <div style="background: #27272a; padding: 20px; border-radius: 16px; border: 1px solid #3f3f46;">
-              <h3 style="font-size: 17px; color: #f97316; margin-bottom: 6px;">1. Haunted Midnight</h3>
-              <p style="font-size: 13px; color: #a1a1aa; line-height: 1.6;">Obsidian skies, harvest full moon, carved glowing pumpkins, and fluttered bat silhouettes against gothic starlight.</p>
+              <h3 style="font-size: 17px; color: #f97316; margin-bottom: 6px;">1. Midnight Pumpkin & Cat</h3>
+              <p style="font-size: 13px; color: #a1a1aa; line-height: 1.6;">Warm candlelit jack-o'-lantern with a sweet black cat silhouette and cozy autumn harvest wishes.</p>
             </div>
             <div style="background: #27272a; padding: 20px; border-radius: 16px; border: 1px solid #3f3f46;">
-              <h3 style="font-size: 17px; color: #c084fc; margin-bottom: 6px;">2. Witch's Potion</h3>
-              <p style="font-size: 13px; color: #a1a1aa; line-height: 1.6;">Gothic violet, witch hats, intricate spiderwebs, and bubbling cauldrons for romantic spells and mystic greetings.</p>
+              <h3 style="font-size: 17px; color: #c084fc; margin-bottom: 6px;">2. Friendly Witch Ghost</h3>
+              <p style="font-size: 13px; color: #a1a1aa; line-height: 1.6;">Playful floating phantoms wearing witch hats with sweet candy banter for friends and coworkers.</p>
             </div>
             <div style="background: #27272a; padding: 20px; border-radius: 16px; border: 1px solid #3f3f46;">
-              <h3 style="font-size: 17px; color: #38bdf8; margin-bottom: 6px;">3. Phantom Fog</h3>
-              <p style="font-size: 13px; color: #a1a1aa; line-height: 1.6;">Moonlit cemetery mist, tranquil deep navy hues, and friendly floating phantoms that bring joyful treats.</p>
+              <h3 style="font-size: 17px; color: #a855f7; margin-bottom: 6px;">3. Gothic Manor & Moon</h3>
+              <p style="font-size: 13px; color: #a1a1aa; line-height: 1.6;">Harvest full moon illuminating a mysterious haunted manor with fluttered bats against midnight skies.</p>
             </div>
             <div style="background: #27272a; padding: 20px; border-radius: 16px; border: 1px solid #3f3f46;">
-              <h3 style="font-size: 17px; color: #f59e0b; margin-bottom: 6px;">4. Pumpkin Harvest</h3>
-              <p style="font-size: 13px; color: #a1a1aa; line-height: 1.6;">Warm autumn amber, cozy rustic glowing jack-o'-lanterns, woodsmoke scents, and harvest family smiles.</p>
+              <h3 style="font-size: 17px; color: #f472b6; margin-bottom: 6px;">4. Witch's Familiar</h3>
+              <p style="font-size: 13px; color: #a1a1aa; line-height: 1.6;">Spellbound black cat with violet velvet tones, ancient spellbook magic, and romantic spooky affection.</p>
+            </div>
+            <div style="background: #27272a; padding: 20px; border-radius: 16px; border: 1px solid #3f3f46;">
+              <h3 style="font-size: 17px; color: #f59e0b; margin-bottom: 6px;">5. Autumn Skeleton Woods</h3>
+              <p style="font-size: 13px; color: #a1a1aa; line-height: 1.6;">Cute smiling skeleton with pumpkins, fallen autumn leaves, and lighthearted humorous monster puns.</p>
+            </div>
+            <div style="background: #27272a; padding: 20px; border-radius: 16px; border: 1px solid #3f3f46;">
+              <h3 style="font-size: 17px; color: #ea580c; margin-bottom: 6px;">6. Cobweb Midnight Glow</h3>
+              <p style="font-size: 13px; color: #a1a1aa; line-height: 1.6;">Delicate gothic spiderwebs with a brightly glowing carved pumpkin centerpiece and starry night aura.</p>
             </div>
           </div>
         </section>
@@ -1406,7 +1588,7 @@ function getPreRenderedBodyHtml(cleanPath: string): string {
         <!-- CURATED WISHES & MESSAGES DIRECTORY -->
         <section style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 24px; padding: 36px; margin-bottom: 40px;">
           <h2 style="font-size: 24px; font-weight: bold; font-family: serif; color: #1c1917; margin-bottom: 12px;">Curated Halloween Card Wishes & Messages</h2>
-          <p style="font-size: 14px; color: #57534e; margin-bottom: 24px;">Explore our editorial repository of ready-to-use Halloween wishes, spooky greetings, and sweet rhymes:</p>
+          <p style="font-size: 14px; color: #57534e; margin-bottom: 24px;">Explore our curated collection of ready-to-use Halloween wishes, spooky greetings, and sweet rhymes:</p>
           
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
             <div style="background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 20px;">
@@ -1574,7 +1756,7 @@ function getPreRenderedBodyHtml(cleanPath: string): string {
       <main style="max-width: 1400px; margin: 0 auto; padding: 40px 24px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
         
         <div style="text-align: center; margin-bottom: 24px;">
-          <span style="display: inline-block; background: #fef3c7; color: #b45309; border: 1px solid #fde68a; font-size: 11px; font-weight: bold; padding: 6px 18px; border-radius: 99px; text-transform: uppercase; letter-spacing: 0.08em;">100% Free Forever • Instant Shareable Link • No Data Stored</span>
+          <span style="display: inline-block; background: #fef3c7; color: #b45309; border: 1px solid #fde68a; font-size: 11px; font-weight: bold; padding: 6px 18px; border-radius: 99px; text-transform: uppercase; letter-spacing: 0.08em;">Instant Shareable Link • 3D Envelope Physics • Zero Data Stored</span>
         </div>
         
         <h1 style="font-size: 42px; font-weight: 300; font-family: serif; text-align: center; margin-bottom: 16px; color: #1c1917; line-height: 1.2;">
@@ -1978,6 +2160,66 @@ function getPreRenderedBodyHtml(cleanPath: string): string {
     `;
   }
 
+  // HALLOWEEN CARD & WISH MAKER PAGE
+  if (p === "/halloween-card" || p === "/halloween-cards" || p === "/templates/halloween") {
+    return `
+      ${headerHtml}
+      <main style="max-width: 960px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
+        <h1 style="font-size: 36px; font-weight: 300; font-family: serif; text-align: center; margin-bottom: 12px; color: #ea580c;">
+          Interactive Halloween Cards & Spooky Wishes Maker
+        </h1>
+        <p style="font-size: 16px; color: #57534e; text-align: center; max-width: 760px; margin: 0 auto 32px;">
+          Send personalized digital Halloween greeting cards with glowing jack-o'-lanterns, 3D envelope unboxing, minor-key gothic chimes, and instant WhatsApp sharing. Put your name, choose from 6 atmospheric themes, and share with friends in seconds.
+        </p>
+
+        <section style="background: #fff7ed; border: 1px solid #fed7aa; border-radius: 16px; padding: 28px; margin-bottom: 32px;">
+          <h2 style="font-size: 22px; font-weight: bold; font-family: serif; color: #ea580c; margin-bottom: 12px;">6 Curated Halloween Themes & Styles</h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+            <div style="border: 1px solid #ffedd5; border-radius: 12px; padding: 16px; background: #fff;">
+              <h3 style="font-size: 16px; color: #c2410c; font-weight: bold; margin-bottom: 4px;">🎃 Midnight Pumpkin & Cat</h3>
+              <p style="font-size: 13px; color: #78716c;">Glowing jack-o'-lantern candlelight with a cute black cat and cozy autumn greetings.</p>
+            </div>
+            <div style="border: 1px solid #ffedd5; border-radius: 12px; padding: 16px; background: #fff;">
+              <h3 style="font-size: 16px; color: #9333ea; font-weight: bold; margin-bottom: 4px;">👻 Friendly Witch Ghost</h3>
+              <p style="font-size: 13px; color: #78716c;">Playful floating phantoms with witch hats and sweet candy wishes for friends.</p>
+            </div>
+            <div style="border: 1px solid #ffedd5; border-radius: 12px; padding: 16px; background: #fff;">
+              <h3 style="font-size: 16px; color: #7c3aed; font-weight: bold; margin-bottom: 4px;">🏰 Gothic Manor & Moon</h3>
+              <p style="font-size: 13px; color: #78716c;">Harvest full moon casting shadows across a gothic manor with fluttering bats.</p>
+            </div>
+            <div style="border: 1px solid #ffedd5; border-radius: 12px; padding: 16px; background: #fff;">
+              <h3 style="font-size: 16px; color: #db2777; font-weight: bold; margin-bottom: 4px;">🧙 Witch's Familiar</h3>
+              <p style="font-size: 13px; color: #78716c;">Spellbound black cat with a witch hat, bubbling potion magic, and starry night skies.</p>
+            </div>
+            <div style="border: 1px solid #ffedd5; border-radius: 12px; padding: 16px; background: #fff;">
+              <h3 style="font-size: 16px; color: #d97706; font-weight: bold; margin-bottom: 4px;">💀 Autumn Skeleton Woods</h3>
+              <p style="font-size: 13px; color: #78716c;">Smiling cute skeleton with pumpkins and lighthearted spooky puns for coworkers.</p>
+            </div>
+            <div style="border: 1px solid #ffedd5; border-radius: 12px; padding: 16px; background: #fff;">
+              <h3 style="font-size: 16px; color: #ea580c; font-weight: bold; margin-bottom: 4px;">🕸️ Cobweb Midnight Glow</h3>
+              <p style="font-size: 13px; color: #78716c;">Delicate gothic spiderwebs with a brightly glowing carved pumpkin center.</p>
+            </div>
+          </div>
+        </section>
+
+        <section style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px; margin-bottom: 32px;">
+          <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 12px;">Instant 1-Click Card Sending Features</h2>
+          <ul style="padding-left: 20px; line-height: 2; font-size: 14px;">
+            <li><strong>Flexible Greeting Mode Switch:</strong> Choose between Sender Mode ("Alex wishes you a Happy Halloween!") or Recipient Mode ("Wishing you a Happy Halloween, Sarah!").</li>
+            <li><strong>Instant WhatsApp & SMS Sharing:</strong> Generates permanent lightweight links that open smoothly on iPhone, Android, and tablets.</li>
+            <li><strong>Reciprocal Send-Back:</strong> Recipients can tap to immediately send their own card back with their own name in seconds.</li>
+            <li><strong>Zero Sign-Up Required:</strong> No app downloads, accounts, or payments needed.</li>
+          </ul>
+        </section>
+
+        <div style="text-align: center; margin-bottom: 40px;">
+          <a href="/halloween-card" style="display: inline-block; background: #ea580c; color: #fff; padding: 14px 28px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 16px;">Create Your Halloween Card Now →</a>
+        </div>
+      </main>
+      ${footerHtml}
+    `;
+  }
+
   // 4. TEMPLATE CATEGORY PAGES
   if (p === "/templates" || p.startsWith("/templates/")) {
     const cat = p.replace("/templates/", "").replace("/templates", "");
@@ -2304,8 +2546,16 @@ function renderHtmlWithSeo(reqPath: string, rawHtml: string, hostHeader?: string
     html = html.replace("</head>", `\n    <meta property="twitter:url" content="${canonicalUrl}" />\n  </head>`);
   }
 
-  const headInjection = `\n    ${faviconHtml}\n  </head>`;
-  html = html.replace("</head>", headInjection);
+  // Guarantee Organization Schema with high-resolution PNG logo for Google Search results
+  if (!html.includes('"@type": "Organization"') && !html.includes('"@type":"Organization"')) {
+    const orgSchema = `\n    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"PreciousWishes","url":"https://preciouswishes.com","logo":"https://preciouswishes.com/android-chrome-512x512.png","image":"https://preciouswishes.com/android-chrome-512x512.png"}</script>`;
+    html = html.replace("</head>", `${orgSchema}\n  </head>`);
+  }
+
+  // Inject favicons only if not already present in template
+  if (!html.includes('rel="icon"')) {
+    html = html.replace("</head>", `\n    ${faviconHtml}\n  </head>`);
+  }
 
   // PRE-RENDER HTML INTO <div id="root"> FOR ADSENSE CRAWLERS AND SEARCH ENGINES
   const preRenderedBody = getPreRenderedBodyHtml(cleanPath || "/");
@@ -2320,6 +2570,12 @@ function renderHtmlWithSeo(reqPath: string, rawHtml: string, hostHeader?: string
 
 // Vite integration & Startup Command
 async function run() {
+  // Proactively generate & sync sitemap.xml and robots.txt on startup
+  Promise.all([
+    writeSitemapToFile(),
+    writeRobotsToFile()
+  ]).catch((err) => console.warn("[Startup] Failed to write SEO files to disk:", err));
+
   if (process.env.NODE_ENV !== "production" && !process.env.VERCEL) {
     const vite = await createViteServer({
       server: { middlewareMode: true, allowedHosts: true },

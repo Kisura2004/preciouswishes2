@@ -143,15 +143,15 @@ export default function Home() {
             <div className="space-y-4 max-w-3xl mx-auto pt-1">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-amber-300 text-xs font-bold uppercase tracking-wider shadow-sm">
                 <Heart size={13} className="text-amber-400" />
-                <span>Free Greeting Card Generator & Online Wish Maker</span>
+                <span>Digital Stationery & Interactive Wishes</span>
               </div>
               
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif text-white leading-[1.15] tracking-tight font-medium drop-shadow-md">
-                Free Greeting Card Generator & Online Wish Maker
+                Send Meaningful Digital Greeting Cards
               </h1>
               
               <p className="text-sm sm:text-base text-stone-300 font-light max-w-xl mx-auto leading-relaxed">
-                Create and send custom birthday cards, congratulations greetings, and holiday e-cards with gentle ambient music against a live 3D cosmic background. Free with instant shareable links and zero personal data stored.
+                Design custom birthday cards, congratulations greetings, and seasonal wishes with gentle ambient music against a live 3D cosmic background. Share instantly with zero account barriers and zero personal data stored.
               </p>
             </div>
 
@@ -229,15 +229,15 @@ export default function Home() {
             <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
               <div className="space-y-4 max-w-xl text-center md:text-left">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-950/80 border border-orange-500/40 text-orange-200 text-xs font-semibold">
-                  <span className="uppercase tracking-widest text-[10px] font-bold text-orange-300">Free Halloween Greeting Cards 2026</span>
+                  <span className="uppercase tracking-widest text-[10px] font-bold text-orange-300">Halloween Greetings & Spooky Wishes</span>
                 </div>
 
                 <h2 className="text-2xl sm:text-4xl font-serif font-bold text-white tracking-tight leading-tight">
-                  Free Halloween Cards & Spooky Greetings Online
+                  Interactive Halloween Cards & Spooky Wishes
                 </h2>
 
                 <p className="text-xs sm:text-sm text-stone-300 font-light leading-relaxed">
-                  Send your friends, family, and loved ones free animated Halloween cards and spooky greetings. Simply enter your name, pick an eerie theme, and get an instant wish card link with gothic audio chimes, animated unboxing envelopes, and 1-tap WhatsApp sharing.
+                  Send friends, family, and loved ones animated Halloween cards and harvest greetings. Enter a name, pick from 6 atmospheric themes, and share an instant link with procedural gothic audio and 3D unboxing envelopes.
                 </p>
 
                 <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-1 text-xs text-orange-200 font-medium">
@@ -248,7 +248,7 @@ export default function Home() {
                     <span className="text-orange-400">✓</span> Gothic Synthesizer Soundscapes
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span className="text-orange-400">✓</span> 100% Free • No App Install or Sign-up
+                    <span className="text-orange-400">✓</span> Zero App Install • Permanent Private Link
                   </span>
                 </div>
 

@@ -3,6 +3,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { Star, Calendar, Heart, FileText, ArrowLeft, Copy, Check } from 'lucide-react';
 import { OCCASIONS_LIST, TEMPLATES_PRESETS } from '../constants';
 import { OccasionIcon } from '../components/OccasionIcon';
+import { HalloweenWishCreator } from '../components/HalloweenWishCreator';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 
 interface CategoryDetails {
@@ -225,21 +226,131 @@ const CATEGORY_MAP: Record<string, CategoryDetails> = {
       "To the girl who holds my heart and brightens my world — Happy Girlfriend's Day, gorgeous! So grateful for your smile, your warmth, and your love. ✨",
       "Happy Girlfriend's Day to my best friend, soulmate, and constant favorite plot twist. Love you to the moon and back!"
     ]
+  },
+  halloween: {
+    title: "Halloween Greeting Cards & Spooky Wishes",
+    tagline: "Celebrate autumn, glowing jack-o'-lanterns, and thrilling spooky nights",
+    description: "Design and send personalized animated Halloween e-cards with gothic ambient audio, glowing pumpkins, and instant WhatsApp sharing.",
+    intro: "Step into the magical realm of All Hallows' Eve! Send spooky greetings, festive trick-or-treat wishes, and harvest blessings to friends, kids, and coworkers.",
+    writingTips: [
+      "Combine lighthearted spooky humor with affectionate autumn warmth.",
+      "Wish them endless sweet candy treats and zero tricks.",
+      "Celebrate cozy evenings, glowing pumpkins, and starry harvest nights."
+    ],
+    wishesTemplates: [
+      "Wishing you a fang-tastic, bootiful, and spooktacular Halloween! May friendly phantoms guide unlimited sweet treats to your door tonight! 🎃",
+      "You've cast an eternal spell on my heart! Happy Halloween to my favorite soulmate and favorite spooky companion! 🦇",
+      "Creep it real, stay spooky, and eat all the chocolate you can find! Happy All Hallows' Eve! 🍬",
+      "May your jack-o'-lantern burn bright and the harvest autumn winds bring wonder, laughter, and cozy magic to your home! 🕯️"
+    ]
+  },
+  mothersday: {
+    title: "Mother's Day Cards & Warm Gratitude Wishes",
+    tagline: "Honoring the endless love, strength, and tenderness of moms",
+    description: "Celebrate Mom with heartfelt digital Mother's Day cards, pastel watercolor blossoms, and gentle acoustic chimes.",
+    intro: "A mother's love is a quiet sanctuary. Send an interactive card that honors her sacrifices, her warm laughter, and her unconditional devotion.",
+    writingTips: [
+      "Thank her for specific ways she supported and guided you.",
+      "Remind her to take time for herself to relax and receive care.",
+      "Express deep gratitude for the comfort of her home and heart."
+    ],
+    wishesTemplates: [
+      "Happy Mother's Day to the most selfless, loving, and inspiring woman I know! Thank you for being my constant anchor and warmest sanctuary.",
+      "Out of all the moms in the world, I hit the absolute jackpot with you. Thank you for your endless hugs, patience, and love!",
+      "Wishing the happiest Mother's Day to the heart and soul of our family. May your day be filled with pampering, peace, and deep joy!"
+    ]
+  },
+  baby: {
+    title: "New Baby & Baby Shower Congratulations Cards",
+    tagline: "Welcoming a precious new life with boundless love and wonder",
+    description: "Send warm congratulations to new parents with cute pastel teddy bear and lullaby-themed digital e-cards.",
+    intro: "Ten little fingers, ten little toes, and a love that immediately overflows. Celebrate new parents and precious arrivals.",
+    writingTips: [
+      "Congratulate the parents on their incredible journey into parenthood.",
+      "Wish the newborn health, peaceful sleep, and sweet dreams.",
+      "Offer quiet support and gentle encouragement for the newborn phase."
+    ],
+    wishesTemplates: [
+      "Welcome to the world, precious little one! Wishing your whole family boundless health, sweet cuddles, and endless joy.",
+      "Congratulations on the arrival of your beautiful baby! May this new chapter bring quiet mornings, sweet smiles, and tender love.",
+      "So overjoyed for your growing family! Sending warm blessings and gentle love to baby and the wonderful new parents!"
+    ]
+  },
+  sympathy: {
+    title: "Sympathy & Thinking of You Comfort Cards",
+    tagline: "Holding space with quiet respect, gentle thoughts, and gentle support",
+    description: "Send sincere condolence and sympathy cards with serene nature artwork and calming ambient piano melodies.",
+    intro: "In times of grief, words cannot erase sorrow, but a respectful, quiet presence reminds loved ones they do not walk through loss alone.",
+    writingTips: [
+      "Acknowledge the weight of their loss without minimizing it.",
+      "Offer quiet presence without demanding any reply or energy.",
+      "Share an affectionate quality or memory of their loved one if known."
+    ],
+    wishesTemplates: [
+      "Holding you gently in my heart and thoughts during this difficult time. Wishing you peace, quiet comfort, and gentle healing.",
+      "There are no words to ease such deep sorrow, but please know you are surrounded by love and steadfast support.",
+      "May gentle memories of your beloved bring warmth to your heart during the quiet days ahead. With deepest sympathy."
+    ]
+  },
+  thanksgiving: {
+    title: "Thanksgiving & Autumn Gratitude Cards",
+    tagline: "Counting blessings and celebrating the warmth of shared tables",
+    description: "Send warm Thanksgiving wishes, harvest blessings, and gratitude notes with cozy autumn hues and ambient music.",
+    intro: "As autumn winds rustle golden leaves, Thanksgiving invites us to gather our thoughts around the people who make life rich and meaningful.",
+    writingTips: [
+      "Name specific moments from the past year that you are grateful for.",
+      "Wish them warmth around their dinner table and good health.",
+      "Celebrate the gift of family, friendship, and shared memories."
+    ],
+    wishesTemplates: [
+      "Wishing you a harvest of boundless joy, healthy days, and a table surrounded by the laughter of those you hold dearest. Happy Thanksgiving!",
+      "Grateful for your warm friendship and the light you bring to my life. Wishing you and your family a peaceful, blessed Thanksgiving!",
+      "May your Thanksgiving dinner be delicious, your home be cozy, and your heart be overflowing with gratitude and comfort."
+    ]
   }
 };
+
+// Aliases for URL variations
+CATEGORY_MAP['get-well'] = CATEGORY_MAP.getwell;
+CATEGORY_MAP['thank-you'] = CATEGORY_MAP.thankyou;
+CATEGORY_MAP['mothers-day'] = CATEGORY_MAP.mothersday;
+CATEGORY_MAP['good-luck'] = CATEGORY_MAP.goodluck;
+CATEGORY_MAP['new-baby'] = CATEGORY_MAP.baby;
 
 export default function TemplateCategory() {
   const { category } = useParams();
   const navigate = useNavigate();
   const [copiedIndex, setCopiedIndex] = React.useState<number | null>(null);
 
-  const occId = category?.toLowerCase() || 'birthday';
+  // Extract from path if loaded on direct SEO route (e.g. /birthday-cards)
+  const pathname = typeof window !== 'undefined' ? window.location.pathname.replace(/^\//, '').replace(/-cards$/, '').toLowerCase() : '';
+  const resolvedCategory = (category || pathname).toLowerCase();
+  
+  const occId = 
+    resolvedCategory === 'birthday' ? 'birthday' :
+    resolvedCategory === 'wedding' ? 'wedding' :
+    resolvedCategory === 'anniversary' ? 'anniversary' :
+    resolvedCategory === 'christmas' ? 'christmas' :
+    resolvedCategory === 'halloween' ? 'halloween' :
+    resolvedCategory === 'thank-you' || resolvedCategory === 'thankyou' ? 'thankyou' :
+    resolvedCategory === 'get-well' || resolvedCategory === 'getwell' ? 'getwell' :
+    resolvedCategory === 'congratulations' ? 'congratulations' :
+    resolvedCategory === 'mothers-day' || resolvedCategory === 'mothersday' ? 'mothersday' :
+    resolvedCategory === 'baby' || resolvedCategory === 'new-baby' ? 'baby' :
+    resolvedCategory === 'sympathy' ? 'sympathy' :
+    resolvedCategory === 'thanksgiving' ? 'thanksgiving' :
+    resolvedCategory === 'graduation' ? 'graduation' :
+    resolvedCategory === 'apology' ? 'apology' :
+    resolvedCategory === 'goodluck' || resolvedCategory === 'good-luck' ? 'goodluck' :
+    'birthday';
+
   const details = CATEGORY_MAP[occId] || CATEGORY_MAP.birthday;
-  const occasionData = OCCASIONS_LIST.find(o => o.id === occId) || OCCASIONS_LIST[0];
+  const occasionData = OCCASIONS_LIST.find(o => o.id === occId) || { id: occId, label: details.title, icon: occId, description: details.description };
 
   useDocumentMetadata({
-    title: `${details.title} - Custom 3D eCards`,
+    title: `${details.title} | PreciousWishes`,
     description: details.description,
+    keywords: `${occId} cards, ${occId} ecards, send ${occId} wishes, online ${occId} greetings, custom e-cards`,
     structuredData: {
       "@context": "https://schema.org",
       "@type": "WebPage",
@@ -293,6 +404,13 @@ export default function TemplateCategory() {
           </p>
         </div>
       </section>
+
+      {/* BESPOKE HALLOWEEN THEME WISH CREATOR (MATCHING REFERENCE UI) */}
+      {occId === 'halloween' && (
+        <section className="space-y-4">
+          <HalloweenWishCreator />
+        </section>
+      )}
 
       {/* WRITING TIPS SECTION */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-8 bg-stone-50 border border-stone-200/40 rounded-3xl p-8">

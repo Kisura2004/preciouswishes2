@@ -1,6 +1,108 @@
+# ==============================================================================
+# PreciousWishes Automated robots.txt Directives
+# Dynamic Search Engine Crawling & Indexation Configuration
+# Generated automatically to maximize keyword landing page indexing
+# ==============================================================================
+
+# Universal Crawler Directives
 User-agent: *
 Allow: /
+Allow: /anniversary-cards
+Allow: /baby-cards
+Allow: /birthday-card-generator
+Allow: /birthday-cards
+Allow: /blog
+Allow: /christmas-cards
+Allow: /congratulations-card-generator
+Allow: /congratulations-cards
+Allow: /gallery
+Allow: /get-well-cards
+Allow: /greeting-card-generator
+Allow: /halloween-card
+Allow: /halloween-cards
+Allow: /mothers-day-cards
+Allow: /mothersday
+Allow: /sympathy-cards
+Allow: /templates
+Allow: /thank-you-cards
+Allow: /thanksgiving-cards
+Allow: /wedding-cards
+Allow: /wish-generator
+Allow: /wishes
+Allow: /templates/*
+Allow: /blog/*
 Disallow: /admin
+Disallow: /admin/*
 Disallow: /api/
+Disallow: /c/
+Disallow: /v/
 
+# Googlebot Optimized Directives
+User-agent: Googlebot
+Allow: /
+Allow: /anniversary-cards
+Allow: /baby-cards
+Allow: /birthday-card-generator
+Allow: /birthday-cards
+Allow: /blog
+Allow: /christmas-cards
+Allow: /congratulations-card-generator
+Allow: /congratulations-cards
+Allow: /gallery
+Allow: /get-well-cards
+Allow: /greeting-card-generator
+Allow: /halloween-card
+Allow: /halloween-cards
+Allow: /mothers-day-cards
+Allow: /mothersday
+Allow: /sympathy-cards
+Allow: /templates
+Allow: /thank-you-cards
+Allow: /thanksgiving-cards
+Allow: /wedding-cards
+Allow: /wish-generator
+Allow: /wishes
+Allow: /templates/*
+Allow: /blog/*
+Disallow: /admin
+Disallow: /admin/*
+Disallow: /api/
+Disallow: /c/
+Disallow: /v/
+
+# Bingbot Optimized Directives
+User-agent: Bingbot
+Allow: /
+Allow: /anniversary-cards
+Allow: /baby-cards
+Allow: /birthday-card-generator
+Allow: /birthday-cards
+Allow: /blog
+Allow: /christmas-cards
+Allow: /congratulations-card-generator
+Allow: /congratulations-cards
+Allow: /gallery
+Allow: /get-well-cards
+Allow: /greeting-card-generator
+Allow: /halloween-card
+Allow: /halloween-cards
+Allow: /mothers-day-cards
+Allow: /mothersday
+Allow: /sympathy-cards
+Allow: /templates
+Allow: /thank-you-cards
+Allow: /thanksgiving-cards
+Allow: /wedding-cards
+Allow: /wish-generator
+Allow: /wishes
+Allow: /templates/*
+Allow: /blog/*
+Disallow: /admin
+Disallow: /admin/*
+Disallow: /api/
+Disallow: /c/
+Disallow: /v/
+
+# Host and Sitemap Definitions
+Host: https://preciouswishes.com
 Sitemap: https://preciouswishes.com/sitemap.xml
