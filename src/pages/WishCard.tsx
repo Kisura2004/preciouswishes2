@@ -36,7 +36,13 @@ import {
   FloatingGhostSvg, 
   WitchHatSvg, 
   SpiderWebSvg, 
-  FullMoonSilhouetteSvg 
+  FullMoonSilhouetteSvg,
+  AnimatedBatSvg,
+  IntricateCornerCobweb,
+  FlickeringJackOLanternSvg,
+  ArticulatedSkeletonSvg,
+  WitchCauldronSvg,
+  BatSwarmLayer
 } from '../components/HalloweenAssets';
 import HalloweenWishCreator, { HALLOWEEN_THEMES } from '../components/HalloweenWishCreator';
 import RecipientReturnCard from '../components/RecipientReturnCard';
@@ -828,6 +834,11 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
                   <div 
                     onClick={() => {
                       setIsOpened(true);
+                      if (isHalloween) {
+                        try {
+                          globalSynth.playSpookySound('ghost');
+                        } catch {}
+                      }
                       if (!isMusicPlaying) {
                         try {
                           const melodyKey = isHalloween ? 'halloween' : 'christmas';
@@ -844,19 +855,32 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
                     {/* Envelope Body */}
                     <div className={`relative bg-gradient-to-b ${isHalloween ? 'from-[#3b124d] via-[#240a33] to-[#0f0417]' : 'from-[#851818] via-[#630f14] to-[#40080c]'} ${isHalloween ? currentStyleConfig.borderColor : 'border-amber-400/50'} border-2 rounded-3xl p-8 sm:p-12 shadow-2xl overflow-hidden flex flex-col items-center justify-center min-h-[380px] text-center`}>
                       
-                      {/* Decorative Vector Corners */}
-                      <div className="absolute top-4 left-4 select-none opacity-85">
-                        {isHalloween ? <FlyingBatSvg size={28} color="#fb923c" /> : <span>🎄</span>}
-                      </div>
-                      <div className="absolute top-4 right-4 select-none opacity-85">
-                        {isHalloween ? <SpiderWebSvg size={30} color="#e4e4e7" /> : <span>✨</span>}
-                      </div>
-                      <div className="absolute bottom-4 left-4 select-none opacity-85">
-                        {isHalloween ? <FloatingGhostSvg size={26} /> : <span>❄️</span>}
-                      </div>
-                      <div className="absolute bottom-4 right-4 select-none opacity-85">
-                        {isHalloween ? <JackOLanternSvg size={30} glow={false} /> : <span>🎁</span>}
-                      </div>
+                      {/* Cobwebs and Atmospheric Corners */}
+                      {isHalloween ? (
+                        <>
+                          <IntricateCornerCobweb position="top-left" size={68} color="rgba(255,255,255,0.4)" className="absolute top-0 left-0" />
+                          <IntricateCornerCobweb position="top-right" size={68} color="rgba(255,255,255,0.4)" className="absolute top-0 right-0" />
+                          <div className="absolute top-5 left-16 select-none opacity-90 animate-bounce">
+                            <AnimatedBatSvg size={24} color="#f97316" />
+                          </div>
+                          <div className="absolute top-5 right-16 select-none opacity-90">
+                            <AnimatedBatSvg size={20} color="#fb923c" />
+                          </div>
+                          <div className="absolute bottom-4 left-6 select-none opacity-90">
+                            <ArticulatedSkeletonSvg size={36} waving={true} />
+                          </div>
+                          <div className="absolute bottom-4 right-6 select-none opacity-90">
+                            <FlickeringJackOLanternSvg size={38} carvingStyle="classic_grin" glow={true} />
+                          </div>
+                        </>
+                      ) : (
+                        <>
+                          <div className="absolute top-4 left-4 select-none opacity-85"><span>🎄</span></div>
+                          <div className="absolute top-4 right-4 select-none opacity-85"><span>✨</span></div>
+                          <div className="absolute bottom-4 left-4 select-none opacity-85"><span>❄️</span></div>
+                          <div className="absolute bottom-4 right-4 select-none opacity-85"><span>🎁</span></div>
+                        </>
+                      )}
 
                       {/* Ribbon Stripe */}
                       <div className="absolute top-0 bottom-0 left-1/2 w-8 -translate-x-1/2 bg-gradient-to-r from-amber-500 via-yellow-300 to-amber-600 opacity-20 pointer-events-none" />
@@ -866,7 +890,7 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
                         <div className="w-22 h-22 rounded-full bg-gradient-to-tr from-amber-600 via-yellow-400 to-amber-300 p-1 shadow-2xl flex items-center justify-center transform group-hover:scale-110 group-hover:rotate-6 transition duration-300 border-2 border-amber-100">
                           <div className={`w-full h-full rounded-full ${isHalloween ? 'bg-[#1e072b]' : 'bg-red-900'} border border-amber-300/50 flex flex-col items-center justify-center shadow-inner`}>
                             {isHalloween ? (
-                              <JackOLanternSvg size={40} glow={true} className="animate-pulse" />
+                              <FlickeringJackOLanternSvg size={42} carvingStyle="vampire_fangs" glow={true} />
                             ) : (
                               <Gift size={32} className="text-amber-300 animate-bounce" />
                             )}
@@ -899,26 +923,48 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
                     {/* Card Board */}
                     <div className={`relative bg-gradient-to-b ${isHalloween ? currentStyleConfig.cardBg : 'from-[#1c080e] via-[#141d1a] to-[#0c131d]'} ${isHalloween ? currentStyleConfig.borderColor : 'border-amber-400/60'} border-2 rounded-3xl p-6 sm:p-10 shadow-2xl overflow-hidden text-center space-y-6`}>
                       
+                      {/* Animated Bat Swarm Layer Swooping Across Card */}
+                      {isHalloween && <BatSwarmLayer onBatClick={() => globalSynth.playSpookySound('bats')} />}
+
+                      {/* Delicate Corner Cobwebs */}
+                      {isHalloween && (
+                        <>
+                          <IntricateCornerCobweb position="top-left" size={72} color="rgba(255,255,255,0.4)" className="absolute top-0 left-0" />
+                          <IntricateCornerCobweb position="top-right" size={72} color="rgba(255,255,255,0.4)" className="absolute top-0 right-0" />
+                        </>
+                      )}
+
                       {/* Decorative Header */}
-                      <div className={`flex items-center justify-between border-b ${isHalloween ? 'border-orange-500/30' : 'border-amber-400/20'} pb-4`}>
-                        <div className="flex items-center gap-2">
-                          {isHalloween ? <FlyingBatSvg size={24} color="#ea580c" /> : <span>🔔</span>}
+                      <div className={`relative z-10 flex items-center justify-between border-b ${isHalloween ? 'border-orange-500/30' : 'border-amber-400/20'} pb-4`}>
+                        <div 
+                          className="flex items-center gap-2 cursor-pointer hover:scale-110 transition"
+                          onClick={() => isHalloween && globalSynth.playSpookySound('bats')}
+                          title={isHalloween ? 'Tap bat to hear flutter!' : undefined}
+                        >
+                          {isHalloween ? <AnimatedBatSvg size={24} color="#ea580c" /> : <span>🔔</span>}
                         </div>
                         <div className="flex items-center gap-1.5">
-                          <span className={`text-[11px] font-mono tracking-widest ${isHalloween ? currentStyleConfig.accentText : 'text-amber-300'} uppercase font-bold`}>
-                            {isHalloween ? (activeHalloweenThemeObj?.name || currentStyleConfig.badge) : 'Holiday Blessing 2026'}
+                          <span className={`text-[11px] font-mono tracking-widest ${isHalloween ? currentStyleConfig.accentText : 'text-amber-300'} uppercase font-bold flex items-center gap-1.5`}>
+                            {isHalloween && <span>🎃</span>}
+                            <span>{isHalloween ? (activeHalloweenThemeObj?.name || currentStyleConfig.badge) : 'Holiday Blessing 2026'}</span>
                           </span>
                         </div>
-                        <div className="flex items-center gap-2">
-                          {isHalloween ? <SpiderWebSvg size={24} color="#e4e4e7" /> : <span>⭐</span>}
+                        <div 
+                          className="flex items-center gap-2 cursor-pointer hover:scale-110 transition"
+                          onClick={() => isHalloween && globalSynth.playSpookySound('skeleton')}
+                          title={isHalloween ? 'Tap skeleton to hear bone rattle!' : undefined}
+                        >
+                          {isHalloween ? <ArticulatedSkeletonSvg size={24} waving={false} /> : <span>⭐</span>}
                         </div>
                       </div>
 
                       {/* Main Vector Art Illustration */}
-                      {renderCenterpieceIllustration()}
+                      <div className="relative z-10">
+                        {renderCenterpieceIllustration()}
+                      </div>
 
                       {/* WISH MESSAGE */}
-                      <div className="space-y-3 px-2 sm:px-6">
+                      <div className="relative z-10 space-y-3 px-2 sm:px-6">
                         <p className={`text-xs uppercase font-mono tracking-widest ${isHalloween ? currentStyleConfig.accentText : 'text-amber-300/90'} font-bold`}>
                           A Heartfelt Message
                         </p>
@@ -936,8 +982,71 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
                         </p>
                       </div>
 
+                      {/* Spooky Sound Effects Interactive Toolbar for Recipient */}
+                      {isHalloween && (
+                        <div className="relative z-10 bg-black/60 border border-white/10 rounded-2xl p-2.5 backdrop-blur-md space-y-1.5 shadow-inner">
+                          <div className="flex items-center justify-between px-1">
+                            <span className="text-[10px] font-mono uppercase tracking-widest text-orange-400 font-bold flex items-center gap-1.5">
+                              <Sparkles size={11} className="text-orange-400 animate-spin" />
+                              <span>Spooky Sound Effects</span>
+                            </span>
+                            <span className="text-[10px] text-stone-400">Tap to play</span>
+                          </div>
+                          <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => globalSynth.playSpookySound('bats')}
+                              className="p-1 rounded-xl bg-white/5 hover:bg-orange-500/20 active:scale-95 text-stone-200 hover:text-white border border-white/10 hover:border-orange-500/40 text-[10px] font-semibold flex items-center justify-center gap-1 transition cursor-pointer"
+                            >
+                              <span>🦇</span>
+                              <span>Bats</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => globalSynth.playSpookySound('skeleton')}
+                              className="p-1 rounded-xl bg-white/5 hover:bg-amber-500/20 active:scale-95 text-stone-200 hover:text-white border border-white/10 hover:border-amber-500/40 text-[10px] font-semibold flex items-center justify-center gap-1 transition cursor-pointer"
+                            >
+                              <span>💀</span>
+                              <span>Skeleton</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => globalSynth.playSpookySound('pumpkin')}
+                              className="p-1 rounded-xl bg-white/5 hover:bg-orange-500/20 active:scale-95 text-stone-200 hover:text-white border border-white/10 hover:border-orange-500/40 text-[10px] font-semibold flex items-center justify-center gap-1 transition cursor-pointer"
+                            >
+                              <span>🎃</span>
+                              <span>Pumpkin</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => globalSynth.playSpookySound('ghost')}
+                              className="p-1 rounded-xl bg-white/5 hover:bg-purple-500/20 active:scale-95 text-stone-200 hover:text-white border border-white/10 hover:border-purple-500/40 text-[10px] font-semibold flex items-center justify-center gap-1 transition cursor-pointer"
+                            >
+                              <span>👻</span>
+                              <span>Ghost</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => globalSynth.playSpookySound('thunder')}
+                              className="p-1 rounded-xl bg-white/5 hover:bg-cyan-500/20 active:scale-95 text-stone-200 hover:text-white border border-white/10 hover:border-cyan-500/40 text-[10px] font-semibold flex items-center justify-center gap-1 transition cursor-pointer"
+                            >
+                              <span>⚡</span>
+                              <span>Thunder</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => globalSynth.playSpookySound('bell')}
+                              className="p-1 rounded-xl bg-white/5 hover:bg-indigo-500/20 active:scale-95 text-stone-200 hover:text-white border border-white/10 hover:border-indigo-500/40 text-[10px] font-semibold flex items-center justify-center gap-1 transition cursor-pointer"
+                            >
+                              <span>🔔</span>
+                              <span>Bell</span>
+                            </button>
+                          </div>
+                        </div>
+                      )}
+
                       {/* Card Signature & Replay Seal */}
-                      <div className={`pt-4 border-t ${isHalloween ? 'border-orange-500/30' : 'border-amber-400/20'} flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-400`}>
+                      <div className={`relative z-10 pt-4 border-t ${isHalloween ? 'border-orange-500/30' : 'border-amber-400/20'} flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-400`}>
                         <div className="flex items-center gap-2">
                           <Heart size={14} className="text-rose-400 fill-rose-400" />
                           <span>

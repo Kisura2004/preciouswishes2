@@ -72,3 +72,139 @@ body {
 .pattern-mesh {
   background-image: radial-gradient(at 0% 0%, rgba(244, 114, 182, 0.18) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(96, 165, 250, 0.18) 0px, transparent 50%);
 }
+
+/* ========================================================================= */
+/* SPOOKY HALLOWEEN KEYFRAME ANIMATIONS (Bats, Spider, Candle, Skeleton)     */
+/* ========================================================================= */
+
+@keyframes batFlap {
+  0%, 100% {
+    transform: scaleY(1) rotate(0deg);
+  }
+  50% {
+    transform: scaleY(0.42) rotate(4deg);
+  }
+}
+
+.animate-batFlap {
+  animation: batFlap 0.28s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes batSwoop1 {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(-8deg);
+  }
+  25% {
+    transform: translate(90px, 22px) scale(1.15) rotate(12deg);
+  }
+  50% {
+    transform: translate(190px, -6px) scale(0.9) rotate(-10deg);
+  }
+  75% {
+    transform: translate(110px, 28px) scale(1.1) rotate(8deg);
+  }
+  100% {
+    transform: translate(0, 0) scale(1) rotate(-8deg);
+  }
+}
+
+.animate-batSwoop1 {
+  animation: batSwoop1 8.5s ease-in-out infinite;
+}
+
+@keyframes batSwoop2 {
+  0% {
+    transform: translate(0, 0) scale(0.9) rotate(10deg);
+  }
+  30% {
+    transform: translate(-120px, 45px) scale(1.2) rotate(-14deg);
+  }
+  60% {
+    transform: translate(-60px, 95px) scale(1.05) rotate(8deg);
+  }
+  85% {
+    transform: translate(-20px, 35px) scale(0.85) rotate(-6deg);
+  }
+  100% {
+    transform: translate(0, 0) scale(0.9) rotate(10deg);
+  }
+}
+
+.animate-batSwoop2 {
+  animation: batSwoop2 9.5s ease-in-out infinite;
+}
+
+@keyframes batSwoop3 {
+  0% {
+    transform: translate(0, 0) scale(0.85) rotate(-5deg);
+  }
+  35% {
+    transform: translate(130px, -35px) scale(1.1) rotate(15deg);
+  }
+  70% {
+    transform: translate(70px, -70px) scale(0.95) rotate(-12deg);
+  }
+  100% {
+    transform: translate(0, 0) scale(0.85) rotate(-5deg);
+  }
+}
+
+.animate-batSwoop3 {
+  animation: batSwoop3 11s ease-in-out infinite;
+}
+
+@keyframes candleFlicker {
+  0%, 100% {
+    opacity: 0.98;
+    filter: drop-shadow(0 0 16px rgba(249, 115, 22, 0.95));
+  }
+  25% {
+    opacity: 0.78;
+    filter: drop-shadow(0 0 9px rgba(234, 88, 12, 0.65));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 20px rgba(251, 191, 36, 1));
+  }
+  75% {
+    opacity: 0.84;
+    filter: drop-shadow(0 0 11px rgba(249, 115, 22, 0.75));
+  }
+}
+
+.animate-candleFlicker {
+  animation: candleFlicker 1.8s ease-in-out infinite;
+}
+
+@keyframes spiderSwing {
+  0%, 100% {
+    transform: rotate(6deg);
+  }
+  50% {
+    transform: rotate(-8deg);
+  }
+}
+
+.animate-spiderSwing {
+  animation: spiderSwing 3.2s ease-in-out infinite;
+  transform-origin: 65px 45px;
+}
+
+@keyframes skeletonWave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-14deg);
+  }
+  75% {
+    transform: rotate(12deg);
+  }
+}
+
+.animate-skeletonWave {
+  animation: skeletonWave 1.4s ease-in-out infinite;
+  transform-origin: 52px 48px;
+}
+

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Send, Copy, Check, MessageCircle, ChevronDown, ChevronUp } from 'lucide-react';
+import { Send, Copy, Check, MessageCircle, ChevronDown, ChevronUp, Volume2, VolumeX, Sparkles } from 'lucide-react';
 import { 
   JackOLanternSvg, 
   FloatingGhostSvg, 
@@ -8,8 +8,19 @@ import {
   CuteBlackCatSvg,
   SmilingSkeletonSvg,
   GothicHauntedManorSvg,
-  FlyingBatSvg
+  FlyingBatSvg,
+  AnimatedBatSvg,
+  IntricateCornerCobweb,
+  FlickeringJackOLanternSvg,
+  ArticulatedSkeletonSvg,
+  WitchCauldronSvg,
+  BatSwarmLayer,
+  FullMoonSilhouetteSvg,
+  DetailedBlackHauntedHouseSvg
 } from './HalloweenAssets';
+import { Spooky3DBackground } from './Spooky3DBackground';
+import { ScreenBatFlyby } from './ScreenBatFlyby';
+import { HauntedHouseBackgroundSurround } from './HauntedHouseBackgroundSurround';
 import { db, doc, setDoc } from '../lib/firebase';
 import { globalSynth } from '../utils/audioSynth';
 
@@ -45,15 +56,37 @@ export const HALLOWEEN_THEMES: HalloweenThemeOption[] = [
     accentText: '#fdba74',
     defaultMessage: 'Wishing you an enchanting night filled with thrilling chills, glowing pumpkins, and sweet autumn wonders! Happy Halloween!',
     renderIllustration: () => (
-      <div className="relative flex items-center justify-center py-2">
-        <JackOLanternSvg size={54} glow={true} className="transform -translate-x-2" />
-        <CuteBlackCatSvg size={42} className="transform translate-x-1 translate-y-1" />
+      <div className="relative flex items-center justify-center py-2 gap-1.5">
+        <FlickeringJackOLanternSvg size={52} carvingStyle="classic_grin" glow={true} className="transform -translate-x-1" />
+        <CuteBlackCatSvg size={44} className="transform translate-x-1 translate-y-1" />
+        <div className="absolute -top-1 right-2">
+          <AnimatedBatSvg size={18} color="#ea580c" />
+        </div>
       </div>
     ),
     renderLargeArtwork: () => (
-      <div className="relative flex items-center justify-center py-4">
-        <JackOLanternSvg size={82} glow={true} className="transform -translate-x-3" />
-        <CuteBlackCatSvg size={68} className="transform translate-x-2 translate-y-2" />
+      <div className="relative flex flex-col items-center justify-center py-4">
+        {/* Black Haunted House with Glowing Windows in background */}
+        <div className="relative flex items-center justify-center mb-1">
+          <DetailedBlackHauntedHouseSvg size={84} className="opacity-90" />
+          <div className="absolute -top-3 -right-4">
+            <AnimatedBatSvg size={30} color="#f97316" />
+          </div>
+          <div className="absolute -top-1 -left-4">
+            <AnimatedBatSvg size={22} color="#fbbf24" />
+          </div>
+        </div>
+        {/* Foreground Carved Pumpkin & Black Cat */}
+        <div className="flex items-end justify-center gap-2 -mt-6 z-10">
+          <FlickeringJackOLanternSvg size={84} carvingStyle="classic_grin" glow={true} />
+          <CuteBlackCatSvg size={70} className="transform translate-y-1" />
+        </div>
+        {/* Waving Articulated Skeleton at Pumpkin Base */}
+        <div className="flex items-center gap-3 mt-2 z-10">
+          <ArticulatedSkeletonSvg size={36} waving={true} />
+          <span className="text-[10px] font-mono tracking-widest uppercase text-amber-300/80">Haunted Manor & Harvest Embers</span>
+          <AnimatedBatSvg size={20} color="#f97316" />
+        </div>
       </div>
     )
   },
@@ -70,18 +103,39 @@ export const HALLOWEEN_THEMES: HalloweenThemeOption[] = [
     accentText: '#d8b4fe',
     defaultMessage: 'Have a fang-tastic, bootiful, and spooktacular Halloween! May friendly phantoms guide sweet treats straight to your door!',
     renderIllustration: () => (
-      <div className="relative flex items-center justify-center py-2">
-        <FloatingGhostSvg size={52} className="animate-pulse" />
+      <div className="relative flex items-center justify-center py-2 gap-1">
+        <div className="relative">
+          <FloatingGhostSvg size={52} className="animate-pulse" />
+          <div className="absolute -top-2 -right-1">
+            <WitchHatSvg size={24} />
+          </div>
+        </div>
+        <FlickeringJackOLanternSvg size={36} carvingStyle="playful_smile" glow={true} className="transform translate-y-2" />
         <div className="absolute top-0 right-1">
-          <WitchHatSvg size={24} />
+          <AnimatedBatSvg size={18} color="#c084fc" />
         </div>
       </div>
     ),
     renderLargeArtwork: () => (
-      <div className="relative flex items-center justify-center py-4">
-        <FloatingGhostSvg size={86} className="animate-pulse" />
-        <div className="absolute top-1 right-3">
-          <WitchHatSvg size={38} />
+      <div className="relative flex flex-col items-center justify-center py-4">
+        {/* Black Haunted Castle backdrop */}
+        <div className="relative flex items-center justify-center gap-3">
+          <DetailedBlackHauntedHouseSvg size={78} className="absolute -top-4 -left-8 opacity-80" />
+          {/* Main Floating Ghost in Witch Hat */}
+          <div className="relative z-10">
+            <FloatingGhostSvg size={86} className="animate-pulse" />
+            <div className="absolute -top-4 -right-2">
+              <WitchHatSvg size={40} />
+            </div>
+          </div>
+          {/* Friendly Waving Skeleton Friend */}
+          <ArticulatedSkeletonSvg size={60} waving={true} className="transform translate-y-2 z-10" />
+        </div>
+        {/* Glowing Jack-O'-Lantern Center & Flying Bats */}
+        <div className="flex items-center justify-center gap-3 mt-2 z-10">
+          <AnimatedBatSvg size={24} color="#c084fc" />
+          <FlickeringJackOLanternSvg size={64} carvingStyle="playful_smile" glow={true} />
+          <AnimatedBatSvg size={24} color="#c084fc" />
         </div>
       </div>
     )
@@ -99,13 +153,32 @@ export const HALLOWEEN_THEMES: HalloweenThemeOption[] = [
     accentText: '#e879f9',
     defaultMessage: 'Wishing you a magical haunted midnight illuminated by warm pumpkins, full moonlight, and ancient autumn wonders!',
     renderIllustration: () => (
-      <div className="relative flex items-center justify-center py-2">
+      <div className="relative flex items-center justify-center py-2 gap-1.5">
         <GothicHauntedManorSvg size={56} />
+        <FlickeringJackOLanternSvg size={34} carvingStyle="classic_grin" glow={true} className="transform translate-y-2 -translate-x-1" />
+        <div className="absolute top-1 left-2">
+          <AnimatedBatSvg size={18} color="#a855f7" />
+        </div>
       </div>
     ),
     renderLargeArtwork: () => (
-      <div className="relative flex items-center justify-center py-4">
-        <GothicHauntedManorSvg size={92} />
+      <div className="relative flex flex-col items-center justify-center py-4">
+        {/* Gothic Manor Centerpiece */}
+        <div className="relative">
+          <GothicHauntedManorSvg size={96} />
+          <div className="absolute -top-3 left-4">
+            <AnimatedBatSvg size={26} color="#e879f9" />
+          </div>
+          <div className="absolute -top-1 right-3">
+            <AnimatedBatSvg size={22} color="#a855f7" />
+          </div>
+        </div>
+        {/* Pumpkin Patch Gate with Skeleton Sentry */}
+        <div className="flex items-center justify-center gap-3 mt-2">
+          <ArticulatedSkeletonSvg size={48} waving={true} />
+          <FlickeringJackOLanternSvg size={58} carvingStyle="classic_grin" glow={true} />
+          <FlickeringJackOLanternSvg size={44} carvingStyle="vampire_fangs" glow={true} />
+        </div>
       </div>
     )
   },
@@ -122,22 +195,34 @@ export const HALLOWEEN_THEMES: HalloweenThemeOption[] = [
     accentText: '#f472b6',
     defaultMessage: 'You\'ve cast an eternal spell on my heart! May your cauldron overflow with sweet treats, laughter, and autumn enchantment!',
     renderIllustration: () => (
-      <div className="relative flex items-center justify-center py-2">
+      <div className="relative flex items-center justify-center py-2 gap-1.5">
         <div className="relative">
-          <CuteBlackCatSvg size={50} />
+          <CuteBlackCatSvg size={48} />
           <div className="absolute -top-3 -right-2">
-            <WitchHatSvg size={26} />
+            <WitchHatSvg size={24} />
           </div>
         </div>
+        <WitchCauldronSvg size={40} />
+        <FlickeringJackOLanternSvg size={32} carvingStyle="witchy_stars" glow={true} className="transform translate-y-2" />
       </div>
     ),
     renderLargeArtwork: () => (
-      <div className="relative flex items-center justify-center py-4">
-        <div className="relative">
-          <CuteBlackCatSvg size={80} />
-          <div className="absolute -top-4 -right-3">
-            <WitchHatSvg size={42} />
+      <div className="relative flex flex-col items-center justify-center py-4">
+        {/* Cat, Witch Hat & Bubbling Potion Cauldron */}
+        <div className="flex items-end justify-center gap-3">
+          <div className="relative">
+            <CuteBlackCatSvg size={76} />
+            <div className="absolute -top-4 -right-3">
+              <WitchHatSvg size={42} />
+            </div>
           </div>
+          <WitchCauldronSvg size={68} />
+        </div>
+        {/* Star-carved Pumpkin & Skeleton Potion Helper */}
+        <div className="flex items-center justify-center gap-3 mt-2">
+          <FlickeringJackOLanternSvg size={62} carvingStyle="witchy_stars" glow={true} />
+          <ArticulatedSkeletonSvg size={44} waving={false} />
+          <AnimatedBatSvg size={24} color="#f472b6" />
         </div>
       </div>
     )
@@ -145,7 +230,7 @@ export const HALLOWEEN_THEMES: HalloweenThemeOption[] = [
   {
     id: 'theme_autumn_skeleton',
     name: 'Autumn Skeleton Woods',
-    subtitle: 'Cute Smiling Skeleton',
+    subtitle: 'Smiling Waving Skeleton',
     bgGradient: 'from-[#281504] via-[#170c02] to-[#0a0501]',
     cardBg: 'from-[#281504] via-[#170c02] to-[#0a0501]',
     borderColor: 'border-amber-500/70',
@@ -155,22 +240,38 @@ export const HALLOWEEN_THEMES: HalloweenThemeOption[] = [
     accentText: '#fde68a',
     defaultMessage: 'Creep it real, stay spooky, and eat all the candy you can find tonight! Happy All Hallows\' Eve!',
     renderIllustration: () => (
-      <div className="relative flex items-center justify-center py-2 gap-1">
-        <SmilingSkeletonSvg size={46} />
-        <JackOLanternSvg size={38} glow={true} className="transform translate-y-1" />
+      <div className="relative flex items-center justify-center py-2 gap-2">
+        <ArticulatedSkeletonSvg size={54} waving={true} />
+        <FlickeringJackOLanternSvg size={44} carvingStyle="classic_grin" glow={true} className="transform translate-y-1" />
+        <div className="absolute top-1 right-2">
+          <AnimatedBatSvg size={18} color="#f59e0b" />
+        </div>
       </div>
     ),
     renderLargeArtwork: () => (
-      <div className="relative flex items-center justify-center py-4 gap-2">
-        <SmilingSkeletonSvg size={74} />
-        <JackOLanternSvg size={62} glow={true} className="transform translate-y-2" />
+      <div className="relative flex flex-col items-center justify-center py-4">
+        {/* Waving Articulated Skeleton */}
+        <div className="relative flex items-center justify-center">
+          <ArticulatedSkeletonSvg size={88} waving={true} />
+          <div className="absolute -top-2 -left-4">
+            <AnimatedBatSvg size={26} color="#f59e0b" />
+          </div>
+          <div className="absolute -top-1 -right-3">
+            <AnimatedBatSvg size={22} color="#fbbf24" />
+          </div>
+        </div>
+        {/* Dual Carved Pumpkins (Classic Grin & Vampire Fangs) */}
+        <div className="flex items-center justify-center gap-3 mt-1">
+          <FlickeringJackOLanternSvg size={68} carvingStyle="classic_grin" glow={true} />
+          <FlickeringJackOLanternSvg size={52} carvingStyle="vampire_fangs" glow={true} />
+        </div>
       </div>
     )
   },
   {
     id: 'theme_spiderweb_midnight',
     name: 'Cobweb Midnight Glow',
-    subtitle: 'Starry Gothic Night',
+    subtitle: 'Gothic Web & Skeleton Crypt',
     bgGradient: 'from-[#140b24] via-[#0d0718] to-[#06030c]',
     cardBg: 'from-[#140b24] via-[#0d0718] to-[#06030c]',
     borderColor: 'border-orange-500/70',
@@ -180,18 +281,28 @@ export const HALLOWEEN_THEMES: HalloweenThemeOption[] = [
     accentText: '#ea580c',
     defaultMessage: 'May your jack-o\'-lantern burn bright and the harvest autumn winds bring mystery, laughter, and cozy magic tonight!',
     renderIllustration: () => (
-      <div className="relative flex items-center justify-center py-2">
-        <SpiderWebSvg size={48} color="#cbd5e1" />
-        <div className="absolute inset-0 flex items-center justify-center">
-          <JackOLanternSvg size={38} glow={true} />
+      <div className="relative flex items-center justify-center py-2 gap-1.5">
+        <IntricateCornerCobweb size={50} position="top-left" color="#94a3b8" />
+        <FlickeringJackOLanternSvg size={44} carvingStyle="vampire_fangs" glow={true} />
+        <ArticulatedSkeletonSvg size={38} waving={false} />
+        <div className="absolute top-1 right-1">
+          <AnimatedBatSvg size={18} color="#ea580c" />
         </div>
       </div>
     ),
     renderLargeArtwork: () => (
-      <div className="relative flex items-center justify-center py-4">
-        <SpiderWebSvg size={80} color="#cbd5e1" />
-        <div className="absolute inset-0 flex items-center justify-center">
-          <JackOLanternSvg size={62} glow={true} />
+      <div className="relative flex flex-col items-center justify-center py-4">
+        {/* Intricate Corner Cobwebs & Swinging Spider */}
+        <div className="relative flex items-center justify-center">
+          <IntricateCornerCobweb size={84} position="top-left" color="#cbd5e1" className="absolute -top-4 -left-6" />
+          <FlickeringJackOLanternSvg size={78} carvingStyle="vampire_fangs" glow={true} />
+          <ArticulatedSkeletonSvg size={66} waving={true} className="transform translate-y-1 ml-2" />
+        </div>
+        {/* Flying Bats in Moonlit Crypt */}
+        <div className="flex items-center justify-center gap-4 mt-2">
+          <AnimatedBatSvg size={24} color="#f97316" />
+          <span className="text-[10px] font-mono tracking-widest uppercase text-orange-400 font-bold">Midnight Spiderweb & Chills</span>
+          <AnimatedBatSvg size={24} color="#f97316" />
         </div>
       </div>
     )
@@ -299,6 +410,24 @@ export function HalloweenWishCreator({
   const [isGenerating, setIsGenerating] = useState(false);
   const [generatedUrl, setGeneratedUrl] = useState<string>('');
   const [isCopied, setIsCopied] = useState(false);
+  const [isPlayingMusic, setIsPlayingMusic] = useState(false);
+  const [activeSoundFx, setActiveSoundFx] = useState<string | null>(null);
+
+  const toggleMusic = () => {
+    if (isPlayingMusic) {
+      globalSynth.stop();
+      setIsPlayingMusic(false);
+    } else {
+      globalSynth.playMelody('halloween', 'celeste');
+      setIsPlayingMusic(true);
+    }
+  };
+
+  const handlePlaySound = (sound: 'bats' | 'skeleton' | 'ghost' | 'pumpkin' | 'thunder' | 'bell') => {
+    globalSynth.playSpookySound(sound);
+    setActiveSoundFx(sound);
+    setTimeout(() => setActiveSoundFx(null), 1200);
+  };
 
   const selectedTheme = HALLOWEEN_THEMES.find(t => t.id === selectedThemeId) || HALLOWEEN_THEMES[0];
 
@@ -470,51 +599,177 @@ export function HalloweenWishCreator({
               <div className={`absolute -inset-1.5 bg-gradient-to-r ${selectedTheme.glowGradient} rounded-3xl opacity-50 blur-lg transition duration-500`} />
 
               {/* The Card Board */}
-              <div className={`relative bg-gradient-to-b ${selectedTheme.cardBg} ${selectedTheme.borderColor} border-2 rounded-3xl p-5 sm:p-6 shadow-2xl overflow-hidden flex flex-col justify-between min-h-[460px] text-center space-y-4`}>
+              <div className={`relative bg-gradient-to-b ${selectedTheme.cardBg} ${selectedTheme.borderColor} border-2 rounded-3xl p-5 sm:p-6 shadow-2xl overflow-hidden flex flex-col justify-between min-h-[480px] text-center space-y-4`}>
                 
+                {/* Animated Bat Swarm Layer Swooping Across Card */}
+                <BatSwarmLayer onBatClick={() => handlePlaySound('bats')} />
+
+                {/* Delicate Corner Cobwebs */}
+                <IntricateCornerCobweb position="top-left" size={72} color="rgba(255,255,255,0.4)" className="absolute top-0 left-0" />
+                <IntricateCornerCobweb position="top-right" size={72} color="rgba(255,255,255,0.4)" className="absolute top-0 right-0" />
+
                 {/* Decorative Card Header */}
-                <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                  <FlyingBatSvg size={20} color="#ea580c" />
+                <div className="relative z-10 flex items-center justify-between border-b border-white/10 pb-3">
+                  <div
+                    onClick={() => handlePlaySound('bats')}
+                    className="cursor-pointer hover:scale-110 transition p-1"
+                    title="Click bat to hear fluttering wings!"
+                  >
+                    <AnimatedBatSvg size={22} color="#ea580c" glowColor="#f97316" />
+                  </div>
                   <span 
-                    className="text-[10px] font-mono tracking-widest uppercase font-bold px-2 py-0.5 rounded-full bg-black/40 border border-white/10"
+                    className="text-[10px] font-mono tracking-widest uppercase font-bold px-2.5 py-0.5 rounded-full bg-black/40 border border-white/10 flex items-center gap-1.5 shadow-sm"
                     style={{ color: selectedTheme.accentText }}
                   >
-                    {selectedTheme.name}
+                    <span>🎃</span>
+                    <span>{selectedTheme.name}</span>
                   </span>
-                  <SpiderWebSvg size={20} color="#94a3b8" />
+                  <div
+                    onClick={() => handlePlaySound('skeleton')}
+                    className="cursor-pointer hover:scale-110 transition p-1"
+                    title="Click skeleton to hear bone rattle!"
+                  >
+                    <ArticulatedSkeletonSvg size={24} waving={false} />
+                  </div>
                 </div>
 
                 {/* Centerpiece Vector Illustration */}
-                <div className="my-auto py-2 transform group-hover:scale-105 transition duration-300">
+                <div className="relative z-10 my-auto py-2 transform group-hover:scale-105 transition duration-300">
                   {selectedTheme.renderLargeArtwork ? selectedTheme.renderLargeArtwork() : selectedTheme.renderIllustration()}
                 </div>
 
                 {/* Dynamic Card Headline */}
-                <div className="space-y-2">
+                <div className="relative z-10 space-y-2">
                   <h3 className="text-xl sm:text-2xl font-serif text-white font-bold leading-snug drop-shadow-md">
                     {getHeadlinePreview()}
                   </h3>
 
                   {/* Pre-loaded Message Block */}
-                  <div className="p-3.5 rounded-2xl bg-black/50 border border-white/15 text-stone-200 text-xs sm:text-sm font-serif italic leading-relaxed backdrop-blur-sm shadow-inner text-left">
+                  <div className="p-3.5 rounded-2xl bg-black/60 border border-white/15 text-stone-200 text-xs sm:text-sm font-serif italic leading-relaxed backdrop-blur-sm shadow-inner text-left">
                     "{customMessage}"
                   </div>
                 </div>
 
                 {/* Card Footer Signature Badge */}
-                <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-stone-400">
+                <div className="relative z-10 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-stone-400">
                   <span className="font-medium" style={{ color: selectedTheme.accentText }}>
                     {getCardPreviewBadge()}
                   </span>
-                  <span className="text-[10px] uppercase font-mono text-stone-400">
-                    Ambient Audio & Glow
+                  <span className="text-[10px] uppercase font-mono text-stone-400 flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse" />
+                    <span>Ambient Chimes & Glow</span>
                   </span>
                 </div>
 
               </div>
             </div>
 
-            <p className="text-[11px] text-stone-400 text-center font-light pt-1">
+            {/* INTERACTIVE SPOOKY SOUNDS TOOLBAR */}
+            <div className="bg-stone-900/90 border border-stone-800/80 rounded-2xl p-3 backdrop-blur-md space-y-2 shadow-lg">
+              <div className="flex items-center justify-between px-1">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-orange-400 font-bold flex items-center gap-1.5">
+                  <Sparkles size={12} className="text-orange-400 animate-spin" />
+                  <span>Interactive Spooky Sounds</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={toggleMusic}
+                  className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold border transition cursor-pointer ${
+                    isPlayingMusic 
+                      ? 'bg-orange-500 text-stone-950 border-orange-400 animate-pulse shadow-sm' 
+                      : 'bg-white/10 text-stone-300 border-white/15 hover:bg-white/15'
+                  }`}
+                  title={isPlayingMusic ? 'Pause gothic chimes' : 'Play ambient gothic melody'}
+                >
+                  {isPlayingMusic ? <Volume2 size={11} /> : <VolumeX size={11} />}
+                  <span>{isPlayingMusic ? 'Gothic Chimes ON' : 'Play Music'}</span>
+                </button>
+              </div>
+
+              {/* Sound Effect Buttons */}
+              <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => handlePlaySound('bats')}
+                  className={`p-1.5 rounded-xl border text-[11px] font-semibold flex items-center justify-center gap-1 transition cursor-pointer ${
+                    activeSoundFx === 'bats' 
+                      ? 'bg-orange-500 text-stone-950 border-orange-400 scale-95 shadow-md shadow-orange-500/40' 
+                      : 'bg-white/5 hover:bg-orange-500/20 text-stone-200 border-white/10 hover:border-orange-500/40'
+                  }`}
+                  title="Flapping Bat Wings (click to hear!)"
+                >
+                  <span>🦇</span>
+                  <span>Bats</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handlePlaySound('skeleton')}
+                  className={`p-1.5 rounded-xl border text-[11px] font-semibold flex items-center justify-center gap-1 transition cursor-pointer ${
+                    activeSoundFx === 'skeleton' 
+                      ? 'bg-amber-500 text-stone-950 border-amber-400 scale-95 shadow-md shadow-amber-500/40' 
+                      : 'bg-white/5 hover:bg-amber-500/20 text-stone-200 border-white/10 hover:border-amber-500/40'
+                  }`}
+                  title="Skeleton Bone Rattle (click to hear!)"
+                >
+                  <span>💀</span>
+                  <span>Skeleton</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handlePlaySound('pumpkin')}
+                  className={`p-1.5 rounded-xl border text-[11px] font-semibold flex items-center justify-center gap-1 transition cursor-pointer ${
+                    activeSoundFx === 'pumpkin' 
+                      ? 'bg-orange-500 text-stone-950 border-orange-400 scale-95 shadow-md shadow-orange-500/40' 
+                      : 'bg-white/5 hover:bg-orange-500/20 text-stone-200 border-white/10 hover:border-orange-500/40'
+                  }`}
+                  title="Pumpkin Candle Ember Chime (click to hear!)"
+                >
+                  <span>🎃</span>
+                  <span>Pumpkin</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handlePlaySound('ghost')}
+                  className={`p-1.5 rounded-xl border text-[11px] font-semibold flex items-center justify-center gap-1 transition cursor-pointer ${
+                    activeSoundFx === 'ghost' 
+                      ? 'bg-purple-500 text-stone-950 border-purple-400 scale-95 shadow-md shadow-purple-500/40' 
+                      : 'bg-white/5 hover:bg-purple-500/20 text-stone-200 border-white/10 hover:border-purple-500/40'
+                  }`}
+                  title="Ghostly Theremin Wail (click to hear!)"
+                >
+                  <span>👻</span>
+                  <span>Ghost</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handlePlaySound('thunder')}
+                  className={`p-1.5 rounded-xl border text-[11px] font-semibold flex items-center justify-center gap-1 transition cursor-pointer ${
+                    activeSoundFx === 'thunder' 
+                      ? 'bg-cyan-500 text-stone-950 border-cyan-400 scale-95 shadow-md shadow-cyan-500/40' 
+                      : 'bg-white/5 hover:bg-cyan-500/20 text-stone-200 border-white/10 hover:border-cyan-500/40'
+                  }`}
+                  title="Deep Storm Thunder (click to hear!)"
+                >
+                  <span>⚡</span>
+                  <span>Thunder</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handlePlaySound('bell')}
+                  className={`p-1.5 rounded-xl border text-[11px] font-semibold flex items-center justify-center gap-1 transition cursor-pointer ${
+                    activeSoundFx === 'bell' 
+                      ? 'bg-indigo-500 text-stone-950 border-indigo-400 scale-95 shadow-md shadow-indigo-500/40' 
+                      : 'bg-white/5 hover:bg-indigo-500/20 text-stone-200 border-white/10 hover:border-indigo-500/40'
+                  }`}
+                  title="Gothic Manor Church Bell (click to hear!)"
+                >
+                  <span>🔔</span>
+                  <span>Bell</span>
+                </button>
+              </div>
+            </div>
+
+            <p className="text-[11px] text-stone-400 text-center font-light pt-0.5">
               Message pre-loaded • Pick any greeting below to customize instantly
             </p>
 

@@ -451,6 +451,194 @@ export class MelodicSynthesizer {
   public isPlaying(): boolean {
     return this.isSynthesizing;
   }
+
+  /**
+   * Spooky Procedural Sound Effects Engine (Pure Web Audio synthesis)
+   * Supports: bats (flapping wings), skeleton (bone rattle), ghost (eerie wail),
+   * pumpkin (mystic ember chime), thunder (sub-bass storm rumble), bell (gothic manor chimes).
+   */
+  public playSpookySound(fx: 'bats' | 'skeleton' | 'ghost' | 'pumpkin' | 'thunder' | 'bell'): void {
+    this.initContext();
+    if (!this.ctx || !this.rootGain) return;
+
+    const ctx = this.ctx;
+    const now = ctx.currentTime;
+
+    try {
+      if (ctx.state === 'suspended') {
+        ctx.resume();
+      }
+
+      switch (fx) {
+        case 'bats': {
+          // Rapid fluttering bat wing whooshes
+          const flapTimes = [0, 0.07, 0.14, 0.22, 0.30];
+          flapTimes.forEach((delay, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            const filter = ctx.createBiquadFilter();
+
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(800 + idx * 100, now + delay);
+            filter.Q.setValueAtTime(2.5, now + delay);
+
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(280 - idx * 15, now + delay);
+            osc.frequency.exponentialRampToValueAtTime(75, now + delay + 0.05);
+
+            gain.gain.setValueAtTime(0, now + delay);
+            gain.gain.linearRampToValueAtTime(0.55, now + delay + 0.01);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.06);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(this.rootGain!);
+
+            osc.start(now + delay);
+            osc.stop(now + delay + 0.07);
+          });
+          break;
+        }
+
+        case 'skeleton': {
+          // Sharp bone clatter / marimba rattle
+          const clatterFreqs = [1250, 1050, 1400, 890, 1150, 780];
+          clatterFreqs.forEach((freq, idx) => {
+            const delay = idx * 0.055;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + delay);
+            osc.frequency.exponentialRampToValueAtTime(freq * 0.8, now + delay + 0.04);
+
+            gain.gain.setValueAtTime(0, now + delay);
+            gain.gain.linearRampToValueAtTime(0.65, now + delay + 0.005);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.05);
+
+            osc.connect(gain);
+            gain.connect(this.rootGain!);
+
+            osc.start(now + delay);
+            osc.stop(now + delay + 0.06);
+          });
+          break;
+        }
+
+        case 'ghost': {
+          // Ethereal theremin gliding wail with eerie vibrato
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const lfo = ctx.createOscillator();
+          const lfoGain = ctx.createGain();
+
+          lfo.frequency.setValueAtTime(5.5, now); // 5.5 Hz spooky vibrato
+          lfoGain.gain.setValueAtTime(22, now);
+          lfo.connect(osc.frequency);
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(360, now);
+          osc.frequency.linearRampToValueAtTime(580, now + 0.6);
+          osc.frequency.linearRampToValueAtTime(320, now + 1.3);
+
+          gain.gain.setValueAtTime(0, now);
+          gain.gain.linearRampToValueAtTime(0.4, now + 0.25);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 1.4);
+
+          osc.connect(gain);
+          gain.connect(this.rootGain!);
+
+          lfo.start(now);
+          osc.start(now);
+          lfo.stop(now + 1.4);
+          osc.stop(now + 1.4);
+          break;
+        }
+
+        case 'pumpkin': {
+          // Mystic ember chime / glowing chord
+          const chord = [293.66, 349.23, 415.30, 493.88, 587.33]; // D diminished 7th
+          chord.forEach((freq, idx) => {
+            const delay = idx * 0.07;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + delay);
+
+            gain.gain.setValueAtTime(0, now + delay);
+            gain.gain.linearRampToValueAtTime(0.45, now + delay + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + delay + 1.2);
+
+            osc.connect(gain);
+            gain.connect(this.rootGain!);
+
+            osc.start(now + delay);
+            osc.stop(now + delay + 1.3);
+          });
+          break;
+        }
+
+        case 'thunder': {
+          // Low-frequency storm rumble
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const filter = ctx.createBiquadFilter();
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(180, now);
+          filter.frequency.linearRampToValueAtTime(70, now + 1.5);
+
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(80, now);
+          osc.frequency.linearRampToValueAtTime(38, now + 1.6);
+
+          gain.gain.setValueAtTime(0, now);
+          gain.gain.linearRampToValueAtTime(0.7, now + 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 1.7);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.rootGain!);
+
+          osc.start(now);
+          osc.stop(now + 1.8);
+          break;
+        }
+
+        case 'bell': {
+          // Gothic church manor bell
+          const partials = [
+            { f: 220, g: 0.7, d: 2.5 },
+            { f: 330, g: 0.35, d: 2.0 },
+            { f: 440, g: 0.25, d: 1.6 },
+            { f: 554.37, g: 0.18, d: 1.2 }
+          ];
+
+          partials.forEach((p) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(p.f, now);
+
+            gain.gain.setValueAtTime(0, now);
+            gain.gain.linearRampToValueAtTime(p.g, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + p.d);
+
+            osc.connect(gain);
+            gain.connect(this.rootGain!);
+
+            osc.start(now);
+            osc.stop(now + p.d);
+          });
+          break;
+        }
+      }
+    } catch (e) {
+      console.warn('[AudioSynth] Spooky sound error:', e);
+    }
+  }
 }
 
 // Global single instances keep AudioContext lifecycle clean
