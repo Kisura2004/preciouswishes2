@@ -1,0 +1,88 @@
+import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { ShieldCheck, X } from 'lucide-react';
+
+export default function CookieConsentBanner() {
+  const [visible, setVisible] = useState<boolean>(false);
+
+  useEffect(() => {
+    try {
+      const consent = localStorage.getItem('preciouswishes_cookie_consent');
+      if (!consent) {
+        // Small delay so it animates in smoothly
+        const timer = setTimeout(() => setVisible(true), 1200);
+        return () => clearTimeout(timer);
+      }
+    } catch {
+      // localStorage may fail in restricted iframes
+    }
+  }, []);
+
+  const handleAccept = () => {
+    try {
+      localStorage.setItem('preciouswishes_cookie_consent', 'accepted');
+    } catch {}
+    setVisible(false);
+  };
+
+  const handleDismiss = () => {
+    try {
+      localStorage.setItem('preciouswishes_cookie_consent', 'dismissed');
+    } catch {}
+    setVisible(false);
+  };
+
+  if (!visible) return null;
+
+  return (
+    <div
+      role="region"
+      aria-label="Privacy & Cookie Preferences"
+      className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-50 animate-slideUp"
+    >
+      <div className="bg-stone-900/95 backdrop-blur-md text-white border border-stone-700/80 rounded-2xl p-4 sm:p-5 shadow-2xl space-y-3">
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <div className="p-1.5 rounded-lg bg-amber-400/20 text-amber-300">
+              <ShieldCheck size={16} />
+            </div>
+            <h4 className="text-xs font-bold text-stone-100 font-serif">
+              Privacy & Advertising Transparency
+            </h4>
+          </div>
+          <button
+            type="button"
+            onClick={handleDismiss}
+            aria-label="Dismiss cookie notice"
+            className="text-stone-400 hover:text-white p-1 rounded-lg transition cursor-pointer"
+          >
+            <X size={14} />
+          </button>
+        </div>
+
+        <p className="text-[11px] text-stone-300 font-light leading-relaxed">
+          PreciousWishes uses a zero-data card architecture. We and trusted advertising partners like Google AdSense use standard cookies to ensure security and support free greetings. We never sell your personal information or store card messages.
+        </p>
+
+        <div className="flex items-center justify-between gap-3 pt-1">
+          <Link
+            to="/privacy-policy"
+            className="text-[11px] text-amber-300 hover:text-amber-200 underline transition font-medium"
+          >
+            Privacy Policy & Opt-Out
+          </Link>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleAccept}
+              className="px-4 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-bold transition shadow-sm cursor-pointer active:scale-95"
+            >
+              Accept All
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

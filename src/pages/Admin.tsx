@@ -1642,7 +1642,7 @@ export default function Admin() {
                 <div className="space-y-1.5 max-w-2xl">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-sm font-bold text-stone-900">
-                      🎄 Interactive Christmas Wish Card Feature
+                      Christmas Wish Card Feature
                     </span>
                     {siteConfig.features?.interactiveWishCardEnabled !== false ? (
                       <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
@@ -1715,7 +1715,7 @@ export default function Admin() {
                 <div className="space-y-1.5 max-w-2xl">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-sm font-bold text-stone-900">
-                      Interactive Halloween Greeting Cards & Wishes
+                      Halloween Greeting Cards & Wishes
                     </span>
                     {siteConfig.features?.halloweenWishCardEnabled !== false ? (
                       <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
@@ -1779,6 +1779,125 @@ export default function Admin() {
                   </button>
                   <span className="text-xs font-bold text-stone-800 w-12 text-left">
                     {siteConfig.features?.halloweenWishCardEnabled !== false ? 'ON' : 'OFF'}
+                  </span>
+                </div>
+              </div>
+
+              {/* GLOBAL FESTIVAL YEAR SETTING */}
+              <div className="p-5 rounded-2xl bg-amber-50/70 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="space-y-1 max-w-xl">
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm font-bold text-stone-900">
+                      Global Festival & Greetings Year
+                    </span>
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-amber-200/80 text-amber-900">
+                      {siteConfig.features?.festivalYear === 'auto' || !siteConfig.features?.festivalYear
+                        ? `Auto-Fetched (${new Date().getFullYear()})`
+                        : `Fixed: ${siteConfig.features.festivalYear}`}
+                    </span>
+                  </div>
+                  <p className="text-xs text-stone-600">
+                    Controls the year displayed on seasonal cards, headers, metadata, and blessings (e.g. "Diwali 2026", "Christmas 2026", "New Year 2027"). Choose Auto to always fetch the current live calendar year, or lock to a specific year.
+                  </p>
+                </div>
+                <div className="shrink-0 flex items-center gap-2">
+                  <label className="text-xs font-semibold text-stone-700">Festival Year:</label>
+                  <select
+                    disabled={featureToggleLoading}
+                    value={siteConfig.features?.festivalYear || 'auto'}
+                    onChange={async (e) => {
+                      const selected = e.target.value;
+                      setFeatureToggleLoading(true);
+                      try {
+                        await updateFeatures({ festivalYear: selected });
+                        setFeatureToggleMsg(`Festival year updated to: ${selected === 'auto' ? `Auto (${new Date().getFullYear()})` : selected}`);
+                        setTimeout(() => setFeatureToggleMsg(''), 4000);
+                      } finally {
+                        setFeatureToggleLoading(false);
+                      }
+                    }}
+                    className="bg-white border border-stone-300 rounded-xl px-3 py-1.5 text-xs font-bold text-stone-800 shadow-sm focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer"
+                  >
+                    <option value="auto">Auto-Fetch Current Year ({new Date().getFullYear()})</option>
+                    <option value="2025">2025</option>
+                    <option value="2026">2026</option>
+                    <option value="2027">2027</option>
+                    <option value="2028">2028</option>
+                    <option value="2029">2029</option>
+                    <option value="2030">2030</option>
+                  </select>
+                </div>
+              </div>
+
+              {/* SWITCH: DEEPAWALI (DIWALI) FESTIVAL GREETING CARDS */}
+              <div className="p-5 rounded-2xl bg-amber-50/60 border border-amber-300/80 flex flex-col md:flex-row md:items-center justify-between gap-4 transition hover:bg-amber-50/90">
+                <div className="space-y-1.5 max-w-2xl">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-sm font-bold text-stone-900">
+                      Deepawali (Diwali) Festival Greeting Cards & Lights
+                    </span>
+                    {siteConfig.features?.deepawaliWishCardEnabled !== false ? (
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                        <span>Enabled & Active</span>
+                      </span>
+                    ) : (
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-rose-100 text-rose-800 border border-rose-300 flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
+                        <span>Disabled & Hidden</span>
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-xs text-stone-600 leading-relaxed">
+                    Controls visibility of the Deepawali (Diwali) Festival of Lights greetings (at <code>/deepawali-card</code> and <code>/diwali-card</code>). Includes radiant flickering clay diyas, colorful sacred rangoli mandalas, sparkler fireworks animations, and spiritual festival wishes.
+                  </p>
+                  <div className="flex items-center gap-3 pt-1 text-[11px] text-stone-500">
+                    <a
+                      href="/deepawali-card"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-amber-700 hover:text-amber-900 font-semibold inline-flex items-center gap-1 underline"
+                    >
+                      <span>Preview /deepawali-card page</span>
+                      <ExternalLink size={11} />
+                    </a>
+                  </div>
+                </div>
+
+                <div className="shrink-0 flex items-center gap-3">
+                  <button
+                    type="button"
+                    disabled={featureToggleLoading}
+                    onClick={async () => {
+                      const current = siteConfig.features?.deepawaliWishCardEnabled !== false;
+                      const next = !current;
+                      setFeatureToggleLoading(true);
+                      try {
+                        await updateFeatures({ deepawaliWishCardEnabled: next });
+                        setFeatureToggleMsg(`Deepawali Greeting Cards feature is now ${next ? 'TURNED ON' : 'TURNED OFF'}`);
+                        setTimeout(() => setFeatureToggleMsg(''), 4000);
+                      } finally {
+                        setFeatureToggleLoading(false);
+                      }
+                    }}
+                    className={`relative inline-flex items-center h-8 w-16 shrink-0 cursor-pointer rounded-full transition-colors duration-200 ease-in-out focus:outline-none border-2 ${
+                      siteConfig.features?.deepawaliWishCardEnabled !== false
+                        ? 'bg-amber-600 border-amber-700'
+                        : 'bg-stone-300 border-stone-400'
+                    }`}
+                    role="switch"
+                    aria-checked={siteConfig.features?.deepawaliWishCardEnabled !== false}
+                    title="Toggle Deepawali Greeting Cards On / Off"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
+                        siteConfig.features?.deepawaliWishCardEnabled !== false ? 'translate-x-8' : 'translate-x-1'
+                      }`}
+                    />
+                  </button>
+                  <span className="text-xs font-bold text-stone-800 w-12 text-left">
+                    {siteConfig.features?.deepawaliWishCardEnabled !== false ? 'ON' : 'OFF'}
                   </span>
                 </div>
               </div>
@@ -2601,6 +2720,125 @@ export default function Admin() {
                   <span className="text-sm font-extrabold text-stone-900 w-12 text-left">
                     {siteConfig.features?.halloweenWishCardEnabled !== false ? 'ON' : 'OFF'}
                   </span>
+                </div>
+              </div>
+
+              {/* SWITCH: DEEPAWALI (DIWALI) FESTIVAL GREETING CARDS */}
+              <div className="p-6 rounded-2xl bg-amber-50 border border-amber-300 flex flex-col md:flex-row md:items-center justify-between gap-5">
+                <div className="space-y-2 max-w-2xl">
+                  <div className="flex items-center gap-2.5 flex-wrap">
+                    <span className="text-base font-bold text-stone-900">
+                      Deepawali (Diwali) Festival Greeting Cards & Lights
+                    </span>
+                    {siteConfig.features?.deepawaliWishCardEnabled !== false ? (
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                        <span>Enabled & Active</span>
+                      </span>
+                    ) : (
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-rose-100 text-rose-800 border border-rose-300 flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
+                        <span>Disabled & Hidden</span>
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-xs text-stone-600 leading-relaxed">
+                    When switched <strong>ON</strong>, visitors can send Shubh Deepawali & Diwali wishes with flickering terracotta diyas, sacred lotus rangoli mandalas, sparkler fireworks animations, and ambient sitar chimes across the Home page, Navbar, and Footer. When switched <strong>OFF</strong>, these buttons and navigation links are completely hidden.
+                  </p>
+                  <div className="flex items-center gap-4 pt-1 text-xs text-stone-500">
+                    <a
+                      href="/deepawali-card"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-amber-700 hover:text-amber-900 font-semibold inline-flex items-center gap-1 underline"
+                    >
+                      <span>Open Live /deepawali-card Page</span>
+                      <ExternalLink size={12} />
+                    </a>
+                  </div>
+                </div>
+
+                <div className="shrink-0 flex items-center gap-4">
+                  <button
+                    type="button"
+                    disabled={featureToggleLoading}
+                    onClick={async () => {
+                      const current = siteConfig.features?.deepawaliWishCardEnabled !== false;
+                      const next = !current;
+                      setFeatureToggleLoading(true);
+                      try {
+                        await updateFeatures({ deepawaliWishCardEnabled: next });
+                        setFeatureToggleMsg(`Deepawali Greeting Cards feature is now ${next ? 'TURNED ON' : 'TURNED OFF'}`);
+                        setTimeout(() => setFeatureToggleMsg(''), 4000);
+                      } finally {
+                        setFeatureToggleLoading(false);
+                      }
+                    }}
+                    className={`relative inline-flex items-center h-9 w-18 shrink-0 cursor-pointer rounded-full transition-colors duration-200 ease-in-out focus:outline-none border-2 ${
+                      siteConfig.features?.deepawaliWishCardEnabled !== false
+                        ? 'bg-amber-600 border-amber-700'
+                        : 'bg-stone-300 border-stone-400'
+                    }`}
+                    role="switch"
+                    aria-checked={siteConfig.features?.deepawaliWishCardEnabled !== false}
+                    title="Toggle Deepawali Festival Greeting Cards On / Off"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none inline-block h-7 w-7 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
+                        siteConfig.features?.deepawaliWishCardEnabled !== false ? 'translate-x-9' : 'translate-x-1'
+                      }`}
+                    />
+                  </button>
+                  <span className="text-sm font-extrabold text-stone-900 w-12 text-left">
+                    {siteConfig.features?.deepawaliWishCardEnabled !== false ? 'ON' : 'OFF'}
+                  </span>
+                </div>
+              </div>
+
+              {/* GLOBAL FESTIVAL YEAR SETTING */}
+              <div className="p-6 rounded-2xl bg-amber-50/70 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                <div className="space-y-1.5 max-w-xl">
+                  <div className="flex items-center gap-2.5 flex-wrap">
+                    <span className="text-base font-bold text-stone-900">
+                      Global Festival & Greetings Year
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-amber-200/80 text-amber-900 border border-amber-300">
+                      {siteConfig.features?.festivalYear === 'auto' || !siteConfig.features?.festivalYear
+                        ? `Auto-Fetched (${new Date().getFullYear()})`
+                        : `Fixed: ${siteConfig.features.festivalYear}`}
+                    </span>
+                  </div>
+                  <p className="text-xs text-stone-600 leading-relaxed">
+                    Controls the year displayed on seasonal festival cards, headers, metadata, and greetings (e.g. "Diwali 2026", "Christmas 2026", "New Year 2027"). Choose Auto to automatically fetch the current calendar year, or lock to a specific year.
+                  </p>
+                </div>
+                <div className="shrink-0 flex items-center gap-2">
+                  <label className="text-xs font-semibold text-stone-700">Festival Year:</label>
+                  <select
+                    disabled={featureToggleLoading}
+                    value={siteConfig.features?.festivalYear || 'auto'}
+                    onChange={async (e) => {
+                      const selected = e.target.value;
+                      setFeatureToggleLoading(true);
+                      try {
+                        await updateFeatures({ festivalYear: selected });
+                        setFeatureToggleMsg(`Festival year updated to: ${selected === 'auto' ? `Auto (${new Date().getFullYear()})` : selected}`);
+                        setTimeout(() => setFeatureToggleMsg(''), 4000);
+                      } finally {
+                        setFeatureToggleLoading(false);
+                      }
+                    }}
+                    className="bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs font-bold text-stone-800 shadow-sm focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer"
+                  >
+                    <option value="auto">Auto-Fetch Current Year ({new Date().getFullYear()})</option>
+                    <option value="2025">2025</option>
+                    <option value="2026">2026</option>
+                    <option value="2027">2027</option>
+                    <option value="2028">2028</option>
+                    <option value="2029">2029</option>
+                    <option value="2030">2030</option>
+                  </select>
                 </div>
               </div>
             </div>

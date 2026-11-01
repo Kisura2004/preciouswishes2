@@ -237,6 +237,28 @@ export const MELODIES: Record<string, { title: string; bpm: number; notes: Synth
       { note: 'G5', duration: 2.0 }, { note: 'F5', duration: 1.0 }, { note: 'E5', duration: 1.0 }, { note: 'D5', duration: 2.0 },
       { note: 'REST', duration: 1.0 }
     ]
+  },
+  deepawali: {
+    title: 'Sacred Diwali Raag of Lights',
+    bpm: 96,
+    notes: [
+      { note: 'C4', duration: 1.5 }, { note: 'D4', duration: 0.5 }, { note: 'E4', duration: 1.0 }, { note: 'G4', duration: 1.0 },
+      { note: 'A4', duration: 2.0 }, { note: 'C5', duration: 2.0 }, { note: 'D5', duration: 2.0 },
+      { note: 'C5', duration: 1.5 }, { note: 'A4', duration: 0.5 }, { note: 'G4', duration: 2.0 },
+      { note: 'E4', duration: 1.5 }, { note: 'D4', duration: 0.5 }, { note: 'C4', duration: 3.0 },
+      { note: 'REST', duration: 1.0 }
+    ]
+  },
+  diwali: {
+    title: 'Auspicious Diwali Diyas',
+    bpm: 96,
+    notes: [
+      { note: 'C4', duration: 1.5 }, { note: 'D4', duration: 0.5 }, { note: 'E4', duration: 1.0 }, { note: 'G4', duration: 1.0 },
+      { note: 'A4', duration: 2.0 }, { note: 'C5', duration: 2.0 }, { note: 'D5', duration: 2.0 },
+      { note: 'C5', duration: 1.5 }, { note: 'A4', duration: 0.5 }, { note: 'G4', duration: 2.0 },
+      { note: 'E4', duration: 1.5 }, { note: 'D4', duration: 0.5 }, { note: 'C4', duration: 3.0 },
+      { note: 'REST', duration: 1.0 }
+    ]
   }
 };
 

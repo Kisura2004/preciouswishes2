@@ -6,6 +6,7 @@ import { SiteConfigProvider } from './context/SiteConfigContext';
 // Custom routing components
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import CookieConsentBanner from './components/CookieConsentBanner';
 
 // Pages
 import Home from './pages/Home';
@@ -26,6 +27,7 @@ import WishCard from './pages/WishCard';
 import WishesLibrary from './pages/WishesLibrary';
 import EditorialPolicy from './pages/EditorialPolicy';
 import KeywordLanding from './pages/KeywordLanding';
+import DeepawaliCard from './pages/DeepawaliCard';
 import NotFound from './pages/NotFound';
 import { usePageTracker } from './hooks/usePageTracker';
 
@@ -342,6 +344,11 @@ function PageTrackerRunner() {
               <Route path="/halloween-card" element={<WishCard defaultTheme="halloween" />} />
               <Route path="/halloween-cards" element={<WishCard defaultTheme="halloween" />} />
               <Route path="/halloween" element={<WishCard defaultTheme="halloween" />} />
+              <Route path="/deepawali-card" element={<DeepawaliCard />} />
+              <Route path="/diwali-card" element={<DeepawaliCard />} />
+              <Route path="/diwali-cards" element={<DeepawaliCard />} />
+              <Route path="/deepawali" element={<DeepawaliCard />} />
+              <Route path="/diwali" element={<DeepawaliCard />} />
 
               {/* DEDICATED CARD TYPE SEO ROUTES (GOOGLE INDEXED) */}
               <Route path="/birthday-cards" element={<TemplateCategory />} />
@@ -386,6 +393,9 @@ function PageTrackerRunner() {
 
           {/* ORGANIZED SITE FOOTER */}
           <Footer />
+
+          {/* COOKIE & PRIVACY CONSENT BANNER FOR ADSENSE COMPLIANCE */}
+          <CookieConsentBanner />
 
         </div>
       </BrowserRouter>

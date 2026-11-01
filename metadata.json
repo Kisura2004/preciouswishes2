@@ -1,6 +1,6 @@
 {
   "name": "PreciousWishes",
-  "description": "Create custom birthday cards, congratulations wishes, and greeting cards with 3D folding animations, music, and instant shareable links on PreciousWishes.",
+  "description": "Free e-card creator, wish card link sender, and online greeting card maker with 3D folding animations, music, and instant shareable links.",
   "requestFramePermissions": [
     "camera"
   ],

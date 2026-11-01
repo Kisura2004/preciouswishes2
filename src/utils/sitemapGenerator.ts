@@ -31,6 +31,8 @@ export const EXPANDABLE_TEMPLATE_CATEGORIES = [
   'anniversary',
   'christmas',
   'halloween',
+  'deepawali',
+  'diwali',
   'thanksgiving',
   'mothersday',
   'mothers-day',

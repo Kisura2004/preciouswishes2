@@ -15,6 +15,7 @@ Allow: /blog
 Allow: /christmas-cards
 Allow: /congratulations-card-generator
 Allow: /congratulations-cards
+Allow: /diwali-cards
 Allow: /gallery
 Allow: /get-well-cards
 Allow: /greeting-card-generator
@@ -48,6 +49,7 @@ Allow: /blog
 Allow: /christmas-cards
 Allow: /congratulations-card-generator
 Allow: /congratulations-cards
+Allow: /diwali-cards
 Allow: /gallery
 Allow: /get-well-cards
 Allow: /greeting-card-generator
@@ -81,6 +83,7 @@ Allow: /blog
 Allow: /christmas-cards
 Allow: /congratulations-card-generator
 Allow: /congratulations-cards
+Allow: /diwali-cards
 Allow: /gallery
 Allow: /get-well-cards
 Allow: /greeting-card-generator

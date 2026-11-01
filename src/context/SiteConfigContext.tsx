@@ -21,12 +21,24 @@ export interface CustomElement {
 export interface SiteFeatures {
   interactiveWishCardEnabled: boolean;
   halloweenWishCardEnabled: boolean;
+  deepawaliWishCardEnabled: boolean;
+  festivalYear?: string;
 }
 
 export const DEFAULT_FEATURES: SiteFeatures = {
   interactiveWishCardEnabled: true,
   halloweenWishCardEnabled: true,
+  deepawaliWishCardEnabled: true,
+  festivalYear: 'auto',
 };
+
+export function getResolvedFestivalYear(configYear?: string): number {
+  if (!configYear || configYear === 'auto') {
+    return new Date().getFullYear();
+  }
+  const parsed = parseInt(configYear, 10);
+  return isNaN(parsed) ? new Date().getFullYear() : parsed;
+}
 
 export interface SiteConfigState {
   branding: SiteBranding;

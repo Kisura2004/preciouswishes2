@@ -748,7 +748,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     design: {
       occasion: 'halloween',
       backgroundColor: '#1c0a02',
-      backgroundImage: 'https://images.unsplash.com/photo-1508361001413-7a9dca21d08a?auto=format&fit=crop&w=1200&q=80',
+      backgroundImage: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1200&q=80',
       aspectRatio: 'portrait',
       musicTrack: 'halloween',
       elements: [
@@ -1204,7 +1204,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     design: {
       occasion: 'birthday',
       backgroundColor: '#fdf2f8',
-      backgroundImage: 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=1200&q=80',
+      backgroundImage: 'https://images.unsplash.com/photo-1507290439931-a861b5a38200?auto=format&fit=crop&w=1200&q=80',
       aspectRatio: 'portrait',
       musicTrack: 'birthday',
       elements: [
@@ -1246,7 +1246,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     design: {
       occasion: 'birthday',
       backgroundColor: '#fff1f2',
-      backgroundImage: 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=1200&q=80',
+      backgroundImage: 'https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=1200&q=80',
       aspectRatio: 'square',
       musicTrack: 'birthday',
       elements: [
@@ -1351,7 +1351,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     design: {
       occasion: 'christmas',
       backgroundColor: '#fef2f2',
-      backgroundImage: 'https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=1200&q=80',
+      backgroundImage: 'https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=1200&q=80',
       aspectRatio: 'landscape',
       musicTrack: 'christmas',
       elements: [
@@ -1372,7 +1372,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     design: {
       occasion: 'wedding',
       backgroundColor: '#fdf2f8',
-      backgroundImage: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80',
+      backgroundImage: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80',
       aspectRatio: 'landscape',
       musicTrack: 'wedding',
       elements: [
@@ -1389,11 +1389,11 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     occasion: 'getwell',
     tag: 'Get Well Soon',
     keywords: ['get well', 'recovery', 'health', 'flowers', 'comfort', 'hug', 'care'],
-    description: 'Bright sunlit sunflower photography for comforting get well wishes',
+    description: 'Tranquil sunlit coastal sunset photography for comforting get well wishes',
     design: {
       occasion: 'getwell',
       backgroundColor: '#f0fdf4',
-      backgroundImage: 'https://images.unsplash.com/photo-1470240731273-7821a6eeb6bd?auto=format&fit=crop&w=1200&q=80',
+      backgroundImage: 'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=1200&q=80',
       aspectRatio: 'landscape',
       musicTrack: 'getwell',
       elements: [
@@ -1414,7 +1414,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     design: {
       occasion: 'birthday',
       backgroundColor: '#eff6ff',
-      backgroundImage: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80',
+      backgroundImage: 'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=1200&q=80',
       aspectRatio: 'landscape',
       musicTrack: 'birthday',
       elements: [
@@ -1435,7 +1435,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     design: {
       occasion: 'birthday',
       backgroundColor: '#fdf2f8',
-      backgroundImage: 'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1200&q=80',
+      backgroundImage: 'https://images.unsplash.com/photo-1535141192574-5d4897c13136?auto=format&fit=crop&w=1200&q=80',
       aspectRatio: 'landscape',
       musicTrack: 'birthday',
       elements: [
@@ -1477,7 +1477,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     design: {
       occasion: 'birthday',
       backgroundColor: '#fefce8',
-      backgroundImage: 'https://images.unsplash.com/photo-1470240731273-7821a6eeb6bd?auto=format&fit=crop&w=1200&q=80',
+      backgroundImage: 'https://images.unsplash.com/photo-1528722828814-77b9b83aafb2?auto=format&fit=crop&w=1200&q=80',
       aspectRatio: 'landscape',
       musicTrack: 'birthday',
       elements: [
@@ -1498,7 +1498,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     design: {
       occasion: 'wedding',
       backgroundColor: '#ffffff',
-      backgroundImage: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80',
+      backgroundImage: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=80',
       aspectRatio: 'landscape',
       musicTrack: 'wedding',
       elements: [
@@ -1563,7 +1563,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     design: {
       occasion: 'birthday',
       backgroundColor: '#0f172a',
-      backgroundImage: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80',
+      backgroundImage: 'https://images.unsplash.com/photo-1509114397022-ed747cca3f65?auto=format&fit=crop&w=1200&q=80',
       aspectRatio: 'landscape',
       musicTrack: 'birthday',
       elements: [
@@ -1710,7 +1710,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     design: {
       occasion: 'congratulations',
       backgroundColor: '#0f172a',
-      backgroundImage: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
+      backgroundImage: 'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=1200&q=80',
       aspectRatio: 'landscape',
       musicTrack: 'congratulations',
       elements: [
@@ -1729,7 +1729,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     design: {
       occasion: 'mothersday',
       backgroundColor: '#fff5f5',
-      backgroundImage: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=80',
+      backgroundImage: 'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=1200&q=80',
       aspectRatio: 'landscape',
       musicTrack: 'acoustic',
       elements: [
@@ -1793,7 +1793,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     design: {
       occasion: 'congratulations',
       backgroundColor: '#f0f9ff',
-      backgroundImage: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80',
+      backgroundImage: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80',
       aspectRatio: 'landscape',
       musicTrack: 'congratulations',
       elements: [
@@ -1814,7 +1814,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     design: {
       occasion: 'thankyou',
       backgroundColor: '#fef3c7',
-      backgroundImage: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=1200&q=80',
+      backgroundImage: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=80',
       aspectRatio: 'landscape',
       musicTrack: 'thankyou',
       elements: [
@@ -1835,7 +1835,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     design: {
       occasion: 'anniversary',
       backgroundColor: '#0f172a',
-      backgroundImage: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
+      backgroundImage: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=80',
       aspectRatio: 'landscape',
       musicTrack: 'anniversary',
       elements: [
@@ -1862,6 +1862,28 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       elements: [
         { id: 'npf1', type: 'text', x: 50, y: 28, rotation: 0, zIndex: 1, text: 'PEACE & RESTFUL HEALING', fontFamily: 'font-serif', fontSize: 30, color: '#064e3b', align: 'center', bold: true },
         { id: 'npf2', type: 'text', x: 50, y: 72, rotation: 0, zIndex: 2, text: 'Take all the quiet time you need to rest, recharge, and heal. Thinking of you fondly.', fontFamily: 'font-sans', fontSize: 15, color: '#047857', align: 'center' }
+      ]
+    }
+  },
+
+  // DEEPAWALI / DIWALI SPECIAL TEMPLATE
+  {
+    id: 'deepawali_golden_diya_blessings',
+    title: 'Sacred Diwali Diya & Rangoli Blessings',
+    occasion: 'custom',
+    tag: 'Diwali Special',
+    keywords: ['diwali', 'deepawali', 'diwali wishes', 'diya', 'rangoli', 'festival of lights', 'hindu festival', 'deepavali', 'happy diwali', 'light', 'prosperity'],
+    description: 'Radiant golden clay diyas, auspicious rangoli patterns, and warm festive blessings for Shubh Deepawali',
+    design: {
+      occasion: 'custom',
+      backgroundColor: '#1a0500',
+      backgroundImage: 'https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=1200&q=80',
+      aspectRatio: 'portrait',
+      musicTrack: 'meditation',
+      elements: [
+        { id: 'dw1', type: 'text', x: 50, y: 18, rotation: 0, zIndex: 1, text: 'SHUBH DEEPAWALI', fontFamily: 'font-cinzel', fontSize: 32, color: '#f59e0b', align: 'center', bold: true, textGlowColor: '#d97706', textGlowRadius: 15 },
+        { id: 'dw2', type: 'text', x: 50, y: 46, rotation: 0, zIndex: 2, text: 'Festival of Lights & Prosperity', fontFamily: 'font-dancing', fontSize: 26, color: '#fef08a', align: 'center', bold: true },
+        { id: 'dw3', type: 'text', x: 50, y: 76, rotation: 0, zIndex: 3, text: 'May the divine light of Deepawali illuminate your path with joy, wisdom, good health, and abundant prosperity!', fontFamily: 'font-sans', fontSize: 14, color: '#ffedd5', align: 'center' }
       ]
     }
   }

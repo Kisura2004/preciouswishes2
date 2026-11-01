@@ -28,7 +28,9 @@ import {
   ZoomIn,
   ZoomOut,
   Hand,
-  Check
+  Check,
+  Keyboard,
+  X
 } from 'lucide-react';
 import { CardDesign, CardElement } from '../types';
 import { FONTS_LIST, TEXT_GRADIENTS, RATIO_PROFILES } from '../constants';
@@ -90,6 +92,21 @@ export default function CardWorkspace({
   const [isPanToolActive, setIsPanToolActive] = useState<boolean>(false);
   const [isSpacePressed, setIsSpacePressed] = useState<boolean>(false);
   const [showZoomMenu, setShowZoomMenu] = useState<boolean>(false);
+
+  // Desktop Arrow Keys Guide Popup State (can be closed, remembers dismissal, toggleable via keyboard icon)
+  const [showArrowHint, setShowArrowHint] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    const isDesktop = window.innerWidth >= 768;
+    const dismissed = localStorage.getItem('preciouswishes_arrow_hint_dismissed');
+    return isDesktop && !dismissed;
+  });
+
+  const handleDismissArrowHint = () => {
+    setShowArrowHint(false);
+    try {
+      localStorage.setItem('preciouswishes_arrow_hint_dismissed', 'true');
+    } catch {}
+  };
 
   const panStartRef = useRef<{ clientX: number; clientY: number; startPanX: number; startPanY: number; moved: boolean }>({
     clientX: 0,
@@ -320,33 +337,57 @@ export default function CardWorkspace({
         return;
       }
 
+      // Escape closes arrow key navigation hint
+      if (e.key === 'Escape' && showArrowHint) {
+        handleDismissArrowHint();
+        return;
+      }
+
+      // Keyboard Arrow Movement (pan canvas if no element selected, nudge element if selected)
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
+        e.preventDefault();
+
+        if (selectedElementId) {
+          const step = e.shiftKey ? 3 : 1; // Faster step with Shift
+          let dx = 0;
+          let dy = 0;
+          if (e.key === 'ArrowLeft') dx = -step;
+          if (e.key === 'ArrowRight') dx = step;
+          if (e.key === 'ArrowUp') dy = -step;
+          if (e.key === 'ArrowDown') dy = step;
+
+          const updatedElements = design.elements.map((el) => {
+            if (el.id !== selectedElementId) return el;
+            return {
+              ...el,
+              x: Math.max(0, Math.min(100, el.x + dx)),
+              y: Math.max(0, Math.min(100, el.y + dy))
+            };
+          });
+          onUpdateDesign({ ...design, elements: updatedElements });
+          return;
+        } else {
+          // Pan canvas viewport around
+          const panStep = e.shiftKey ? 80 : 30;
+          let dx = 0;
+          let dy = 0;
+          if (e.key === 'ArrowLeft') dx = panStep;
+          if (e.key === 'ArrowRight') dx = -panStep;
+          if (e.key === 'ArrowUp') dy = panStep;
+          if (e.key === 'ArrowDown') dy = -panStep;
+
+          setPanOffset((prev) => ({
+            x: prev.x + dx,
+            y: prev.y + dy
+          }));
+          return;
+        }
+      }
+
       if (!selectedElementId) return;
 
       const isCmdOrCtrl = e.metaKey || e.ctrlKey;
       const targetEl = design.elements.find((el) => el.id === selectedElementId);
-
-      // Keyboard Arrow Movement
-      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
-        e.preventDefault();
-        const step = e.shiftKey ? 3 : 1; // Faster step with Shift
-        let dx = 0;
-        let dy = 0;
-        if (e.key === 'ArrowLeft') dx = -step;
-        if (e.key === 'ArrowRight') dx = step;
-        if (e.key === 'ArrowUp') dy = -step;
-        if (e.key === 'ArrowDown') dy = step;
-
-        const updatedElements = design.elements.map((el) => {
-          if (el.id !== selectedElementId) return el;
-          return {
-            ...el,
-            x: Math.max(0, Math.min(100, el.x + dx)),
-            y: Math.max(0, Math.min(100, el.y + dy))
-          };
-        });
-        onUpdateDesign({ ...design, elements: updatedElements });
-        return;
-      }
 
       // Copy (Cmd/Ctrl + C)
       if (isCmdOrCtrl && e.key.toLowerCase() === 'c' && targetEl) {
@@ -391,7 +432,7 @@ export default function CardWorkspace({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedElementId, design, clipboardElement, readOnly]);
+  }, [selectedElementId, design, clipboardElement, readOnly, showArrowHint]);
 
   const handleHandleStart = (
     e: React.MouseEvent | React.TouchEvent,
@@ -2041,7 +2082,99 @@ export default function CardWorkspace({
             >
               <Maximize2 size={13} />
             </button>
+
+            <div className="w-px h-4 bg-stone-200 my-auto" />
+
+            {/* Desktop Navigation & Arrow Keys Guide Toggle */}
+            <button
+              type="button"
+              onClick={() => setShowArrowHint(prev => !prev)}
+              className={`p-1.5 rounded-xl transition cursor-pointer ${
+                showArrowHint
+                  ? 'bg-amber-400 text-stone-950 font-bold shadow-xs'
+                  : 'text-stone-600 hover:text-stone-900 hover:bg-stone-100'
+              }`}
+              title="Desktop Navigation & Arrow Keys Guide"
+              aria-label="Desktop Navigation Guide"
+            >
+              <Keyboard size={14} />
+            </button>
           </div>
+        )}
+
+        {/* DESKTOP ARROW KEYS CANVAS POPUP */}
+        {!readOnly && showArrowHint && (
+          <aside 
+            role="dialog"
+            aria-label="Desktop Canvas Arrow Keys Guide"
+            className="hidden md:flex absolute bottom-3 left-3 sm:bottom-4 sm:left-4 z-30 w-76 sm:w-80 flex-col bg-stone-950/95 backdrop-blur-md text-white p-3.5 rounded-2xl shadow-2xl border border-stone-800 animate-in fade-in slide-in-from-bottom-2 duration-200 select-none"
+          >
+            {/* Header */}
+            <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-stone-800/90">
+              <div className="flex items-center gap-2">
+                <div className="w-6 h-6 rounded-lg bg-amber-400/20 text-amber-400 flex items-center justify-center shrink-0 border border-amber-400/30">
+                  <Keyboard size={13} />
+                </div>
+                <div>
+                  <h4 className="text-xs font-bold text-stone-100 tracking-tight leading-none">Desktop Navigation</h4>
+                  <span className="text-[10px] text-amber-400 font-medium">Arrow keys ready</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={handleDismissArrowHint}
+                className="p-1 rounded-lg text-stone-400 hover:text-white hover:bg-stone-800 transition cursor-pointer"
+                title="Close popup"
+                aria-label="Close desktop arrow keys hint"
+              >
+                <X size={14} />
+              </button>
+            </div>
+
+            {/* Content & Shortcuts */}
+            <div className="py-2.5 space-y-2.5 text-[11px] text-stone-300">
+              {/* Pan Canvas */}
+              <div className="flex items-start gap-2.5">
+                <div className="flex items-center gap-0.5 shrink-0 pt-0.5">
+                  <kbd className="px-1.5 py-0.5 bg-stone-800 border-b-2 border-stone-700 text-[10px] font-mono text-stone-200 rounded">←</kbd>
+                  <kbd className="px-1.5 py-0.5 bg-stone-800 border-b-2 border-stone-700 text-[10px] font-mono text-stone-200 rounded">↑</kbd>
+                  <kbd className="px-1.5 py-0.5 bg-stone-800 border-b-2 border-stone-700 text-[10px] font-mono text-stone-200 rounded">↓</kbd>
+                  <kbd className="px-1.5 py-0.5 bg-stone-800 border-b-2 border-stone-700 text-[10px] font-mono text-stone-200 rounded">→</kbd>
+                </div>
+                <p className="leading-snug">
+                  <strong className="text-white">Move Around:</strong> Press arrow keys anytime to glide and pan across the canvas.
+                </p>
+              </div>
+
+              {/* Nudge Element */}
+              <div className="flex items-start gap-2.5">
+                <span className="shrink-0 px-1.5 py-0.5 bg-stone-800 border-b-2 border-stone-700 font-mono text-[9px] font-bold text-amber-400 rounded">
+                  Shift
+                </span>
+                <p className="leading-snug">
+                  <strong className="text-white">Nudge Elements:</strong> Select any text or sticker and press arrow keys to position it. Hold Shift for 3× faster movement.
+                </p>
+              </div>
+
+              {/* Helpful Tip */}
+              <div className="pt-0.5 text-[10px] text-stone-400 flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
+                <span>Tip: Hold <kbd className="px-1 py-0.5 bg-stone-800 text-stone-300 rounded font-mono text-[9px]">Space</kbd> + drag mouse to pan freely.</span>
+              </div>
+            </div>
+
+            {/* Footer Actions */}
+            <div className="pt-2 border-t border-stone-800/80 flex items-center justify-between">
+              <span className="text-[10px] text-stone-400 font-mono">Press Esc to close</span>
+              <button
+                type="button"
+                onClick={handleDismissArrowHint}
+                className="px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-bold transition cursor-pointer shadow-xs active:scale-95"
+              >
+                Got it
+              </button>
+            </div>
+          </aside>
         )}
       </div>
     </div>

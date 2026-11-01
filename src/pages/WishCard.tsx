@@ -29,7 +29,7 @@ import { db, doc, getDoc, setDoc } from '../lib/firebase';
 import { CatHeartLogo } from '../components/CatHeartLogo';
 import { globalSynth } from '../utils/audioSynth';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
-import { useSiteConfig } from '../context/SiteConfigContext';
+import { useSiteConfig, getResolvedFestivalYear } from '../context/SiteConfigContext';
 import { 
   FlyingBatSvg, 
   JackOLanternSvg, 
@@ -44,6 +44,12 @@ import {
   WitchCauldronSvg,
   BatSwarmLayer
 } from '../components/HalloweenAssets';
+import {
+  HighQualityChristmasTreeSvg,
+  SnowfallAnimationLayer,
+  GoldenBellClusterSvg,
+  ChristmasHollySvg
+} from '../components/ChristmasAssets';
 import HalloweenWishCreator, { HALLOWEEN_THEMES } from '../components/HalloweenWishCreator';
 import RecipientReturnCard from '../components/RecipientReturnCard';
 
@@ -265,6 +271,7 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
   const generatorRef = useRef<HTMLDivElement>(null);
 
   const isHalloween = (activeWish?.theme || selectedTheme) === 'halloween';
+  const festivalYear = getResolvedFestivalYear(siteConfig.features?.festivalYear);
   const hasSpecificReceivedWish = isHalloween && Boolean(wishIdFromUrl || nameFromUrl || recipientFromUrl || (activeWish && activeWish.id !== 'default'));
 
   const currentHalloweenStyle: HalloweenStyle = activeWish?.halloweenStyle || selectedHalloweenStyle || 'haunted_midnight';
@@ -579,14 +586,15 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
   const renderCenterpieceIllustration = () => {
     if (!isHalloween) {
       return (
-        <div className="relative flex flex-col items-center justify-center py-2">
-          <div className="text-6xl sm:text-7xl select-none filter drop-shadow-lg" style={{ animation: 'treeSparkle 4s ease-in-out infinite' }}>
-            🎄
-          </div>
-          <div className="flex items-center justify-center gap-3 pt-2 text-amber-300">
-            <Heart size={20} className="animate-pulse" />
-            <Gift size={22} className="animate-bounce" />
-            <Heart size={20} className="animate-pulse" />
+        <div className="relative flex flex-col items-center justify-center py-2 animate-fadeIn">
+          {/* High-Quality Christmas Tree Centerpiece with Glowing Baubles and Star */}
+          <HighQualityChristmasTreeSvg size={156} twinkle={true} />
+          <div className="flex items-center justify-center gap-3 pt-3">
+            <ChristmasHollySvg size={24} />
+            <span className="text-[11px] font-mono tracking-widest text-amber-300 uppercase font-bold">
+              Warm Season's Blessings {festivalYear}
+            </span>
+            <ChristmasHollySvg size={24} />
           </div>
         </div>
       );
@@ -875,10 +883,10 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
                         </>
                       ) : (
                         <>
-                          <div className="absolute top-4 left-4 select-none opacity-85"><span>🎄</span></div>
-                          <div className="absolute top-4 right-4 select-none opacity-85"><span>✨</span></div>
-                          <div className="absolute bottom-4 left-4 select-none opacity-85"><span>❄️</span></div>
-                          <div className="absolute bottom-4 right-4 select-none opacity-85"><span>🎁</span></div>
+                          <div className="absolute top-4 left-4 select-none opacity-90"><GoldenBellClusterSvg size={28} /></div>
+                          <div className="absolute top-4 right-4 select-none opacity-90"><ChristmasHollySvg size={26} /></div>
+                          <div className="absolute bottom-4 left-6 select-none opacity-90"><HighQualityChristmasTreeSvg size={44} twinkle={false} /></div>
+                          <div className="absolute bottom-4 right-6 select-none opacity-90"><GoldenBellClusterSvg size={28} /></div>
                         </>
                       )}
 
@@ -892,14 +900,14 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
                             {isHalloween ? (
                               <FlickeringJackOLanternSvg size={42} carvingStyle="vampire_fangs" glow={true} />
                             ) : (
-                              <Gift size={32} className="text-amber-300 animate-bounce" />
+                              <GoldenBellClusterSvg size={36} className="animate-pulse" />
                             )}
                           </div>
                         </div>
 
                         <div className="space-y-1">
                           <span className="text-[11px] uppercase tracking-widest text-amber-300 font-bold block">
-                            {isHalloween ? getHalloweenSealText() : 'Special Holiday Delivery'}
+                            {isHalloween ? getHalloweenSealText() : `Special Holiday Delivery ${festivalYear}`}
                           </span>
                           <h2 className="text-xl sm:text-2xl font-serif text-white font-semibold">
                             {isHalloween ? getHalloweenSealText() : <>From: <span className="underline decoration-amber-400 decoration-2">{currentDisplayName}</span></>}
@@ -926,6 +934,9 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
                       {/* Animated Bat Swarm Layer Swooping Across Card */}
                       {isHalloween && <BatSwarmLayer onBatClick={() => globalSynth.playSpookySound('bats')} />}
 
+                      {/* Gentle Winter Snowfall Layer across Christmas Card */}
+                      {!isHalloween && <SnowfallAnimationLayer intensity="medium" />}
+
                       {/* Delicate Corner Cobwebs */}
                       {isHalloween && (
                         <>
@@ -941,12 +952,12 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
                           onClick={() => isHalloween && globalSynth.playSpookySound('bats')}
                           title={isHalloween ? 'Tap bat to hear flutter!' : undefined}
                         >
-                          {isHalloween ? <AnimatedBatSvg size={24} color="#ea580c" /> : <span>🔔</span>}
+                          {isHalloween ? <AnimatedBatSvg size={24} color="#ea580c" /> : <GoldenBellClusterSvg size={24} />}
                         </div>
                         <div className="flex items-center gap-1.5">
                           <span className={`text-[11px] font-mono tracking-widest ${isHalloween ? currentStyleConfig.accentText : 'text-amber-300'} uppercase font-bold flex items-center gap-1.5`}>
                             {isHalloween && <span>🎃</span>}
-                            <span>{isHalloween ? (activeHalloweenThemeObj?.name || currentStyleConfig.badge) : 'Holiday Blessing 2026'}</span>
+                            <span>{isHalloween ? (activeHalloweenThemeObj?.name || currentStyleConfig.badge) : `Holiday Blessing ${festivalYear}`}</span>
                           </span>
                         </div>
                         <div 
@@ -954,7 +965,7 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
                           onClick={() => isHalloween && globalSynth.playSpookySound('skeleton')}
                           title={isHalloween ? 'Tap skeleton to hear bone rattle!' : undefined}
                         >
-                          {isHalloween ? <ArticulatedSkeletonSvg size={24} waving={false} /> : <span>⭐</span>}
+                          {isHalloween ? <ArticulatedSkeletonSvg size={24} waving={false} /> : <ChristmasHollySvg size={22} />}
                         </div>
                       </div>
 

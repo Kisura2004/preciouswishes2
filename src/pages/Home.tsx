@@ -15,7 +15,11 @@ import {
   Send,
   CheckCircle,
   Mail,
-  Gift
+  Gift,
+  Sparkles,
+  BookOpen,
+  Award,
+  CheckCircle2
 } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { CatHeartLogo } from '../components/CatHeartLogo';
@@ -25,12 +29,15 @@ import StarryBackground3D from '../components/three/StarryBackground3D';
 import ScrollFade from '../components/common/ScrollFade';
 import Interactive3DTiltCard from '../components/common/Interactive3DTiltCard';
 import { JackOLanternSvg } from '../components/HalloweenAssets';
+import { GoldenBellClusterSvg } from '../components/ChristmasAssets';
 import { useSiteConfig } from '../context/SiteConfigContext';
+import AdSenseBanner from '../components/AdSenseBanner';
 
 export default function Home() {
   const { siteConfig } = useSiteConfig();
   const isWishCardEnabled = siteConfig.features?.interactiveWishCardEnabled !== false;
   const isHalloweenEnabled = siteConfig.features?.halloweenWishCardEnabled !== false;
+  const isDeepawaliEnabled = siteConfig.features?.deepawaliWishCardEnabled !== false;
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -82,41 +89,74 @@ export default function Home() {
 
   const displayedTemplates = filteredTemplates.slice(0, visibleCount);
 
-  // SEO Structured Schema for Top Search Intent
+  // SEO Structured Schema with Rich WebApplication & FAQPage Graph for Top Search Indexing
   const homeSchema = {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "PreciousWishes - Free Greeting Card Generator & Online Wish Maker",
-    "description": "Free greeting card generator and online wish maker. Create custom birthday card generator designs, congratulations cards, and e-cards with music and instant shareable links. No sign-up, no hidden fees, zero data stored.",
-    "url": window.location.origin,
-    "applicationCategory": "GreetingCardGenerator",
-    "operatingSystem": "All",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "featureList": [
-      "Greeting Card Generator",
-      "Birthday Card Generator with Music",
-      "Congratulations Card Generator",
-      "Free Online Wish Maker",
-      "Make Wishes Online",
-      "Instant Shareable Links",
-      "Zero Personal Data Stored",
-      "No Hidden Fees"
-    ],
-    "potentialAction": {
-      "@type": "CreateAction",
-      "name": "Create a Free Greeting Card",
-      "target": `${window.location.origin}/create`
-    }
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": `${window.location.origin}/#webapp`,
+        "name": "PreciousWishes - Digital Greeting Cards & Celebration Wishes",
+        "description": "Design custom digital greeting cards, celebratory wishes, and seasonal greetings with gentle music, 3D envelope unboxing, and instant shareable links.",
+        "url": window.location.origin,
+        "applicationCategory": "GreetingCards",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Custom Typography & Curated Google Fonts",
+          "Ambient Procedural Soundscapes",
+          "3D Envelope Unboxing Animations",
+          "Instant Shareable Private Links",
+          "Zero Personal Data Stored",
+          "No Hidden Fees or Subscriptions"
+        ],
+        "potentialAction": {
+          "@type": "CreateAction",
+          "name": "Create a Greeting Card",
+          "target": `${window.location.origin}/create`
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${window.location.origin}/#faq`,
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is PreciousWishes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "PreciousWishes is an ad-balanced digital greeting platform combining physical-style 3D folding card physics, curated typography, and soothing musical soundscapes without forced app installs or user logins."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do recipients need an app or account to open cards?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Recipients simply tap the private share link to watch the 3D envelope open with falling particles and gentle ambient audio directly inside their native mobile or desktop browser."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is personal recipient data stored on servers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. PreciousWishes operates on a client-side architecture where card customizations are encoded directly in the URL parameters. Your private messages remain strictly between you and your recipient."
+            }
+          }
+        ]
+      }
+    ]
   };
 
   useDocumentMetadata({
-    title: "Free Greeting Card Generator & Online Wish Maker | PreciousWishes",
-    description: "Free greeting card generator and online wish maker. Create custom birthday card generator designs, congratulations cards, and e-cards with music and instant shareable links. No sign-up, no hidden fees, zero data stored.",
-    keywords: "greeting card generator, birthday card generator, free wish card, congratulations card generator, free online wish maker, wish generator, make wishes online, free e-cards, free greeting card maker, send wishes online",
+    title: "Digital Greeting Cards & Celebration Wishes | PreciousWishes",
+    description: "Design meaningful digital greeting cards and celebration wishes with gentle ambient music, 3D envelope physics, and instant shareable links. Zero sign-up required.",
+    keywords: "digital greeting cards, celebration wishes, e-cards with music, send birthday wishes, online greetings, wedding wishes, holiday cards, diwali wishes, christmas cards, animated greeting cards",
     structuredData: homeSchema
   });
 
@@ -141,50 +181,25 @@ export default function Home() {
             </div>
 
             <div className="space-y-4 max-w-3xl mx-auto pt-1">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-amber-300 text-xs font-bold uppercase tracking-wider shadow-sm">
-                <Heart size={13} className="text-amber-400" />
-                <span>Digital Stationery & Interactive Wishes</span>
-              </div>
-              
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif text-white leading-[1.15] tracking-tight font-medium drop-shadow-md">
                 Send Meaningful Digital Greeting Cards
               </h1>
               
               <p className="text-sm sm:text-base text-stone-300 font-light max-w-xl mx-auto leading-relaxed">
-                Design custom birthday cards, congratulations greetings, and seasonal wishes with gentle ambient music against a live 3D cosmic background. Share instantly with zero account barriers and zero personal data stored.
+                Design personalized digital cards and celebratory greetings with gentle ambient music against a live 3D cosmic background. Share instant private links with zero account barriers and zero personal data stored.
               </p>
-            </div>
-
-            {/* HIGH-INTENT KEYWORD SHORTCUT PILLS */}
-            <div className="flex flex-wrap items-center justify-center gap-2 pt-1 max-w-3xl mx-auto">
-              <Link
-                to="/birthday-card-generator"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold transition"
-              >
-                <span>🎂 Birthday Card Generator</span>
-              </Link>
-              <Link
-                to="/congratulations-card-generator"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold transition"
-              >
-                <span>🎉 Congratulations Card Generator</span>
-              </Link>
-              <Link
-                to="/wish-generator"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold transition"
-              >
-                <span>💌 Free Online Wish Maker</span>
-              </Link>
-              <Link
-                to="/greeting-card-generator"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold transition"
-              >
-                <span>💌 Greeting Card Generator</span>
-              </Link>
             </div>
             
             {/* Primary Action Buttons */}
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3 max-w-2xl mx-auto flex-wrap">
+              {isDeepawaliEnabled && (
+                <Link
+                  to="/deepawali-card"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-stone-950 px-7 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer shadow-lg hover:shadow-amber-400/40 border border-amber-300 hover:scale-105"
+                >
+                  <span className="tracking-wide">Send Deepawali Wishes</span>
+                </Link>
+              )}
               {isHalloweenEnabled && (
                 <Link
                   to="/halloween-card"
@@ -198,7 +213,7 @@ export default function Home() {
                   to="/wish"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-red-600 via-rose-600 to-amber-500 hover:from-red-500 hover:to-amber-400 text-white px-7 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer shadow-lg hover:shadow-red-500/30 border border-red-400/50"
                 >
-                  <span>🎄 Send Holiday Wish</span>
+                  <span>Send Holiday Wish</span>
                 </Link>
               )}
               <Link
@@ -296,9 +311,9 @@ export default function Home() {
         </section>
       )}
 
-      {/* DEDICATED SECTION: INTERACTIVE CHRISTMAS & HOLIDAY WISH SENDER */}
+      {/* DEDICATED SECTION: CHRISTMAS & HOLIDAY WISH SENDER */}
       {isWishCardEnabled && (
-        <section id="interactive-wish" className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
+        <section id="holiday-wish" className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
           <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#2a0e17] via-[#1a1424] to-[#0c1824] border border-amber-500/30 shadow-2xl p-6 sm:p-10 text-white">
             <div className="absolute top-0 right-0 w-80 h-80 bg-red-600/10 rounded-full blur-3xl pointer-events-none" />
             <div className="absolute bottom-0 left-0 w-80 h-80 bg-emerald-600/10 rounded-full blur-3xl pointer-events-none" />
@@ -307,11 +322,11 @@ export default function Home() {
               <div className="space-y-4 max-w-xl text-center md:text-left">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/80 border border-red-500/40 text-red-200 text-xs font-semibold">
                   <Gift size={13} className="text-amber-300" />
-                  <span>Special Feature • Interactive Wish Card</span>
+                  <span>Special Feature • Holiday Wish Card</span>
                 </div>
 
                 <h2 className="text-2xl sm:text-4xl font-serif font-bold text-white tracking-tight leading-tight">
-                  Send an Interactive Christmas Wish in 5 Seconds
+                  Send a Christmas Wish Card in 5 Seconds
                 </h2>
 
                 <p className="text-xs sm:text-sm text-stone-300 font-light leading-relaxed">
@@ -335,7 +350,7 @@ export default function Home() {
                     to="/wish"
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-stone-950 text-xs font-extrabold uppercase tracking-wider transition shadow-lg hover:shadow-amber-400/20 active:scale-97 cursor-pointer"
                   >
-                    <span>Open Interactive Wish Card</span>
+                    <span>Open Holiday Wish Card</span>
                     <ArrowRight size={14} />
                   </Link>
                   <Link
@@ -347,12 +362,14 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Interactive Preview Teaser Card Graphic */}
+              {/* Preview Teaser Card Graphic */}
               <div className="w-full max-w-xs shrink-0 transform hover:scale-102 transition duration-300">
                 <Link to="/wish" className="block relative group cursor-pointer">
                   <div className="absolute -inset-2 bg-gradient-to-r from-red-500 via-amber-400 to-emerald-500 rounded-3xl opacity-50 blur-lg group-hover:opacity-80 transition duration-300" />
                   <div className="relative bg-[#3b0a12] border border-amber-400/40 rounded-3xl p-5 shadow-2xl text-center space-y-3">
-                    <div className="text-4xl">🎄</div>
+                    <div className="flex justify-center items-center py-2">
+                      <GoldenBellClusterSvg size={48} className="transform group-hover:scale-110 transition duration-300" />
+                    </div>
                     <div className="text-xs uppercase tracking-widest text-amber-300 font-bold">
                       Holiday Wish Card
                     </div>
@@ -616,55 +633,58 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SEO KEYWORD FEATURE SECTION FOR SEARCH ENGINE INDEXING */}
+      {/* EDITORIAL CARD COLLECTION & HIGHLIGHTS */}
       <section className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 pt-4">
         <div className="border border-stone-200/60 bg-stone-50/80 rounded-3xl p-8 space-y-6">
           <div className="text-center space-y-2 max-w-2xl mx-auto">
             <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-amber-800 bg-amber-100/80 px-3 py-1 rounded-full border border-amber-200">
-              #1 Free E-Card Generator & Wish Sender
+              Editorial Card Collection
             </span>
             <h2 className="text-2xl sm:text-3xl font-serif text-stone-900">
-              Send Free E-Cards & Birthday Wishes Instantly
+              Digital Greetings & Celebration Wishes
             </h2>
             <p className="text-xs text-stone-600 font-light leading-relaxed">
-              PreciousWishes is the ultimate free e-card generator designed to make sending digital greetings, birthday wishes, and Mother's Day cards simple, fast, and completely free.
+              PreciousWishes crafts heartfelt digital greeting cards with gentle acoustic melodies, 3D envelope unboxing, and instant private sharing links across all modern devices.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
             <div className="p-5 bg-white rounded-2xl border border-stone-200 space-y-2">
-              <h3 className="text-sm font-bold text-stone-900 font-serif">🎂 Birthday Wishes E-Cards</h3>
+              <h3 className="text-sm font-bold text-stone-900 font-serif">✨ Heartfelt Greeting Cards</h3>
               <p className="text-xs text-stone-500 font-light leading-relaxed">
-                Create touching birthday wishes for friends, family, and loved ones. Choose from dozens of free e-card designs with customizable music and personalized text.
+                Design custom cards and sentiments for birthdays, weddings, holidays, and milestones with curated typography and ambient audio.
               </p>
             </div>
 
             <div className="p-5 bg-white rounded-2xl border border-stone-200 space-y-2">
-              <h3 className="text-sm font-bold text-stone-900 font-serif">🌸 Mother's Day E-Cards</h3>
+              <h3 className="text-sm font-bold text-stone-900 font-serif">💌 Private Link Delivery</h3>
               <p className="text-xs text-stone-500 font-light leading-relaxed">
-                Send beautiful Mother's Day cards and heartfelt e-wishes. Express gratitude with elegant floral designs, custom wax seals, and ambient background melodies.
+                Generate clean, lightweight links to share across WhatsApp, iMessage, SMS, and email. Recipients open immediately on any phone, tablet, or laptop.
               </p>
             </div>
 
             <div className="p-5 bg-white rounded-2xl border border-stone-200 space-y-2">
-              <h3 className="text-sm font-bold text-stone-900 font-serif">💌 Free Wish Sender & Short Links</h3>
+              <h3 className="text-sm font-bold text-stone-900 font-serif">🕊️ Meaningful Keepsakes</h3>
               <p className="text-xs text-stone-500 font-light leading-relaxed">
-                Every card generates a clean, ultra-short link under 50 characters for seamless sharing across WhatsApp, iMessage, SMS, and email with zero ad clutter.
+                Every card includes interactive opening envelopes, falling particle animations, and peaceful soundscapes with zero accounts required.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* HISTORICAL & CREATIVE GUIDES SECTION */}
+      {/* ADSENSE UNIT: SUB-HERO EDITORIAL DIVIDER */}
+      <AdSenseBanner slot="3327472051439291" format="auto" />
+
+      {/* HISTORICAL & CREATIVE GUIDES SECTION (HIGH VALUE EDITORIAL FOR ADSENSE) */}
       <section className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 space-y-8">
         <div className="bg-white border border-stone-200 rounded-3xl p-8 sm:p-10 space-y-8 shadow-xs">
           <div className="space-y-3 border-b border-stone-100 pb-6">
             <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-stone-500 bg-stone-100 px-3 py-1 rounded-full border border-stone-200">
-              A Brief History & Guide
+              Editorial Guide & Greeting Etiquette
             </span>
             <h2 className="text-2xl sm:text-3xl font-serif text-stone-950">
-              The Evolution of Greeting Cards: From Woodblock Prints to Interactive Digital Keepsakes
+              The Evolution of Greeting Cards: From Woodblock Prints to Digital Keepsakes
             </h2>
             <p className="text-xs text-stone-500 font-light leading-relaxed max-w-3xl">
               Greeting cards have connected loved ones across vast distances for centuries. Discover how card design evolved and how to craft heartfelt messages that leave lasting emotional impressions.
@@ -673,34 +693,38 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-xs text-stone-600 leading-relaxed font-light">
             <div className="space-y-4">
-              <h3 className="text-sm font-bold text-stone-900 font-serif">1. The Origin of Physical Greeting Cards</h3>
+              <h3 className="text-sm font-bold text-stone-900 font-serif">1. The Origin of Written Greetings</h3>
               <p>
-                The custom of sending written greetings dates back to ancient Egypt and China, where papyrus scrolls and woodblock prints conveyed New Year goodwill. By the Victorian era in the 1840s, Sir Henry Cole commissioned the first commercial Christmas card in London, launching a beloved global industry centered on physical paper texture, custom calligraphy, and wax seals.
+                The custom of sending written greetings dates back to ancient Egypt and China, where papyrus scrolls and woodblock prints conveyed New Year goodwill. By the Victorian era in the 1840s, Sir Henry Cole commissioned the first commercial Christmas card in London, launching a beloved global tradition centered on physical paper texture, custom calligraphy, and wax seals.
               </p>
-              <h3 className="text-sm font-bold text-stone-900 font-serif">2. The Rise & Modernization of E-Cards</h3>
+              <h3 className="text-sm font-bold text-stone-900 font-serif">2. The Modernization of Digital Cards</h3>
               <p>
-                As the early web emerged in the mid-1990s, digital e-cards became instant alternatives to traditional postal mail. However, early websites were often bogged down by heavy advertisements, pop-up windows, and low-fidelity images. PreciousWishes restores modern craftsmanship to online e-cards with high-contrast typography, interactive 3D envelope physics, and relaxing acoustic soundscapes—completely ad-free.
+                As the digital era matured, online cards emerged as instantaneous, eco-friendly alternatives to postal mail. However, early websites were often compromised by flashing popups, intrusive banners, and pixelated graphics. PreciousWishes restores craftsmanship to digital greetings with thoughtful typography, responsive 3D envelope physics, and relaxing acoustic soundscapes.
               </p>
             </div>
 
             <div className="space-y-4">
-              <h3 className="text-sm font-bold text-stone-900 font-serif">3. How to Write a Truly Heartfelt Wish</h3>
+              <h3 className="text-sm font-bold text-stone-900 font-serif">3. The 4-Part Framework for Heartfelt Messages</h3>
               <ul className="space-y-2 list-disc list-inside text-stone-600">
-                <li><strong className="text-stone-850 font-medium">Be Specific:</strong> Reference a shared memory, inside joke, or particular quality you admire about the recipient.</li>
-                <li><strong className="text-stone-850 font-medium">Keep the Tone Natural:</strong> Write in your authentic voice—warm, sincere, or humorous—rather than copying generic cliché phrases.</li>
-                <li><strong className="text-stone-850 font-medium">Combine Visuals & Music:</strong> Pair your text with soft ambient piano or acoustic guitar music to give your message quiet, unhurried space.</li>
+                <li><strong className="text-stone-850 font-medium">Warm Salutation:</strong> Use a personal nickname or fond opening that immediately establishes emotional intimacy.</li>
+                <li><strong className="text-stone-850 font-medium">Specific Memory:</strong> Reference a shared moment, inside joke, or character trait you admire rather than generic clichés.</li>
+                <li><strong className="text-stone-850 font-medium">Future Blessing:</strong> Wish them health, success, peace, or joy for the upcoming year or milestone.</li>
+                <li><strong className="text-stone-850 font-medium">Meaningful Sign-Off:</strong> Choose closing words that reflect your authentic bond—such as "With all my love," "Cheering you on always," or "Forever grateful."</li>
               </ul>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ABOUT US SECTION */}
-      <section id="about" className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 pt-8 space-y-8 scroll-mt-24">
+      {/* ADSENSE UNIT: EDITORIAL CONTENT DIVIDER */}
+      <AdSenseBanner slot="3327472051439291" format="horizontal" />
+
+      {/* ABOUT US & EDITORIAL TRANSPARENCY SECTION (ADSENSE COMPLIANT) */}
+      <section id="about" className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 pt-4 space-y-8 scroll-mt-24">
         <div className="bg-white border border-stone-200 rounded-3xl p-8 sm:p-10 space-y-10 shadow-xs">
           <div className="text-center space-y-3 max-w-2xl mx-auto">
             <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-stone-500 bg-stone-100 px-3 py-1 rounded-full border border-stone-200">
-              About Us
+              About Us & Quality Standards
             </span>
             <h2 className="text-3xl sm:text-4xl font-extralight tracking-tight text-stone-900">
               About <span className="font-serif italic text-stone-950 font-light">PreciousWishes</span>
@@ -715,19 +739,19 @@ export default function Home() {
               <div className="h-10 w-10 rounded-xl bg-white border border-stone-200/60 flex items-center justify-center">
                 <Shield size={16} className="text-stone-700" />
               </div>
-              <h4 className="text-xs font-bold text-stone-950">Privacy First</h4>
+              <h4 className="text-xs font-bold text-stone-950">Zero Personal Data Storage</h4>
               <p className="text-[11px] text-stone-500 leading-relaxed font-light">
-                We never store cookies, tracker databases, or force sign-ups. Your designs are packaged safely in share links, ensuring sentiments remain strictly between you and your recipient.
+                We never store your private card messages, recipient names, or contact lists in any database. Sentiments remain strictly between you and your recipient via client-side link encoding.
               </p>
             </div>
 
             <div className="space-y-3 bg-stone-50/60 p-6 border border-stone-150 rounded-2xl">
               <div className="h-10 w-10 rounded-xl bg-white border border-stone-200/60 flex items-center justify-center">
-                <Heart size={16} className="text-rose-600" />
+                <Award size={16} className="text-amber-600" />
               </div>
-              <h4 className="text-xs font-bold text-stone-950">No Aggressive Ads</h4>
+              <h4 className="text-xs font-bold text-stone-950">Respectful Advertising</h4>
               <p className="text-[11px] text-stone-500 leading-relaxed font-light">
-                Flashing banners and popups ruin fragile emotional messages. PreciousWishes remains 100% ad-free, visual-first, and high-contrast.
+                Flashing banners and autoplay video ruin emotional moments. PreciousWishes follows Better Ads Standards with non-intrusive placements that support free card creation.
               </p>
             </div>
 
