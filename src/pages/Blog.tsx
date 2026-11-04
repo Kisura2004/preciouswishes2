@@ -72,7 +72,7 @@ export default function Blog() {
           The PreciousWishes <span className="font-serif italic font-light text-stone-950">Blog</span>
         </h1>
         <p className="text-sm font-light text-stone-500 leading-relaxed">
-          Explore articles on digital design psychology, how to structure heartfelt wishes for loved ones, and the power ofSkouemorphic virtual gifts.
+          Explore articles on digital design psychology, how to structure heartfelt wishes for loved ones, and the power of skeuomorphic virtual gifts.
         </p>
       </div>
 

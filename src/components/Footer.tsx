@@ -11,6 +11,7 @@ export default function Footer() {
 
   const isWishCardEnabled = siteConfig?.features?.interactiveWishCardEnabled !== false;
   const isHalloweenEnabled = siteConfig?.features?.halloweenWishCardEnabled !== false;
+  const isDeepawaliEnabled = siteConfig?.features?.deepawaliWishCardEnabled !== false;
 
   const toolsLinks = [
     { label: 'Greeting Card Studio', path: '/create' },
@@ -33,8 +34,9 @@ export default function Footer() {
   ];
 
   const occasionLinks = [
-    ...(isHalloweenEnabled ? [{ label: '🎃 Halloween Greeting Cards', path: '/halloween-card' }] : []),
-    ...(isWishCardEnabled ? [{ label: '🎄 Holiday & Christmas Wishes', path: '/wish' }] : []),
+    ...(isDeepawaliEnabled ? [{ label: 'Deepawali & Diwali Cards', path: '/deepawali-card' }] : []),
+    ...(isHalloweenEnabled ? [{ label: 'Halloween Greeting Cards', path: '/halloween-card' }] : []),
+    ...(isWishCardEnabled ? [{ label: 'Holiday & Christmas Wishes', path: '/wish' }] : []),
     { label: 'Birthday Cards & Wishes', path: '/templates/birthday' },
     { label: 'Wedding & Anniversary Cards', path: '/templates/wedding' },
     { label: 'Thank You Cards', path: '/templates/thankyou' },

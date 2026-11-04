@@ -130,7 +130,7 @@ export default function Contact() {
         <div className="flex flex-col justify-between py-2 space-y-8">
           <div className="space-y-5">
             <h3 className="text-sm font-bold text-stone-950 uppercase tracking-wider font-mono">
-              📬 Contact Details
+              Contact Details
             </h3>
             
             <div className="space-y-4">

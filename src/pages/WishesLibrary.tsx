@@ -50,7 +50,7 @@ const WISHES_DATABASE: WishQuote[] = [
     occasionLabel: 'Birthday',
     tone: 'short',
     title: 'Short, Sweet & Sparkling',
-    message: 'Wishing you a magnificent birthday filled with endless laughter, sweet surprises, and all your favorite things! 🎂✨'
+    message: 'Wishing you a magnificent birthday filled with endless laughter, sweet surprises, and all your favorite things!'
   },
   {
     id: 'bday_4',
@@ -108,7 +108,7 @@ const WISHES_DATABASE: WishQuote[] = [
     occasionLabel: 'Congratulations',
     tone: 'short',
     title: 'Bravo on Your Big Win!',
-    message: 'Huge cheers to you! You aimed high, worked tirelessly, and made it happen. So proud of you! 🎉🏆'
+    message: 'Huge cheers to you! You aimed high, worked tirelessly, and made it happen. So proud of you!'
   },
   {
     id: 'cong_4',
@@ -158,7 +158,7 @@ const WISHES_DATABASE: WishQuote[] = [
     occasionLabel: 'Weddings & Anniversaries',
     tone: 'short',
     title: 'Forever Starts Today',
-    message: 'Wishing you a lifetime of holding hands, dancing in the kitchen, and loving each other more each day. Congratulations! 💍❤️'
+    message: 'Wishing you a lifetime of holding hands, dancing in the kitchen, and loving each other more each day. Congratulations!'
   },
 
   // --- THANK YOU ---
@@ -213,6 +213,40 @@ const WISHES_DATABASE: WishQuote[] = [
     message: 'May the tender memories of your loved one bring you comfort and steady peace during this profound loss. Please know that our thoughts are with you and your family.'
   },
 
+  // --- DEEPAWALI & DIWALI ---
+  {
+    id: 'diwali_1',
+    occasion: 'deepawali',
+    occasionLabel: 'Deepawali & Diwali',
+    tone: 'heartfelt',
+    title: 'Auspicious Diya Light & Prosperity',
+    message: 'May the radiant warmth of sacred diyas illuminate your home with good health, enduring joy, and sustainable prosperity. Wishing you and your family a blessed and luminous Shubh Deepawali!'
+  },
+  {
+    id: 'diwali_2',
+    occasion: 'deepawali',
+    occasionLabel: 'Deepawali & Diwali',
+    tone: 'formal',
+    title: 'Professional Diwali Greetings & Goodwill',
+    message: 'On this auspicious Festival of Lights, we extend our heartfelt gratitude for your collaboration and partnership. May the year ahead bring shared prosperity, wisdom, and triumphant success.'
+  },
+  {
+    id: 'diwali_3',
+    occasion: 'deepawali',
+    occasionLabel: 'Deepawali & Diwali',
+    tone: 'short',
+    title: 'Joy, Sweets & Sparklers',
+    message: 'Wishing you a joyful Deepawali filled with delightful sweets, radiant laughter, and treasured family memories. Happy Diwali!'
+  },
+  {
+    id: 'diwali_4',
+    occasion: 'deepawali',
+    occasionLabel: 'Deepawali & Diwali',
+    tone: 'heartfelt',
+    title: 'Divine Blessings of Lakshmi & Ganesha',
+    message: 'May Goddess Lakshmi grace your threshold with abundant peace and wealth, and may Lord Ganesha gently remove all obstacles from your path. Happy Diwali to all your loved ones.'
+  },
+
   // --- HALLOWEEN & SEASONAL ---
   {
     id: 'hal_1',
@@ -220,7 +254,7 @@ const WISHES_DATABASE: WishQuote[] = [
     occasionLabel: 'Halloween',
     tone: 'humorous',
     title: 'Spooky & Fang-tastic Wishes',
-    message: 'Wishing you a night of eerie delights, sweet treats, and spine-tingling fun! May your jack-o’-lantern shine bright and your candy bag be bottomless! Happy Halloween! 🎃👻'
+    message: 'Wishing you a night of eerie delights, sweet treats, and spine-tingling fun! May your jack-o-lantern shine bright and your candy bag be bottomless! Happy Halloween!'
   },
   {
     id: 'hal_2',
@@ -246,7 +280,7 @@ const WISHES_DATABASE: WishQuote[] = [
     occasionLabel: 'Christmas & Holiday',
     tone: 'short',
     title: 'Merry & Bright',
-    message: 'Warmest holiday wishes from our hearth to yours! May your days be merry, cozy, and bright! 🎄⭐'
+    message: 'Warmest holiday wishes from our hearth to yours! May your days be merry, cozy, and bright!'
   }
 ];
 
@@ -328,10 +362,6 @@ export default function WishesLibrary() {
       
       {/* HEADER SECTION */}
       <div className="text-center space-y-3 max-w-2xl mx-auto">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[10px] font-mono font-bold uppercase tracking-wider border border-amber-200">
-          <BookOpen size={12} className="text-amber-700" />
-          <span>Curated Inspiration Library</span>
-        </div>
         <h1 className="text-3xl sm:text-5xl font-serif font-bold text-stone-900 tracking-tight leading-tight">
           Greeting Card <span className="italic text-amber-700 font-light">Wishes &amp; Messages</span>
         </h1>
@@ -358,14 +388,15 @@ export default function WishesLibrary() {
         <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs">
           {[
             { id: 'all', label: 'All Occasions' },
-            { id: 'birthday', label: '🎂 Birthdays' },
-            { id: 'congratulations', label: '🏆 Congratulations' },
-            { id: 'wedding', label: '💍 Weddings & Anniversaries' },
-            { id: 'thankyou', label: '🙏 Thank You' },
-            { id: 'getwell', label: '🌸 Get Well Soon' },
-            { id: 'sympathy', label: '🕊️ Sympathy' },
-            { id: 'halloween', label: '🎃 Halloween' },
-            { id: 'christmas', label: '🎄 Christmas' }
+            { id: 'deepawali', label: 'Deepawali & Diwali' },
+            { id: 'birthday', label: 'Birthdays' },
+            { id: 'congratulations', label: 'Congratulations' },
+            { id: 'wedding', label: 'Weddings & Anniversaries' },
+            { id: 'thankyou', label: 'Thank You' },
+            { id: 'getwell', label: 'Get Well Soon' },
+            { id: 'sympathy', label: 'Sympathy' },
+            { id: 'halloween', label: 'Halloween' },
+            { id: 'christmas', label: 'Christmas' }
           ].map((cat) => (
             <button
               key={cat.id}

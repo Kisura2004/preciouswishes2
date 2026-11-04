@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Send, Copy, Check, MessageCircle, ChevronDown, ChevronUp, Volume2, VolumeX, Sparkles } from 'lucide-react';
+import { Send, Copy, Check, MessageCircle, ChevronDown, ChevronUp, Volume2, VolumeX, Sparkles, Zap, Bell } from 'lucide-react';
 import { 
   JackOLanternSvg, 
   FloatingGhostSvg, 
@@ -554,17 +554,17 @@ export function HalloweenWishCreator({
 
     if (mode === 'sender') {
       if (sName && rName) {
-        msgText = `🎃 Happy Halloween ${rName}! ${sName} sent you an interactive spooky greeting card with music and glowing animations! Open your card here: ${generatedUrl}`;
+        msgText = `Happy Halloween ${rName}! ${sName} sent you an interactive spooky greeting card with music and glowing animations! Open your card here: ${generatedUrl}`;
       } else if (sName) {
-        msgText = `🎃 Happy Halloween! ${sName} sent you an interactive spooky Halloween card with music and glowing pumpkins! Open your card here: ${generatedUrl}`;
+        msgText = `Happy Halloween! ${sName} sent you an interactive spooky Halloween card with music and glowing pumpkins! Open your card here: ${generatedUrl}`;
       } else {
-        msgText = `🎃 Happy Halloween! I sent you an interactive spooky greeting card! Open your card here: ${generatedUrl}`;
+        msgText = `Happy Halloween! I sent you an interactive spooky greeting card! Open your card here: ${generatedUrl}`;
       }
     } else {
       if (rName) {
-        msgText = `🎃 Happy Halloween ${rName}! Here is a personalized spooky greeting card with glowing animations and music! Open your card here: ${generatedUrl}`;
+        msgText = `Happy Halloween ${rName}! Here is a personalized spooky greeting card with glowing animations and music! Open your card here: ${generatedUrl}`;
       } else {
-        msgText = `🎃 Happy Halloween! Here is a special spooky greeting card for you! Open your card here: ${generatedUrl}`;
+        msgText = `Happy Halloween! Here is a special spooky greeting card for you! Open your card here: ${generatedUrl}`;
       }
     }
 
@@ -621,7 +621,6 @@ export function HalloweenWishCreator({
                     className="text-[10px] font-mono tracking-widest uppercase font-bold px-2.5 py-0.5 rounded-full bg-black/40 border border-white/10 flex items-center gap-1.5 shadow-sm"
                     style={{ color: selectedTheme.accentText }}
                   >
-                    <span>🎃</span>
                     <span>{selectedTheme.name}</span>
                   </span>
                   <div
@@ -698,7 +697,7 @@ export function HalloweenWishCreator({
                   }`}
                   title="Flapping Bat Wings (click to hear!)"
                 >
-                  <span>🦇</span>
+                  <Volume2 size={11} className="text-orange-400" />
                   <span>Bats</span>
                 </button>
                 <button
@@ -711,7 +710,7 @@ export function HalloweenWishCreator({
                   }`}
                   title="Skeleton Bone Rattle (click to hear!)"
                 >
-                  <span>💀</span>
+                  <Volume2 size={11} className="text-amber-400" />
                   <span>Skeleton</span>
                 </button>
                 <button
@@ -724,7 +723,7 @@ export function HalloweenWishCreator({
                   }`}
                   title="Pumpkin Candle Ember Chime (click to hear!)"
                 >
-                  <span>🎃</span>
+                  <Volume2 size={11} className="text-orange-400" />
                   <span>Pumpkin</span>
                 </button>
                 <button
@@ -737,7 +736,7 @@ export function HalloweenWishCreator({
                   }`}
                   title="Ghostly Theremin Wail (click to hear!)"
                 >
-                  <span>👻</span>
+                  <Volume2 size={11} className="text-purple-400" />
                   <span>Ghost</span>
                 </button>
                 <button
@@ -750,7 +749,7 @@ export function HalloweenWishCreator({
                   }`}
                   title="Deep Storm Thunder (click to hear!)"
                 >
-                  <span>⚡</span>
+                  <Zap size={11} className="text-cyan-400" />
                   <span>Thunder</span>
                 </button>
                 <button
@@ -763,7 +762,7 @@ export function HalloweenWishCreator({
                   }`}
                   title="Gothic Manor Church Bell (click to hear!)"
                 >
-                  <span>🔔</span>
+                  <Bell size={11} className="text-indigo-400" />
                   <span>Bell</span>
                 </button>
               </div>

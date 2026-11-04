@@ -650,21 +650,21 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
             <div className="p-5 bg-white rounded-2xl border border-stone-200 space-y-2">
-              <h3 className="text-sm font-bold text-stone-900 font-serif">✨ Heartfelt Greeting Cards</h3>
+              <h3 className="text-sm font-bold text-stone-900 font-serif">Heartfelt Greeting Cards</h3>
               <p className="text-xs text-stone-500 font-light leading-relaxed">
                 Design custom cards and sentiments for birthdays, weddings, holidays, and milestones with curated typography and ambient audio.
               </p>
             </div>
 
             <div className="p-5 bg-white rounded-2xl border border-stone-200 space-y-2">
-              <h3 className="text-sm font-bold text-stone-900 font-serif">💌 Private Link Delivery</h3>
+              <h3 className="text-sm font-bold text-stone-900 font-serif">Private Link Delivery</h3>
               <p className="text-xs text-stone-500 font-light leading-relaxed">
                 Generate clean, lightweight links to share across WhatsApp, iMessage, SMS, and email. Recipients open immediately on any phone, tablet, or laptop.
               </p>
             </div>
 
             <div className="p-5 bg-white rounded-2xl border border-stone-200 space-y-2">
-              <h3 className="text-sm font-bold text-stone-900 font-serif">🕊️ Meaningful Keepsakes</h3>
+              <h3 className="text-sm font-bold text-stone-900 font-serif">Meaningful Keepsakes</h3>
               <p className="text-xs text-stone-500 font-light leading-relaxed">
                 Every card includes interactive opening envelopes, falling particle animations, and peaceful soundscapes with zero accounts required.
               </p>

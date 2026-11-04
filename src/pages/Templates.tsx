@@ -132,15 +132,16 @@ export default function Templates() {
           <div className="flex items-center gap-1.5 flex-wrap pt-1">
             <span className="text-[10px] font-bold text-stone-400 uppercase tracking-wider font-mono mr-1">Trending Tags:</span>
             {[
-              { tag: 'ghibli', label: '🌾 Studio Ghibli' },
-              { tag: 'floral', label: '🌸 Floral Watercolor' },
-              { tag: 'canva', label: '✨ Canva Editorial' },
-              { tag: 'sunflower', label: '🌻 Sunflowers' },
-              { tag: 'cherry blossom', label: '🌸 Sakura' },
-              { tag: 'dog', label: '🐶 Dogs & Pets' },
-              { tag: 'coffee', label: '☕ Cozy Coffee' },
-              { tag: 'mountain', label: '🏔️ Mountains' },
-              { tag: 'ocean', label: '🌊 Ocean Sunset' }
+              { tag: 'diwali', label: 'Diwali & Deepawali' },
+              { tag: 'ghibli', label: 'Studio Ghibli' },
+              { tag: 'floral', label: 'Floral Watercolor' },
+              { tag: 'canva', label: 'Canva Editorial' },
+              { tag: 'sunflower', label: 'Sunflowers' },
+              { tag: 'cherry blossom', label: 'Sakura' },
+              { tag: 'dog', label: 'Dogs & Pets' },
+              { tag: 'coffee', label: 'Cozy Coffee' },
+              { tag: 'mountain', label: 'Mountains' },
+              { tag: 'ocean', label: 'Ocean Sunset' }
             ].map(({ tag, label }) => (
               <button
                 key={tag}

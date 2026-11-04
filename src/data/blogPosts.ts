@@ -45,8 +45,8 @@ export const BLOG_POSTS: BlogPost[] = [
         "To the love of my life: on this special day, I celebrate you. Thank you for filling my days with warmth and my heart with a quiet, certain joy. Happy Birthday, my love."
       </blockquote>
 
-      <h2>3. Adding Visual Harmony with Emojis & Soundtrack</h2>
-      <p>In the digital age, a wish isn't just text; it's a sensory experience. Pairing your birthday message with an elegant pastel background, gentle chimes or classical piano soundtrack, and placing cozy stamps like balloons 🎈 or cakes 🎂 makes it a complete, immersive gift. Our digital 3D-folding card system has been designed from the ground up to support this multisensory greeting, combining emotional text with beautiful visual physics and procedural synthesis.</p>
+      <h2>3. Adding Visual Harmony with Artwork & Soundtrack</h2>
+      <p>In the digital age, a wish isn't just text; it's a sensory experience. Pairing your birthday message with an elegant pastel background, gentle chimes or classical piano soundtrack, and placing cozy stamps like balloons or cakes makes it a complete, immersive gift. Our digital 3D-folding card system has been designed from the ground up to support this multisensory greeting, combining emotional text with beautiful visual physics and procedural synthesis.</p>
     `,
     faqs: [
       {
@@ -264,9 +264,9 @@ export const BLOG_POSTS: BlogPost[] = [
       <h2>2. Cute & Playful Halloween Wishes for Friends & Kids</h2>
       <p>Perfect for group chats, classroom friends, or close buddies who enjoy the lighter, sweeter side of spooky season:</p>
       <ul>
-        <li>"Wishing you a night filled with sweet treats, spooky giggles, and zero tricks! Happy Halloween 2026! 🎃🍬"</li>
+        <li>"Wishing you a night filled with sweet treats, spooky giggles, and zero tricks! Happy Halloween 2026!"</li>
         <li>"Have a fang-tastic, bootiful, and spooktacular Halloween! May your candy bowl never be empty!"</li>
-        <li>"Hope your October 31st is full of frights, delights, and pumpkin spice bites! 👻"</li>
+        <li>"Hope your October 31st is full of frights, delights, and pumpkin spice bites!"</li>
         <li>"Wishing you more treats than tricks and more giggles than shrieks this Halloween!"</li>
         <li>"Creep it real, stay spooky, and eat all the candy you can find! Happy All Hallows' Eve!"</li>
       </ul>
@@ -285,7 +285,7 @@ export const BLOG_POSTS: BlogPost[] = [
       <h2>4. Romantic & Cute 'Spooky Soulmate' Wishes</h2>
       <p>Celebrate Halloween with your partner, girlfriend, or spouse with these playful romantic notes:</p>
       <blockquote class="border-l-4 border-purple-600 pl-4 italic my-4 text-stone-700 bg-purple-50/50 p-3 rounded-r-xl">
-        "You've cast an eternal spell on my heart, and I never want the enchantment to break. Happy Halloween to my favorite ghoul, my soulmate, and my forever adventure partner! 🦇💜"
+        "You've cast an eternal spell on my heart, and I never want the enchantment to break. Happy Halloween to my favorite ghoul, my soulmate, and my forever adventure partner!"
       </blockquote>
       <ul>
         <li>"I'm completely under your spell! Thank you for making every ordinary day feel magically wicked. Happy Halloween, babe!"</li>
@@ -660,7 +660,48 @@ export const BLOG_POSTS: BlogPost[] = [
         answer: "Simply create your personalized card on PreciousWishes, copy the private link or tap 'Share via WhatsApp'. Your recipient opens the sealed golden envelope with glowing diyas and ambient festive chimes in any browser."
       }
     ],
-    relatedSlugs: ["festival-wishes-around-the-world-traditions-and-etiquette", "the-art-of-modern-digital-greeting-cards"]
+    relatedSlugs: ["festival-wishes-around-the-world-traditions-and-etiquette", "the-clay-diya-on-the-threshold-diwali-memories-across-distance"]
+  },
+  {
+    slug: "the-clay-diya-on-the-threshold-diwali-memories-across-distance",
+    title: "The Clay Diya on the Threshold: Memory, Distance, and the Quiet Geometry of Light",
+    description: "A narrative reflection on the fragrance of crushed cardamom, the dusk hour before fireworks, and why setting a single flame at the door still connects us across oceans and time.",
+    author: "Ananya Roy, Literary Contributor",
+    date: "November 2, 2026",
+    readTime: "7 min read",
+    category: "Stories & Reflections",
+    content: `
+      <p class="lead">Long before the sparklers hissed in the garden or the silver trays of cashew fudge were sliced into diamond tiles, Diwali began with the quiet scent of damp riverbed mud drying in the late October sun.</p>
+
+      <h2>1. The Straw Basket on the Veranda</h2>
+      <p>Every year, a wicker basket tied with coarse jute twine would arrive on our porch two days before the new moon. Inside, nestled in dry yellow straw, sat eighty unglazed terracotta diyas. They were humble, fragile things, baked by potters whose thumbs had pressed the small lip where a cotton wick would rest. My grandmother would soak them overnight in zinc tubs so the thirsty clay would not drink all the mustard oil when evening came.</p>
+      <p>I remember sitting beside her on the veranda steps, peeling the cotton wicks between our palms into delicate spears. She worked without haste. Her knuckles were dusted with rice flour from the rangoli she had chalked across the front flagstones that morning—interlocking lotus petals drawn to welcome whatever traveler, human or divine, might pass in the dark.</p>
+
+      <h2>2. The Half-Hour Before Dusk</h2>
+      <p>There is a specific hour on Diwali evening that casual visitors often miss. It is not the midnight roar of bottle rockets, nor the clinking teacups of visiting neighbors. It is the twenty minutes just before twilight, when the autumn sky turns the color of bruised plums and the street goes profoundly, breathlessly still.</p>
+      <p>The cooking fires are dampened. New cotton kurtas and silk dupattas, smelling faintly of hot iron and sandalwood chest, are smoothed down. Mothers walk from room to room with brass matchboxes. You hear the small scrape of sulfur, the intake of breath, and then the first golden bloom in the corner of a windowsill. One by one, every house on the lane places its small offerings along roof parapets, balcony railings, and doorsteps. By the time the stars sharpen overhead, the neighborhood has ceased to be an arrangement of concrete and brick; it has become an archipelago of small, brave fires.</p>
+
+      <h2>3. The Geometry of Distance</h2>
+      <p>When you grow up and cross an ocean, the festival does not leave you, but its geography changes. In a London flat or a quiet suburban house in Toronto or Melbourne, November arrives with cold rain and an early, gray dark. There are no courtyard fires or sweet-makers shouting over boiling copper pans in the street below.</p>
+      <p>Instead, you place a solitary brass lamp on your kitchen counter. You look out into the rain-streaked dark, feeling the strange ache of being awake while everyone you grew up with is waking up on the other side of the planet. And then, your phone illuminates with a private message.</p>
+      <p>It is an interactive card from an aunt who taught you how to roll dough, or a school friend you have not embraced in seven years. You tap the link. A sealed envelope glides open on your screen; falling golden sparkler embers drift across a dark velvet backdrop, and a quiet, synthesized sitar melody fills the quiet room with the exact drone of childhood evenings.</p>
+      <p>There is no marketing jargon inside. Just three sentences written by someone who took four minutes out of their busy holiday morning to say: <em>I remembered your laugh today. May the light always find your door.</em></p>
+
+      <h2>4. Why We Still Light the Flame</h2>
+      <p>We often tell children that Diwali celebrates the return of ancient kings or the victory of wisdom over sorrow. But at its most human level, the festival is a conscious, stubborn refusal to let the dark have the last word. To light a lamp and send a greeting across ten thousand miles is to say: distance is real, and winters are long, but the thread between us will not snap.</p>
+      <p>Whether written on parchment with fountain ink or sent through a private digital link that blooms with music on a telephone screen, a genuine wish is a diya carried across the night. It asks for nothing in return except to be received, to be remembered, and to keep the door gently warm.</p>
+    `,
+    faqs: [
+      {
+        question: "What is the spiritual significance of lighting a clay diya?",
+        answer: "The clay represents the humble physical self, the oil symbolizes devotion and goodwill, and the flame represents illumination, knowledge, and kindness casting out darkness."
+      },
+      {
+        question: "How can I send a personal Diwali wish to someone living abroad?",
+        answer: "Sending a thoughtful, personalized digital card with ambient sitar and chime audio gives loved ones living far away an intimate taste of home without international postage delays."
+      }
+    ],
+    relatedSlugs: ["deepawali-diwali-wishes-guide-lights-prosperity-joy", "festival-wishes-around-the-world-traditions-and-etiquette"]
   }
 ];
 

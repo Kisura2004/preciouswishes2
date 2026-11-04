@@ -187,9 +187,9 @@ const CATEGORY_MAP: Record<string, CategoryDetails> = {
       "Express your excitement for all the beautiful adventures ahead in your journey."
     ],
     wishesTemplates: [
-      "Happy National Girlfriend's Day to my absolute favorite human! Living life by your side feels like stepping straight into a magical fairytale. I love you endlessly! 💕",
-      "Out of 8 billion people on this planet, my heart will always choose you. Thank you for making every ordinary moment feel extraordinary. Happy Girlfriend's Day! 💖",
-      "To the girl who holds my heart and brightens my world — Happy Girlfriend's Day, gorgeous! So grateful for your smile, your warmth, and your love. ✨",
+      "Happy National Girlfriend's Day to my absolute favorite human! Living life by your side feels like stepping straight into a magical fairytale. I love you endlessly!",
+      "Out of 8 billion people on this planet, my heart will always choose you. Thank you for making every ordinary moment feel extraordinary. Happy Girlfriend's Day!",
+      "To the girl who holds my heart and brightens my world — Happy Girlfriend's Day, gorgeous! So grateful for your smile, your warmth, and your love.",
       "Happy Girlfriend's Day to my best friend, soulmate, and constant favorite plot twist. Love you to the moon and back!"
     ]
   },
@@ -204,9 +204,9 @@ const CATEGORY_MAP: Record<string, CategoryDetails> = {
       "Express your excitement for all the beautiful adventures ahead in your journey."
     ],
     wishesTemplates: [
-      "Happy National Girlfriend's Day to my absolute favorite human! Living life by your side feels like stepping straight into a magical fairytale. I love you endlessly! 💕",
-      "Out of 8 billion people on this planet, my heart will always choose you. Thank you for making every ordinary moment feel extraordinary. Happy Girlfriend's Day! 💖",
-      "To the girl who holds my heart and brightens my world — Happy Girlfriend's Day, gorgeous! So grateful for your smile, your warmth, and your love. ✨",
+      "Happy National Girlfriend's Day to my absolute favorite human! Living life by your side feels like stepping straight into a magical fairytale. I love you endlessly!",
+      "Out of 8 billion people on this planet, my heart will always choose you. Thank you for making every ordinary moment feel extraordinary. Happy Girlfriend's Day!",
+      "To the girl who holds my heart and brightens my world — Happy Girlfriend's Day, gorgeous! So grateful for your smile, your warmth, and your love.",
       "Happy Girlfriend's Day to my best friend, soulmate, and constant favorite plot twist. Love you to the moon and back!"
     ]
   },
@@ -221,9 +221,9 @@ const CATEGORY_MAP: Record<string, CategoryDetails> = {
       "Express your excitement for all the beautiful adventures ahead in your journey."
     ],
     wishesTemplates: [
-      "Happy National Girlfriend's Day to my absolute favorite human! Living life by your side feels like stepping straight into a magical fairytale. I love you endlessly! 💕",
-      "Out of 8 billion people on this planet, my heart will always choose you. Thank you for making every ordinary moment feel extraordinary. Happy Girlfriend's Day! 💖",
-      "To the girl who holds my heart and brightens my world — Happy Girlfriend's Day, gorgeous! So grateful for your smile, your warmth, and your love. ✨",
+      "Happy National Girlfriend's Day to my absolute favorite human! Living life by your side feels like stepping straight into a magical fairytale. I love you endlessly!",
+      "Out of 8 billion people on this planet, my heart will always choose you. Thank you for making every ordinary moment feel extraordinary. Happy Girlfriend's Day!",
+      "To the girl who holds my heart and brightens my world — Happy Girlfriend's Day, gorgeous! So grateful for your smile, your warmth, and your love.",
       "Happy Girlfriend's Day to my best friend, soulmate, and constant favorite plot twist. Love you to the moon and back!"
     ]
   },
@@ -238,10 +238,10 @@ const CATEGORY_MAP: Record<string, CategoryDetails> = {
       "Celebrate cozy evenings, glowing pumpkins, and starry harvest nights."
     ],
     wishesTemplates: [
-      "Wishing you a fang-tastic, bootiful, and spooktacular Halloween! May friendly phantoms guide unlimited sweet treats to your door tonight! 🎃",
-      "You've cast an eternal spell on my heart! Happy Halloween to my favorite soulmate and favorite spooky companion! 🦇",
-      "Creep it real, stay spooky, and eat all the chocolate you can find! Happy All Hallows' Eve! 🍬",
-      "May your jack-o'-lantern burn bright and the harvest autumn winds bring wonder, laughter, and cozy magic to your home! 🕯️"
+      "Wishing you a fang-tastic, bootiful, and spooktacular Halloween! May friendly phantoms guide unlimited sweet treats to your door tonight!",
+      "You've cast an eternal spell on my heart! Happy Halloween to my favorite soulmate and favorite spooky companion!",
+      "Creep it real, stay spooky, and eat all the chocolate you can find! Happy All Hallows' Eve!",
+      "May your jack-o'-lantern burn bright and the harvest autumn winds bring wonder, laughter, and cozy magic to your home!"
     ]
   },
   mothersday: {
@@ -416,7 +416,7 @@ export default function TemplateCategory() {
       <section className="grid grid-cols-1 md:grid-cols-2 gap-8 bg-stone-50 border border-stone-200/40 rounded-3xl p-8">
         <div className="space-y-4">
           <h3 className="text-sm font-bold text-stone-900 uppercase tracking-wider font-mono">
-            ✍️ Custom Writing Guide
+            Custom Writing Guide
           </h3>
           <p className="text-xs text-stone-500 font-light leading-relaxed">
             Unsure how to frame your message? Our creative editors suggest following this three-part structural flow for maximum emotional warmth:
@@ -454,7 +454,7 @@ export default function TemplateCategory() {
       <section className="space-y-6">
         <div className="space-y-1.5">
           <h3 className="text-sm font-bold text-stone-950 uppercase tracking-wider font-mono">
-            📋 Copiable Wishes & Quotes
+            Copiable Wishes & Quotes
           </h3>
           <p className="text-xs text-stone-500 font-light">
             Feel free to copy any of these curated statements and paste them directly into your card elements in the designer workspace.

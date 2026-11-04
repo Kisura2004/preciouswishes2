@@ -697,7 +697,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     id: 'halloween_spooky_haunted_eve',
     title: 'Spooky Haunted Halloween Eve',
     occasion: 'halloween',
-    tag: 'Halloween Special 🎃',
+    tag: 'Halloween Special',
     keywords: ['halloween', 'spooky', 'pumpkin', 'ghost', 'haunted', 'bats', 'trick or treat', 'october', 'autumn'],
     description: 'Eerie midnight skies with glowing carved pumpkins, spooky bats, and gothic Halloween typography',
     design: {
@@ -708,7 +708,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       musicTrack: 'halloween',
       elements: [
         { id: 'hlw1', type: 'text', x: 50, y: 18, rotation: 0, zIndex: 1, text: 'HAPPY HALLOWEEN', fontFamily: 'font-cinzel', fontSize: 34, color: '#f97316', align: 'center', bold: true, textGlowColor: '#ea580c', textGlowRadius: 16 },
-        { id: 'hlw2', type: 'text', x: 50, y: 44, rotation: -2, zIndex: 2, text: 'Trick or Treat & Spooky Screams! 👻', fontFamily: 'font-dancing', fontSize: 26, color: '#fef08a', align: 'center', bold: true },
+        { id: 'hlw2', type: 'text', x: 50, y: 44, rotation: -2, zIndex: 2, text: 'Trick or Treat & Spooky Screams!', fontFamily: 'font-dancing', fontSize: 26, color: '#fef08a', align: 'center', bold: true },
         { id: 'hlw3', type: 'text', x: 50, y: 74, rotation: 0, zIndex: 3, text: 'Wishing you a night full of witchy brews, sweet candy treats, and thrilling autumn chills!', fontFamily: 'font-sans', fontSize: 15, color: '#f4f4f5', align: 'center' },
         { id: 'hlw4', type: 'sticker', x: 18, y: 28, rotation: -12, zIndex: 4, src: '🦇' },
         { id: 'hlw5', type: 'sticker', x: 82, y: 28, rotation: 12, zIndex: 5, src: '🎃' },
@@ -720,7 +720,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     id: 'halloween_cozy_pumpkin_patch',
     title: 'Autumn Pumpkin Patch & Sweet Boo',
     occasion: 'halloween',
-    tag: 'Cozy Halloween 🍂',
+    tag: 'Cozy Halloween',
     keywords: ['halloween', 'pumpkin patch', 'cute ghost', 'boo', 'candy', 'cozy autumn', 'fall', 'spooky'],
     description: 'Warm golden autumn harvest palette with cute ghosts, pumpkin spice aesthetic, and playful vibes',
     design: {
@@ -742,18 +742,18 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     id: 'halloween_midnight_pumpkin_cat',
     title: 'Midnight Pumpkin & Shadow Cat',
     occasion: 'halloween',
-    tag: 'Spooky & Cozy 🐈‍⬛',
+    tag: 'Spooky & Cozy',
     keywords: ['halloween', 'black cat', 'pumpkin', 'jack-o-lantern', 'candle', 'autumn', 'spooky'],
     description: 'Flickering warm candle glow, carved jack-o\'-lantern, and charming black cat under starry midnight skies',
     design: {
       occasion: 'halloween',
       backgroundColor: '#1c0a02',
-      backgroundImage: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1200&q=80',
+      backgroundImage: 'https://images.unsplash.com/photo-1508759073847-9ca702cec7d2?auto=format&fit=crop&w=1200&q=80',
       aspectRatio: 'portrait',
       musicTrack: 'halloween',
       elements: [
         { id: 'hmp1', type: 'text', x: 50, y: 16, rotation: 0, zIndex: 1, text: 'HAPPY HALLOWEEN', fontFamily: 'font-cinzel', fontSize: 32, color: '#f97316', align: 'center', bold: true, textGlowColor: '#ea580c', textGlowRadius: 14 },
-        { id: 'hmp2', type: 'text', x: 50, y: 44, rotation: -1, zIndex: 2, text: 'Wicked Whispers & Candlelight 🕯️', fontFamily: 'font-dancing', fontSize: 24, color: '#fed7aa', align: 'center', bold: true },
+        { id: 'hmp2', type: 'text', x: 50, y: 44, rotation: -1, zIndex: 2, text: 'Wicked Whispers & Candlelight', fontFamily: 'font-dancing', fontSize: 24, color: '#fed7aa', align: 'center', bold: true },
         { id: 'hmp3', type: 'text', x: 50, y: 76, rotation: 0, zIndex: 3, text: 'May your night be blessed with cozy autumn magic, sweet treats, and feline curiosity!', fontFamily: 'font-sans', fontSize: 14, color: '#ffedd5', align: 'center' },
         { id: 'hmp4', type: 'sticker', x: 22, y: 30, rotation: -10, zIndex: 4, src: '🐈‍⬛' },
         { id: 'hmp5', type: 'sticker', x: 78, y: 30, rotation: 10, zIndex: 5, src: '🎃' }
@@ -764,7 +764,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     id: 'autumn_harvest_cozy_blessings',
     title: 'Warm Autumn Harvest & Thanksgiving Blessings',
     occasion: 'thankyou',
-    tag: 'Thanksgiving & Autumn 🍂',
+    tag: 'Thanksgiving & Autumn',
     keywords: ['thanksgiving', 'autumn', 'harvest', 'gratitude', 'blessings', 'pumpkin spice', 'leaves', 'thank you'],
     description: 'Golden autumnal leaves, rustic harvest textures, and warm grateful sentiments for loved ones',
     design: {
@@ -786,7 +786,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     id: 'cozy_coffee_warm_healing',
     title: 'Steaming Coffee & Gentle Healing',
     occasion: 'getwell',
-    tag: 'Cozy Rest & Get Well ☕',
+    tag: 'Cozy Rest & Get Well',
     keywords: ['get well', 'coffee', 'rest', 'healing', 'comfort', 'tea', 'warmth'],
     description: 'Warm steaming ceramic mug, soft bookish textures, and gentle comfort for quiet healing days',
     design: {
@@ -797,7 +797,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       musicTrack: 'meditation',
       elements: [
         { id: 'ccw1', type: 'text', x: 50, y: 18, rotation: 0, zIndex: 1, text: 'REST & HEAL GENTLY', fontFamily: 'font-serif', fontSize: 32, color: '#fef3c7', align: 'center', bold: true },
-        { id: 'ccw2', type: 'text', x: 50, y: 46, rotation: -1, zIndex: 2, text: 'Sending Warm Thoughts & Cozy Hugs ☕', fontFamily: 'font-caveat', fontSize: 26, color: '#fdba74', align: 'center', bold: true },
+        { id: 'ccw2', type: 'text', x: 50, y: 46, rotation: -1, zIndex: 2, text: 'Sending Warm Thoughts & Cozy Hugs', fontFamily: 'font-caveat', fontSize: 26, color: '#fdba74', align: 'center', bold: true },
         { id: 'ccw3', type: 'text', x: 50, y: 76, rotation: 0, zIndex: 3, text: 'Take all the quiet time you need to rest and recover. You are held closely in my heart and thoughts.', fontFamily: 'font-sans', fontSize: 14, color: '#f5f5f4', align: 'center' },
         { id: 'ccw4', type: 'sticker', x: 50, y: 32, rotation: 0, zIndex: 4, src: '☕' },
         { id: 'ccw5', type: 'sticker', x: 20, y: 62, rotation: -8, zIndex: 5, src: '🌸' }
@@ -822,7 +822,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       musicTrack: 'anniversary',
       elements: [
         { id: 'gfd1', type: 'text', x: 50, y: 22, rotation: 0, zIndex: 1, text: 'HAPPY ANNIVERSARY', fontFamily: 'font-dancing', fontSize: 36, color: '#ffffff', align: 'center', bold: true, textShadowColor: '#be123c', textShadowBlur: 8 },
-        { id: 'gfd2', type: 'text', x: 50, y: 48, rotation: 0, zIndex: 2, text: 'You are my favorite dream come true 💕', fontFamily: 'font-vibes', fontSize: 28, color: '#fef08a', align: 'center', textGlowColor: '#facc15', textGlowRadius: 10 },
+        { id: 'gfd2', type: 'text', x: 50, y: 48, rotation: 0, zIndex: 2, text: 'You are my favorite dream come true', fontFamily: 'font-vibes', fontSize: 28, color: '#fef08a', align: 'center', textGlowColor: '#facc15', textGlowRadius: 10 },
         { id: 'gfd3', type: 'text', x: 50, y: 76, rotation: 0, zIndex: 3, text: 'Living life by your side feels like stepping straight into a magical Studio Ghibli fairytale. I love you endlessly!', fontFamily: 'font-sans', fontSize: 14, color: '#ffffff', align: 'center' },
         { id: 'gfd4', type: 'sticker', x: 12, y: 15, rotation: -10, zIndex: 4, src: '🌸' },
         { id: 'gfd5', type: 'sticker', x: 88, y: 15, rotation: 10, zIndex: 5, src: '🌹' }
@@ -1884,6 +1884,106 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
         { id: 'dw1', type: 'text', x: 50, y: 18, rotation: 0, zIndex: 1, text: 'SHUBH DEEPAWALI', fontFamily: 'font-cinzel', fontSize: 32, color: '#f59e0b', align: 'center', bold: true, textGlowColor: '#d97706', textGlowRadius: 15 },
         { id: 'dw2', type: 'text', x: 50, y: 46, rotation: 0, zIndex: 2, text: 'Festival of Lights & Prosperity', fontFamily: 'font-dancing', fontSize: 26, color: '#fef08a', align: 'center', bold: true },
         { id: 'dw3', type: 'text', x: 50, y: 76, rotation: 0, zIndex: 3, text: 'May the divine light of Deepawali illuminate your path with joy, wisdom, good health, and abundant prosperity!', fontFamily: 'font-sans', fontSize: 14, color: '#ffedd5', align: 'center' }
+      ]
+    }
+  },
+  {
+    id: 'deepawali_sacred_lotus_rangoli',
+    title: 'Sacred Rangoli & Terracotta Diyas',
+    occasion: 'custom',
+    tag: 'Diwali Festival of Lights',
+    keywords: ['diwali', 'deepawali', 'rangoli', 'diya', 'festival of lights', 'hindu celebration', 'auspicious', 'blessings'],
+    description: 'Intricate floral rangoli mandala bordered by flickering terracotta oil lamps with sitar harmonic chimes',
+    design: {
+      occasion: 'custom',
+      backgroundColor: '#260800',
+      backgroundImage: 'https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=1200&q=80',
+      aspectRatio: 'portrait',
+      musicTrack: 'meditation',
+      elements: [
+        { id: 'slr1', type: 'text', x: 50, y: 16, rotation: 0, zIndex: 1, text: 'JOYOUS DEEPAWALI', fontFamily: 'font-cinzel', fontSize: 30, color: '#fbbf24', align: 'center', bold: true, textGlowColor: '#b45309', textGlowRadius: 12 },
+        { id: 'slr2', type: 'text', x: 50, y: 42, rotation: 0, zIndex: 2, text: 'Light, Harmony & Abundance', fontFamily: 'font-dancing', fontSize: 24, color: '#fef08a', align: 'center', bold: true },
+        { id: 'slr3', type: 'text', x: 50, y: 78, rotation: 0, zIndex: 3, text: 'May the sacred lamps burn bright in your doorway, welcoming serenity, health, and endless blessings into your family.', fontFamily: 'font-sans', fontSize: 13, color: '#ffedd5', align: 'center' }
+      ]
+    }
+  },
+  {
+    id: 'deepawali_golden_sparklers',
+    title: 'Royal Diya & Festive Sparklers',
+    occasion: 'custom',
+    tag: 'Diwali Celebration',
+    keywords: ['diwali', 'deepawali', 'sparklers', 'fireworks', 'golden celebration', 'party', 'festival of lights'],
+    description: 'Golden ambient sparkler trails and warm evening glow celebrating the joyous triumphs of Diwali',
+    design: {
+      occasion: 'custom',
+      backgroundColor: '#170c02',
+      backgroundImage: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80',
+      aspectRatio: 'portrait',
+      musicTrack: 'meditation',
+      elements: [
+        { id: 'dgs1', type: 'text', x: 50, y: 20, rotation: 0, zIndex: 1, text: 'SHINE BRIGHT THIS DIWALI', fontFamily: 'font-serif', fontSize: 28, color: '#fef3c7', align: 'center', bold: true },
+        { id: 'dgs2', type: 'text', x: 50, y: 48, rotation: 0, zIndex: 2, text: 'Laughter, Sweets & Golden Memories', fontFamily: 'font-caveat', fontSize: 26, color: '#f59e0b', align: 'center', bold: true },
+        { id: 'dgs3', type: 'text', x: 50, y: 76, rotation: 0, zIndex: 3, text: 'Wishing you a magnificent festival surrounded by cherished loved ones, delightful sweets, and boundless cheer!', fontFamily: 'font-sans', fontSize: 14, color: '#fef9c3', align: 'center' }
+      ]
+    }
+  },
+  {
+    id: 'xmas_vintage_pine_wreath',
+    title: 'Vintage Pine & Cinnamon Noel',
+    occasion: 'christmas',
+    tag: 'Cozy Christmas Hearth',
+    keywords: ['christmas', 'vintage', 'wreath', 'pine', 'cinnamon', 'holiday', 'noel', 'cozy', 'winter'],
+    description: 'Rustic dried orange slices, fresh evergreen boughs, and cinnamon sticks with traditional holiday cheer',
+    design: {
+      occasion: 'christmas',
+      backgroundColor: '#142017',
+      backgroundImage: 'https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&w=1200&q=80',
+      aspectRatio: 'portrait',
+      musicTrack: 'peaceful',
+      elements: [
+        { id: 'vpn1', type: 'text', x: 50, y: 18, rotation: 0, zIndex: 1, text: 'MERRY CHRISTMAS', fontFamily: 'font-cinzel', fontSize: 32, color: '#fef3c7', align: 'center', bold: true },
+        { id: 'vpn2', type: 'text', x: 50, y: 46, rotation: 0, zIndex: 2, text: 'Peace & Good Will to All', fontFamily: 'font-dancing', fontSize: 24, color: '#86efac', align: 'center', bold: true },
+        { id: 'vpn3', type: 'text', x: 50, y: 76, rotation: 0, zIndex: 3, text: 'May the quiet beauty of this holy season warm your heart and fill your home with laughter, gratitude, and peace.', fontFamily: 'font-sans', fontSize: 13, color: '#f0fdf4', align: 'center' }
+      ]
+    }
+  },
+  {
+    id: 'bday_amber_noir_toast',
+    title: 'Modern Noir & Golden Amber Toast',
+    occasion: 'birthday',
+    tag: 'Minimalist Elegance',
+    keywords: ['birthday', 'noir', 'amber', 'toast', 'chic', 'minimalist', 'modern', 'cocktail', 'celebration'],
+    description: 'Sophisticated amber glassware, candlelit ambiance, and contemporary serif typography for stylish birthdays',
+    design: {
+      occasion: 'birthday',
+      backgroundColor: '#0c0a09',
+      backgroundImage: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1200&q=80',
+      aspectRatio: 'portrait',
+      musicTrack: 'acoustic',
+      elements: [
+        { id: 'ant1', type: 'text', x: 50, y: 22, rotation: 0, zIndex: 1, text: 'CHEERS TO ANOTHER YEAR', fontFamily: 'font-serif', fontSize: 28, color: '#fbbf24', align: 'center', bold: true },
+        { id: 'ant2', type: 'text', x: 50, y: 50, rotation: 0, zIndex: 2, text: 'Happy Birthday to Someone Extraordinary', fontFamily: 'font-dancing', fontSize: 22, color: '#fef3c7', align: 'center' },
+        { id: 'ant3', type: 'text', x: 50, y: 78, rotation: 0, zIndex: 3, text: 'Raising a glass to your brilliance, your laughter, and the remarkable year unfolding ahead. Have a fantastic celebration!', fontFamily: 'font-sans', fontSize: 13, color: '#e7e5e4', align: 'center' }
+      ]
+    }
+  },
+  {
+    id: 'anniv_emerald_botanical',
+    title: 'Emerald Botanical & Golden Vows',
+    occasion: 'anniversary',
+    tag: 'Timeless Romance',
+    keywords: ['anniversary', 'emerald', 'botanical', 'gold', 'romance', 'wedding anniversary', 'couple', 'love'],
+    description: 'Deep forest green botanicals and delicate golden script celebrating enduring devotion and love',
+    design: {
+      occasion: 'anniversary',
+      backgroundColor: '#052e16',
+      backgroundImage: 'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1200&q=80',
+      aspectRatio: 'portrait',
+      musicTrack: 'romantic',
+      elements: [
+        { id: 'aeb1', type: 'text', x: 50, y: 18, rotation: 0, zIndex: 1, text: 'CELEBRATING OUR LOVE', fontFamily: 'font-cinzel', fontSize: 28, color: '#fef08a', align: 'center', bold: true },
+        { id: 'aeb2', type: 'text', x: 50, y: 44, rotation: 0, zIndex: 2, text: 'Every Day With You Is a Gift', fontFamily: 'font-dancing', fontSize: 26, color: '#bbf7d0', align: 'center', bold: true },
+        { id: 'aeb3', type: 'text', x: 50, y: 76, rotation: 0, zIndex: 3, text: 'Thank you for every shared laugh, quiet conversation, and hand held through the years. Happy Anniversary, my love.', fontFamily: 'font-sans', fontSize: 13, color: '#f0fdf4', align: 'center' }
       ]
     }
   }

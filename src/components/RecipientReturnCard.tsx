@@ -11,10 +11,10 @@ interface RecipientReturnCardProps {
 }
 
 const QUICK_RETURN_MESSAGES = [
-  'Thank you so much! Your card brought the biggest smile to my face today! 💖',
-  'Happy Halloween to you too! Wishing you endless treats, cozy nights, and spooky fun! 🎃',
-  'So grateful for our friendship and your thoughtful wishes! Wishing you all the best! ✨',
-  'A huge thank you for thinking of me! Hope you have an incredible celebration! 🎉'
+  'Thank you so much! Your card brought the biggest smile to my face today!',
+  'Happy holidays to you too! Wishing you endless warmth, cozy nights, and sweet celebrations!',
+  'So grateful for our friendship and your thoughtful wishes! Wishing you all the best!',
+  'A huge thank you for thinking of me! Hope you have an incredible celebration!'
 ];
 
 export default function RecipientReturnCard({ senderName = 'Friend', defaultOccasion = 'general' }: RecipientReturnCardProps) {
@@ -169,10 +169,10 @@ export default function RecipientReturnCard({ senderName = 'Friend', defaultOcca
             </label>
             <div className="grid grid-cols-4 gap-2">
               {[
-                { id: 'halloween', label: '🎃 Halloween' },
-                { id: 'thankyou', label: '💖 Thank You' },
-                { id: 'birthday', label: '🎂 Birthday' },
-                { id: 'holiday', label: '🎄 Holiday' }
+                { id: 'halloween', label: 'Halloween' },
+                { id: 'thankyou', label: 'Thank You' },
+                { id: 'birthday', label: 'Birthday' },
+                { id: 'holiday', label: 'Holiday' }
               ].map(t => (
                 <button
                   key={t.id}

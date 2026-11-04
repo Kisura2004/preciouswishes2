@@ -23,7 +23,9 @@ import {
   Layers,
   Award,
   HelpCircle,
-  Sparkles
+  Sparkles,
+  Bell,
+  Zap
 } from 'lucide-react';
 import { db, doc, getDoc, setDoc } from '../lib/firebase';
 import { CatHeartLogo } from '../components/CatHeartLogo';
@@ -135,10 +137,10 @@ const HALLOWEEN_STYLES_CONFIG: Record<HalloweenStyle, {
 };
 
 const HALLOWEEN_QUICK_MESSAGES = [
-  'Wishing you a night filled with sweet treats, spooky giggles, and zero tricks! Happy Halloween! 🍬',
-  'May your jack-o\'-lantern burn bright and the autumn winds bring ancient wonder to your doorstep tonight! 🕯️',
-  'You\'ve cast an eternal spell on my heart! Happy Halloween to my favorite soulmate and best friend! 🦇',
-  'Creep it real, stay spooky, and eat all the candy you can find! Happy All Hallows\' Eve! 🎃'
+  'Wishing you a night filled with sweet treats, spooky giggles, and zero tricks! Happy Halloween!',
+  'May your jack-o\'-lantern burn bright and the autumn winds bring ancient wonder to your doorstep tonight!',
+  'You\'ve cast an eternal spell on my heart! Happy Halloween to my favorite soulmate and best friend!',
+  'Creep it real, stay spooky, and eat all the candy you can find! Happy All Hallows\' Eve!'
 ];
 
 interface MessageCategory {
@@ -956,7 +958,6 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
                         </div>
                         <div className="flex items-center gap-1.5">
                           <span className={`text-[11px] font-mono tracking-widest ${isHalloween ? currentStyleConfig.accentText : 'text-amber-300'} uppercase font-bold flex items-center gap-1.5`}>
-                            {isHalloween && <span>🎃</span>}
                             <span>{isHalloween ? (activeHalloweenThemeObj?.name || currentStyleConfig.badge) : `Holiday Blessing ${festivalYear}`}</span>
                           </span>
                         </div>
@@ -1007,49 +1008,49 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
                             <button
                               type="button"
                               onClick={() => globalSynth.playSpookySound('bats')}
-                              className="p-1 rounded-xl bg-white/5 hover:bg-orange-500/20 active:scale-95 text-stone-200 hover:text-white border border-white/10 hover:border-orange-500/40 text-[10px] font-semibold flex items-center justify-center gap-1 transition cursor-pointer"
+                              className="p-1.5 rounded-xl bg-white/5 hover:bg-orange-500/20 active:scale-95 text-stone-200 hover:text-white border border-white/10 hover:border-orange-500/40 text-[10px] font-semibold flex items-center justify-center gap-1 transition cursor-pointer"
                             >
-                              <span>🦇</span>
+                              <Volume2 size={11} className="text-orange-400" />
                               <span>Bats</span>
                             </button>
                             <button
                               type="button"
                               onClick={() => globalSynth.playSpookySound('skeleton')}
-                              className="p-1 rounded-xl bg-white/5 hover:bg-amber-500/20 active:scale-95 text-stone-200 hover:text-white border border-white/10 hover:border-amber-500/40 text-[10px] font-semibold flex items-center justify-center gap-1 transition cursor-pointer"
+                              className="p-1.5 rounded-xl bg-white/5 hover:bg-amber-500/20 active:scale-95 text-stone-200 hover:text-white border border-white/10 hover:border-amber-500/40 text-[10px] font-semibold flex items-center justify-center gap-1 transition cursor-pointer"
                             >
-                              <span>💀</span>
+                              <Volume2 size={11} className="text-amber-400" />
                               <span>Skeleton</span>
                             </button>
                             <button
                               type="button"
                               onClick={() => globalSynth.playSpookySound('pumpkin')}
-                              className="p-1 rounded-xl bg-white/5 hover:bg-orange-500/20 active:scale-95 text-stone-200 hover:text-white border border-white/10 hover:border-orange-500/40 text-[10px] font-semibold flex items-center justify-center gap-1 transition cursor-pointer"
+                              className="p-1.5 rounded-xl bg-white/5 hover:bg-orange-500/20 active:scale-95 text-stone-200 hover:text-white border border-white/10 hover:border-orange-500/40 text-[10px] font-semibold flex items-center justify-center gap-1 transition cursor-pointer"
                             >
-                              <span>🎃</span>
+                              <Volume2 size={11} className="text-orange-400" />
                               <span>Pumpkin</span>
                             </button>
                             <button
                               type="button"
                               onClick={() => globalSynth.playSpookySound('ghost')}
-                              className="p-1 rounded-xl bg-white/5 hover:bg-purple-500/20 active:scale-95 text-stone-200 hover:text-white border border-white/10 hover:border-purple-500/40 text-[10px] font-semibold flex items-center justify-center gap-1 transition cursor-pointer"
+                              className="p-1.5 rounded-xl bg-white/5 hover:bg-purple-500/20 active:scale-95 text-stone-200 hover:text-white border border-white/10 hover:border-purple-500/40 text-[10px] font-semibold flex items-center justify-center gap-1 transition cursor-pointer"
                             >
-                              <span>👻</span>
+                              <Volume2 size={11} className="text-purple-400" />
                               <span>Ghost</span>
                             </button>
                             <button
                               type="button"
                               onClick={() => globalSynth.playSpookySound('thunder')}
-                              className="p-1 rounded-xl bg-white/5 hover:bg-cyan-500/20 active:scale-95 text-stone-200 hover:text-white border border-white/10 hover:border-cyan-500/40 text-[10px] font-semibold flex items-center justify-center gap-1 transition cursor-pointer"
+                              className="p-1.5 rounded-xl bg-white/5 hover:bg-cyan-500/20 active:scale-95 text-stone-200 hover:text-white border border-white/10 hover:border-cyan-500/40 text-[10px] font-semibold flex items-center justify-center gap-1 transition cursor-pointer"
                             >
-                              <span>⚡</span>
+                              <Zap size={11} className="text-cyan-400" />
                               <span>Thunder</span>
                             </button>
                             <button
                               type="button"
                               onClick={() => globalSynth.playSpookySound('bell')}
-                              className="p-1 rounded-xl bg-white/5 hover:bg-indigo-500/20 active:scale-95 text-stone-200 hover:text-white border border-white/10 hover:border-indigo-500/40 text-[10px] font-semibold flex items-center justify-center gap-1 transition cursor-pointer"
+                              className="p-1.5 rounded-xl bg-white/5 hover:bg-indigo-500/20 active:scale-95 text-stone-200 hover:text-white border border-white/10 hover:border-indigo-500/40 text-[10px] font-semibold flex items-center justify-center gap-1 transition cursor-pointer"
                             >
-                              <span>🔔</span>
+                              <Bell size={11} className="text-indigo-400" />
                               <span>Bell</span>
                             </button>
                           </div>

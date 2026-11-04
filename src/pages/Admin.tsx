@@ -2582,7 +2582,7 @@ export default function Admin() {
                 <div className="space-y-2 max-w-2xl">
                   <div className="flex items-center gap-2.5 flex-wrap">
                     <span className="text-base font-bold text-stone-900">
-                      🎄 Interactive Christmas Wish Card Feature
+                      Interactive Christmas Wish Card Feature
                     </span>
                     {siteConfig.features?.interactiveWishCardEnabled !== false ? (
                       <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
