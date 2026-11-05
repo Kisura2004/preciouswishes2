@@ -1221,8 +1221,9 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
                           className="w-full px-4 py-3 rounded-2xl bg-stone-900/95 border border-white/20 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-400/40 transition"
                         />
                         {senderName && (
-                          <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-orange-400 font-bold">
-                            ✓ Ready
+                          <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-orange-400 font-bold flex items-center gap-1">
+                            <Check size={13} />
+                            <span>Ready</span>
                           </span>
                         )}
                       </div>

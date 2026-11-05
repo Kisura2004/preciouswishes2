@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, MousePointer, Download, Send, Cake, Palette, Undo2, Check } from 'lucide-react';
+import { X, MousePointer, Download, Send, Cake, Palette, Undo2, Check, Lightbulb } from 'lucide-react';
 
 interface BeginnerGuideModalProps {
   isOpen: boolean;
@@ -22,7 +22,9 @@ export function BeginnerGuideModal({ isOpen, onClose }: BeginnerGuideModalProps)
         <div className="flex items-start justify-between">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-2xl">💡</span>
+              <div className="w-8 h-8 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                <Lightbulb size={18} />
+              </div>
               <h3 className="text-xl font-black font-serif text-stone-900 tracking-tight">
                 Super Simple Guide: How This Works
               </h3>

@@ -243,8 +243,8 @@ export default function DeepawaliCard() {
     const sName = currentSender;
     const rName = currentRecipient;
     const msg = rName
-      ? `🪔 Shubh Deepawali ${rName}! ${sName} sent you an auspicious Deepawali greeting card with glowing diyas, rangoli, and festive chimes! Open your card here: ${url}`
-      : `🪔 Shubh Deepawali! ${sName} sent you an interactive festival greeting card with glowing diyas and rangoli! Open your card here: ${url}`;
+      ? `Shubh Deepawali ${rName}! ${sName} sent you an auspicious Deepawali greeting card with glowing diyas, rangoli, and festive chimes. Open your card here: ${url}`
+      : `Shubh Deepawali! ${sName} sent you an interactive festival greeting card with glowing diyas and rangoli. Open your card here: ${url}`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank');
   };
 
@@ -403,7 +403,7 @@ export default function DeepawaliCard() {
                 <div className="relative z-10 flex items-center justify-between border-b border-amber-400/20 pb-4">
                   <FlickeringDiyaSvg size={28} />
                   <span className="text-[11px] font-mono tracking-widest text-amber-300 uppercase font-bold flex items-center gap-1.5">
-                    <span>🪔</span>
+                    <Flame size={12} className="text-amber-400" />
                     <span>{activeTheme.name} • {festivalYear}</span>
                   </span>
                   <FlickeringDiyaSvg size={28} />

@@ -28,6 +28,7 @@ import WishesLibrary from './pages/WishesLibrary';
 import EditorialPolicy from './pages/EditorialPolicy';
 import KeywordLanding from './pages/KeywordLanding';
 import DeepawaliCard from './pages/DeepawaliCard';
+import DynamicSitemap from './pages/DynamicSitemap';
 import NotFound from './pages/NotFound';
 import { usePageTracker } from './hooks/usePageTracker';
 
@@ -386,6 +387,8 @@ function PageTrackerRunner() {
               <Route path="/curation-log" element={<EditorialPolicy />} />
               <Route path="/blog" element={<Blog />} />
               <Route path="/blog/:slug" element={<BlogPost />} />
+              <Route path="/sitemap.xml" element={<DynamicSitemap />} />
+              <Route path="/sitemap" element={<DynamicSitemap />} />
               <Route path="/admin" element={<Admin />} />
               <Route path="*" element={<NotFound />} />
             </Routes>

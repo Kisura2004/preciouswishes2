@@ -286,9 +286,10 @@ export default function Gallery() {
               <button
                 type="button"
                 onClick={() => setSelectedPreviewCard(null)}
-                className="rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 p-2 text-xs font-bold transition cursor-pointer"
+                className="rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 px-3 py-1.5 text-xs font-semibold transition cursor-pointer flex items-center gap-1.5"
               >
-                ✕ Close
+                <X size={14} />
+                <span>Close</span>
               </button>
             </div>
 

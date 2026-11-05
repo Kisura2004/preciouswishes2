@@ -81,6 +81,7 @@ export function generateRobotsTxt(options: RobotsOptions = {}): string {
 # Universal Crawler Directives
 User-agent: *
 Allow: /
+Allow: /ads.txt
 ${sortedKeywordRoutes.map((r) => `Allow: ${r}`).join('\n')}
 Allow: /templates/*
 Allow: /blog/*
@@ -89,14 +90,26 @@ ${DISALLOWED_ROUTES.map((r) => `Disallow: ${r}`).join('\n')}
 # Googlebot Optimized Directives
 User-agent: Googlebot
 Allow: /
+Allow: /ads.txt
 ${sortedKeywordRoutes.map((r) => `Allow: ${r}`).join('\n')}
 Allow: /templates/*
 Allow: /blog/*
 ${DISALLOWED_ROUTES.map((r) => `Disallow: ${r}`).join('\n')}
 
+# Google AdSense Crawler Directives
+User-agent: Mediapartners-Google
+Allow: /
+Allow: /ads.txt
+
+# Google Display Ads Crawler
+User-agent: Google-Display-Ads-Bot
+Allow: /
+Allow: /ads.txt
+
 # Bingbot Optimized Directives
 User-agent: Bingbot
 Allow: /
+Allow: /ads.txt
 ${sortedKeywordRoutes.map((r) => `Allow: ${r}`).join('\n')}
 Allow: /templates/*
 Allow: /blog/*

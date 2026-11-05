@@ -31,6 +31,7 @@ export default function Footer() {
     { label: 'Free Platform Guarantee', path: '/pricing' },
     { label: 'Frequently Asked Questions', path: '/faq' },
     { label: 'Contact & Support Desk', path: '/contact' },
+    { label: 'Dynamic XML Sitemap', path: '/sitemap.xml' },
   ];
 
   const occasionLinks = [

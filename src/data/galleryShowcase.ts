@@ -34,7 +34,7 @@ export const CURATED_GALLERY_SHOWCASE: GalleryShowcaseCard[] = [
       coverEmoji: '🌸',
       elements: [
         { id: 'gb1', type: 'text', x: 50, y: 22, rotation: 0, zIndex: 2, text: 'HAPPY ANNIVERSARY', fontFamily: 'font-dancing', fontSize: 34, color: '#ffffff', align: 'center', bold: true, textShadowColor: 'rgba(190, 18, 60, 0.8)', textShadowBlur: 10 },
-        { id: 'gb2', type: 'text', x: 50, y: 46, rotation: 0, zIndex: 3, text: 'You are my favorite dream come true 💕', fontFamily: 'font-vibes', fontSize: 26, color: '#fef08a', align: 'center', textGlowColor: '#facc15', textGlowRadius: 10 },
+        { id: 'gb2', type: 'text', x: 50, y: 46, rotation: 0, zIndex: 3, text: 'You are my favorite dream come true', fontFamily: 'font-vibes', fontSize: 26, color: '#fef08a', align: 'center', textGlowColor: '#facc15', textGlowRadius: 10 },
         { id: 'gb3', type: 'text', x: 50, y: 74, rotation: 0, zIndex: 4, text: 'Living life by your side feels like walking through a warm sunlit fairytale. Thank you for every laugh, embrace, and quiet cup of tea.', fontFamily: 'font-sans', fontSize: 14, color: '#ffffff', align: 'center', textShadowColor: 'rgba(0,0,0,0.4)', textShadowBlur: 4 },
         { id: 'gb4', type: 'sticker', x: 16, y: 16, rotation: -12, zIndex: 5, src: '🌸', width: 38, height: 38 },
         { id: 'gb5', type: 'sticker', x: 84, y: 16, rotation: 12, zIndex: 6, src: '🌹', width: 38, height: 38 },
@@ -147,7 +147,7 @@ export const CURATED_GALLERY_SHOWCASE: GalleryShowcaseCard[] = [
       coverEmoji: '🎂',
       elements: [
         { id: 'fb1', type: 'text', x: 50, y: 22, rotation: 0, zIndex: 2, text: 'HAPPIEST BIRTHDAY!', fontFamily: 'font-dancing', fontSize: 34, color: '#831843', align: 'center', bold: true },
-        { id: 'fb2', type: 'text', x: 50, y: 46, rotation: 0, zIndex: 3, text: 'May this year bloom with wonder 🌺', fontFamily: 'font-vibes', fontSize: 26, color: '#9d174d', align: 'center' },
+        { id: 'fb2', type: 'text', x: 50, y: 46, rotation: 0, zIndex: 3, text: 'May this year bloom with wonder', fontFamily: 'font-vibes', fontSize: 26, color: '#9d174d', align: 'center' },
         { id: 'fb3', type: 'text', x: 50, y: 72, rotation: 0, zIndex: 4, text: 'Sending you immense love, endless laughter, and beautiful new adventures. Enjoy your special celebration!', fontFamily: 'font-sans', fontSize: 14, color: '#500724', align: 'center' },
         { id: 'fb4', type: 'sticker', x: 50, y: 57, rotation: 0, zIndex: 5, src: '🎂', width: 38, height: 38 },
         { id: 'fb5', type: 'sticker', x: 20, y: 20, rotation: -10, zIndex: 6, src: '🎉', width: 30, height: 30 },

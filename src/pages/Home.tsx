@@ -19,7 +19,9 @@ import {
   Sparkles,
   BookOpen,
   Award,
-  CheckCircle2
+  CheckCircle2,
+  Check,
+  Flame
 } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { CatHeartLogo } from '../components/CatHeartLogo';
@@ -30,7 +32,8 @@ import ScrollFade from '../components/common/ScrollFade';
 import Interactive3DTiltCard from '../components/common/Interactive3DTiltCard';
 import { JackOLanternSvg } from '../components/HalloweenAssets';
 import { GoldenBellClusterSvg } from '../components/ChristmasAssets';
-import { useSiteConfig } from '../context/SiteConfigContext';
+import { FlickeringDiyaSvg, SacredRangoliMandalaSvg } from '../components/DeepawaliAssets';
+import { useSiteConfig, getResolvedFestivalYear } from '../context/SiteConfigContext';
 import AdSenseBanner from '../components/AdSenseBanner';
 
 export default function Home() {
@@ -38,6 +41,7 @@ export default function Home() {
   const isWishCardEnabled = siteConfig.features?.interactiveWishCardEnabled !== false;
   const isHalloweenEnabled = siteConfig.features?.halloweenWishCardEnabled !== false;
   const isDeepawaliEnabled = siteConfig.features?.deepawaliWishCardEnabled !== false;
+  const festivalYear = getResolvedFestivalYear(siteConfig.features?.festivalYear);
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -234,6 +238,90 @@ export default function Home() {
 
       </section>
 
+      {/* DEDICATED SECTION: INTERACTIVE DEEPAWALI CARDS & FESTIVE BLESSINGS */}
+      {isDeepawaliEnabled && (
+        <section id="interactive-deepawali" className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
+          <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#2c1003] via-[#1a0802] to-[#0d0301] border border-amber-500/40 shadow-2xl p-6 sm:p-10 text-white">
+            <div className="absolute top-0 right-0 w-80 h-80 bg-amber-500/15 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-80 h-80 bg-orange-600/15 rounded-full blur-3xl pointer-events-none" />
+
+            <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+              <div className="space-y-4 max-w-xl text-center md:text-left">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-950/80 border border-amber-500/40 text-amber-200 text-xs font-semibold">
+                  <Flame size={12} className="text-amber-400" />
+                  <span className="uppercase tracking-widest text-[10px] font-bold text-amber-300">Auspicious Festival of Lights {festivalYear}</span>
+                </div>
+
+                <h2 className="text-2xl sm:text-4xl font-serif font-bold text-white tracking-tight leading-tight">
+                  Interactive Deepawali Cards & Festive Blessings
+                </h2>
+
+                <p className="text-xs sm:text-sm text-stone-300 font-light leading-relaxed">
+                  Send family, friends, and colleagues personalized Deepawali greeting cards with glowing clay diyas, sacred rangoli designs, sparkler fireworks, and soothing Indian classical chimes. Zero app install and permanent private links.
+                </p>
+
+                <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-1 text-xs text-amber-200 font-medium">
+                  <span className="flex items-center gap-1.5">
+                    <Check size={14} className="text-amber-400 shrink-0" />
+                    <span>Instant WhatsApp & Social Share Link</span>
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <Check size={14} className="text-amber-400 shrink-0" />
+                    <span>Sacred Rangoli & Flickering Clay Diyas</span>
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <Check size={14} className="text-amber-400 shrink-0" />
+                    <span>Zero Sign-up • Permanent Private Link</span>
+                  </span>
+                </div>
+
+                <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
+                  <Link
+                    to="/deepawali-card"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-stone-950 text-xs font-extrabold uppercase tracking-wider transition shadow-lg hover:shadow-amber-400/30 active:scale-97 cursor-pointer"
+                  >
+                    <span>Send a Deepawali Card</span>
+                    <ArrowRight size={14} />
+                  </Link>
+                  <Link
+                    to="/deepawali-card?from=A+Distant+Friend"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition border border-white/20 cursor-pointer"
+                  >
+                    <span>Preview Card Experience</span>
+                  </Link>
+                </div>
+              </div>
+
+              {/* Interactive Preview Teaser Card Graphic */}
+              <div className="w-full max-w-xs shrink-0 transform hover:scale-102 transition duration-300">
+                <Link to="/deepawali-card" className="block relative group cursor-pointer">
+                  <div className="absolute -inset-2 bg-gradient-to-r from-amber-500 via-yellow-400 to-orange-500 rounded-3xl opacity-50 blur-lg group-hover:opacity-80 transition duration-300" />
+                  <div className="relative bg-[#220c02] border border-amber-400/50 rounded-3xl p-6 shadow-2xl text-center space-y-3">
+                    <div className="flex justify-center items-center py-1">
+                      <SacredRangoliMandalaSvg size={84} />
+                    </div>
+                    <div className="flex justify-center items-center -mt-6">
+                      <FlickeringDiyaSvg size={58} />
+                    </div>
+                    <div className="text-xs uppercase tracking-widest text-amber-300 font-bold">
+                      Shubh Deepawali {festivalYear}
+                    </div>
+                    <p className="text-[11px] text-stone-300 font-light">
+                      "May the divine glow of diyas illuminate your home with wealth and peace!"
+                    </p>
+                    <div className="pt-2">
+                      <span className="inline-block px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-orange-500 text-stone-950 text-[10px] font-bold uppercase tracking-wider shadow-md">
+                        Open & Send Yours
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* DEDICATED SECTION: INTERACTIVE HALLOWEEN GREETING CARDS & WISHES */}
       {isHalloweenEnabled && (
         <section id="interactive-halloween" className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
@@ -257,13 +345,16 @@ export default function Home() {
 
                 <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-1 text-xs text-orange-200 font-medium">
                   <span className="flex items-center gap-1.5">
-                    <span className="text-orange-400">✓</span> Instant WhatsApp & Social Share Link
+                    <Check size={14} className="text-orange-400 shrink-0" />
+                    <span>Instant WhatsApp & Social Share Link</span>
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span className="text-orange-400">✓</span> Gothic Synthesizer Soundscapes
+                    <Check size={14} className="text-orange-400 shrink-0" />
+                    <span>Gothic Synthesizer Soundscapes</span>
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span className="text-orange-400">✓</span> Zero App Install • Permanent Private Link
+                    <Check size={14} className="text-orange-400 shrink-0" />
+                    <span>Zero App Install • Permanent Private Link</span>
                   </span>
                 </div>
 
@@ -335,13 +426,16 @@ export default function Home() {
 
                 <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-1 text-xs text-amber-200/90 font-medium">
                   <span className="flex items-center gap-1.5">
-                    <span className="text-emerald-400">✓</span> Instant share link & WhatsApp
+                    <Check size={14} className="text-emerald-400 shrink-0" />
+                    <span>Instant share link & WhatsApp</span>
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span className="text-emerald-400">✓</span> Recipients can click "Make Your Own"
+                    <Check size={14} className="text-emerald-400 shrink-0" />
+                    <span>Recipients can click "Make Your Own"</span>
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span className="text-emerald-400">✓</span> Free & No Sign-up
+                    <Check size={14} className="text-emerald-400 shrink-0" />
+                    <span>Free & No Sign-up</span>
                   </span>
                 </div>
 
@@ -933,10 +1027,12 @@ export default function Home() {
             <div className="flex justify-between items-center border-b border-stone-100 pb-3">
               <h3 className="text-base font-bold font-serif text-stone-900">{previewTemplate.title}</h3>
               <button
+                type="button"
                 onClick={() => setPreviewTemplate(null)}
-                className="text-stone-400 hover:text-stone-900 text-sm font-bold p-1 rounded-lg"
+                className="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-500 hover:text-stone-900 flex items-center justify-center transition cursor-pointer"
+                aria-label="Close Preview"
               >
-                ✕
+                <X size={16} />
               </button>
             </div>
 

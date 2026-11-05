@@ -1093,13 +1093,20 @@ export function HalloweenWishCreator({
                     <button
                       type="button"
                       onClick={() => handleSelectMessage(msg)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center gap-1 ${
                         isCurrentlySelected
                           ? 'bg-[#ff7a18] text-stone-950 font-bold'
                           : 'bg-stone-800 hover:bg-[#ff7a18] hover:text-stone-950 text-stone-200 border border-stone-700/70'
                       }`}
                     >
-                      {isCurrentlySelected ? '✓ On Card' : 'Use Message'}
+                      {isCurrentlySelected ? (
+                        <>
+                          <Check size={12} className="shrink-0" />
+                          <span>On Card</span>
+                        </>
+                      ) : (
+                        <span>Use Message</span>
+                      )}
                     </button>
                   </div>
                 </div>

@@ -7,6 +7,7 @@
 # Universal Crawler Directives
 User-agent: *
 Allow: /
+Allow: /ads.txt
 Allow: /anniversary-cards
 Allow: /baby-cards
 Allow: /birthday-card-generator
@@ -41,6 +42,7 @@ Disallow: /v/
 # Googlebot Optimized Directives
 User-agent: Googlebot
 Allow: /
+Allow: /ads.txt
 Allow: /anniversary-cards
 Allow: /baby-cards
 Allow: /birthday-card-generator
@@ -72,9 +74,20 @@ Disallow: /api/
 Disallow: /c/
 Disallow: /v/
 
+# Google AdSense Crawler Directives
+User-agent: Mediapartners-Google
+Allow: /
+Allow: /ads.txt
+
+# Google Display Ads Crawler
+User-agent: Google-Display-Ads-Bot
+Allow: /
+Allow: /ads.txt
+
 # Bingbot Optimized Directives
 User-agent: Bingbot
 Allow: /
+Allow: /ads.txt
 Allow: /anniversary-cards
 Allow: /baby-cards
 Allow: /birthday-card-generator

@@ -880,6 +880,17 @@ app.get("/robots.txt", (req, res) => {
   }
 });
 
+// OFFICIAL GOOGLE ADSENSE ADS.TXT ROUTE (Authorized Digital Sellers Verification)
+app.get("/ads.txt", (req, res) => {
+  const adsTxtPath = path.join(process.cwd(), "public", "ads.txt");
+  res.setHeader("Content-Type", "text/plain; charset=utf-8");
+  res.setHeader("Cache-Control", "public, max-age=86400"); // 24 hours caching per IAB specs
+  if (fs.existsSync(adsTxtPath)) {
+    return res.sendFile(adsTxtPath);
+  }
+  return res.status(200).send("google.com, pub-3327472051439291, DIRECT, f08c47fec0942fa0\n");
+});
+
 // SITEMAP API: Retrieve current stats
 app.get("/api/sitemap/stats", (req, res) => {
   try {
