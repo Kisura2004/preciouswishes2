@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useSearchParams, Link } from 'react-router-dom';
+import { useSearchParams, useParams, Link } from 'react-router-dom';
 import { 
   Send, 
   Copy, 
@@ -132,7 +132,8 @@ export default function DeepawaliCard() {
   const { siteConfig } = useSiteConfig();
   const festivalYear = getResolvedFestivalYear(siteConfig.features?.festivalYear);
 
-  const wishIdFromUrl = searchParams.get('id');
+  const { wishId: paramWishId } = useParams<{ wishId?: string }>();
+  const wishIdFromUrl = paramWishId || searchParams.get('id');
   const nameFromUrl = searchParams.get('from');
   const recipientFromUrl = searchParams.get('to');
   const msgFromUrl = searchParams.get('msg');
@@ -142,6 +143,46 @@ export default function DeepawaliCard() {
   const [recipientName, setRecipientName] = useState<string>('');
   const [selectedThemeId, setSelectedThemeId] = useState<string>(themeFromUrl || DEEPAWALI_THEMES[0].id);
   const [customMessage, setCustomMessage] = useState<string>(msgFromUrl ? decodeURIComponent(msgFromUrl) : DEEPAWALI_THEMES[0].defaultMessage);
+
+  useEffect(() => {
+    if (!wishIdFromUrl) return;
+
+    let isMounted = true;
+    async function loadWishData() {
+      try {
+        const snap = await getDoc(doc(db, 'interactive_wishes', wishIdFromUrl!));
+        if (snap.exists() && isMounted) {
+          const data = snap.data();
+          if (data.senderName) setSenderName(data.senderName);
+          if (data.recipientName) setRecipientName(data.recipientName);
+          if (data.customMessage) setCustomMessage(data.customMessage);
+          if (data.deepawaliThemeId) setSelectedThemeId(data.deepawaliThemeId);
+          return;
+        }
+      } catch (err) {
+        console.warn('Firestore Deepawali load fallback:', err);
+      }
+
+      try {
+        const res = await fetch(`/api/interactive-wishes/${wishIdFromUrl}`);
+        if (res.ok && isMounted) {
+          const data = await res.json();
+          if (data.senderName) setSenderName(data.senderName);
+          if (data.recipientName) setRecipientName(data.recipientName);
+          if (data.customMessage) setCustomMessage(data.customMessage);
+          if (data.deepawaliThemeId) setSelectedThemeId(data.deepawaliThemeId);
+        }
+      } catch (err) {
+        console.warn('Server Deepawali load fallback:', err);
+      }
+    }
+
+    loadWishData();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [wishIdFromUrl]);
 
   const [isOpened, setIsOpened] = useState<boolean>(false);
   const [isMusicPlaying, setIsMusicPlaying] = useState<boolean>(false);
@@ -219,8 +260,9 @@ export default function DeepawaliCard() {
     if (recipientName.trim()) params.set('to', recipientName.trim());
     if (customMessage.trim()) params.set('msg', customMessage.trim());
 
-    const url = `${window.location.origin}/deepawali-card?${params.toString()}`;
-    setShareUrl(url);
+    // Generate clean short link similar to normal /c/:id links
+    const shortUrl = `${window.location.origin}/w/${wishId}`;
+    setShareUrl(shortUrl);
     setJustGenerated(true);
     setIsOpened(true);
 

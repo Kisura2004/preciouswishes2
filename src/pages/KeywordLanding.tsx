@@ -22,6 +22,7 @@ import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { QUICK_BUILD_TEMPLATES, QuickTemplate } from '../constants';
 import { CatHeartLogo } from '../components/CatHeartLogo';
 import { trackCustomEvent } from '../hooks/usePageTracker';
+import { CardTemplatePreview } from '../components/CardTemplatePreview';
 
 export type KeywordPageType = 'greeting-card-generator' | 'birthday-card-generator' | 'congratulations-card-generator' | 'wish-generator';
 
@@ -482,40 +483,42 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
               {matchingTemplates.map((template) => (
                 <div
                   key={template.id}
-                  className="border border-stone-200 rounded-2xl bg-white p-4 flex flex-col justify-between hover:border-amber-400 hover:shadow-xs transition group"
+                  className="border border-stone-200/90 rounded-2xl bg-white overflow-hidden flex flex-col justify-between hover:border-amber-400 hover:shadow-xl transition group"
                 >
-                  <div className="space-y-2">
-                    <div className="flex justify-between items-center text-[10px] text-stone-400">
-                      <span className="font-bold uppercase tracking-wider text-stone-700 bg-stone-100 px-2 py-0.5 rounded">
-                        {template.tag}
-                      </span>
-                      <span className="capitalize">{template.occasion}</span>
+                  <div className="space-y-3">
+                    <div className="w-full overflow-hidden bg-stone-100 border-b border-stone-100">
+
+                    {/* Lazy-loaded card template preview with full visible contents */}
+                      <CardTemplatePreview
+                        title={template.title}
+                        design={template.design}
+                        onClick={() => navigate(`/create?template=${template.id}`)}
+                        className="rounded-none border-0 shadow-none hover:shadow-none"
+                      />
                     </div>
 
-                    <div
-                      onClick={() => navigate(`/create?template=${template.id}`)}
-                      className="h-28 rounded-xl border border-stone-200 p-3 flex items-center justify-center text-center cursor-pointer overflow-hidden transition-transform group-hover:scale-[1.01]"
-                      style={{
-                        background: template.design.backgroundImage 
-                          ? `url('${template.design.backgroundImage}') center/cover` 
-                          : (template.design.backgroundGradient || template.design.backgroundColor)
-                      }}
-                    >
-                      <span className="text-xs font-serif font-bold text-stone-900 bg-white/90 px-3 py-1 rounded-lg shadow-xs">
+                    <div className="px-4 space-y-1">
+                      <div className="flex justify-between items-center text-[10px] text-stone-400">
+                        <span className="font-bold uppercase tracking-wider text-amber-800 font-mono">
+                          {template.tag}
+                        </span>
+                        <span className="capitalize">{template.occasion}</span>
+                      </div>
+
+                      <h4 className="text-xs font-serif font-bold text-stone-900 group-hover:text-amber-800 transition line-clamp-1">
                         {template.title}
-                      </span>
+                      </h4>
+                      <p className="text-[11px] text-stone-500 font-light line-clamp-2">
+                        {template.description}
+                      </p>
                     </div>
-
-                    <p className="text-[11px] text-stone-500 font-light line-clamp-2">
-                      {template.description}
-                    </p>
                   </div>
 
-                  <div className="pt-3 flex items-center gap-2">
+                  <div className="p-4 pt-2">
                     <button
                       type="button"
                       onClick={() => navigate(`/create?template=${template.id}`)}
-                      className="w-full py-2 bg-stone-900 hover:bg-stone-800 text-white rounded-xl text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5"
+                      className="w-full py-2 bg-amber-400 hover:bg-amber-300 text-stone-950 rounded-xl text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5 shadow-2xs"
                     >
                       <span>Customize This Card</span>
                       <ArrowRight size={12} />

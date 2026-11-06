@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useSearchParams, Link } from 'react-router-dom';
+import { useSearchParams, useParams, Link } from 'react-router-dom';
 import { 
   Send, 
   Copy, 
@@ -235,7 +235,8 @@ const HALLOWEEN_FAQS = [
 export default function WishCard({ defaultTheme }: WishCardProps = {}) {
   const { siteConfig } = useSiteConfig();
   const [searchParams] = useSearchParams();
-  const wishIdFromUrl = searchParams.get('id') || searchParams.get('w');
+  const { wishId: paramWishId } = useParams<{ wishId?: string }>();
+  const wishIdFromUrl = paramWishId || searchParams.get('id') || searchParams.get('w');
   const nameFromUrl = searchParams.get('from') || searchParams.get('sender') || searchParams.get('name');
   const recipientFromUrl = searchParams.get('to') || searchParams.get('recipient');
   const modeFromUrl = (searchParams.get('mode') as 'sender' | 'recipient') || (nameFromUrl && !recipientFromUrl ? 'sender' : recipientFromUrl ? 'recipient' : 'sender');
@@ -457,17 +458,9 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
       console.warn('Server persist fallback:', err);
     }
 
-    // Set generated URL with direct params for instant cold-start loading
-    const basePath = selectedTheme === 'halloween' ? '/halloween-card' : '/wish';
-    let fullUrl = `${window.location.origin}${basePath}?id=${newId}&from=${encodeURIComponent(cleanName)}`;
-    if (selectedTheme === 'halloween') {
-      fullUrl += `&hstyle=${selectedHalloweenStyle}`;
-      if (customWishMessage.trim()) {
-        fullUrl += `&msg=${encodeURIComponent(customWishMessage.trim())}`;
-      }
-    }
-
-    setShareUrl(fullUrl);
+    // Generate clean short link similar to normal /c/:id links
+    const shortUrl = `${window.location.origin}/w/${newId}`;
+    setShareUrl(shortUrl);
     setActiveWish(wishPayload);
     setJustGenerated(true);
     setIsOpened(true);

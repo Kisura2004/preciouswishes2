@@ -1,10 +1,11 @@
 import React from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { Star, Calendar, Heart, FileText, ArrowLeft, Copy, Check } from 'lucide-react';
-import { OCCASIONS_LIST, TEMPLATES_PRESETS } from '../constants';
+import { OCCASIONS_LIST, TEMPLATES_PRESETS, QUICK_BUILD_TEMPLATES } from '../constants';
 import { OccasionIcon } from '../components/OccasionIcon';
 import { HalloweenWishCreator } from '../components/HalloweenWishCreator';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
+import { CardTemplatePreview } from '../components/CardTemplatePreview';
 
 interface CategoryDetails {
   title: string;
@@ -393,9 +394,9 @@ export default function TemplateCategory() {
         </div>
         
         <div className="space-y-3 flex-1">
-          <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-amber-600 block bg-amber-50/50 border border-amber-200/30 px-3 py-1 rounded-full w-fit mx-auto sm:mx-0">
+          <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-amber-700">
             {occasionData.label} Curation
-          </span>
+          </p>
           <h1 className="text-3xl sm:text-4xl font-extralight tracking-tight text-stone-950 font-sans">
             {details.title}
           </h1>
@@ -449,6 +450,63 @@ export default function TemplateCategory() {
           </Link>
         </div>
       </section>
+
+      {/* MATCHING TEMPLATES SHOWCASE WITH LAZY BLUR-UP LOADING */}
+      {(() => {
+        const matching = QUICK_BUILD_TEMPLATES.filter(
+          (t) => t.occasion === occId || t.keywords.some((kw) => kw.toLowerCase().includes(occId))
+        );
+        if (matching.length === 0) return null;
+        return (
+          <section className="space-y-6">
+            <div className="space-y-1">
+              <h3 className="text-sm font-bold text-stone-950 uppercase tracking-wider font-mono">
+                {occasionData.label} Card Templates
+              </h3>
+              <p className="text-xs text-stone-500 font-light">
+                Launch any pre-designed layout directly into our 3D Card Studio with one click.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+              {matching.slice(0, 6).map((tpl, idx) => (
+                <div
+                  key={tpl.id}
+                  className="bg-white border border-stone-200/90 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-amber-400 hover:shadow-xl transition group"
+                >
+                  <div className="space-y-3">
+                    <div className="w-full overflow-hidden bg-stone-100 border-b border-stone-100">
+                      <CardTemplatePreview
+                        title={tpl.title}
+                        design={tpl.design}
+                        priority={idx < 3}
+                        onClick={() => navigate(`/create?template=${tpl.id}`)}
+                        className="rounded-none border-0 shadow-none hover:shadow-none"
+                      />
+                    </div>
+                    <div className="px-4 space-y-1">
+                      <h4 className="text-xs font-serif font-bold text-stone-900 group-hover:text-amber-800 transition line-clamp-1">
+                        {tpl.title}
+                      </h4>
+                      <p className="text-[11px] text-stone-500 font-light line-clamp-2">
+                        {tpl.description}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="p-4 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => navigate(`/create?template=${tpl.id}`)}
+                      className="w-full py-2 bg-amber-400 hover:bg-amber-300 text-stone-950 rounded-xl text-xs font-bold transition cursor-pointer"
+                    >
+                      Use This Template
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        );
+      })()}
 
       {/* COPIABLE MESSAGE SAMPLES */}
       <section className="space-y-6">

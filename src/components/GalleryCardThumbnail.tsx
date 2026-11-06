@@ -3,11 +3,13 @@ import { CardDesign } from '../types';
 import { RATIO_PROFILES, FONTS_LIST } from '../constants';
 import EmojiImage from './EmojiImage';
 import { Eye, Music } from 'lucide-react';
+import { BlurUpImage } from './BlurUpImage';
 
 interface GalleryCardThumbnailProps {
   design: CardDesign;
   title: string;
   onClick?: () => void;
+  priority?: boolean;
 }
 
 function getFontFamilyClass(fontId: string): string {
@@ -19,6 +21,7 @@ export const GalleryCardThumbnail: React.FC<GalleryCardThumbnailProps> = ({
   design,
   title,
   onClick,
+  priority = false,
 }) => {
   const ratioKey = (design.aspectRatio || 'landscape') as 'landscape' | 'portrait' | 'square';
   const profile = RATIO_PROFILES[ratioKey] || RATIO_PROFILES.landscape;
@@ -37,18 +40,25 @@ export const GalleryCardThumbnail: React.FC<GalleryCardThumbnailProps> = ({
       className={`relative w-full ${aspectClass} rounded-2xl overflow-hidden cursor-pointer group shadow-sm hover:shadow-xl transition-all duration-300 border border-stone-200/90 select-none bg-stone-100 flex flex-col justify-center items-center`}
     >
       {/* Background layer */}
-      <div
-        className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.03]"
-        style={{
-          background: design.backgroundGradient || design.backgroundColor || '#fffdfa',
-          backgroundImage: design.backgroundImage ? `url('${design.backgroundImage}')` : undefined,
-          backgroundSize: design.backgroundImageFit === 'tile' ? 'auto' : (design.backgroundImageFit || 'cover'),
-          backgroundRepeat: design.backgroundImageFit === 'tile' ? 'repeat' : 'no-repeat',
-          backgroundPosition: 'center',
-          opacity: design.backgroundImage ? ((design.backgroundImageOpacity ?? 95) / 100) : 1,
-          filter: `blur(${design.backgroundImageBlur || 0}px) brightness(${design.backgroundImageBrightness ?? 100}%) contrast(${design.backgroundImageContrast ?? 100}%)`,
-        }}
-      />
+      {design.backgroundImage ? (
+        <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.03] overflow-hidden">
+          <BlurUpImage
+            src={design.backgroundImage}
+            alt={title || "Card background"}
+            aspectRatio="h-full w-full"
+            priority={priority}
+            placeholderColor={design.backgroundColor || '#fffdfa'}
+            className="w-full h-full object-cover"
+          />
+        </div>
+      ) : (
+        <div
+          className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.03]"
+          style={{
+            background: design.backgroundGradient || design.backgroundColor || '#fffdfa',
+          }}
+        />
+      )}
 
       {/* Warm paper subtle texture highlight */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-white/20 pointer-events-none opacity-60 group-hover:opacity-40 transition-opacity" />
@@ -107,11 +117,11 @@ export const GalleryCardThumbnail: React.FC<GalleryCardThumbnailProps> = ({
                   }}
                   className="overflow-hidden border border-white/80 shadow-xs"
                 >
-                  <img
+                  <BlurUpImage
                     src={el.src}
                     alt="Card art"
-                    crossOrigin={el.src?.startsWith('data:') ? undefined : 'anonymous'}
-                    referrerPolicy="no-referrer"
+                    aspectRatio="h-full w-full"
+                    priority={priority}
                     className="w-full h-full object-cover"
                   />
                 </div>

@@ -33,6 +33,7 @@ import { globalSynth, MELODIES, SynthInstrument } from '../utils/audioSynth';
 import EmojiImage from './EmojiImage';
 import { compressImageBase64, safeHtml2Canvas, buildTextStyle } from '../utils';
 import { exportCardAsImage, CardExportResult } from '../utils/cardExporter';
+import { BlurUpImage } from './BlurUpImage';
 
 interface CardOpeningSimulationProps {
   design: CardDesign;
@@ -581,7 +582,7 @@ export default function CardOpeningSimulation({
       e.preventDefault();
       const delta = -e.deltaY;
       const zoomStep = delta > 0 ? 0.2 : -0.2;
-      handleZoomChange(prev => Math.min(3.0, Math.max(0.4, Number((prev + zoomStep).toFixed(2)))));
+      handleZoomChange(prev => Math.min(10.0, Math.max(0.4, Number((prev + zoomStep).toFixed(2)))));
     }
   };
 
@@ -992,11 +993,11 @@ export default function CardOpeningSimulation({
                         }}
                         title="Click to edit or change cover stamp image"
                       >
-                        <img 
+                        <BlurUpImage 
                           src={design.coverStampImage} 
                           alt="Cover stamp" 
+                          aspectRatio="h-full w-full"
                           className="h-full w-full object-cover rounded-xl pointer-events-none"
-                          crossOrigin={design.coverStampImage.startsWith('data:') ? undefined : 'anonymous'}
                         />
                         {!readOnly && (
                           <span className="absolute -top-7 left-1/2 -translate-x-1/2 text-[9px] font-mono font-bold bg-stone-900/90 text-white px-2 py-0.5 rounded-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none shadow-md z-40">
@@ -1108,7 +1109,7 @@ export default function CardOpeningSimulation({
             onClick={handleOpenCardToggle}
             className="rounded-full bg-stone-900 hover:bg-stone-800 text-stone-100 font-bold px-6 py-2.5 text-xs uppercase tracking-wider transition shadow active:scale-95 flex items-center gap-2 cursor-pointer font-mono"
           >
-            {isOpen ? 'Close Cover' : 'Open Envelope & Play'} 💌
+            {isOpen ? 'Close Cover' : 'Open Envelope & Play'}
           </button>
         </div>
 
@@ -1159,7 +1160,7 @@ export default function CardOpeningSimulation({
                       {isPlaying ? 'Synthesizer Active' : 'Audition Paused'}
                     </span>
                     <span className="text-[10px] text-stone-550 truncate max-w-[200px] block">
-                      🎼 {activeTrack === 'none' ? 'Silent Mode' : MELODIES[activeTrack]?.title || activeTrack}
+                      {activeTrack === 'none' ? 'Silent Mode' : MELODIES[activeTrack]?.title || activeTrack}
                     </span>
                   </div>
                 </div>
@@ -1212,9 +1213,9 @@ export default function CardOpeningSimulation({
                 <div className="grid grid-cols-4 gap-1.5">
                   {[
                     { id: 'celeste', label: 'Celeste', desc: 'Music box' },
-                    { id: 'chime', label: '🔔 Bells', desc: 'Symphonic bells' },
-                    { id: 'ambient', label: '🍃 Pad', desc: 'Slow swell' },
-                    { id: 'arcade', label: '👾 Chiptune', desc: 'Retro 8-bit' }
+                    { id: 'chime', label: 'Bells', desc: 'Symphonic bells' },
+                    { id: 'ambient', label: 'Pad', desc: 'Slow swell' },
+                    { id: 'arcade', label: 'Chiptune', desc: 'Retro 8-bit' }
                   ].map((inst) => (
                     <button
                       key={inst.id}
@@ -1250,7 +1251,7 @@ export default function CardOpeningSimulation({
                         : 'border-stone-200 bg-white text-stone-700 hover:bg-stone-50'
                     }`}
                   >
-                    <span>🔇 Silent (No chimes)</span>
+                    <span>Silent (No chimes)</span>
                   </button>
                   {Object.entries(MELODIES).map(([id, melody]) => (
                     <button
@@ -1268,8 +1269,13 @@ export default function CardOpeningSimulation({
                           : 'border-stone-200 bg-white text-stone-700 hover:bg-stone-55'
                       }`}
                     >
-                      <span className="truncate">{melody.title}</span>
-                      {activeTrack === id && <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-ping shrink-0" />}
+                      <div className="truncate pr-2">
+                        <span className="truncate block font-bold">{melody.title}</span>
+                        <span className="text-[9px] text-stone-500 font-normal block truncate">
+                          {melody.orchestration}
+                        </span>
+                      </div>
+                      {activeTrack === id && <span className="h-2 w-2 rounded-full bg-amber-500 shrink-0" />}
                     </button>
                   ))}
                 </div>
@@ -1278,7 +1284,7 @@ export default function CardOpeningSimulation({
               {/* Custom Audio Upload Block */}
               <div className="space-y-2 border-t border-stone-100 pt-3.5">
                 <label className="text-[9px] uppercase tracking-wider font-bold text-stone-500 font-mono block">
-                  OR: Upload Your Own Audio Track 🎵
+                  OR: Upload Your Own Audio Track
                 </label>
                 
                 {(design.customAudioUrl || design.customAudioBase64) ? (
@@ -1642,7 +1648,12 @@ export default function CardOpeningSimulation({
             <div className="flex-1 flex flex-col items-center justify-center gap-4 text-center py-4 relative z-10">
               {design.coverImage ? (
                 <div className="h-28 w-24 rounded-xl border-2 shadow-md overflow-hidden" style={{ borderColor: 'rgba(255, 255, 255, 0.85)', backgroundColor: 'rgba(255, 241, 242, 0.2)' }}>
-                  <img src={design.coverImage} alt="Cover graphic" className="h-full w-full object-cover" crossOrigin={design.coverImage?.startsWith('data:') ? undefined : 'anonymous'} referrerPolicy="no-referrer" />
+                  <BlurUpImage 
+                    src={design.coverImage} 
+                    alt="Cover graphic" 
+                    aspectRatio="h-full w-full"
+                    className="h-full w-full object-cover" 
+                  />
                 </div>
               ) : (
                 design.coverEmoji !== 'none' && (
@@ -1991,7 +2002,7 @@ export default function CardOpeningSimulation({
                 {design.coverStampImage ? (
                   <div className="flex items-center gap-3 bg-stone-50 border border-stone-200 rounded-2xl p-3">
                     <div className="h-16 w-16 rounded-xl border-2 border-white shadow overflow-hidden bg-white shrink-0">
-                      <img src={design.coverStampImage} alt="Current stamp" className="h-full w-full object-cover" />
+                      <BlurUpImage src={design.coverStampImage} alt="Current stamp" aspectRatio="h-full w-full" className="h-full w-full object-cover" />
                     </div>
                     <div className="flex-1 space-y-1">
                       <p className="text-xs font-bold text-stone-800">Current Stamp Active</p>
@@ -2283,7 +2294,7 @@ export default function CardOpeningSimulation({
               <div className="flex items-center gap-3 bg-stone-50 p-2.5 rounded-xl border border-stone-200">
                 {design.coverStampImage ? (
                   <div className="h-10 w-10 rounded-xl overflow-hidden border border-white shadow-xs shrink-0">
-                    <img src={design.coverStampImage} alt="Stamp" className="h-full w-full object-cover" />
+                    <BlurUpImage src={design.coverStampImage} alt="Stamp" aspectRatio="h-full w-full" className="h-full w-full object-cover" />
                   </div>
                 ) : (
                   <div className="h-10 w-10 rounded-xl bg-white flex items-center justify-center text-xl shadow-xs border border-stone-200 shrink-0">

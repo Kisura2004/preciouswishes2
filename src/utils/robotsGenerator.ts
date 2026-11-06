@@ -52,7 +52,8 @@ export const DISALLOWED_ROUTES = [
   '/admin/*',
   '/api/',
   '/c/',
-  '/v/'
+  '/v/',
+  '/w/'
 ];
 
 /**

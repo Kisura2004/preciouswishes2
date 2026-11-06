@@ -11,6 +11,7 @@ export type CardOccasion =
   | 'mothersday'
   | 'halloween'
   | 'christmas'
+  | 'deepawali'
   | 'wedding'
   | 'goodluck'
   | 'congratulations'
@@ -18,6 +19,7 @@ export type CardOccasion =
   | 'anniversary'
   | 'thankyou'
   | 'graduation'
+  | 'sympathy'
   | 'apology'
   | 'custom';
 

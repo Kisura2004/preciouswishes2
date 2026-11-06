@@ -12,6 +12,7 @@ export const OCCASIONS_LIST = [
   { id: 'congratulations', label: 'Congratulations', icon: 'congratulations', description: 'Cheer for big wins & milestones' },
   { id: 'goodluck', label: 'Good Luck', icon: 'goodluck', description: 'Best wishes for new journeys' },
   { id: 'graduation', label: 'Graduation', icon: 'graduation', description: 'Honor academic success' },
+  { id: 'sympathy', label: 'Sympathy & Solace', icon: 'getwell', description: 'Comforting words of solace and remembrance' },
   { id: 'apology', label: 'Apology', icon: 'apology', description: 'Sincere words of reconciliation' },
   { id: 'custom', label: 'Blank Canvas', icon: 'custom', description: 'Design completely from scratch' },
 ] as const;
@@ -690,6 +691,201 @@ export interface QuickTemplate {
 }
 
 export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
+  // ==========================================
+  // PHYSICAL ATELIER & NEW SEASONAL MASTERPIECES
+  // ==========================================
+  {
+    id: 'luxury_holiday_emerald_solstice',
+    title: 'Forest Emerald & Gilded Solstice',
+    occasion: 'christmas',
+    tag: 'Atelier Keepsake',
+    keywords: ['christmas', 'holiday', 'emerald', 'gold foil', 'winter', 'botanical', 'keepsake', 'stationery', 'luxury'],
+    description: 'Deep forest emerald canvas with double gold foil borders, winter solstice motif, and warm seasonal greetings',
+    design: {
+      occasion: 'christmas',
+      backgroundColor: '#042013',
+      backgroundGradient: 'linear-gradient(180deg, #052918 0%, #083b24 45%, #03190e 100%)',
+      aspectRatio: 'portrait',
+      musicTrack: 'christmas',
+      borderStyle: 'none',
+      elements: [
+        { id: 'lhs1', type: 'text', x: 50, y: 13, rotation: 0, zIndex: 1, text: '❄ ATELIER WINTER SOLSTICE • EDITION 2026 ❄', fontFamily: 'font-cinzel', fontSize: 11, color: '#ca8a04', align: 'center', bold: true },
+        { id: 'lhs2', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 2, text: 'WISHING YOU A JOYOUS', fontFamily: 'font-cinzel', fontSize: 19, color: '#fef08a', align: 'center', bold: true, textGlowColor: '#ca8a04', textGlowRadius: 8 },
+        { id: 'lhs3', type: 'text', x: 50, y: 38, rotation: 0, zIndex: 3, text: 'Holiday Season', fontFamily: 'font-vibes', fontSize: 40, color: '#ffffff', align: 'center', bold: true },
+        { id: 'lhs4', type: 'text', x: 50, y: 62, rotation: 0, zIndex: 4, text: 'May the timeless peace and sacred wonder of this festive season fill your hearth with radiant warmth, harmonious music, and enduring happiness.', fontFamily: 'font-cormorant', fontSize: 15, color: '#fef9c3', align: 'center', italic: true },
+        { id: 'lhs5', type: 'text', x: 50, y: 84, rotation: 0, zIndex: 5, text: '~ With Warmest Hearth & Heartfelt Blessings ~', fontFamily: 'font-serif', fontSize: 11, color: '#d97706', align: 'center' },
+        { id: 'lhs6', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 6, src: '❄️' }
+      ]
+    }
+  },
+  {
+    id: 'deepawali_maroon_silk_luminous',
+    title: 'Imperial Maroon Silk & Luminous Diyas',
+    occasion: 'deepawali',
+    tag: 'Festival of Lights',
+    keywords: ['diwali', 'deepawali', 'diya', 'rangoli', 'festival of lights', 'marigold', 'shubh deepawali', 'gold mandala'],
+    description: 'Regal imperial maroon silk canvas with auspicious crest, sacred diya motif, and heartfelt prosperity blessings',
+    design: {
+      occasion: 'deepawali',
+      backgroundColor: '#3b0712',
+      backgroundGradient: 'linear-gradient(180deg, #420412 0%, #580c1d 45%, #240209 100%)',
+      aspectRatio: 'portrait',
+      musicTrack: 'deepawali',
+      borderStyle: 'none',
+      elements: [
+        { id: 'dml1', type: 'text', x: 50, y: 13, rotation: 0, zIndex: 1, text: '✦ AUSPICIOUS FESTIVAL OF LIGHTS • DEEPAWALI ✦', fontFamily: 'font-cinzel', fontSize: 11, color: '#f59e0b', align: 'center', bold: true },
+        { id: 'dml2', type: 'text', x: 50, y: 27, rotation: 0, zIndex: 2, text: 'DIVINE BLESSINGS OF ABUNDANCE', fontFamily: 'font-cinzel', fontSize: 16, color: '#fed7aa', align: 'center', bold: true },
+        { id: 'dml3', type: 'text', x: 50, y: 38, rotation: 0, zIndex: 3, text: 'Shubh Deepawali', fontFamily: 'font-cinzel', fontSize: 26, color: '#fef08a', align: 'center', bold: true, textGlowColor: '#b45309', textGlowRadius: 10 },
+        { id: 'dml4', type: 'text', x: 50, y: 62, rotation: 0, zIndex: 4, text: 'May the sacred light of a thousand golden diyas guide your footsteps with health, fill your days with peace, and bring prosperity to your noble home.', fontFamily: 'font-sans', fontSize: 14, color: '#fffbeb', align: 'center' },
+        { id: 'dml5', type: 'text', x: 50, y: 84, rotation: 0, zIndex: 5, text: '~ Lakshmi Grace & Joyful Festivities ~', fontFamily: 'font-serif', fontSize: 11, color: '#fbbf24', align: 'center' },
+        { id: 'dml6', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 6, src: '🪔' }
+      ]
+    }
+  },
+  {
+    id: 'botanical_deckle_wedding_cotton',
+    title: 'Cream Cotton Deckle & Golden Eucalyptus',
+    occasion: 'wedding',
+    tag: 'Bespoke Botanical',
+    keywords: ['wedding', 'marriage', 'deckle edge', 'eucalyptus', 'blush rose', 'botanical', 'gold calligraphy', 'love', 'anniversary'],
+    description: 'Artisanal cream cotton paper stationery with eucalyptus accents and marriage blessings',
+    design: {
+      occasion: 'wedding',
+      backgroundColor: '#faf8f5',
+      backgroundGradient: 'linear-gradient(180deg, #fffdfa 0%, #f9f5ed 50%, #f1eadc 100%)',
+      aspectRatio: 'portrait',
+      musicTrack: 'wedding',
+      borderStyle: 'none',
+      elements: [
+        { id: 'bdc1', type: 'text', x: 50, y: 13, rotation: 0, zIndex: 1, text: '❧ SACRED UNION • WEDDING KEEPSAKE ❧', fontFamily: 'font-cinzel', fontSize: 11, color: '#92400e', align: 'center', bold: true },
+        { id: 'bdc2', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 2, text: 'CELEBRATING TWO SOULS AS ONE', fontFamily: 'font-cinzel', fontSize: 16, color: '#78350f', align: 'center', bold: true },
+        { id: 'bdc3', type: 'text', x: 50, y: 38, rotation: 0, zIndex: 3, text: 'Forever & Always', fontFamily: 'font-vibes', fontSize: 38, color: '#b45309', align: 'center', bold: true },
+        { id: 'bdc4', type: 'text', x: 50, y: 62, rotation: 0, zIndex: 4, text: 'May the vows you whisper today grow richer with every passing year, sustained by tender patience, quiet mornings, and an unwavering devotion.', fontFamily: 'font-cormorant', fontSize: 15, color: '#451a03', align: 'center', italic: true },
+        { id: 'bdc5', type: 'text', x: 50, y: 84, rotation: 0, zIndex: 5, text: '~ With Endless Love & Sincere Congratulations ~', fontFamily: 'font-serif', fontSize: 11, color: '#92400e', align: 'center' },
+        { id: 'bdc6', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 6, src: '🌿' }
+      ]
+    }
+  },
+  {
+    id: 'vintage_press_champagne_milestone',
+    title: 'Champagne Noir & Golden Milestone',
+    occasion: 'birthday',
+    tag: 'Letterpress Milestone',
+    keywords: ['birthday', 'champagne', 'confetti', 'milestone', 'celebration', 'gold', 'elegant birthday', 'letterpress'],
+    description: 'Sophisticated midnight obsidian canvas with celebratory toast typography and milestone blessings',
+    design: {
+      occasion: 'birthday',
+      backgroundColor: '#18181b',
+      backgroundGradient: 'linear-gradient(180deg, #27272a 0%, #18181b 50%, #09090b 100%)',
+      aspectRatio: 'portrait',
+      musicTrack: 'birthday',
+      borderStyle: 'none',
+      elements: [
+        { id: 'vpm1', type: 'text', x: 50, y: 13, rotation: 0, zIndex: 1, text: '★ LANDMARK MILESTONE CELEBRATION ★', fontFamily: 'font-cinzel', fontSize: 11, color: '#fbbf24', align: 'center', bold: true },
+        { id: 'vpm2', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 2, text: 'A TOAST TO EXCELLENCE', fontFamily: 'font-cinzel', fontSize: 17, color: '#fef08a', align: 'center', bold: true },
+        { id: 'vpm3', type: 'text', x: 50, y: 38, rotation: 0, zIndex: 3, text: 'Happy Birthday', fontFamily: 'font-serif', fontSize: 38, color: '#ffffff', align: 'center', bold: true, italic: true },
+        { id: 'vpm4', type: 'text', x: 50, y: 62, rotation: 0, zIndex: 4, text: 'Raising a crystal glass to your remarkable journey, the wisdom you radiate, and the extraordinary adventures waiting on your horizon. May this year be your finest chapter.', fontFamily: 'font-cormorant', fontSize: 15, color: '#fef3c7', align: 'center' },
+        { id: 'vpm5', type: 'text', x: 50, y: 84, rotation: 0, zIndex: 5, text: '~ Cheers to Life, Laughter & Great Triumph ~', fontFamily: 'font-serif', fontSize: 11, color: '#f59e0b', align: 'center' },
+        { id: 'vpm6', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 6, src: '🥂' }
+      ]
+    }
+  },
+  {
+    id: 'sakura_washi_springtime_gratitude',
+    title: 'Blush Silk & Sakura Petals Gratitude',
+    occasion: 'thankyou',
+    tag: 'Quiet Sakura',
+    keywords: ['thank you', 'sakura', 'cherry blossom', 'gratitude', 'spring', 'washi paper', 'serene', 'botanical'],
+    description: 'Delicate blush rose silk washi paper with flowing script and heartfelt thank-you sentiments',
+    design: {
+      occasion: 'thankyou',
+      backgroundColor: '#fff1f2',
+      backgroundGradient: 'linear-gradient(180deg, #fff5f7 0%, #ffe4e6 50%, #fecdd3 100%)',
+      aspectRatio: 'portrait',
+      musicTrack: 'thankyou',
+      borderStyle: 'none',
+      elements: [
+        { id: 'swg1', type: 'text', x: 50, y: 13, rotation: 0, zIndex: 1, text: '❀ QUIET REFLECTION & SINCERE THANKS ❀', fontFamily: 'font-cinzel', fontSize: 11, color: '#be123c', align: 'center', bold: true },
+        { id: 'swg2', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 2, text: 'FROM THE BOTTOM OF MY HEART', fontFamily: 'font-cinzel', fontSize: 16, color: '#9f1239', align: 'center', bold: true },
+        { id: 'swg3', type: 'text', x: 50, y: 38, rotation: 0, zIndex: 3, text: 'Thank You So Much', fontFamily: 'font-vibes', fontSize: 38, color: '#881337', align: 'center', bold: true },
+        { id: 'swg4', type: 'text', x: 50, y: 62, rotation: 0, zIndex: 4, text: 'Your unexpected kindness touched my heart like gentle morning sunshine. Thank you for your unfailing generosity, steadfast warmth, and gracious spirit.', fontFamily: 'font-cormorant', fontSize: 15, color: '#4c0519', align: 'center', italic: true },
+        { id: 'swg5', type: 'text', x: 50, y: 84, rotation: 0, zIndex: 5, text: '~ With Deepest Appreciation & Gratitude ~', fontFamily: 'font-serif', fontSize: 11, color: '#9f1239', align: 'center' },
+        { id: 'swg6', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 6, src: '🌸' }
+      ]
+    }
+  },
+  {
+    id: 'autumn_amber_harvest_thanksgiving',
+    title: 'Warm Amber Harvest & Thanksgiving',
+    occasion: 'thankyou',
+    tag: 'Harvest Table',
+    keywords: ['thanksgiving', 'harvest', 'autumn', 'gratitude', 'fall leaves', 'family gathering', 'warmth'],
+    description: 'Cozy autumn terracotta stationery with golden typography, autumn foliage, and family gratitude sentiments',
+    design: {
+      occasion: 'thankyou',
+      backgroundColor: '#451a03',
+      backgroundGradient: 'linear-gradient(180deg, #662604 0%, #451a03 50%, #290f02 100%)',
+      aspectRatio: 'portrait',
+      musicTrack: 'acoustic',
+      borderStyle: 'none',
+      elements: [
+        { id: 'aah1', type: 'text', x: 50, y: 13, rotation: 0, zIndex: 1, text: '❦ HARVEST TABLE • SEASON OF GRATITUDE ❦', fontFamily: 'font-cinzel', fontSize: 11, color: '#fbbf24', align: 'center', bold: true },
+        { id: 'aah2', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 2, text: 'GATHERED IN WARMTH', fontFamily: 'font-cinzel', fontSize: 17, color: '#fed7aa', align: 'center', bold: true },
+        { id: 'aah3', type: 'text', x: 50, y: 38, rotation: 0, zIndex: 3, text: 'Happy Thanksgiving', fontFamily: 'font-dancing', fontSize: 36, color: '#fef08a', align: 'center', bold: true },
+        { id: 'aah4', type: 'text', x: 50, y: 62, rotation: 0, zIndex: 4, text: 'Wishing you a harvest of boundless blessings, warm food around a crowded table, and sweet memories with those who bring peace and laughter to your life.', fontFamily: 'font-sans', fontSize: 14, color: '#ffedd5', align: 'center' },
+        { id: 'aah5', type: 'text', x: 50, y: 84, rotation: 0, zIndex: 5, text: '~ Grateful for Family, Friendship & Grace ~', fontFamily: 'font-serif', fontSize: 11, color: '#d97706', align: 'center' },
+        { id: 'aah6', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 6, src: '🍁' }
+      ]
+    }
+  },
+  {
+    id: 'celestial_starlight_graduation_achievement',
+    title: 'Midnight Nebula & Starlight Achievement',
+    occasion: 'graduation',
+    tag: 'Celestial Milestone',
+    keywords: ['graduation', 'achievement', 'success', 'celestial', 'starlight', 'future', 'inspiration'],
+    description: 'Deep midnight indigo starlight stationery with inspirational milestone blessing and stellar typography',
+    design: {
+      occasion: 'graduation',
+      backgroundColor: '#090d16',
+      backgroundGradient: 'linear-gradient(180deg, #1e1b4b 0%, #0f172a 50%, #020617 100%)',
+      aspectRatio: 'portrait',
+      musicTrack: 'graduation',
+      borderStyle: 'none',
+      elements: [
+        { id: 'csg1', type: 'text', x: 50, y: 13, rotation: 0, zIndex: 1, text: '✦ ACADEMIC EXCELLENCE & HONORS ✦', fontFamily: 'font-cinzel', fontSize: 11, color: '#c7d2fe', align: 'center', bold: true },
+        { id: 'csg2', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 2, text: 'TO THE GRADUATING SCHOLAR', fontFamily: 'font-cinzel', fontSize: 18, color: '#e0e7ff', align: 'center', bold: true, textGlowColor: '#6366f1', textGlowRadius: 8 },
+        { id: 'csg3', type: 'text', x: 50, y: 38, rotation: 0, zIndex: 3, text: 'The Future Awaits', fontFamily: 'font-vibes', fontSize: 38, color: '#ffffff', align: 'center', bold: true },
+        { id: 'csg4', type: 'text', x: 50, y: 62, rotation: 0, zIndex: 4, text: 'Congratulations on reaching this summit. Your perseverance, intellectual courage, and relentless dedication have made this victory truly magnificent.', fontFamily: 'font-sans', fontSize: 14, color: '#e2e8f0', align: 'center' },
+        { id: 'csg5', type: 'text', x: 50, y: 84, rotation: 0, zIndex: 5, text: '~ Go Forth with Courage, Curiosity & Grace ~', fontFamily: 'font-serif', fontSize: 11, color: '#a5b4fc', align: 'center' },
+        { id: 'csg6', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 6, src: '⭐' }
+      ]
+    }
+  },
+  {
+    id: 'gentle_solace_peaceful_sympathy',
+    title: 'Quiet Solace & Peaceful Remembrance',
+    occasion: 'sympathy',
+    tag: 'Quiet Solace',
+    keywords: ['sympathy', 'condolence', 'grief', 'solace', 'comfort', 'peace', 'remembrance', 'thinking of you'],
+    description: 'Serene warm stone textured stationery with dignified typography and comforting condolence message',
+    design: {
+      occasion: 'sympathy',
+      backgroundColor: '#f5f5f4',
+      backgroundGradient: 'linear-gradient(180deg, #fafaf9 0%, #f5f5f4 50%, #e7e5e4 100%)',
+      aspectRatio: 'portrait',
+      musicTrack: 'getwell',
+      borderStyle: 'none',
+      elements: [
+        { id: 'gsp1', type: 'text', x: 50, y: 13, rotation: 0, zIndex: 1, text: '🕊️ GENTLE COMFORT & SOLACE 🕊️', fontFamily: 'font-cinzel', fontSize: 11, color: '#57534e', align: 'center', bold: true },
+        { id: 'gsp2', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 2, text: 'HOLDING YOU CLOSE IN SPIRIT', fontFamily: 'font-cinzel', fontSize: 17, color: '#292524', align: 'center', bold: true },
+        { id: 'gsp3', type: 'text', x: 50, y: 38, rotation: 0, zIndex: 3, text: 'With Deepest Sympathy', fontFamily: 'font-serif', fontSize: 34, color: '#44403c', align: 'center', italic: true },
+        { id: 'gsp4', type: 'text', x: 50, y: 62, rotation: 0, zIndex: 4, text: 'May the tender memories of your beloved bring quiet solace and gentle strength to your spirit during the days ahead. We walk beside you in thoughts.', fontFamily: 'font-cormorant', fontSize: 15, color: '#1c1917', align: 'center', italic: true },
+        { id: 'gsp5', type: 'text', x: 50, y: 84, rotation: 0, zIndex: 5, text: '~ In Loving Remembrance & Lifelong Care ~', fontFamily: 'font-serif', fontSize: 11, color: '#78716c', align: 'center' },
+        { id: 'gsp6', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 6, src: '🕊️' }
+      ]
+    }
+  },
   // ==========================================
   // HALLOWEEN SPECIAL EVENT TEMPLATES
   // ==========================================
@@ -1995,6 +2191,8 @@ export const TEMPLATES_PRESETS: Record<string, CardDesign[]> = {
   anniversary: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'anniversary').map(t => ({ ...t.design, aspectRatio: 'portrait' as const })),
   thankyou: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'thankyou').map(t => ({ ...t.design, aspectRatio: 'portrait' as const })),
   christmas: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'christmas').map(t => ({ ...t.design, aspectRatio: 'portrait' as const })),
+  deepawali: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'deepawali').map(t => ({ ...t.design, aspectRatio: 'portrait' as const })),
+  halloween: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'halloween').map(t => ({ ...t.design, aspectRatio: 'portrait' as const })),
   wedding: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'wedding').map(t => ({ ...t.design, aspectRatio: 'portrait' as const })),
   getwell: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'getwell').map(t => ({ ...t.design, aspectRatio: 'portrait' as const })),
   congratulations: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'congratulations').map(t => ({ ...t.design, aspectRatio: 'portrait' as const }))

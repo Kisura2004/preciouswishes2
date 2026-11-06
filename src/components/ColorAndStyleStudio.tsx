@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Pipette, Paintbrush, Grid, Palette, Image as ImageIcon, Check, Sliders, Eye, Sun, Droplet, RotateCcw, Trash2 } from 'lucide-react';
 import { CardDesign, UserPhoto } from '../types';
 import ColorSpectrumPicker from './ColorSpectrumPicker';
+import { BlurUpImage } from './BlurUpImage';
 
 interface ColorAndStyleStudioProps {
   design: CardDesign;
@@ -477,9 +478,10 @@ export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
                         isSelected ? 'ring-2 ring-amber-500 border-amber-600' : 'border-stone-200 hover:border-stone-400'
                       }`}
                     >
-                      <img
+                      <BlurUpImage
                         src={photo.url}
                         alt={photo.title}
+                        aspectRatio="h-full w-full"
                         className="w-full h-full object-cover group-hover:scale-105 transition duration-200"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent p-1 flex items-end justify-between">
@@ -511,17 +513,10 @@ export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
                         isSelected ? 'ring-2 ring-amber-500 border-amber-600' : 'border-stone-200 hover:border-stone-400'
                       }`}
                     >
-                      <img
+                      <BlurUpImage
                         src={art.thumb || art.url}
                         alt={art.name}
-                        onError={(e) => {
-                          const target = e.currentTarget;
-                          if (target.src !== art.url && art.url) {
-                            target.src = art.url;
-                          } else {
-                            target.style.opacity = '0';
-                          }
-                        }}
+                        aspectRatio="h-full w-full"
                         className="w-full h-full object-cover group-hover:scale-105 transition duration-200"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent p-1.5 flex items-end justify-between">

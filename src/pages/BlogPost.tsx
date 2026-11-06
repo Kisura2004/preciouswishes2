@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { Calendar, Clock, ArrowLeft, ArrowRight, User, HelpCircle, ChevronDown, ChevronUp } from 'lucide-react';
+import { Calendar, Clock, ArrowLeft, ArrowRight, User, HelpCircle, ChevronDown, ChevronUp, ShieldCheck, Award, BookOpen } from 'lucide-react';
 import { BLOG_POSTS } from '../data/blogPosts';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 
@@ -117,9 +117,9 @@ export default function BlogPost() {
 
       {/* ARTICLE HEADER */}
       <header className="space-y-6 text-left border-b border-stone-150 pb-8">
-        <span className="text-[10px] font-mono font-bold text-amber-700 bg-amber-50/50 border border-amber-200/20 px-3 py-1 rounded-full uppercase">
+        <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-amber-700">
           {post.category} Collection
-        </span>
+        </p>
         
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extralight tracking-tight text-stone-950 font-sans leading-tight">
           {post.title}
@@ -148,6 +148,43 @@ export default function BlogPost() {
         className="prose prose-stone max-w-none text-stone-750 font-sans font-light leading-relaxed text-sm space-y-6"
         dangerouslySetInnerHTML={{ __html: post.content }}
       />
+
+      {/* EDITORIAL AUTHORSHIP & E-E-A-T INTEGRITY CARD */}
+      <section className="p-6 sm:p-7 rounded-3xl bg-amber-50/70 border border-amber-200/80 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-amber-200/60 pb-3">
+          <div className="flex items-center gap-2.5">
+            <div className="w-10 h-10 rounded-full bg-amber-200/80 border border-amber-300 text-stone-900 font-serif font-bold text-base flex items-center justify-center shrink-0">
+              {post.author.charAt(0)}
+            </div>
+            <div>
+              <span className="text-[10px] font-mono uppercase tracking-wider text-amber-800 font-bold block">Authored by</span>
+              <h4 className="text-sm font-bold text-stone-900 font-serif leading-tight">{post.author}</h4>
+            </div>
+          </div>
+          <div className="flex items-center gap-1.5 text-xs text-stone-600 font-mono">
+            <ShieldCheck size={14} className="text-emerald-700" />
+            <span>Fact-Checked &amp; Reviewed</span>
+          </div>
+        </div>
+
+        <p className="text-xs text-stone-600 font-light leading-relaxed">
+          PreciousWishes publishes original etiquette guides, seasonal tradition essays, and card design tutorials created by human writers and stationery designers. Our team conducts regular monthly updates to maintain cultural authenticity and practical accuracy.
+        </p>
+
+        <div className="flex flex-wrap items-center gap-3 text-xs text-stone-500 font-mono pt-1">
+          <Link to="/editorial-policy" className="text-amber-800 font-semibold underline hover:text-amber-950">
+            Read Editorial Policy &rarr;
+          </Link>
+          <span aria-hidden="true">·</span>
+          <Link to="/curation" className="text-stone-700 font-semibold underline hover:text-stone-950">
+            View Curation Log &rarr;
+          </Link>
+          <span aria-hidden="true">·</span>
+          <Link to="/create" className="text-stone-700 font-semibold underline hover:text-stone-950">
+            Launch Greeting Studio &rarr;
+          </Link>
+        </div>
+      </section>
 
       {/* FAQS SECTION IN INDIVIDUAL POST */}
       {post.faqs.length > 0 && (

@@ -73,6 +73,8 @@ import { exportCardAsImage, CardExportResult } from '../utils/cardExporter';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { db, doc, setDoc } from '../lib/firebase';
 import EmojiImage from '../components/EmojiImage';
+import { BlurUpImage } from '../components/BlurUpImage';
+import { CardTemplatePreview } from '../components/CardTemplatePreview';
 
 type StudioPanelTab = 'inspector' | 'text' | 'photos' | 'graphics' | 'style' | 'audio' | 'templates';
 
@@ -784,7 +786,10 @@ export default function Create() {
             </button>
             <button
               type="button"
-              onClick={() => setZoomLevel(prev => Math.min(3.0, Number((prev + 0.25).toFixed(2))))}
+              onClick={() => setZoomLevel(prev => {
+                const step = prev >= 3.0 ? 1.0 : 0.25;
+                return Math.min(10.0, Number((prev + step).toFixed(2)));
+              })}
               className="p-1 rounded-lg text-stone-600 hover:text-stone-900 hover:bg-white transition cursor-pointer"
               title="Zoom in canvas (+)"
             >
@@ -1874,11 +1879,11 @@ export default function Create() {
                           }}
                           className="group relative rounded-xl overflow-hidden border border-stone-200/90 aspect-[4/3] bg-stone-100 cursor-pointer hover:shadow-md transition"
                         >
-                          <img
+                          <BlurUpImage
                             src={photo.thumb}
                             alt={photo.title}
+                            aspectRatio="h-full w-full"
                             className="w-full h-full object-cover group-hover:scale-105 transition duration-200"
-                            loading="lazy"
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition p-2 flex items-end">
                             <span className="text-[10px] text-white font-bold truncate">{photo.title}</span>
@@ -1935,9 +1940,10 @@ export default function Create() {
                               }}
                               className="group relative rounded-xl overflow-hidden border border-stone-200/90 aspect-[4/3] bg-stone-100 cursor-pointer hover:shadow-md transition"
                             >
-                              <img
+                              <BlurUpImage
                                 src={photo.url}
                                 alt={photo.title}
+                                aspectRatio="h-full w-full"
                                 className="w-full h-full object-cover group-hover:scale-105 transition"
                               />
                             </div>
@@ -2047,20 +2053,28 @@ export default function Create() {
                             : 'bg-stone-50/70 border-stone-200/80 hover:bg-white'
                         }`}
                       >
-                        <div className="space-y-0.5 flex-1 min-w-0">
+                        <div className="space-y-1 flex-1 min-w-0">
                           <div className="flex items-center gap-2">
                             <span className="text-xs font-bold text-stone-900 truncate">
                               {melody.title}
                             </span>
                             {isSelected && (
-                              <span className="text-[10px] font-bold bg-amber-400 text-stone-950 px-2 py-0.5 rounded-full font-mono">
+                              <span className="text-[10px] font-bold bg-amber-400 text-stone-950 px-2 py-0.5 rounded-md font-mono tracking-wide">
                                 Active
                               </span>
                             )}
                           </div>
-                          <span className="text-[10px] text-stone-500 font-medium block">
-                            Tempo: {melody.bpm} BPM • {melody.notes.length} melodic notes
-                          </span>
+                          <div className="space-y-0.5">
+                            <p className="text-[10px] font-bold text-amber-800 tracking-wide">
+                              {melody.orchestration || 'Acoustic Chamber Ensemble'}
+                            </p>
+                            <p className="text-[10px] text-stone-500 font-medium truncate">
+                              Instruments: {(melody.instruments || []).join(' • ')}
+                            </p>
+                            <span className="text-[9px] text-stone-400 block font-mono">
+                              Tempo: {melody.bpm} BPM • Multi-Instrument Audio Synthesis
+                            </span>
+                          </div>
                         </div>
 
                         <div className="flex items-center gap-2 shrink-0">
@@ -2142,15 +2156,16 @@ export default function Create() {
                         setSelectedElementId(null);
                         setActivePanelTab('inspector');
                       }}
-                      className="group p-2.5 bg-stone-50 hover:bg-white border border-stone-200 rounded-2xl cursor-pointer hover:shadow-md hover:border-amber-300 transition space-y-2"
+                      className="group bg-white border border-stone-200/90 rounded-2xl overflow-hidden cursor-pointer hover:shadow-md hover:border-amber-400 transition"
                     >
-                      <div className="h-28 rounded-xl overflow-hidden bg-stone-200/80 relative flex items-center justify-center p-2 text-center" style={{ background: tpl.design.backgroundGradient || tpl.design.backgroundColor }}>
-                        <span className="text-xs font-serif font-black text-stone-900 line-clamp-2">
-                          {tpl.title}
-                        </span>
-                      </div>
-                      <div className="space-y-0.5">
-                        <span className="text-xs font-bold text-stone-900 block truncate">{tpl.title}</span>
+                      <CardTemplatePreview
+                        title={tpl.title}
+                        design={tpl.design}
+                        showTitleOverlay={false}
+                        className="rounded-none border-0 shadow-none hover:shadow-none"
+                      />
+                      <div className="p-2.5 space-y-0.5 border-t border-stone-100">
+                        <span className="text-xs font-bold text-stone-900 block truncate group-hover:text-amber-800 transition">{tpl.title}</span>
                         <span className="text-[10px] text-stone-500 capitalize block">{tpl.occasion}</span>
                       </div>
                     </div>

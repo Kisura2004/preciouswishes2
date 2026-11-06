@@ -26,15 +26,15 @@ export default function EditorialPolicy() {
       
       {/* HEADER */}
       <div className="border-b border-stone-200 pb-8 space-y-3">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 border border-stone-200 text-stone-700 text-[10px] font-mono font-bold uppercase tracking-wider">
-          <Award size={12} className="text-amber-700" />
-          <span>Publishing Quality Standards</span>
+        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-amber-800 font-bold">
+          <Award size={14} className="text-amber-700" />
+          <span>Publishing Standards & Editorial Integrity</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-serif font-bold text-stone-900 tracking-tight">
           Editorial Policy &amp; Content Curation Standards
         </h1>
         <p className="text-xs text-stone-500 font-mono">
-          Last Curated &amp; Reviewed: October 2026 • Editorial Version 2.4
+          Last Curated &amp; Reviewed: November 2026 · Editorial Version 2.6 · <a href="/curation" className="underline font-semibold text-stone-700 hover:text-amber-800">View Chronological Curation Log &rarr;</a>
         </p>
       </div>
 

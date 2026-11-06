@@ -38,6 +38,7 @@ Disallow: /admin/*
 Disallow: /api/
 Disallow: /c/
 Disallow: /v/
+Disallow: /w/
 
 # Googlebot Optimized Directives
 User-agent: Googlebot
@@ -73,6 +74,7 @@ Disallow: /admin/*
 Disallow: /api/
 Disallow: /c/
 Disallow: /v/
+Disallow: /w/
 
 # Google AdSense Crawler Directives
 User-agent: Mediapartners-Google
@@ -118,6 +120,7 @@ Disallow: /admin/*
 Disallow: /api/
 Disallow: /c/
 Disallow: /v/
+Disallow: /w/
 
 # Host and Sitemap Definitions
 Host: https://preciouswishes.com

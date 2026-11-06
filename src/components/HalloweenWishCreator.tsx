@@ -522,7 +522,8 @@ export function HalloweenWishCreator({
     if (finalSender) params.set('from', finalSender);
     if (finalRecipient) params.set('to', finalRecipient);
 
-    const shareUrl = `${window.location.origin}/halloween-card?${params.toString()}`;
+    // Generate clean short link similar to normal /c/:id links
+    const shareUrl = `${window.location.origin}/w/${wishId}`;
     setGeneratedUrl(shareUrl);
     setIsGenerating(false);
 

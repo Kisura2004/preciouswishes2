@@ -81,10 +81,12 @@ export default function About() {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16 font-sans select-none animate-fadeIn">
       
       {/* HEADER HERO */}
-      <section className="text-center space-y-4 max-w-2xl mx-auto">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 border border-stone-200 text-stone-700 text-[10px] font-mono font-bold uppercase tracking-wider">
-          <CatHeartLogo size={14} />
-          <span>Independent Digital Stationery</span>
+      <section className="text-center space-y-3 max-w-2xl mx-auto">
+        <div className="flex items-center justify-center gap-2 text-xs font-mono uppercase tracking-widest text-amber-800 font-bold">
+          <CatHeartLogo size={15} />
+          <span>Independent Digital Stationery Atelier</span>
+          <span aria-hidden="true">·</span>
+          <Link to="/curation" className="underline text-stone-600 hover:text-amber-800 lowercase">curation log</Link>
         </div>
         <h1 className="text-4xl sm:text-5xl font-serif font-bold tracking-tight text-stone-900 leading-tight">
           About <span className="italic text-amber-700 font-light">PreciousWishes</span>

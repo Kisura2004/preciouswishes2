@@ -12,7 +12,6 @@ import {
   Clock, 
   PenTool, 
   ArrowRight,
-  BookOpen,
   Share2
 } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
@@ -443,10 +442,10 @@ export default function WishesLibrary() {
           >
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-600 text-[10px] font-mono font-bold uppercase tracking-wider border border-stone-200">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-stone-500">
                   {wish.occasionLabel}
                 </span>
-                <span className="text-[10px] text-amber-700 font-semibold capitalize bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200/50">
+                <span className="text-[10px] text-amber-800 font-mono tracking-wider uppercase font-semibold">
                   {wish.tone}
                 </span>
               </div>

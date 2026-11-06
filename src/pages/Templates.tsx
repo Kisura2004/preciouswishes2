@@ -7,6 +7,7 @@ import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import ScrollFade from '../components/common/ScrollFade';
 import Interactive3DTiltCard from '../components/common/Interactive3DTiltCard';
 import { TemplateCardSkeleton } from '../components/common/Skeleton';
+import { CardTemplatePreview } from '../components/CardTemplatePreview';
 
 export default function Templates() {
   const navigate = useNavigate();
@@ -180,38 +181,41 @@ export default function Templates() {
             filteredTemplates.map((template, index) => (
               <ScrollFade key={template.id} delayMs={(index % 3) * 80}>
                 <Interactive3DTiltCard className="h-full">
-                  <div className="border border-stone-200 rounded-2xl bg-white p-5 flex flex-col justify-between hover:border-amber-400 transition duration-200 group relative h-full">
-                    <div className="space-y-3">
-                      <div className="flex justify-between items-start gap-2">
-                        <span className="inline-block px-2.5 py-0.5 rounded-md bg-stone-100 border border-stone-200 text-[10px] font-bold text-stone-700 uppercase tracking-wider">
-                          {template.tag}
-                        </span>
-                        <span className="text-xs text-stone-400 capitalize">
-                          {template.occasion}
-                        </span>
+                  <div className="flex flex-col justify-between group relative h-full bg-white rounded-2xl border border-stone-200/90 overflow-hidden hover:border-amber-400 hover:shadow-xl transition duration-300">
+                    <div className="space-y-4">
+                      {/* Full-bleed seamless card preview */}
+                      <div className="w-full overflow-hidden bg-stone-100 border-b border-stone-100">
+                        <CardTemplatePreview
+                          title={template.title}
+                          design={template.design}
+                          priority={index < 3}
+                          onClick={() => navigate(`/create?template=${template.id}`)}
+                          className="rounded-none border-0 shadow-none hover:shadow-none"
+                        />
                       </div>
 
-                      {/* Preview box */}
-                      <div 
-                        onClick={() => navigate(`/create?template=${template.id}`)}
-                        className="h-32 rounded-xl border border-stone-200 p-4 flex flex-col justify-center items-center text-center cursor-pointer relative overflow-hidden transition-transform group-hover:scale-[1.01] shadow-inner"
-                        style={{
-                          background: template.design.backgroundImage 
-                            ? `url('${template.design.backgroundImage}') center/cover` 
-                            : (template.design.backgroundGradient || template.design.backgroundColor)
-                        }}
-                      >
-                        <h4 className="text-xs font-serif font-bold text-stone-900 line-clamp-1 px-2.5 py-1 rounded-lg bg-white/85 backdrop-blur-xs border border-stone-200/60 shadow-2xs">
-                          {template.title}
-                        </h4>
-                      </div>
+                      <div className="px-5 space-y-2">
+                        <div className="flex justify-between items-center gap-2">
+                          <span className="text-[10px] font-bold text-amber-800 uppercase tracking-widest font-mono">
+                            {template.tag}
+                          </span>
+                          <span className="text-xs text-stone-400 capitalize">
+                            {template.occasion}
+                          </span>
+                        </div>
 
-                      <p className="text-xs text-stone-500 font-light leading-snug">
-                        {template.description}
-                      </p>
+                        <div className="space-y-1">
+                          <h4 className="text-sm font-serif font-bold text-stone-900 group-hover:text-amber-800 transition line-clamp-1">
+                            {template.title}
+                          </h4>
+                          <p className="text-xs text-stone-500 font-light leading-snug line-clamp-2">
+                            {template.description}
+                          </p>
+                        </div>
+                      </div>
                     </div>
 
-                    <div className="pt-4 flex items-center gap-2">
+                    <div className="p-5 pt-3 flex items-center gap-2">
                       <Link
                         to={`/create?template=${template.id}`}
                         className="flex-1 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 py-2.5 px-3 text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
@@ -253,7 +257,7 @@ export default function Templates() {
                       <div className="space-y-1.5">
                         <h3 className="text-base font-bold text-stone-950 flex items-center gap-2">
                           <span className="capitalize">{occ.label}</span>
-                          {isCustom && <span className="text-[9px] font-mono bg-stone-100 border border-stone-200 px-2 py-0.5 rounded-full text-stone-500 font-normal uppercase">Blank</span>}
+                          {isCustom && <span className="text-[10px] font-mono text-stone-400 font-normal uppercase tracking-wider">· Blank</span>}
                         </h3>
                         <p className="text-xs text-stone-500 font-light leading-relaxed">
                           {isCustom 

@@ -78,7 +78,7 @@ export default function CardWorkspace({
 
   const handleSetZoom = (newZoom: number | ((prev: number) => number)) => {
     const resolved = typeof newZoom === 'function' ? newZoom(activeZoom) : newZoom;
-    const clamped = Math.max(0.4, Math.min(3.0, Number(resolved.toFixed(2))));
+    const clamped = Math.max(0.4, Math.min(10.0, Number(resolved.toFixed(2))));
     if (onZoomChange) {
       onZoomChange(clamped);
     } else {
@@ -212,7 +212,7 @@ export default function CardWorkspace({
       const fitW = availW / profile.editorWidth;
       const fitH = availH / profile.editorHeight;
       const autoFit = Math.min(fitW, fitH, 1.15);
-      const targetScale = Math.max(0.18, Math.min(4.0, autoFit * activeZoom));
+      const targetScale = Math.max(0.18, Math.min(15.0, autoFit * activeZoom));
 
       setScale(targetScale);
     };
@@ -245,10 +245,16 @@ export default function CardWorkspace({
       if (e.ctrlKey || e.metaKey) {
         if (e.key === '=' || e.key === '+') {
           e.preventDefault();
-          handleSetZoom(prev => Math.min(3.0, Number((prev + 0.25).toFixed(2))));
+          handleSetZoom(prev => {
+            const step = prev >= 3.0 ? 1.0 : 0.25;
+            return Math.min(10.0, Number((prev + step).toFixed(2)));
+          });
         } else if (e.key === '-') {
           e.preventDefault();
-          handleSetZoom(prev => Math.max(0.4, Number((prev - 0.25).toFixed(2))));
+          handleSetZoom(prev => {
+            const step = prev > 3.0 ? 1.0 : 0.25;
+            return Math.max(0.4, Number((prev - step).toFixed(2)));
+          });
         } else if (e.key === '0') {
           e.preventDefault();
           handleSetZoom(1.0);
@@ -282,7 +288,7 @@ export default function CardWorkspace({
         const factor = e.deltaY < 0 ? 1.15 : 0.85;
         handleSetZoom(prev => {
           const next = prev * factor;
-          return Math.max(0.4, Math.min(3.0, Number(next.toFixed(2))));
+          return Math.max(0.4, Math.min(10.0, Number(next.toFixed(2))));
         });
       } else if (activeZoom > 1.05 || panOffset.x !== 0 || panOffset.y !== 0) {
         e.preventDefault();
@@ -348,7 +354,8 @@ export default function CardWorkspace({
         e.preventDefault();
 
         if (selectedElementId) {
-          const step = e.shiftKey ? 3 : 1; // Faster step with Shift
+          // Fine micro-adjustments: 0.1% default (~0.8px), 0.5% with Shift, 0.02% with Alt/Ctrl
+          const step = e.shiftKey ? 0.5 : (e.altKey || e.ctrlKey ? 0.02 : 0.1);
           let dx = 0;
           let dy = 0;
           if (e.key === 'ArrowLeft') dx = -step;
@@ -360,15 +367,15 @@ export default function CardWorkspace({
             if (el.id !== selectedElementId) return el;
             return {
               ...el,
-              x: Math.max(0, Math.min(100, el.x + dx)),
-              y: Math.max(0, Math.min(100, el.y + dy))
+              x: Number(Math.max(0, Math.min(100, el.x + dx)).toFixed(3)),
+              y: Number(Math.max(0, Math.min(100, el.y + dy)).toFixed(3))
             };
           });
           onUpdateDesign({ ...design, elements: updatedElements });
           return;
         } else {
-          // Pan canvas viewport around
-          const panStep = e.shiftKey ? 80 : 30;
+          // Pan canvas viewport around with smooth small increments
+          const panStep = e.shiftKey ? 40 : 15;
           let dx = 0;
           let dy = 0;
           if (e.key === 'ArrowLeft') dx = panStep;
@@ -719,7 +726,7 @@ export default function CardWorkspace({
       const t2 = e.touches[1];
       const currentDist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
       const ratio = currentDist / touchStartRef.current.dist;
-      const nextZoom = Math.max(0.4, Math.min(3.0, Number((touchStartRef.current.initialZoom * ratio).toFixed(2))));
+      const nextZoom = Math.max(0.4, Math.min(10.0, Number((touchStartRef.current.initialZoom * ratio).toFixed(2))));
       handleSetZoom(nextZoom);
 
       const curMidX = (t1.clientX + t2.clientX) / 2;
@@ -2033,6 +2040,10 @@ export default function CardWorkspace({
                     { label: '200%', value: 2.0 },
                     { label: '250%', value: 2.5 },
                     { label: '300%', value: 3.0 },
+                    { label: '400%', value: 4.0 },
+                    { label: '500%', value: 5.0 },
+                    { label: '750%', value: 7.5 },
+                    { label: '1000%', value: 10.0 },
                   ].map((item) => (
                     <button
                       key={item.label}
@@ -2058,8 +2069,11 @@ export default function CardWorkspace({
             {/* Zoom In Button */}
             <button
               type="button"
-              onClick={() => handleSetZoom(prev => Math.min(3.0, Number((prev + 0.25).toFixed(2))))}
-              disabled={activeZoom >= 3.0}
+              onClick={() => handleSetZoom(prev => {
+                const step = prev >= 3.0 ? 1.0 : 0.25;
+                return Math.min(10.0, Number((prev + step).toFixed(2)));
+              })}
+              disabled={activeZoom >= 10.0}
               className="p-1.5 rounded-xl text-stone-600 hover:text-stone-900 hover:bg-stone-100 disabled:opacity-40 disabled:hover:bg-transparent transition cursor-pointer"
               title="Zoom In (Ctrl + +)"
               aria-label="Zoom In"
@@ -2142,24 +2156,14 @@ export default function CardWorkspace({
                   <kbd className="px-1.5 py-0.5 bg-stone-800 border-b-2 border-stone-700 text-[10px] font-mono text-stone-200 rounded">→</kbd>
                 </div>
                 <p className="leading-snug">
-                  <strong className="text-white">Move Around:</strong> Press arrow keys anytime to glide and pan across the canvas.
-                </p>
-              </div>
-
-              {/* Nudge Element */}
-              <div className="flex items-start gap-2.5">
-                <span className="shrink-0 px-1.5 py-0.5 bg-stone-800 border-b-2 border-stone-700 font-mono text-[9px] font-bold text-amber-400 rounded">
-                  Shift
-                </span>
-                <p className="leading-snug">
-                  <strong className="text-white">Nudge Elements:</strong> Select any text or sticker and press arrow keys to position it. Hold Shift for 3× faster movement.
+                  <strong className="text-white">Micro-Nudge Elements:</strong> Select text or stickers and use arrow keys for ultra-fine micro-adjustments (0.1% sub-pixel nudges, or hold Shift for 0.5% steps).
                 </p>
               </div>
 
               {/* Helpful Tip */}
               <div className="pt-0.5 text-[10px] text-stone-400 flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
-                <span>Tip: Hold <kbd className="px-1 py-0.5 bg-stone-800 text-stone-300 rounded font-mono text-[9px]">Space</kbd> + drag mouse to pan freely.</span>
+                <span>Zoom up to <strong>1000%</strong> for deep precision detail. Hold Space to pan freely.</span>
               </div>
             </div>
 

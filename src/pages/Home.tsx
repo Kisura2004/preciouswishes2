@@ -35,6 +35,7 @@ import { GoldenBellClusterSvg } from '../components/ChristmasAssets';
 import { FlickeringDiyaSvg, SacredRangoliMandalaSvg } from '../components/DeepawaliAssets';
 import { useSiteConfig, getResolvedFestivalYear } from '../context/SiteConfigContext';
 import AdSenseBanner from '../components/AdSenseBanner';
+import { CardTemplatePreview } from '../components/CardTemplatePreview';
 
 export default function Home() {
   const { siteConfig } = useSiteConfig();
@@ -184,13 +185,13 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="space-y-4 max-w-3xl mx-auto pt-1">
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif text-white leading-[1.15] tracking-tight font-medium drop-shadow-md">
-                Send Meaningful Digital Greeting Cards
+            <div className="space-y-3 max-w-2xl mx-auto pt-1">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif text-white leading-snug tracking-tight font-normal drop-shadow-md">
+                Handcrafted Digital Greeting Cards
               </h1>
               
-              <p className="text-sm sm:text-base text-stone-300 font-light max-w-xl mx-auto leading-relaxed">
-                Design personalized digital cards and celebratory greetings with gentle ambient music against a live 3D cosmic background. Share instant private links with zero account barriers and zero personal data stored.
+              <p className="text-xs sm:text-sm text-stone-300 font-light max-w-lg mx-auto leading-relaxed">
+                Compose heartfelt greetings with 3D folding envelopes and soothing melodies, sent instantly with zero sign-up.
               </p>
             </div>
             
@@ -247,9 +248,9 @@ export default function Home() {
 
             <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
               <div className="space-y-4 max-w-xl text-center md:text-left">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-950/80 border border-amber-500/40 text-amber-200 text-xs font-semibold">
-                  <Flame size={12} className="text-amber-400" />
-                  <span className="uppercase tracking-widest text-[10px] font-bold text-amber-300">Auspicious Festival of Lights {festivalYear}</span>
+                <div className="flex items-center justify-center md:justify-start gap-2 text-xs font-mono uppercase tracking-widest text-amber-300 font-bold">
+                  <Flame size={13} className="text-amber-400" />
+                  <span>Auspicious Festival of Lights {festivalYear}</span>
                 </div>
 
                 <h2 className="text-2xl sm:text-4xl font-serif font-bold text-white tracking-tight leading-tight">
@@ -331,12 +332,12 @@ export default function Home() {
 
             <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
               <div className="space-y-4 max-w-xl text-center md:text-left">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-950/80 border border-orange-500/40 text-orange-200 text-xs font-semibold">
-                  <span className="uppercase tracking-widest text-[10px] font-bold text-orange-300">Halloween Greetings & Spooky Wishes</span>
+                <div className="flex items-center justify-center md:justify-start gap-2 text-xs font-mono uppercase tracking-widest text-orange-300 font-bold">
+                  <span>Halloween Greetings &amp; Spooky Wishes</span>
                 </div>
 
                 <h2 className="text-2xl sm:text-4xl font-serif font-bold text-white tracking-tight leading-tight">
-                  Interactive Halloween Cards & Spooky Wishes
+                  Interactive Halloween Cards &amp; Spooky Wishes
                 </h2>
 
                 <p className="text-xs sm:text-sm text-stone-300 font-light leading-relaxed">
@@ -346,7 +347,7 @@ export default function Home() {
                 <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-1 text-xs text-orange-200 font-medium">
                   <span className="flex items-center gap-1.5">
                     <Check size={14} className="text-orange-400 shrink-0" />
-                    <span>Instant WhatsApp & Social Share Link</span>
+                    <span>Instant WhatsApp &amp; Social Share Link</span>
                   </span>
                   <span className="flex items-center gap-1.5">
                     <Check size={14} className="text-orange-400 shrink-0" />
@@ -391,7 +392,7 @@ export default function Home() {
                     </p>
                     <div className="pt-2">
                       <span className="inline-block px-4 py-1.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-400 text-stone-950 text-[10px] font-bold uppercase tracking-wider shadow-md">
-                        Open & Send Yours
+                        Open &amp; Send Yours
                       </span>
                     </div>
                   </div>
@@ -411,9 +412,9 @@ export default function Home() {
 
             <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
               <div className="space-y-4 max-w-xl text-center md:text-left">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/80 border border-red-500/40 text-red-200 text-xs font-semibold">
+                <div className="flex items-center justify-center md:justify-start gap-2 text-xs font-mono uppercase tracking-widest text-amber-300 font-bold">
                   <Gift size={13} className="text-amber-300" />
-                  <span>Special Feature • Holiday Wish Card</span>
+                  <span>Special Feature · Holiday Wish Card</span>
                 </div>
 
                 <h2 className="text-2xl sm:text-4xl font-serif font-bold text-white tracking-tight leading-tight">
@@ -576,44 +577,47 @@ export default function Home() {
             {displayedTemplates.map((template, index) => (
               <ScrollFade key={template.id} delayMs={(index % 3) * 80}>
                 <Interactive3DTiltCard className="h-full">
-                  <div className="border border-stone-200 rounded-2xl bg-white p-5 flex flex-col justify-between hover:border-amber-400 transition duration-200 group relative h-full">
-                    <div className="space-y-3">
-                      <div className="flex justify-between items-start gap-2">
-                        <span className="inline-block px-2.5 py-0.5 rounded-md bg-stone-100 border border-stone-200 text-[10px] font-bold text-stone-700 uppercase tracking-wider">
-                          {template.tag}
-                        </span>
-                        <span className="text-xs text-stone-400 capitalize">
-                          {template.occasion}
-                        </span>
+                  <div className="flex flex-col justify-between group relative h-full bg-white rounded-2xl border border-stone-200/90 overflow-hidden hover:border-amber-400 hover:shadow-xl transition duration-300">
+                    <div className="space-y-4">
+                      {/* Full-bleed seamless card preview */}
+                      <div className="w-full overflow-hidden bg-stone-100 border-b border-stone-100">
+                        <CardTemplatePreview
+                          title={template.title}
+                          design={template.design}
+                          priority={index < 4}
+                          onClick={() => setPreviewTemplate(template)}
+                          className="rounded-none border-0 shadow-none hover:shadow-none"
+                        />
                       </div>
 
-                      {/* Mini Card Color Preview Thumbnail */}
-                      <div 
-                        onClick={() => setPreviewTemplate(template)}
-                        className="h-32 rounded-xl border border-stone-200 p-4 flex flex-col justify-center items-center text-center cursor-pointer relative overflow-hidden transition-transform group-hover:scale-[1.01] shadow-inner"
-                        style={{
-                          background: template.design.backgroundImage 
-                            ? `url('${template.design.backgroundImage}') center/cover` 
-                            : (template.design.backgroundGradient || template.design.backgroundColor)
-                        }}
-                      >
-                        <h4 className="text-xs font-serif font-bold text-stone-900 line-clamp-1 px-2.5 py-1 rounded-lg bg-white/85 backdrop-blur-xs border border-stone-200/60 shadow-2xs">
-                          {template.title}
-                        </h4>
-                      </div>
+                      <div className="px-5 space-y-2">
+                        <div className="flex justify-between items-center gap-2">
+                          <span className="text-[10px] font-bold text-amber-800 uppercase tracking-widest font-mono">
+                            {template.tag}
+                          </span>
+                          <span className="text-xs text-stone-400 capitalize">
+                            {template.occasion}
+                          </span>
+                        </div>
 
-                      <p className="text-xs text-stone-500 font-light leading-snug">
-                        {template.description}
-                      </p>
+                        <div className="space-y-1">
+                          <h4 className="text-sm font-serif font-bold text-stone-900 group-hover:text-amber-800 transition line-clamp-1">
+                            {template.title}
+                          </h4>
+                          <p className="text-xs text-stone-500 font-light leading-snug line-clamp-2">
+                            {template.description}
+                          </p>
+                        </div>
+                      </div>
                     </div>
 
-                    <div className="pt-4 flex items-center gap-2">
+                    <div className="p-5 pt-3 flex items-center gap-2">
                       <button
                         type="button"
                         onClick={() => {
                           navigate(`/create?template=${template.id}`);
                         }}
-                        className="flex-1 rounded-xl bg-stone-900 hover:bg-stone-800 text-white py-2.5 px-3 text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+                        className="flex-1 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 py-2.5 px-3 text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
                       >
                         <span>Use Template</span>
                         <ArrowRight size={12} />
@@ -731,11 +735,11 @@ export default function Home() {
       <section className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 pt-4">
         <div className="border border-stone-200/60 bg-stone-50/80 rounded-3xl p-8 space-y-6">
           <div className="text-center space-y-2 max-w-2xl mx-auto">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-amber-800 bg-amber-100/80 px-3 py-1 rounded-full border border-amber-200">
+            <div className="text-xs font-mono font-bold uppercase tracking-widest text-amber-800">
               Editorial Card Collection
-            </span>
+            </div>
             <h2 className="text-2xl sm:text-3xl font-serif text-stone-900">
-              Digital Greetings & Celebration Wishes
+              Digital Greetings &amp; Celebration Wishes
             </h2>
             <p className="text-xs text-stone-600 font-light leading-relaxed">
               PreciousWishes crafts heartfelt digital greeting cards with gentle acoustic melodies, 3D envelope unboxing, and instant private sharing links across all modern devices.
@@ -774,9 +778,9 @@ export default function Home() {
       <section className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 space-y-8">
         <div className="bg-white border border-stone-200 rounded-3xl p-8 sm:p-10 space-y-8 shadow-xs">
           <div className="space-y-3 border-b border-stone-100 pb-6">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-stone-500 bg-stone-100 px-3 py-1 rounded-full border border-stone-200">
-              Editorial Guide & Greeting Etiquette
-            </span>
+            <div className="text-xs font-mono font-bold uppercase tracking-widest text-stone-500">
+              Editorial Guide &amp; Greeting Etiquette
+            </div>
             <h2 className="text-2xl sm:text-3xl font-serif text-stone-950">
               The Evolution of Greeting Cards: From Woodblock Prints to Digital Keepsakes
             </h2>
@@ -817,9 +821,9 @@ export default function Home() {
       <section id="about" className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 pt-4 space-y-8 scroll-mt-24">
         <div className="bg-white border border-stone-200 rounded-3xl p-8 sm:p-10 space-y-10 shadow-xs">
           <div className="text-center space-y-3 max-w-2xl mx-auto">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-stone-500 bg-stone-100 px-3 py-1 rounded-full border border-stone-200">
-              About Us & Quality Standards
-            </span>
+            <div className="text-xs font-mono font-bold uppercase tracking-widest text-stone-500">
+              About Us &amp; Quality Standards
+            </div>
             <h2 className="text-3xl sm:text-4xl font-extralight tracking-tight text-stone-900">
               About <span className="font-serif italic text-stone-950 font-light">PreciousWishes</span>
             </h2>
@@ -868,9 +872,9 @@ export default function Home() {
           {/* Direct Email Contact Card */}
           <div className="bg-white border border-stone-200 rounded-3xl p-8 sm:p-10 space-y-6 shadow-xs flex flex-col justify-between">
             <div className="space-y-4">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-stone-500 bg-stone-100 px-3 py-1 rounded-full border border-stone-200">
-                Contact Us
-              </span>
+              <div className="text-xs font-mono font-bold uppercase tracking-widest text-stone-500">
+                Contact &amp; Studio Inquiries
+              </div>
               <h2 className="text-3xl font-extralight tracking-tight text-stone-900">
                 Direct <span className="font-serif italic font-light text-stone-950">Contact</span>
               </h2>
@@ -917,9 +921,9 @@ export default function Home() {
           {/* Feedback Form Card */}
           <div id="feedback" className="bg-white border border-stone-200 rounded-3xl p-8 sm:p-10 space-y-6 shadow-xs flex flex-col justify-between scroll-mt-24">
             <div className="space-y-4">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-amber-700 bg-amber-50 px-3 py-1 rounded-full border border-amber-200">
+              <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-amber-700">
                 Share Your Feedback
-              </span>
+              </p>
               <h2 className="text-3xl font-extralight tracking-tight text-stone-900">
                 User <span className="font-serif italic font-light text-stone-950">Feedbacks</span>
               </h2>
@@ -959,9 +963,9 @@ export default function Home() {
       <section id="faq" className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 pt-8 space-y-8 scroll-mt-24">
         <div className="bg-white border border-stone-200 rounded-3xl p-8 sm:p-10 space-y-8 shadow-xs">
           <div className="text-center space-y-3 max-w-xl mx-auto">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-stone-500 bg-stone-100 px-3 py-1 rounded-full border border-stone-200">
+            <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-stone-500">
               Help Center
-            </span>
+            </p>
             <h2 className="text-3xl sm:text-4xl font-extralight tracking-tight text-stone-900">
               Frequently Asked <span className="font-serif italic font-light text-stone-950">Questions</span>
             </h2>

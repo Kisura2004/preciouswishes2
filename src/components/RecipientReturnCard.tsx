@@ -63,8 +63,8 @@ export default function RecipientReturnCard({ senderName = 'Friend', defaultOcca
       console.warn('Backend fallback on return card:', e);
     }
 
-    const path = selectedTheme === 'halloween' ? '/halloween-card' : '/wish';
-    const link = `${window.location.origin}${path}?id=${returnId}&from=${encodeURIComponent(myName)}&msg=${encodeURIComponent(returnMessage)}`;
+    // Generate clean short link similar to normal /c/:id links
+    const link = `${window.location.origin}/w/${returnId}`;
     setGeneratedLink(link);
     setIsGenerating(false);
 

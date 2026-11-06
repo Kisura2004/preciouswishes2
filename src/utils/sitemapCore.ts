@@ -55,6 +55,7 @@ export const STATIC_SITE_ROUTES = [
   '/templates',
   '/gallery',
   '/wish',
+  '/w',
   '/christmas-card',
   '/christmas-cards',
   '/halloween-card',
@@ -132,7 +133,7 @@ export function getRouteMetadata(routePath: string): {
   }
 
   // Core application hubs
-  if (['/templates', '/gallery', '/create', '/wish', '/wishes'].includes(routePath)) {
+  if (['/templates', '/gallery', '/create', '/wish', '/w', '/wishes'].includes(routePath)) {
     return { priority: 0.92, changefreq: 'daily', category: 'app-hubs' };
   }
 

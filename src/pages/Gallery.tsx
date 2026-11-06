@@ -96,10 +96,11 @@ export default function Gallery() {
       
       {/* HERO SECTION */}
       <div className="text-center space-y-4 max-w-2xl mx-auto">
-        <div className="inline-flex items-center gap-2 rounded-full bg-amber-50 border border-amber-200/80 px-4 py-1 text-[11px] font-mono font-bold uppercase tracking-widest text-amber-900 shadow-2xs">
-          <Heart size={12} className="text-amber-600 fill-amber-500" />
-          <span>Warm & Cozy Studio Showcase</span>
-        </div>
+        <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-amber-800 flex items-center justify-center gap-2">
+          <span>Atelier Showcase</span>
+          <span className="w-1 h-1 rounded-full bg-amber-400" />
+          <span>Handcrafted E-Cards</span>
+        </p>
         
         <h1 className="text-4xl sm:text-5xl font-extralight tracking-tight text-stone-900 leading-tight">
           E-Card <span className="font-serif italic font-normal text-stone-950">Gallery</span>
@@ -201,7 +202,7 @@ export default function Gallery() {
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8">
-          {filteredItems.map((item) => (
+          {filteredItems.map((item, idx) => (
             <div
               key={item.id}
               className="group bg-white border border-stone-200/90 rounded-3xl p-5 flex flex-col justify-between hover:border-amber-400 hover:shadow-lg transition-all duration-300 relative overflow-hidden space-y-4"
@@ -209,8 +210,8 @@ export default function Gallery() {
               <div className="space-y-3.5">
                 {/* Header Tag and Soundscape Badge */}
                 <div className="flex justify-between items-center text-[10px] font-mono text-stone-500">
-                  <span className="inline-flex items-center gap-1 bg-amber-50 border border-amber-200/80 px-2.5 py-0.5 rounded-full text-amber-900 font-bold uppercase tracking-tight">
-                    <Tag size={9} className="text-amber-600" />
+                  <span className="inline-flex items-center gap-1.5 text-stone-600 font-semibold uppercase tracking-wider text-[10px]">
+                    <Tag size={10} className="text-amber-600" />
                     <span>{item.tag}</span>
                   </span>
                   <span className="inline-flex items-center gap-1 text-stone-500 capitalize font-medium">
@@ -235,6 +236,7 @@ export default function Gallery() {
                 <GalleryCardThumbnail
                   design={item.design}
                   title={item.title}
+                  priority={idx < 3}
                   onClick={() => setSelectedPreviewCard(item.design)}
                 />
 

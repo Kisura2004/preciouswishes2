@@ -1,0 +1,111 @@
+import React, { useState, useEffect } from 'react';
+
+export interface BlurUpImageProps {
+  src: string;
+  alt: string;
+  className?: string;
+  containerClassName?: string;
+  aspectRatio?: string; // e.g. "aspect-[4/3]", "aspect-[3/4]", "h-32 w-full", etc.
+  placeholderColor?: string; // Warm neutral default
+  priority?: boolean; // Set true for above-the-fold hero cards (eager + fetchpriority=high)
+  objectFit?: 'cover' | 'contain' | 'fill';
+  onLoad?: () => void;
+  onError?: () => void;
+  crossOrigin?: 'anonymous' | 'use-credentials' | '';
+}
+
+/**
+ * BlurUpImage
+ * High-performance, Core Web Vitals (CLS/LCP) optimized image with:
+ * - Immediate layout reservation preventing Cumulative Layout Shift
+ * - Warm stationery paper grain shimmer placeholder
+ * - Progressive blur-up transition on load (blur-md scale-105 -> blur-0 scale-100)
+ * - Native lazy loading and asynchronous decoding
+ * - Graceful warm paper fallback on network error
+ */
+export const BlurUpImage: React.FC<BlurUpImageProps> = ({
+  src,
+  alt,
+  className = '',
+  containerClassName = '',
+  aspectRatio = 'aspect-[4/3]',
+  placeholderColor = '#f5f0e8',
+  priority = false,
+  objectFit = 'cover',
+  onLoad,
+  onError,
+  crossOrigin
+}) => {
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [hasError, setHasError] = useState(false);
+
+  // Reset loading state if src changes
+  useEffect(() => {
+    setIsLoaded(false);
+    setHasError(false);
+  }, [src]);
+
+  const fitClass = 
+    objectFit === 'contain' ? 'object-contain' :
+    objectFit === 'fill' ? 'object-fill' : 
+    'object-cover';
+
+  return (
+    <div
+      className={`relative overflow-hidden select-none ${aspectRatio} ${containerClassName}`}
+      style={{ backgroundColor: placeholderColor }}
+    >
+      {/* 1. Warm Paper Shimmer / Skeleton Placeholder (visible while loading) */}
+      {!isLoaded && !hasError && (
+        <div className="absolute inset-0 z-0 flex items-center justify-center bg-gradient-to-br from-stone-100 via-amber-50/50 to-stone-200/80 animate-pulse">
+          {/* Subtle warm paper texture lines */}
+          <svg className="w-full h-full opacity-20 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="blurup-pattern" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 0 10 L 20 10 M 10 0 L 10 20" fill="none" stroke="#b45309" strokeWidth="0.5" strokeOpacity="0.3" />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#blurup-pattern)" />
+          </svg>
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full animate-shimmer" />
+        </div>
+      )}
+
+      {/* 2. Graceful Error Fallback */}
+      {hasError ? (
+        <div className="absolute inset-0 flex flex-col items-center justify-center p-3 text-center bg-stone-100/90 border border-stone-200">
+          <svg className="w-6 h-6 text-stone-400 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span className="text-[10px] text-stone-500 font-mono">Stationery preview</span>
+        </div>
+      ) : (
+        /* 3. High-Res Image with Blur-Up Crossfade */
+        <img
+          src={src}
+          alt={alt}
+          loading={priority ? 'eager' : 'lazy'}
+          decoding="async"
+          fetchPriority={priority ? 'high' : 'auto'}
+          crossOrigin={crossOrigin || (src?.startsWith('data:') ? undefined : 'anonymous')}
+          referrerPolicy="no-referrer"
+          onLoad={() => {
+            setIsLoaded(true);
+            onLoad?.();
+          }}
+          onError={() => {
+            setHasError(true);
+            onError?.();
+          }}
+          className={`w-full h-full ${fitClass} transition-all duration-700 ease-out transform ${
+            isLoaded 
+              ? 'blur-0 scale-100 opacity-100' 
+              : 'blur-md scale-105 opacity-0'
+          } ${className}`}
+        />
+      )}
+    </div>
+  );
+};
+
+export default BlurUpImage;

@@ -3,6 +3,7 @@ import { Check, Upload, RefreshCw, Cake as CakeIcon, Heart } from 'lucide-react'
 import { BIRTHDAY_CAKES_LIST, BirthdayCakeOption } from '../constants';
 import { CardDesign, CardElement } from '../types';
 import { HelpTooltip } from './HelpTooltip';
+import { BlurUpImage } from './BlurUpImage';
 
 interface BirthdayCakePickerProps {
   design: CardDesign;
@@ -157,11 +158,11 @@ export function BirthdayCakePicker({
               }`}
             >
               <div className="relative aspect-4/3 w-full overflow-hidden bg-stone-100">
-                <img
+                <BlurUpImage
                   src={cake.thumb}
                   alt={cake.name}
+                  aspectRatio="h-full w-full"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  loading="lazy"
                 />
                 <span className="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded-md bg-black/60 backdrop-blur-xs text-[9px] font-bold text-white uppercase tracking-wider">
                   {cake.tag}
