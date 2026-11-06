@@ -24,7 +24,15 @@ import { CatHeartLogo } from '../components/CatHeartLogo';
 import { trackCustomEvent } from '../hooks/usePageTracker';
 import { CardTemplatePreview } from '../components/CardTemplatePreview';
 
-export type KeywordPageType = 'greeting-card-generator' | 'birthday-card-generator' | 'congratulations-card-generator' | 'wish-generator';
+export type KeywordPageType = 
+  | 'greeting-card-generator' 
+  | 'birthday-card-generator' 
+  | 'congratulations-card-generator' 
+  | 'wish-generator'
+  | 'wish-friends'
+  | 'cheer-people'
+  | 'cheerup-a-friend'
+  | 'good-luck-wishes';
 
 interface KeywordConfig {
   type: KeywordPageType;
@@ -175,6 +183,118 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
       {
         q: 'Is there any cost or limit on how many wishes I can send?',
         a: 'Zero cost and zero limits! You can generate as many wishes as you like for birthdays, holidays, congratulations, and everyday encouragement.'
+      }
+    ]
+  },
+  'wish-friends': {
+    type: 'wish-friends',
+    badge: 'Wish Friends Online Free',
+    h1: 'Wish Friends with Instant 3D Celebration Cards',
+    subtitle: 'Looking to wish friends a wonderful day, happy birthday, or just say hello? Enter your name and send a personalized 3D gift box with bursting confetti and uplifting fanfare in 5 seconds. 100% free with no sign-up.',
+    metaTitle: 'Wish Friends Online Free: Instant 3D Cards & Confetti | PreciousWishes',
+    metaDescription: 'Wish friends happiness, love, and celebration in 5 seconds. Free digital gift boxes with confetti, party horns, and gentle chimes. Send free wishes to friends on preciouswishes.com.',
+    keywords: 'wish friends, wish friends online, send wishes to friends, daily friendship wishes, cheer people, preciouswishes.com, free wish platform, friendship card generator',
+    occasionFilter: 'birthday',
+    icon: <Heart size={24} className="text-rose-400" />,
+    heroGradient: 'from-rose-600 via-amber-500 to-orange-600',
+    sampleWishes: [
+      'Sending the warmest hugs and sweetest smiles across the miles! So lucky to have a friend like you in my life.',
+      'Just a quick daily reminder that you are loved, appreciated, and cherished more than words can say!',
+      'Wishing you a day filled with laughter, cozy moments, and all the sweet things that make you smile.'
+    ],
+    faqs: [
+      {
+        q: 'How do I wish friends online on PreciousWishes?',
+        a: 'Just enter your name and your friend\'s name in the generator, pick a sweet wish, and get an instant shareable link. When your friend taps it, a 3D gift box pops open with confetti and celebration music!'
+      },
+      {
+        q: 'Can my friends send a wish back to me?',
+        a: 'Yes! As soon as they open their card, they get a one-click return form where they can send a reciprocal wish right back to you in 5 seconds.'
+      },
+      {
+        q: 'Is PreciousWishes free for unlimited friends?',
+        a: 'Yes, PreciousWishes is completely free forever. You can wish as many friends as you want across WhatsApp, iMessage, and social media.'
+      }
+    ]
+  },
+  'cheer-people': {
+    type: 'cheer-people',
+    badge: 'Cheer People Up Anywhere',
+    h1: 'Cheer People Up with Uplifting Sunshine Wishes',
+    subtitle: 'Brighten someone\'s day when they need it most. Send a warm, encouraging 3D greeting with soothing chime soundscapes and gentle golden confetti. Free online encouragement with no apps required.',
+    metaTitle: 'Cheer People Up: Free Uplifting Wishes & Sunshine Cards | PreciousWishes',
+    metaDescription: 'Cheer people up with warm words, golden sunshine chimes, and instant 3D gift box unboxing. Free uplifting wishes to support friends, family, and coworkers on preciouswishes.com.',
+    keywords: 'cheer people, cheer people up, uplifting wishes, cheer up friend, encouragement cards online, positive vibes, wish friends, free wish platform, preciouswishes.com',
+    occasionFilter: 'getwell',
+    icon: <Star size={24} className="text-amber-400" />,
+    heroGradient: 'from-amber-600 via-yellow-500 to-orange-600',
+    sampleWishes: [
+      'Sending you warm sunlight, peaceful thoughts, and the reminder that you are never alone. Brighter days are here!',
+      'Take a deep breath and remember how strong you are. Whatever you are facing, you have got this and I am always in your corner.',
+      'Just dropping in with a gentle hug and warm wishes to remind you that your smile makes the whole world brighter.'
+    ],
+    faqs: [
+      {
+        q: 'How does sending a cheer-up card work?',
+        a: 'Enter your name, pick an encouraging message, and copy your link. The recipient opens a warm glowing gift box that plays comforting chimes and reveals your uplifting words.'
+      },
+      {
+        q: 'Can I send this to coworkers or family members?',
+        a: 'Absolutely. Our cheer-up wishes are thoughtfully written to provide warmth and respectful encouragement to anyone who needs a smile.'
+      }
+    ]
+  },
+  'cheerup-a-friend': {
+    type: 'cheerup-a-friend',
+    badge: 'Cheer Up a Friend in 5 Seconds',
+    h1: 'Cheer Up a Friend: Free Uplifting Wishes & Confetti',
+    subtitle: 'When your bestie or friend is feeling down, remind them how much they mean to you. Send an instant cheer-up card with confetti, gentle music, and warm hugs. 100% free on preciouswishes.com.',
+    metaTitle: 'Cheer Up a Friend: Free Uplifting Wishes & Confetti | PreciousWishes',
+    metaDescription: 'Cheer up a friend with instant 3D gift box unboxing, warm words, and celebration confetti. 100% free daily wish platform with zero sign-up on preciouswishes.com.',
+    keywords: 'cheerup a friend, cheer up a friend, cheer up friend, wish friends, cheer people, brighten friend day, friendship encouragement, free wish platform, preciouswishes.com',
+    occasionFilter: 'getwell',
+    icon: <Heart size={24} className="text-pink-400" />,
+    heroGradient: 'from-pink-600 via-rose-500 to-amber-500',
+    sampleWishes: [
+      'Hey bestie, I know things feel heavy right now, but you are so strong, resilient, and deeply loved. Always here for you!',
+      'Sending you a giant virtual hug and an extra dose of sunshine today. Keep your chin up, my wonderful friend!',
+      'You are doing better than you think you are. Be gentle with yourself today — brighter moments are right around the corner.'
+    ],
+    faqs: [
+      {
+        q: 'How quickly can I cheer up a friend?',
+        a: 'It takes literally 5 seconds! Just type your name, click generate, and text the link to your friend on WhatsApp or iMessage.'
+      },
+      {
+        q: 'Will it work on their phone browser without installing anything?',
+        a: 'Yes! It opens directly in Safari, Chrome, or any mobile browser with smooth 3D animations and audio.'
+      }
+    ]
+  },
+  'good-luck-wishes': {
+    type: 'good-luck-wishes',
+    badge: 'Good Luck & Victory Horns',
+    h1: 'Good Luck Wishes with Blasting Confetti & Fanfare Horns',
+    subtitle: 'Wish someone the best of luck for exams, job interviews, competitions, and new beginnings. High-energy celebratory brass horns and confetti cannons in 5 seconds. Free on preciouswishes.com.',
+    metaTitle: 'Good Luck Wishes with Confetti & Party Horns | PreciousWishes',
+    metaDescription: 'Send high-energy good luck wishes with celebratory brass horns and confetti blasts. Perfect for exams, interviews, and big milestones on preciouswishes.com.',
+    keywords: 'good luck wishes, send good luck wish, good luck cards with sound, confetti blasting wishes, cheer people, wish friends, free wish platform, preciouswishes.com',
+    occasionFilter: 'congratulations',
+    icon: <Trophy size={24} className="text-yellow-400" />,
+    heroGradient: 'from-emerald-600 via-teal-500 to-cyan-600',
+    sampleWishes: [
+      'Sending you total confidence, razor-sharp focus, and unstoppable good luck! You have worked so hard — go crush it!',
+      'Believe in yourself as much as I believe in you! Walk in with your head high and own the moment. You\'ve got this!',
+      'Wishing you the absolute best of luck today! May all your preparation and talent shine brilliantly!'
+    ],
+    faqs: [
+      {
+        q: 'What sound effects play on good luck wishes?',
+        a: 'Our good luck wishes feature a triumphant brass fanfare horn blast and celebratory confetti popper audio that energizes the recipient!'
+      },
+      {
+        q: 'Is it completely free to send?',
+        a: 'Yes, 100% free with no sign-up or payments.'
       }
     ]
   }

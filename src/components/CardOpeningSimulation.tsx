@@ -34,6 +34,7 @@ import EmojiImage from './EmojiImage';
 import { compressImageBase64, safeHtml2Canvas, buildTextStyle } from '../utils';
 import { exportCardAsImage, CardExportResult } from '../utils/cardExporter';
 import { BlurUpImage } from './BlurUpImage';
+import { BESPOKE_ASSETS_MAP } from '../data/bespokeStickers';
 
 interface CardOpeningSimulationProps {
   design: CardDesign;
@@ -2073,28 +2074,28 @@ export default function CardOpeningSimulation({
                 {/* Quick Artistic Medallions */}
                 <div className="space-y-1.5 pt-1">
                   <label className="text-[10px] font-bold uppercase tracking-wider text-stone-500 font-mono">
-                    Or Select An Artistic Emblem Stamp
+                    Or Select An Artisan Wax Seal or Stamp
                   </label>
                   <div className="grid grid-cols-5 gap-2">
                     {[
-                      { icon: '🥇', label: 'Gold Medal' },
-                      { icon: '👑', label: 'Royal Crown' },
-                      { icon: '🌹', label: 'Red Rose' },
-                      { icon: '💍', label: 'Diamond Ring' },
-                      { icon: '🕊️', label: 'Peace Dove' }
+                      { uri: BESPOKE_ASSETS_MAP.art_wax_seal_gold, label: 'Gold Wax Seal' },
+                      { uri: BESPOKE_ASSETS_MAP.art_crimson_wax_seal, label: 'Crimson Heart Seal' },
+                      { uri: BESPOKE_ASSETS_MAP.art_vintage_rose, label: 'English Rose' },
+                      { uri: BESPOKE_ASSETS_MAP.art_laurel_wreath, label: 'Laurel Wreath' },
+                      { uri: BESPOKE_ASSETS_MAP.art_peace_dove, label: 'Peace Dove' }
                     ].map((emblem, i) => (
                       <button
                         key={i}
                         type="button"
                         onClick={() => {
-                          updateDesignField('coverStampImage', undefined);
-                          updateDesignField('coverEmoji', emblem.icon);
+                          updateDesignField('coverStampImage', emblem.uri);
+                          updateDesignField('coverEmoji', 'custom');
                           setIsEmojiPickerOpen(false);
                         }}
-                        className="h-12 flex flex-col items-center justify-center rounded-xl border border-stone-200 hover:border-amber-400 hover:bg-amber-50 transition cursor-pointer"
+                        className="h-12 flex flex-col items-center justify-center p-1.5 rounded-xl border border-stone-200 hover:border-amber-400 hover:bg-amber-50 transition cursor-pointer"
                         title={emblem.label}
                       >
-                        <span className="text-xl">{emblem.icon}</span>
+                        <img src={emblem.uri} alt={emblem.label} className="w-8 h-8 object-contain" />
                       </button>
                     ))}
                   </div>

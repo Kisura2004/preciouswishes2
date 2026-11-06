@@ -20,6 +20,11 @@ export interface RobotsResult {
  * High-value keyword landing pages that search engines must explicitly prioritize and crawl.
  */
 export const CORE_KEYWORD_LANDING_PAGES = [
+  '/quick',
+  '/wish-friends',
+  '/cheer-people',
+  '/cheerup-a-friend',
+  '/good-luck-wishes',
   '/greeting-card-generator',
   '/birthday-card-generator',
   '/congratulations-card-generator',

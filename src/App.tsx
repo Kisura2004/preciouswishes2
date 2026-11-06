@@ -30,6 +30,7 @@ import CurationLog from './pages/CurationLog';
 import KeywordLanding from './pages/KeywordLanding';
 import DeepawaliCard from './pages/DeepawaliCard';
 import UniversalWishLoader from './pages/UniversalWishLoader';
+import QuickWish from './pages/QuickWish';
 import DynamicSitemap from './pages/DynamicSitemap';
 import NotFound from './pages/NotFound';
 import { usePageTracker } from './hooks/usePageTracker';
@@ -372,11 +373,20 @@ function PageTrackerRunner() {
               <Route path="/sympathy-cards" element={<TemplateCategory />} />
               <Route path="/thanksgiving-cards" element={<TemplateCategory />} />
               
+              {/* INSTANT 5-SECOND QUICK WISH GENERATOR */}
+              <Route path="/quick" element={<QuickWish />} />
+              <Route path="/send-wish" element={<QuickWish />} />
+              <Route path="/quick-wish" element={<QuickWish />} />
+
               {/* TOP SEARCH INTENT LANDING PAGES (HIGH-VALUE KEYWORDS) */}
               <Route path="/greeting-card-generator" element={<KeywordLanding pageType="greeting-card-generator" />} />
               <Route path="/birthday-card-generator" element={<KeywordLanding pageType="birthday-card-generator" />} />
               <Route path="/congratulations-card-generator" element={<KeywordLanding pageType="congratulations-card-generator" />} />
               <Route path="/wish-generator" element={<KeywordLanding pageType="wish-generator" />} />
+              <Route path="/wish-friends" element={<KeywordLanding pageType="wish-friends" />} />
+              <Route path="/cheer-people" element={<KeywordLanding pageType="cheer-people" />} />
+              <Route path="/cheerup-a-friend" element={<KeywordLanding pageType="cheerup-a-friend" />} />
+              <Route path="/good-luck-wishes" element={<KeywordLanding pageType="good-luck-wishes" />} />
 
               {/* CURATED WISHES & EDITORIAL HUBS */}
               <Route path="/wishes" element={<WishesLibrary />} />

@@ -791,16 +791,21 @@ try {
 
 // API: Save Interactive Wish
 app.post("/api/interactive-wishes", (req, res) => {
-  const { id, senderName, theme } = req.body;
+  const { id, senderName, theme, recipientName, customMessage, quickWishType, occasion } = req.body;
   if (!id || !senderName) {
     return res.status(400).json({ error: "Missing wish id or sender name." });
   }
 
   const wishRecord = {
+    ...req.body,
     id,
     senderName,
-    theme: theme || "christmas",
-    createdAt: new Date().toISOString()
+    recipientName: recipientName || "",
+    customMessage: customMessage || "",
+    quickWishType: quickWishType || "birthday_energetic",
+    occasion: occasion || "birthday",
+    theme: theme || "birthday",
+    createdAt: req.body.createdAt || new Date().toISOString()
   };
 
   wishesCache[id] = wishRecord;

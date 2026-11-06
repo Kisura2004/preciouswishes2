@@ -1161,6 +1161,194 @@ export class MelodicSynthesizer {
       console.warn('[AudioSynth] Spooky sound error:', e);
     }
   }
+
+  /**
+   * High-energy celebratory brass party horns fanfare
+   * Features multi-oscillator brass envelope, punchy attack, and uplifting trumpet/horn progression
+   */
+  public playCelebrationHorns() {
+    this.initContext();
+    if (!this.ctx || !this.rootGain) return;
+    const ctx = this.ctx;
+    const now = ctx.currentTime;
+
+    try {
+      // Fanfare sequence: G4 -> C5 -> E5 -> G5 sustained triumphant chord
+      const fanfareNotes = [
+        { note: 'G4', freq: 392.00, time: 0.0, dur: 0.14 },
+        { note: 'C5', freq: 523.25, time: 0.14, dur: 0.14 },
+        { note: 'E5', freq: 659.25, time: 0.28, dur: 0.16 },
+        { note: 'G5', freq: 783.99, time: 0.44, dur: 0.95 },
+        // Accompanying harmony for the sustained chord
+        { note: 'E5_harm', freq: 659.25, time: 0.44, dur: 0.95 },
+        { note: 'C5_harm', freq: 523.25, time: 0.44, dur: 0.95 }
+      ];
+
+      fanfareNotes.forEach((fn) => {
+        const startTime = now + fn.time;
+        const dur = fn.dur;
+
+        // Brass Oscillator 1: Sawtooth (Primary body)
+        const osc1 = ctx.createOscillator();
+        osc1.type = 'sawtooth';
+        osc1.frequency.setValueAtTime(fn.freq, startTime);
+
+        // Brass Oscillator 2: Detuned for rich acoustic warmth
+        const osc2 = ctx.createOscillator();
+        osc2.type = 'sawtooth';
+        osc2.frequency.setValueAtTime(fn.freq * 1.004, startTime);
+
+        // Resonant Brass Lowpass Filter
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.Q.setValueAtTime(3.2, startTime);
+        // Brass "bite" envelope on filter
+        filter.frequency.setValueAtTime(450, startTime);
+        filter.frequency.exponentialRampToValueAtTime(2600, startTime + 0.035);
+        filter.frequency.exponentialRampToValueAtTime(1400, startTime + dur);
+
+        // Amplitude Gain
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0, startTime);
+        gain.gain.linearRampToValueAtTime(0.35, startTime + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.001, startTime + dur);
+
+        // Subtle horn vibrato on longer notes
+        if (dur > 0.4) {
+          const lfo = ctx.createOscillator();
+          const lfoGain = ctx.createGain();
+          lfo.frequency.setValueAtTime(5.8, startTime);
+          lfoGain.gain.setValueAtTime(4.5, startTime);
+          lfo.connect(osc1.frequency);
+          lfo.connect(osc2.frequency);
+          lfo.start(startTime + 0.15);
+          lfo.stop(startTime + dur);
+        }
+
+        osc1.connect(filter);
+        osc2.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.busInput || this.rootGain!);
+
+        osc1.start(startTime);
+        osc2.start(startTime);
+        osc1.stop(startTime + dur + 0.05);
+        osc2.stop(startTime + dur + 0.05);
+      });
+    } catch (e) {
+      console.warn('[AudioSynth] Celebration horn error:', e);
+    }
+  }
+
+  /**
+   * Confetti Party Popper Sound
+   * Sharp pressurized pop transient + celebratory glitter sparkle
+   */
+  public playConfettiPop() {
+    this.initContext();
+    if (!this.ctx || !this.rootGain) return;
+    const ctx = this.ctx;
+    const now = ctx.currentTime;
+
+    try {
+      // 1. Noise pop buffer (compressed air release)
+      const bufferSize = ctx.sampleRate * 0.08;
+      const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        output[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.2));
+      }
+
+      const whiteNoise = ctx.createBufferSource();
+      whiteNoise.buffer = noiseBuffer;
+
+      const popFilter = ctx.createBiquadFilter();
+      popFilter.type = 'bandpass';
+      popFilter.frequency.setValueAtTime(180, now);
+      popFilter.frequency.exponentialRampToValueAtTime(80, now + 0.06);
+      popFilter.Q.setValueAtTime(2.0, now);
+
+      const popGain = ctx.createGain();
+      popGain.gain.setValueAtTime(0.9, now);
+      popGain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+
+      whiteNoise.connect(popFilter);
+      popFilter.connect(popGain);
+      popGain.connect(this.busInput || this.rootGain!);
+      whiteNoise.start(now);
+
+      // 2. Rising celebratory party whistle / glissando
+      const whistleOsc = ctx.createOscillator();
+      const whistleGain = ctx.createGain();
+      whistleOsc.type = 'triangle';
+      whistleOsc.frequency.setValueAtTime(400, now);
+      whistleOsc.frequency.exponentialRampToValueAtTime(1600, now + 0.15);
+
+      whistleGain.gain.setValueAtTime(0.0, now);
+      whistleGain.gain.linearRampToValueAtTime(0.25, now + 0.02);
+      whistleGain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+
+      whistleOsc.connect(whistleGain);
+      whistleGain.connect(this.busInput || this.rootGain!);
+      whistleOsc.start(now);
+      whistleOsc.stop(now + 0.2);
+
+      // 3. Sparkling shimmer bells cascade
+      const chimeFreqs = [1046.50, 1318.51, 1567.98, 2093.00]; // C6, E6, G6, C7
+      chimeFreqs.forEach((freq, idx) => {
+        const chimeOsc = ctx.createOscillator();
+        const chimeGain = ctx.createGain();
+        chimeOsc.type = 'sine';
+        chimeOsc.frequency.setValueAtTime(freq, now + 0.05 + idx * 0.04);
+
+        chimeGain.gain.setValueAtTime(0, now + 0.05 + idx * 0.04);
+        chimeGain.gain.linearRampToValueAtTime(0.2, now + 0.05 + idx * 0.04 + 0.005);
+        chimeGain.gain.exponentialRampToValueAtTime(0.001, now + 0.4 + idx * 0.05);
+
+        chimeOsc.connect(chimeGain);
+        chimeGain.connect(this.busInput || this.rootGain!);
+        chimeOsc.start(now + 0.05 + idx * 0.04);
+        chimeOsc.stop(now + 0.5 + idx * 0.05);
+      });
+    } catch (e) {
+      console.warn('[AudioSynth] Confetti pop error:', e);
+    }
+  }
+
+  /**
+   * Uplifting Cheer-Up Sunshine Chime
+   * Warm, radiant bell chime for uplifting friendship and encouragement
+   */
+  public playCheerChime() {
+    this.initContext();
+    if (!this.ctx || !this.rootGain) return;
+    const ctx = this.ctx;
+    const now = ctx.currentTime;
+
+    try {
+      const sunshineChord = [523.25, 659.25, 783.99, 987.77, 1046.50]; // C Major 7th arpeggio
+      sunshineChord.forEach((freq, idx) => {
+        const delay = idx * 0.08;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + delay);
+
+        gain.gain.setValueAtTime(0, now + delay);
+        gain.gain.linearRampToValueAtTime(0.35, now + delay + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + delay + 1.2);
+
+        osc.connect(gain);
+        gain.connect(this.busInput || this.rootGain!);
+
+        osc.start(now + delay);
+        osc.stop(now + delay + 1.3);
+      });
+    } catch (e) {
+      console.warn('[AudioSynth] Cheer chime error:', e);
+    }
+  }
 }
 
 // Global single instances keep AudioContext lifecycle clean

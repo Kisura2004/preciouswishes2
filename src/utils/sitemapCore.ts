@@ -81,6 +81,13 @@ export const STATIC_SITE_ROUTES = [
   '/birthday-card-generator',
   '/congratulations-card-generator',
   '/wish-generator',
+  '/quick',
+  '/send-wish',
+  '/quick-wish',
+  '/wish-friends',
+  '/cheer-people',
+  '/cheerup-a-friend',
+  '/good-luck-wishes',
   '/wishes',
   '/editorial-policy',
   '/pricing',
@@ -112,6 +119,12 @@ export function getRouteMetadata(routePath: string): {
   // Top high-intent search keyword landing pages & primary interactive generators
   if (
     routePath.includes('generator') ||
+    routePath.startsWith('/quick') ||
+    routePath === '/send-wish' ||
+    routePath === '/wish-friends' ||
+    routePath === '/cheer-people' ||
+    routePath === '/cheerup-a-friend' ||
+    routePath === '/good-luck-wishes' ||
     routePath === '/deepawali-card' ||
     routePath === '/diwali-card' ||
     routePath === '/halloween-card' ||

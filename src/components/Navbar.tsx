@@ -16,6 +16,7 @@ export default function Navbar() {
 
   const navItems = [
     { label: 'Home', path: '/' },
+    { label: 'Quick Wish (5s)', path: '/quick', isQuick: true },
     { label: 'Create Card', path: '/create' },
     ...(isDeepawaliEnabled ? [{ label: 'Deepawali', path: '/deepawali-card', isDeepawali: true }] : []),
     ...(isHalloweenEnabled ? [{ label: 'Halloween', path: '/halloween-card', isHalloween: true }] : []),
@@ -53,6 +54,22 @@ export default function Navbar() {
         {/* DESKTOP NAV */}
         <nav className="hidden md:flex items-center gap-1.5 bg-stone-200/50 p-1 rounded-full border border-stone-200/60">
           {navItems.map((item) => {
+            if (item.isQuick) {
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={`rounded-full px-4 py-1.5 text-xs font-bold tracking-wide transition-all duration-200 cursor-pointer shadow-sm ${
+                    isActive(item.path)
+                      ? 'bg-gradient-to-r from-amber-500 via-rose-500 to-pink-500 text-white ring-2 ring-rose-400 shadow-rose-500/40 scale-105'
+                      : 'bg-gradient-to-r from-amber-500 via-rose-500 to-pink-500 text-white hover:brightness-110 hover:shadow-rose-500/30 hover:scale-105 border border-pink-300/50'
+                  }`}
+                >
+                  <span className="tracking-wide uppercase text-[11px] font-black">{item.label}</span>
+                </Link>
+              );
+            }
+
             if (item.isDeepawali) {
               return (
                 <Link
@@ -142,6 +159,19 @@ export default function Navbar() {
       {isOpen && (
         <div className="md:hidden border-t border-stone-200 bg-stone-50 px-4 py-4 space-y-2 animate-fadeIn shadow-lg">
           {navItems.map((item) => {
+            if (item.isQuick) {
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  onClick={() => setIsOpen(false)}
+                  className="block rounded-xl px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white bg-gradient-to-r from-amber-500 via-rose-500 to-pink-500 shadow-md text-center"
+                >
+                  {item.label}
+                </Link>
+              );
+            }
+
             if (item.isDeepawali) {
               return (
                 <Link

@@ -4,24 +4,62 @@ import { doc, getDoc } from 'firebase/firestore';
 import { db } from '../lib/firebase';
 import WishCard from './WishCard';
 import DeepawaliCard from './DeepawaliCard';
+import QuickWishUnwrapExperience, { QuickWishData, QUICK_WISH_THEMES_CONFIG } from '../components/QuickWishUnwrapExperience';
 import { Sparkles } from 'lucide-react';
 
 export default function UniversalWishLoader() {
   const { wishId } = useParams<{ wishId: string }>();
   const [searchParams] = useSearchParams();
-  const [targetType, setTargetType] = useState<'deepawali' | 'wish' | null>(() => {
+
+  // Quick wish params from URL fallback
+  const sParam = searchParams.get('s') || searchParams.get('sender') || '';
+  const toParam = searchParams.get('to') || searchParams.get('recipient') || '';
+  const tParam = (searchParams.get('t') || searchParams.get('type') || '') as QuickWishData['quickWishType'];
+  const mParam = searchParams.get('m') || searchParams.get('msg') || searchParams.get('message') || '';
+
+  const [quickWishData, setQuickWishData] = useState<QuickWishData | null>(() => {
+    if (sParam) {
+      const validTypes: Array<QuickWishData['quickWishType']> = [
+        'birthday_energetic', 'cheer_up', 'good_luck', 'daily_sunshine', 'super_proud'
+      ];
+      const resolvedType: QuickWishData['quickWishType'] = validTypes.includes(tParam) 
+        ? tParam 
+        : (tParam === ('birthday' as any) ? 'birthday_energetic' : (tParam === ('cheerup' as any) ? 'cheer_up' : 'birthday_energetic'));
+
+      return {
+        id: wishId || 'qw_instant',
+        senderName: sParam,
+        recipientName: toParam,
+        quickWishType: resolvedType,
+        customMessage: mParam || QUICK_WISH_THEMES_CONFIG[resolvedType]?.defaultMessage || ''
+      };
+    }
+    return null;
+  });
+
+  const [targetType, setTargetType] = useState<'deepawali' | 'quick' | 'wish' | null>(() => {
+    if (quickWishData) return 'quick';
     if (!wishId) return 'wish';
     if (wishId.startsWith('diwali_') || wishId.startsWith('diya_')) {
       return 'deepawali';
     }
+    if (wishId.startsWith('qw_')) {
+      return 'quick';
+    }
     const themeParam = searchParams.get('theme') || searchParams.get('dtheme');
     if (themeParam === 'deepawali') return 'deepawali';
+    if (themeParam === 'quick' || themeParam === 'birthday' || themeParam === 'cheerup') return 'quick';
     return null;
   });
+
   const [isLoading, setIsLoading] = useState<boolean>(targetType === null);
 
   useEffect(() => {
-    if (!wishId || targetType !== null) {
+    if (targetType !== null && !isLoading) {
+      return;
+    }
+
+    if (!wishId) {
       setIsLoading(false);
       return;
     }
@@ -36,7 +74,20 @@ export default function UniversalWishLoader() {
         if (snap.exists()) {
           const data = snap.data();
           if (isMounted) {
-            setTargetType(data?.theme === 'deepawali' ? 'deepawali' : 'wish');
+            if (data?.theme === 'deepawali') {
+              setTargetType('deepawali');
+            } else if (data?.quickWishType || data?.id?.startsWith('qw_') || data?.occasion === 'birthday') {
+              setQuickWishData({
+                id: data.id || wishId!,
+                senderName: data.senderName || 'A Caring Friend',
+                recipientName: data.recipientName || '',
+                quickWishType: data.quickWishType || 'birthday_energetic',
+                customMessage: data.customMessage || ''
+              });
+              setTargetType('quick');
+            } else {
+              setTargetType('wish');
+            }
             setIsLoading(false);
             return;
           }
@@ -51,7 +102,20 @@ export default function UniversalWishLoader() {
         if (res.ok) {
           const data = await res.json();
           if (isMounted) {
-            setTargetType(data?.theme === 'deepawali' ? 'deepawali' : 'wish');
+            if (data?.theme === 'deepawali') {
+              setTargetType('deepawali');
+            } else if (data?.quickWishType || data?.id?.startsWith('qw_') || data?.occasion === 'birthday') {
+              setQuickWishData({
+                id: data.id || wishId!,
+                senderName: data.senderName || 'A Caring Friend',
+                recipientName: data.recipientName || '',
+                quickWishType: data.quickWishType || 'birthday_energetic',
+                customMessage: data.customMessage || ''
+              });
+              setTargetType('quick');
+            } else {
+              setTargetType('wish');
+            }
             setIsLoading(false);
             return;
           }
@@ -61,8 +125,19 @@ export default function UniversalWishLoader() {
       }
 
       if (isMounted) {
-        // Default to seasonal WishCard if not specified
-        setTargetType('wish');
+        // If it starts with qw_, provide quick wish fallback
+        if (wishId!.startsWith('qw_') || sParam) {
+          setQuickWishData({
+            id: wishId!,
+            senderName: sParam || 'Your Friend',
+            recipientName: toParam || '',
+            quickWishType: 'birthday_energetic',
+            customMessage: mParam || QUICK_WISH_THEMES_CONFIG.birthday_energetic.defaultMessage
+          });
+          setTargetType('quick');
+        } else {
+          setTargetType('wish');
+        }
         setIsLoading(false);
       }
     }
@@ -72,7 +147,7 @@ export default function UniversalWishLoader() {
     return () => {
       isMounted = false;
     };
-  }, [wishId, targetType]);
+  }, [wishId, targetType, isLoading, sParam, toParam, mParam]);
 
   if (isLoading) {
     return (
@@ -82,7 +157,7 @@ export default function UniversalWishLoader() {
         </div>
         <div className="space-y-1">
           <h2 className="text-base font-serif font-bold text-stone-900">Unfolding Keepsake Greeting</h2>
-          <p className="text-xs text-stone-500 font-light">Loading personalized message and music soundscape...</p>
+          <p className="text-xs text-stone-500 font-light">Loading personalized message and celebration soundscape...</p>
         </div>
       </div>
     );
@@ -90,6 +165,10 @@ export default function UniversalWishLoader() {
 
   if (targetType === 'deepawali') {
     return <DeepawaliCard />;
+  }
+
+  if (targetType === 'quick' && quickWishData) {
+    return <QuickWishUnwrapExperience wish={quickWishData} />;
   }
 
   return <WishCard />;

@@ -3,7 +3,7 @@ import { CardDesign } from '../types';
 import { FONTS_LIST, RATIO_PROFILES } from '../constants';
 import { BlurUpImage } from './BlurUpImage';
 import EmojiImage from './EmojiImage';
-import { Sparkles, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 export interface CardTemplatePreviewProps {
   title?: string;
@@ -190,14 +190,10 @@ export const CardTemplatePreview: React.FC<CardTemplatePreviewProps> = ({
 
       {/* 6. Subtle Hover Action Overlay */}
       {showHoverOverlay && (
-        <div className="absolute inset-0 bg-stone-950/35 backdrop-blur-[1.5px] opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-30 flex flex-col items-center justify-center p-3 gap-1.5 pointer-events-none">
-          <span className="px-3.5 py-1.5 rounded-full bg-white text-stone-950 text-xs font-bold shadow-md flex items-center gap-1.5 transform translate-y-1 group-hover:translate-y-0 transition-transform">
+        <div className="absolute inset-0 bg-stone-950/40 backdrop-blur-[1.5px] opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-30 flex flex-col items-center justify-center p-3 pointer-events-none">
+          <span className="px-4 py-2 rounded-xl bg-white text-stone-950 text-xs font-bold shadow-md flex items-center gap-1.5 transform translate-y-1 group-hover:translate-y-0 transition-transform">
             <span>Customize Card</span>
-            <ArrowRight size={12} className="text-amber-600" />
-          </span>
-          <span className="text-[10px] text-amber-100 font-mono tracking-wide flex items-center gap-1">
-            <Sparkles size={10} className="text-amber-300" />
-            <span>Interactive 3D unboxing</span>
+            <ArrowRight size={13} className="text-amber-600" />
           </span>
         </div>
       )}

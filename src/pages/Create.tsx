@@ -73,6 +73,7 @@ import { exportCardAsImage, CardExportResult } from '../utils/cardExporter';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { db, doc, setDoc } from '../lib/firebase';
 import EmojiImage from '../components/EmojiImage';
+import { ASSET_CATEGORIES } from '../data/bespokeStickers';
 import { BlurUpImage } from '../components/BlurUpImage';
 import { CardTemplatePreview } from '../components/CardTemplatePreview';
 
@@ -1981,16 +1982,16 @@ export default function Create() {
 
                 {/* Sticker Category Filter */}
                 <div className="flex gap-1 overflow-x-auto pb-1 scrollbar-none">
-                  {['all', 'Party', 'Love', 'Nature', 'Cozy', 'Animals'].map((cat) => (
+                  {ASSET_CATEGORIES.map((cat) => (
                     <button
-                      key={cat}
+                      key={cat.id}
                       type="button"
-                      onClick={() => setStickerCategoryFilter(cat)}
+                      onClick={() => setStickerCategoryFilter(cat.id)}
                       className={`px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition cursor-pointer ${
-                        stickerCategoryFilter === cat ? 'bg-stone-900 text-white' : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                        stickerCategoryFilter === cat.id ? 'bg-stone-900 text-white' : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
                       }`}
                     >
-                      {cat === 'all' ? 'All Graphics' : cat}
+                      {cat.label}
                     </button>
                   ))}
                 </div>
