@@ -4113,9 +4113,14 @@ export default function Admin() {
                     key={stk.id}
                     type="button"
                     onClick={() => handleAdminAddSticker(stk.emoji)}
-                    className="p-3 rounded-2xl bg-stone-50 hover:bg-stone-100 text-2xl flex items-center justify-center transition border border-stone-200/60 cursor-pointer"
+                    className="p-2.5 rounded-2xl bg-stone-50 hover:bg-stone-100 flex items-center justify-center transition border border-stone-200/60 cursor-pointer"
+                    title={stk.label}
                   >
-                    {stk.emoji}
+                    {stk.emoji.startsWith('/') || stk.emoji.startsWith('http') || stk.emoji.startsWith('data:') ? (
+                      <img src={stk.emoji} alt={stk.label} className="w-8 h-8 object-contain pointer-events-none rounded-sm" />
+                    ) : (
+                      <span className="text-2xl">{stk.emoji}</span>
+                    )}
                   </button>
                 ))}
               </div>

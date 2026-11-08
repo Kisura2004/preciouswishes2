@@ -389,7 +389,7 @@ export async function exportCardAsImage(
         stickerDiv.style.alignItems = 'center';
         stickerDiv.style.justifyContent = 'center';
 
-        const isUrl = el.src?.startsWith('http') || el.src?.startsWith('data:');
+        const isUrl = el.src?.startsWith('http') || el.src?.startsWith('data:') || el.src?.startsWith('/');
         if (isUrl) {
           const sImg = document.createElement('img');
           sImg.style.maxWidth = '100%';
@@ -518,7 +518,22 @@ export async function exportCardAsImage(
         const sz = el.width || el.fontSize || 40;
         stickerDiv.style.width = `${sz}px`;
         stickerDiv.style.height = `${sz}px`;
-        stickerDiv.innerHTML = `<span style="font-size:${sz * 0.8}px;line-height:1;">${el.src || '✨'}</span>`;
+        stickerDiv.style.display = 'flex';
+        stickerDiv.style.alignItems = 'center';
+        stickerDiv.style.justifyContent = 'center';
+        if (el.src?.startsWith('/') || el.src?.startsWith('http') || el.src?.startsWith('data:')) {
+          const sImg = document.createElement('img');
+          sImg.style.maxWidth = '100%';
+          sImg.style.maxHeight = '100%';
+          sImg.style.objectFit = 'contain';
+          if (!el.src?.startsWith('data:')) {
+            sImg.crossOrigin = 'anonymous';
+          }
+          sImg.src = el.src || '';
+          stickerDiv.appendChild(sImg);
+        } else {
+          stickerDiv.innerHTML = `<span style="font-size:${sz * 0.8}px;line-height:1;">${el.src || '✨'}</span>`;
+        }
         elWrapper.appendChild(stickerDiv);
       }
       insideDiv.appendChild(elWrapper);

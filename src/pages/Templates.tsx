@@ -194,24 +194,19 @@ export default function Templates() {
                         />
                       </div>
 
-                      <div className="px-5 space-y-2">
+                      <div className="px-5 py-3 space-y-1.5">
                         <div className="flex justify-between items-center gap-2">
-                          <span className="text-[10px] font-bold text-amber-800 uppercase tracking-widest font-mono">
-                            {template.tag}
+                          <span className="text-[11px] font-mono font-bold text-amber-900 tracking-wider">
+                            No. {String(index + 1).padStart(2, '0')}
                           </span>
-                          <span className="text-xs text-stone-400 capitalize">
+                          <span className="text-[11px] font-medium text-stone-500 uppercase tracking-wide">
                             {template.occasion}
                           </span>
                         </div>
 
-                        <div className="space-y-1">
-                          <h4 className="text-sm font-serif font-bold text-stone-900 group-hover:text-amber-800 transition line-clamp-1">
-                            {template.title}
-                          </h4>
-                          <p className="text-xs text-stone-500 font-light leading-snug line-clamp-2">
-                            {template.description}
-                          </p>
-                        </div>
+                        <h3 className="text-sm font-serif font-bold text-stone-900 group-hover:text-amber-800 transition line-clamp-1">
+                          {template.title}
+                        </h3>
                       </div>
                     </div>
 

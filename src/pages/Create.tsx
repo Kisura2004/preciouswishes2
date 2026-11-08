@@ -2166,8 +2166,13 @@ export default function Create() {
                         className="rounded-none border-0 shadow-none hover:shadow-none"
                       />
                       <div className="p-2.5 space-y-0.5 border-t border-stone-100">
+                        <div className="flex justify-between items-center text-[10px]">
+                          <span className="font-mono font-bold text-amber-900">
+                            No. {String(filteredTemplates.indexOf(tpl) + 1).padStart(2, '0')}
+                          </span>
+                          <span className="text-stone-400 capitalize">{tpl.occasion}</span>
+                        </div>
                         <span className="text-xs font-bold text-stone-900 block truncate group-hover:text-amber-800 transition">{tpl.title}</span>
-                        <span className="text-[10px] text-stone-500 capitalize block">{tpl.occasion}</span>
                       </div>
                     </div>
                   ))}

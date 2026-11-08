@@ -14,7 +14,7 @@ const svgCache: Record<string, string> = {};
 export default function EmojiImage({ emoji, className, alt, style }: EmojiImageProps) {
   const [svgContent, setSvgContent] = useState<string>('');
 
-  if (emoji && (emoji.startsWith('data:') || emoji.startsWith('http'))) {
+  if (emoji && (emoji.startsWith('data:') || emoji.startsWith('http') || emoji.startsWith('/'))) {
     return (
       <img 
         src={emoji} 

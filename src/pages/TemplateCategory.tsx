@@ -483,13 +483,16 @@ export default function TemplateCategory() {
                         className="rounded-none border-0 shadow-none hover:shadow-none"
                       />
                     </div>
-                    <div className="px-4 space-y-1">
+                    <div className="px-4 py-2.5 space-y-1">
+                      <div className="flex justify-between items-center text-[10px]">
+                        <span className="font-mono font-bold text-amber-900">
+                          No. {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        <span className="text-stone-400 capitalize">{tpl.occasion}</span>
+                      </div>
                       <h4 className="text-xs font-serif font-bold text-stone-900 group-hover:text-amber-800 transition line-clamp-1">
                         {tpl.title}
                       </h4>
-                      <p className="text-[11px] text-stone-500 font-light line-clamp-2">
-                        {tpl.description}
-                      </p>
                     </div>
                   </div>
                   <div className="p-4 pt-2">

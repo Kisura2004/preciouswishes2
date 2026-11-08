@@ -639,20 +639,17 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
                       />
                     </div>
 
-                    <div className="px-4 space-y-1">
-                      <div className="flex justify-between items-center text-[10px] text-stone-400">
-                        <span className="font-bold uppercase tracking-wider text-amber-800 font-mono">
-                          {template.tag}
+                    <div className="px-4 py-2 space-y-1">
+                      <div className="flex justify-between items-center text-[10px]">
+                        <span className="font-mono font-bold text-amber-900">
+                          No. {String(matchingTemplates.indexOf(template) + 1).padStart(2, '0')}
                         </span>
-                        <span className="capitalize">{template.occasion}</span>
+                        <span className="text-stone-400 capitalize">{template.occasion}</span>
                       </div>
 
                       <h4 className="text-xs font-serif font-bold text-stone-900 group-hover:text-amber-800 transition line-clamp-1">
                         {template.title}
                       </h4>
-                      <p className="text-[11px] text-stone-500 font-light line-clamp-2">
-                        {template.description}
-                      </p>
                     </div>
                   </div>
 
