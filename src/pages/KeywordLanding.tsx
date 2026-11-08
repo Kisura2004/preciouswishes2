@@ -349,19 +349,41 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
     structuredData: structuredSchema
   });
 
-  const handleGenerateInstantWish = (e: React.FormEvent) => {
+  const handleGenerateInstantWish = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!senderName.trim()) return;
 
     setIsGenerating(true);
     const randomId = Math.random().toString(36).substring(2, 8);
-    const link = `${window.location.origin}/wish?id=wish_${randomId}&from=${encodeURIComponent(senderName.trim())}&to=${encodeURIComponent(recipientName.trim())}&msg=${encodeURIComponent(selectedWishMessage)}`;
+    const wishId = `kw_${randomId}`;
+    const cleanSender = senderName.trim();
+    const cleanRecipient = recipientName.trim() || 'My Friend';
+
+    const payload = {
+      id: wishId,
+      senderName: cleanSender,
+      recipientName: cleanRecipient,
+      quickWishType: config.type === 'birthday-card-generator' ? 'birthday_energetic' : (config.type === 'good-luck-wishes' ? 'good_luck' : 'cheer_up'),
+      customMessage: selectedWishMessage,
+      createdAt: new Date().toISOString()
+    };
+
+    // 1. Persist to Express server cache
+    try {
+      fetch('/api/interactive-wishes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    } catch {}
+
+    const link = `${window.location.origin}/w/${wishId}`;
 
     setGeneratedLink(link);
     setIsGenerating(false);
 
     // Track analytics event
-    trackCustomEvent('card_created', { path: `/${config.type}`, cardId: `wish_${randomId}` });
+    trackCustomEvent('card_created', { path: `/${config.type}`, cardId: wishId });
   };
 
   const handleCopyLink = () => {

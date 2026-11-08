@@ -25,6 +25,55 @@ app.use((req, res, next) => {
   next();
 });
 
+// Primary Domain, Subdomain & Protocol Redirect Middleware
+app.use((req, res, next) => {
+  const rawHost = (req.headers.host || "").toLowerCase();
+  const host = rawHost.split(":")[0]; // strip port
+
+  // 1. If accessing via admin subdomain (admin.preciouswishes.com or admin.*)
+  if (host === "admin.preciouswishes.com" || host.startsWith("admin.")) {
+    // If HTTP on production domain, upgrade to HTTPS
+    if (req.headers['x-forwarded-proto'] === 'http' && !host.includes('localhost') && !host.includes('127.0.0.1')) {
+      return res.redirect(301, `https://${host}${req.url}`);
+    }
+    return next();
+  }
+
+  // 1b. If requesting /admin or /admin/* on root domain (preciouswishes.com or www.preciouswishes.com), redirect permanently to admin.preciouswishes.com
+  if ((req.path === "/admin" || req.path.startsWith("/admin/")) && (host === "preciouswishes.com" || host === "www.preciouswishes.com")) {
+    const adminPath = req.url.replace(/^\/admin/, "") || "/";
+    return res.redirect(301, `https://admin.preciouswishes.com${adminPath}`);
+  }
+
+  // 2. Redirect www.preciouswishes.com to apex domain https://preciouswishes.com
+  // Resolves Google Search Console's "Alternative page with proper canonical tag" issue!
+  if (host === "www.preciouswishes.com") {
+    return res.redirect(301, `https://preciouswishes.com${req.url}`);
+  }
+
+  // 3. HTTP to HTTPS redirect for production domains
+  if (req.headers['x-forwarded-proto'] === 'http' && host && !host.includes('localhost') && !host.includes('127.0.0.1')) {
+    return res.redirect(301, `https://${host}${req.url}`);
+  }
+
+  // 4. Eliminate duplicate paths that cause GSC duplicate/alternative page flags
+  if (req.path === "/templates/girlfriends-day" || req.path === "/templates/girlfriend-day") {
+    return res.redirect(301, "/templates/girlfriend");
+  }
+  if (req.path === "/halloween") {
+    return res.redirect(301, "/halloween-card");
+  }
+
+  // 5. Trailing slash normalization for non-root paths (e.g. /about/ -> /about)
+  if (req.path.length > 1 && req.path.endsWith('/')) {
+    const query = req.url.slice(req.path.length);
+    const safePath = req.path.slice(0, -1);
+    return res.redirect(301, safePath + query);
+  }
+
+  next();
+});
+
 // Local JSON File sharing persistence registry with ultra-robust in-memory cache and /tmp fallback
 import fs from "fs";
 import os from "os";
@@ -157,6 +206,9 @@ function verifyAdminToken(req: express.Request, res: express.Response, next: exp
 
 // PUBLIC API: Get dynamic site config (Branding, Features, Custom Templates, Custom Elements)
 app.get("/api/site-config", (req, res) => {
+  res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+  res.setHeader("Pragma", "no-cache");
+  res.setHeader("Expires", "0");
   return res.json({
     branding: siteConfig.branding,
     features: siteConfig.features,
@@ -865,7 +917,12 @@ app.get("/sitemap.xml", (req, res) => {
 
 // AUTOMATED ROBOTS.TXT ROUTE (Directs Googlebot & crawlers to all keyword landing pages)
 app.get("/robots.txt", (req, res) => {
-  const host = req.headers.host || "preciouswishes.com";
+  const host = (req.headers.host || "").toLowerCase().split(":")[0];
+  if (host === "admin.preciouswishes.com" || host.startsWith("admin.")) {
+    res.setHeader("Content-Type", "text/plain; charset=utf-8");
+    return res.status(200).send("User-agent: *\nDisallow: /\n");
+  }
+
   const protocol = req.headers["x-forwarded-proto"] || "https";
   const baseUrl = host.includes("localhost") ? `http://${host}` : `${protocol}://${host}`;
 
@@ -1064,44 +1121,7 @@ Requirements:
   }
 });
 
-// SEO & Protocol Redirect Middleware
-app.use((req, res, next) => {
-  const rawHost = (req.headers.host || "").toLowerCase();
-  const host = rawHost.split(":")[0]; // strip port
 
-  // 1. If accessing via admin subdomain (admin.preciouswishes.com or admin.*), do not redirect to apex
-  if (host === "admin.preciouswishes.com" || host.startsWith("admin.")) {
-    return next();
-  }
-
-  // 2. Redirect www.preciouswishes.com to apex domain https://preciouswishes.com
-  // Resolves Google Search Console's "Alternative page with proper canonical tag" issue!
-  if (host === "www.preciouswishes.com") {
-    return res.redirect(301, `https://preciouswishes.com${req.url}`);
-  }
-
-  // 3. HTTP to HTTPS redirect for production domains
-  if (req.headers['x-forwarded-proto'] === 'http' && host && !host.includes('localhost') && !host.includes('127.0.0.1')) {
-    return res.redirect(301, `https://${host}${req.url}`);
-  }
-
-  // 4. Eliminate duplicate paths that cause GSC duplicate/alternative page flags
-  if (req.path === "/templates/girlfriends-day" || req.path === "/templates/girlfriend-day") {
-    return res.redirect(301, "/templates/girlfriend");
-  }
-  if (req.path === "/halloween") {
-    return res.redirect(301, "/halloween-card");
-  }
-
-  // 5. Trailing slash normalization for non-root paths (e.g. /about/ -> /about)
-  if (req.path.length > 1 && req.path.endsWith('/')) {
-    const query = req.url.slice(req.path.length);
-    const safePath = req.path.slice(0, -1);
-    return res.redirect(301, safePath + query);
-  }
-
-  next();
-});
 
 // Route SEO Metadata Map
 const ROUTE_SEO: Record<string, { title: string; description: string }> = {

@@ -304,15 +304,8 @@ export default function QuickWishUnwrapExperience({ wish }: QuickWishUnwrapProps
       console.warn('Server fallback on quick return wish:', e);
     }
 
-    // Build URL with query params for seamless offline/direct rendering fallback
-    const encodedParams = new URLSearchParams({
-      s: myName,
-      to: forName,
-      t: returnType,
-      m: returnMessage
-    }).toString();
-
-    const link = `${window.location.origin}/w/${returnId}?${encodedParams}`;
+    // Build clean short URL for sharing
+    const link = `${window.location.origin}/w/${returnId}`;
     setGeneratedReturnLink(link);
     setIsGeneratingReturn(false);
 

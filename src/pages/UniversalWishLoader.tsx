@@ -43,7 +43,7 @@ export default function UniversalWishLoader() {
     if (wishId.startsWith('diwali_') || wishId.startsWith('diya_')) {
       return 'deepawali';
     }
-    if (wishId.startsWith('qw_')) {
+    if (wishId.startsWith('qw_') || wishId.startsWith('kw_')) {
       return 'quick';
     }
     const themeParam = searchParams.get('theme') || searchParams.get('dtheme');

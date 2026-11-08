@@ -298,8 +298,11 @@ export default function App() {
   }
 
   // Check if current hostname is the dedicated admin subdomain (admin.preciouswishes.com)
+  // or local/preview testing with ?subdomain=admin
   const isSubdomainAdmin = typeof window !== 'undefined' && 
-    (window.location.hostname === 'admin.preciouswishes.com' || window.location.hostname.startsWith('admin.'));
+    (window.location.hostname === 'admin.preciouswishes.com' || 
+     window.location.hostname.startsWith('admin.') || 
+     new URLSearchParams(window.location.search).get('subdomain') === 'admin');
 
   // Dedicated Standalone Admin Layout for admin.preciouswishes.com
   if (isSubdomainAdmin) {
@@ -317,6 +320,20 @@ export default function App() {
       </SiteConfigProvider>
     );
   }
+
+function AdminRouteRedirect() {
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const hostname = window.location.hostname.toLowerCase();
+      // On live production domain, redirect immediately to admin.preciouswishes.com
+      if (hostname === 'preciouswishes.com' || hostname === 'www.preciouswishes.com') {
+        window.location.replace('https://admin.preciouswishes.com');
+      }
+    }
+  }, []);
+
+  return <Admin />;
+}
 
 function PageTrackerRunner() {
   usePageTracker();
@@ -406,7 +423,8 @@ function PageTrackerRunner() {
               <Route path="/blog/:slug" element={<BlogPost />} />
               <Route path="/sitemap.xml" element={<DynamicSitemap />} />
               <Route path="/sitemap" element={<DynamicSitemap />} />
-              <Route path="/admin" element={<Admin />} />
+              <Route path="/admin" element={<AdminRouteRedirect />} />
+              <Route path="/admin/*" element={<AdminRouteRedirect />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </div>

@@ -785,6 +785,10 @@ export default function CardOpeningSimulation({
                 style={{
                   backfaceVisibility: 'hidden',
                   WebkitBackfaceVisibility: 'hidden',
+                  opacity: isOpen ? 1 : 0,
+                  visibility: isOpen ? 'visible' : 'hidden',
+                  pointerEvents: isOpen ? 'auto' : 'none',
+                  transition: 'opacity 0.35s ease, visibility 0.35s ease',
                   background: design.backgroundColor,
                   backgroundImage: design.backgroundImage 
                     ? `url('${design.backgroundImage}')` 
@@ -801,7 +805,7 @@ export default function CardOpeningSimulation({
                 {design.backgroundPattern === 'stripes-white' && <div className="pointer-events-none absolute inset-0 pattern-stripes-white opacity-40" />}
 
                 {/* Render Canvas element nodes */}
-                <div className="absolute inset-0 p-3 overflow-hidden">
+                <div className={`absolute inset-0 p-3 overflow-hidden transition-opacity duration-300 ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
                   {design.elements.map((el) => {
                     const fontClass = el.type === 'text' ? getFontFamilyClass(el.fontFamily || 'font-sans') : '';
                     return (
@@ -902,7 +906,7 @@ export default function CardOpeningSimulation({
                   transformOrigin: 'left center',
                   transform: isOpen ? 'rotateY(-145deg)' : 'rotateY(0deg)',
                   transition: 'transform 1.4s cubic-bezier(0.25, 1, 0.5, 1)',
-                  zIndex: isOpen ? 5 : 20,
+                  zIndex: isOpen ? 5 : 40,
                 }}
               >
                 {/* FRONT COVER CARD FACE */}
@@ -1211,11 +1215,13 @@ export default function CardOpeningSimulation({
               {/* Instrument Style choices */}
               <div className="space-y-1.5">
                 <label className="text-[9px] uppercase tracking-wider font-bold text-stone-500 font-mono">Chime Oscillator Tone Instrument Style</label>
-                <div className="grid grid-cols-4 gap-1.5">
+                <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
                   {[
                     { id: 'celeste', label: 'Celeste', desc: 'Music box' },
+                    { id: 'flute', label: 'Flute', desc: 'Acoustic woodwind' },
+                    { id: 'violin', label: 'Violin', desc: 'Solo bowed strings' },
                     { id: 'chime', label: 'Bells', desc: 'Symphonic bells' },
-                    { id: 'ambient', label: 'Pad', desc: 'Slow swell' },
+                    { id: 'ambient', label: 'Pad', desc: 'Warm slow swell' },
                     { id: 'arcade', label: 'Chiptune', desc: 'Retro 8-bit' }
                   ].map((inst) => (
                     <button
@@ -1931,32 +1937,46 @@ export default function CardOpeningSimulation({
 
             {stampPickerTab === 'emoji' ? (
               <>
-                {/* Emoji Grid */}
-                <div className="grid grid-cols-6 gap-2 max-h-56 overflow-y-auto p-1 scrollbar-thin">
+                {/* Handcrafted Vector Wax Seals & Emblems */}
+                <div className="grid grid-cols-4 sm:grid-cols-6 gap-2 max-h-56 overflow-y-auto p-1 scrollbar-thin">
                   {[
-                    '💝', '🎂', '🎉', '🌹', '💐', '👑', 
-                    '✨', '💖', '🎁', '🌟', '🥂', '🕊️', 
-                    '🎈', '🧸', '💍', '🎓', '🥳', '🍰',
-                    '💌', '🐶', '🐱', '🌸', '🌺', '☀️',
-                    '🌙', '🌈', '🍀', '🏆', '☕', '🦋'
-                  ].map((emo) => {
-                    const isSelected = !design.coverStampImage && (design.coverEmoji || design.elements?.[0]?.src || '💝') === emo && design.coverEmoji !== 'none';
+                    { id: 'art_wax_seal_gold', label: 'Gold Wax Seal', src: BESPOKE_ASSETS_MAP.art_wax_seal_gold },
+                    { id: 'art_crimson_wax_seal', label: 'Crimson Seal', src: BESPOKE_ASSETS_MAP.art_crimson_wax_seal },
+                    { id: 'art_royal_crown', label: 'Royal Crown', src: BESPOKE_ASSETS_MAP.art_royal_crown },
+                    { id: 'art_laurel_wreath', label: 'Laurel Wreath', src: BESPOKE_ASSETS_MAP.art_laurel_wreath },
+                    { id: 'art_peace_dove', label: 'Peace Dove', src: BESPOKE_ASSETS_MAP.art_peace_dove },
+                    { id: 'art_vintage_rose', label: 'Vintage Rose', src: BESPOKE_ASSETS_MAP.art_vintage_rose },
+                    { id: 'art_pillar_candle', label: 'Pillar Candle', src: BESPOKE_ASSETS_MAP.art_pillar_candle },
+                    { id: 'art_festive_diya', label: 'Festive Diya', src: BESPOKE_ASSETS_MAP.art_festive_diya },
+                    { id: 'art_wedding_rings', label: 'Wedding Rings', src: BESPOKE_ASSETS_MAP.art_wedding_rings },
+                    { id: 'art_champagne_flutes', label: 'Champagne Flutes', src: BESPOKE_ASSETS_MAP.art_champagne_flutes },
+                    { id: 'art_graduation_mortarboard', label: 'Graduation Cap', src: BESPOKE_ASSETS_MAP.art_graduation_mortarboard },
+                    { id: 'art_sunflower_bright', label: 'Sunflower', src: BESPOKE_ASSETS_MAP.art_sunflower_bright },
+                    { id: 'art_gold_eucalyptus', label: 'Gold Eucalyptus', src: BESPOKE_ASSETS_MAP.art_gold_eucalyptus },
+                    { id: 'art_autumn_maple', label: 'Autumn Maple', src: BESPOKE_ASSETS_MAP.art_autumn_maple },
+                    { id: 'art_golden_ribbon', label: 'Golden Ribbon', src: BESPOKE_ASSETS_MAP.art_golden_ribbon },
+                    { id: 'art_antique_quill', label: 'Antique Quill', src: BESPOKE_ASSETS_MAP.art_antique_quill },
+                    { id: 'art_golden_stars', label: 'Golden Stars', src: BESPOKE_ASSETS_MAP.art_golden_stars },
+                    { id: 'art_botanical_sprig', label: 'Botanical Sprig', src: BESPOKE_ASSETS_MAP.art_botanical_sprig }
+                  ].map((asset) => {
+                    const isSelected = design.coverStampImage === asset.src;
                     return (
                       <button
-                        key={emo}
+                        key={asset.id}
                         type="button"
                         onClick={() => {
-                          updateDesignField('coverStampImage', undefined);
-                          updateDesignField('coverEmoji', emo);
+                          updateDesignField('coverStampImage', asset.src);
+                          updateDesignField('coverEmoji', 'none');
                           setIsEmojiPickerOpen(false);
                         }}
-                        className={`h-11 w-11 flex items-center justify-center rounded-2xl text-2xl transition cursor-pointer ${
+                        className={`h-12 w-12 flex items-center justify-center rounded-2xl p-1.5 transition cursor-pointer ${
                           isSelected
                             ? 'bg-amber-100 border-2 border-amber-400 scale-105 shadow-sm'
-                            : 'hover:bg-stone-100 hover:scale-105 border border-transparent'
+                            : 'hover:bg-stone-100 hover:scale-105 border border-stone-200/80 bg-white'
                         }`}
+                        title={asset.label}
                       >
-                        <EmojiImage emoji={emo} className="h-7 w-7 pointer-events-none" />
+                        <img src={asset.src} alt={asset.label} className="h-8 w-8 object-contain pointer-events-none" />
                       </button>
                     );
                   })}

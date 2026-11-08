@@ -1383,6 +1383,10 @@ export default function Admin() {
             <div className="w-16 h-16 rounded-2xl bg-stone-900 text-amber-400 flex items-center justify-center mb-3 shadow-md">
               <ShieldCheck size={32} />
             </div>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 text-stone-700 text-[11px] font-mono font-medium mb-2 border border-stone-200">
+              <Globe size={12} className="text-amber-600" />
+              <span>admin.preciouswishes.com</span>
+            </div>
             <h1 className="text-2xl font-serif font-bold text-stone-900">Admin Portal</h1>
             <p className="text-xs text-stone-500 mt-1">
               Sign in to manage custom templates, site branding, logo, and system configurations
@@ -1478,10 +1482,14 @@ export default function Admin() {
               <ShieldCheck size={28} />
             </div>
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
                 <h1 className="text-xl font-serif font-bold text-white tracking-tight">Admin Control Center</h1>
                 <span className="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">
                   Active Session
+                </span>
+                <span className="bg-stone-800 text-amber-300 border border-stone-700 text-[11px] font-mono px-2.5 py-0.5 rounded-full flex items-center gap-1.5">
+                  <Globe size={11} className="text-amber-400" />
+                  admin.preciouswishes.com
                 </span>
               </div>
               <p className="text-xs text-stone-400 mt-0.5">
@@ -1491,6 +1499,17 @@ export default function Admin() {
           </div>
 
           <div className="flex items-center gap-2 flex-wrap">
+            <a
+              href="https://preciouswishes.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 text-xs font-semibold flex items-center gap-1.5 border border-stone-700 transition cursor-pointer"
+              title="Visit main site in new tab"
+            >
+              <ExternalLink size={13} />
+              <span>Public Site</span>
+            </a>
+
             <button
               onClick={() => refreshSiteConfig()}
               className="px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 text-xs font-semibold flex items-center gap-1.5 border border-stone-700 transition cursor-pointer"
@@ -2576,269 +2595,349 @@ export default function Admin() {
               )}
             </div>
 
-            <div className="space-y-4">
-              {/* SWITCH: INTERACTIVE CHRISTMAS WISH CARD */}
-              <div className="p-6 rounded-2xl bg-stone-50 border border-stone-200 flex flex-col md:flex-row md:items-center justify-between gap-5">
-                <div className="space-y-2 max-w-2xl">
-                  <div className="flex items-center gap-2.5 flex-wrap">
-                    <span className="text-base font-bold text-stone-900">
-                      Interactive Christmas Wish Card Feature
-                    </span>
-                    {siteConfig.features?.interactiveWishCardEnabled !== false ? (
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                        <span>Enabled & Active</span>
-                      </span>
-                    ) : (
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-rose-100 text-rose-800 border border-rose-300 flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
-                        <span>Disabled & Hidden</span>
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-xs text-stone-600 leading-relaxed">
-                    When switched <strong>ON</strong>, visitors can send interactive fixed greeting cards with personal names, open animated envelopes with snowfall and music, and view links across the Home page, Navbar, and Footer. When switched <strong>OFF</strong>, these buttons and banners are hidden from visitors.
-                  </p>
-                  <div className="flex items-center gap-4 pt-1 text-xs text-stone-500">
-                    <a
-                      href="/wish"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-amber-700 hover:text-amber-900 font-semibold inline-flex items-center gap-1 underline"
-                    >
-                      <span>Open Live /wish Page</span>
-                      <ExternalLink size={12} />
-                    </a>
-                  </div>
+            <div className="space-y-8">
+              {/* CATEGORY 1: SEASONAL & FESTIVE HOLIDAY MODULES */}
+              <div className="space-y-3">
+                <div className="flex items-center gap-2 px-1">
+                  <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
+                  <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-stone-600">
+                    Category 1 · Seasonal &amp; Festive Holiday Modules
+                  </h3>
                 </div>
 
-                <div className="shrink-0 flex items-center gap-4">
-                  <button
-                    type="button"
-                    disabled={featureToggleLoading}
-                    onClick={async () => {
-                      const current = siteConfig.features?.interactiveWishCardEnabled !== false;
-                      const next = !current;
-                      setFeatureToggleLoading(true);
-                      try {
-                        await updateFeatures({ interactiveWishCardEnabled: next });
-                        setFeatureToggleMsg(`Interactive Wish Card is now ${next ? 'TURNED ON' : 'TURNED OFF'}`);
-                        setTimeout(() => setFeatureToggleMsg(''), 4000);
-                      } finally {
-                        setFeatureToggleLoading(false);
-                      }
-                    }}
-                    className={`relative inline-flex items-center h-9 w-18 shrink-0 cursor-pointer rounded-full transition-colors duration-200 ease-in-out focus:outline-none border-2 ${
-                      siteConfig.features?.interactiveWishCardEnabled !== false
-                        ? 'bg-emerald-600 border-emerald-700'
-                        : 'bg-stone-300 border-stone-400'
-                    }`}
-                    role="switch"
-                    aria-checked={siteConfig.features?.interactiveWishCardEnabled !== false}
-                    title="Toggle Interactive Wish Card On / Off"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={`pointer-events-none inline-block h-7 w-7 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
-                        siteConfig.features?.interactiveWishCardEnabled !== false ? 'translate-x-9' : 'translate-x-1'
-                      }`}
-                    />
-                  </button>
-                  <span className="text-sm font-extrabold text-stone-900 w-12 text-left">
-                    {siteConfig.features?.interactiveWishCardEnabled !== false ? 'ON' : 'OFF'}
-                  </span>
+                <div className="grid grid-cols-1 gap-4">
+                  {/* SWITCH: INTERACTIVE CHRISTMAS WISH CARD */}
+                  <div className="p-6 rounded-2xl bg-emerald-50/60 border border-emerald-200/90 flex flex-col md:flex-row md:items-center justify-between gap-5 transition hover:shadow-xs">
+                    <div className="space-y-2 max-w-2xl">
+                      <div className="flex items-center gap-2.5 flex-wrap">
+                        <span className="text-base font-bold text-stone-900">
+                          Christmas &amp; Winter Solstice Interactive Cards
+                        </span>
+                        {siteConfig.features?.interactiveWishCardEnabled !== false ? (
+                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                            <span>Active On Public Site</span>
+                          </span>
+                        ) : (
+                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-rose-100 text-rose-800 border border-rose-300 flex items-center gap-1">
+                            <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
+                            <span>Hidden From Public</span>
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-xs text-stone-600 leading-relaxed">
+                        Controls visibility of the interactive fixed Christmas card experience (at <code>/wish</code> and <code>/christmas-card</code>). When enabled, visitors see the holiday banner on the Home page, the hero action button, and navigation links.
+                      </p>
+                      <div className="flex items-center gap-4 pt-1 text-xs text-stone-500">
+                        <a
+                          href="/wish"
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-emerald-800 hover:text-emerald-950 font-semibold inline-flex items-center gap-1 underline"
+                        >
+                          <span>Open Live /wish Page</span>
+                          <ExternalLink size={12} />
+                        </a>
+                      </div>
+                    </div>
+
+                    <div className="shrink-0 flex items-center gap-4">
+                      <button
+                        type="button"
+                        disabled={featureToggleLoading}
+                        onClick={async () => {
+                          const current = siteConfig.features?.interactiveWishCardEnabled !== false;
+                          const next = !current;
+                          setFeatureToggleLoading(true);
+                          try {
+                            await updateFeatures({ interactiveWishCardEnabled: next });
+                            setFeatureToggleMsg(`Christmas Cards are now ${next ? 'TURNED ON' : 'TURNED OFF'}`);
+                            setTimeout(() => setFeatureToggleMsg(''), 4000);
+                          } finally {
+                            setFeatureToggleLoading(false);
+                          }
+                        }}
+                        className={`relative inline-flex items-center h-9 w-18 shrink-0 cursor-pointer rounded-full transition-colors duration-200 ease-in-out focus:outline-none border-2 ${
+                          siteConfig.features?.interactiveWishCardEnabled !== false
+                            ? 'bg-emerald-600 border-emerald-700'
+                            : 'bg-stone-300 border-stone-400'
+                        }`}
+                        role="switch"
+                        aria-checked={siteConfig.features?.interactiveWishCardEnabled !== false}
+                        title="Toggle Interactive Christmas Card On / Off"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`pointer-events-none inline-block h-7 w-7 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
+                            siteConfig.features?.interactiveWishCardEnabled !== false ? 'translate-x-9' : 'translate-x-1'
+                          }`}
+                        />
+                      </button>
+                      <span className="text-sm font-extrabold text-stone-900 w-12 text-left">
+                        {siteConfig.features?.interactiveWishCardEnabled !== false ? 'ON' : 'OFF'}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* SWITCH: INTERACTIVE HALLOWEEN GREETING CARDS */}
+                  <div className="p-6 rounded-2xl bg-orange-50/70 border border-orange-200/90 flex flex-col md:flex-row md:items-center justify-between gap-5 transition hover:shadow-xs">
+                    <div className="space-y-2 max-w-2xl">
+                      <div className="flex items-center gap-2.5 flex-wrap">
+                        <span className="text-base font-bold text-stone-900">
+                          Halloween Greeting Cards &amp; Spooky Wishes
+                        </span>
+                        {siteConfig.features?.halloweenWishCardEnabled !== false ? (
+                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                            <span>Active On Public Site</span>
+                          </span>
+                        ) : (
+                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-rose-100 text-rose-800 border border-rose-300 flex items-center gap-1">
+                            <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
+                            <span>Hidden From Public</span>
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-xs text-stone-600 leading-relaxed">
+                        Controls visibility of Halloween greeting cards (at <code>/halloween-card</code>) with theme selection, floating vector animations, and minor-key soundscapes across the Home page, Navbar, and Footer.
+                      </p>
+                      <div className="flex items-center gap-4 pt-1 text-xs text-stone-500">
+                        <a
+                          href="/halloween-card"
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-orange-700 hover:text-orange-900 font-semibold inline-flex items-center gap-1 underline"
+                        >
+                          <span>Open Live /halloween-card Page</span>
+                          <ExternalLink size={12} />
+                        </a>
+                      </div>
+                    </div>
+
+                    <div className="shrink-0 flex items-center gap-4">
+                      <button
+                        type="button"
+                        disabled={featureToggleLoading}
+                        onClick={async () => {
+                          const current = siteConfig.features?.halloweenWishCardEnabled !== false;
+                          const next = !current;
+                          setFeatureToggleLoading(true);
+                          try {
+                            await updateFeatures({ halloweenWishCardEnabled: next });
+                            setFeatureToggleMsg(`Halloween Cards are now ${next ? 'TURNED ON' : 'TURNED OFF'}`);
+                            setTimeout(() => setFeatureToggleMsg(''), 4000);
+                          } finally {
+                            setFeatureToggleLoading(false);
+                          }
+                        }}
+                        className={`relative inline-flex items-center h-9 w-18 shrink-0 cursor-pointer rounded-full transition-colors duration-200 ease-in-out focus:outline-none border-2 ${
+                          siteConfig.features?.halloweenWishCardEnabled !== false
+                            ? 'bg-orange-600 border-orange-700'
+                            : 'bg-stone-300 border-stone-400'
+                        }`}
+                        role="switch"
+                        aria-checked={siteConfig.features?.halloweenWishCardEnabled !== false}
+                        title="Toggle Halloween Special Card On / Off"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`pointer-events-none inline-block h-7 w-7 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
+                            siteConfig.features?.halloweenWishCardEnabled !== false ? 'translate-x-9' : 'translate-x-1'
+                          }`}
+                        />
+                      </button>
+                      <span className="text-sm font-extrabold text-stone-900 w-12 text-left">
+                        {siteConfig.features?.halloweenWishCardEnabled !== false ? 'ON' : 'OFF'}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* SWITCH: DEEPAWALI (DIWALI) FESTIVAL GREETING CARDS */}
+                  <div className="p-6 rounded-2xl bg-amber-50/70 border border-amber-300/90 flex flex-col md:flex-row md:items-center justify-between gap-5 transition hover:shadow-xs">
+                    <div className="space-y-2 max-w-2xl">
+                      <div className="flex items-center gap-2.5 flex-wrap">
+                        <span className="text-base font-bold text-stone-900">
+                          Deepawali (Diwali) Festival Greeting Cards &amp; Diyas
+                        </span>
+                        {siteConfig.features?.deepawaliWishCardEnabled !== false ? (
+                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                            <span>Active On Public Site</span>
+                          </span>
+                        ) : (
+                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-rose-100 text-rose-800 border border-rose-300 flex items-center gap-1">
+                            <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
+                            <span>Hidden From Public</span>
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-xs text-stone-600 leading-relaxed">
+                        Controls visibility of Diwali festival cards (at <code>/deepawali-card</code>) with golden diyas, sacred rangoli mandalas, and sitar ambient chimes across the public platform.
+                      </p>
+                      <div className="flex items-center gap-4 pt-1 text-xs text-stone-500">
+                        <a
+                          href="/deepawali-card"
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-amber-800 hover:text-amber-950 font-semibold inline-flex items-center gap-1 underline"
+                        >
+                          <span>Open Live /deepawali-card Page</span>
+                          <ExternalLink size={12} />
+                        </a>
+                      </div>
+                    </div>
+
+                    <div className="shrink-0 flex items-center gap-4">
+                      <button
+                        type="button"
+                        disabled={featureToggleLoading}
+                        onClick={async () => {
+                          const current = siteConfig.features?.deepawaliWishCardEnabled !== false;
+                          const next = !current;
+                          setFeatureToggleLoading(true);
+                          try {
+                            await updateFeatures({ deepawaliWishCardEnabled: next });
+                            setFeatureToggleMsg(`Deepawali Cards are now ${next ? 'TURNED ON' : 'TURNED OFF'}`);
+                            setTimeout(() => setFeatureToggleMsg(''), 4000);
+                          } finally {
+                            setFeatureToggleLoading(false);
+                          }
+                        }}
+                        className={`relative inline-flex items-center h-9 w-18 shrink-0 cursor-pointer rounded-full transition-colors duration-200 ease-in-out focus:outline-none border-2 ${
+                          siteConfig.features?.deepawaliWishCardEnabled !== false
+                            ? 'bg-amber-600 border-amber-700'
+                            : 'bg-stone-300 border-stone-400'
+                        }`}
+                        role="switch"
+                        aria-checked={siteConfig.features?.deepawaliWishCardEnabled !== false}
+                        title="Toggle Deepawali Cards On / Off"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`pointer-events-none inline-block h-7 w-7 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
+                            siteConfig.features?.deepawaliWishCardEnabled !== false ? 'translate-x-9' : 'translate-x-1'
+                          }`}
+                        />
+                      </button>
+                      <span className="text-sm font-extrabold text-stone-900 w-12 text-left">
+                        {siteConfig.features?.deepawaliWishCardEnabled !== false ? 'ON' : 'OFF'}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* GLOBAL FESTIVAL YEAR SETTING */}
+                  <div className="p-6 rounded-2xl bg-stone-50 border border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-5 transition hover:shadow-xs">
+                    <div className="space-y-1.5 max-w-xl">
+                      <div className="flex items-center gap-2.5 flex-wrap">
+                        <span className="text-base font-bold text-stone-900">
+                          Global Festival &amp; Greeting Year Setting
+                        </span>
+                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-stone-200 text-stone-800 border border-stone-300">
+                          {siteConfig.features?.festivalYear === 'auto' || !siteConfig.features?.festivalYear
+                            ? `Auto-Fetched (${new Date().getFullYear()})`
+                            : `Fixed: ${siteConfig.features.festivalYear}`}
+                        </span>
+                      </div>
+                      <p className="text-xs text-stone-600 leading-relaxed">
+                        Controls the year displayed on seasonal festival cards, headers, metadata, and greetings (e.g. &ldquo;Christmas 2026&rdquo;, &ldquo;Diwali 2026&rdquo;).
+                      </p>
+                    </div>
+                    <div className="shrink-0 flex items-center gap-2">
+                      <label className="text-xs font-semibold text-stone-700">Festival Year:</label>
+                      <select
+                        disabled={featureToggleLoading}
+                        value={siteConfig.features?.festivalYear || 'auto'}
+                        onChange={async (e) => {
+                          const selected = e.target.value;
+                          setFeatureToggleLoading(true);
+                          try {
+                            await updateFeatures({ festivalYear: selected });
+                            setFeatureToggleMsg(`Festival year updated to: ${selected === 'auto' ? `Auto (${new Date().getFullYear()})` : selected}`);
+                            setTimeout(() => setFeatureToggleMsg(''), 4000);
+                          } finally {
+                            setFeatureToggleLoading(false);
+                          }
+                        }}
+                        className="bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs font-bold text-stone-800 shadow-sm focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer"
+                      >
+                        <option value="auto">Auto-Fetch Current Year ({new Date().getFullYear()})</option>
+                        <option value="2025">2025</option>
+                        <option value="2026">2026</option>
+                        <option value="2027">2027</option>
+                        <option value="2028">2028</option>
+                        <option value="2029">2029</option>
+                        <option value="2030">2030</option>
+                      </select>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              {/* SWITCH: INTERACTIVE HALLOWEEN GREETING CARDS */}
-              <div className="p-6 rounded-2xl bg-orange-50 border border-orange-200 flex flex-col md:flex-row md:items-center justify-between gap-5">
-                <div className="space-y-2 max-w-2xl">
-                  <div className="flex items-center gap-2.5 flex-wrap">
-                    <span className="text-base font-bold text-stone-900">
-                      Interactive Halloween Greeting Cards & Wishes
-                    </span>
-                    {siteConfig.features?.halloweenWishCardEnabled !== false ? (
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                        <span>Enabled & Active</span>
-                      </span>
-                    ) : (
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-rose-100 text-rose-800 border border-rose-300 flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
-                        <span>Disabled & Hidden</span>
-                      </span>
-                    )}
+              {/* CATEGORY 2: CORE PLATFORM EXPERIENCES */}
+              <div className="space-y-3 pt-4 border-t border-stone-150">
+                <div className="flex items-center gap-2 px-1">
+                  <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
+                  <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-stone-600">
+                    Category 2 · Core Platform &amp; Interactive Experiences
+                  </h3>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="p-5 rounded-2xl bg-white border border-stone-200 flex flex-col justify-between space-y-3">
+                    <div className="space-y-1">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm font-bold text-stone-900">Instant Quick Wish Sender</span>
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-100 text-emerald-800">Operational</span>
+                      </div>
+                      <p className="text-xs text-stone-500 leading-relaxed font-light">
+                        Send energetic birthday wishes, cheering boosts, and good-luck horn blasts in 5 seconds with automatic 3D gift box unboxing.
+                      </p>
+                    </div>
+                    <a href="/wish-generator" target="_blank" rel="noreferrer" className="text-xs font-semibold text-amber-700 hover:text-amber-900 inline-flex items-center gap-1 underline">
+                      <span>View Quick Wish Generator</span>
+                      <ExternalLink size={11} />
+                    </a>
                   </div>
-                  <p className="text-xs text-stone-600 leading-relaxed">
-                    When switched <strong>ON</strong>, visitors can send spooky Halloween cards with custom names, open floating-bat animated envelopes with minor-key gothic chimes, and find Halloween highlights on the Home page, Navbar, and Footer. When switched <strong>OFF</strong>, these links are deactivated.
-                  </p>
-                  <div className="flex items-center gap-4 pt-1 text-xs text-stone-500">
-                    <a
-                      href="/halloween-card"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-orange-700 hover:text-orange-900 font-semibold inline-flex items-center gap-1 underline"
-                    >
-                      <span>Open Live /halloween-card Page</span>
-                      <ExternalLink size={12} />
+
+                  <div className="p-5 rounded-2xl bg-white border border-stone-200 flex flex-col justify-between space-y-3">
+                    <div className="space-y-1">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm font-bold text-stone-900">Bespoke Atelier Canvas Studio</span>
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-100 text-emerald-800">Operational</span>
+                      </div>
+                      <p className="text-xs text-stone-500 leading-relaxed font-light">
+                        Full-featured creative canvas studio supporting up to 1000% zoom, fine micro-key nudging, bespoke vector stickers, wax seals, and custom soundtracks.
+                      </p>
+                    </div>
+                    <a href="/create" target="_blank" rel="noreferrer" className="text-xs font-semibold text-amber-700 hover:text-amber-900 inline-flex items-center gap-1 underline">
+                      <span>Launch Studio Canvas</span>
+                      <ExternalLink size={11} />
                     </a>
                   </div>
                 </div>
-
-                <div className="shrink-0 flex items-center gap-4">
-                  <button
-                    type="button"
-                    disabled={featureToggleLoading}
-                    onClick={async () => {
-                      const current = siteConfig.features?.halloweenWishCardEnabled !== false;
-                      const next = !current;
-                      setFeatureToggleLoading(true);
-                      try {
-                        await updateFeatures({ halloweenWishCardEnabled: next });
-                        setFeatureToggleMsg(`Halloween Greeting Cards feature is now ${next ? 'TURNED ON' : 'TURNED OFF'}`);
-                        setTimeout(() => setFeatureToggleMsg(''), 4000);
-                      } finally {
-                        setFeatureToggleLoading(false);
-                      }
-                    }}
-                    className={`relative inline-flex items-center h-9 w-18 shrink-0 cursor-pointer rounded-full transition-colors duration-200 ease-in-out focus:outline-none border-2 ${
-                      siteConfig.features?.halloweenWishCardEnabled !== false
-                        ? 'bg-orange-600 border-orange-700'
-                        : 'bg-stone-300 border-stone-400'
-                    }`}
-                    role="switch"
-                    aria-checked={siteConfig.features?.halloweenWishCardEnabled !== false}
-                    title="Toggle Halloween Special Card On / Off"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={`pointer-events-none inline-block h-7 w-7 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
-                        siteConfig.features?.halloweenWishCardEnabled !== false ? 'translate-x-9' : 'translate-x-1'
-                      }`}
-                    />
-                  </button>
-                  <span className="text-sm font-extrabold text-stone-900 w-12 text-left">
-                    {siteConfig.features?.halloweenWishCardEnabled !== false ? 'ON' : 'OFF'}
-                  </span>
-                </div>
               </div>
 
-              {/* SWITCH: DEEPAWALI (DIWALI) FESTIVAL GREETING CARDS */}
-              <div className="p-6 rounded-2xl bg-amber-50 border border-amber-300 flex flex-col md:flex-row md:items-center justify-between gap-5">
-                <div className="space-y-2 max-w-2xl">
-                  <div className="flex items-center gap-2.5 flex-wrap">
-                    <span className="text-base font-bold text-stone-900">
-                      Deepawali (Diwali) Festival Greeting Cards & Lights
-                    </span>
-                    {siteConfig.features?.deepawaliWishCardEnabled !== false ? (
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                        <span>Enabled & Active</span>
-                      </span>
-                    ) : (
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-rose-100 text-rose-800 border border-rose-300 flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
-                        <span>Disabled & Hidden</span>
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-xs text-stone-600 leading-relaxed">
-                    When switched <strong>ON</strong>, visitors can send Shubh Deepawali & Diwali wishes with flickering terracotta diyas, sacred lotus rangoli mandalas, sparkler fireworks animations, and ambient sitar chimes across the Home page, Navbar, and Footer. When switched <strong>OFF</strong>, these buttons and navigation links are completely hidden.
-                  </p>
-                  <div className="flex items-center gap-4 pt-1 text-xs text-stone-500">
-                    <a
-                      href="/deepawali-card"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-amber-700 hover:text-amber-900 font-semibold inline-flex items-center gap-1 underline"
-                    >
-                      <span>Open Live /deepawali-card Page</span>
-                      <ExternalLink size={12} />
-                    </a>
-                  </div>
+              {/* CATEGORY 3: AUDIO SYNTHESIS & ACOUSTICS */}
+              <div className="space-y-3 pt-4 border-t border-stone-150">
+                <div className="flex items-center gap-2 px-1">
+                  <span className="w-2.5 h-2.5 rounded-full bg-blue-500" />
+                  <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-stone-600">
+                    Category 3 · Procedural Audio Synthesis &amp; Multi-Instrument Engine
+                  </h3>
                 </div>
 
-                <div className="shrink-0 flex items-center gap-4">
-                  <button
-                    type="button"
-                    disabled={featureToggleLoading}
-                    onClick={async () => {
-                      const current = siteConfig.features?.deepawaliWishCardEnabled !== false;
-                      const next = !current;
-                      setFeatureToggleLoading(true);
-                      try {
-                        await updateFeatures({ deepawaliWishCardEnabled: next });
-                        setFeatureToggleMsg(`Deepawali Greeting Cards feature is now ${next ? 'TURNED ON' : 'TURNED OFF'}`);
-                        setTimeout(() => setFeatureToggleMsg(''), 4000);
-                      } finally {
-                        setFeatureToggleLoading(false);
-                      }
-                    }}
-                    className={`relative inline-flex items-center h-9 w-18 shrink-0 cursor-pointer rounded-full transition-colors duration-200 ease-in-out focus:outline-none border-2 ${
-                      siteConfig.features?.deepawaliWishCardEnabled !== false
-                        ? 'bg-amber-600 border-amber-700'
-                        : 'bg-stone-300 border-stone-400'
-                    }`}
-                    role="switch"
-                    aria-checked={siteConfig.features?.deepawaliWishCardEnabled !== false}
-                    title="Toggle Deepawali Festival Greeting Cards On / Off"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={`pointer-events-none inline-block h-7 w-7 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
-                        siteConfig.features?.deepawaliWishCardEnabled !== false ? 'translate-x-9' : 'translate-x-1'
-                      }`}
-                    />
-                  </button>
-                  <span className="text-sm font-extrabold text-stone-900 w-12 text-left">
-                    {siteConfig.features?.deepawaliWishCardEnabled !== false ? 'ON' : 'OFF'}
+                <div className="p-5 rounded-2xl bg-blue-50/50 border border-blue-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="space-y-1 max-w-xl">
+                    <span className="text-sm font-bold text-stone-900 block">
+                      Multi-Instrument Acoustic Synthesizer (Violin, Flute, Celeste, Chimes)
+                    </span>
+                    <p className="text-xs text-stone-600 leading-relaxed">
+                      Real-time browser procedural Web Audio synthesis modeled with natural acoustic formant resonances, delayed vocal vibrato LFOs, and rich harmonic counterpoint.
+                    </p>
+                  </div>
+                  <span className="px-3 py-1 rounded-xl bg-blue-100 text-blue-900 text-xs font-bold font-mono shrink-0">
+                    Active (6 Instruments)
                   </span>
-                </div>
-              </div>
-
-              {/* GLOBAL FESTIVAL YEAR SETTING */}
-              <div className="p-6 rounded-2xl bg-amber-50/70 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-                <div className="space-y-1.5 max-w-xl">
-                  <div className="flex items-center gap-2.5 flex-wrap">
-                    <span className="text-base font-bold text-stone-900">
-                      Global Festival & Greetings Year
-                    </span>
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-amber-200/80 text-amber-900 border border-amber-300">
-                      {siteConfig.features?.festivalYear === 'auto' || !siteConfig.features?.festivalYear
-                        ? `Auto-Fetched (${new Date().getFullYear()})`
-                        : `Fixed: ${siteConfig.features.festivalYear}`}
-                    </span>
-                  </div>
-                  <p className="text-xs text-stone-600 leading-relaxed">
-                    Controls the year displayed on seasonal festival cards, headers, metadata, and greetings (e.g. "Diwali 2026", "Christmas 2026", "New Year 2027"). Choose Auto to automatically fetch the current calendar year, or lock to a specific year.
-                  </p>
-                </div>
-                <div className="shrink-0 flex items-center gap-2">
-                  <label className="text-xs font-semibold text-stone-700">Festival Year:</label>
-                  <select
-                    disabled={featureToggleLoading}
-                    value={siteConfig.features?.festivalYear || 'auto'}
-                    onChange={async (e) => {
-                      const selected = e.target.value;
-                      setFeatureToggleLoading(true);
-                      try {
-                        await updateFeatures({ festivalYear: selected });
-                        setFeatureToggleMsg(`Festival year updated to: ${selected === 'auto' ? `Auto (${new Date().getFullYear()})` : selected}`);
-                        setTimeout(() => setFeatureToggleMsg(''), 4000);
-                      } finally {
-                        setFeatureToggleLoading(false);
-                      }
-                    }}
-                    className="bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs font-bold text-stone-800 shadow-sm focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer"
-                  >
-                    <option value="auto">Auto-Fetch Current Year ({new Date().getFullYear()})</option>
-                    <option value="2025">2025</option>
-                    <option value="2026">2026</option>
-                    <option value="2027">2027</option>
-                    <option value="2028">2028</option>
-                    <option value="2029">2029</option>
-                    <option value="2030">2030</option>
-                  </select>
                 </div>
               </div>
             </div>

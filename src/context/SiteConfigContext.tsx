@@ -177,48 +177,58 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       }
     }
 
+    // Immediately set cached configuration to eliminate rendering delays
+    setSiteConfig((prev) => ({
+      branding: { ...DEFAULT_BRANDING, ...localBranding },
+      features: { ...DEFAULT_FEATURES, ...localFeatures },
+      templates: localTemplates.length > 0 ? localTemplates : prev.templates,
+      elements: localElements.length > 0 ? localElements : prev.elements,
+      stats: prev.stats
+    }));
+
     let fsBranding: any = null;
     let fsFeatures: any = null;
     let firestoreTemplates: any[] = [];
     let firestoreElements: any[] = [];
     let fsFetched = false;
-
-    try {
-      const docRef = doc(db, 'site_config', 'main');
-      const docSnap = await getDoc(docRef);
-      if (docSnap.exists()) {
-        const data = docSnap.data();
-        fsBranding = data.branding || null;
-        fsFeatures = data.features || null;
-      }
-
-      const templatesSnap = await getDocs(collection(db, 'templates'));
-      templatesSnap.forEach((d) => firestoreTemplates.push(d.data()));
-
-      const elementsSnap = await getDocs(collection(db, 'elements'));
-      elementsSnap.forEach((d) => firestoreElements.push(d.data()));
-
-      fsFetched = true;
-    } catch (fbErr) {
-      console.warn('Firebase Firestore fetch warning:', fbErr);
-    }
-
     let apiBranding: any = null;
     let apiFeatures: any = null;
     let apiTemplates: any[] = [];
     let apiElements: any[] = [];
 
-    try {
-      const res = await fetch('/api/site-config');
-      if (res.ok) {
-        const data = await res.json();
+    // Parallel fetch from Firestore AND Server API simultaneously with no-cache headers
+    const [fsRes, tplRes, elRes, apiRes] = await Promise.allSettled([
+      getDoc(doc(db, 'site_config', 'main')),
+      getDocs(collection(db, 'templates')),
+      getDocs(collection(db, 'elements')),
+      fetch('/api/site-config', { cache: 'no-store', headers: { 'Pragma': 'no-cache', 'Cache-Control': 'no-cache' } })
+    ]);
+
+    if (fsRes.status === 'fulfilled' && fsRes.value.exists()) {
+      const data = fsRes.value.data();
+      fsBranding = data.branding || null;
+      fsFeatures = data.features || null;
+      fsFetched = true;
+    }
+
+    if (tplRes.status === 'fulfilled') {
+      tplRes.value.forEach((d) => firestoreTemplates.push(d.data()));
+    }
+
+    if (elRes.status === 'fulfilled') {
+      elRes.value.forEach((d) => firestoreElements.push(d.data()));
+    }
+
+    if (apiRes.status === 'fulfilled' && apiRes.value.ok) {
+      try {
+        const data = await apiRes.value.json();
         if (data.branding) apiBranding = data.branding;
         if (data.features) apiFeatures = data.features;
         if (Array.isArray(data.templates)) apiTemplates = data.templates;
         if (Array.isArray(data.elements)) apiElements = data.elements;
+      } catch (err) {
+        console.warn('API JSON parse error:', err);
       }
-    } catch (err) {
-      console.warn('API site config fetch skipped/failed:', err);
     }
 
     let finalTemplates: any[] = [];
@@ -364,10 +374,52 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       }
     }, (err) => console.warn('Realtime elements listener error:', err));
 
+    // Cross-tab synchronization via BroadcastChannel
+    let broadcastChannel: BroadcastChannel | null = null;
+    if (typeof window !== 'undefined' && 'BroadcastChannel' in window) {
+      try {
+        broadcastChannel = new BroadcastChannel('preciouswishes_config_sync');
+        broadcastChannel.onmessage = (event) => {
+          if (event.data?.type === 'FEATURES_UPDATED' && event.data.features) {
+            setSiteConfig((prev) => {
+              const updated = { ...prev, features: { ...prev.features, ...event.data.features } };
+              localStorage.setItem('preciouswishes_site_config', JSON.stringify(updated));
+              return updated;
+            });
+          }
+        };
+      } catch (bcErr) {
+        console.warn('BroadcastChannel error:', bcErr);
+      }
+    }
+
+    // Storage event listener for cross-window synchronization
+    const handleStorageChange = (e: StorageEvent) => {
+      if (e.key === 'preciouswishes_site_config' && e.newValue) {
+        try {
+          const parsed = JSON.parse(e.newValue);
+          if (parsed && parsed.features) {
+            setSiteConfig((prev) => ({
+              ...prev,
+              features: { ...prev.features, ...parsed.features },
+              branding: parsed.branding || prev.branding,
+              templates: parsed.templates || prev.templates,
+              elements: parsed.elements || prev.elements
+            }));
+          }
+        } catch (err) {
+          console.warn('Storage sync parse error:', err);
+        }
+      }
+    };
+    window.addEventListener('storage', handleStorageChange);
+
     return () => {
       unsubBranding();
       unsubTemplates();
       unsubElements();
+      if (broadcastChannel) broadcastChannel.close();
+      window.removeEventListener('storage', handleStorageChange);
     };
   }, []);
 
@@ -385,27 +437,35 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         return next;
       });
 
-      // 2. Persist to Firestore
-      try {
-        await setDoc(doc(db, 'site_config', 'main'), { features: updatedFeatures }, { merge: true });
-      } catch (fbErr) {
-        console.warn('Firestore feature toggle save warning:', fbErr);
+      // 2. Broadcast immediately to all other tabs and windows
+      if (typeof window !== 'undefined') {
+        try {
+          if ('BroadcastChannel' in window) {
+            const bc = new BroadcastChannel('preciouswishes_config_sync');
+            bc.postMessage({ type: 'FEATURES_UPDATED', features: updatedFeatures });
+            bc.close();
+          }
+        } catch (e) {
+          console.warn('Broadcast error:', e);
+        }
+        window.dispatchEvent(new CustomEvent('preciouswishes_config_updated', { detail: updatedFeatures }));
       }
 
-      // 3. Persist to server API
-      try {
-        const token = localStorage.getItem('preciouswishes_admin_token') || '';
-        await fetch('/api/admin/features', {
-          method: 'PUT',
-          headers: {
-            'Content-Type': 'application/json',
-            ...(token ? { Authorization: `Bearer ${token}` } : {})
-          },
-          body: JSON.stringify({ features: updatedFeatures })
-        });
-      } catch (apiErr) {
-        console.warn('API feature toggle save warning:', apiErr);
-      }
+      // 3. Persist to Firestore and Server API in parallel
+      await Promise.allSettled([
+        setDoc(doc(db, 'site_config', 'main'), { features: updatedFeatures }, { merge: true }),
+        (async () => {
+          const token = localStorage.getItem('preciouswishes_admin_token') || '';
+          await fetch('/api/admin/features', {
+            method: 'PUT',
+            headers: {
+              'Content-Type': 'application/json',
+              ...(token ? { Authorization: `Bearer ${token}` } : {})
+            },
+            body: JSON.stringify({ features: updatedFeatures })
+          });
+        })()
+      ]);
 
       return true;
     } catch (err) {

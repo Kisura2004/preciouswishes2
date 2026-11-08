@@ -13,10 +13,70 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "the-evolution-of-keepsakes-from-paper-to-digital-ecards",
+    title: "The Evolution of Keepsakes: Why We Fell in Love with Digital Greeting Cards All Over Again",
+    description: "From Victorian penny postage and embossed parchment to 3D folding physics and procedural acoustics: exploring how human sentiment outlived paper and why digital greeting cards found their soul again.",
+    author: "Kisura N. Wijeweera",
+    date: "October 18, 2026",
+    readTime: "7 min read",
+    category: "Culture & History",
+    content: `
+      <p class="lead">There is a peculiar wooden box in my family's attic, its brass hinges stiff with age. Inside rests a bundle of envelopes tied with frayed twine: telegrams from the 1960s, hand-tinted postcards from the south coast, and folded Christmas greetings with the signatures of grandparents who passed before I was born. For over a century, paper was our only time capsule. But over the last two decades, something profound happened to the way human beings preserve affection across distances.</p>
+
+      <h2>1. The Victorian Spark: When Sentiment Found a Postal System</h2>
+      <p>Before the 1840s, sending a greeting was a luxury reserved for the aristocracy. Letters were priced by the sheet and paid for by the recipient upon arrival—meaning receiving an unexpected card was often an unwanted financial burden. That changed in 1840 when Sir Rowland Hill introduced the Uniform Penny Post in the United Kingdom, democratizing personal correspondence overnight.</p>
+      <p>Three years later, in 1843, Sir Henry Cole found himself overwhelmed by the sheer volume of holiday letters he owed to friends and colleagues. In a stroke of practical genius, he commissioned artist John Callcott Horsley to illustrate a three-panel card depicting a family gathered around a festive dinner table, framed by acts of charity, and printed a thousand copies with the words: <em>"A Merry Christmas and a Happy New Year to You."</em></p>
+      <p>Critics at the time scoffed, decrying the printed card as an impersonal shortcut. Yet the public embraced it with wild enthusiasm. People didn't view it as laziness; they saw it as a miniature gallery piece—a tangible token of goodwill you could prop up on a mantelpiece.</p>
+
+      <h2>2. The 1990s Stumble: Why Early E-Cards Lost Their Charm</h2>
+      <p>When the personal computer entered living rooms in the late 1990s, the greeting card industry raced online. Most of us who remember the early web recall those first electronic cards: flickering banner ads, garish looping MIDI files that startled the entire office, and flashing clip-art dogs dancing across low-resolution screens.</p>
+      <p>While the novelty was intoxicating for a few years, early e-cards suffered from three fatal flaws:</p>
+      <ul>
+        <li><strong>Commercial Clutter:</strong> The card itself occupied a tiny fraction of the screen, smothered by pop-up promotions and newsletter opt-ins.</li>
+        <li><strong>Lack of Tactile Anticipation:</strong> Clicking a hyperlink that immediately displayed a flat animation removed the ritual of touching, untying, or opening an envelope.</li>
+        <li><strong>Transience:</strong> A link sent via an unfamiliar email gateway felt like spam rather than a deliberate keepsake from a loved one.</li>
+      </ul>
+      <p>By the mid-2000s, people retreated back to physical stationery for significant life milestones, using digital channels merely for quick text messages and emoji reactions.</p>
+
+      <h2>3. The Geography of Modern Affection</h2>
+      <p>Why, then, are digital greeting cards experiencing such an extraordinary renaissance today? The answer lies in how our lives have dispersed across the globe.</p>
+      <p>In 1950, most people lived within a morning's train ride of their childhood friends and extended family. Today, a single friendship circle might span Tokyo, Colombo, London, Melbourne, and San Francisco. Sending physical paper across three continents requires customs declarations, unpredictable postal transit times, and carbon emissions. A birthday card posted on Monday might arrive three weeks after the celebration—or get lost in international sorting hubs altogether.</p>
+      <p>Yet a cold SMS message or a two-second social media story reply feels painfully hollow for someone who walked with you through formative years. We needed a medium that possessed the immediacy of the internet, but carried the emotional reverence of physical stationery.</p>
+
+      <h2>4. The Renaissance of Digital Craft: Physics, Typography, and Sound</h2>
+      <p>The turning point arrived when frontend engineers and designers stopped treating digital cards as web pages and began treating them as interactive sculptures.</p>
+      <p>When you receive a modern card on PreciousWishes, several subtle psychological triggers occur simultaneously:</p>
+      <ul>
+        <li><strong>The Unboxing Ritual:</strong> The envelope doesn't simply disappear; its flap glides open in responsive 3D perspective, casting soft shadows across a virtual desk. This creates a moment of breath and curiosity—the digital equivalent of slipping a finger beneath a wax seal.</li>
+        <li><strong>Procedural Acoustic Warmth:</strong> Instead of abrasive pre-recorded audio files, browser-native synthesizers generate live acoustic tones—the gentle resonance of a music box, the breathy warmth of a wooden concert flute, or the expressive vibrato of a solo violin. It sets an emotional frequency without screaming for attention.</li>
+        <li><strong>Typographic Intimacy:</strong> Free from advertising banners and promotional noise, the card presents curated typefaces—warm editorial serifs and flowing calligraphy that honor the weight of the written word.</li>
+      </ul>
+
+      <h2>5. The Sentiment Outlives the Medium</h2>
+      <p>Paper was never magic because of the wood pulp; paper was magic because someone held it in their hands, thought of you, and took time out of their mortal day to make you feel seen. A digital card built with care, personalized with memories, and delivered instantly across thousands of miles fulfills the exact same sacred purpose.</p>
+      <p>Whether written on parchment in 1843 or rendered through WebGL shaders in 2026, the heart of a wish remains unchanged: to say to another human being, <em>I remember you, I celebrate you, and you matter to me.</em></p>
+    `,
+    faqs: [
+      {
+        question: "Who invented the first commercial greeting card?",
+        answer: "Sir Henry Cole commissioned the world's first commercial Christmas card in London in 1843, illustrated by John Callcott Horsley."
+      },
+      {
+        question: "Why are modern 3D e-cards more emotionally impactful than text messages?",
+        answer: "Modern e-cards introduce the ritual of opening an envelope, tactile 3D physics, ambient acoustic music, and focused typography, transforming a message into an immersive keepsake."
+      },
+      {
+        question: "Are digital e-cards truly environmentally friendly?",
+        answer: "Yes. By eliminating timber harvesting, chemical bleaching, foil stamping, and long-haul postal transit, digital greeting cards generate virtually zero physical waste and carbon footprint."
+      }
+    ],
+    relatedSlugs: ["the-art-of-modern-digital-greeting-cards", "how-to-write-touching-birthday-wishes"]
+  },
+  {
     slug: "how-to-write-touching-birthday-wishes",
     title: "How to Write a Heartfelt Birthday Wish: The Complete Etiquette Guide",
     description: "Struggling to find the right words? Read our expert guide on writing meaningful birthday messages that bring tears of joy to friends, family, and loved ones.",
-    author: "Elena Vasquez, Creative Director",
+    author: "Kisura N. Wijeweera",
     date: "July 15, 2026",
     readTime: "5 min read",
     category: "Birthday",
@@ -64,7 +124,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "the-art-of-modern-digital-greeting-cards",
     title: "The Art of Modern Digital Greeting Cards: Why Physics & Music Matter",
     description: "Explore the design philosophy behind high-conversion electronic cards. Learn how 3D folding physics, ambient soundtracks, and elegant typography elevate online wishes.",
-    author: "Liam Vance, UX Architect",
+    author: "Kisura N. Wijeweera",
     date: "June 28, 2026",
     readTime: "4 min read",
     category: "Design",
@@ -96,7 +156,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "choosing-ambient-soundscapes-for-greetings",
     title: "Choosing Ambient Soundscapes for Greetings: Matching Music to Mood",
     description: "Learn how different synthesized instruments and melodies impact how your digital card is received. Match the perfect soundtrack to birthday, wedding, or sympathy cards.",
-    author: "Sarah Jenkins, Audio Engineer",
+    author: "Kisura N. Wijeweera",
     date: "May 12, 2026",
     readTime: "6 min read",
     category: "Audio",
@@ -132,7 +192,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "national-girlfriends-day-card-writing-guide",
     title: "National Girlfriend's Day Cards & Wishes: Complete Aesthetic & Writing Guide",
     description: "Celebrate August 1st National Girlfriend's Day with Canva-inspired aesthetic card layouts, Studio Ghibli sunset watercolor art, Y2K retro pop, and heartfelt romantic messages.",
-    author: "Maya Lin, Lead Card Designer",
+    author: "Kisura N. Wijeweera",
     date: "August 1, 2026",
     readTime: "7 min read",
     category: "Girlfriend's Day",
@@ -179,7 +239,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "digital-wedding-wishes-anniversary-etiquette",
     title: "Digital Wedding Wishes & Anniversary Etiquette: Messages That Last a Lifetime",
     description: "Discover the art of crafting unforgettable wedding congratulations and romantic anniversary messages. Learn tone etiquette, formatting, and digital card design principles.",
-    author: "Julian Thorne, Relationship & Etiquette Editor",
+    author: "Kisura N. Wijeweera",
     date: "July 20, 2026",
     readTime: "6 min read",
     category: "Weddings & Anniversaries",
@@ -216,7 +276,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "comforting-get-well-soon-wishes-sympathy-guide",
     title: "Comforting Get Well Soon Wishes & Sympathy Card Message Guidelines",
     description: "Learn how to express genuine empathy, quiet strength, and comforting encouragement during difficult times. Etiquette tips for get well soon, sympathy, and thinking of you cards.",
-    author: "Dr. Aris Thorne, Wellness Consultant",
+    author: "Kisura N. Wijeweera",
     date: "July 02, 2026",
     readTime: "5 min read",
     category: "Get Well & Sympathy",
@@ -251,7 +311,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "halloween-wishes-greetings-messages-guide",
     title: "100+ Best Halloween Wishes, Spooky Greetings & Rhymes for 2026: What to Write in a Halloween Card",
     description: "Looking for the ultimate Halloween greetings? Discover over 100 spooky, funny, cute, and witchy Halloween wishes, rhymes, puns, and etiquette tips for digital e-cards.",
-    author: "Rowan Blackwood, Seasonal Folklore Editor",
+    author: "Kisura N. Wijeweera",
     date: "October 10, 2026",
     readTime: "8 min read",
     category: "Halloween",
@@ -329,7 +389,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "complete-guide-to-free-greeting-card-generator",
     title: "How to Use a Free Greeting Card Generator Online: The Complete 2026 Tutorial",
     description: "Learn how to create, customize, and share elegant digital e-cards in under 60 seconds with 3D folding envelopes, procedural music, and zero registration.",
-    author: "Liam Vance, UX Architect",
+    author: "Kisura N. Wijeweera",
     date: "October 18, 2026",
     readTime: "7 min read",
     category: "Tutorials",
@@ -373,7 +433,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "100-best-birthday-wishes-messages-guide",
     title: "100+ Best Birthday Wishes & Messages for Every Relationship: Complete Etiquette & Quotes",
     description: "Looking for the perfect words? Discover over 100 birthday wishes categorized for best friends, romantic partners, family, milestone birthdays, and professional colleagues.",
-    author: "Elena Vasquez, Creative Director",
+    author: "Kisura N. Wijeweera",
     date: "October 15, 2026",
     readTime: "9 min read",
     category: "Birthday",
@@ -417,7 +477,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "congratulations-card-wishes-etiquette",
     title: "50+ Congratulations Card Wishes for Promotions, Graduations & Milestones",
     description: "Master the etiquette of writing celebratory congratulations messages for career promotions, college graduations, new homes, and personal achievements.",
-    author: "Julian Thorne, Etiquette Editor",
+    author: "Kisura N. Wijeweera",
     date: "October 12, 2026",
     readTime: "6 min read",
     category: "Congratulations",
@@ -456,7 +516,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "digital-ecards-vs-traditional-paper-cards",
     title: "Digital E-Cards vs. Traditional Paper Cards: Cost, Carbon Footprint & Practical Guide",
     description: "An environmental, economic, and practical comparison between digital 3D e-cards and physical store-bought paper greeting cards.",
-    author: "Liam Vance, UX Architect",
+    author: "Kisura N. Wijeweera",
     date: "October 05, 2026",
     readTime: "7 min read",
     category: "Environment & Culture",
@@ -490,7 +550,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "how-to-send-digital-greeting-card-instantly",
     title: "How to Create and Send a Custom Digital Greeting Card in 30 Seconds: Complete Step-by-Step Guide",
     description: "Learn how to build, personalize, and send interactive digital wish cards directly over WhatsApp, SMS, or iMessage in under 30 seconds with no app install required.",
-    author: "Elena Vasquez, Creative Director",
+    author: "Kisura N. Wijeweera",
     date: "October 28, 2026",
     readTime: "5 min read",
     category: "Guides & Tutorials",
@@ -527,7 +587,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "autumn-thanksgiving-wishes-gratitude-guide",
     title: "Autumn & Thanksgiving Gratitude Wishes: 45 Heartfelt Messages for Loved Ones Near & Far",
     description: "Express deep appreciation and seasonal warmth with our curated collection of Thanksgiving messages, autumn quotes, and family gratitude wishes.",
-    author: "Julian Thorne, Relationship & Etiquette Editor",
+    author: "Kisura N. Wijeweera",
     date: "October 29, 2026",
     readTime: "6 min read",
     category: "Thanksgiving & Autumn",
@@ -569,7 +629,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "festival-wishes-around-the-world-traditions-and-etiquette",
     title: "Festival Wishes Around the World: How Cultural Traditions Shape Heartfelt Holiday Greetings",
     description: "Explore the rich traditions, symbolism, and etiquette of festival greetings across global celebrations—from Deepawali and Christmas to Lunar New Year and Thanksgiving.",
-    author: "Elena Vasquez & Julian Thorne, Cultural Editorial Board",
+    author: "Kisura N. Wijeweera",
     date: "October 31, 2026",
     readTime: "7 min read",
     category: "Festivals & Traditions",
@@ -617,7 +677,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "deepawali-diwali-wishes-guide-lights-prosperity-joy",
     title: "The Ultimate Deepawali (Diwali) Wishes Guide: 50+ Auspicious Messages of Light, Prosperity & Joy",
     description: "Find the perfect Deepawali greeting message for family, elders, friends, and colleagues. Includes traditional Sanskrit blessings, modern Diwali quotes, and WhatsApp greetings.",
-    author: "Priya Sharma, Cultural Heritage Contributor",
+    author: "Kisura N. Wijeweera",
     date: "October 30, 2026",
     readTime: "8 min read",
     category: "Deepawali & Festivals",
@@ -666,7 +726,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "the-clay-diya-on-the-threshold-diwali-memories-across-distance",
     title: "The Clay Diya on the Threshold: Memory, Distance, and the Quiet Geometry of Light",
     description: "A narrative reflection on the fragrance of crushed cardamom, the dusk hour before fireworks, and why setting a single flame at the door still connects us across oceans and time.",
-    author: "Ananya Roy, Literary Contributor",
+    author: "Kisura N. Wijeweera",
     date: "November 2, 2026",
     readTime: "7 min read",
     category: "Stories & Reflections",

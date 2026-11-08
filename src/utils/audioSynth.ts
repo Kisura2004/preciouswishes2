@@ -1,7 +1,7 @@
 // Web Audio API Procedural Music Synthesizer
 // Elegant note compositions, custom instrument oscillators, and stable scheduling.
 
-export type SynthInstrument = 'celeste' | 'chime' | 'ambient' | 'arcade';
+export type SynthInstrument = 'celeste' | 'chime' | 'ambient' | 'arcade' | 'flute' | 'violin';
 
 export interface SynthNote {
   note: string;
@@ -694,6 +694,122 @@ export class MelodicSynthesizer {
 
         osc.start(startTime);
         osc.stop(startTime + duration * 0.8);
+        break;
+      }
+
+      case 'flute': {
+        // Acoustic Concert Flute (Air column resonance, gentle breath harmonic & delayed lyrical vibrato)
+        const primaryOsc = this.ctx.createOscillator();
+        const overtoneOsc = this.ctx.createOscillator();
+        const fluteGain = this.ctx.createGain();
+        const overtoneGain = this.ctx.createGain();
+        const bodyFilter = this.ctx.createBiquadFilter();
+
+        // 1. Pure wooden tube fundamental
+        primaryOsc.type = 'sine';
+        primaryOsc.frequency.setValueAtTime(freq, startTime);
+
+        // 2. Second harmonic (gentle octave octave air embouchure)
+        overtoneOsc.type = 'triangle';
+        overtoneOsc.frequency.setValueAtTime(freq * 2, startTime);
+
+        // 3. Natural human flute vibrato LFO (5.2 Hz) ramping in after attack
+        const vibratoLfo = this.ctx.createOscillator();
+        const vibratoGain = this.ctx.createGain();
+        vibratoLfo.type = 'sine';
+        vibratoLfo.frequency.setValueAtTime(5.2, startTime);
+        vibratoGain.gain.setValueAtTime(0, startTime);
+        vibratoGain.gain.linearRampToValueAtTime(0, startTime + 0.12); // Subtle initial stillness
+        vibratoGain.gain.linearRampToValueAtTime(freq * 0.016, startTime + Math.min(duration, 0.45)); // Warm 1.6% vibrato depth
+
+        vibratoLfo.connect(vibratoGain);
+        vibratoGain.connect(primaryOsc.frequency);
+        vibratoLfo.start(startTime);
+        vibratoLfo.stop(startTime + duration * 1.5);
+
+        // 4. Acoustic body formant filter
+        bodyFilter.type = 'bandpass';
+        bodyFilter.frequency.setValueAtTime(Math.min(3000, Math.max(600, freq * 1.5)), startTime);
+        bodyFilter.Q.setValueAtTime(1.8, startTime);
+
+        // 5. Breathy embouchure attack & singing decay
+        fluteGain.gain.setValueAtTime(0, startTime);
+        fluteGain.gain.linearRampToValueAtTime(0.48, startTime + 0.06); // Breath attack
+        fluteGain.gain.setValueAtTime(0.44, startTime + duration * 0.7);
+        fluteGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 1.3);
+
+        overtoneGain.gain.setValueAtTime(0, startTime);
+        overtoneGain.gain.linearRampToValueAtTime(0.12, startTime + 0.08);
+        overtoneGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 1.0);
+
+        primaryOsc.connect(fluteGain);
+        overtoneOsc.connect(overtoneGain);
+        overtoneGain.connect(fluteGain);
+
+        fluteGain.connect(bodyFilter);
+        bodyFilter.connect(targetBus);
+
+        primaryOsc.start(startTime);
+        overtoneOsc.start(startTime);
+        primaryOsc.stop(startTime + duration * 1.4);
+        overtoneOsc.stop(startTime + duration * 1.4);
+        break;
+      }
+
+      case 'violin': {
+        // Acoustic Concert Violin (Bowed string sawtooth + dual spruce body formant resonance + expressive vibrato)
+        const bowSawOsc = this.ctx.createOscillator();
+        const bowSubOsc = this.ctx.createOscillator();
+        const violinGain = this.ctx.createGain();
+        const spruceResonance = this.ctx.createBiquadFilter();
+        const highRollOff = this.ctx.createBiquadFilter();
+
+        bowSawOsc.type = 'sawtooth';
+        bowSawOsc.frequency.setValueAtTime(freq, startTime);
+
+        bowSubOsc.type = 'triangle';
+        bowSubOsc.frequency.setValueAtTime(freq, startTime);
+
+        // Expressive finger vibrato LFO (5.6 Hz) ramping smoothly
+        const vibratoLfo = this.ctx.createOscillator();
+        const vibratoGain = this.ctx.createGain();
+        vibratoLfo.type = 'sine';
+        vibratoLfo.frequency.setValueAtTime(5.6, startTime);
+        vibratoGain.gain.setValueAtTime(0, startTime);
+        vibratoGain.gain.linearRampToValueAtTime(0, startTime + 0.08);
+        vibratoGain.gain.linearRampToValueAtTime(freq * 0.019, startTime + Math.min(duration, 0.4)); // Warm sweet vibrato
+
+        vibratoLfo.connect(vibratoGain);
+        vibratoGain.connect(bowSawOsc.frequency);
+        vibratoLfo.start(startTime);
+        vibratoLfo.stop(startTime + duration * 1.6);
+
+        // Acoustic spruce body resonance peak (around 1900 Hz)
+        spruceResonance.type = 'peaking';
+        spruceResonance.frequency.setValueAtTime(1900, startTime);
+        spruceResonance.gain.setValueAtTime(7.0, startTime);
+        spruceResonance.Q.setValueAtTime(2.2, startTime);
+
+        // Warm high-frequency acoustic body roll-off
+        highRollOff.type = 'lowpass';
+        highRollOff.frequency.setValueAtTime(3600, startTime);
+
+        // Bow stroke envelope: tactile ramp up (simulating horsehair friction), sustain, and natural string ring-out
+        violinGain.gain.setValueAtTime(0, startTime);
+        violinGain.gain.linearRampToValueAtTime(0.42, startTime + 0.07); // Gentle bow stroke
+        violinGain.gain.setValueAtTime(0.38, startTime + duration * 0.75);
+        violinGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 1.5);
+
+        bowSawOsc.connect(spruceResonance);
+        bowSubOsc.connect(spruceResonance);
+        spruceResonance.connect(highRollOff);
+        highRollOff.connect(violinGain);
+        violinGain.connect(targetBus);
+
+        bowSawOsc.start(startTime);
+        bowSubOsc.start(startTime);
+        bowSawOsc.stop(startTime + duration * 1.6);
+        bowSubOsc.stop(startTime + duration * 1.6);
         break;
       }
     }

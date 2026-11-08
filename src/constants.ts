@@ -670,6 +670,81 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
   // PHYSICAL ATELIER & SEASONAL MASTERPIECES
   // ==========================================
   {
+    id: 'thanksgiving_harvest_hearth',
+    title: 'Harvest Hearth & Autumn Gratitude',
+    occasion: 'thankyou',
+    tag: 'Thanksgiving Keepsake',
+    keywords: ['thanksgiving', 'gratitude', 'autumn', 'harvest', 'family blessing', 'november', 'thank you', 'hearth'],
+    description: 'Rustic spiced cider textured stationery with autumn maple leaf, glowing candle, and heartfelt Thanksgiving family gratitude blessing',
+    design: {
+      occasion: 'thankyou',
+      backgroundColor: '#2b1408',
+      backgroundImage: 'https://images.unsplash.com/photo-1508873696983-2df5703bc20d?auto=format&fit=crop&w=1200&q=80',
+      aspectRatio: 'portrait',
+      musicTrack: 'getwell',
+      musicInstrument: 'flute',
+      elements: [
+        { id: 'thh1', type: 'sticker', x: 50, y: 14, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_autumn_maple },
+        { id: 'thh2', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 2, text: 'AUTUMN HARVEST & THANKSGIVING TABLE', fontFamily: 'font-cinzel', fontSize: 11, color: '#fed7aa', align: 'center', bold: true },
+        { id: 'thh3', type: 'text', x: 50, y: 39, rotation: 0, zIndex: 3, text: 'Grateful Hearts', fontFamily: 'font-vibes', fontSize: 40, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#c2410c', textGlowRadius: 10 },
+        { id: 'thh4', type: 'text', x: 50, y: 49, rotation: 0, zIndex: 4, text: '── ✦ ──', fontFamily: 'font-cinzel', fontSize: 13, color: '#fdba74', align: 'center' },
+        { id: 'thh5', type: 'text', x: 50, y: 65, rotation: 0, zIndex: 5, text: 'For the warmth around this table, the quiet laughter that fills our home, and the gift of walking through another season together. Deeply grateful for you today and always.', fontFamily: 'font-cormorant', fontSize: 15, color: '#ffedd5', align: 'center', italic: true },
+        { id: 'thh6', type: 'text', x: 50, y: 81, rotation: 0, zIndex: 6, text: 'With Sincere Love, Peace & Abundance', fontFamily: 'font-serif', fontSize: 11, color: '#fb923c', align: 'center' },
+        { id: 'thh7', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_crimson_wax_seal }
+      ]
+    }
+  },
+  {
+    id: 'christmas_nordic_starlight',
+    title: 'Nordic Starlight & Frosted Pine',
+    occasion: 'christmas',
+    tag: 'Holiday Atelier',
+    keywords: ['christmas', 'holiday', 'nordic', 'starlight', 'pine', 'winter', 'greetings', 'december', 'cozy'],
+    description: 'Midnight navy winter solstice canvas with frosted pine, starlight crest, and cozy fireside holiday greetings',
+    design: {
+      occasion: 'christmas',
+      backgroundColor: '#0c1b33',
+      backgroundImage: 'https://images.unsplash.com/photo-1482686115713-0fbcaced6e28?auto=format&fit=crop&w=1200&q=80',
+      aspectRatio: 'portrait',
+      musicTrack: 'christmas',
+      musicInstrument: 'violin',
+      elements: [
+        { id: 'cns1', type: 'sticker', x: 50, y: 14, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_golden_stars },
+        { id: 'cns2', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 2, text: 'WINTER SOLSTICE & CHRISTMAS BLESSING', fontFamily: 'font-cinzel', fontSize: 11, color: '#bfdbfe', align: 'center', bold: true },
+        { id: 'cns3', type: 'text', x: 50, y: 39, rotation: 0, zIndex: 3, text: 'Peace & Good Cheer', fontFamily: 'font-vibes', fontSize: 38, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#3b82f6', textGlowRadius: 10 },
+        { id: 'cns4', type: 'text', x: 50, y: 49, rotation: 0, zIndex: 4, text: '── ✦ ──', fontFamily: 'font-cinzel', fontSize: 13, color: '#93c5fd', align: 'center' },
+        { id: 'cns5', type: 'text', x: 50, y: 65, rotation: 0, zIndex: 5, text: 'May crisp winter starlight guide your pathway, and may the quiet wonder of Christmas fill your hearth with warmth, harmony, and cherished memories.', fontFamily: 'font-cormorant', fontSize: 15, color: '#eff6ff', align: 'center', italic: true },
+        { id: 'cns6', type: 'text', x: 50, y: 81, rotation: 0, zIndex: 6, text: 'Warmest Fireside Wishes for You & Yours', fontFamily: 'font-serif', fontSize: 11, color: '#60a5fa', align: 'center' },
+        { id: 'cns7', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_wax_seal_gold }
+      ]
+    }
+  },
+  {
+    id: 'thanksgiving_family_togetherness',
+    title: 'Golden Linen & Family Blessings',
+    occasion: 'thankyou',
+    tag: 'Thanksgiving Table',
+    keywords: ['thanksgiving', 'family', 'togetherness', 'gratitude', 'blessing', 'harvest table', 'thank you'],
+    description: 'Artisanal warm oatmeal linen paper with golden laurel crest and heartfelt Thanksgiving family dedication',
+    design: {
+      occasion: 'thankyou',
+      backgroundColor: '#fbf7ee',
+      backgroundImage: 'https://images.unsplash.com/photo-1543332164-6e82f355badc?auto=format&fit=crop&w=1200&q=80',
+      aspectRatio: 'portrait',
+      musicTrack: 'getwell',
+      musicInstrument: 'celeste',
+      elements: [
+        { id: 'tft1', type: 'sticker', x: 50, y: 14, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_laurel_wreath },
+        { id: 'tft2', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 2, text: 'SEASON OF GRATITUDE • TOGETHERNESS', fontFamily: 'font-cinzel', fontSize: 11, color: '#78350f', align: 'center', bold: true },
+        { id: 'tft3', type: 'text', x: 50, y: 39, rotation: 0, zIndex: 3, text: 'Blessed to Have You', fontFamily: 'font-vibes', fontSize: 38, color: '#451a03', align: 'center', bold: true },
+        { id: 'tft4', type: 'sticker', x: 50, y: 51, rotation: 0, zIndex: 4, src: BESPOKE_ASSETS_MAP.art_pillar_candle },
+        { id: 'tft5', type: 'text', x: 50, y: 67, rotation: 0, zIndex: 5, text: 'No distance can dim the love and gratitude we hold for you. Thank you for your kindness, your presence in our lives, and the memories we cherish so deeply.', fontFamily: 'font-sans', fontSize: 13, color: '#713f12', align: 'center' },
+        { id: 'tft6', type: 'text', x: 50, y: 81, rotation: 0, zIndex: 6, text: 'With Endless Love & Thanksgiving Blessings', fontFamily: 'font-serif', fontSize: 11, color: '#92400e', align: 'center' },
+        { id: 'tft7', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_crimson_wax_seal }
+      ]
+    }
+  },
+  {
     id: 'luxury_holiday_emerald_solstice',
     title: 'Forest Emerald & Gilded Solstice',
     occasion: 'christmas',

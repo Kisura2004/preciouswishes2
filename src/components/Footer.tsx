@@ -130,7 +130,11 @@ export default function Footer() {
 
         {/* BOTTOM LEGAL & COMPLIANCE BAR */}
         <div className="mt-12 pt-8 border-t border-stone-200 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-stone-500 font-light">
-          <p>© {currentYear} PreciousWishes Digital Publishing. All rights reserved.</p>
+          <p>
+            © {currentYear} PreciousWishes Digital Publishing. All rights reserved.
+            {/* Developer Credit Metadata */}
+            <span className="sr-only">Platform Architecture &amp; Development by Kisura N. Wijeweera</span>
+          </p>
           <div className="flex flex-wrap items-center gap-5 text-[11px]">
             <Link to="/privacy-policy" className="hover:text-stone-900 underline">Privacy Policy &amp; Cookies</Link>
             <Link to="/terms-of-service" className="hover:text-stone-900 underline">Terms of Service</Link>

@@ -23,9 +23,113 @@ interface WishQuote {
   tone: 'heartfelt' | 'humorous' | 'short' | 'formal';
   title: string;
   message: string;
+  source?: string;
+  sourceType?: 'classic_literature' | 'public_domain' | 'folk_wisdom' | 'original';
 }
 
 const WISHES_DATABASE: WishQuote[] = [
+  // --- CLASSIC LITERATURE & PUBLIC DOMAIN QUOTES ---
+  {
+    id: 'lit_emerson_success',
+    occasion: 'congratulations',
+    occasionLabel: 'Congratulations & Milestone',
+    tone: 'heartfelt',
+    title: 'To Laugh Often and Much',
+    message: 'To laugh often and much; to win the respect of intelligent people and the affection of children... to leave the world a bit better... to know even one life has breathed easier because you have lived. This is to have succeeded.',
+    source: 'Ralph Waldo Emerson',
+    sourceType: 'classic_literature'
+  },
+  {
+    id: 'lit_irish_blessing',
+    occasion: 'birthday',
+    occasionLabel: 'Birthday & Friendship',
+    tone: 'heartfelt',
+    title: 'Traditional Irish Traveler Blessing',
+    message: 'May the road rise up to meet you. May the wind be always at your back. May the sun shine warm upon your face, and the rains fall soft upon your fields. Until we meet again, may peace hold you in the palm of its hand.',
+    source: 'Traditional Irish Blessing',
+    sourceType: 'folk_wisdom'
+  },
+  {
+    id: 'lit_maya_angelou_heart',
+    occasion: 'thankyou',
+    occasionLabel: 'Thank You & Gratitude',
+    tone: 'heartfelt',
+    title: 'How You Made Them Feel',
+    message: 'I have learned that people will forget what you said, people will forget what you did, but people will never forget how you made them feel. Thank you from the bottom of my heart for your kindness and generosity.',
+    source: 'Maya Angelou',
+    sourceType: 'classic_literature'
+  },
+  {
+    id: 'lit_cs_lewis_friendship',
+    occasion: 'birthday',
+    occasionLabel: 'Birthday & Best Friend',
+    tone: 'heartfelt',
+    title: 'The Moment Friendship is Born',
+    message: 'Friendship is born at that moment when one person says to another: What! You too? I thought I was the only one. Happy Birthday to my dearest kindred spirit and partner in adventure.',
+    source: 'C.S. Lewis',
+    sourceType: 'classic_literature'
+  },
+  {
+    id: 'lit_khalil_gibran_together',
+    occasion: 'wedding',
+    occasionLabel: 'Weddings & Anniversaries',
+    tone: 'heartfelt',
+    title: 'Spaces in Your Togetherness',
+    message: 'Let there be spaces in your togetherness, and let the winds of the heavens dance between you. Love one another, but make not a bond of love: let it rather be a moving sea between the shores of your souls.',
+    source: 'Khalil Gibran',
+    sourceType: 'classic_literature'
+  },
+  {
+    id: 'lit_rumi_beauty',
+    occasion: 'congratulations',
+    occasionLabel: 'Congratulations & Dreams',
+    tone: 'heartfelt',
+    title: 'The Beauty of What You Love',
+    message: 'Let the beauty of what you love be what you do. There are a thousand ways to kneel and kiss the ground. Congratulations on following your calling and reaching this magnificent milestone.',
+    source: 'Rumi',
+    sourceType: 'public_domain'
+  },
+  {
+    id: 'lit_thoreau_remedy',
+    occasion: 'wedding',
+    occasionLabel: 'Weddings & Anniversaries',
+    tone: 'short',
+    title: 'No Remedy for Love',
+    message: 'There is no remedy for love but to love more. Happy Anniversary to two beautiful souls whose love grows deeper and gentler with each passing year.',
+    source: 'Henry David Thoreau',
+    sourceType: 'public_domain'
+  },
+  {
+    id: 'lit_dickinson_hope',
+    occasion: 'getwell',
+    occasionLabel: 'Get Well Soon & Comfort',
+    tone: 'heartfelt',
+    title: 'Hope is the Thing with Feathers',
+    message: 'Hope is the thing with feathers that perches in the soul, and sings the tune without the words, and never stops at all. Sending you quiet strength, comfort, and wishes for a swift and restful recovery.',
+    source: 'Emily Dickinson',
+    sourceType: 'public_domain'
+  },
+  {
+    id: 'lit_twain_joy',
+    occasion: 'birthday',
+    occasionLabel: 'Birthday & Joy',
+    tone: 'humorous',
+    title: 'Dividing the Full Value of Joy',
+    message: 'To get the full value of joy, you must have someone to divide it with. Wishing you a year filled with unforgettable laughter, genuine friendship, and endless celebration!',
+    source: 'Mark Twain',
+    sourceType: 'public_domain'
+  },
+  {
+    id: 'lit_eleanor_roosevelt_future',
+    occasion: 'congratulations',
+    occasionLabel: 'Graduation & New Beginnings',
+    tone: 'formal',
+    title: 'The Future Belongs to Those Who Believe',
+    message: 'The future belongs to those who believe in the beauty of their dreams. Congratulations on your graduation and the bright, expansive road that lies ahead.',
+    source: 'Eleanor Roosevelt',
+    sourceType: 'public_domain'
+  },
+
   // --- BIRTHDAY ---
   {
     id: 'bday_1',
@@ -333,15 +437,19 @@ export default function WishesLibrary() {
     });
   }, [selectedOccasion, selectedTone, searchQuery]);
 
-  const handleCopy = (id: string, text: string) => {
-    navigator.clipboard.writeText(text);
+  const [includeAuthorAttribution, setIncludeAuthorAttribution] = useState<boolean>(false);
+
+  const handleCopy = (id: string, wish: WishQuote) => {
+    const textToCopy = wish.message + (includeAuthorAttribution && wish.source ? `\n\n— ${wish.source}` : '');
+    navigator.clipboard.writeText(textToCopy);
     setCopiedId(id);
     setTimeout(() => setCopiedId(null), 2000);
   };
 
   const handleCreateCardWithWish = (wish: WishQuote) => {
     // Navigate to /create with search param or state
-    navigate(`/create?msg=${encodeURIComponent(wish.message)}&title=${encodeURIComponent(wish.title)}&occ=${wish.occasion}`);
+    const finalMsg = wish.message + (includeAuthorAttribution && wish.source ? `\n\n— ${wish.source}` : '');
+    navigate(`/create?msg=${encodeURIComponent(finalMsg)}&title=${encodeURIComponent(wish.title)}&occ=${wish.occasion}`);
   };
 
   // Word & Sentiment calculations
@@ -378,7 +486,7 @@ export default function WishesLibrary() {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search wishes by keyword, milestone, relationship, or occasion..."
+            placeholder="Search wishes by keyword, milestone, relationship, author, or occasion..."
             className="w-full pl-11 pr-4 py-3 rounded-2xl bg-stone-50 border border-stone-200 text-xs text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition"
           />
         </div>
@@ -411,25 +519,51 @@ export default function WishesLibrary() {
           ))}
         </div>
 
-        {/* Tone Filter Buttons */}
-        <div className="flex items-center gap-2 pt-2 border-t border-stone-100 text-[11px]">
-          <span className="text-stone-400 font-mono uppercase font-bold text-[10px]">Filter Tone:</span>
-          {['all', 'heartfelt', 'humorous', 'short', 'formal'].map((t) => (
+        {/* Tone Filter Buttons & Author Attribution Switch */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-stone-100 text-[11px]">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="text-stone-400 font-mono uppercase font-bold text-[10px]">Filter Tone:</span>
+            {['all', 'heartfelt', 'humorous', 'short', 'formal'].map((t) => (
+              <button
+                key={t}
+                onClick={() => setSelectedTone(t)}
+                className={`px-2.5 py-1 rounded-lg capitalize transition cursor-pointer ${
+                  selectedTone === t
+                    ? 'bg-amber-100 text-amber-900 font-bold border border-amber-300'
+                    : 'text-stone-500 hover:text-stone-800'
+                }`}
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+
+          {/* AUTHOR ATTRIBUTION SWITCH (DEFAULT OFF) */}
+          <div className="flex items-center gap-2.5 bg-amber-50/70 border border-amber-200/80 rounded-xl px-3 py-1.5 self-start sm:self-auto">
+            <span className="text-xs font-medium text-stone-700">
+              Include quote author on card:
+            </span>
             <button
-              key={t}
-              onClick={() => setSelectedTone(t)}
-              className={`px-2.5 py-1 rounded-lg capitalize transition cursor-pointer ${
-                selectedTone === t
-                  ? 'bg-amber-100 text-amber-900 font-bold border border-amber-300'
-                  : 'text-stone-500 hover:text-stone-800'
+              type="button"
+              role="switch"
+              aria-checked={includeAuthorAttribution}
+              onClick={() => setIncludeAuthorAttribution(!includeAuthorAttribution)}
+              className={`relative inline-flex h-5 w-10 shrink-0 cursor-pointer rounded-full transition-colors duration-200 ease-in-out border ${
+                includeAuthorAttribution ? 'bg-amber-600 border-amber-700' : 'bg-stone-300 border-stone-400'
               }`}
+              title="Toggle whether to display the author attribution on the card or message"
             >
-              {t}
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-xs transition duration-200 ease-in-out ${
+                  includeAuthorAttribution ? 'translate-x-5' : 'translate-x-0.5'
+                }`}
+              />
             </button>
-          ))}
-          <span className="ml-auto text-stone-400 font-mono text-[10px]">
-            {filteredWishes.length} {filteredWishes.length === 1 ? 'wish' : 'wishes'} found
-          </span>
+            <span className="font-bold text-[10px] uppercase font-mono w-7 text-stone-700">
+              {includeAuthorAttribution ? 'ON' : 'OFF'}
+            </span>
+          </div>
         </div>
       </div>
 
@@ -441,7 +575,7 @@ export default function WishesLibrary() {
             className="group rounded-3xl bg-white border border-stone-200 p-6 flex flex-col justify-between space-y-4 hover:border-amber-400 hover:shadow-md transition-all duration-200"
           >
             <div className="space-y-2.5">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-stone-500">
                   {wish.occasionLabel}
                 </span>
@@ -454,15 +588,36 @@ export default function WishesLibrary() {
                 {wish.title}
               </h3>
 
+              {/* Source Attribution Badge (Visible at selection, hidden on card unless switch is enabled) */}
+              {wish.source && (
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium bg-amber-50 text-amber-900 border border-amber-200">
+                    <span>Source:</span>
+                    <strong className="font-bold">{wish.source}</strong>
+                    <span className="text-stone-400">· {wish.sourceType === 'classic_literature' ? 'Classic Literature' : (wish.sourceType === 'folk_wisdom' ? 'Folk Wisdom' : 'Public Domain')}</span>
+                  </span>
+                  {includeAuthorAttribution && (
+                    <span className="text-[10px] text-emerald-700 font-medium font-mono">
+                      (Will append &ldquo;— {wish.source}&rdquo;)
+                    </span>
+                  )}
+                </div>
+              )}
+
               <p className="text-xs text-stone-600 leading-relaxed font-light italic">
                 &ldquo;{wish.message}&rdquo;
+                {includeAuthorAttribution && wish.source && (
+                  <span className="block mt-1 font-serif font-semibold text-stone-800 not-italic">
+                    — {wish.source}
+                  </span>
+                )}
               </p>
             </div>
 
             <div className="pt-3 border-t border-stone-100 flex items-center justify-between gap-2">
               <button
                 type="button"
-                onClick={() => handleCopy(wish.id, wish.message)}
+                onClick={() => handleCopy(wish.id, wish)}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold transition cursor-pointer active:scale-97"
               >
                 {copiedId === wish.id ? (

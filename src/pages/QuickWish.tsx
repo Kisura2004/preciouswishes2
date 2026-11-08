@@ -97,15 +97,8 @@ export default function QuickWish() {
       console.warn('Backend fallback on quick wish:', err);
     }
 
-    // 3. Fallback query parameters embedded in link to ensure 100% offline / cold-start reliability
-    const params = new URLSearchParams({
-      s: finalSender,
-      to: finalRecipient,
-      t: selectedType,
-      m: customMessage.trim() || selectedConfig.defaultMessage
-    }).toString();
-
-    const fullUrl = `${window.location.origin}/w/${wishId}?${params}`;
+    // 3. Clean short URL for effortless messaging and social sharing
+    const fullUrl = `${window.location.origin}/w/${wishId}`;
     setGeneratedLink(fullUrl);
     setIsGenerating(false);
 
