@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { CatHeartLogo } from './components/CatHeartLogo';
 import { SiteConfigProvider, useSiteConfig, SiteFeatures } from './context/SiteConfigContext';
@@ -8,31 +8,33 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import CookieConsentBanner from './components/CookieConsentBanner';
 
-// Pages
+// Core Pages (Home is statically imported for instant First Contentful Paint)
 import Home from './pages/Home';
-import Create from './pages/Create';
-import Templates from './pages/Templates';
-import TemplateCategory from './pages/TemplateCategory';
-import Pricing from './pages/Pricing';
-import About from './pages/About';
-import Contact from './pages/Contact';
-import FAQ from './pages/FAQ';
-import PrivacyPolicy from './pages/PrivacyPolicy';
-import TermsOfService from './pages/TermsOfService';
-import Blog from './pages/Blog';
-import BlogPost from './pages/BlogPost';
-import Gallery from './pages/Gallery';
-import Admin from './pages/Admin';
-import WishCard from './pages/WishCard';
-import WishesLibrary from './pages/WishesLibrary';
-import EditorialPolicy from './pages/EditorialPolicy';
-import CurationLog from './pages/CurationLog';
-import KeywordLanding from './pages/KeywordLanding';
-import DeepawaliCard from './pages/DeepawaliCard';
-import UniversalWishLoader from './pages/UniversalWishLoader';
-import QuickWish from './pages/QuickWish';
-import DynamicSitemap from './pages/DynamicSitemap';
-import NotFound from './pages/NotFound';
+
+// Lazy-Loaded Secondary Pages for High-Performance Mobile Chunking
+const Create = lazy(() => import('./pages/Create'));
+const Templates = lazy(() => import('./pages/Templates'));
+const TemplateCategory = lazy(() => import('./pages/TemplateCategory'));
+const Pricing = lazy(() => import('./pages/Pricing'));
+const About = lazy(() => import('./pages/About'));
+const Contact = lazy(() => import('./pages/Contact'));
+const FAQ = lazy(() => import('./pages/FAQ'));
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
+const TermsOfService = lazy(() => import('./pages/TermsOfService'));
+const Blog = lazy(() => import('./pages/Blog'));
+const BlogPost = lazy(() => import('./pages/BlogPost'));
+const Gallery = lazy(() => import('./pages/Gallery'));
+const Admin = lazy(() => import('./pages/Admin'));
+const WishCard = lazy(() => import('./pages/WishCard'));
+const WishesLibrary = lazy(() => import('./pages/WishesLibrary'));
+const EditorialPolicy = lazy(() => import('./pages/EditorialPolicy'));
+const CurationLog = lazy(() => import('./pages/CurationLog'));
+const KeywordLanding = lazy(() => import('./pages/KeywordLanding'));
+const DeepawaliCard = lazy(() => import('./pages/DeepawaliCard'));
+const UniversalWishLoader = lazy(() => import('./pages/UniversalWishLoader'));
+const QuickWish = lazy(() => import('./pages/QuickWish'));
+const DynamicSitemap = lazy(() => import('./pages/DynamicSitemap'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 import { usePageTracker } from './hooks/usePageTracker';
 
 // Core types & utilities
@@ -320,6 +322,19 @@ export default function App() {
       </SiteConfigProvider>
     );
   }
+
+function PageFallback() {
+  return (
+    <div className="min-h-[50vh] flex flex-col items-center justify-center p-6 space-y-3">
+      <div className="w-12 h-12 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-amber-600 flex items-center justify-center shadow-xs animate-pulse">
+        <CatHeartLogo size={28} />
+      </div>
+      <div className="w-24 h-1 bg-stone-100 rounded-full overflow-hidden">
+        <div className="h-full bg-amber-400 rounded-full animate-pulse w-full" />
+      </div>
+    </div>
+  );
+}
 
 function AdminRouteRedirect() {
   useEffect(() => {
