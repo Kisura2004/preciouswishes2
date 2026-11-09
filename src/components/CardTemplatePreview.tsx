@@ -169,7 +169,7 @@ export const CardTemplatePreview: React.FC<CardTemplatePreviewProps> = ({
                       }}
                       className="flex items-center justify-center filter drop-shadow-sm"
                     >
-                      <EmojiImage emoji={el.src || '✨'} className="max-w-full max-h-full object-contain" />
+                      <EmojiImage emoji={el.src || ''} className="max-w-full max-h-full object-contain" />
                     </div>
                   ) : null}
                 </div>
@@ -184,14 +184,9 @@ export const CardTemplatePreview: React.FC<CardTemplatePreviewProps> = ({
           )}
         </div>
       ) : (
-        /* GRID / LOADING MODE: Clean card cover (does not show miniature quotes and stickers during loading) */
+        /* GRID / LOADING MODE: Clean card cover (does not show miniature quotes or graphic emojis) */
         <div className="absolute inset-0 pointer-events-none p-4 z-10 flex flex-col items-center justify-center text-center">
-          {design?.coverEmoji && (
-            <div className="text-2xl sm:text-3xl mb-2 filter drop-shadow-sm transform group-hover:scale-110 transition-transform duration-300">
-              {design.coverEmoji}
-            </div>
-          )}
-          <div className="px-3 py-1.5 rounded-xl bg-white/90 backdrop-blur-xs border border-stone-200/80 shadow-xs max-w-[88%] transition-transform duration-300 group-hover:scale-[1.02]">
+          <div className="px-3.5 py-2 rounded-xl bg-white/90 backdrop-blur-xs border border-stone-200/80 shadow-xs max-w-[88%] transition-transform duration-300 group-hover:scale-[1.02]">
             <h4 className="text-[11px] sm:text-xs font-serif font-bold text-stone-900 tracking-wide line-clamp-2">
               {design?.coverTitle || title}
             </h4>

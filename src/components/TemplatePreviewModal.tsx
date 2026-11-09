@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { QuickTemplate } from '../constants';
 import { CardTemplatePreview } from './CardTemplatePreview';
-import { X, ArrowRight, Volume2, VolumeX, Sparkles } from 'lucide-react';
+import { X, ArrowRight, Volume2, VolumeX } from 'lucide-react';
 import { globalSynth } from '../utils/audioSynth';
 
 export interface TemplatePreviewModalProps {
@@ -168,7 +168,6 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
               onClick={handleCustomize}
               className="flex-1 sm:flex-initial px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-bold cursor-pointer shadow-sm active:scale-98 transition flex items-center justify-center gap-1.5"
             >
-              <Sparkles size={13} className="text-stone-950" />
               <span>Customize Card</span>
               <ArrowRight size={13} />
             </button>
