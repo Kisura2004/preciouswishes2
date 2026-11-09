@@ -1,30 +1,26 @@
 import React, { useState } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link, useNavigate, Navigate } from 'react-router-dom';
 import { Calendar, Clock, ArrowLeft, ArrowRight, User, HelpCircle, ChevronDown, ChevronUp, ShieldCheck, Award, BookOpen } from 'lucide-react';
 import { BLOG_POSTS } from '../data/blogPosts';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
+import { useSiteConfig } from '../context/SiteConfigContext';
 
 export default function BlogPost() {
   const { slug } = useParams();
   const navigate = useNavigate();
   const [activeFaqIdx, setActiveFaqIdx] = useState<number | null>(null);
+  const { siteConfig } = useSiteConfig();
+  const isHalloweenEnabled = siteConfig?.features?.halloweenWishCardEnabled === true;
+  const isDeepawaliEnabled = siteConfig?.features?.deepawaliWishCardEnabled === true;
 
   const post = BLOG_POSTS.find(p => p.slug === slug);
 
-  if (!post) {
-    return (
-      <div className="max-w-md mx-auto py-24 text-center space-y-4 font-sans select-none">
-        <h2 className="text-xl font-bold text-stone-900">Article Not Found</h2>
-        <p className="text-xs text-stone-500 font-light">The blog article you are looking for does not exist or has been relocated.</p>
-        <Link 
-          to="/blog"
-          className="inline-flex items-center gap-1.5 rounded-full bg-stone-950 text-white px-5 py-2.5 text-xs font-bold"
-        >
-          <ArrowLeft size={12} />
-          <span>Back to Blog</span>
-        </Link>
-      </div>
-    );
+  const isBlocked = 
+    (post?.category === 'Halloween' && !isHalloweenEnabled) ||
+    ((post?.category === 'Diwali' || post?.slug.includes('diwali') || post?.slug.includes('deepawali')) && !isDeepawaliEnabled);
+
+  if (!post || isBlocked) {
+    return <Navigate to="/blog" replace />;
   }
 
   // Create complete structured schema (BlogPosting, FAQPage, BreadcrumbList) for Google Search indexing

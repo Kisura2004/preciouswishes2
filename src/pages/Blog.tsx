@@ -1,17 +1,30 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { BookOpen, Calendar, Clock, ArrowRight } from 'lucide-react';
 import { BLOG_POSTS } from '../data/blogPosts';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { BlogCardSkeleton } from '../components/common/Skeleton';
+import { useSiteConfig } from '../context/SiteConfigContext';
 
 export default function Blog() {
   const [isLoading, setIsLoading] = useState(true);
+  const { siteConfig } = useSiteConfig();
+  const isHalloweenEnabled = siteConfig?.features?.halloweenWishCardEnabled === true;
+  const isDeepawaliEnabled = siteConfig?.features?.deepawaliWishCardEnabled === true;
+
+  const visibleBlogPosts = useMemo(() => {
+    return BLOG_POSTS.filter(post => {
+      if (post.category === 'Halloween' && !isHalloweenEnabled) return false;
+      if ((post.category === 'Diwali' || post.slug.includes('diwali') || post.slug.includes('deepawali')) && !isDeepawaliEnabled) return false;
+      return true;
+    });
+  }, [isHalloweenEnabled, isDeepawaliEnabled]);
 
   useEffect(() => {
     const timer = setTimeout(() => setIsLoading(false), 200);
     return () => clearTimeout(timer);
   }, []);
+
   const structuredData = [
     {
       "@context": "https://schema.org",
@@ -19,7 +32,7 @@ export default function Blog() {
       "name": "The PreciousWishes Blog",
       "description": "Read creative insights from the PreciousWishes editorial team. Learn how to write heartfelt wishes, select perfect soundscapes, and design unforgettable digital eCards.",
       "url": "https://preciouswishes.com/blog",
-      "blogPost": BLOG_POSTS.map(post => ({
+      "blogPost": visibleBlogPosts.map(post => ({
         "@type": "BlogPosting",
         "headline": post.title,
         "description": post.description,
@@ -83,7 +96,7 @@ export default function Blog() {
             <BlogCardSkeleton key={`blog_skel_${idx}`} />
           ))
         ) : (
-          BLOG_POSTS.map((post) => (
+          visibleBlogPosts.map((post) => (
             <article 
               key={post.slug} 
               className="group border border-stone-150 rounded-3xl bg-white p-6.5 flex flex-col justify-between items-start transition-all duration-200 hover:border-stone-300 hover:shadow-[0_12px_30px_rgba(0,0,0,0.02)] h-[320px] relative overflow-hidden"

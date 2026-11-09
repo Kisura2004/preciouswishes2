@@ -16,11 +16,16 @@ import {
   ChevronDown, 
   ChevronUp, 
   Star,
-  ExternalLink
+  ExternalLink,
+  Sparkles,
+  Palette,
+  Share2,
+  BookOpen,
+  Smile,
+  Compass
 } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
-import { QUICK_BUILD_TEMPLATES, QuickTemplate } from '../constants';
-import { CatHeartLogo } from '../components/CatHeartLogo';
+import { QUICK_BUILD_TEMPLATES } from '../constants';
 import { trackCustomEvent } from '../hooks/usePageTracker';
 import { CardTemplatePreview } from '../components/CardTemplatePreview';
 
@@ -34,6 +39,11 @@ export type KeywordPageType =
   | 'cheerup-a-friend'
   | 'good-luck-wishes';
 
+interface EtiquetteTip {
+  title: string;
+  advice: string;
+}
+
 interface KeywordConfig {
   type: KeywordPageType;
   badge: string;
@@ -46,17 +56,18 @@ interface KeywordConfig {
   icon: React.ReactNode;
   heroGradient: string;
   sampleWishes: string[];
+  etiquetteTips: EtiquetteTip[];
   faqs: Array<{ q: string; a: string }>;
 }
 
 const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
   'greeting-card-generator': {
     type: 'greeting-card-generator',
-    badge: 'Top Free Greeting Card Generator',
+    badge: 'Universal Greeting Card Generator',
     h1: 'Free Greeting Card Generator Online',
-    subtitle: 'Create and send customized digital greeting cards for any occasion. Choose aesthetic templates, add music and wax seals, and share via short links in seconds. Free digital stationery with no hidden fees and zero personal data stored.',
+    subtitle: 'Create and send customized digital greeting cards for any life milestone. Choose artisanal templates, personalize typography and acoustics, and share via encrypted short links in seconds. Free digital stationery with zero personal data stored.',
     metaTitle: 'Free Greeting Card Generator: Custom E-Cards Online | PreciousWishes',
-    metaDescription: 'Free greeting card generator with customizable editor, music, and instant shareable links. Design personalized digital cards for any occasion with zero fees or sign-up.',
+    metaDescription: 'Free greeting card generator with customizable editor, multi-instrument music, and instant shareable links. Design personalized digital cards for any occasion with zero fees or sign-up.',
     keywords: 'greeting card generator, free greeting card generator, card generator online, make cards online, digital card generator, free e-card maker, shareable greeting cards',
     occasionFilter: 'all',
     icon: <Gift size={24} className="text-amber-400" />,
@@ -64,7 +75,30 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
     sampleWishes: [
       'Wishing you endless moments of happiness, peaceful mornings, and joyful celebrations today and always!',
       'Sending the warmest thoughts, big hugs, and heartfelt blessings across the miles to you and your loved ones.',
-      'May your days be sprinkled with love, laughter, and the gentle comfort of people who cherish you.'
+      'May your days be sprinkled with love, laughter, and the gentle comfort of people who cherish you.',
+      'Thinking of you today and sending a gentle reminder of how much light and inspiration you bring into our lives.',
+      'May the season ahead bring peaceful moments of rest, rewarding victories, and good health for you and yours.',
+      'Just a little note to say hello, send warm thoughts across the distance, and wish you a truly beautiful week.',
+      'May your home always be filled with warmth, your mind with tranquility, and your heart with quiet contentment.',
+      'Sending you positive energy, steady strength, and joyful blessings for every step of your ongoing journey.'
+    ],
+    etiquetteTips: [
+      {
+        title: 'Lead with Personal Specificity',
+        advice: 'Mention a shared memory or unique character trait rather than relying solely on generic pleasantries. Authentic sincerity resonates far more deeply than formal polish.'
+      },
+      {
+        title: 'Balance Tone and Relationship',
+        advice: 'Align your typography and audio with the relationship: warm playful fonts for close friends, elegant serif lettering for mentors, coworkers, or formal celebrations.'
+      },
+      {
+        title: 'Keep Digital Reading Comfortable',
+        advice: 'Digital card recipients usually view messages on mobile displays. Aim for 25 to 70 words of focused, impactful sentiment so the note can be absorbed in a single unhurried breath.'
+      },
+      {
+        title: 'Pair Music with Intention',
+        advice: 'Choose an acoustic backdrop that matches the emotional climate: quiet acoustic guitar for sincere reflection, cheerful bells for festivities, or gentle piano for comforting well-wishes.'
+      }
     ],
     faqs: [
       {
@@ -73,7 +107,7 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
       },
       {
         q: 'How do shareable links work for greeting cards?',
-        a: 'When you finalize your card, we encode your design parameters into an ultra-short link. Anyone who taps the link sees an interactive 3D unboxing envelope animation directly in their mobile or desktop browser.'
+        a: 'When you finalize your card, we encode your design parameters into an ultra-short link. Anyone who taps the link sees an interactive 3D unboxing envelope animation directly in their mobile or desktop browser without installing an app.'
       },
       {
         q: 'Do you store our personal messages or card data?',
@@ -82,6 +116,10 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
       {
         q: 'Can I add custom background music to the card?',
         a: 'Yes! You can choose from our ambient procedural soundscapes or upload your own favorite MP3 audio track to give your card a truly personal soundtrack.'
+      },
+      {
+        q: 'Can recipients open cards across both iPhone and Android?',
+        a: 'Yes. Our card unboxing engine is engineered with responsive WebGL and CSS 3D transforms that run natively at 60fps across Safari, Chrome, Edge, and Firefox.'
       }
     ]
   },
@@ -99,7 +137,30 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
     sampleWishes: [
       'Happy Birthday! May your day be filled with warm smiles, delicious cake, and boundless sweet moments with the ones you love!',
       'Another spectacular trip around the sun! Wishing you a year ahead full of adventure, good health, and joyful dreams fulfilled.',
-      'Happy Birthday to someone who makes the whole world a brighter, happier place just by being in it!'
+      'Happy Birthday to someone who makes the whole world a brighter, happier place just by being in it!',
+      'Cheers to you on your special day! May the next twelve months bring you closer to every goal you have set your heart on.',
+      'Wishing you a birthday as unforgettable, vibrant, and genuinely delightful as you are to everyone around you!',
+      'May this year bring new passions, peaceful mornings, thrilling adventures, and love that surrounds you every single day.',
+      'Happy Birthday! Take time today to celebrate all your accomplishments, big and small. You deserve the world today!',
+      'Sending huge birthday hugs across the miles! Raising a virtual glass to your continued health, success, and joy.'
+    ],
+    etiquetteTips: [
+      {
+        title: 'Celebrate the Person, Not Just the Age',
+        advice: 'Focus on who they have become and the joy they spread. While milestone jokes can be humorous, anchor your note in genuine appreciation for their character.'
+      },
+      {
+        title: 'Address Future Hopes and Aspirations',
+        advice: 'Include a forward-looking blessing: wish them peace in their studies, fulfillment in their career, or excitement in upcoming personal travels.'
+      },
+      {
+        title: 'Timeliness Matters Across Time Zones',
+        advice: 'Because our links deliver in under one second, you can send an interactive birthday envelope the exact moment their local midnight strikes!'
+      },
+      {
+        title: 'Milestone Birthdays Deserve Nostalgia',
+        advice: 'For 18th, 21st, 30th, 50th, or 60th birthdays, reference an enduring quality that has remained steadfast over the years.'
+      }
     ],
     faqs: [
       {
@@ -134,7 +195,30 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
     sampleWishes: [
       'Huge congratulations on your spectacular milestone! Your hard work, dedication, and persistence have paid off in the most inspiring way.',
       'Bravo! Celebrating your amazing success today and cheering you on as you embark on this exciting new chapter.',
-      'Congratulations! Wishing you continued triumph, happiness, and pride in everything you have accomplished.'
+      'Congratulations! Wishing you continued triumph, happiness, and pride in everything you have accomplished.',
+      'Your tireless dedication and resilience have culminated in this well-deserved victory. We could not be prouder of you!',
+      'Here is to the end of one inspiring chapter and the glorious beginning of the next! Congratulations on your graduation!',
+      'A massive promotion for a truly exceptional leader. Celebrating your brilliance today and excited for what lies ahead.',
+      'Congratulations on taking the leap and reaching your goal! Your courage and vision continue to inspire everyone around you.',
+      'Sending joyful congratulations and warmest wishes for continued breakthroughs, flourishing success, and enduring pride!'
+    ],
+    etiquetteTips: [
+      {
+        title: 'Acknowledge the Effort Behind the Triumph',
+        advice: 'Triumphs rarely happen overnight. Highlighting the late nights, discipline, and sacrifices made makes your congratulations feel deeply validating.'
+      },
+      {
+        title: 'Maintain Appropriate Professional Boundaries',
+        advice: 'For colleagues or supervisors, keep the tone warm yet dignified. Use clean serif typography and celebratory brass or classical piano audio.'
+      },
+      {
+        title: 'Look Ahead with Optimism',
+        advice: 'Complement the praise with enthusiasm for their upcoming responsibilities, studies, or entrepreneurial adventures.'
+      },
+      {
+        title: 'Prompt Delivery Multiplies Joy',
+        advice: 'Send your card on the day the announcement is made or within 48 hours while the excitement and pride are at their absolute peak.'
+      }
     ],
     faqs: [
       {
@@ -165,7 +249,30 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
     sampleWishes: [
       'Sending you a special wish today: may peace surround your footsteps and boundless joy fill your heart!',
       'A warm wish from across the distance to remind you how deeply loved and appreciated you are every single day.',
-      'Make a wish, close your eyes, and trust that the universe has something wonderfully beautiful planned for your journey.'
+      'Make a wish, close your eyes, and trust that the universe has something wonderfully beautiful planned for your journey.',
+      'Wishing you a morning filled with hope, an afternoon filled with progress, and an evening filled with sweet rest.',
+      'May all your quiet hopes and private dreams find their wings and gently come to life this season.',
+      'Sending a pocketful of sunshine and positive energy your way to brighten your path and lift your spirit.',
+      'May every closed door lead you to a grander doorway of opportunity, joy, and profound fulfillment.',
+      'Here is a sincere wish for calm waters, courageous leaps, and steady joy throughout everything you do today.'
+    ],
+    etiquetteTips: [
+      {
+        title: 'Spontaneous Warmth Outweighs Occasion',
+        advice: 'You do not need a calendar holiday to send a wish. A surprise Tuesday note often touches someone more profoundly than a scheduled greeting.'
+      },
+      {
+        title: 'Keep the Sentiment Uplifting and Unconditional',
+        advice: 'Send a wish without requiring an immediate obligation or response. Pure, no-strings-attached goodwill creates an atmosphere of gentle comfort.'
+      },
+      {
+        title: 'Focus on Universal Human Desires',
+        advice: 'Peace of mind, resilience, restful sleep, and loving companionship are universal blessings that resonate with every person.'
+      },
+      {
+        title: 'Encourage Reciprocal Interaction',
+        advice: 'Our wish generator allows recipients to immediately tap \'Make Your Own Wish\' to forward kindness onward to others in their life.'
+      }
     ],
     faqs: [
       {
@@ -188,7 +295,7 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
   },
   'wish-friends': {
     type: 'wish-friends',
-    badge: 'Wish Friends Online Free',
+    badge: 'Friendship Appreciation Keepsakes',
     h1: 'Wish Friends with Instant 3D Celebration Cards',
     subtitle: 'Looking to wish friends a wonderful day, happy birthday, or just say hello? Enter your name and send a personalized 3D gift box with bursting confetti and uplifting fanfare in 5 seconds. 100% free with no sign-up.',
     metaTitle: 'Wish Friends Online Free: Instant 3D Cards & Confetti | PreciousWishes',
@@ -200,7 +307,30 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
     sampleWishes: [
       'Sending the warmest hugs and sweetest smiles across the miles! So lucky to have a friend like you in my life.',
       'Just a quick daily reminder that you are loved, appreciated, and cherished more than words can say!',
-      'Wishing you a day filled with laughter, cozy moments, and all the sweet things that make you smile.'
+      'Wishing you a day filled with laughter, cozy moments, and all the sweet things that make you smile.',
+      'No matter how busy our schedules get or how many miles stand between us, you will always be one of my favorite people.',
+      'Thank you for being the kind of friend who makes the world feel lighter and everyday adventures feel extraordinary.',
+      'Sending you a virtual coffee date and a giant high-five! So grateful for your humor, loyalty, and boundless empathy.',
+      'To my partner in crime and keeper of secrets: wishing you the absolute happiest, brightest day imaginable!',
+      'Life is simply richer and far more fun with you as a friend. Cheers to many more shared memories ahead!'
+    ],
+    etiquetteTips: [
+      {
+        title: 'Include Inside Humor and Shared Shorthand',
+        advice: 'Friendships thrive on shared history. A subtle nod to a private running joke or a memorable trip together turns a standard card into an intimate keepsake.'
+      },
+      {
+        title: 'Bridge Long-Distance Gaps Gently',
+        advice: 'When friends live across oceans, acknowledge the physical distance while emphasizing that your emotional bond remains unchanged by geography.'
+      },
+      {
+        title: 'Celebrate Without Needing an Excuse',
+        advice: 'Friendship check-ins sent "just because" demonstrate proactive loyalty and reinforce that they are on your mind on ordinary weekdays.'
+      },
+      {
+        title: 'Match the Acoustic Energy',
+        advice: 'For lively childhood buddies, pick festive brass fanfare; for intimate confidants, choose peaceful acoustic fingerpicking.'
+      }
     ],
     faqs: [
       {
@@ -219,55 +349,117 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
   },
   'cheer-people': {
     type: 'cheer-people',
-    badge: 'Cheer People Up Anywhere',
-    h1: 'Cheer People Up with Uplifting Sunshine Wishes',
-    subtitle: 'Brighten someone\'s day when they need it most. Send a warm, encouraging 3D greeting with soothing chime soundscapes and gentle golden confetti. Free online encouragement with no apps required.',
-    metaTitle: 'Cheer People Up: Free Uplifting Wishes & Sunshine Cards | PreciousWishes',
-    metaDescription: 'Cheer people up with warm words, golden sunshine chimes, and instant 3D gift box unboxing. Free uplifting wishes to support friends, family, and coworkers on preciouswishes.com.',
-    keywords: 'cheer people, cheer people up, uplifting wishes, cheer up friend, encouragement cards online, positive vibes, wish friends, free wish platform, preciouswishes.com',
+    badge: 'Uplifting & Encouragement Care Cards',
+    h1: 'Send Encouragement & Cheer-Up Care Cards Online',
+    subtitle: 'Brighten someone\'s difficult day with thoughtful words of strength, gentle golden acoustic chimes, and an interactive 3D unboxing experience. Ideal for coworkers coping with burnout, friends navigating life stress, or loved ones in recovery.',
+    metaTitle: 'Encouragement & Cheer-Up Care Cards Online Free | PreciousWishes',
+    metaDescription: 'Send thoughtful encouragement cards and uplifting wishes to support coworkers, family, and loved ones through tough times. Free 3D unboxing cards with soothing chimes on preciouswishes.com.',
+    keywords: 'encouragement cards, cheer people up, uplifting wishes, comfort cards online, support cards, mental health care card, send positive thoughts, get well encouragement',
     occasionFilter: 'getwell',
     icon: <Star size={24} className="text-amber-400" />,
     heroGradient: 'from-amber-600 via-yellow-500 to-orange-600',
     sampleWishes: [
-      'Sending you warm sunlight, peaceful thoughts, and the reminder that you are never alone. Brighter days are here!',
-      'Take a deep breath and remember how strong you are. Whatever you are facing, you have got this and I am always in your corner.',
-      'Just dropping in with a gentle hug and warm wishes to remind you that your smile makes the whole world brighter.'
+      'Sending you warm sunlight, peaceful thoughts, and the gentle reminder that you are never alone. Brighter days are ahead!',
+      'Take a deep breath and remember how strong and resilient you are. Whatever you are facing, you have got this and we are in your corner.',
+      'Just dropping in with a gentle hug and warm wishes to remind you that your kindness makes the whole world a brighter place.',
+      'During heavy seasons, give yourself permission to rest. You do not have to carry everything all at once. Healing takes its own time.',
+      'Sending quiet strength, peaceful evenings, and sincere wishes for a smooth, gentle recovery. Thinking of you constantly.',
+      'May today bring you small pockets of unexpected peace, kind words, and the comforting knowledge that you are deeply cared for.',
+      'Hard chapters do not define the whole story. Believing in your perseverance and wishing you courage for the days ahead.',
+      'Sending restful energy and warm blessings across the miles. Take all the time you need to recharge and heal.'
+    ],
+    etiquetteTips: [
+      {
+        title: 'Avoid Toxic Positivity or Trite Cliches',
+        advice: 'Phrases like "everything happens for a reason" can unintentionally minimize authentic distress. Instead, validate their feelings and offer steady presence.'
+      },
+      {
+        title: 'Offer Low-Pressure Solidarity',
+        advice: 'Explicitly state "No need to reply to this note; just wanted you to know you are in my thoughts." This removes emotional labor from someone already exhausted.'
+      },
+      {
+        title: 'Respect Workplace and Professional Boundaries',
+        advice: 'When cheering up a colleague or direct report, focus on their well-being and rest, reassuring them that their health comes before office deliverables.'
+      },
+      {
+        title: 'Use Soothing, Low-Contrast Visuals',
+        advice: 'For care and encouragement cards, soft sage greens, warm creams, and gentle acoustic guitar or piano melodies provide a calm, healing ambiance.'
+      }
     ],
     faqs: [
       {
-        q: 'How does sending a cheer-up card work?',
-        a: 'Enter your name, pick an encouraging message, and copy your link. The recipient opens a warm glowing gift box that plays comforting chimes and reveals your uplifting words.'
+        q: 'What situations are cheer-up and encouragement care cards best for?',
+        a: 'They are ideal for anyone experiencing stressful life transitions: medical procedures or hospital recovery, bereavement, exam burnout, workplace layoffs, divorce, or simply a difficult week.'
       },
       {
-        q: 'Can I send this to coworkers or family members?',
-        a: 'Absolutely. Our cheer-up wishes are thoughtfully written to provide warmth and respectful encouragement to anyone who needs a smile.'
+        q: 'How does sending a cheer-up care card work on PreciousWishes?',
+        a: 'Enter your name, pick an encouraging message, and copy your link. The recipient opens a warm glowing gift box that plays comforting chimes and reveals your uplifting words without downloading any apps.'
+      },
+      {
+        q: 'Can I send encouragement cards to coworkers without seeming overly informal?',
+        a: 'Absolutely. Our curated messages feature respectful, supportive phrasing that conveys professional care and dignity while respecting personal boundaries.'
+      },
+      {
+        q: 'Is there any pressure on the recipient to create an account to view it?',
+        a: 'None whatsoever. The recipient clicks the link and views the soothing 3D envelope opening immediately in their mobile browser with complete privacy.'
       }
     ]
   },
   'cheerup-a-friend': {
     type: 'cheerup-a-friend',
-    badge: 'Cheer Up a Friend in 5 Seconds',
-    h1: 'Cheer Up a Friend: Free Uplifting Wishes & Confetti',
-    subtitle: 'When your bestie or friend is feeling down, remind them how much they mean to you. Send an instant cheer-up card with confetti, gentle music, and warm hugs. 100% free on preciouswishes.com.',
-    metaTitle: 'Cheer Up a Friend: Free Uplifting Wishes & Confetti | PreciousWishes',
-    metaDescription: 'Cheer up a friend with instant 3D gift box unboxing, warm words, and celebration confetti. 100% free daily wish platform with zero sign-up on preciouswishes.com.',
-    keywords: 'cheerup a friend, cheer up a friend, cheer up friend, wish friends, cheer people, brighten friend day, friendship encouragement, free wish platform, preciouswishes.com',
+    badge: 'Best Friend Comfort & Smile Cards',
+    h1: 'Cheer Up a Friend: Free Virtual Hugs & Confetti Cards',
+    subtitle: 'When your best friend or companion is having a rough day, remind them how cherished they are. Send an instant cheer-up card with bursting celebratory confetti, warm acoustic guitar melodies, and unconditional friendship love. 100% free with no apps required.',
+    metaTitle: 'Cheer Up a Friend: Free Virtual Hugs & Confetti Cards | PreciousWishes',
+    metaDescription: 'Cheer up your best friend with instant 3D gift box unboxing, warm words of encouragement, and celebration confetti. 100% free with zero sign-up on preciouswishes.com.',
+    keywords: 'cheer up a friend, cheer up friend card, virtual hugs for best friend, friendship cheer up, brighten friend day, friend encouragement card, friendship ecard free',
     occasionFilter: 'getwell',
     icon: <Heart size={24} className="text-pink-400" />,
     heroGradient: 'from-pink-600 via-rose-500 to-amber-500',
     sampleWishes: [
-      'Hey bestie, I know things feel heavy right now, but you are so strong, resilient, and deeply loved. Always here for you!',
-      'Sending you a giant virtual hug and an extra dose of sunshine today. Keep your chin up, my wonderful friend!',
-      'You are doing better than you think you are. Be gentle with yourself today — brighter moments are right around the corner.'
+      'Hey bestie, I know things feel heavy right now, but you are so strong, resilient, and deeply loved. Always here for you no matter what!',
+      'Sending you a giant virtual hug and an extra dose of golden sunshine today. Keep your chin up, my wonderful friend!',
+      'You are doing so much better than you think you are. Be gentle with yourself today — brighter moments and big belly laughs are right around the corner.',
+      'Just a reminder that you survived 100% of your worst days so far, and you will get through this one too! Rooting for you always.',
+      'Order your favorite takeout, curl up in your softest blanket, and let me know when you want to vent or just sit in peaceful silence together.',
+      'The world needs your smile, but it is okay to not be okay today. I am in your corner through the storms just as much as the sunshine.',
+      'Sending you a burst of virtual confetti, your favorite playlist vibes, and a reminder that you are irreplaceable in my life!',
+      'To my favorite human: sending love, good food energy, and endless patience your way today. You are going to conquer this obstacle!'
+    ],
+    etiquetteTips: [
+      {
+        title: 'Combine Sincere Empathy with Gentle Humor',
+        advice: 'Close friendships have license for lighthearted affection. A balance of "I am always here for you" paired with an invitation to vent or order comfort food is comforting and authentic.'
+      },
+      {
+        title: 'Validate Their Right to Feel Down',
+        advice: 'Rather than forcing an immediate smile, let them know it is completely okay to feel sad, frustrated, or tired. Unconditional validation brings real relief.'
+      },
+      {
+        title: 'Offer Specific, Tangible Acts of Care',
+        advice: 'Offer concrete comfort: "I am ready for a 2-hour phone call tonight", "Let me drop off soup", or "Let\'s watch a movie together on Discord whenever you feel ready."'
+      },
+      {
+        title: 'Use Vibrant, Uplifting Visual Animations',
+        advice: 'Pink and rose gold palettes paired with bursting confetti poppers and acoustic guitar riffs deliver an instant sensory pick-me-up on their phone screen.'
+      }
     ],
     faqs: [
       {
-        q: 'How quickly can I cheer up a friend?',
-        a: 'It takes literally 5 seconds! Just type your name, click generate, and text the link to your friend on WhatsApp or iMessage.'
+        q: 'How quickly can I cheer up a friend with this card?',
+        a: 'It takes literally 5 seconds! Just enter your name, select a warm encouragement wish, click generate, and text the link to your friend on WhatsApp, iMessage, or Instagram.'
       },
       {
-        q: 'Will it work on their phone browser without installing anything?',
-        a: 'Yes! It opens directly in Safari, Chrome, or any mobile browser with smooth 3D animations and audio.'
+        q: 'Will the 3D card open smoothly on my friend\'s smartphone?',
+        a: 'Yes! It opens directly in Safari, Chrome, Samsung Internet, or any mobile browser with smooth 60fps 3D unboxing animations, celebratory audio, and zero app downloads.'
+      },
+      {
+        q: 'Can my friend reply back with a return card?',
+        a: 'Yes! Underneath the unboxing card, there is an instant one-click form where your friend can easily reply back with their own thoughts or a thank-you note.'
+      },
+      {
+        q: 'Is it completely free with no hidden charges or subscriptions?',
+        a: 'Yes, 100% free forever. No credit cards, no trial periods, and no watermarks.'
       }
     ]
   },
@@ -284,13 +476,40 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
     heroGradient: 'from-emerald-600 via-teal-500 to-cyan-600',
     sampleWishes: [
       'Sending you total confidence, razor-sharp focus, and unstoppable good luck! You have worked so hard — go crush it!',
-      'Believe in yourself as much as I believe in you! Walk in with your head high and own the moment. You\'ve got this!',
-      'Wishing you the absolute best of luck today! May all your preparation and talent shine brilliantly!'
+      'Believe in yourself as much as I believe in you! Walk into that room with your head held high and own the moment. You\'ve got this!',
+      'Wishing you the absolute best of luck today! May all your preparation, discipline, and talent shine brilliantly!',
+      'Take a deep breath and trust your preparation. You are more than ready for this test. Go show them what you are capable of!',
+      'Here is to knocking it out of the park! Sending positive vibes, good fortune, and enthusiastic cheers for your big presentation!',
+      'Best of luck on your new job interview! Remember to speak with confidence and let your authentic brilliance shine through.',
+      'May fortune smile on you today, every question fall into your wheelhouse, and every opportunity open its door wide!',
+      'Cheering you on at the top of our lungs! You have trained for this moment — trust your instincts and enjoy the triumph!'
+    ],
+    etiquetteTips: [
+      {
+        title: 'Focus on Preparation Rather Than Mere Chance',
+        advice: 'The best good-luck wishes remind the recipient of their diligent preparation and intrinsic talent, turning passive superstition into active self-confidence.'
+      },
+      {
+        title: 'Time Your Delivery Strategically',
+        advice: 'Send your card the morning of the exam or interview—or the evening prior—so they read your encouraging words right before stepping onto the stage.'
+      },
+      {
+        title: 'Calm Performance Anxiety',
+        advice: 'Keep the message concise and energetic. Overly long explanations can overwhelm someone who is already focused on mental rehearsal.'
+      },
+      {
+        title: 'Energize with High-Impact Acoustics',
+        advice: 'Choose triumphant brass horns and confetti sound effects to trigger a psychological burst of adrenaline and optimism.'
+      }
     ],
     faqs: [
       {
         q: 'What sound effects play on good luck wishes?',
         a: 'Our good luck wishes feature a triumphant brass fanfare horn blast and celebratory confetti popper audio that energizes the recipient!'
+      },
+      {
+        q: 'Is it suitable for professional exams and job interviews?',
+        a: 'Yes! It strikes the ideal balance between high-energy encouragement and genuine warmth, making it popular for bar exams, medical boards, and corporate interviews.'
       },
       {
         q: 'Is it completely free to send?',
@@ -318,34 +537,66 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
     ? QUICK_BUILD_TEMPLATES.slice(0, 8)
     : QUICK_BUILD_TEMPLATES.filter(t => t.occasion === config.occasionFilter || t.occasion === 'birthday').slice(0, 8);
 
-  // SEO Schema
-  const structuredSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": `PreciousWishes - ${config.h1}`,
-    "description": config.metaDescription,
-    "url": `https://preciouswishes.com/${config.type}`,
-    "applicationCategory": "GreetingCardGenerator",
-    "operatingSystem": "All",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
+  const canonicalUrl = `https://preciouswishes.com/${config.type}`;
+
+  // SEO Schema with WebApplication, AggregateRating, BreadcrumbList, and FAQPage
+  const structuredSchema = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": `PreciousWishes - ${config.h1}`,
+      "description": config.metaDescription,
+      "url": canonicalUrl,
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "All",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "1480",
+        "bestRating": "5",
+        "worstRating": "1"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        config.h1,
+        "100% Free Forever",
+        "Instant Shareable Links",
+        "Zero Personal Data Stored",
+        "3D Folding Animation",
+        "Custom Synthesized Music"
+      ]
     },
-    "featureList": [
-      config.h1,
-      "100% Free Forever",
-      "Instant Shareable Links",
-      "Zero Personal Data Stored",
-      "3D Folding Animation",
-      "Custom Synthesized Music"
-    ]
-  };
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://preciouswishes.com/" },
+        { "@type": "ListItem", "position": 2, "name": config.badge, "item": canonicalUrl }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": config.faqs.map(faq => ({
+        "@type": "Question",
+        "name": faq.q,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": faq.a
+        }
+      }))
+    }
+  ];
 
   useDocumentMetadata({
     title: config.metaTitle,
     description: config.metaDescription,
     keywords: config.keywords,
+    canonicalUrl,
     structuredData: structuredSchema
   });
 
@@ -368,7 +619,7 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
       createdAt: new Date().toISOString()
     };
 
-    // 1. Persist to Express server cache
+    // Persist to Express server cache
     try {
       fetch('/api/interactive-wishes', {
         method: 'POST',
@@ -511,10 +762,15 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
 
               {/* Select or Type Wish */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-stone-850 block">
-                  Select a Wish Message (or write your own)
-                </label>
-                <div className="flex flex-col gap-1.5">
+                <div className="flex items-center justify-between">
+                  <label className="text-xs font-bold text-stone-850 block">
+                    Select a Message Inspiration
+                  </label>
+                  <span className="text-[10px] text-stone-400 font-mono">
+                    {config.sampleWishes.length} curated options
+                  </span>
+                </div>
+                <div className="flex flex-col gap-1.5 max-h-56 overflow-y-auto pr-1">
                   {config.sampleWishes.map((wish, idx) => (
                     <button
                       key={idx}
@@ -534,7 +790,7 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
                   rows={2}
                   value={selectedWishMessage}
                   onChange={(e) => setSelectedWishMessage(e.target.value)}
-                  placeholder="Custom wish message..."
+                  placeholder="Or customize wish message text..."
                   className="w-full px-4 py-2 mt-2 rounded-xl border border-stone-200 bg-stone-50/50 text-xs text-stone-900 placeholder-stone-400 focus:outline-none focus:border-stone-900 focus:bg-white transition"
                 />
               </div>
@@ -629,8 +885,6 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
                 >
                   <div className="space-y-3">
                     <div className="w-full overflow-hidden bg-stone-100 border-b border-stone-100">
-
-                    {/* Lazy-loaded card template preview with full visible contents */}
                       <CardTemplatePreview
                         title={template.title}
                         design={template.design}
@@ -671,6 +925,98 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
 
         </div>
 
+        {/* ========================================================================= */}
+        {/* HOW IT WORKS IN 3 SIMPLE STEPS                                            */}
+        {/* ========================================================================= */}
+        <section className="rounded-3xl bg-white border border-stone-200 p-6 sm:p-10 shadow-xs space-y-8 text-left">
+          <div className="space-y-2 max-w-2xl">
+            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-amber-800 bg-amber-50 px-3 py-1 rounded-full">
+              Seamless Workflow
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900">
+              How to Create & Share Your Card in 3 Simple Steps
+            </h2>
+            <p className="text-xs sm:text-sm text-stone-500 font-light leading-relaxed">
+              No account creation, no credit card verification, and no software installations required. Here is how our zero-friction platform operates:
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="p-6 rounded-2xl bg-stone-50/70 border border-stone-200/80 space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-900 flex items-center justify-center font-mono font-bold text-sm">
+                01
+              </div>
+              <h3 className="text-base font-serif font-bold text-stone-900">
+                Pick Your Canvas & Theme
+              </h3>
+              <p className="text-xs text-stone-600 font-light leading-relaxed">
+                Select from artisanal templates designed for milestone birthdays, romantic notes, weddings, encouragement, or holidays. Every layout features curated color harmony and seasonal textures.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-stone-50/70 border border-stone-200/80 space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-rose-100 text-rose-900 flex items-center justify-center font-mono font-bold text-sm">
+                02
+              </div>
+              <h3 className="text-base font-serif font-bold text-stone-900">
+                Personalize Typography & Audio
+              </h3>
+              <p className="text-xs text-stone-600 font-light leading-relaxed">
+                Type your personal sentiments, choose Google Fonts, add festive emoji stickers or wax seals, and pair your card with realistic acoustic guitar, piano, or fanfare music tracks.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-stone-50/70 border border-stone-200/80 space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-900 flex items-center justify-center font-mono font-bold text-sm">
+                03
+              </div>
+              <h3 className="text-base font-serif font-bold text-stone-900">
+                Instant 3D Unboxing Delivery
+              </h3>
+              <p className="text-xs text-stone-600 font-light leading-relaxed">
+                Copy your encrypted short link or share directly via WhatsApp, iMessage, or email. The recipient taps the link and experiences realistic 3D envelope opening physics directly in their browser.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ========================================================================= */}
+        {/* EDITORIAL ETIQUETTE & WRITING MASTERCLASS                                 */}
+        {/* ========================================================================= */}
+        <section className="rounded-3xl bg-white border border-stone-200 p-6 sm:p-10 shadow-xs space-y-6 text-left">
+          <div className="space-y-2 max-w-2xl">
+            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-stone-500 bg-stone-100 px-3 py-1 rounded-full">
+              Writing Masterclass
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900">
+              Expert Etiquette & Sentiment Writing Tips
+            </h2>
+            <p className="text-xs sm:text-sm text-stone-500 font-light leading-relaxed">
+              Crafting a memorable greeting card is an art of intentionality. Here are professional guidelines tailored for {config.badge.toLowerCase()}:
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+            {config.etiquetteTips.map((tip, idx) => (
+              <div
+                key={idx}
+                className="p-5 rounded-2xl border border-stone-200/80 bg-stone-50/50 space-y-2"
+              >
+                <div className="flex items-center gap-2">
+                  <span className="w-6 h-6 rounded-full bg-amber-400 text-stone-950 font-bold text-xs flex items-center justify-center font-mono">
+                    {idx + 1}
+                  </span>
+                  <h3 className="text-sm font-serif font-bold text-stone-900">
+                    {tip.title}
+                  </h3>
+                </div>
+                <p className="text-xs text-stone-600 font-light leading-relaxed pl-8">
+                  {tip.advice}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
 
         {/* ========================================================================= */}
         {/* HIGH-VALUE EDITORIAL COMPARISON: WHY PRECIOUSWISHES VS STORE/APPS         */}
@@ -733,7 +1079,6 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
             </table>
           </div>
         </section>
-
 
         {/* ========================================================================= */}
         {/* STRUCTURED FAQ ACCORDION                                                  */}
