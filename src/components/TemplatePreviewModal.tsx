@@ -77,25 +77,25 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label={`Preview of ${template.title}`}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-3 sm:p-5 backdrop-blur-xs animate-fadeIn select-none"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-2.5 sm:p-4 md:p-6 backdrop-blur-xs animate-fadeIn select-none overflow-y-auto"
       onClick={handleClose}
     >
       <div
-        className="w-full max-w-lg rounded-3xl bg-white border border-stone-200/90 p-5 sm:p-6 shadow-2xl space-y-4 max-h-[94vh] flex flex-col animate-scaleUp"
+        className="w-full max-w-lg rounded-2xl sm:rounded-3xl bg-white border border-stone-200/90 p-3.5 sm:p-5 md:p-6 shadow-2xl space-y-3 sm:space-y-4 max-h-[92dvh] sm:max-h-[90vh] flex flex-col animate-scaleUp my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="flex justify-between items-center border-b border-stone-100 pb-3">
-          <div className="space-y-0.5 pr-3">
-            <div className="flex items-center gap-2">
-              <span className="text-[10px] font-mono font-bold text-amber-800 uppercase tracking-wider bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200/60">
+        <div className="flex justify-between items-center border-b border-stone-100 pb-2.5 sm:pb-3 shrink-0">
+          <div className="space-y-0.5 pr-2 sm:pr-3 min-w-0">
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <span className="text-[9px] sm:text-[10px] font-mono font-bold text-amber-800 uppercase tracking-wider bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200/60 shrink-0">
                 {template.tag || template.occasion}
               </span>
-              <span className="text-[11px] text-stone-400 capitalize hidden sm:inline">
+              <span className="text-[10px] sm:text-[11px] text-stone-400 capitalize truncate">
                 • {template.occasion}
               </span>
             </div>
-            <h3 className="text-base sm:text-lg font-bold font-serif text-stone-900 leading-snug line-clamp-1">
+            <h3 className="text-sm sm:text-base md:text-lg font-bold font-serif text-stone-900 leading-snug truncate">
               {template.title}
             </h3>
           </div>
@@ -103,7 +103,7 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
           <button
             type="button"
             onClick={handleClose}
-            className="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-500 hover:text-stone-900 flex items-center justify-center transition cursor-pointer shrink-0"
+            className="w-9 h-9 sm:w-8 sm:h-8 rounded-full bg-stone-100 hover:bg-stone-200 active:scale-95 text-stone-500 hover:text-stone-900 flex items-center justify-center transition cursor-pointer shrink-0"
             aria-label="Close Preview"
           >
             <X size={16} />
@@ -111,8 +111,8 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
         </div>
 
         {/* Modal Body: Full Fidelity Greeting Card Preview */}
-        <div className="w-full flex-1 min-h-0 flex items-center justify-center overflow-hidden rounded-2xl bg-stone-50 border border-stone-200/80 p-2 sm:p-3">
-          <div className="w-full max-w-[340px] sm:max-w-[380px] max-h-[500px] flex items-center justify-center">
+        <div className="w-full flex-1 min-h-0 flex items-center justify-center overflow-hidden rounded-xl sm:rounded-2xl bg-stone-50/90 border border-stone-200/80 p-1.5 sm:p-3">
+          <div className="w-full max-w-[275px] xs:max-w-[315px] sm:max-w-[370px] max-h-[440px] flex items-center justify-center">
             <CardTemplatePreview
               title={template.title}
               design={template.design}
@@ -124,28 +124,28 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
         </div>
 
         {/* Modal Footer Controls */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2 border-t border-stone-100">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 sm:gap-3 pt-2 border-t border-stone-100 shrink-0">
           {/* Music Soundtrack Preview Button */}
           {hasMusic ? (
             <button
               type="button"
               onClick={toggleMusicPreview}
-              className={`px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer border ${
+              className={`px-3 py-2 sm:py-2.5 min-h-[40px] rounded-xl text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer border active:scale-98 ${
                 isPlayingAudio
-                  ? 'bg-amber-100/80 text-amber-900 border-amber-300 shadow-2xs'
+                  ? 'bg-amber-100/90 text-amber-950 border-amber-300 shadow-2xs font-bold'
                   : 'bg-stone-50 hover:bg-stone-100 text-stone-700 border-stone-200'
               }`}
-              title="Preview procedural synthesized soundtrack"
+              title="Preview 3-piece live band soundtrack"
             >
               {isPlayingAudio ? (
                 <>
-                  <VolumeX size={14} className="text-amber-700 animate-pulse" />
-                  <span>Pause Music</span>
+                  <VolumeX size={14} className="text-amber-700 animate-pulse shrink-0" />
+                  <span className="truncate">Pause Music</span>
                 </>
               ) : (
                 <>
-                  <Volume2 size={14} className="text-stone-600" />
-                  <span>Listen to Music ({template.design.musicInstrument || 'Chime'})</span>
+                  <Volume2 size={14} className="text-stone-600 shrink-0" />
+                  <span className="truncate">Listen to Music ({template.design.musicInstrument || 'Live Trio'})</span>
                 </>
               )}
             </button>
@@ -159,14 +159,14 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
             <button
               type="button"
               onClick={handleClose}
-              className="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs font-bold text-stone-600 hover:bg-stone-100 transition cursor-pointer"
+              className="flex-1 sm:flex-initial px-4 py-2 sm:py-2.5 min-h-[40px] rounded-xl text-xs font-bold text-stone-600 hover:bg-stone-100 active:scale-98 transition cursor-pointer flex items-center justify-center"
             >
               Close
             </button>
             <button
               type="button"
               onClick={handleCustomize}
-              className="flex-1 sm:flex-initial px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-bold cursor-pointer shadow-sm active:scale-98 transition flex items-center justify-center gap-1.5"
+              className="flex-1 sm:flex-initial px-5 sm:px-6 py-2 sm:py-2.5 min-h-[40px] rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-bold cursor-pointer shadow-xs active:scale-98 transition flex items-center justify-center gap-1.5"
             >
               <span>Customize Card</span>
               <ArrowRight size={13} />

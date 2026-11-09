@@ -576,7 +576,16 @@ export class MelodicSynthesizer {
     return this.currentOccasion;
   }
 
-  constructor() {}
+  constructor() {
+    // Seamless mobile resume when returning from background or locked screen
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && this.ctx && this.isSynthesizing && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      });
+    }
+  }
 
   // Generate stereo acoustic concert hall impulse response with warm timber reflections
   private createImpulseResponse(ctx: AudioContext, duration = 2.0, decay = 2.2): AudioBuffer {
@@ -636,16 +645,26 @@ export class MelodicSynthesizer {
       // Acoustic bus input (collects all panned instrument sections)
       this.busInput = this.ctx.createGain();
 
-      const canPan = typeof this.ctx.createStereoPanner === 'function';
+      // Create Stereo Panner Nodes & Sub-Buses with mobile WebKit safety
+      let canPan = false;
+      try {
+        canPan = typeof this.ctx.createStereoPanner === 'function';
+      } catch {
+        canPan = false;
+      }
 
       // 1. Lead Soloist Bus (Stage Right-Center: +0.16)
       this.leadBus = this.ctx.createGain();
       this.leadBus.gain.setValueAtTime(0.88, this.ctx.currentTime);
       if (canPan) {
-        const leadPanner = this.ctx.createStereoPanner();
-        leadPanner.pan.setValueAtTime(0.16, this.ctx.currentTime);
-        this.leadBus.connect(leadPanner);
-        leadPanner.connect(this.busInput);
+        try {
+          const leadPanner = this.ctx.createStereoPanner();
+          leadPanner.pan.setValueAtTime(0.16, this.ctx.currentTime);
+          this.leadBus.connect(leadPanner);
+          leadPanner.connect(this.busInput);
+        } catch {
+          this.leadBus.connect(this.busInput);
+        }
       } else {
         this.leadBus.connect(this.busInput);
       }
@@ -654,10 +673,14 @@ export class MelodicSynthesizer {
       this.compingBus = this.ctx.createGain();
       this.compingBus.gain.setValueAtTime(0.72, this.ctx.currentTime);
       if (canPan) {
-        const compingPanner = this.ctx.createStereoPanner();
-        compingPanner.pan.setValueAtTime(-0.28, this.ctx.currentTime);
-        this.compingBus.connect(compingPanner);
-        compingPanner.connect(this.busInput);
+        try {
+          const compingPanner = this.ctx.createStereoPanner();
+          compingPanner.pan.setValueAtTime(-0.28, this.ctx.currentTime);
+          this.compingBus.connect(compingPanner);
+          compingPanner.connect(this.busInput);
+        } catch {
+          this.compingBus.connect(this.busInput);
+        }
       } else {
         this.compingBus.connect(this.busInput);
       }
@@ -666,10 +689,14 @@ export class MelodicSynthesizer {
       this.bassBus = this.ctx.createGain();
       this.bassBus.gain.setValueAtTime(0.85, this.ctx.currentTime);
       if (canPan) {
-        const bassPanner = this.ctx.createStereoPanner();
-        bassPanner.pan.setValueAtTime(0.0, this.ctx.currentTime);
-        this.bassBus.connect(bassPanner);
-        bassPanner.connect(this.busInput);
+        try {
+          const bassPanner = this.ctx.createStereoPanner();
+          bassPanner.pan.setValueAtTime(0.0, this.ctx.currentTime);
+          this.bassBus.connect(bassPanner);
+          bassPanner.connect(this.busInput);
+        } catch {
+          this.bassBus.connect(this.busInput);
+        }
       } else {
         this.bassBus.connect(this.busInput);
       }
@@ -678,10 +705,14 @@ export class MelodicSynthesizer {
       this.percussionBus = this.ctx.createGain();
       this.percussionBus.gain.setValueAtTime(0.58, this.ctx.currentTime);
       if (canPan) {
-        const percPanner = this.ctx.createStereoPanner();
-        percPanner.pan.setValueAtTime(-0.08, this.ctx.currentTime);
-        this.percussionBus.connect(percPanner);
-        percPanner.connect(this.busInput);
+        try {
+          const percPanner = this.ctx.createStereoPanner();
+          percPanner.pan.setValueAtTime(-0.08, this.ctx.currentTime);
+          this.percussionBus.connect(percPanner);
+          percPanner.connect(this.busInput);
+        } catch {
+          this.percussionBus.connect(this.busInput);
+        }
       } else {
         this.percussionBus.connect(this.busInput);
       }
@@ -729,8 +760,25 @@ export class MelodicSynthesizer {
     }
 
     if (this.ctx && this.ctx.state === 'suspended') {
-      this.ctx.resume();
+      this.ctx.resume().catch(() => {});
     }
+  }
+
+  // Mobile Web Audio unlock helper (safely resumes context and warms up iOS hardware on touch)
+  public unlockAudioOnMobile() {
+    this.initContext();
+    if (this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {});
+    }
+    try {
+      if (this.ctx) {
+        const silent = this.ctx.createBuffer(1, 1, 22050);
+        const src = this.ctx.createBufferSource();
+        src.buffer = silent;
+        src.connect(this.ctx.destination);
+        src.start(0);
+      }
+    } catch {}
   }
 
   public setVolume(vol: number) {
@@ -750,6 +798,9 @@ export class MelodicSynthesizer {
 
   public playMelody(occasionId: string, instrument: SynthInstrument = 'celeste') {
     this.initContext();
+    if (this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {});
+    }
     this.stop(); // Clear any running schedulers
 
     this.currentOccasion = occasionId;
