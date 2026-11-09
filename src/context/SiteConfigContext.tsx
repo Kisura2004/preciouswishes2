@@ -76,21 +76,28 @@ const getInitialSiteConfig = (): SiteConfigState => {
 
   try {
     if (typeof window !== 'undefined') {
+      // 1. Authoritative: Preloaded config injected by server directly into HTML <head> for SSR
+      const preloaded = (window as any).__PRELOADED_SITE_CONFIG__;
+      if (preloaded && preloaded.features) {
+        features = { ...DEFAULT_FEATURES, ...preloaded.features };
+        if (preloaded.branding) {
+          branding = { ...DEFAULT_BRANDING, ...preloaded.branding };
+        }
+      }
+
+      // Check localStorage only for custom templates and elements (features are NEVER cached to prevent stale states)
       const cached = localStorage.getItem('preciouswishes_site_config');
       if (cached) {
         const parsed = JSON.parse(cached);
-        if (parsed.branding) {
-          branding = { ...DEFAULT_BRANDING, ...parsed.branding };
-        }
-        if (parsed.features) {
-          features = { ...DEFAULT_FEATURES, ...parsed.features };
-        }
         if (Array.isArray(parsed.templates)) templates = parsed.templates;
         if (Array.isArray(parsed.elements)) elements = parsed.elements;
+        if (parsed.branding && (!preloaded || !preloaded.branding)) {
+          branding = { ...DEFAULT_BRANDING, ...parsed.branding };
+        }
       }
     }
   } catch (e) {
-    console.warn('Error reading initial site config from localStorage:', e);
+    console.warn('Error reading initial site config:', e);
   }
 
   return { branding, features, templates, elements };
@@ -158,9 +165,6 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   };
 
   const fetchConfig = async () => {
-    // Read local cache first for instant initial load
-    let localBranding = DEFAULT_BRANDING;
-    let localFeatures = DEFAULT_FEATURES;
     let localTemplates: any[] = [];
     let localElements: any[] = [];
 
@@ -168,23 +172,12 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     if (cached) {
       try {
         const parsed = JSON.parse(cached);
-        if (parsed.branding) localBranding = { ...DEFAULT_BRANDING, ...parsed.branding };
-        if (parsed.features) localFeatures = { ...DEFAULT_FEATURES, ...parsed.features };
         if (Array.isArray(parsed.templates)) localTemplates = parsed.templates;
         if (Array.isArray(parsed.elements)) localElements = parsed.elements;
       } catch (e) {
-        console.warn('Invalid cached site config:', e);
+        console.warn('Invalid cached templates/elements:', e);
       }
     }
-
-    // Immediately set cached configuration to eliminate rendering delays
-    setSiteConfig((prev) => ({
-      branding: { ...DEFAULT_BRANDING, ...localBranding },
-      features: { ...DEFAULT_FEATURES, ...localFeatures },
-      templates: localTemplates.length > 0 ? localTemplates : prev.templates,
-      elements: localElements.length > 0 ? localElements : prev.elements,
-      stats: prev.stats
-    }));
 
     let fsBranding: any = null;
     let fsFeatures: any = null;
@@ -259,25 +252,22 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       finalElements = Array.from(map.values());
     }
 
+    // Live Firestore features strictly override server defaults and any stale local cache
     const finalFeatures: SiteFeatures = {
       ...DEFAULT_FEATURES,
-      ...localFeatures,
-      ...apiFeatures,
-      ...fsFeatures,
+      ...(apiFeatures || {}),
+      ...(fsFeatures || {}),
     };
 
     const finalBranding = {
       ...DEFAULT_BRANDING,
-      ...localBranding,
-      ...apiBranding,
-      ...fsBranding,
+      ...(apiBranding || {}),
+      ...(fsBranding || {}),
       logoSvg: (fsBranding?.logoSvg && fsBranding.logoSvg.trim()) ||
                (apiBranding?.logoSvg && apiBranding.logoSvg.trim()) ||
-               (localBranding?.logoSvg && localBranding.logoSvg.trim()) ||
                DEFAULT_BRANDING.logoSvg,
       faviconSvg: (fsBranding?.faviconSvg && fsBranding.faviconSvg.trim()) ||
                   (apiBranding?.faviconSvg && apiBranding.faviconSvg.trim()) ||
-                  (localBranding?.faviconSvg && localBranding.faviconSvg.trim()) ||
                   DEFAULT_BRANDING.faviconSvg,
     };
 
@@ -295,7 +285,17 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     };
 
     setSiteConfig(mergedConfig);
-    localStorage.setItem('preciouswishes_site_config', JSON.stringify(mergedConfig));
+
+    // Save only templates and elements to localStorage (features are purely live via Firestore)
+    try {
+      localStorage.setItem('preciouswishes_site_config', JSON.stringify({
+        branding: finalBranding,
+        templates: finalTemplates,
+        elements: finalElements
+      }));
+    } catch (storageErr) {
+      // Non-fatal quota warning
+    }
 
     if (finalBranding.faviconSvg) {
       updateFavicon(finalBranding.faviconSvg);
@@ -307,44 +307,39 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     fetchConfig();
 
     // Subscribe to real-time changes in Firestore (Branding & Feature Toggles)
+    // Instantly fires whenever an admin updates toggles in the admin panel
     const unsubBranding = onSnapshot(doc(db, 'site_config', 'main'), (docSnap) => {
       if (docSnap.exists()) {
         const data = docSnap.data();
-        setSiteConfig((prev) => {
-          let hasChanges = false;
-          let newBranding = prev.branding;
-          let newFeatures = prev.features;
+        if (data) {
+          setSiteConfig((prev) => {
+            const nextFeatures: SiteFeatures = {
+              ...DEFAULT_FEATURES,
+              ...(data.features || {}),
+            };
 
-          if (data && data.branding) {
-            newBranding = {
+            const nextBranding: SiteBranding = data.branding ? {
               ...DEFAULT_BRANDING,
               ...prev.branding,
               ...data.branding,
-              logoSvg: (data.branding.logoSvg && data.branding.logoSvg.trim()) || prev.branding.logoSvg || DEFAULT_BRANDING.logoSvg,
-              faviconSvg: (data.branding.faviconSvg && data.branding.faviconSvg.trim()) || prev.branding.faviconSvg || DEFAULT_BRANDING.faviconSvg,
-            };
-            hasChanges = true;
-          }
+              logoSvg: data.branding.logoSvg?.trim() || prev.branding.logoSvg || DEFAULT_BRANDING.logoSvg,
+              faviconSvg: data.branding.faviconSvg?.trim() || prev.branding.faviconSvg || DEFAULT_BRANDING.faviconSvg,
+            } : prev.branding;
 
-          if (data && data.features) {
-            newFeatures = {
-              ...DEFAULT_FEATURES,
-              ...prev.features,
-              ...data.features,
+            // Return a brand new object to force React component tree re-renders across all consumers
+            return {
+              ...prev,
+              branding: nextBranding,
+              features: nextFeatures,
             };
-            hasChanges = true;
-          }
+          });
 
-          if (hasChanges) {
-            const updated = { ...prev, branding: newBranding, features: newFeatures };
-            localStorage.setItem('preciouswishes_site_config', JSON.stringify(updated));
-            if (newBranding.faviconSvg) updateFavicon(newBranding.faviconSvg);
-            return updated;
+          if (data.branding?.faviconSvg) {
+            updateFavicon(data.branding.faviconSvg);
           }
-          return prev;
-        });
+        }
       }
-    }, (err) => console.warn('Realtime config listener error:', err));
+    }, (err) => console.warn('Realtime site_config listener error:', err));
 
     const unsubTemplates = onSnapshot(collection(db, 'templates'), (querySnap) => {
       const liveTemplates: any[] = [];
@@ -352,11 +347,10 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         if (d.data() && d.data().id) liveTemplates.push(d.data());
       });
       if (liveTemplates.length > 0) {
-        setSiteConfig((prev) => {
-          const updated = { ...prev, templates: liveTemplates };
-          localStorage.setItem('preciouswishes_site_config', JSON.stringify(updated));
-          return updated;
-        });
+        setSiteConfig((prev) => ({
+          ...prev,
+          templates: liveTemplates
+        }));
       }
     }, (err) => console.warn('Realtime templates listener error:', err));
 
@@ -366,26 +360,24 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         if (d.data() && d.data().id) liveElements.push(d.data());
       });
       if (liveElements.length > 0) {
-        setSiteConfig((prev) => {
-          const updated = { ...prev, elements: liveElements };
-          localStorage.setItem('preciouswishes_site_config', JSON.stringify(updated));
-          return updated;
-        });
+        setSiteConfig((prev) => ({
+          ...prev,
+          elements: liveElements
+        }));
       }
     }, (err) => console.warn('Realtime elements listener error:', err));
 
-    // Cross-tab synchronization via BroadcastChannel
+    // Cross-tab synchronization via BroadcastChannel for instant zero-latency same-origin updates
     let broadcastChannel: BroadcastChannel | null = null;
     if (typeof window !== 'undefined' && 'BroadcastChannel' in window) {
       try {
         broadcastChannel = new BroadcastChannel('preciouswishes_config_sync');
         broadcastChannel.onmessage = (event) => {
           if (event.data?.type === 'FEATURES_UPDATED' && event.data.features) {
-            setSiteConfig((prev) => {
-              const updated = { ...prev, features: { ...prev.features, ...event.data.features } };
-              localStorage.setItem('preciouswishes_site_config', JSON.stringify(updated));
-              return updated;
-            });
+            setSiteConfig((prev) => ({
+              ...prev,
+              features: { ...prev.features, ...event.data.features }
+            }));
           }
         };
       } catch (bcErr) {
@@ -393,15 +385,14 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       }
     }
 
-    // Storage event listener for cross-window synchronization
+    // Storage event listener for cross-window template/element synchronization
     const handleStorageChange = (e: StorageEvent) => {
       if (e.key === 'preciouswishes_site_config' && e.newValue) {
         try {
           const parsed = JSON.parse(e.newValue);
-          if (parsed && parsed.features) {
+          if (parsed) {
             setSiteConfig((prev) => ({
               ...prev,
-              features: { ...prev.features, ...parsed.features },
               branding: parsed.branding || prev.branding,
               templates: parsed.templates || prev.templates,
               elements: parsed.elements || prev.elements
@@ -425,19 +416,21 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
 
   const updateFeatures = async (newFeatures: Partial<SiteFeatures>): Promise<boolean> => {
     try {
-      const updatedFeatures: SiteFeatures = {
-        ...siteConfig.features,
-        ...newFeatures,
-      };
+      let updatedFeatures: SiteFeatures = { ...DEFAULT_FEATURES, ...newFeatures };
 
-      // 1. Immediately update state and local cache for instant UI response
+      // 1. Immediately update state in the current provider to guarantee instant local response
       setSiteConfig((prev) => {
-        const next = { ...prev, features: updatedFeatures };
-        localStorage.setItem('preciouswishes_site_config', JSON.stringify(next));
-        return next;
+        updatedFeatures = {
+          ...prev.features,
+          ...newFeatures,
+        };
+        return {
+          ...prev,
+          features: updatedFeatures,
+        };
       });
 
-      // 2. Broadcast immediately to all other tabs and windows
+      // 2. Broadcast immediately across open tabs via BroadcastChannel & window event
       if (typeof window !== 'undefined') {
         try {
           if ('BroadcastChannel' in window) {
@@ -451,25 +444,33 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         window.dispatchEvent(new CustomEvent('preciouswishes_config_updated', { detail: updatedFeatures }));
       }
 
-      // 3. Persist to Firestore and Server API in parallel
+      // 3. Persist to Firestore as the real-time authoritative source across ALL domains & devices
+      // and update Express Server API in parallel
       await Promise.allSettled([
-        setDoc(doc(db, 'site_config', 'main'), { features: updatedFeatures }, { merge: true }),
+        setDoc(doc(db, 'site_config', 'main'), {
+          features: updatedFeatures,
+          updatedAt: new Date().toISOString()
+        }, { merge: true }),
         (async () => {
-          const token = localStorage.getItem('preciouswishes_admin_token') || '';
-          await fetch('/api/admin/features', {
-            method: 'PUT',
-            headers: {
-              'Content-Type': 'application/json',
-              ...(token ? { Authorization: `Bearer ${token}` } : {})
-            },
-            body: JSON.stringify({ features: updatedFeatures })
-          });
+          try {
+            const token = localStorage.getItem('preciouswishes_admin_token') || '';
+            await fetch('/api/admin/features', {
+              method: 'PUT',
+              headers: {
+                'Content-Type': 'application/json',
+                ...(token ? { Authorization: `Bearer ${token}` } : {})
+              },
+              body: JSON.stringify({ features: updatedFeatures })
+            });
+          } catch (apiErr) {
+            console.warn('Server API feature sync non-fatal error:', apiErr);
+          }
         })()
       ]);
 
       return true;
     } catch (err) {
-      console.error('Failed to update features:', err);
+      console.error('Failed to update features in Firestore:', err);
       return false;
     }
   };

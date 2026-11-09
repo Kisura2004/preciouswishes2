@@ -60,7 +60,10 @@ app.use((req, res, next) => {
   if (req.path === "/templates/girlfriends-day" || req.path === "/templates/girlfriend-day") {
     return res.redirect(301, "/templates/girlfriend");
   }
-  if (req.path === "/halloween") {
+  if (req.path === "/halloween" || req.path === "/halloween-cards") {
+    if (siteConfig?.features?.halloweenWishCardEnabled === false) {
+      return res.redirect(302, "/");
+    }
     return res.redirect(301, "/halloween-card");
   }
 
@@ -104,6 +107,9 @@ interface SiteConfig {
   };
   features: {
     interactiveWishCardEnabled: boolean;
+    halloweenWishCardEnabled: boolean;
+    deepawaliWishCardEnabled: boolean;
+    festivalYear?: string;
   };
   templates: any[];
   elements: any[];
@@ -118,7 +124,10 @@ const DEFAULT_CONFIG: SiteConfig = {
     faviconSvg: "" // empty defaults to /favicon.svg
   },
   features: {
-    interactiveWishCardEnabled: true
+    interactiveWishCardEnabled: true,
+    halloweenWishCardEnabled: true,
+    deepawaliWishCardEnabled: true,
+    festivalYear: "auto"
   },
   templates: [],
   elements: [],
@@ -203,6 +212,51 @@ function verifyAdminToken(req: express.Request, res: express.Response, next: exp
   (req as any).adminUsername = activeAdminSessions[token] || "admin";
   next();
 }
+
+// FEATURE ROUTE ACCESS GUARD: Check if feature route is enabled
+function isFeatureRouteAllowed(reqPath: string, features: SiteConfig["features"]): boolean {
+  const p = (reqPath || "/").toLowerCase().split("?")[0].replace(/\/+$/, "") || "/";
+
+  if (features?.halloweenWishCardEnabled === false) {
+    if (p === "/halloween" || p === "/halloween-card" || p === "/halloween-cards" || p === "/templates/halloween") {
+      return false;
+    }
+  }
+
+  if (features?.deepawaliWishCardEnabled === false) {
+    if (
+      p === "/deepawali" ||
+      p === "/deepawali-card" ||
+      p === "/deepawali-cards" ||
+      p === "/diwali" ||
+      p === "/diwali-card" ||
+      p === "/diwali-cards" ||
+      p === "/templates/deepawali" ||
+      p === "/templates/diwali"
+    ) {
+      return false;
+    }
+  }
+
+  if (features?.interactiveWishCardEnabled === false) {
+    if (p === "/wish" || p === "/christmas-card") {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+// Intercept disabled routes and redirect immediately to home with 302
+app.use((req, res, next) => {
+  if (req.path.startsWith("/api") || req.path.startsWith("/assets") || req.path.includes(".")) {
+    return next();
+  }
+  if (!isFeatureRouteAllowed(req.path, siteConfig.features)) {
+    return res.redirect(302, "/");
+  }
+  next();
+});
 
 // PUBLIC API: Get dynamic site config (Branding, Features, Custom Templates, Custom Elements)
 app.get("/api/site-config", (req, res) => {
@@ -1406,27 +1460,47 @@ app.get(["/favicon.ico", "/favicon.svg", "/favicon.png", "/apple-touch-icon.png"
   return res.status(404).end();
 });
 
-function getPreRenderedBodyHtml(cleanPath: string): string {
+function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfig["features"]): string {
   const p = cleanPath.toLowerCase();
+  const isHalloween = features?.halloweenWishCardEnabled !== false;
+  const isDeepawali = features?.deepawaliWishCardEnabled !== false;
+  const isHoliday = features?.interactiveWishCardEnabled !== false;
+
+  const headerNavLinks = [
+    `<a href="/templates" style="color: #44403c; text-decoration: none;">Templates</a>`,
+    ...(isDeepawali ? [`<a href="/deepawali-card" style="color: #f59e0b; font-weight: bold; text-decoration: none;">Deepawali</a>`] : []),
+    ...(isHalloween ? [`<a href="/halloween-card" style="color: #ea580c; font-weight: bold; text-decoration: none;">Halloween</a>`] : []),
+    ...(isHoliday ? [`<a href="/wish" style="color: #16a34a; font-weight: bold; text-decoration: none;">Holiday Card</a>`] : []),
+    `<a href="/templates/girlfriend" style="color: #e11d48; font-weight: bold; text-decoration: none;">Girlfriend's Day</a>`,
+    `<a href="/templates/birthday" style="color: #44403c; text-decoration: none;">Birthday</a>`,
+    `<a href="/templates/wedding" style="color: #44403c; text-decoration: none;">Wedding</a>`,
+    `<a href="/pricing" style="color: #44403c; text-decoration: none;">Pricing</a>`,
+    `<a href="/about" style="color: #44403c; text-decoration: none;">About</a>`,
+    `<a href="/blog" style="color: #44403c; text-decoration: none;">Blog</a>`,
+    `<a href="/faq" style="color: #44403c; text-decoration: none;">FAQ</a>`,
+    `<a href="/contact" style="color: #44403c; text-decoration: none;">Contact</a>`
+  ].join("\n        ");
 
   // Helper header and footer for pre-rendered pages
   const headerHtml = `
     <header style="border-bottom: 1px solid #e7e5e4; padding: 16px 24px; background: #fafaf9; display: flex; justify-content: space-between; align-items: center; font-family: sans-serif;">
       <a href="/" style="font-size: 20px; font-weight: bold; color: #1c1917; text-decoration: none;">PreciousWishes</a>
-      <nav style="display: flex; gap: 16px; font-size: 13px;">
-        <a href="/templates" style="color: #44403c; text-decoration: none;">Templates</a>
-        <a href="/halloween-card" style="color: #ea580c; font-weight: bold; text-decoration: none;">Halloween</a>
-        <a href="/templates/girlfriend" style="color: #e11d48; font-weight: bold; text-decoration: none;">Girlfriend's Day</a>
-        <a href="/templates/birthday" style="color: #44403c; text-decoration: none;">Birthday</a>
-        <a href="/templates/wedding" style="color: #44403c; text-decoration: none;">Wedding</a>
-        <a href="/pricing" style="color: #44403c; text-decoration: none;">Pricing</a>
-        <a href="/about" style="color: #44403c; text-decoration: none;">About</a>
-        <a href="/blog" style="color: #44403c; text-decoration: none;">Blog</a>
-        <a href="/faq" style="color: #44403c; text-decoration: none;">FAQ</a>
-        <a href="/contact" style="color: #44403c; text-decoration: none;">Contact</a>
+      <nav style="display: flex; gap: 16px; font-size: 13px; flex-wrap: wrap;">
+        ${headerNavLinks}
       </nav>
     </header>
   `;
+
+  const footerQuickLinks = [
+    ...(isDeepawali ? [`<li><a href="/deepawali-card" style="color: #f59e0b; font-weight: bold;">Deepawali & Diwali Cards</a></li>`] : []),
+    ...(isHalloween ? [`<li><a href="/halloween-card" style="color: #ea580c; font-weight: bold;">Halloween Greeting Cards</a></li>`] : []),
+    ...(isHoliday ? [`<li><a href="/wish" style="color: #16a34a; font-weight: bold;">Holiday & Christmas Wishes</a></li>`] : []),
+    `<li><a href="/templates/girlfriend" style="color: #57534e;">National Girlfriend's Day Cards</a></li>`,
+    `<li><a href="/templates/birthday" style="color: #57534e;">Birthday Wishes E-Cards</a></li>`,
+    `<li><a href="/templates/wedding" style="color: #57534e;">Wedding & Anniversary Cards</a></li>`,
+    `<li><a href="/templates/christmas" style="color: #57534e;">Christmas & Holiday Cards</a></li>`,
+    `<li><a href="/templates/get-well" style="color: #57534e;">Get Well Soon Cards</a></li>`
+  ].join("\n            ");
 
   const footerHtml = `
     <footer style="border-top: 1px solid #e7e5e4; padding: 32px 24px; background: #f5f5f4; font-family: sans-serif; margin-top: 48px; color: #57534e; font-size: 13px;">
@@ -1438,12 +1512,7 @@ function getPreRenderedBodyHtml(cleanPath: string): string {
         <div>
           <h4 style="color: #1c1917; font-size: 13px; font-weight: bold; margin-bottom: 8px;">Quick Links</h4>
           <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
-            <li><a href="/halloween-card" style="color: #ea580c; font-weight: bold;">Halloween Greeting Cards</a></li>
-            <li><a href="/templates/girlfriend" style="color: #57534e;">National Girlfriend's Day Cards</a></li>
-            <li><a href="/templates/birthday" style="color: #57534e;">Birthday Wishes E-Cards</a></li>
-            <li><a href="/templates/wedding" style="color: #57534e;">Wedding & Anniversary Cards</a></li>
-            <li><a href="/templates/christmas" style="color: #57534e;">Christmas & Holiday Cards</a></li>
-            <li><a href="/templates/get-well" style="color: #57534e;">Get Well Soon Cards</a></li>
+            ${footerQuickLinks}
           </ul>
         </div>
         <div>
@@ -2593,8 +2662,17 @@ function renderHtmlWithSeo(reqPath: string, rawHtml: string, hostHeader?: string
     html = html.replace("</head>", `\n    ${faviconHtml}\n  </head>`);
   }
 
-  // PRE-RENDER HTML INTO <div id="root"> FOR ADSENSE CRAWLERS AND SEARCH ENGINES
-  const preRenderedBody = getPreRenderedBodyHtml(cleanPath || "/");
+  // INJECT SYNCHRONOUS PRELOADED SITE CONFIG FOR 0-MS RENDER (NO FLASH OF DISABLED FEATURES)
+  const preloadedConfigScript = `\n    <script id="__PW_CONFIG__">window.__PRELOADED_SITE_CONFIG__ = ${JSON.stringify({
+    branding: siteConfig.branding,
+    features: siteConfig.features
+  })};</script>`;
+  if (html.includes("</head>")) {
+    html = html.replace("</head>", `${preloadedConfigScript}\n  </head>`);
+  }
+
+  // PRE-RENDER HTML INTO <div id="root"> FOR ADSENSE CRAWLERS AND SEARCH ENGINES (RESPECTS ACTIVE FEATURE TOGGLES)
+  const preRenderedBody = getPreRenderedBodyHtml(cleanPath || "/", siteConfig.features);
   if (html.includes('<div id="root"></div>')) {
     html = html.replace('<div id="root"></div>', `<div id="root">${preRenderedBody}</div>`);
   } else if (html.includes('<div id="root">')) {

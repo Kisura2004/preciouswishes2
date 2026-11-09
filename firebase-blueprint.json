@@ -8,6 +8,10 @@
           "type": "map",
           "description": "Branding object containing siteName, tagline, logoSvg, faviconSvg"
         },
+        "features": {
+          "type": "map",
+          "description": "Active module toggles: interactiveWishCardEnabled, halloweenWishCardEnabled, deepawaliWishCardEnabled, festivalYear"
+        },
         "updatedAt": {
           "type": "string",
           "description": "ISO timestamp of last update"
