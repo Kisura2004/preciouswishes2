@@ -39,9 +39,9 @@ import { CardTemplatePreview } from '../components/CardTemplatePreview';
 
 export default function Home() {
   const { siteConfig } = useSiteConfig();
-  const isWishCardEnabled = siteConfig.features?.interactiveWishCardEnabled !== false;
-  const isHalloweenEnabled = siteConfig.features?.halloweenWishCardEnabled !== false;
-  const isDeepawaliEnabled = siteConfig.features?.deepawaliWishCardEnabled !== false;
+  const isWishCardEnabled = siteConfig.features?.interactiveWishCardEnabled === true;
+  const isHalloweenEnabled = siteConfig.features?.halloweenWishCardEnabled === true;
+  const isDeepawaliEnabled = siteConfig.features?.deepawaliWishCardEnabled === true;
   const festivalYear = getResolvedFestivalYear(siteConfig.features?.festivalYear);
   const navigate = useNavigate();
   const location = useLocation();
@@ -75,6 +75,9 @@ export default function Home() {
 
   // Optimized Search & Filter matching
   const filteredTemplates = QUICK_BUILD_TEMPLATES.filter((tpl) => {
+    if (tpl.occasion === 'halloween' && !isHalloweenEnabled) return false;
+    if ((tpl.occasion === 'deepawali' || tpl.occasion === 'diwali') && !isDeepawaliEnabled) return false;
+
     const matchesOccasion = selectedOccasionFilter === 'all' || tpl.occasion === selectedOccasionFilter;
     
     if (!searchQuery.trim()) {
@@ -693,7 +696,11 @@ export default function Home() {
               >
                 All Occasions
               </button>
-              {OCCASIONS_LIST.filter(o => o.id !== 'custom').map((occ) => (
+              {OCCASIONS_LIST.filter(o => {
+                if (o.id === 'custom') return false;
+                if (o.id === 'halloween' && !isHalloweenEnabled) return false;
+                return true;
+              }).map((occ) => (
                 <button
                   key={occ.id}
                   type="button"
@@ -1160,10 +1167,19 @@ export default function Home() {
 
       {/* QUICK PREVIEW MODAL */}
       {previewTemplate && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs animate-fadeIn">
-          <div className="w-full max-w-lg rounded-3xl bg-white border border-stone-200 p-6 shadow-2xl space-y-5">
+        <div 
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 sm:p-4 backdrop-blur-xs animate-fadeIn"
+          onClick={() => setPreviewTemplate(null)}
+        >
+          <div 
+            className="w-full max-w-lg rounded-3xl bg-white border border-stone-200 p-5 sm:p-6 shadow-2xl space-y-4 max-h-[94vh] flex flex-col"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="flex justify-between items-center border-b border-stone-100 pb-3">
-              <h3 className="text-base font-bold font-serif text-stone-900">{previewTemplate.title}</h3>
+              <div>
+                <h3 className="text-base font-bold font-serif text-stone-900 leading-snug">{previewTemplate.title}</h3>
+                <span className="text-[10px] font-mono text-amber-700 uppercase tracking-wider">{previewTemplate.tag || previewTemplate.occasion}</span>
+              </div>
               <button
                 type="button"
                 onClick={() => setPreviewTemplate(null)}
@@ -1174,11 +1190,11 @@ export default function Home() {
               </button>
             </div>
 
-            <div className="w-full flex justify-center">
-              <CardWorkspace design={previewTemplate.design} readOnly={true} />
+            <div className="w-full h-[460px] sm:h-[500px] flex items-center justify-center overflow-hidden rounded-2xl bg-stone-50/80 border border-stone-100 p-2">
+              <CardWorkspace design={previewTemplate.design} readOnly={true} hideToolbar={true} />
             </div>
 
-            <div className="flex justify-end gap-3 pt-2">
+            <div className="flex items-center justify-between gap-3 pt-2 border-t border-stone-100">
               <button
                 type="button"
                 onClick={() => setPreviewTemplate(null)}
@@ -1193,9 +1209,10 @@ export default function Home() {
                   setPreviewTemplate(null);
                   navigate(`/create?template=${tId}`);
                 }}
-                className="px-6 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold cursor-pointer shadow-xs"
+                className="px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-bold cursor-pointer shadow-sm active:scale-98 transition flex items-center gap-1.5"
               >
-                Use This Template
+                <span>Customize This Card</span>
+                <ArrowRight size={13} />
               </button>
             </div>
           </div>

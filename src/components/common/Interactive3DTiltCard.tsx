@@ -65,16 +65,18 @@ export default function Interactive3DTiltCard({
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={`relative group perspective-1000 transition-transform duration-200 ease-out cursor-pointer select-none ${className}`}
+      className={`relative group cursor-pointer select-none ${className}`}
       style={{
-        perspective: '1000px'
+        perspective: isHovered ? '1000px' : undefined
       }}
     >
       <div
-        className="w-full h-full rounded-2xl transition-transform duration-200 ease-out transform-gpu preserve-3d shadow-md group-hover:shadow-2xl"
+        className="w-full h-full rounded-2xl transition-transform duration-200 ease-out shadow-md group-hover:shadow-2xl"
         style={{
-          transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) scale3d(${isHovered ? 1.02 : 1}, ${isHovered ? 1.02 : 1}, 1)`,
-          transformStyle: 'preserve-3d'
+          transform: isHovered
+            ? `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) scale3d(1.02, 1.02, 1)`
+            : 'none',
+          transformStyle: isHovered ? 'preserve-3d' : 'flat'
         }}
       >
         {children}

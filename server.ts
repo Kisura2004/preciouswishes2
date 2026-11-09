@@ -5,6 +5,7 @@ import { GoogleGenAI, Type } from "@google/genai";
 import { createServer as createViteServer } from "vite";
 import { generateSitemap, writeSitemapToFile } from "./src/utils/sitemapGenerator";
 import { generateRobotsTxt, writeRobotsToFile, CORE_KEYWORD_LANDING_PAGES } from "./src/utils/robotsGenerator";
+import { db, doc, onSnapshot } from "./src/lib/firebase";
 
 dotenv.config();
 
@@ -124,9 +125,9 @@ const DEFAULT_CONFIG: SiteConfig = {
     faviconSvg: "" // empty defaults to /favicon.svg
   },
   features: {
-    interactiveWishCardEnabled: true,
-    halloweenWishCardEnabled: true,
-    deepawaliWishCardEnabled: true,
+    interactiveWishCardEnabled: false,
+    halloweenWishCardEnabled: false,
+    deepawaliWishCardEnabled: false,
     festivalYear: "auto"
   },
   templates: [],
@@ -174,6 +175,30 @@ function saveConfigToDisk() {
   }
 }
 
+// Real-time synchronization with Firestore site_config (guarantees server always has live feature toggles)
+try {
+  onSnapshot(doc(db, "site_config", "main"), (snap) => {
+    if (snap.exists()) {
+      const data = snap.data();
+      if (data && data.features) {
+        siteConfig.features = {
+          ...siteConfig.features,
+          ...data.features
+        };
+        console.log("[Server Firestore Sync] Features updated from Firestore:", JSON.stringify(siteConfig.features));
+      }
+      if (data && data.branding) {
+        siteConfig.branding = {
+          ...siteConfig.branding,
+          ...data.branding
+        };
+      }
+    }
+  }, (err) => console.warn("[Server Firestore Sync] Realtime listener warning:", err));
+} catch (fsErr) {
+  console.warn("[Server Firestore Sync] Could not attach Firestore listener:", fsErr);
+}
+
 // Seed the shares cache from file on startup if available
 try {
   if (fs.existsSync(SHARES_FILE)) {
@@ -217,13 +242,13 @@ function verifyAdminToken(req: express.Request, res: express.Response, next: exp
 function isFeatureRouteAllowed(reqPath: string, features: SiteConfig["features"]): boolean {
   const p = (reqPath || "/").toLowerCase().split("?")[0].replace(/\/+$/, "") || "/";
 
-  if (features?.halloweenWishCardEnabled === false) {
+  if (features?.halloweenWishCardEnabled !== true) {
     if (p === "/halloween" || p === "/halloween-card" || p === "/halloween-cards" || p === "/templates/halloween") {
       return false;
     }
   }
 
-  if (features?.deepawaliWishCardEnabled === false) {
+  if (features?.deepawaliWishCardEnabled !== true) {
     if (
       p === "/deepawali" ||
       p === "/deepawali-card" ||
@@ -238,7 +263,7 @@ function isFeatureRouteAllowed(reqPath: string, features: SiteConfig["features"]
     }
   }
 
-  if (features?.interactiveWishCardEnabled === false) {
+  if (features?.interactiveWishCardEnabled !== true) {
     if (p === "/wish" || p === "/christmas-card") {
       return false;
     }
@@ -1462,9 +1487,9 @@ app.get(["/favicon.ico", "/favicon.svg", "/favicon.png", "/apple-touch-icon.png"
 
 function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfig["features"]): string {
   const p = cleanPath.toLowerCase();
-  const isHalloween = features?.halloweenWishCardEnabled !== false;
-  const isDeepawali = features?.deepawaliWishCardEnabled !== false;
-  const isHoliday = features?.interactiveWishCardEnabled !== false;
+  const isHalloween = features?.halloweenWishCardEnabled === true;
+  const isDeepawali = features?.deepawaliWishCardEnabled === true;
+  const isHoliday = features?.interactiveWishCardEnabled === true;
 
   const headerNavLinks = [
     `<a href="/templates" style="color: #44403c; text-decoration: none;">Templates</a>`,

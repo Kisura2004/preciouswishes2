@@ -1663,7 +1663,7 @@ export default function Admin() {
                     <span className="text-sm font-bold text-stone-900">
                       Christmas Wish Card Feature
                     </span>
-                    {siteConfig.features?.interactiveWishCardEnabled !== false ? (
+                    {siteConfig.features?.interactiveWishCardEnabled === true ? (
                       <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                         <span>Enabled & Visible on Site</span>
@@ -1696,7 +1696,7 @@ export default function Admin() {
                     type="button"
                     disabled={featureToggleLoading}
                     onClick={async () => {
-                      const current = siteConfig.features?.interactiveWishCardEnabled !== false;
+                      const current = siteConfig.features?.interactiveWishCardEnabled === true;
                       const next = !current;
                       setFeatureToggleLoading(true);
                       try {
@@ -1708,23 +1708,23 @@ export default function Admin() {
                       }
                     }}
                     className={`relative inline-flex items-center h-8 w-16 shrink-0 cursor-pointer rounded-full transition-colors duration-200 ease-in-out focus:outline-none border-2 ${
-                      siteConfig.features?.interactiveWishCardEnabled !== false
+                      siteConfig.features?.interactiveWishCardEnabled === true
                         ? 'bg-emerald-600 border-emerald-700'
                         : 'bg-stone-300 border-stone-400'
                     }`}
                     role="switch"
-                    aria-checked={siteConfig.features?.interactiveWishCardEnabled !== false}
+                    aria-checked={siteConfig.features?.interactiveWishCardEnabled === true}
                     title="Toggle Interactive Wish Card On / Off"
                   >
                     <span
                       aria-hidden="true"
                       className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
-                        siteConfig.features?.interactiveWishCardEnabled !== false ? 'translate-x-8' : 'translate-x-1'
+                        siteConfig.features?.interactiveWishCardEnabled === true ? 'translate-x-8' : 'translate-x-1'
                       }`}
                     />
                   </button>
                   <span className="text-xs font-bold text-stone-800 w-12 text-left">
-                    {siteConfig.features?.interactiveWishCardEnabled !== false ? 'ON' : 'OFF'}
+                    {siteConfig.features?.interactiveWishCardEnabled === true ? 'ON' : 'OFF'}
                   </span>
                 </div>
               </div>
@@ -1736,7 +1736,7 @@ export default function Admin() {
                     <span className="text-sm font-bold text-stone-900">
                       Halloween Greeting Cards & Wishes
                     </span>
-                    {siteConfig.features?.halloweenWishCardEnabled !== false ? (
+                    {siteConfig.features?.halloweenWishCardEnabled === true ? (
                       <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                         <span>Enabled & Active</span>
@@ -1769,7 +1769,7 @@ export default function Admin() {
                     type="button"
                     disabled={featureToggleLoading}
                     onClick={async () => {
-                      const current = siteConfig.features?.halloweenWishCardEnabled !== false;
+                      const current = siteConfig.features?.halloweenWishCardEnabled === true;
                       const next = !current;
                       setFeatureToggleLoading(true);
                       try {
@@ -1781,23 +1781,23 @@ export default function Admin() {
                       }
                     }}
                     className={`relative inline-flex items-center h-8 w-16 shrink-0 cursor-pointer rounded-full transition-colors duration-200 ease-in-out focus:outline-none border-2 ${
-                      siteConfig.features?.halloweenWishCardEnabled !== false
+                      siteConfig.features?.halloweenWishCardEnabled === true
                         ? 'bg-orange-600 border-orange-700'
                         : 'bg-stone-300 border-stone-400'
                     }`}
                     role="switch"
-                    aria-checked={siteConfig.features?.halloweenWishCardEnabled !== false}
+                    aria-checked={siteConfig.features?.halloweenWishCardEnabled === true}
                     title="Toggle Halloween Greeting Cards On / Off"
                   >
                     <span
                       aria-hidden="true"
                       className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
-                        siteConfig.features?.halloweenWishCardEnabled !== false ? 'translate-x-8' : 'translate-x-1'
+                        siteConfig.features?.halloweenWishCardEnabled === true ? 'translate-x-8' : 'translate-x-1'
                       }`}
                     />
                   </button>
                   <span className="text-xs font-bold text-stone-800 w-12 text-left">
-                    {siteConfig.features?.halloweenWishCardEnabled !== false ? 'ON' : 'OFF'}
+                    {siteConfig.features?.halloweenWishCardEnabled === true ? 'ON' : 'OFF'}
                   </span>
                 </div>
               </div>
@@ -1855,7 +1855,7 @@ export default function Admin() {
                     <span className="text-sm font-bold text-stone-900">
                       Deepawali (Diwali) Festival Greeting Cards & Lights
                     </span>
-                    {siteConfig.features?.deepawaliWishCardEnabled !== false ? (
+                    {siteConfig.features?.deepawaliWishCardEnabled === true ? (
                       <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                         <span>Enabled & Active</span>
@@ -1888,7 +1888,7 @@ export default function Admin() {
                     type="button"
                     disabled={featureToggleLoading}
                     onClick={async () => {
-                      const current = siteConfig.features?.deepawaliWishCardEnabled !== false;
+                      const current = siteConfig.features?.deepawaliWishCardEnabled === true;
                       const next = !current;
                       setFeatureToggleLoading(true);
                       try {
@@ -1900,23 +1900,23 @@ export default function Admin() {
                       }
                     }}
                     className={`relative inline-flex items-center h-8 w-16 shrink-0 cursor-pointer rounded-full transition-colors duration-200 ease-in-out focus:outline-none border-2 ${
-                      siteConfig.features?.deepawaliWishCardEnabled !== false
+                      siteConfig.features?.deepawaliWishCardEnabled === true
                         ? 'bg-amber-600 border-amber-700'
                         : 'bg-stone-300 border-stone-400'
                     }`}
                     role="switch"
-                    aria-checked={siteConfig.features?.deepawaliWishCardEnabled !== false}
+                    aria-checked={siteConfig.features?.deepawaliWishCardEnabled === true}
                     title="Toggle Deepawali Greeting Cards On / Off"
                   >
                     <span
                       aria-hidden="true"
                       className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
-                        siteConfig.features?.deepawaliWishCardEnabled !== false ? 'translate-x-8' : 'translate-x-1'
+                        siteConfig.features?.deepawaliWishCardEnabled === true ? 'translate-x-8' : 'translate-x-1'
                       }`}
                     />
                   </button>
                   <span className="text-xs font-bold text-stone-800 w-12 text-left">
-                    {siteConfig.features?.deepawaliWishCardEnabled !== false ? 'ON' : 'OFF'}
+                    {siteConfig.features?.deepawaliWishCardEnabled === true ? 'ON' : 'OFF'}
                   </span>
                 </div>
               </div>
@@ -2613,7 +2613,7 @@ export default function Admin() {
                         <span className="text-base font-bold text-stone-900">
                           Christmas &amp; Winter Solstice Interactive Cards
                         </span>
-                        {siteConfig.features?.interactiveWishCardEnabled !== false ? (
+                        {siteConfig.features?.interactiveWishCardEnabled === true ? (
                           <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                             <span>Active On Public Site</span>
@@ -2646,7 +2646,7 @@ export default function Admin() {
                         type="button"
                         disabled={featureToggleLoading}
                         onClick={async () => {
-                          const current = siteConfig.features?.interactiveWishCardEnabled !== false;
+                          const current = siteConfig.features?.interactiveWishCardEnabled === true;
                           const next = !current;
                           setFeatureToggleLoading(true);
                           try {
@@ -2658,23 +2658,23 @@ export default function Admin() {
                           }
                         }}
                         className={`relative inline-flex items-center h-9 w-18 shrink-0 cursor-pointer rounded-full transition-colors duration-200 ease-in-out focus:outline-none border-2 ${
-                          siteConfig.features?.interactiveWishCardEnabled !== false
+                          siteConfig.features?.interactiveWishCardEnabled === true
                             ? 'bg-emerald-600 border-emerald-700'
                             : 'bg-stone-300 border-stone-400'
                         }`}
                         role="switch"
-                        aria-checked={siteConfig.features?.interactiveWishCardEnabled !== false}
+                        aria-checked={siteConfig.features?.interactiveWishCardEnabled === true}
                         title="Toggle Interactive Christmas Card On / Off"
                       >
                         <span
                           aria-hidden="true"
                           className={`pointer-events-none inline-block h-7 w-7 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
-                            siteConfig.features?.interactiveWishCardEnabled !== false ? 'translate-x-9' : 'translate-x-1'
+                            siteConfig.features?.interactiveWishCardEnabled === true ? 'translate-x-9' : 'translate-x-1'
                           }`}
                         />
                       </button>
                       <span className="text-sm font-extrabold text-stone-900 w-12 text-left">
-                        {siteConfig.features?.interactiveWishCardEnabled !== false ? 'ON' : 'OFF'}
+                        {siteConfig.features?.interactiveWishCardEnabled === true ? 'ON' : 'OFF'}
                       </span>
                     </div>
                   </div>
@@ -2686,7 +2686,7 @@ export default function Admin() {
                         <span className="text-base font-bold text-stone-900">
                           Halloween Greeting Cards &amp; Spooky Wishes
                         </span>
-                        {siteConfig.features?.halloweenWishCardEnabled !== false ? (
+                        {siteConfig.features?.halloweenWishCardEnabled === true ? (
                           <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                             <span>Active On Public Site</span>
@@ -2719,7 +2719,7 @@ export default function Admin() {
                         type="button"
                         disabled={featureToggleLoading}
                         onClick={async () => {
-                          const current = siteConfig.features?.halloweenWishCardEnabled !== false;
+                          const current = siteConfig.features?.halloweenWishCardEnabled === true;
                           const next = !current;
                           setFeatureToggleLoading(true);
                           try {
@@ -2731,23 +2731,23 @@ export default function Admin() {
                           }
                         }}
                         className={`relative inline-flex items-center h-9 w-18 shrink-0 cursor-pointer rounded-full transition-colors duration-200 ease-in-out focus:outline-none border-2 ${
-                          siteConfig.features?.halloweenWishCardEnabled !== false
+                          siteConfig.features?.halloweenWishCardEnabled === true
                             ? 'bg-orange-600 border-orange-700'
                             : 'bg-stone-300 border-stone-400'
                         }`}
                         role="switch"
-                        aria-checked={siteConfig.features?.halloweenWishCardEnabled !== false}
+                        aria-checked={siteConfig.features?.halloweenWishCardEnabled === true}
                         title="Toggle Halloween Special Card On / Off"
                       >
                         <span
                           aria-hidden="true"
                           className={`pointer-events-none inline-block h-7 w-7 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
-                            siteConfig.features?.halloweenWishCardEnabled !== false ? 'translate-x-9' : 'translate-x-1'
+                            siteConfig.features?.halloweenWishCardEnabled === true ? 'translate-x-9' : 'translate-x-1'
                           }`}
                         />
                       </button>
                       <span className="text-sm font-extrabold text-stone-900 w-12 text-left">
-                        {siteConfig.features?.halloweenWishCardEnabled !== false ? 'ON' : 'OFF'}
+                        {siteConfig.features?.halloweenWishCardEnabled === true ? 'ON' : 'OFF'}
                       </span>
                     </div>
                   </div>
@@ -2759,7 +2759,7 @@ export default function Admin() {
                         <span className="text-base font-bold text-stone-900">
                           Deepawali (Diwali) Festival Greeting Cards &amp; Diyas
                         </span>
-                        {siteConfig.features?.deepawaliWishCardEnabled !== false ? (
+                        {siteConfig.features?.deepawaliWishCardEnabled === true ? (
                           <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                             <span>Active On Public Site</span>
@@ -2792,7 +2792,7 @@ export default function Admin() {
                         type="button"
                         disabled={featureToggleLoading}
                         onClick={async () => {
-                          const current = siteConfig.features?.deepawaliWishCardEnabled !== false;
+                          const current = siteConfig.features?.deepawaliWishCardEnabled === true;
                           const next = !current;
                           setFeatureToggleLoading(true);
                           try {
@@ -2804,23 +2804,23 @@ export default function Admin() {
                           }
                         }}
                         className={`relative inline-flex items-center h-9 w-18 shrink-0 cursor-pointer rounded-full transition-colors duration-200 ease-in-out focus:outline-none border-2 ${
-                          siteConfig.features?.deepawaliWishCardEnabled !== false
+                          siteConfig.features?.deepawaliWishCardEnabled === true
                             ? 'bg-amber-600 border-amber-700'
                             : 'bg-stone-300 border-stone-400'
                         }`}
                         role="switch"
-                        aria-checked={siteConfig.features?.deepawaliWishCardEnabled !== false}
+                        aria-checked={siteConfig.features?.deepawaliWishCardEnabled === true}
                         title="Toggle Deepawali Cards On / Off"
                       >
                         <span
                           aria-hidden="true"
                           className={`pointer-events-none inline-block h-7 w-7 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
-                            siteConfig.features?.deepawaliWishCardEnabled !== false ? 'translate-x-9' : 'translate-x-1'
+                            siteConfig.features?.deepawaliWishCardEnabled === true ? 'translate-x-9' : 'translate-x-1'
                           }`}
                         />
                       </button>
                       <span className="text-sm font-extrabold text-stone-900 w-12 text-left">
-                        {siteConfig.features?.deepawaliWishCardEnabled !== false ? 'ON' : 'OFF'}
+                        {siteConfig.features?.deepawaliWishCardEnabled === true ? 'ON' : 'OFF'}
                       </span>
                     </div>
                   </div>

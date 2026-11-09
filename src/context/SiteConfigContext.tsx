@@ -26,9 +26,9 @@ export interface SiteFeatures {
 }
 
 export const DEFAULT_FEATURES: SiteFeatures = {
-  interactiveWishCardEnabled: true,
-  halloweenWishCardEnabled: true,
-  deepawaliWishCardEnabled: true,
+  interactiveWishCardEnabled: false,
+  halloweenWishCardEnabled: false,
+  deepawaliWishCardEnabled: false,
   festivalYear: 'auto',
 };
 
@@ -85,7 +85,21 @@ const getInitialSiteConfig = (): SiteConfigState => {
         }
       }
 
-      // Check localStorage only for custom templates and elements (features are NEVER cached to prevent stale states)
+      // 2. Synchronous cached features from localStorage: Guarantees 0-ms immediate display
+      // without ever flashing a turned-off festival feature for 2 seconds.
+      const cachedFeatures = localStorage.getItem('preciouswishes_features');
+      if (cachedFeatures) {
+        try {
+          const parsed = JSON.parse(cachedFeatures);
+          if (parsed && typeof parsed === 'object') {
+            features = { ...features, ...parsed };
+          }
+        } catch (e) {
+          console.warn('Invalid cached features:', e);
+        }
+      }
+
+      // Check localStorage for custom templates, elements, and branding
       const cached = localStorage.getItem('preciouswishes_site_config');
       if (cached) {
         const parsed = JSON.parse(cached);
@@ -189,6 +203,26 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     let apiTemplates: any[] = [];
     let apiElements: any[] = [];
 
+    // Fast eager fetch of site_config/main for instant feature sync (updates within 50ms without waiting for templates)
+    getDoc(doc(db, 'site_config', 'main')).then((snap) => {
+      if (snap.exists()) {
+        const data = snap.data();
+        if (data && data.features) {
+          const fastFeatures: SiteFeatures = {
+            ...DEFAULT_FEATURES,
+            ...data.features,
+          };
+          setSiteConfig((prev) => ({
+            ...prev,
+            features: fastFeatures,
+          }));
+          try {
+            localStorage.setItem('preciouswishes_features', JSON.stringify(fastFeatures));
+          } catch (e) {}
+        }
+      }
+    }).catch(() => {});
+
     // Parallel fetch from Firestore AND Server API simultaneously with no-cache headers
     const [fsRes, tplRes, elRes, apiRes] = await Promise.allSettled([
       getDoc(doc(db, 'site_config', 'main')),
@@ -286,8 +320,9 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
 
     setSiteConfig(mergedConfig);
 
-    // Save only templates and elements to localStorage (features are purely live via Firestore)
+    // Save templates, elements, and features to localStorage (guarantees instant zero-delay render)
     try {
+      localStorage.setItem('preciouswishes_features', JSON.stringify(finalFeatures));
       localStorage.setItem('preciouswishes_site_config', JSON.stringify({
         branding: finalBranding,
         templates: finalTemplates,
@@ -317,6 +352,10 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
               ...DEFAULT_FEATURES,
               ...(data.features || {}),
             };
+
+            try {
+              localStorage.setItem('preciouswishes_features', JSON.stringify(nextFeatures));
+            } catch (storageErr) {}
 
             const nextBranding: SiteBranding = data.branding ? {
               ...DEFAULT_BRANDING,
@@ -385,8 +424,21 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       }
     }
 
-    // Storage event listener for cross-window template/element synchronization
+    // Storage event listener for cross-window template/element and feature synchronization
     const handleStorageChange = (e: StorageEvent) => {
+      if (e.key === 'preciouswishes_features' && e.newValue) {
+        try {
+          const parsed = JSON.parse(e.newValue);
+          if (parsed && typeof parsed === 'object') {
+            setSiteConfig((prev) => ({
+              ...prev,
+              features: { ...DEFAULT_FEATURES, ...prev.features, ...parsed }
+            }));
+          }
+        } catch (err) {
+          console.warn('Features storage sync parse error:', err);
+        }
+      }
       if (e.key === 'preciouswishes_site_config' && e.newValue) {
         try {
           const parsed = JSON.parse(e.newValue);
@@ -424,6 +476,9 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
           ...prev.features,
           ...newFeatures,
         };
+        try {
+          localStorage.setItem('preciouswishes_features', JSON.stringify(updatedFeatures));
+        } catch (storageErr) {}
         return {
           ...prev,
           features: updatedFeatures,

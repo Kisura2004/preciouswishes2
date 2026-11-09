@@ -348,7 +348,7 @@ function FeatureRouteGuard({
   children: React.ReactElement;
 }) {
   const { siteConfig } = useSiteConfig();
-  const isEnabled = siteConfig.features?.[featureKey] !== false;
+  const isEnabled = siteConfig.features?.[featureKey] === true;
 
   if (!isEnabled) {
     return <Navigate to="/" replace />;

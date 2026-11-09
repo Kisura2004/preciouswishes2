@@ -669,9 +669,321 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
   // ==========================================
   // PHYSICAL ATELIER & SEASONAL MASTERPIECES
   // ==========================================
-  // ==========================================
-  // BOUTIQUE ATELIER & MASTERPIECE TEMPLATES
-  // ==========================================
+  {
+    id: 'celestial_aurora_destiny',
+    title: 'Infinite Starlight & Grand Horizons',
+    occasion: 'goodluck',
+    tag: 'Starlight Destiny',
+    keywords: ['good luck', 'destiny', 'celestial', 'stars', 'moon', 'aurora', 'wishes', 'future', 'dream', 'adventure', 'success', 'courage'],
+    description: 'Cosmic mountain starlight backdrop with radiant filigree moon, inspiring quote on courage, and golden blessings for bold new adventures',
+    design: {
+      occasion: 'goodluck',
+      backgroundColor: '#030712',
+      backgroundImage: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85',
+      backgroundImageOpacity: 80,
+      borderStyle: 'solid',
+      borderColor: '#38bdf8',
+      borderWidth: 1,
+      borderRadius: 16,
+      borderMargin: 12,
+      aspectRatio: 'portrait',
+      musicTrack: 'goodluck',
+      musicInstrument: 'ambient',
+      coverTitle: 'FOR YOUR NEXT GREAT CHAPTER',
+      coverSubtitle: 'May the stars illuminate your courage',
+      coverColor: '#090d16',
+      coverEmoji: '✨',
+      elements: [
+        { id: 'cad_moon', type: 'sticker', x: 50, y: 16, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_celestial_moon, width: 56, height: 56 },
+        { id: 'cad_kicker', type: 'text', x: 50, y: 27, rotation: 0, zIndex: 2, text: 'THE UNIVERSE FAVORS THE BOLD', fontFamily: 'font-cinzel', fontSize: 10, color: '#fef08a', align: 'center', bold: true },
+        { id: 'cad_title', type: 'text', x: 50, y: 39, rotation: 0, zIndex: 3, text: 'May the Stars Guide You', fontFamily: 'font-vibes', fontSize: 38, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#38bdf8', textGlowRadius: 14 },
+        { id: 'cad_quote', type: 'text', x: 50, y: 55, rotation: 0, zIndex: 4, text: '“There is a rhythm in the cosmos that answers the brave heart. Go boldly into the chapters unwritten, where courage meets destiny.”', fontFamily: 'font-serif', fontSize: 14, color: '#e0f2fe', align: 'center', italic: true },
+        { id: 'cad_wreath', type: 'sticker', x: 50, y: 68, rotation: 0, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_laurel_wreath, width: 44, height: 44 },
+        { id: 'cad_body', type: 'text', x: 50, y: 79, rotation: 0, zIndex: 6, text: 'Wishing you boundless luck, shining triumphs, and golden breakthroughs on your extraordinary new journey.', fontFamily: 'font-sans', fontSize: 12, color: '#bae6fd', align: 'center' },
+        { id: 'cad_seal', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_wax_seal_gold, width: 42, height: 42 }
+      ]
+    }
+  },
+  {
+    id: 'nordic_sage_sanctuary_healing',
+    title: 'Misty Pine Sanctuary & Restorative Healing',
+    occasion: 'getwell',
+    tag: 'Restorative Calm',
+    keywords: ['get well', 'healing', 'comfort', 'peace', 'botanical', 'eucalyptus', 'calm', 'rest', 'gentle', 'wellness', 'recovery', 'nature'],
+    description: 'Tranquil misty forest path in Scandinavian emerald tones, gilded eucalyptus, inspiring words of rest, and gentle healing wishes',
+    design: {
+      occasion: 'getwell',
+      backgroundColor: '#052e16',
+      backgroundImage: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=85',
+      backgroundImageOpacity: 82,
+      borderStyle: 'solid',
+      borderColor: '#86efac',
+      borderWidth: 1,
+      borderRadius: 16,
+      borderMargin: 12,
+      aspectRatio: 'portrait',
+      musicTrack: 'getwell',
+      musicInstrument: 'celeste',
+      coverTitle: 'PEACE, GENTLE REST & HEALING',
+      coverSubtitle: 'Sending quiet restorative warmth your way',
+      coverColor: '#052e16',
+      coverEmoji: '🌿',
+      elements: [
+        { id: 'nsh_euc', type: 'sticker', x: 50, y: 16, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_gold_eucalyptus, width: 56, height: 56 },
+        { id: 'nsh_kicker', type: 'text', x: 50, y: 27, rotation: 0, zIndex: 2, text: 'A SACRED SANCTUARY FOR RECOVERY', fontFamily: 'font-cinzel', fontSize: 10, color: '#bbf7d0', align: 'center', bold: true },
+        { id: 'nsh_title', type: 'text', x: 50, y: 39, rotation: 0, zIndex: 3, text: 'Wishing You Deep Healing', fontFamily: 'font-vibes', fontSize: 38, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#22c55e', textGlowRadius: 12 },
+        { id: 'nsh_quote', type: 'text', x: 50, y: 55, rotation: 0, zIndex: 4, text: '“In the quiet sanctuary of rest, the body listens, the spirit mends, and every tomorrow brings renewed vitality and light.”', fontFamily: 'font-serif', fontSize: 14, color: '#dcfce7', align: 'center', italic: true },
+        { id: 'nsh_candle', type: 'sticker', x: 50, y: 68, rotation: 0, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_pillar_candle, width: 42, height: 42 },
+        { id: 'nsh_body', type: 'text', x: 50, y: 79, rotation: 0, zIndex: 6, text: 'Take all the quiet, unhurried time you need to recharge and heal. You are held closely in our thoughts, prayers, and warmest wishes.', fontFamily: 'font-sans', fontSize: 12, color: '#f0fdf4', align: 'center' },
+        { id: 'nsh_seal', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_crimson_wax_seal, width: 42, height: 42 }
+      ]
+    }
+  },
+  {
+    id: 'imperial_laurel_triumphant_gold',
+    title: 'Midnight Sparklers & Triumphant Honors',
+    occasion: 'congratulations',
+    tag: 'Grand Triumph',
+    keywords: ['congratulations', 'triumph', 'milestone', 'champion', 'success', 'trophy', 'honor', 'winner', 'achievement', 'pride', 'victory'],
+    description: 'Golden celebratory sparklers ambiance with champion trophy, quotation on greatness, and magnificent standing ovation',
+    design: {
+      occasion: 'congratulations',
+      backgroundColor: '#0c0a09',
+      backgroundImage: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=85',
+      backgroundImageOpacity: 82,
+      borderStyle: 'double',
+      borderColor: '#eab308',
+      borderWidth: 3,
+      borderRadius: 12,
+      borderMargin: 14,
+      aspectRatio: 'portrait',
+      musicTrack: 'congratulations',
+      musicInstrument: 'chime',
+      coverTitle: 'HONORING YOUR GREAT VICTORY',
+      coverSubtitle: 'A triumph worthy of celebratory fanfare',
+      coverColor: '#17120a',
+      coverEmoji: '🏆',
+      elements: [
+        { id: 'ilt_trophy', type: 'sticker', x: 50, y: 16, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_victory_trophy, width: 56, height: 56 },
+        { id: 'ilt_kicker', type: 'text', x: 50, y: 27, rotation: 0, zIndex: 2, text: 'EXCELLENCE • COURAGE • TRIUMPH', fontFamily: 'font-cinzel', fontSize: 10, color: '#fbbf24', align: 'center', bold: true },
+        { id: 'ilt_title', type: 'text', x: 50, y: 39, rotation: 0, zIndex: 3, text: 'A Magnificent Victory!', fontFamily: 'font-vibes', fontSize: 40, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#f59e0b', textGlowRadius: 14 },
+        { id: 'ilt_quote', type: 'text', x: 50, y: 55, rotation: 0, zIndex: 4, text: '“Great achievements are not born from chance, but carved by courage, late nights, and the relentless devotion of a passionate spirit.”', fontFamily: 'font-serif', fontSize: 14, color: '#fef3c7', align: 'center', italic: true },
+        { id: 'ilt_wreath', type: 'sticker', x: 50, y: 68, rotation: 0, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_laurel_wreath, width: 44, height: 44 },
+        { id: 'ilt_body', type: 'text', x: 50, y: 79, rotation: 0, zIndex: 6, text: 'A standing ovation for your incredible milestone! May this proud summit be only the opening overture to a lifetime of extraordinary triumphs.', fontFamily: 'font-sans', fontSize: 12, color: '#fef9c3', align: 'center' },
+        { id: 'ilt_seal', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_wax_seal_gold, width: 42, height: 42 }
+      ]
+    }
+  },
+  {
+    id: 'golden_sunflower_cottagecore_warmth',
+    title: 'Sunlit Wildflower Meadow & Pure Gratitude',
+    occasion: 'thankyou',
+    tag: 'Sunlit Gratitude',
+    keywords: ['thank you', 'friendship', 'sunflower', 'sunshine', 'cheer', 'cottagecore', 'warmth', 'summer', 'joy', 'kindness', 'gratitude'],
+    description: 'Golden hour wildflower meadow with botanical sunflower, dancing monarch butterfly, heartwarming quote, and sincere appreciation',
+    design: {
+      occasion: 'thankyou',
+      backgroundColor: '#1c0d02',
+      backgroundImage: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=85',
+      backgroundImageOpacity: 80,
+      borderStyle: 'solid',
+      borderColor: '#f59e0b',
+      borderWidth: 1,
+      borderRadius: 16,
+      borderMargin: 12,
+      aspectRatio: 'portrait',
+      musicTrack: 'thankyou',
+      musicInstrument: 'flute',
+      coverTitle: 'WITH SINCERE & WARM THANKS',
+      coverSubtitle: 'You bring genuine light to every room',
+      coverColor: '#451a03',
+      coverEmoji: '🌻',
+      elements: [
+        { id: 'gsw_sunflower', type: 'sticker', x: 50, y: 16, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_golden_sunflower, width: 56, height: 56 },
+        { id: 'gsw_kicker', type: 'text', x: 50, y: 27, rotation: 0, zIndex: 2, text: 'KINDNESS • SUNSHINE • APPRECIATION', fontFamily: 'font-cinzel', fontSize: 10, color: '#fef08a', align: 'center', bold: true },
+        { id: 'gsw_title', type: 'text', x: 50, y: 39, rotation: 0, zIndex: 3, text: 'You Bring Sunshine to the World', fontFamily: 'font-vibes', fontSize: 38, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#f59e0b', textGlowRadius: 14 },
+        { id: 'gsw_quote', type: 'text', x: 50, y: 55, rotation: 0, zIndex: 4, text: '“Gratitude is the memory of the heart. When words cannot measure the depth of kindness received, warmth and love fill the silence.”', fontFamily: 'font-serif', fontSize: 14, color: '#ffedd5', align: 'center', italic: true },
+        { id: 'gsw_butterfly', type: 'sticker', x: 50, y: 68, rotation: 0, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_garden_butterfly, width: 44, height: 44 },
+        { id: 'gsw_body', type: 'text', x: 50, y: 79, rotation: 0, zIndex: 6, text: 'Thank you from the bottom of my heart for your generous support, thoughtful care, and beautiful spirit. Having someone like you is an absolute treasure.', fontFamily: 'font-sans', fontSize: 12, color: '#fef3c7', align: 'center' },
+        { id: 'gsw_seal', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_crimson_wax_seal, width: 42, height: 42 }
+      ]
+    }
+  },
+  {
+    id: 'provencal_lavender_afternoon_tea',
+    title: 'Blush Tea Rose Garden & Endless Love',
+    occasion: 'mothersday',
+    tag: 'Mother’s Grace',
+    keywords: ['mother', 'mothers day', 'love', 'lavender', 'rose', 'gentle', 'afternoon tea', 'provence', 'blossoms', 'grateful', 'mom', 'family'],
+    description: 'Dreamy French rose garden in soft morning light with blush English rose, tender tribute quote, and deeply loving gratitude for Mom',
+    design: {
+      occasion: 'mothersday',
+      backgroundColor: '#1a0515',
+      backgroundImage: 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=1200&q=85',
+      backgroundImageOpacity: 80,
+      borderStyle: 'solid',
+      borderColor: '#f472b6',
+      borderWidth: 1,
+      borderRadius: 16,
+      borderMargin: 12,
+      aspectRatio: 'portrait',
+      musicTrack: 'anniversary',
+      musicInstrument: 'violin',
+      coverTitle: 'TO THE SWEETEST MOTHER IN THE WORLD',
+      coverSubtitle: 'With all my endless devotion & gratitude',
+      coverColor: '#4a044e',
+      coverEmoji: '🌸',
+      elements: [
+        { id: 'pla_rose', type: 'sticker', x: 50, y: 16, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_vintage_rose, width: 56, height: 56 },
+        { id: 'pla_kicker', type: 'text', x: 50, y: 27, rotation: 0, zIndex: 2, text: 'HONORING A LIFETIME OF UNCONDITIONAL DEVOTION', fontFamily: 'font-cinzel', fontSize: 9, color: '#fbcfe8', align: 'center', bold: true },
+        { id: 'pla_title', type: 'text', x: 50, y: 39, rotation: 0, zIndex: 3, text: 'Dearest Mom, With All My Heart', fontFamily: 'font-vibes', fontSize: 38, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#e11d48', textGlowRadius: 14 },
+        { id: 'pla_quote', type: 'text', x: 50, y: 55, rotation: 0, zIndex: 4, text: '“A mother’s love is the quiet harbor in every storm, the steady lamp in every dark room, and the softest, safest place in the whole world.”', fontFamily: 'font-serif', fontSize: 14, color: '#ffe4e6', align: 'center', italic: true },
+        { id: 'pla_lavender', type: 'sticker', x: 50, y: 68, rotation: 0, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_lavender_sprig, width: 44, height: 44 },
+        { id: 'pla_body', type: 'text', x: 50, y: 79, rotation: 0, zIndex: 6, text: 'Thank you for every silent sacrifice, every warm embrace, and every piece of wisdom you shared. You are my greatest inspiration and our purest blessing.', fontFamily: 'font-sans', fontSize: 12, color: '#fff1f2', align: 'center' },
+        { id: 'pla_seal', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_crimson_wax_seal, width: 42, height: 42 }
+      ]
+    }
+  },
+  {
+    id: 'coastal_sunset_diamond_vows',
+    title: 'Golden Sunset Horizon & Eternal Vows',
+    occasion: 'wedding',
+    tag: 'Eternal Horizon',
+    keywords: ['wedding', 'marriage', 'sunset', 'ocean', 'vows', 'romance', 'forever', 'celebration', 'rings', 'couple', 'love', 'anniversary'],
+    description: 'Breathtaking coastal ocean sunset with interlocking gold diamond rings, poetic marriage vows quote, and lifetime wedding blessings',
+    design: {
+      occasion: 'wedding',
+      backgroundColor: '#1c0d12',
+      backgroundImage: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85',
+      backgroundImageOpacity: 82,
+      borderStyle: 'solid',
+      borderColor: '#fb7185',
+      borderWidth: 1,
+      borderRadius: 16,
+      borderMargin: 12,
+      aspectRatio: 'portrait',
+      musicTrack: 'wedding',
+      musicInstrument: 'celeste',
+      coverTitle: 'TWO LIVES, ONE SACRED VOW',
+      coverSubtitle: 'May your journey together be magical',
+      coverColor: '#3b0717',
+      coverEmoji: '💍',
+      elements: [
+        { id: 'csd_rings', type: 'sticker', x: 50, y: 16, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_wedding_rings, width: 56, height: 56 },
+        { id: 'csd_kicker', type: 'text', x: 50, y: 27, rotation: 0, zIndex: 2, text: 'TWO HEARTS • ONE BOUNDLESS HORIZON', fontFamily: 'font-cinzel', fontSize: 10, color: '#fef08a', align: 'center', bold: true },
+        { id: 'csd_title', type: 'text', x: 50, y: 39, rotation: 0, zIndex: 3, text: 'A Lifetime of Endless Love', fontFamily: 'font-vibes', fontSize: 40, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#f43f5e', textGlowRadius: 14 },
+        { id: 'csd_quote', type: 'text', x: 50, y: 55, rotation: 0, zIndex: 4, text: '“True love is not just looking at one another, but looking outward together in the same direction, across every tide, sunset, and season.”', fontFamily: 'font-serif', fontSize: 14, color: '#fff1f2', align: 'center', italic: true },
+        { id: 'csd_flutes', type: 'sticker', x: 50, y: 68, rotation: 0, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_champagne_flutes, width: 44, height: 44 },
+        { id: 'csd_body', type: 'text', x: 50, y: 79, rotation: 0, zIndex: 6, text: 'May your marriage be anchored in deep friendship, filled with laughter, and crowned with tender devotion. Congratulations on your magnificent wedding day!', fontFamily: 'font-sans', fontSize: 12, color: '#ffedd5', align: 'center' },
+        { id: 'csd_seal', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_wax_seal_gold, width: 42, height: 42 }
+      ]
+    }
+  },
+  {
+    id: 'oxford_navy_graduation_distinction',
+    title: 'University Quad & Valedictorian Honors',
+    occasion: 'graduation',
+    tag: 'Scholastic Commencement',
+    keywords: ['graduation', 'diploma', 'degree', 'honors', 'oxford', 'navy', 'achievement', 'academic', 'valedictorian', 'success', 'commencement'],
+    description: 'Sunlit university commencement quad with mortarboard cap, inspiring quote on wisdom, and distinguished graduation honors',
+    design: {
+      occasion: 'graduation',
+      backgroundColor: '#060d1f',
+      backgroundImage: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=85',
+      backgroundImageOpacity: 82,
+      borderStyle: 'double',
+      borderColor: '#ca8a04',
+      borderWidth: 3,
+      borderRadius: 12,
+      borderMargin: 14,
+      aspectRatio: 'portrait',
+      musicTrack: 'graduation',
+      musicInstrument: 'chime',
+      coverTitle: 'COMMENCEMENT HONORS & TRIUMPH',
+      coverSubtitle: 'Celebrating your brilliant milestone',
+      coverColor: '#0c1527',
+      coverEmoji: '🎓',
+      elements: [
+        { id: 'ong_cap', type: 'sticker', x: 50, y: 16, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_graduation_cap, width: 56, height: 56 },
+        { id: 'ong_kicker', type: 'text', x: 50, y: 27, rotation: 0, zIndex: 2, text: 'ACADEMIC COMMENCEMENT & HIGHEST HONORS', fontFamily: 'font-cinzel', fontSize: 10, color: '#fef08a', align: 'center', bold: true },
+        { id: 'ong_title', type: 'text', x: 50, y: 39, rotation: 0, zIndex: 3, text: 'The World Awaits Your Brilliance', fontFamily: 'font-vibes', fontSize: 38, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#60a5fa', textGlowRadius: 14 },
+        { id: 'ong_quote', type: 'text', x: 50, y: 55, rotation: 0, zIndex: 4, text: '“Education is not the filling of a vessel, but the kindling of a flame. Go boldly into the world and ignite new wonders of discovery.”', fontFamily: 'font-serif', fontSize: 14, color: '#e0f2fe', align: 'center', italic: true },
+        { id: 'ong_wreath', type: 'sticker', x: 50, y: 68, rotation: 0, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_laurel_wreath, width: 44, height: 44 },
+        { id: 'ong_body', type: 'text', x: 50, y: 79, rotation: 0, zIndex: 6, text: 'Your intellectual curiosity, relentless perseverance, and fearless ambition have carried you to this proud pinnacle. Step proudly into your magnificent future!', fontFamily: 'font-sans', fontSize: 12, color: '#dbeafe', align: 'center' },
+        { id: 'ong_seal', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_wax_seal_gold, width: 42, height: 42 }
+      ]
+    }
+  },
+  {
+    id: 'eternal_solace_peaceful_grace',
+    title: 'Misty Lake Solace & White Peace Dove',
+    occasion: 'sympathy',
+    tag: 'Comfort & Remembrance',
+    keywords: ['sympathy', 'condolence', 'peace', 'remembrance', 'in loving memory', 'solace', 'grace', 'comfort', 'quiet'],
+    description: 'Serene mountain lake mist at sunrise with graceful flying white dove, quote of eternal memory, and heartfelt sympathy',
+    design: {
+      occasion: 'sympathy',
+      backgroundColor: '#0c1410',
+      backgroundImage: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1200&q=85',
+      backgroundImageOpacity: 82,
+      borderStyle: 'solid',
+      borderColor: '#6ee7b7',
+      borderWidth: 1,
+      borderRadius: 16,
+      borderMargin: 12,
+      aspectRatio: 'portrait',
+      musicTrack: 'peaceful',
+      musicInstrument: 'celeste',
+      coverTitle: 'HOLDING YOU IN GENTLE THOUGHTS',
+      coverSubtitle: 'With heartfelt sympathy & quiet grace',
+      coverColor: '#1e2922',
+      coverEmoji: '🕊️',
+      elements: [
+        { id: 'esp_dove', type: 'sticker', x: 50, y: 16, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_peace_dove, width: 56, height: 56 },
+        { id: 'esp_kicker', type: 'text', x: 50, y: 27, rotation: 0, zIndex: 2, text: 'IN LOVING REMEMBRANCE & GENTLE COMFORT', fontFamily: 'font-cinzel', fontSize: 9, color: '#d1fae5', align: 'center', bold: true },
+        { id: 'esp_title', type: 'text', x: 50, y: 39, rotation: 0, zIndex: 3, text: 'Holding You in Gentle Peace', fontFamily: 'font-vibes', fontSize: 38, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#34d399', textGlowRadius: 14 },
+        { id: 'esp_quote', type: 'text', x: 50, y: 55, rotation: 0, zIndex: 4, text: '“Those we love do not go away; they walk beside us every day—unseen, unheard, but always near, still loved, still missed, and very dear.”', fontFamily: 'font-serif', fontSize: 14, color: '#ecfdf5', align: 'center', italic: true },
+        { id: 'esp_candle', type: 'sticker', x: 50, y: 68, rotation: 0, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_pillar_candle, width: 42, height: 42 },
+        { id: 'esp_body', type: 'text', x: 50, y: 79, rotation: 0, zIndex: 6, text: 'May the tender memories of your beloved bring quiet solace and soft strength to your spirit in the days ahead. Walking beside you in heartfelt thoughts.', fontFamily: 'font-sans', fontSize: 12, color: '#f0fdf4', align: 'center' },
+        { id: 'esp_seal', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_crimson_wax_seal, width: 42, height: 42 }
+      ]
+    }
+  },
+  {
+    id: 'retro_arcade_pixel_birthday',
+    title: 'Midnight Sparkler Toast & Birthday Joy',
+    occasion: 'birthday',
+    tag: 'Golden Glamour Birthday',
+    keywords: ['birthday', 'celebration', 'champagne', 'party', 'cake', 'sparklers', 'joy', 'milestone', 'cheers'],
+    description: 'Glittering midnight champagne sparklers with artisan tiered cake, inspiring life quote, and radiant birthday blessings',
+    design: {
+      occasion: 'birthday',
+      backgroundColor: '#09090b',
+      backgroundImage: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=85',
+      backgroundImageOpacity: 82,
+      borderStyle: 'solid',
+      borderColor: '#fbbf24',
+      borderWidth: 1,
+      borderRadius: 16,
+      borderMargin: 12,
+      aspectRatio: 'portrait',
+      musicTrack: 'birthday',
+      musicInstrument: 'flute',
+      coverTitle: 'A CELEBRATION OF YOUR BRILLIANT LIFE',
+      coverSubtitle: 'Raising a golden glass in your honor',
+      coverColor: '#181102',
+      coverEmoji: '🎂',
+      elements: [
+        { id: 'rab_cake', type: 'sticker', x: 50, y: 16, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_tiered_cake, width: 56, height: 56 },
+        { id: 'rab_kicker', type: 'text', x: 50, y: 27, rotation: 0, zIndex: 2, text: 'A MAGNIFICENT CELEBRATION OF LIFE', fontFamily: 'font-cinzel', fontSize: 10, color: '#fef08a', align: 'center', bold: true },
+        { id: 'rab_title', type: 'text', x: 50, y: 39, rotation: 0, zIndex: 3, text: 'Cheers to Your Best Year Yet!', fontFamily: 'font-vibes', fontSize: 40, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#f59e0b', textGlowRadius: 14 },
+        { id: 'rab_quote', type: 'text', x: 50, y: 55, rotation: 0, zIndex: 4, text: '“Count your life by smiles, not tears. Count your age by friends, not years. May every wish you make today return to you as boundless happiness.”', fontFamily: 'font-serif', fontSize: 14, color: '#fef3c7', align: 'center', italic: true },
+        { id: 'rab_flutes', type: 'sticker', x: 50, y: 68, rotation: 0, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_champagne_flutes, width: 44, height: 44 },
+        { id: 'rab_body', type: 'text', x: 50, y: 79, rotation: 0, zIndex: 6, text: 'Raising a golden glass to celebrate the remarkable person you are! Wishing you a year overflowing with vibrant health, deep laughter, and triumphant joy.', fontFamily: 'font-sans', fontSize: 12, color: '#fef9c3', align: 'center' },
+        { id: 'rab_seal', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_wax_seal_gold, width: 42, height: 42 }
+      ]
+    }
+  },
   {
     id: 'luxury_velvet_rose_anniversary',
     title: 'Imperial Velvet Rose & Golden Vows',
@@ -681,69 +993,99 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     description: 'Deep royal velvet stationery with botanical English tea rose, diamond rings, and eternal romantic vows',
     design: {
       occasion: 'anniversary',
-      backgroundColor: '#270a11',
-      backgroundImage: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1200&q=80',
+      backgroundColor: '#1a050b',
+      backgroundImage: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1200&q=85',
+      backgroundImageOpacity: 80,
+      borderStyle: 'solid',
+      borderColor: '#be123c',
+      borderWidth: 1,
+      borderRadius: 16,
+      borderMargin: 12,
       aspectRatio: 'portrait',
       musicTrack: 'wedding',
       musicInstrument: 'violin',
+      coverTitle: 'A LIFETIME OF ENDLESS DEVOTION',
+      coverSubtitle: 'To my love, my anchor, and my heart',
+      coverColor: '#270a11',
+      coverEmoji: '🌹',
       elements: [
-        { id: 'lvr1', type: 'sticker', x: 50, y: 16, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_vintage_rose, width: 56, height: 56 },
-        { id: 'lvr2', type: 'text', x: 50, y: 28, rotation: 0, zIndex: 2, text: 'SACRED PROMISE & ETERNAL LOVE', fontFamily: 'font-cinzel', fontSize: 11, color: '#fbcfe8', align: 'center', bold: true },
-        { id: 'lvr3', type: 'text', x: 50, y: 40, rotation: 0, zIndex: 3, text: 'Forever My Love', fontFamily: 'font-vibes', fontSize: 40, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#e11d48', textGlowRadius: 10 },
-        { id: 'lvr4', type: 'sticker', x: 50, y: 53, rotation: 0, zIndex: 4, src: BESPOKE_ASSETS_MAP.art_wedding_rings, width: 52, height: 52 },
-        { id: 'lvr5', type: 'text', x: 50, y: 68, rotation: 0, zIndex: 5, text: 'Every heartbeat whispers your name. Thank you for walking through this beautiful lifetime beside me with endless patience, gentle laughter, and pure devotion.', fontFamily: 'font-cormorant', fontSize: 15, color: '#ffe4e6', align: 'center', italic: true },
-        { id: 'lvr6', type: 'text', x: 50, y: 82, rotation: 0, zIndex: 6, text: 'Happy Anniversary, Today and Evermore', fontFamily: 'font-serif', fontSize: 11, color: '#fda4af', align: 'center' },
-        { id: 'lvr7', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_crimson_wax_seal, width: 48, height: 48 }
+        { id: 'lvr_rose', type: 'sticker', x: 50, y: 16, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_vintage_rose, width: 56, height: 56 },
+        { id: 'lvr_kicker', type: 'text', x: 50, y: 27, rotation: 0, zIndex: 2, text: 'SACRED PROMISE & ETERNAL DEVOTION', fontFamily: 'font-cinzel', fontSize: 10, color: '#fbcfe8', align: 'center', bold: true },
+        { id: 'lvr_title', type: 'text', x: 50, y: 39, rotation: 0, zIndex: 3, text: 'Forever & Always My Love', fontFamily: 'font-vibes', fontSize: 40, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#e11d48', textGlowRadius: 14 },
+        { id: 'lvr_quote', type: 'text', x: 50, y: 55, rotation: 0, zIndex: 4, text: '“Whatever our souls are made of, yours and mine are the same. With you, every single year is a deeper love and a brighter grace.”', fontFamily: 'font-serif', fontSize: 14, color: '#ffe4e6', align: 'center', italic: true },
+        { id: 'lvr_rings', type: 'sticker', x: 50, y: 68, rotation: 0, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_wedding_rings, width: 44, height: 44 },
+        { id: 'lvr_body', type: 'text', x: 50, y: 79, rotation: 0, zIndex: 6, text: 'Happy Anniversary! Every heartbeat whispers your name. Thank you for walking through this beautiful lifetime beside me with endless patience, laughter, and true love.', fontFamily: 'font-sans', fontSize: 12, color: '#fecdd3', align: 'center' },
+        { id: 'lvr_seal', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_crimson_wax_seal, width: 42, height: 42 }
       ]
     }
   },
   {
     id: 'golden_jubilee_champagne_celebration',
-    title: 'Royal Champagne & Golden Jubilee',
+    title: 'Midnight Sparkler & Golden Jubilee Birthday',
     occasion: 'birthday',
-    tag: 'Jubilee Celebration',
+    tag: 'Grand Jubilee',
     keywords: ['birthday', 'celebration', 'champagne', 'milestone', 'jubilee', 'golden', 'party', 'cake'],
     description: 'Opulent midnight black and gilded celebration stationery with artisan cake, champagne flutes, and milestone honors',
     design: {
       occasion: 'birthday',
-      backgroundColor: '#0f172a',
-      backgroundImage: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80',
+      backgroundColor: '#0a0a0d',
+      backgroundImage: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=85',
+      backgroundImageOpacity: 80,
+      borderStyle: 'double',
+      borderColor: '#f59e0b',
+      borderWidth: 3,
+      borderRadius: 12,
+      borderMargin: 14,
       aspectRatio: 'portrait',
       musicTrack: 'birthday',
       musicInstrument: 'flute',
+      coverTitle: 'A GRAND MILESTONE CELEBRATION',
+      coverSubtitle: 'Raising our finest vintage in your honor',
+      coverColor: '#17120a',
+      coverEmoji: '🥂',
       elements: [
-        { id: 'gjc1', type: 'sticker', x: 50, y: 16, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_tiered_cake, width: 56, height: 56 },
-        { id: 'gjc2', type: 'text', x: 50, y: 28, rotation: 0, zIndex: 2, text: 'A MAGNIFICENT MILESTONE TOAST', fontFamily: 'font-cinzel', fontSize: 11, color: '#fef08a', align: 'center', bold: true },
-        { id: 'gjc3', type: 'text', x: 50, y: 40, rotation: 0, zIndex: 3, text: 'Joyous Celebration', fontFamily: 'font-vibes', fontSize: 40, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#ca8a04', textGlowRadius: 10 },
-        { id: 'gjc4', type: 'sticker', x: 50, y: 53, rotation: 0, zIndex: 4, src: BESPOKE_ASSETS_MAP.art_champagne_flutes, width: 52, height: 52 },
-        { id: 'gjc5', type: 'text', x: 50, y: 68, rotation: 0, zIndex: 5, text: 'Raising our glasses to your remarkable spirit, brilliant achievements, and the bright, triumphant adventures awaiting in your next wonderful year.', fontFamily: 'font-cormorant', fontSize: 15, color: '#fef9c3', align: 'center', italic: true },
-        { id: 'gjc6', type: 'text', x: 50, y: 82, rotation: 0, zIndex: 6, text: 'Cheers to Health, Prosperity & Happiness', fontFamily: 'font-serif', fontSize: 11, color: '#facc15', align: 'center' },
-        { id: 'gjc7', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_wax_seal_gold, width: 48, height: 48 }
+        { id: 'gjc_cake', type: 'sticker', x: 50, y: 16, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_tiered_cake, width: 56, height: 56 },
+        { id: 'gjc_kicker', type: 'text', x: 50, y: 27, rotation: 0, zIndex: 2, text: 'A MAGNIFICENT CELEBRATION OF LIFE', fontFamily: 'font-cinzel', fontSize: 10, color: '#fbbf24', align: 'center', bold: true },
+        { id: 'gjc_title', type: 'text', x: 50, y: 39, rotation: 0, zIndex: 3, text: 'Happy Birthday, Joy & Triumphs!', fontFamily: 'font-vibes', fontSize: 40, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#f59e0b', textGlowRadius: 14 },
+        { id: 'gjc_quote', type: 'text', x: 50, y: 55, rotation: 0, zIndex: 4, text: '“The secret of genius is to carry the spirit of youth into old age, and to meet each rising sun with laughter, curiosity, and champagne.”', fontFamily: 'font-serif', fontSize: 14, color: '#fef3c7', align: 'center', italic: true },
+        { id: 'gjc_flutes', type: 'sticker', x: 50, y: 68, rotation: 0, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_champagne_flutes, width: 44, height: 44 },
+        { id: 'gjc_body', type: 'text', x: 50, y: 79, rotation: 0, zIndex: 6, text: 'Raising our crystal flutes to your remarkable journey, generous heart, and sparkling spirit! May your year ahead be crowned with boundless happiness and health.', fontFamily: 'font-sans', fontSize: 12, color: '#fef9c3', align: 'center' },
+        { id: 'gjc_seal', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_wax_seal_gold, width: 42, height: 42 }
       ]
     }
   },
   {
     id: 'botanical_solace_sakura_gratitude',
-    title: 'Ethereal Sakura & Morning Grace',
+    title: 'Spring Cherry Blossom & Pure Gratitude',
     occasion: 'thankyou',
-    tag: 'Botanical Solace',
+    tag: 'Sakura Bloom',
     keywords: ['thank you', 'gratitude', 'sakura', 'blossoms', 'peace', 'gentle', 'spring', 'botanical'],
-    description: 'Serene warm parchment paper with fresh cherry blossom boughs, golden laurel, and sincere thank-you sentiments',
+    description: 'Serene Japanese-inspired square stationery with fresh cherry blossom boughs, golden laurel, and sincere thank-you sentiments',
     design: {
       occasion: 'thankyou',
-      backgroundColor: '#fdfbf7',
-      backgroundImage: 'https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=1200&q=80',
+      backgroundColor: '#1f0c18',
+      backgroundImage: 'https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=1200&q=85',
+      backgroundImageOpacity: 80,
+      borderStyle: 'solid',
+      borderColor: '#f472b6',
+      borderWidth: 1,
+      borderRadius: 16,
+      borderMargin: 12,
       aspectRatio: 'portrait',
       musicTrack: 'thankyou',
       musicInstrument: 'celeste',
+      coverTitle: 'WITH PROFOUND GRATITUDE & WARMTH',
+      coverSubtitle: 'Like blossoms that brighten the morning',
+      coverColor: '#2a0a20',
+      coverEmoji: '🌸',
       elements: [
-        { id: 'bss1', type: 'sticker', x: 50, y: 16, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_sakura_blossom, width: 56, height: 56 },
-        { id: 'bss2', type: 'text', x: 50, y: 28, rotation: 0, zIndex: 2, text: 'SINCERE REFLECTION & DEEP GRATITUDE', fontFamily: 'font-cinzel', fontSize: 11, color: '#881337', align: 'center', bold: true },
-        { id: 'bss3', type: 'text', x: 50, y: 40, rotation: 0, zIndex: 3, text: 'Thank You So Much', fontFamily: 'font-vibes', fontSize: 40, color: '#4c0519', align: 'center', bold: true },
-        { id: 'bss4', type: 'sticker', x: 50, y: 53, rotation: 0, zIndex: 4, src: BESPOKE_ASSETS_MAP.art_laurel_wreath, width: 52, height: 52 },
-        { id: 'bss5', type: 'text', x: 50, y: 68, rotation: 0, zIndex: 5, text: 'Your unexpected kindness was a gentle light when I needed it most. Thank you for your warm heart, understanding soul, and steadfast friendship.', fontFamily: 'font-cormorant', fontSize: 15, color: '#701a75', align: 'center', italic: true },
-        { id: 'bss6', type: 'text', x: 50, y: 82, rotation: 0, zIndex: 6, text: 'With Warmest Love & Boundless Appreciation', fontFamily: 'font-serif', fontSize: 11, color: '#9d174d', align: 'center' },
-        { id: 'bss7', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_crimson_wax_seal, width: 48, height: 48 }
+        { id: 'bss_sakura', type: 'sticker', x: 50, y: 16, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_sakura_blossom, width: 56, height: 56 },
+        { id: 'bss_kicker', type: 'text', x: 50, y: 27, rotation: 0, zIndex: 2, text: 'GRACE • KINDNESS • APPRECIATION', fontFamily: 'font-cinzel', fontSize: 10, color: '#fbcfe8', align: 'center', bold: true },
+        { id: 'bss_title', type: 'text', x: 50, y: 39, rotation: 0, zIndex: 3, text: 'Thank You for Your Gentle Light', fontFamily: 'font-vibes', fontSize: 38, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#e11d48', textGlowRadius: 14 },
+        { id: 'bss_quote', type: 'text', x: 50, y: 55, rotation: 0, zIndex: 4, text: '“Kindness is like spring sakura blooming in silence; its fragrance lingers long after the breeze has passed, warming every heart it touches.”', fontFamily: 'font-serif', fontSize: 14, color: '#fce7f3', align: 'center', italic: true },
+        { id: 'bss_butterfly', type: 'sticker', x: 50, y: 68, rotation: 0, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_garden_butterfly, width: 44, height: 44 },
+        { id: 'bss_body', type: 'text', x: 50, y: 79, rotation: 0, zIndex: 6, text: 'Your heartfelt generosity and gentle encouragement made all the difference in the world. Thank you for being such a wonderful, uplifting soul in my life.', fontFamily: 'font-sans', fontSize: 12, color: '#fdf2f8', align: 'center' },
+        { id: 'bss_seal', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_crimson_wax_seal, width: 42, height: 42 }
       ]
     }
   },
@@ -757,17 +1099,28 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     design: {
       occasion: 'birthday',
       backgroundColor: '#18181b',
-      backgroundImage: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80',
+      backgroundImage: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=85',
+      backgroundImageOpacity: 82,
+      borderStyle: 'double',
+      borderColor: '#fbbf24',
+      borderWidth: 3,
+      borderRadius: 12,
+      borderMargin: 14,
       aspectRatio: 'portrait',
       musicTrack: 'birthday',
+      musicInstrument: 'flute',
+      coverTitle: 'AN EXTRAORDINARY MILESTONE',
+      coverSubtitle: 'Raising a crystal glass in your honor',
+      coverColor: '#18181b',
+      coverEmoji: '🥂',
       elements: [
         { id: 'vpm1', type: 'text', x: 50, y: 15, rotation: 0, zIndex: 1, text: 'LANDMARK MILESTONE CELEBRATION', fontFamily: 'font-cinzel', fontSize: 11, color: '#fbbf24', align: 'center', bold: true },
-        { id: 'vpm2', type: 'sticker', x: 50, y: 28, rotation: 0, zIndex: 2, src: BESPOKE_ASSETS_MAP.art_champagne_flutes },
+        { id: 'vpm2', type: 'sticker', x: 50, y: 28, rotation: 0, zIndex: 2, src: BESPOKE_ASSETS_MAP.art_champagne_flutes, width: 52, height: 52 },
         { id: 'vpm3', type: 'text', x: 50, y: 42, rotation: 0, zIndex: 3, text: 'Happy Birthday', fontFamily: 'font-serif', fontSize: 38, color: '#ffffff', align: 'center', bold: true, italic: true },
         { id: 'vpm4', type: 'text', x: 50, y: 52, rotation: 0, zIndex: 4, text: '── ✦ ──', fontFamily: 'font-cinzel', fontSize: 14, color: '#f59e0b', align: 'center' },
         { id: 'vpm5', type: 'text', x: 50, y: 66, rotation: 0, zIndex: 5, text: 'Raising a crystal glass to your remarkable journey, the wisdom you radiate, and the extraordinary adventures waiting on your horizon.', fontFamily: 'font-cormorant', fontSize: 15, color: '#fef3c7', align: 'center' },
         { id: 'vpm6', type: 'text', x: 50, y: 80, rotation: 0, zIndex: 6, text: 'Cheers to Life, Laughter & Great Triumph', fontFamily: 'font-serif', fontSize: 11, color: '#f59e0b', align: 'center' },
-        { id: 'vpm7', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_confetti_burst }
+        { id: 'vpm7', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_confetti_burst, width: 44, height: 44 }
       ]
     }
   },
@@ -781,17 +1134,28 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     design: {
       occasion: 'thankyou',
       backgroundColor: '#fff1f2',
-      backgroundImage: 'https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=1200&q=80',
+      backgroundImage: 'https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=1200&q=85',
+      backgroundImageOpacity: 85,
+      borderStyle: 'solid',
+      borderColor: '#f472b6',
+      borderWidth: 1,
+      borderRadius: 16,
+      borderMargin: 12,
       aspectRatio: 'portrait',
       musicTrack: 'thankyou',
+      musicInstrument: 'celeste',
+      coverTitle: 'WITH SINCERE APPRECIATION',
+      coverSubtitle: 'Your kindness is a breath of spring',
+      coverColor: '#3d0a1d',
+      coverEmoji: '🌸',
       elements: [
-        { id: 'swg1', type: 'sticker', x: 50, y: 15, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_sakura_blossom },
+        { id: 'swg1', type: 'sticker', x: 50, y: 15, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_sakura_blossom, width: 54, height: 54 },
         { id: 'swg2', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 2, text: 'QUIET REFLECTION & SINCERE THANKS', fontFamily: 'font-cinzel', fontSize: 11, color: '#9f1239', align: 'center', bold: true },
         { id: 'swg3', type: 'text', x: 50, y: 39, rotation: 0, zIndex: 3, text: 'Thank You So Much', fontFamily: 'font-vibes', fontSize: 40, color: '#881337', align: 'center', bold: true },
         { id: 'swg4', type: 'text', x: 50, y: 50, rotation: 0, zIndex: 4, text: '── ✦ ──', fontFamily: 'font-cinzel', fontSize: 14, color: '#be123c', align: 'center' },
         { id: 'swg5', type: 'text', x: 50, y: 66, rotation: 0, zIndex: 5, text: 'Your unexpected kindness touched my heart like gentle morning sunshine. Thank you for your unfailing generosity, steadfast warmth, and gracious spirit.', fontFamily: 'font-cormorant', fontSize: 15, color: '#4c0519', align: 'center', italic: true },
         { id: 'swg6', type: 'text', x: 50, y: 82, rotation: 0, zIndex: 6, text: 'With Deepest Appreciation & Gratitude', fontFamily: 'font-serif', fontSize: 11, color: '#9f1239', align: 'center' },
-        { id: 'swg7', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_vintage_rose }
+        { id: 'swg7', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_vintage_rose, width: 44, height: 44 }
       ]
     }
   },
@@ -805,17 +1169,28 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     design: {
       occasion: 'thankyou',
       backgroundColor: '#451a03',
-      backgroundImage: 'https://images.unsplash.com/photo-1507371341162-763b5e419408?auto=format&fit=crop&w=1200&q=80',
+      backgroundImage: 'https://images.unsplash.com/photo-1507371341162-763b5e419408?auto=format&fit=crop&w=1200&q=85',
+      backgroundImageOpacity: 82,
+      borderStyle: 'solid',
+      borderColor: '#f59e0b',
+      borderWidth: 1,
+      borderRadius: 16,
+      borderMargin: 12,
       aspectRatio: 'portrait',
       musicTrack: 'acoustic',
+      musicInstrument: 'flute',
+      coverTitle: 'HARVEST BLESSINGS & GRATITUDE',
+      coverSubtitle: 'Gathering around warmth, family & grace',
+      coverColor: '#361502',
+      coverEmoji: '🍁',
       elements: [
         { id: 'aah1', type: 'text', x: 50, y: 15, rotation: 0, zIndex: 1, text: 'HARVEST TABLE • SEASON OF GRATITUDE', fontFamily: 'font-cinzel', fontSize: 11, color: '#fef08a', align: 'center', bold: true },
-        { id: 'aah2', type: 'sticker', x: 50, y: 28, rotation: 0, zIndex: 2, src: BESPOKE_ASSETS_MAP.art_autumn_pumpkin },
+        { id: 'aah2', type: 'sticker', x: 50, y: 28, rotation: 0, zIndex: 2, src: BESPOKE_ASSETS_MAP.art_autumn_pumpkin, width: 52, height: 52 },
         { id: 'aah3', type: 'text', x: 50, y: 42, rotation: 0, zIndex: 3, text: 'Happy Thanksgiving', fontFamily: 'font-dancing', fontSize: 36, color: '#fef08a', align: 'center', bold: true },
         { id: 'aah4', type: 'text', x: 50, y: 52, rotation: 0, zIndex: 4, text: '── ✦ ──', fontFamily: 'font-cinzel', fontSize: 14, color: '#fbbf24', align: 'center' },
         { id: 'aah5', type: 'text', x: 50, y: 66, rotation: 0, zIndex: 5, text: 'Wishing you a harvest of boundless blessings, warm food around a crowded table, and sweet memories with those who bring peace and laughter to your life.', fontFamily: 'font-sans', fontSize: 14, color: '#ffedd5', align: 'center' },
         { id: 'aah6', type: 'text', x: 50, y: 80, rotation: 0, zIndex: 6, text: 'Grateful for Family, Friendship & Grace', fontFamily: 'font-serif', fontSize: 11, color: '#fed7aa', align: 'center' },
-        { id: 'aah7', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_autumn_maple }
+        { id: 'aah7', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_autumn_maple, width: 46, height: 46 }
       ]
     }
   },
@@ -829,17 +1204,28 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     design: {
       occasion: 'graduation',
       backgroundColor: '#090d16',
-      backgroundImage: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=1200&q=80',
+      backgroundImage: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=1200&q=85',
+      backgroundImageOpacity: 82,
+      borderStyle: 'double',
+      borderColor: '#818cf8',
+      borderWidth: 2,
+      borderRadius: 14,
+      borderMargin: 12,
       aspectRatio: 'portrait',
       musicTrack: 'graduation',
+      musicInstrument: 'ambient',
+      coverTitle: 'THE SUMMIT OF ACHIEVEMENT',
+      coverSubtitle: 'May your future shine like the stars',
+      coverColor: '#090d16',
+      coverEmoji: '✨',
       elements: [
         { id: 'csg1', type: 'text', x: 50, y: 15, rotation: 0, zIndex: 1, text: 'ACADEMIC EXCELLENCE & HONORS', fontFamily: 'font-cinzel', fontSize: 11, color: '#c7d2fe', align: 'center', bold: true },
-        { id: 'csg2', type: 'sticker', x: 50, y: 28, rotation: 0, zIndex: 2, src: BESPOKE_ASSETS_MAP.art_graduation_cap },
+        { id: 'csg2', type: 'sticker', x: 50, y: 28, rotation: 0, zIndex: 2, src: BESPOKE_ASSETS_MAP.art_graduation_cap, width: 54, height: 54 },
         { id: 'csg3', type: 'text', x: 50, y: 42, rotation: 0, zIndex: 3, text: 'The Future Awaits', fontFamily: 'font-vibes', fontSize: 40, color: '#ffffff', align: 'center', bold: true },
         { id: 'csg4', type: 'text', x: 50, y: 52, rotation: 0, zIndex: 4, text: '── ✦ ──', fontFamily: 'font-cinzel', fontSize: 14, color: '#818cf8', align: 'center' },
         { id: 'csg5', type: 'text', x: 50, y: 66, rotation: 0, zIndex: 5, text: 'Congratulations on reaching this summit. Your perseverance, intellectual courage, and relentless dedication have made this victory truly magnificent.', fontFamily: 'font-sans', fontSize: 14, color: '#e2e8f0', align: 'center' },
         { id: 'csg6', type: 'text', x: 50, y: 80, rotation: 0, zIndex: 6, text: 'Go Forth with Courage, Curiosity & Grace', fontFamily: 'font-serif', fontSize: 11, color: '#a5b4fc', align: 'center' },
-        { id: 'csg7', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_victory_trophy }
+        { id: 'csg7', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_victory_trophy, width: 46, height: 46 }
       ]
     }
   },
@@ -853,17 +1239,28 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     design: {
       occasion: 'sympathy',
       backgroundColor: '#f5f5f4',
-      backgroundImage: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1200&q=80',
+      backgroundImage: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1200&q=85',
+      backgroundImageOpacity: 82,
+      borderStyle: 'solid',
+      borderColor: '#86efac',
+      borderWidth: 1,
+      borderRadius: 16,
+      borderMargin: 12,
       aspectRatio: 'portrait',
       musicTrack: 'getwell',
+      musicInstrument: 'celeste',
+      coverTitle: 'PEACE, SOLACE & REMEMBRANCE',
+      coverSubtitle: 'Holding you gently in our warmest thoughts',
+      coverColor: '#1c241c',
+      coverEmoji: '🕊️',
       elements: [
         { id: 'gsp1', type: 'text', x: 50, y: 15, rotation: 0, zIndex: 1, text: 'GENTLE COMFORT & SOLACE', fontFamily: 'font-cinzel', fontSize: 11, color: '#3f6212', align: 'center', bold: true },
-        { id: 'gsp2', type: 'sticker', x: 50, y: 28, rotation: 0, zIndex: 2, src: BESPOKE_ASSETS_MAP.art_peace_dove },
+        { id: 'gsp2', type: 'sticker', x: 50, y: 28, rotation: 0, zIndex: 2, src: BESPOKE_ASSETS_MAP.art_peace_dove, width: 54, height: 54 },
         { id: 'gsp3', type: 'text', x: 50, y: 42, rotation: 0, zIndex: 3, text: 'With Deepest Sympathy', fontFamily: 'font-serif', fontSize: 34, color: '#14532d', align: 'center', italic: true },
         { id: 'gsp4', type: 'text', x: 50, y: 52, rotation: 0, zIndex: 4, text: '── ✦ ──', fontFamily: 'font-cinzel', fontSize: 14, color: '#4d7c0f', align: 'center' },
         { id: 'gsp5', type: 'text', x: 50, y: 66, rotation: 0, zIndex: 5, text: 'May the tender memories of your beloved bring quiet solace and gentle strength to your spirit during the days ahead. We walk beside you in thoughts.', fontFamily: 'font-cormorant', fontSize: 15, color: '#1e3a1e', align: 'center', italic: true },
         { id: 'gsp6', type: 'text', x: 50, y: 80, rotation: 0, zIndex: 6, text: 'In Loving Remembrance & Lifelong Care', fontFamily: 'font-serif', fontSize: 11, color: '#3f6212', align: 'center' },
-        { id: 'gsp7', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_lavender_sprig }
+        { id: 'gsp7', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_lavender_sprig, width: 44, height: 44 }
       ]
     }
   },
@@ -2167,14 +2564,82 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
 ];
 
 export const TEMPLATES_PRESETS: Record<string, CardDesign[]> = {
-  birthday: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'birthday').map(t => ({ ...t.design, aspectRatio: 'portrait' as const })),
-  mothersday: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'mothersday').map(t => ({ ...t.design, aspectRatio: 'portrait' as const })),
-  anniversary: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'anniversary').map(t => ({ ...t.design, aspectRatio: 'portrait' as const })),
-  thankyou: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'thankyou').map(t => ({ ...t.design, aspectRatio: 'portrait' as const })),
-  christmas: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'christmas').map(t => ({ ...t.design, aspectRatio: 'portrait' as const })),
-  deepawali: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'deepawali').map(t => ({ ...t.design, aspectRatio: 'portrait' as const })),
-  halloween: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'halloween').map(t => ({ ...t.design, aspectRatio: 'portrait' as const })),
-  wedding: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'wedding').map(t => ({ ...t.design, aspectRatio: 'portrait' as const })),
-  getwell: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'getwell').map(t => ({ ...t.design, aspectRatio: 'portrait' as const })),
-  congratulations: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'congratulations').map(t => ({ ...t.design, aspectRatio: 'portrait' as const }))
+  birthday: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'birthday').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
+  mothersday: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'mothersday').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
+  anniversary: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'anniversary').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
+  thankyou: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'thankyou').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
+  christmas: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'christmas').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
+  deepawali: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'deepawali' || t.keywords.some(k => k.toLowerCase().includes('diwali'))).map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
+  halloween: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'halloween').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
+  wedding: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'wedding').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
+  getwell: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'getwell').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
+  congratulations: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'congratulations').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
+  goodluck: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'goodluck').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
+  graduation: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'graduation').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
+  sympathy: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'sympathy').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
+  apology: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'apology').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' }))
 };
+
+export interface TemplateStockBackground {
+  id: string;
+  templateId: string;
+  title: string;
+  occasion: string;
+  category: string;
+  url: string;
+  thumb: string;
+  defaultOpacity?: number;
+  defaultBlur?: number;
+  keywords: string[];
+}
+
+export const TEMPLATE_STOCK_BACKGROUNDS: TemplateStockBackground[] = (() => {
+  const seenUrls = new Set<string>();
+  const list: TemplateStockBackground[] = [];
+
+  // 1. Gather all unique backgrounds from QUICK_BUILD_TEMPLATES
+  for (const tpl of QUICK_BUILD_TEMPLATES) {
+    const bg = tpl.design?.backgroundImage;
+    if (bg && typeof bg === 'string' && bg.trim() && !seenUrls.has(bg)) {
+      seenUrls.add(bg);
+      // For Unsplash images, create a lightweight crisp thumbnail URL
+      const thumb = bg.includes('images.unsplash.com')
+        ? bg.replace(/w=\d+/, 'w=400').replace(/q=\d+/, 'q=75')
+        : bg;
+
+      list.push({
+        id: `tpl_bg_${tpl.id}`,
+        templateId: tpl.id,
+        title: tpl.title,
+        occasion: tpl.occasion,
+        category: tpl.occasion,
+        url: bg,
+        thumb,
+        defaultOpacity: tpl.design.backgroundImageOpacity ?? 85,
+        defaultBlur: tpl.design.backgroundImageBlur ?? 0,
+        keywords: tpl.keywords || []
+      });
+    }
+  }
+
+  // 2. Also incorporate any additional preset background images if not already seen
+  for (const preset of PRESET_BACKGROUND_IMAGES) {
+    if (preset.url && !seenUrls.has(preset.url)) {
+      seenUrls.add(preset.url);
+      list.push({
+        id: `preset_bg_${preset.name.toLowerCase().replace(/[^a-z0-9]/g, '_')}`,
+        templateId: 'preset',
+        title: preset.name,
+        occasion: preset.category.toLowerCase(),
+        category: preset.category,
+        url: preset.url,
+        thumb: preset.thumb || preset.url,
+        defaultOpacity: 85,
+        defaultBlur: 0,
+        keywords: [preset.category.toLowerCase(), preset.name.toLowerCase()]
+      });
+    }
+  }
+
+  return list;
+})();

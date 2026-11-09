@@ -44,7 +44,8 @@ import {
   Eye,
   Play,
   Square,
-  Volume2
+  Volume2,
+  Sparkles
 } from 'lucide-react';
 import { ColorAndStyleStudio } from '../components/ColorAndStyleStudio';
 import { RatioIcon } from '../components/RatioIcon';
@@ -55,6 +56,7 @@ import { CardDesign, CardElement, CardOccasion, UserPhoto } from '../types';
 import { 
   OCCASIONS_LIST, 
   QUICK_BUILD_TEMPLATES, 
+  TEMPLATE_STOCK_BACKGROUNDS,
   FONTS_LIST, 
   TEXT_GRADIENTS,
   PRESET_BACKGROUND_IMAGES,
@@ -63,6 +65,7 @@ import {
   RATIO_PROFILES, 
   BIRTHDAY_CAKES_LIST 
 } from '../constants';
+import { useSiteConfig } from '../context/SiteConfigContext';
 import { MELODIES, globalSynth } from '../utils/audioSynth';
 import CardWorkspace from '../components/CardWorkspace';
 import CardOpeningSimulation from '../components/CardOpeningSimulation';
@@ -82,6 +85,9 @@ type StudioPanelTab = 'inspector' | 'text' | 'photos' | 'graphics' | 'style' | '
 export default function Create() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const { siteConfig } = useSiteConfig();
+  const isHalloweenEnabled = siteConfig?.features?.halloweenWishCardEnabled === true;
+  const isDeepawaliEnabled = siteConfig?.features?.deepawaliWishCardEnabled === true;
 
   // Active Studio Settings Tab (Right Panel)
   const [activePanelTab, setActivePanelTab] = useState<StudioPanelTab>('inspector');
@@ -117,8 +123,10 @@ export default function Create() {
   const [stockSearchQuery, setStockSearchQuery] = useState<string>('');
   const [stockCategoryFilter, setStockCategoryFilter] = useState<string>('all');
 
-  // Photos tab sub-view: 'stock' | 'upload' | 'cakes'
-  const [photosSubView, setPhotosSubView] = useState<'stock' | 'upload' | 'cakes'>('stock');
+  // Photos tab sub-view: 'template_bgs' | 'stock' | 'upload' | 'cakes'
+  const [photosSubView, setPhotosSubView] = useState<'template_bgs' | 'stock' | 'upload' | 'cakes'>('template_bgs');
+  const [templateBgSearch, setTemplateBgSearch] = useState<string>('');
+  const [templateBgOccasion, setTemplateBgOccasion] = useState<string>('all');
 
   // Stickers search & filter
   const [stickerCategoryFilter, setStickerCategoryFilter] = useState<string>('all');
@@ -351,29 +359,44 @@ export default function Create() {
     if (templateId) {
       const match = QUICK_BUILD_TEMPLATES.find(t => t.id === templateId);
       if (match) {
-        const loadedDesign = JSON.parse(JSON.stringify(match.design));
-        loadedDesign.aspectRatio = loadedDesign.aspectRatio || 'portrait';
-        setDesignState(loadedDesign);
-        window.scrollTo({ top: 0, behavior: 'instant' });
-        return;
+        const isMatchBlocked =
+          (match.occasion === 'halloween' && !isHalloweenEnabled) ||
+          ((match.occasion === 'deepawali' || match.keywords?.includes('diwali')) && !isDeepawaliEnabled);
+
+        if (!isMatchBlocked) {
+          const loadedDesign = JSON.parse(JSON.stringify(match.design));
+          loadedDesign.aspectRatio = loadedDesign.aspectRatio || 'portrait';
+          setDesignState(loadedDesign);
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          return;
+        }
       }
     }
 
     if (occasionParam) {
-      const templatesForOccasion = QUICK_BUILD_TEMPLATES.filter(t => t.occasion === occasionParam);
-      if (templatesForOccasion.length > 0) {
-        const loadedDesign = JSON.parse(JSON.stringify(templatesForOccasion[0].design));
-        loadedDesign.aspectRatio = loadedDesign.aspectRatio || 'portrait';
-        setDesignState(loadedDesign);
-      } else {
-        setDesignState(prev => ({ ...prev, occasion: occasionParam as CardOccasion, aspectRatio: 'portrait' }));
+      const isOccasionBlocked =
+        (occasionParam === 'halloween' && !isHalloweenEnabled) ||
+        ((occasionParam === 'deepawali' || occasionParam === 'diwali') && !isDeepawaliEnabled);
+
+      if (!isOccasionBlocked) {
+        const templatesForOccasion = QUICK_BUILD_TEMPLATES.filter(t => t.occasion === occasionParam);
+        if (templatesForOccasion.length > 0) {
+          const loadedDesign = JSON.parse(JSON.stringify(templatesForOccasion[0].design));
+          loadedDesign.aspectRatio = loadedDesign.aspectRatio || 'portrait';
+          setDesignState(loadedDesign);
+        } else {
+          setDesignState(prev => ({ ...prev, occasion: occasionParam as CardOccasion, aspectRatio: 'portrait' }));
+        }
+        window.scrollTo({ top: 0, behavior: 'instant' });
       }
-      window.scrollTo({ top: 0, behavior: 'instant' });
     }
-  }, [searchParams]);
+  }, [searchParams, isHalloweenEnabled, isDeepawaliEnabled]);
 
   // Filter templates
   const filteredTemplates = QUICK_BUILD_TEMPLATES.filter((tpl) => {
+    if (tpl.occasion === 'halloween' && !isHalloweenEnabled) return false;
+    if ((tpl.occasion === 'deepawali' || tpl.occasion === 'diwali' || tpl.keywords?.includes('diwali')) && !isDeepawaliEnabled) return false;
+
     const matchesOccasion = templateOccasionFilter === 'all' || tpl.occasion === templateOccasionFilter;
     if (!templateSearchQuery.trim()) return matchesOccasion;
 
@@ -1659,21 +1682,71 @@ export default function Create() {
                       </div>
                     </div>
 
-                    {/* Paper & Color Studio shortcut */}
-                    <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
-                      <span className="text-xs font-bold text-stone-800 flex items-center gap-1.5">
-                        <Palette size={14} className="text-amber-600" />
-                        <span>Background Paper & Colors</span>
-                      </span>
+                    {/* Template Stock Backdrops & Paper Studio */}
+                    <div className="p-3.5 rounded-2xl bg-amber-50/60 border border-amber-200/90 space-y-2.5">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-bold text-stone-900 flex items-center gap-1.5 font-serif">
+                          <LayoutTemplate size={14} className="text-amber-600" />
+                          <span>Template Stock Backdrops</span>
+                        </span>
+                        <span className="text-[10px] font-mono font-bold text-amber-800 bg-amber-200/60 px-2 py-0.5 rounded-md">
+                          70+ Curated
+                        </span>
+                      </div>
                       <p className="text-[11px] text-stone-600 leading-snug">
-                        Use our complete color studio with RGB spectrum, gradient presets, and tactile paper overlays.
+                        Apply high-resolution photographic and artistic backdrops from our master card collection:
                       </p>
+
+                      {/* 4 quick pick thumbnails */}
+                      <div className="grid grid-cols-4 gap-1.5 pt-0.5">
+                        {TEMPLATE_STOCK_BACKGROUNDS.slice(0, 4).map((bg) => {
+                          const isActive = design.backgroundImage === bg.url;
+                          return (
+                            <button
+                              key={bg.id}
+                              type="button"
+                              onClick={() => {
+                                setDesign(prev => ({
+                                  ...prev,
+                                  backgroundImage: bg.url,
+                                  backgroundImageOpacity: bg.defaultOpacity ?? 85,
+                                  backgroundImageBlur: bg.defaultBlur ?? 0,
+                                  backgroundImageBrightness: 100,
+                                  backgroundImageContrast: 100,
+                                  backgroundImageFit: 'cover',
+                                  backgroundGradient: undefined
+                                }));
+                              }}
+                              className={`group relative rounded-xl overflow-hidden border aspect-[4/3] cursor-pointer transition ${
+                                isActive ? 'ring-2 ring-amber-500 border-amber-500 shadow-sm' : 'border-stone-200 hover:border-amber-400'
+                              }`}
+                              title={`Apply "${bg.title}" backdrop`}
+                            >
+                              <BlurUpImage
+                                src={bg.thumb}
+                                alt={bg.title}
+                                aspectRatio="h-full w-full"
+                                className="w-full h-full object-cover group-hover:scale-105 transition"
+                              />
+                              {isActive && (
+                                <div className="absolute inset-0 bg-amber-500/25 flex items-center justify-center">
+                                  <span className="p-0.5 rounded-full bg-amber-400 text-stone-950">
+                                    <Check size={10} strokeWidth={3} />
+                                  </span>
+                                </div>
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+
                       <button
                         type="button"
                         onClick={() => setActivePanelTab('style')}
-                        className="w-full py-2 bg-stone-900 hover:bg-stone-800 text-white rounded-xl text-xs font-bold transition cursor-pointer shadow-3xs"
+                        className="w-full py-2 bg-stone-900 hover:bg-stone-800 text-white rounded-xl text-xs font-bold transition cursor-pointer shadow-3xs flex items-center justify-center gap-1.5"
                       >
-                        Open Color Studio
+                        <Palette size={13} className="text-amber-400" />
+                        <span>Browse All Stock Backdrops & Color Studio</span>
                       </button>
                     </div>
 
@@ -1787,11 +1860,21 @@ export default function Create() {
             {activePanelTab === 'photos' && (
               <div className="space-y-4 text-left">
                 {/* Subview Navigation */}
-                <div className="flex gap-1 bg-stone-100 p-0.5 rounded-xl border border-stone-200">
+                <div className="flex gap-1 bg-stone-100 p-0.5 rounded-xl border border-stone-200 overflow-x-auto no-scrollbar">
+                  <button
+                    type="button"
+                    onClick={() => setPhotosSubView('template_bgs')}
+                    className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap ${
+                      photosSubView === 'template_bgs' ? 'bg-stone-900 text-white shadow-3xs' : 'text-stone-600 hover:text-stone-900'
+                    }`}
+                  >
+                    <LayoutTemplate size={12} className={photosSubView === 'template_bgs' ? 'text-amber-400' : 'text-amber-600'} />
+                    <span>Template Backdrops</span>
+                  </button>
                   <button
                     type="button"
                     onClick={() => setPhotosSubView('stock')}
-                    className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer ${
+                    className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap ${
                       photosSubView === 'stock' ? 'bg-stone-900 text-white shadow-3xs' : 'text-stone-600 hover:text-stone-900'
                     }`}
                   >
@@ -1801,7 +1884,7 @@ export default function Create() {
                   <button
                     type="button"
                     onClick={() => setPhotosSubView('upload')}
-                    className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer ${
+                    className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap ${
                       photosSubView === 'upload' ? 'bg-stone-900 text-white shadow-3xs' : 'text-stone-600 hover:text-stone-900'
                     }`}
                   >
@@ -1811,7 +1894,7 @@ export default function Create() {
                   <button
                     type="button"
                     onClick={() => setPhotosSubView('cakes')}
-                    className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer ${
+                    className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap ${
                       photosSubView === 'cakes' ? 'bg-stone-900 text-white shadow-3xs' : 'text-stone-600 hover:text-stone-900'
                     }`}
                   >
@@ -1819,6 +1902,141 @@ export default function Create() {
                     <span>Cakes</span>
                   </button>
                 </div>
+
+                {/* Subview 0: Template Stock Backdrops */}
+                {photosSubView === 'template_bgs' && (
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] uppercase font-bold text-stone-500 font-mono flex items-center gap-1">
+                        <Sparkles size={11} className="text-amber-500" />
+                        <span>Master Template Backdrops ({TEMPLATE_STOCK_BACKGROUNDS.length})</span>
+                      </span>
+                      {design.backgroundImage && (
+                        <button
+                          type="button"
+                          onClick={() => setDesign(prev => ({ ...prev, backgroundImage: undefined }))}
+                          className="text-[10px] font-bold text-rose-600 hover:text-rose-800 transition cursor-pointer"
+                        >
+                          Clear Backdrop
+                        </button>
+                      )}
+                    </div>
+
+                    <div className="relative">
+                      <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
+                      <input
+                        type="text"
+                        placeholder="Search template backdrops (e.g. starry, floral, birthday, gold)..."
+                        value={templateBgSearch}
+                        onChange={(e) => setTemplateBgSearch(e.target.value)}
+                        className="w-full pl-9 pr-7 py-2 rounded-xl border border-stone-200 text-xs bg-stone-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+                      />
+                      {templateBgSearch && (
+                        <button
+                          type="button"
+                          onClick={() => setTemplateBgSearch('')}
+                          className="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700"
+                        >
+                          <X size={12} />
+                        </button>
+                      )}
+                    </div>
+
+                    {/* Category Filter Pills */}
+                    <div className="flex gap-1 overflow-x-auto pb-1 scrollbar-none">
+                      {[
+                        { id: 'all', label: 'All Backdrops' },
+                        { id: 'birthday', label: 'Birthday' },
+                        { id: 'wedding', label: 'Wedding & Romance' },
+                        { id: 'anniversary', label: 'Anniversary' },
+                        { id: 'thankyou', label: 'Thank You' },
+                        { id: 'goodluck', label: 'Starlight & Celestial' },
+                        { id: 'nature', label: 'Nature & Floral' },
+                        { id: 'congratulations', label: 'Congratulations' },
+                        { id: 'getwell', label: 'Healing & Solace' },
+                        { id: 'christmas', label: 'Holidays' }
+                      ].map((cat) => (
+                        <button
+                          key={cat.id}
+                          type="button"
+                          onClick={() => setTemplateBgOccasion(cat.id)}
+                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition cursor-pointer ${
+                            templateBgOccasion === cat.id ? 'bg-stone-900 text-white' : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                          }`}
+                        >
+                          {cat.label}
+                        </button>
+                      ))}
+                    </div>
+
+                    {/* Template Backdrops Grid */}
+                    <div className="grid grid-cols-2 gap-2.5 max-h-[460px] overflow-y-auto pr-1">
+                      {TEMPLATE_STOCK_BACKGROUNDS.filter(bg => {
+                        let matchCat = templateBgOccasion === 'all';
+                        if (!matchCat) {
+                          if (templateBgOccasion === 'nature') {
+                            matchCat = bg.occasion === 'nature' || bg.keywords.some(k => ['nature', 'forest', 'meadow', 'flower', 'floral', 'leaf', 'ocean', 'pine'].includes(k.toLowerCase()));
+                          } else if (templateBgOccasion === 'wedding') {
+                            matchCat = bg.occasion === 'wedding' || bg.occasion === 'romance' || bg.occasion === 'mothersday' || bg.keywords.some(k => ['wedding', 'love', 'romance', 'vows', 'rose'].includes(k.toLowerCase()));
+                          } else if (templateBgOccasion === 'goodluck') {
+                            matchCat = bg.occasion === 'goodluck' || bg.occasion === 'graduation' || bg.keywords.some(k => ['celestial', 'starlight', 'stars', 'aurora', 'cosmic', 'sky'].includes(k.toLowerCase()));
+                          } else {
+                            matchCat = bg.occasion.toLowerCase() === templateBgOccasion.toLowerCase();
+                          }
+                        }
+                        if (!templateBgSearch.trim()) return matchCat;
+                        const q = templateBgSearch.toLowerCase().trim();
+                        return matchCat && (`${bg.title} ${bg.occasion} ${(bg.keywords || []).join(' ')}`.toLowerCase().includes(q));
+                      }).map((bg) => {
+                        const isSelected = design.backgroundImage === bg.url;
+                        return (
+                          <div
+                            key={bg.id}
+                            onClick={() => {
+                              setDesign(prev => ({
+                                ...prev,
+                                backgroundImage: bg.url,
+                                backgroundImageOpacity: prev.backgroundImageOpacity ?? bg.defaultOpacity ?? 85,
+                                backgroundImageBlur: prev.backgroundImageBlur ?? bg.defaultBlur ?? 0,
+                                backgroundImageBrightness: 100,
+                                backgroundImageContrast: 100,
+                                backgroundImageFit: 'cover',
+                                backgroundGradient: undefined
+                              }));
+                            }}
+                            className={`group relative rounded-xl overflow-hidden border aspect-[4/3] bg-stone-100 cursor-pointer hover:shadow-md transition text-left ${
+                              isSelected
+                                ? 'ring-2 ring-amber-500 border-amber-500 shadow-md scale-[0.98]'
+                                : 'border-stone-200/90 hover:border-amber-400'
+                            }`}
+                          >
+                            <BlurUpImage
+                              src={bg.thumb}
+                              alt={bg.title}
+                              aspectRatio="h-full w-full"
+                              className="w-full h-full object-cover group-hover:scale-105 transition duration-200"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-2 flex flex-col justify-between">
+                              <div className="flex justify-between items-start">
+                                <span className="text-[8px] font-mono uppercase tracking-wider font-extrabold px-1.5 py-0.5 rounded bg-black/60 text-amber-300 backdrop-blur-xs">
+                                  {bg.occasion}
+                                </span>
+                                {isSelected && (
+                                  <span className="p-1 rounded-full bg-amber-400 text-stone-950 shadow-md">
+                                    <Check size={10} strokeWidth={3} />
+                                  </span>
+                                )}
+                              </div>
+                              <span className="text-[10px] font-bold text-white line-clamp-1 group-hover:text-amber-300 transition">
+                                {bg.title}
+                              </span>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
 
                 {/* Subview 1: Stock Photos */}
                 {photosSubView === 'stock' && (
@@ -1860,25 +2078,7 @@ export default function Create() {
                       }).map((photo) => (
                         <div
                           key={photo.id}
-                          onClick={() => {
-                            const newImg: CardElement = {
-                              id: 'sp_' + Date.now(),
-                              type: 'image',
-                              x: 50,
-                              y: 50,
-                              width: 160,
-                              height: 120,
-                              rotation: 0,
-                              zIndex: design.elements.length + 1,
-                              src: photo.url,
-                              name: photo.title,
-                              borderRadius: 10
-                            };
-                            setDesign({ ...design, elements: [...design.elements, newImg] });
-                            setSelectedElementId(newImg.id);
-                            setActivePanelTab('inspector');
-                          }}
-                          className="group relative rounded-xl overflow-hidden border border-stone-200/90 aspect-[4/3] bg-stone-100 cursor-pointer hover:shadow-md transition"
+                          className="group relative rounded-xl overflow-hidden border border-stone-200/90 aspect-[4/3] bg-stone-100 hover:shadow-md transition"
                         >
                           <BlurUpImage
                             src={photo.thumb}
@@ -1886,8 +2086,58 @@ export default function Create() {
                             aspectRatio="h-full w-full"
                             className="w-full h-full object-cover group-hover:scale-105 transition duration-200"
                           />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition p-2 flex items-end">
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition p-2 flex flex-col justify-between">
                             <span className="text-[10px] text-white font-bold truncate">{photo.title}</span>
+                            <div className="flex gap-1 pt-1">
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setDesign(prev => ({
+                                    ...prev,
+                                    backgroundImage: photo.url,
+                                    backgroundImageOpacity: prev.backgroundImageOpacity ?? 85,
+                                    backgroundImageBlur: 0,
+                                    backgroundImageBrightness: 100,
+                                    backgroundImageContrast: 100,
+                                    backgroundImageFit: 'cover',
+                                    backgroundGradient: undefined
+                                  }));
+                                }}
+                                className="flex-1 py-1 px-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-stone-950 text-[10px] font-bold transition flex items-center justify-center gap-0.5 cursor-pointer shadow-2xs"
+                                title="Set as canvas background"
+                              >
+                                <LayoutTemplate size={10} />
+                                <span>Set Bg</span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  const newImg: CardElement = {
+                                    id: 'sp_' + Date.now(),
+                                    type: 'image',
+                                    x: 50,
+                                    y: 50,
+                                    width: 160,
+                                    height: 120,
+                                    rotation: 0,
+                                    zIndex: design.elements.length + 1,
+                                    src: photo.url,
+                                    name: photo.title,
+                                    borderRadius: 10
+                                  };
+                                  setDesign({ ...design, elements: [...design.elements, newImg] });
+                                  setSelectedElementId(newImg.id);
+                                  setActivePanelTab('inspector');
+                                }}
+                                className="flex-1 py-1 px-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-[10px] font-bold transition flex items-center justify-center gap-0.5 cursor-pointer shadow-2xs"
+                                title="Add as floating sticker"
+                              >
+                                <Plus size={10} />
+                                <span>Sticker</span>
+                              </button>
+                            </div>
                           </div>
                         </div>
                       ))}
@@ -2022,8 +2272,11 @@ export default function Create() {
             {activePanelTab === 'style' && (
               <ColorAndStyleStudio
                 design={design}
+                onChangeDesign={(updated) => setDesign(prev => ({ ...prev, ...updated }))}
                 onUpdateDesign={setDesign}
+                onUploadCustomImage={handlePictureUpload}
                 onCustomImageUpload={handlePictureUpload}
+                userPhotos={userUploadedPhotos}
               />
             )}
 
@@ -2132,7 +2385,21 @@ export default function Create() {
 
                 {/* Occasion filter */}
                 <div className="flex gap-1 overflow-x-auto pb-1 scrollbar-none">
-                  {['all', 'birthday', 'anniversary', 'thankyou', 'getwell', 'christmas'].map(occ => (
+                  {[
+                    'all',
+                    'birthday',
+                    'wedding',
+                    'anniversary',
+                    'thankyou',
+                    'congratulations',
+                    'goodluck',
+                    'graduation',
+                    'getwell',
+                    'sympathy',
+                    'christmas',
+                    ...(isHalloweenEnabled ? ['halloween'] : []),
+                    ...(isDeepawaliEnabled ? ['deepawali'] : [])
+                  ].map(occ => (
                     <button
                       key={occ}
                       type="button"
@@ -2150,22 +2417,27 @@ export default function Create() {
                   {filteredTemplates.map(tpl => (
                     <div
                       key={tpl.id}
-                      onClick={() => {
-                        const copy = JSON.parse(JSON.stringify(tpl.design));
-                        copy.aspectRatio = copy.aspectRatio || 'portrait';
-                        setDesign(copy, true);
-                        setSelectedElementId(null);
-                        setActivePanelTab('inspector');
-                      }}
-                      className="group bg-white border border-stone-200/90 rounded-2xl overflow-hidden cursor-pointer hover:shadow-md hover:border-amber-400 transition"
+                      className="group bg-white border border-stone-200/90 rounded-2xl overflow-hidden hover:shadow-md hover:border-amber-400 transition"
                     >
-                      <CardTemplatePreview
-                        title={tpl.title}
-                        design={tpl.design}
-                        showTitleOverlay={false}
-                        className="rounded-none border-0 shadow-none hover:shadow-none"
-                      />
-                      <div className="p-2.5 space-y-0.5 border-t border-stone-100">
+                      <div
+                        onClick={() => {
+                          const copy = JSON.parse(JSON.stringify(tpl.design));
+                          copy.aspectRatio = copy.aspectRatio || 'portrait';
+                          setDesign(copy, true);
+                          setSelectedElementId(null);
+                          setActivePanelTab('inspector');
+                        }}
+                        className="cursor-pointer"
+                        title="Click to apply complete template"
+                      >
+                        <CardTemplatePreview
+                          title={tpl.title}
+                          design={tpl.design}
+                          showTitleOverlay={false}
+                          className="rounded-none border-0 shadow-none hover:shadow-none"
+                        />
+                      </div>
+                      <div className="p-2.5 space-y-1.5 border-t border-stone-100">
                         <div className="flex justify-between items-center text-[10px]">
                           <span className="font-mono font-bold text-amber-900">
                             No. {String(filteredTemplates.indexOf(tpl) + 1).padStart(2, '0')}
@@ -2173,6 +2445,50 @@ export default function Create() {
                           <span className="text-stone-400 capitalize">{tpl.occasion}</span>
                         </div>
                         <span className="text-xs font-bold text-stone-900 block truncate group-hover:text-amber-800 transition">{tpl.title}</span>
+
+                        <div className="flex gap-1 pt-1">
+                          {tpl.design?.backgroundImage && (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setDesign(prev => ({
+                                  ...prev,
+                                  backgroundImage: tpl.design.backgroundImage,
+                                  backgroundImageOpacity: tpl.design.backgroundImageOpacity ?? 85,
+                                  backgroundImageBlur: tpl.design.backgroundImageBlur ?? 0,
+                                  backgroundImageBrightness: 100,
+                                  backgroundImageContrast: 100,
+                                  backgroundImageFit: 'cover',
+                                  backgroundGradient: undefined
+                                }));
+                              }}
+                              className={`flex-1 py-1.5 px-2 rounded-xl text-[10px] font-bold transition flex items-center justify-center gap-1 cursor-pointer border ${
+                                design.backgroundImage === tpl.design.backgroundImage
+                                  ? 'bg-amber-400 text-stone-950 border-amber-500 shadow-2xs'
+                                  : 'bg-stone-50 hover:bg-amber-50 text-stone-700 hover:text-amber-900 border-stone-200'
+                              }`}
+                              title="Keep custom messages & stickers, only apply this template backdrop"
+                            >
+                              <LayoutTemplate size={10} />
+                              <span>{design.backgroundImage === tpl.design.backgroundImage ? 'Active Backdrop' : 'Use Background'}</span>
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const copy = JSON.parse(JSON.stringify(tpl.design));
+                              copy.aspectRatio = copy.aspectRatio || 'portrait';
+                              setDesign(copy, true);
+                              setSelectedElementId(null);
+                              setActivePanelTab('inspector');
+                            }}
+                            className="flex-1 py-1.5 px-2 rounded-xl text-[10px] font-bold transition bg-stone-900 hover:bg-stone-800 text-white flex items-center justify-center gap-1 cursor-pointer shadow-3xs"
+                            title="Load full template with pre-configured layout"
+                          >
+                            <span>Load All</span>
+                          </button>
+                        </div>
                       </div>
                     </div>
                   ))}

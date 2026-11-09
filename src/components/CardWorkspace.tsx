@@ -197,24 +197,32 @@ export default function CardWorkspace({
       if (!containerRef.current) return;
       const rect = containerRef.current.getBoundingClientRect();
       const w = containerRef.current.clientWidth || rect.width;
-      const h = containerRef.current.clientHeight || rect.height;
-      if (w <= 0 || h <= 0) return;
+      const measuredH = containerRef.current.clientHeight || rect.height;
+      if (w <= 0) return;
 
       // Provide generous breathing room on mobile and desktop so the entire card,
       // white border, shadow, handles, and rotation handle never touch or cut off at edges
       const isMobile = w < 640;
-      const padX = isMobile ? 32 : 48;
-      const padY = isMobile ? 36 : 48;
+      const padX = isMobile ? 24 : 36;
+      const padY = isMobile ? 24 : 36;
 
-      const availW = Math.max(80, w - padX);
-      const availH = Math.max(80, h - padY);
+      const availW = Math.max(100, w - padX);
+      // In readOnly or embedded preview modes, ensure height never creates a recursive contraction loop
+      const naturalAspectH = availW * (profile.editorHeight / profile.editorWidth);
+      const availH = readOnly
+        ? Math.max(naturalAspectH, measuredH > 50 ? measuredH - padY : naturalAspectH)
+        : Math.max(100, (measuredH > 0 ? measuredH : 500) - padY);
 
       const fitW = availW / profile.editorWidth;
       const fitH = availH / profile.editorHeight;
-      const autoFit = Math.min(fitW, fitH, 1.15);
-      const targetScale = Math.max(0.18, Math.min(15.0, autoFit * activeZoom));
+      const autoFit = Math.min(fitW, fitH, 1.05);
+      const targetScale = Math.max(0.2, Math.min(15.0, autoFit * activeZoom));
 
-      setScale(targetScale);
+      // Guard against micro-oscillations and infinite shrinking loops
+      setScale((prevScale) => {
+        if (Math.abs(prevScale - targetScale) < 0.005) return prevScale;
+        return targetScale;
+      });
     };
 
     updateScale();
@@ -225,7 +233,7 @@ export default function CardWorkspace({
       observer.disconnect();
       window.removeEventListener('resize', updateScale);
     };
-  }, [profile.editorWidth, profile.editorHeight, activeZoom, design.aspectRatio]);
+  }, [profile.editorWidth, profile.editorHeight, activeZoom, design.aspectRatio, readOnly]);
 
   // Spacebar pan toggle & Zoom keyboard shortcuts (Ctrl + / -, Ctrl 0)
   useEffect(() => {

@@ -1,15 +1,37 @@
-import React, { useState } from 'react';
-import { Pipette, Paintbrush, Grid, Palette, Image as ImageIcon, Check, Sliders, Eye, Sun, Droplet, RotateCcw, Trash2 } from 'lucide-react';
+import React, { useState, useMemo } from 'react';
+import { 
+  Pipette, 
+  Paintbrush, 
+  Grid, 
+  Palette, 
+  Image as ImageIcon, 
+  Check, 
+  Sliders, 
+  Eye, 
+  Sun, 
+  Droplet, 
+  RotateCcw, 
+  Trash2, 
+  LayoutTemplate, 
+  Search, 
+  X, 
+  Sparkles,
+  Upload
+} from 'lucide-react';
 import { CardDesign, UserPhoto } from '../types';
+import { TEMPLATE_STOCK_BACKGROUNDS, TemplateStockBackground } from '../constants';
 import ColorSpectrumPicker from './ColorSpectrumPicker';
 import { BlurUpImage } from './BlurUpImage';
 
-interface ColorAndStyleStudioProps {
+export interface ColorAndStyleStudioProps {
   design: CardDesign;
-  onChangeDesign: (updated: Partial<CardDesign>) => void;
+  onChangeDesign?: (updated: Partial<CardDesign>) => void;
+  onUpdateDesign?: (designOrUpdater: any) => void;
   presetImages?: { name: string; url: string; thumb: string }[];
   onUploadCustomImage?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  onCustomImageUpload?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   userPhotos?: UserPhoto[];
+  defaultTab?: 'templates' | 'solid' | 'gradients' | 'patterns' | 'art';
 }
 
 // Preset Gradients
@@ -41,15 +63,36 @@ const PATTERN_OPTIONS = [
   { id: 'mesh', name: 'Gradient Mesh', class: 'pattern-mesh' }
 ];
 
+// Occasion categories for filtering template stock backgrounds
+const TEMPLATE_BG_CATEGORIES = [
+  { id: 'all', label: 'All Backdrops' },
+  { id: 'birthday', label: 'Birthday' },
+  { id: 'wedding', label: 'Wedding & Romance' },
+  { id: 'anniversary', label: 'Anniversary' },
+  { id: 'thankyou', label: 'Thank You' },
+  { id: 'congratulations', label: 'Congratulations' },
+  { id: 'goodluck', label: 'Starlight & Celestial' },
+  { id: 'nature', label: 'Nature & Floral' },
+  { id: 'getwell', label: 'Healing & Solace' },
+  { id: 'christmas', label: 'Holiday & Festive' }
+];
+
 export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
   design,
   onChangeDesign,
+  onUpdateDesign,
   presetImages,
   onUploadCustomImage,
-  userPhotos = []
+  onCustomImageUpload,
+  userPhotos = [],
+  defaultTab = 'templates'
 }) => {
-  const [activeTab, setActiveTab] = useState<'solid' | 'gradients' | 'patterns' | 'art'>('solid');
-  
+  const [activeTab, setActiveTab] = useState<'templates' | 'solid' | 'gradients' | 'patterns' | 'art'>(defaultTab);
+
+  // Template backgrounds filter & search states
+  const [bgCategoryFilter, setBgCategoryFilter] = useState<string>('all');
+  const [bgSearchQuery, setBgSearchQuery] = useState<string>('');
+
   // Custom gradient builder state
   const [gradColor1, setGradColor1] = useState<string>('#fff1f2');
   const [gradColor2, setGradColor2] = useState<string>('#fef3c7');
@@ -59,6 +102,16 @@ export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
   // EyeDropper API support
   const isEyeDropperSupported = typeof window !== 'undefined' && 'EyeDropper' in window;
 
+  // Unified updater supporting both onChangeDesign and onUpdateDesign
+  const applyDesignUpdate = (updated: Partial<CardDesign>) => {
+    if (onChangeDesign) {
+      onChangeDesign(updated);
+    }
+    if (onUpdateDesign) {
+      onUpdateDesign((prev: CardDesign) => ({ ...prev, ...updated }));
+    }
+  };
+
   const handlePickEyeDropper = async (target: 'bg' | 'cover' | 'grad1' | 'grad2') => {
     if (isEyeDropperSupported) {
       try {
@@ -67,9 +120,9 @@ export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
         if (result && result.sRGBHex) {
           const hex = result.sRGBHex.toUpperCase();
           if (target === 'bg') {
-            onChangeDesign({ backgroundColor: hex, backgroundGradient: undefined, backgroundImage: undefined });
+            applyDesignUpdate({ backgroundColor: hex, backgroundGradient: undefined, backgroundImage: undefined });
           } else if (target === 'cover') {
-            onChangeDesign({ coverColor: hex });
+            applyDesignUpdate({ coverColor: hex });
           } else if (target === 'grad1') {
             setGradColor1(hex);
           } else if (target === 'grad2') {
@@ -87,34 +140,79 @@ export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
       ? `linear-gradient(${gradAngle}, ${gradColor1}, ${gradColor2})`
       : `radial-gradient(circle at center, ${gradColor1} 0%, ${gradColor2} 100%)`;
     
-    onChangeDesign({
+    applyDesignUpdate({
       backgroundGradient: val,
       backgroundImage: undefined
     });
   };
 
+  // Filtered template stock backgrounds
+  const filteredTemplateBackgrounds = useMemo(() => {
+    return TEMPLATE_STOCK_BACKGROUNDS.filter((bg) => {
+      // Category filter matching
+      let matchesCat = bgCategoryFilter === 'all';
+      if (!matchesCat) {
+        if (bgCategoryFilter === 'nature') {
+          matchesCat = bg.occasion === 'nature' || 
+            bg.keywords.some(k => ['nature', 'forest', 'meadow', 'flower', 'floral', 'leaf', 'ocean', 'pine'].includes(k.toLowerCase()));
+        } else if (bgCategoryFilter === 'wedding') {
+          matchesCat = bg.occasion === 'wedding' || bg.occasion === 'romance' || bg.occasion === 'mothersday' ||
+            bg.keywords.some(k => ['wedding', 'love', 'romance', 'vows', 'bride', 'rose'].includes(k.toLowerCase()));
+        } else if (bgCategoryFilter === 'goodluck') {
+          matchesCat = bg.occasion === 'goodluck' || bg.occasion === 'graduation' ||
+            bg.keywords.some(k => ['celestial', 'starlight', 'stars', 'aurora', 'cosmic', 'sky', 'dream'].includes(k.toLowerCase()));
+        } else if (bgCategoryFilter === 'christmas') {
+          matchesCat = bg.occasion === 'christmas' || bg.occasion === 'holiday' ||
+            bg.keywords.some(k => ['christmas', 'holiday', 'winter', 'snow', 'festive', 'lights'].includes(k.toLowerCase()));
+        } else {
+          matchesCat = bg.occasion.toLowerCase() === bgCategoryFilter.toLowerCase();
+        }
+      }
+
+      // Search query matching
+      if (!bgSearchQuery.trim()) return matchesCat;
+      const q = bgSearchQuery.toLowerCase().trim();
+      const text = `${bg.title} ${bg.occasion} ${bg.category} ${(bg.keywords || []).join(' ')}`.toLowerCase();
+      return matchesCat && text.includes(q);
+    });
+  }, [bgCategoryFilter, bgSearchQuery]);
+
+  // Find active background title if matches one of the templates
+  const activeTemplateBg = useMemo(() => {
+    if (!design.backgroundImage) return null;
+    return TEMPLATE_STOCK_BACKGROUNDS.find(b => b.url === design.backgroundImage) || null;
+  }, [design.backgroundImage]);
+
   const currentBgColor = design.backgroundColor || '#FFFFFF';
 
   return (
     <div className="space-y-4">
-      {/* BACKGROUND IMAGE FINE-TUNING CONTROLS (Displayed when background image is active) */}
+      {/* ACTIVE BACKGROUND IMAGE FINE-TUNING CONTROLS */}
       {design.backgroundImage && (
-        <div className="bg-stone-900 text-white p-4 rounded-2xl border border-stone-800 space-y-3.5 shadow-md animate-fadeIn">
-          <div className="flex items-center justify-between border-b border-stone-800 pb-2.5">
-            <div className="flex items-center gap-2">
-              <Sliders size={15} className="text-amber-400" />
-              <div>
-                <h4 className="text-xs font-bold text-white">Background Image Adjustments</h4>
-                <p className="text-[10px] text-stone-400">Fine-tune opacity, blur, and lighting to make text pop</p>
+        <div className="bg-stone-900 text-white p-3.5 sm:p-4 rounded-2xl border border-stone-800 space-y-3.5 shadow-md animate-fadeIn">
+          <div className="flex items-center justify-between border-b border-stone-800 pb-2.5 gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <Sliders size={15} className="text-amber-400 shrink-0" />
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <h4 className="text-xs font-bold text-white truncate">Active Backdrop Adjustments</h4>
+                  {activeTemplateBg && (
+                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 font-bold truncate max-w-[140px]">
+                      {activeTemplateBg.title}
+                    </span>
+                  )}
+                </div>
+                <p className="text-[10px] text-stone-400 truncate">Fine-tune opacity, soft blur, and lighting to make text pop</p>
               </div>
             </div>
             <button
               type="button"
-              onClick={() => onChangeDesign({ backgroundImage: undefined })}
-              className="px-2.5 py-1 rounded-lg bg-rose-950/80 hover:bg-rose-900 text-rose-300 hover:text-white text-[10px] font-bold transition flex items-center gap-1 border border-rose-800 cursor-pointer"
+              onClick={() => applyDesignUpdate({ backgroundImage: undefined })}
+              className="px-2.5 py-1 rounded-lg bg-rose-950/80 hover:bg-rose-900 text-rose-300 hover:text-white text-[10px] font-bold transition flex items-center gap-1 border border-rose-800 cursor-pointer shrink-0"
+              title="Remove background image and restore clean paper"
             >
               <Trash2 size={11} />
-              <span>Remove Image</span>
+              <span>Remove</span>
             </button>
           </div>
 
@@ -130,7 +228,7 @@ export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
                 min={10}
                 max={100}
                 value={design.backgroundImageOpacity ?? 100}
-                onChange={(e) => onChangeDesign({ backgroundImageOpacity: Number(e.target.value) })}
+                onChange={(e) => applyDesignUpdate({ backgroundImageOpacity: Number(e.target.value) })}
                 className="w-full h-1.5 bg-stone-700 rounded-lg appearance-none cursor-pointer accent-amber-400"
               />
             </div>
@@ -146,7 +244,7 @@ export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
                 min={0}
                 max={16}
                 value={design.backgroundImageBlur ?? 0}
-                onChange={(e) => onChangeDesign({ backgroundImageBlur: Number(e.target.value) })}
+                onChange={(e) => applyDesignUpdate({ backgroundImageBlur: Number(e.target.value) })}
                 className="w-full h-1.5 bg-stone-700 rounded-lg appearance-none cursor-pointer accent-amber-400"
               />
             </div>
@@ -162,7 +260,7 @@ export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
                 min={50}
                 max={150}
                 value={design.backgroundImageBrightness ?? 100}
-                onChange={(e) => onChangeDesign({ backgroundImageBrightness: Number(e.target.value) })}
+                onChange={(e) => applyDesignUpdate({ backgroundImageBrightness: Number(e.target.value) })}
                 className="w-full h-1.5 bg-stone-700 rounded-lg appearance-none cursor-pointer accent-amber-400"
               />
             </div>
@@ -173,7 +271,7 @@ export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
               <div className="flex items-center gap-2">
                 <select
                   value={design.backgroundImageFit || 'cover'}
-                  onChange={(e) => onChangeDesign({ backgroundImageFit: e.target.value as 'cover' | 'contain' | 'tile' })}
+                  onChange={(e) => applyDesignUpdate({ backgroundImageFit: e.target.value as 'cover' | 'contain' | 'tile' })}
                   className="flex-1 bg-stone-900 border border-stone-700 text-stone-200 text-[11px] font-bold rounded-lg px-2 py-1 cursor-pointer"
                 >
                   <option value="cover">Fill Canvas (Cover)</option>
@@ -182,8 +280,8 @@ export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
                 </select>
                 <button
                   type="button"
-                  onClick={() => onChangeDesign({
-                    backgroundImageOpacity: 100,
+                  onClick={() => applyDesignUpdate({
+                    backgroundImageOpacity: 85,
                     backgroundImageBlur: 0,
                     backgroundImageBrightness: 100,
                     backgroundImageContrast: 100,
@@ -200,8 +298,19 @@ export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
         </div>
       )}
 
-      {/* Tab Navigation */}
+      {/* Main Studio Tab Navigation */}
       <div className="flex bg-stone-100 p-1 rounded-2xl border border-stone-200/80 gap-1 text-xs font-bold text-stone-600 overflow-x-auto no-scrollbar whitespace-nowrap min-w-0 w-full max-w-full">
+        <button
+          type="button"
+          onClick={() => setActiveTab('templates')}
+          className={`shrink-0 sm:flex-1 py-1.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer ${
+            activeTab === 'templates' ? 'bg-stone-900 text-white shadow-3xs font-extrabold' : 'hover:text-stone-900'
+          }`}
+          title="Browse and select any template stock background"
+        >
+          <LayoutTemplate size={13} className={activeTab === 'templates' ? 'text-amber-400' : 'text-amber-600'} />
+          <span>Template Stock</span>
+        </button>
         <button
           type="button"
           onClick={() => setActiveTab('solid')}
@@ -240,11 +349,147 @@ export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
           }`}
         >
           <ImageIcon size={13} className="text-amber-600" />
-          <span>Art & Photos</span>
+          <span>Uploads & Art</span>
         </button>
       </div>
 
-      {/* TAB 1: SOLID COLOR SPECTRUM PICKER (NO STOCK COLORS, FULL RGB SPECTRUM & WHITE-TO-BLACK GRADIENT) */}
+      {/* TAB 1: TEMPLATE STOCK BACKGROUNDS GALLERY */}
+      {activeTab === 'templates' && (
+        <div className="space-y-3.5 animate-fadeIn">
+          {/* Header & Subtitle */}
+          <div className="border-b border-stone-200/80 pb-2">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] uppercase tracking-wider font-extrabold text-stone-600 font-mono flex items-center gap-1.5">
+                <Sparkles size={12} className="text-amber-500" />
+                <span>Stock Backgrounds from Templates ({filteredTemplateBackgrounds.length})</span>
+              </span>
+              {design.backgroundImage && (
+                <button
+                  type="button"
+                  onClick={() => applyDesignUpdate({ backgroundImage: undefined })}
+                  className="text-[10px] font-bold text-rose-600 hover:text-rose-800 transition cursor-pointer"
+                >
+                  Clear Background
+                </button>
+              )}
+            </div>
+            <p className="text-[11px] text-stone-500 mt-0.5">
+              Click any stock backdrop to apply it to your canvas while preserving all your custom text and stickers.
+            </p>
+          </div>
+
+          {/* Search bar */}
+          <div className="relative">
+            <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
+            <input
+              type="text"
+              placeholder="Search template backgrounds (e.g. starry, floral, birthday, gold)..."
+              value={bgSearchQuery}
+              onChange={(e) => setBgSearchQuery(e.target.value)}
+              className="w-full pl-9 pr-8 py-2 rounded-xl border border-stone-200 text-xs bg-stone-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 transition"
+            />
+            {bgSearchQuery && (
+              <button
+                type="button"
+                onClick={() => setBgSearchQuery('')}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 p-0.5 rounded cursor-pointer"
+              >
+                <X size={12} />
+              </button>
+            )}
+          </div>
+
+          {/* Occasion / Category Pills */}
+          <div className="flex gap-1 overflow-x-auto pb-1 scrollbar-none">
+            {TEMPLATE_BG_CATEGORIES.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setBgCategoryFilter(cat.id)}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition cursor-pointer ${
+                  bgCategoryFilter === cat.id 
+                    ? 'bg-stone-900 text-white shadow-3xs' 
+                    : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                }`}
+              >
+                {cat.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Template Stock Grid */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-[380px] overflow-y-auto pr-1">
+            {filteredTemplateBackgrounds.length === 0 ? (
+              <div className="col-span-full text-center py-8 bg-stone-50 rounded-2xl border border-dashed border-stone-200 text-xs text-stone-500 space-y-1">
+                <p className="font-bold text-stone-700">No matching template backgrounds</p>
+                <p className="text-[11px]">Try searching for "gold", "floral", "sunset", "pine", or "sparkler".</p>
+                <button
+                  type="button"
+                  onClick={() => { setBgSearchQuery(''); setBgCategoryFilter('all'); }}
+                  className="text-amber-600 font-bold underline text-xs mt-1"
+                >
+                  Reset filters
+                </button>
+              </div>
+            ) : (
+              filteredTemplateBackgrounds.map((bg) => {
+                const isSelected = design.backgroundImage === bg.url;
+                return (
+                  <button
+                    key={bg.id}
+                    type="button"
+                    onClick={() => {
+                      applyDesignUpdate({
+                        backgroundImage: bg.url,
+                        backgroundImageOpacity: design.backgroundImageOpacity ?? bg.defaultOpacity ?? 85,
+                        backgroundImageBlur: design.backgroundImageBlur ?? bg.defaultBlur ?? 0,
+                        backgroundImageBrightness: design.backgroundImageBrightness ?? 100,
+                        backgroundImageContrast: design.backgroundImageContrast ?? 100,
+                        backgroundImageFit: design.backgroundImageFit || 'cover',
+                        backgroundGradient: undefined
+                      });
+                    }}
+                    className={`group relative rounded-xl overflow-hidden border aspect-[4/3] bg-stone-100 text-left transition cursor-pointer ${
+                      isSelected
+                        ? 'ring-2 ring-amber-500 border-amber-500 shadow-md scale-[0.98]'
+                        : 'border-stone-200 hover:border-amber-400 hover:shadow-sm'
+                    }`}
+                  >
+                    <BlurUpImage
+                      src={bg.thumb}
+                      alt={bg.title}
+                      aspectRatio="h-full w-full"
+                      className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                    />
+
+                    {/* Gradient Overlay with title & occasion badge */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-2 flex flex-col justify-between">
+                      <div className="flex justify-between items-start">
+                        <span className="text-[8px] font-mono uppercase tracking-wider font-extrabold px-1.5 py-0.5 rounded bg-black/60 text-amber-300 backdrop-blur-xs">
+                          {bg.occasion}
+                        </span>
+                        {isSelected && (
+                          <span className="p-1 rounded-full bg-amber-400 text-stone-950 shadow-md">
+                            <Check size={11} strokeWidth={3} />
+                          </span>
+                        )}
+                      </div>
+
+                      <div>
+                        <span className="text-[10px] font-bold text-white line-clamp-1 group-hover:text-amber-300 transition">
+                          {bg.title}
+                        </span>
+                      </div>
+                    </div>
+                  </button>
+                );
+              })
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* TAB 2: SOLID COLOR SPECTRUM PICKER */}
       {activeTab === 'solid' && (
         <div className="space-y-4 animate-fadeIn">
           {design.backgroundGradient && (
@@ -252,10 +497,23 @@ export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
               <span className="text-amber-900 font-medium">Card is using a background gradient.</span>
               <button
                 type="button"
-                onClick={() => onChangeDesign({ backgroundGradient: undefined })}
-                className="text-[10px] text-amber-800 font-bold bg-amber-200 hover:bg-amber-300 px-2.5 py-1 rounded-lg transition"
+                onClick={() => applyDesignUpdate({ backgroundGradient: undefined })}
+                className="text-[10px] text-amber-800 font-bold bg-amber-200 hover:bg-amber-300 px-2.5 py-1 rounded-lg transition cursor-pointer"
               >
                 Switch to Solid Color
+              </button>
+            </div>
+          )}
+
+          {design.backgroundImage && (
+            <div className="flex justify-between items-center bg-stone-100 border border-stone-200 p-2.5 rounded-xl text-xs">
+              <span className="text-stone-700 font-medium">Background image is currently active.</span>
+              <button
+                type="button"
+                onClick={() => applyDesignUpdate({ backgroundImage: undefined })}
+                className="text-[10px] text-stone-800 font-bold bg-stone-200 hover:bg-stone-300 px-2.5 py-1 rounded-lg transition cursor-pointer"
+              >
+                Remove Image & Use Solid Color
               </button>
             </div>
           )}
@@ -263,7 +521,7 @@ export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
           <ColorSpectrumPicker
             label="Background Color"
             color={currentBgColor}
-            onChange={(hexColor) => onChangeDesign({ backgroundColor: hexColor, backgroundGradient: undefined, backgroundImage: undefined })}
+            onChange={(hexColor) => applyDesignUpdate({ backgroundColor: hexColor, backgroundGradient: undefined, backgroundImage: undefined })}
           />
 
           {isEyeDropperSupported && (
@@ -282,7 +540,7 @@ export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
         </div>
       )}
 
-      {/* TAB 2: GRADIENTS STUDIO (CUSTOM BUILDER + PRESETS) */}
+      {/* TAB 3: GRADIENTS STUDIO (CUSTOM BUILDER + PRESETS) */}
       {activeTab === 'gradients' && (
         <div className="space-y-4 animate-fadeIn">
           {/* Custom Gradient Generator */}
@@ -335,7 +593,7 @@ export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
               <select
                 value={gradType}
                 onChange={(e) => setGradType(e.target.value as 'linear' | 'radial')}
-                className="rounded-xl border border-stone-200 bg-white px-2.5 py-1.5 text-xs font-bold text-stone-800"
+                className="rounded-xl border border-stone-200 bg-white px-2.5 py-1.5 text-xs font-bold text-stone-800 cursor-pointer"
               >
                 <option value="linear">Linear Gradient</option>
                 <option value="radial">Radial Gradient</option>
@@ -345,13 +603,13 @@ export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
                 <select
                   value={gradAngle}
                   onChange={(e) => setGradAngle(e.target.value)}
-                  className="rounded-xl border border-stone-200 bg-white px-2.5 py-1.5 text-xs font-bold text-stone-800"
+                  className="rounded-xl border border-stone-200 bg-white px-2.5 py-1.5 text-xs font-bold text-stone-800 cursor-pointer"
                 >
                   <option value="0deg">0° (Up)</option>
                   <option value="90deg">90° (Right)</option>
-                  <option value="135deg">135deg (Diagonal)</option>
-                  <option value="180deg">180deg (Down)</option>
-                  <option value="270deg">270deg (Left)</option>
+                  <option value="135deg">135° (Diagonal)</option>
+                  <option value="180deg">180° (Down)</option>
+                  <option value="270deg">270° (Left)</option>
                 </select>
               )}
 
@@ -360,7 +618,7 @@ export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
                 onClick={applyCustomGradient}
                 className="flex-1 py-1.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-stone-950 font-bold text-xs shadow-3xs cursor-pointer transition"
               >
-                Apply Custom Gradient
+                Apply Gradient
               </button>
             </div>
           </div>
@@ -377,7 +635,7 @@ export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
                   <button
                     key={grad.name}
                     type="button"
-                    onClick={() => onChangeDesign({ backgroundGradient: grad.value, backgroundImage: undefined })}
+                    onClick={() => applyDesignUpdate({ backgroundGradient: grad.value, backgroundImage: undefined })}
                     className={`h-12 rounded-xl border p-2 text-left transition flex items-end justify-between cursor-pointer relative overflow-hidden ${
                       isSelected ? 'ring-2 ring-amber-500 border-amber-600 shadow-sm' : 'border-stone-200 hover:border-stone-400'
                     }`}
@@ -399,7 +657,7 @@ export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
         </div>
       )}
 
-      {/* TAB 3: PATTERNS */}
+      {/* TAB 4: PATTERNS */}
       {activeTab === 'patterns' && (
         <div className="space-y-3 animate-fadeIn">
           <span className="text-[10px] uppercase tracking-wider font-extrabold text-stone-500 font-mono block">
@@ -412,7 +670,7 @@ export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
                 <button
                   key={pat.id}
                   type="button"
-                  onClick={() => onChangeDesign({ backgroundPattern: pat.id })}
+                  onClick={() => applyDesignUpdate({ backgroundPattern: pat.id })}
                   className={`h-16 rounded-xl border p-2 flex flex-col justify-between transition cursor-pointer relative ${
                     isSelected ? 'ring-2 ring-amber-500 border-amber-600 bg-amber-50/20' : 'border-stone-200 hover:border-stone-400 bg-stone-50'
                   }`}
@@ -431,29 +689,42 @@ export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
         </div>
       )}
 
-      {/* TAB 4: ART & PHOTOS */}
+      {/* TAB 5: UPLOADS & ART */}
       {activeTab === 'art' && (
         <div className="space-y-4 animate-fadeIn">
           {/* Top Upload bar */}
           <div className="flex justify-between items-center">
             <span className="text-[10px] uppercase tracking-wider font-extrabold text-stone-500 font-mono">
-              Background Art & Photos
+              Custom Uploads & Textures
             </span>
-            <label className="text-[10px] font-bold text-stone-950 bg-amber-400 hover:bg-amber-500 px-3 py-1 rounded-lg transition cursor-pointer shadow-3xs flex items-center gap-1">
-              <span>+ Upload Background Image</span>
+            <label className="text-[10px] font-bold text-stone-950 bg-amber-400 hover:bg-amber-500 px-3 py-1.5 rounded-xl transition cursor-pointer shadow-3xs flex items-center gap-1.5">
+              <Upload size={12} />
+              <span>+ Upload Background</span>
               <input 
                 type="file" 
                 accept="image/*" 
                 onChange={(e) => {
-                  const file = e.target.files?.[0];
-                  if (!file) return;
-                  const reader = new FileReader();
-                  reader.onload = (ev) => {
-                    const raw = ev.target?.result as string;
-                    if (raw) onChangeDesign({ backgroundImage: raw });
-                  };
-                  reader.readAsDataURL(file);
-                  e.target.value = '';
+                  if (onUploadCustomImage) {
+                    onUploadCustomImage(e);
+                  } else if (onCustomImageUpload) {
+                    onCustomImageUpload(e);
+                  } else {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                      const raw = ev.target?.result as string;
+                      if (raw) {
+                        applyDesignUpdate({ 
+                          backgroundImage: raw, 
+                          backgroundImageOpacity: design.backgroundImageOpacity ?? 85,
+                          backgroundGradient: undefined 
+                        });
+                      }
+                    };
+                    reader.readAsDataURL(file);
+                    e.target.value = '';
+                  }
                 }} 
                 className="hidden" 
               />
@@ -464,7 +735,7 @@ export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
           {userPhotos && userPhotos.length > 0 && (
             <div className="space-y-1.5">
               <span className="text-[10px] uppercase font-bold text-amber-800 font-mono block">
-                Your Uploaded Photos
+                Your Uploaded Photos ({userPhotos.length})
               </span>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 max-h-36 overflow-y-auto pr-1">
                 {userPhotos.map((photo) => {
@@ -473,7 +744,11 @@ export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
                     <button
                       key={photo.id}
                       type="button"
-                      onClick={() => onChangeDesign({ backgroundImage: photo.url })}
+                      onClick={() => applyDesignUpdate({ 
+                        backgroundImage: photo.url, 
+                        backgroundImageOpacity: design.backgroundImageOpacity ?? 85,
+                        backgroundGradient: undefined 
+                      })}
                       className={`h-16 rounded-xl border overflow-hidden transition relative cursor-pointer group bg-stone-100 ${
                         isSelected ? 'ring-2 ring-amber-500 border-amber-600' : 'border-stone-200 hover:border-stone-400'
                       }`}
@@ -508,7 +783,11 @@ export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
                     <button
                       key={art.name}
                       type="button"
-                      onClick={() => onChangeDesign({ backgroundImage: art.url })}
+                      onClick={() => applyDesignUpdate({ 
+                        backgroundImage: art.url, 
+                        backgroundImageOpacity: design.backgroundImageOpacity ?? 85,
+                        backgroundGradient: undefined 
+                      })}
                       className={`h-20 rounded-xl border overflow-hidden transition relative cursor-pointer group bg-stone-100 ${
                         isSelected ? 'ring-2 ring-amber-500 border-amber-600' : 'border-stone-200 hover:border-stone-400'
                       }`}

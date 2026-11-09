@@ -8,9 +8,13 @@ import ScrollFade from '../components/common/ScrollFade';
 import Interactive3DTiltCard from '../components/common/Interactive3DTiltCard';
 import { TemplateCardSkeleton } from '../components/common/Skeleton';
 import { CardTemplatePreview } from '../components/CardTemplatePreview';
+import { useSiteConfig } from '../context/SiteConfigContext';
 
 export default function Templates() {
   const navigate = useNavigate();
+  const { siteConfig } = useSiteConfig();
+  const isHalloweenEnabled = siteConfig?.features?.halloweenWishCardEnabled === true;
+  const isDeepawaliEnabled = siteConfig?.features?.deepawaliWishCardEnabled === true;
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedOccasionFilter, setSelectedOccasionFilter] = useState('all');
   const [isLoading, setIsLoading] = useState(true);
@@ -28,6 +32,9 @@ export default function Templates() {
   });
 
   const filteredTemplates = QUICK_BUILD_TEMPLATES.filter((tpl) => {
+    if (tpl.occasion === 'halloween' && !isHalloweenEnabled) return false;
+    if ((tpl.occasion === 'deepawali' || tpl.occasion === 'diwali') && !isDeepawaliEnabled) return false;
+
     const matchesOccasion = selectedOccasionFilter === 'all' || tpl.occasion === selectedOccasionFilter;
 
     if (!searchQuery.trim()) return matchesOccasion;
@@ -113,7 +120,11 @@ export default function Templates() {
               All Templates
             </button>
 
-            {OCCASIONS_LIST.filter(o => o.id !== 'custom').map((occ) => (
+            {OCCASIONS_LIST.filter(o => {
+              if (o.id === 'custom') return false;
+              if (o.id === 'halloween' && !isHalloweenEnabled) return false;
+              return true;
+            }).map((occ) => (
               <button
                 key={occ.id}
                 type="button"

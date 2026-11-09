@@ -10,9 +10,9 @@ export default function Navbar() {
   const { siteConfig } = useSiteConfig();
   const siteName = siteConfig?.branding?.siteName || 'PreciousWishes';
 
-  const isWishCardEnabled = siteConfig?.features?.interactiveWishCardEnabled !== false;
-  const isHalloweenEnabled = siteConfig?.features?.halloweenWishCardEnabled !== false;
-  const isDeepawaliEnabled = siteConfig?.features?.deepawaliWishCardEnabled !== false;
+  const isWishCardEnabled = siteConfig?.features?.interactiveWishCardEnabled === true;
+  const isHalloweenEnabled = siteConfig?.features?.halloweenWishCardEnabled === true;
+  const isDeepawaliEnabled = siteConfig?.features?.deepawaliWishCardEnabled === true;
 
   const navItems = [
     { label: 'Home', path: '/' },

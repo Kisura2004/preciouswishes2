@@ -251,6 +251,21 @@ const SVG_CELESTIAL_CRESCENT = svgToUri(`
 </svg>
 `);
 
+const SVG_GOLDEN_STARS = svgToUri(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Center Large Star -->
+  <polygon points="50,15 54,35 74,38 58,50 63,70 50,57 37,70 42,50 26,38 46,35" fill="#fbbf24" stroke="#d97706" stroke-width="1.2"/>
+  <!-- Top Right Small Star -->
+  <polygon points="78,16 80,24 88,25 81,30 83,38 78,33 73,38 75,30 68,25 76,24" fill="#fef08a" stroke="#d97706" stroke-width="0.8"/>
+  <!-- Bottom Left Small Star -->
+  <polygon points="22,60 24,68 32,69 25,74 27,82 22,77 17,82 19,74 12,69 20,68" fill="#fde047" stroke="#d97706" stroke-width="0.8"/>
+  <!-- Sparkle dots -->
+  <circle cx="28" cy="22" r="2" fill="#fef08a"/>
+  <circle cx="74" cy="68" r="2.5" fill="#fef08a"/>
+  <circle cx="48" cy="85" r="1.5" fill="#fbbf24"/>
+</svg>
+`);
+
 // ----------------------------------------------------
 // 4. LOVE, KEEPSAKES & MILESTONES
 // ----------------------------------------------------
@@ -494,35 +509,43 @@ const SVG_MUSIC_CLEF = svgToUri(`
 
 export const BESPOKE_STICKER_ASSETS: BespokeAsset[] = [
   // Botanicals
-  { id: 'art_vintage_rose', label: 'English Garden Rose', category: 'botanical', dataUri: '/assets/stickers/blush_english_rose.jpg', defaultWidth: 52, defaultHeight: 52 },
-  { id: 'art_laurel_wreath', label: 'Golden Laurel Wreath', category: 'botanical', dataUri: '/assets/stickers/golden_laurel_wreath.jpg', defaultWidth: 52, defaultHeight: 52 },
-  { id: 'art_sakura_blossom', label: 'Sakura Cherry Blossom', category: 'botanical', dataUri: '/assets/stickers/sakura_blossoms.jpg', defaultWidth: 50, defaultHeight: 50 },
-  { id: 'art_golden_sunflower', label: 'Botanical Sunflower', category: 'botanical', dataUri: '/assets/stickers/golden_sunflower.jpg', defaultWidth: 52, defaultHeight: 52 },
-  { id: 'art_autumn_maple', label: 'Autumn Sugar Maple', category: 'botanical', dataUri: '/assets/stickers/autumn_maple.jpg', defaultWidth: 50, defaultHeight: 50 },
-  { id: 'art_gold_eucalyptus', label: 'Gilded Laurel Wreath', category: 'botanical', dataUri: '/assets/stickers/golden_laurel_wreath.jpg', defaultWidth: 52, defaultHeight: 52 },
+  { id: 'art_vintage_rose', label: 'English Garden Rose', category: 'botanical', dataUri: SVG_VINTAGE_ROSE, defaultWidth: 52, defaultHeight: 52 },
+  { id: 'art_laurel_wreath', label: 'Golden Laurel Wreath', category: 'botanical', dataUri: SVG_LAUREL_WREATH, defaultWidth: 52, defaultHeight: 52 },
+  { id: 'art_sakura_blossom', label: 'Sakura Cherry Blossom', category: 'botanical', dataUri: SVG_SAKURA_BLOSSOM, defaultWidth: 50, defaultHeight: 50 },
+  { id: 'art_golden_sunflower', label: 'Botanical Sunflower', category: 'botanical', dataUri: SVG_GOLDEN_SUNFLOWER, defaultWidth: 52, defaultHeight: 52 },
+  { id: 'art_autumn_maple', label: 'Autumn Sugar Maple', category: 'botanical', dataUri: SVG_AUTUMN_MAPLE, defaultWidth: 50, defaultHeight: 50 },
+  { id: 'art_gold_eucalyptus', label: 'Gilded Laurel Wreath', category: 'botanical', dataUri: SVG_GOLDEN_EUCALYPTUS, defaultWidth: 52, defaultHeight: 52 },
+  { id: 'art_lavender_sprig', label: 'Botanical Lavender', category: 'botanical', dataUri: SVG_LAVENDER_SPRIG, defaultWidth: 48, defaultHeight: 48 },
+  { id: 'art_lucky_clover', label: 'Four Leaf Clover', category: 'botanical', dataUri: SVG_FOUR_LEAF_CLOVER, defaultWidth: 48, defaultHeight: 48 },
 
   // Celebration
-  { id: 'art_tiered_cake', label: 'Artisan Birthday Cake', category: 'celebration', dataUri: '/assets/stickers/artisan_birthday_cake.jpg', defaultWidth: 54, defaultHeight: 54 },
-  { id: 'art_champagne_flutes', label: 'Crystal Champagne Toast', category: 'celebration', dataUri: '/assets/stickers/golden_champagne_flutes.jpg', defaultWidth: 52, defaultHeight: 52 },
-  { id: 'art_silk_gift_box', label: 'Satin Ribbon Gift Box', category: 'celebration', dataUri: '/assets/stickers/silk_gift_box.jpg', defaultWidth: 50, defaultHeight: 50 },
-  { id: 'art_party_balloons', label: 'Pearlescent Party Balloons', category: 'celebration', dataUri: '/assets/stickers/party_balloons.jpg', defaultWidth: 52, defaultHeight: 52 },
+  { id: 'art_tiered_cake', label: 'Artisan Birthday Cake', category: 'celebration', dataUri: SVG_TIERED_CAKE, defaultWidth: 54, defaultHeight: 54 },
+  { id: 'art_champagne_flutes', label: 'Crystal Champagne Toast', category: 'celebration', dataUri: SVG_CHAMPAGNE_FLUTES, defaultWidth: 52, defaultHeight: 52 },
+  { id: 'art_silk_gift_box', label: 'Satin Ribbon Gift Box', category: 'celebration', dataUri: SVG_SILK_GIFT_BOX, defaultWidth: 50, defaultHeight: 50 },
+  { id: 'art_party_balloons', label: 'Pearlescent Party Balloons', category: 'celebration', dataUri: SVG_PARTY_BALLOONS, defaultWidth: 52, defaultHeight: 52 },
+  { id: 'art_confetti_burst', label: 'Confetti Party Cannon', category: 'celebration', dataUri: SVG_CONFETTI_BURST, defaultWidth: 52, defaultHeight: 52 },
+  { id: 'art_music_clef', label: 'Golden Treble Clef', category: 'celebration', dataUri: SVG_MUSIC_CLEF, defaultWidth: 50, defaultHeight: 50 },
 
   // Wax Seals & Medallions
-  { id: 'art_crimson_wax_seal', label: 'Crimson Heart Wax Seal', category: 'wax_seals', dataUri: '/assets/stickers/crimson_heart_seal.jpg', defaultWidth: 48, defaultHeight: 48 },
-  { id: 'art_wax_seal_gold', label: 'Imperial Gold Seal', category: 'wax_seals', dataUri: '/assets/stickers/royal_gold_seal.jpg', defaultWidth: 50, defaultHeight: 50 },
-  { id: 'art_royal_crown', label: 'Royal Monogram Seal', category: 'wax_seals', dataUri: '/assets/stickers/royal_gold_seal.jpg', defaultWidth: 50, defaultHeight: 50 },
-  { id: 'art_celestial_moon', label: 'Celestial Filigree Crescent', category: 'wax_seals', dataUri: '/assets/stickers/celestial_crescent_moon.jpg', defaultWidth: 50, defaultHeight: 50 },
-  { id: 'art_pillar_candle', label: 'Ivory Pillar Candle', category: 'wax_seals', dataUri: '/assets/stickers/pillar_candle.jpg', defaultWidth: 50, defaultHeight: 50 },
+  { id: 'art_crimson_wax_seal', label: 'Crimson Heart Wax Seal', category: 'wax_seals', dataUri: SVG_CRIMSON_WAX_SEAL, defaultWidth: 48, defaultHeight: 48 },
+  { id: 'art_wax_seal_gold', label: 'Imperial Gold Seal', category: 'wax_seals', dataUri: SVG_WAX_SEAL_GOLD, defaultWidth: 50, defaultHeight: 50 },
+  { id: 'art_royal_crown', label: 'Royal Monogram Crown', category: 'wax_seals', dataUri: SVG_ROYAL_CROWN, defaultWidth: 50, defaultHeight: 50 },
+  { id: 'art_celestial_moon', label: 'Celestial Filigree Crescent', category: 'wax_seals', dataUri: SVG_CELESTIAL_CRESCENT, defaultWidth: 50, defaultHeight: 50 },
+  { id: 'art_golden_stars', label: 'Radiant Golden Stars', category: 'wax_seals', dataUri: SVG_GOLDEN_STARS, defaultWidth: 50, defaultHeight: 50 },
+  { id: 'art_pillar_candle', label: 'Ivory Pillar Candle', category: 'wax_seals', dataUri: SVG_PILLAR_CANDLE, defaultWidth: 50, defaultHeight: 50 },
 
   // Love & Keepsakes
-  { id: 'art_wedding_rings', label: 'Diamond Wedding Rings', category: 'love', dataUri: '/assets/stickers/diamond_wedding_rings.jpg', defaultWidth: 52, defaultHeight: 52 },
-  { id: 'art_garden_butterfly', label: 'Watercolor Monarch Butterfly', category: 'love', dataUri: '/assets/stickers/monarch_butterfly.jpg', defaultWidth: 50, defaultHeight: 50 },
-  { id: 'art_cozy_coffee', label: 'Artisan Latte Heart Mug', category: 'love', dataUri: '/assets/stickers/cozy_ceramic_coffee.jpg', defaultWidth: 50, defaultHeight: 50 },
+  { id: 'art_wedding_rings', label: 'Diamond Wedding Rings', category: 'love', dataUri: SVG_WEDDING_RINGS, defaultWidth: 52, defaultHeight: 52 },
+  { id: 'art_garden_butterfly', label: 'Watercolor Monarch Butterfly', category: 'love', dataUri: SVG_GARDEN_BUTTERFLY, defaultWidth: 50, defaultHeight: 50 },
+  { id: 'art_cozy_coffee', label: 'Artisan Latte Heart Mug', category: 'love', dataUri: SVG_COZY_COFFEE, defaultWidth: 50, defaultHeight: 50 },
+  { id: 'art_peace_dove', label: 'Dove of Peace & Solace', category: 'love', dataUri: SVG_PEACE_DOVE, defaultWidth: 52, defaultHeight: 52 },
 
   // Milestones & Seasonal
-  { id: 'art_graduation_cap', label: 'Graduation Cap & Diploma', category: 'milestones', dataUri: '/assets/stickers/graduation_cap_scroll.jpg', defaultWidth: 52, defaultHeight: 52 },
-  { id: 'art_victory_trophy', label: 'Gold Champion Trophy', category: 'milestones', dataUri: '/assets/stickers/champions_trophy.jpg', defaultWidth: 52, defaultHeight: 52 },
-  { id: 'art_festive_diya', label: 'Auspicious Clay Diya', category: 'milestones', dataUri: '/assets/stickers/diwali_terracotta_diya.jpg', defaultWidth: 50, defaultHeight: 50 }
+  { id: 'art_graduation_cap', label: 'Graduation Cap & Diploma', category: 'milestones', dataUri: SVG_GRADUATION_CAP, defaultWidth: 52, defaultHeight: 52 },
+  { id: 'art_victory_trophy', label: 'Gold Champion Trophy', category: 'milestones', dataUri: SVG_VICTORY_TROPHY, defaultWidth: 52, defaultHeight: 52 },
+  { id: 'art_festive_diya', label: 'Auspicious Clay Diya', category: 'milestones', dataUri: SVG_DIYA_LAMP, defaultWidth: 50, defaultHeight: 50 },
+  { id: 'art_autumn_pumpkin', label: 'Autumn Harvest Pumpkin', category: 'milestones', dataUri: SVG_AUTUMN_PUMPKIN, defaultWidth: 50, defaultHeight: 50 },
+  { id: 'art_midnight_bat', label: 'Midnight Bat', category: 'milestones', dataUri: SVG_MIDNIGHT_BAT, defaultWidth: 50, defaultHeight: 50 }
 ];
 
 export const ASSET_CATEGORIES = [
@@ -535,33 +558,33 @@ export const ASSET_CATEGORIES = [
 ] as const;
 
 export const BESPOKE_ASSETS_MAP: Record<string, string> = {
-  art_tiered_cake: '/assets/stickers/artisan_birthday_cake.jpg',
-  art_champagne_flutes: '/assets/stickers/golden_champagne_flutes.jpg',
-  art_silk_gift_box: '/assets/stickers/silk_gift_box.jpg',
-  art_party_balloons: '/assets/stickers/party_balloons.jpg',
-  art_confetti_burst: '/assets/stickers/golden_champagne_flutes.jpg',
-  art_vintage_rose: '/assets/stickers/blush_english_rose.jpg',
-  art_laurel_wreath: '/assets/stickers/golden_laurel_wreath.jpg',
-  art_gold_eucalyptus: '/assets/stickers/golden_laurel_wreath.jpg',
-  art_sakura_blossom: '/assets/stickers/sakura_blossoms.jpg',
-  art_golden_sunflower: '/assets/stickers/golden_sunflower.jpg',
-  art_autumn_maple: '/assets/stickers/autumn_maple.jpg',
-  art_lavender_sprig: '/assets/stickers/sakura_blossoms.jpg',
-  art_crimson_wax_seal: '/assets/stickers/crimson_heart_seal.jpg',
-  art_wax_seal_gold: '/assets/stickers/royal_gold_seal.jpg',
-  art_royal_crown: '/assets/stickers/royal_gold_seal.jpg',
-  art_celestial_moon: '/assets/stickers/celestial_crescent_moon.jpg',
-  art_pillar_candle: '/assets/stickers/pillar_candle.jpg',
-  art_golden_stars: '/assets/stickers/golden_laurel_wreath.jpg',
-  art_wedding_rings: '/assets/stickers/diamond_wedding_rings.jpg',
-  art_peace_dove: '/assets/stickers/blush_english_rose.jpg',
-  art_garden_butterfly: '/assets/stickers/monarch_butterfly.jpg',
-  art_cozy_coffee: '/assets/stickers/cozy_ceramic_coffee.jpg',
-  art_graduation_cap: '/assets/stickers/graduation_cap_scroll.jpg',
-  art_victory_trophy: '/assets/stickers/champions_trophy.jpg',
-  art_festive_diya: '/assets/stickers/diwali_terracotta_diya.jpg',
-  art_lucky_clover: '/assets/stickers/golden_sunflower.jpg',
-  art_autumn_pumpkin: '/assets/stickers/autumn_maple.jpg',
-  art_midnight_bat: '/assets/stickers/celestial_crescent_moon.jpg',
-  art_music_clef: '/assets/stickers/golden_laurel_wreath.jpg'
+  art_tiered_cake: SVG_TIERED_CAKE,
+  art_champagne_flutes: SVG_CHAMPAGNE_FLUTES,
+  art_silk_gift_box: SVG_SILK_GIFT_BOX,
+  art_party_balloons: SVG_PARTY_BALLOONS,
+  art_confetti_burst: SVG_CONFETTI_BURST,
+  art_vintage_rose: SVG_VINTAGE_ROSE,
+  art_laurel_wreath: SVG_LAUREL_WREATH,
+  art_gold_eucalyptus: SVG_GOLDEN_EUCALYPTUS,
+  art_sakura_blossom: SVG_SAKURA_BLOSSOM,
+  art_golden_sunflower: SVG_GOLDEN_SUNFLOWER,
+  art_autumn_maple: SVG_AUTUMN_MAPLE,
+  art_lavender_sprig: SVG_LAVENDER_SPRIG,
+  art_crimson_wax_seal: SVG_CRIMSON_WAX_SEAL,
+  art_wax_seal_gold: SVG_WAX_SEAL_GOLD,
+  art_royal_crown: SVG_ROYAL_CROWN,
+  art_celestial_moon: SVG_CELESTIAL_CRESCENT,
+  art_pillar_candle: SVG_PILLAR_CANDLE,
+  art_golden_stars: SVG_GOLDEN_STARS,
+  art_wedding_rings: SVG_WEDDING_RINGS,
+  art_peace_dove: SVG_PEACE_DOVE,
+  art_garden_butterfly: SVG_GARDEN_BUTTERFLY,
+  art_cozy_coffee: SVG_COZY_COFFEE,
+  art_graduation_cap: SVG_GRADUATION_CAP,
+  art_victory_trophy: SVG_VICTORY_TROPHY,
+  art_festive_diya: SVG_DIYA_LAMP,
+  art_lucky_clover: SVG_FOUR_LEAF_CLOVER,
+  art_autumn_pumpkin: SVG_AUTUMN_PUMPKIN,
+  art_midnight_bat: SVG_MIDNIGHT_BAT,
+  art_music_clef: SVG_MUSIC_CLEF
 };

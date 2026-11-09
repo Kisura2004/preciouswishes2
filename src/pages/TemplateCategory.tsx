@@ -1,11 +1,12 @@
 import React from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link, useNavigate, Navigate } from 'react-router-dom';
 import { Star, Calendar, Heart, FileText, ArrowLeft, Copy, Check } from 'lucide-react';
 import { OCCASIONS_LIST, TEMPLATES_PRESETS, QUICK_BUILD_TEMPLATES } from '../constants';
 import { OccasionIcon } from '../components/OccasionIcon';
 import { HalloweenWishCreator } from '../components/HalloweenWishCreator';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { CardTemplatePreview } from '../components/CardTemplatePreview';
+import { useSiteConfig } from '../context/SiteConfigContext';
 
 interface CategoryDetails {
   title: string;
@@ -321,6 +322,9 @@ CATEGORY_MAP['new-baby'] = CATEGORY_MAP.baby;
 export default function TemplateCategory() {
   const { category } = useParams();
   const navigate = useNavigate();
+  const { siteConfig } = useSiteConfig();
+  const isHalloweenEnabled = siteConfig?.features?.halloweenWishCardEnabled === true;
+  const isDeepawaliEnabled = siteConfig?.features?.deepawaliWishCardEnabled === true;
   const [copiedIndex, setCopiedIndex] = React.useState<number | null>(null);
 
   // Extract from path if loaded on direct SEO route (e.g. /birthday-cards)
@@ -344,6 +348,14 @@ export default function TemplateCategory() {
     resolvedCategory === 'apology' ? 'apology' :
     resolvedCategory === 'goodluck' || resolvedCategory === 'good-luck' ? 'goodluck' :
     'birthday';
+
+  // Immediately block public access to disabled festivals
+  if (resolvedCategory === 'halloween' && !isHalloweenEnabled) {
+    return <Navigate to="/templates" replace />;
+  }
+  if ((resolvedCategory === 'deepawali' || resolvedCategory === 'diwali') && !isDeepawaliEnabled) {
+    return <Navigate to="/templates" replace />;
+  }
 
   const details = CATEGORY_MAP[occId] || CATEGORY_MAP.birthday;
   const occasionData = OCCASIONS_LIST.find(o => o.id === occId) || { id: occId, label: details.title, icon: occId, description: details.description };

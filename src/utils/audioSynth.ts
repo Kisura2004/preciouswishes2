@@ -1,5 +1,5 @@
-// Web Audio API Procedural Music Synthesizer
-// Elegant note compositions, custom instrument oscillators, and stable scheduling.
+// Web Audio API Procedural Music Synthesizer & Acoustic Ensemble Engine
+// High-fidelity physical modeling, multi-instrument polyphonic voicing, stereo spatial panning, and concert hall acoustics.
 
 export type SynthInstrument = 'celeste' | 'chime' | 'ambient' | 'arcade' | 'flute' | 'violin';
 
@@ -9,39 +9,48 @@ export interface SynthNote {
 }
 
 const NOTE_MAP: Record<string, number> = {
-  'C': 0, 'C#': 1, 'D': 2, 'D#': 3, 'E': 4, 'F': 5, 'F#': 6, 'G': 7, 'G#': 8, 'A': 9, 'A#': 10, 'B': 11
+  'C': 0, 'C#': 1, 'Db': 1,
+  'D': 2, 'D#': 3, 'Eb': 3,
+  'E': 4,
+  'F': 5, 'F#': 6, 'Gb': 6,
+  'G': 7, 'G#': 8, 'Ab': 8,
+  'A': 9, 'A#': 10, 'Bb': 10,
+  'B': 11
 };
 
 export function noteToFreq(noteStr: string): number {
   if (!noteStr || noteStr === 'REST' || noteStr === 'R') return 0;
   
-  const match = noteStr.match(/^([A-G]#?)(\d)$/);
+  const match = noteStr.match(/^([A-G][#b]?)(\d)$/);
   if (!match) return 0;
   
   const name = match[1];
   const octave = parseInt(match[2], 10);
   const semitone = NOTE_MAP[name];
+  if (semitone === undefined) return 0;
   
-  // Midi note number: C4 is 60.
+  // Midi note number: C4 is 60 (440 Hz is A4 / midi 69)
   const midi = 12 * (octave + 1) + semitone;
   return 440 * Math.pow(2, (midi - 69) / 12);
 }
 
-// Composition Sequences & Orchestral Arrangement
+// Composition Sequences, Rich Polyphonic Chords & Orchestral Arrangements
 export interface MelodyTrack {
   title: string;
   bpm: number;
   orchestration: string;
   instruments: string[];
   notes: SynthNote[];
+  chords?: string[][]; // Multi-note chord voicings for each harmonic section
+  bassNotes?: string[]; // Authentic bass counterpoint line
 }
 
 export const MELODIES: Record<string, MelodyTrack> = {
   birthday: {
     title: 'Happy Birthday to You',
-    bpm: 120,
-    orchestration: 'Chamber Orchestra & Music Box',
-    instruments: ['Music Box Celeste', 'Grand Piano Chords', 'Bowed Chamber Cello', 'Acoustic Harp'],
+    bpm: 118,
+    orchestration: 'Chamber Orchestra, Grand Piano & Music Box',
+    instruments: ['Music Box Celeste', 'Grand Piano Chords', 'Bowed Chamber Cello', 'Concert Harp Arpeggios'],
     notes: [
       { note: 'C4', duration: 0.5 }, { note: 'C4', duration: 0.5 },
       { note: 'D4', duration: 1.0 }, { note: 'C4', duration: 1.0 },
@@ -59,45 +68,20 @@ export const MELODIES: Record<string, MelodyTrack> = {
       { note: 'A4', duration: 1.0 }, { note: 'F4', duration: 1.0 },
       { note: 'G4', duration: 1.0 }, { note: 'F4', duration: 2.5 },
       { note: 'REST', duration: 1.0 }
-    ]
-  },
-  christmas: {
-    title: 'Jingle Bells Sparkle',
-    bpm: 140,
-    orchestration: 'Holiday Philharmonic & Sleigh Chimes',
-    instruments: ['Sleigh Glockenspiel', 'Tubular Bells', 'Grand Piano', 'Double Bass'],
-    notes: [
-      { note: 'E4', duration: 1.0 }, { note: 'E4', duration: 1.0 }, { note: 'E4', duration: 2.0 },
-      { note: 'E4', duration: 1.0 }, { note: 'E4', duration: 1.0 }, { note: 'E4', duration: 2.0 },
-      { note: 'E4', duration: 1.0 }, { note: 'G4', duration: 1.0 }, { note: 'C4', duration: 1.5 }, { note: 'D4', duration: 0.5 },
-      { note: 'E4', duration: 4.0 },
-      { note: 'F4', duration: 1.0 }, { note: 'F4', duration: 1.0 }, { note: 'F4', duration: 1.5 }, { note: 'F4', duration: 0.5 },
-      { note: 'F4', duration: 1.0 }, { note: 'E4', duration: 1.0 }, { note: 'E4', duration: 1.0 }, { note: 'E4', duration: 0.5 }, { note: 'E4', duration: 0.5 },
-      { note: 'E4', duration: 1.0 }, { note: 'D4', duration: 1.0 }, { note: 'D4', duration: 1.0 }, { note: 'E4', duration: 1.0 },
-      { note: 'D4', duration: 2.0 }, { note: 'G4', duration: 2.0 },
-      { note: 'REST', duration: 1.0 }
-    ]
-  },
-  halloween: {
-    title: 'Spooky Haunted Eve (Gothic Chimes)',
-    bpm: 105,
-    orchestration: 'Cathedral Pipe Organ & Gothic Celesta',
-    instruments: ['Cathedral Pipe Organ', 'Glass Celesta', 'Minor Chamber Strings', 'Sub Drone'],
-    notes: [
-      { note: 'D4', duration: 1.0 }, { note: 'F4', duration: 1.0 }, { note: 'A4', duration: 1.0 }, { note: 'G#4', duration: 1.5 },
-      { note: 'E4', duration: 0.5 }, { note: 'F4', duration: 2.0 },
-      { note: 'D4', duration: 1.0 }, { note: 'F4', duration: 1.0 }, { note: 'G#4', duration: 1.0 }, { note: 'A4', duration: 1.5 },
-      { note: 'D5', duration: 0.5 }, { note: 'C#5', duration: 2.0 },
-      { note: 'D5', duration: 1.0 }, { note: 'A#4', duration: 1.0 }, { note: 'A4', duration: 1.0 }, { note: 'F4', duration: 1.0 },
-      { note: 'D#4', duration: 1.5 }, { note: 'D4', duration: 2.5 },
-      { note: 'REST', duration: 1.0 }
-    ]
+    ],
+    chords: [
+      ['F3', 'A3', 'C4'], ['C3', 'E3', 'G3'],
+      ['C3', 'E3', 'G3'], ['F3', 'A3', 'C4'],
+      ['F3', 'A3', 'C4'], ['Bb2', 'D3', 'F3'],
+      ['F3', 'A3', 'C4'], ['C3', 'G3', 'E4'], ['F3', 'A3', 'C4']
+    ],
+    bassNotes: ['F2', 'C2', 'C2', 'F2', 'F2', 'Bb1', 'F2', 'C2', 'F2']
   },
   wedding: {
     title: 'Pachelbel Canon in D (Serene)',
-    bpm: 75,
-    orchestration: 'Royal Chamber Strings & Concert Harp',
-    instruments: ['Concert Harp Arpeggios', 'Lyrical Violin', 'Chamber Cello', 'Grand Piano'],
+    bpm: 72,
+    orchestration: 'Royal Chamber Strings, Concert Harp & Grand Piano',
+    instruments: ['Concert Harp Arpeggios', 'Lyrical Violin', 'Chamber Cello', 'Grand Piano Chords'],
     notes: [
       { note: 'F#4', duration: 2.0 }, { note: 'E4', duration: 2.0 },
       { note: 'D4', duration: 2.0 }, { note: 'C#4', duration: 2.0 },
@@ -109,13 +93,20 @@ export const MELODIES: Record<string, MelodyTrack> = {
       { note: 'B4', duration: 2.0 }, { note: 'A4', duration: 2.0 },
       { note: 'B4', duration: 2.0 }, { note: 'C#5', duration: 2.0 },
       { note: 'REST', duration: 1.0 }
-    ]
+    ],
+    chords: [
+      ['D3', 'F#3', 'A3', 'D4'], ['A2', 'E3', 'A3', 'C#4'],
+      ['B2', 'F#3', 'B3', 'D4'], ['F#2', 'C#3', 'F#3', 'A3'],
+      ['G2', 'D3', 'G3', 'B3'], ['D3', 'A3', 'D4', 'F#4'],
+      ['G2', 'D3', 'G3', 'B3'], ['A2', 'E3', 'A3', 'C#4']
+    ],
+    bassNotes: ['D2', 'A1', 'B1', 'F#1', 'G1', 'D1', 'G1', 'A1']
   },
   anniversary: {
     title: 'Clair de Lune (Romance)',
-    bpm: 70,
-    orchestration: 'Romantic Piano & Moonlit Strings',
-    instruments: ['Concert Grand Piano', 'Chamber Cello', 'Warm Flute', 'Music Box Bells'],
+    bpm: 68,
+    orchestration: 'Romantic Impressionist Piano, Cellos & Moonlit Bells',
+    instruments: ['Concert Grand Piano', 'Chamber Cello', 'Warm Flute', 'Moonlit Music Box'],
     notes: [
       { note: 'G#4', duration: 1.5 }, { note: 'F4', duration: 0.5 }, { note: 'D#4', duration: 2.0 },
       { note: 'A#4', duration: 1.5 }, { note: 'G#4', duration: 0.5 }, { note: 'F#4', duration: 2.0 },
@@ -127,13 +118,20 @@ export const MELODIES: Record<string, MelodyTrack> = {
       { note: 'C6', duration: 2.0 }, { note: 'A#5', duration: 2.0 },
       { note: 'G#5', duration: 4.0 },
       { note: 'REST', duration: 1.0 }
-    ]
+    ],
+    chords: [
+      ['Db3', 'Ab3', 'Db4', 'F4'], ['Gb2', 'Db3', 'Gb3', 'Bb3'],
+      ['Eb2', 'Bb2', 'Eb3', 'Gb3'], ['Ab2', 'Eb3', 'Gb3', 'C4'],
+      ['Db3', 'Ab3', 'Db4', 'F4'], ['Gb2', 'Db3', 'Gb3', 'Bb3'],
+      ['Eb2', 'Bb2', 'Eb3', 'Gb3'], ['Db2', 'Ab2', 'F3', 'Db4']
+    ],
+    bassNotes: ['Db2', 'Gb1', 'Eb2', 'Ab1', 'Db2', 'Gb1', 'Eb2', 'Db1']
   },
   congratulations: {
     title: 'Beethoven Ode to Joy',
-    bpm: 125,
-    orchestration: 'Symphonic Fanfare & Celebration Bells',
-    instruments: ['Orchestral Fanfare Horns', 'Celebration Glockenspiel', 'Grand Piano', 'Timpani'],
+    bpm: 124,
+    orchestration: 'Symphonic Fanfare, Grand Piano & Celebration Glockenspiel',
+    instruments: ['Orchestral Brass Fanfare', 'Celebration Glockenspiel', 'Grand Piano Chords', 'Timpani Bass'],
     notes: [
       { note: 'E4', duration: 1.0 }, { note: 'E4', duration: 1.0 }, { note: 'F4', duration: 1.0 }, { note: 'G4', duration: 1.0 },
       { note: 'G4', duration: 1.0 }, { note: 'F4', duration: 1.0 }, { note: 'E4', duration: 1.0 }, { note: 'D4', duration: 1.0 },
@@ -145,12 +143,62 @@ export const MELODIES: Record<string, MelodyTrack> = {
       { note: 'C4', duration: 1.0 }, { note: 'C4', duration: 1.0 }, { note: 'D4', duration: 1.0 }, { note: 'E4', duration: 1.0 },
       { note: 'D4', duration: 1.5 }, { note: 'C4', duration: 0.5 }, { note: 'C4', duration: 2.0 },
       { note: 'REST', duration: 1.0 }
-    ]
+    ],
+    chords: [
+      ['C3', 'G3', 'C4', 'E4'], ['G2', 'D3', 'G3', 'B3'],
+      ['C3', 'G3', 'C4', 'E4'], ['G2', 'D3', 'G3', 'B3'],
+      ['C3', 'G3', 'C4', 'E4'], ['G2', 'D3', 'G3', 'B3'],
+      ['C3', 'G3', 'C4', 'E4'], ['C3', 'G3', 'C4', 'E4']
+    ],
+    bassNotes: ['C2', 'G1', 'C2', 'G1', 'C2', 'G1', 'C2', 'C1']
+  },
+  christmas: {
+    title: 'Jingle Bells Sparkle',
+    bpm: 136,
+    orchestration: 'Holiday Philharmonic, Sleigh Bells & Grand Piano',
+    instruments: ['Sleigh Glockenspiel', 'Tubular Bells', 'Grand Piano Chords', 'Walking Double Bass'],
+    notes: [
+      { note: 'E4', duration: 1.0 }, { note: 'E4', duration: 1.0 }, { note: 'E4', duration: 2.0 },
+      { note: 'E4', duration: 1.0 }, { note: 'E4', duration: 1.0 }, { note: 'E4', duration: 2.0 },
+      { note: 'E4', duration: 1.0 }, { note: 'G4', duration: 1.0 }, { note: 'C4', duration: 1.5 }, { note: 'D4', duration: 0.5 },
+      { note: 'E4', duration: 4.0 },
+      { note: 'F4', duration: 1.0 }, { note: 'F4', duration: 1.0 }, { note: 'F4', duration: 1.5 }, { note: 'F4', duration: 0.5 },
+      { note: 'F4', duration: 1.0 }, { note: 'E4', duration: 1.0 }, { note: 'E4', duration: 1.0 }, { note: 'E4', duration: 0.5 }, { note: 'E4', duration: 0.5 },
+      { note: 'E4', duration: 1.0 }, { note: 'D4', duration: 1.0 }, { note: 'D4', duration: 1.0 }, { note: 'E4', duration: 1.0 },
+      { note: 'D4', duration: 2.0 }, { note: 'G4', duration: 2.0 },
+      { note: 'REST', duration: 1.0 }
+    ],
+    chords: [
+      ['C3', 'E3', 'G3'], ['C3', 'E3', 'G3'], ['C3', 'E3', 'G3'], ['C3', 'E3', 'G3'],
+      ['F2', 'C3', 'F3', 'A3'], ['C3', 'E3', 'G3'], ['G2', 'D3', 'F3', 'B3'], ['C3', 'E3', 'G3']
+    ],
+    bassNotes: ['C2', 'C2', 'C2', 'C2', 'F2', 'C2', 'G2', 'C2']
+  },
+  halloween: {
+    title: 'Spooky Haunted Eve (Gothic Chimes)',
+    bpm: 104,
+    orchestration: 'Cathedral Pipe Organ, Gothic Celesta & Minor Strings',
+    instruments: ['Cathedral Pipe Organ', 'Glass Celesta', 'Minor Chamber Strings', 'Sub-Bass Drone'],
+    notes: [
+      { note: 'D4', duration: 1.0 }, { note: 'F4', duration: 1.0 }, { note: 'A4', duration: 1.0 }, { note: 'G#4', duration: 1.5 },
+      { note: 'E4', duration: 0.5 }, { note: 'F4', duration: 2.0 },
+      { note: 'D4', duration: 1.0 }, { note: 'F4', duration: 1.0 }, { note: 'G#4', duration: 1.0 }, { note: 'A4', duration: 1.5 },
+      { note: 'D5', duration: 0.5 }, { note: 'C#5', duration: 2.0 },
+      { note: 'D5', duration: 1.0 }, { note: 'A#4', duration: 1.0 }, { note: 'A4', duration: 1.0 }, { note: 'F4', duration: 1.0 },
+      { note: 'D#4', duration: 1.5 }, { note: 'D4', duration: 2.5 },
+      { note: 'REST', duration: 1.0 }
+    ],
+    chords: [
+      ['D2', 'A2', 'D3', 'F3'], ['G2', 'D3', 'G3', 'Bb3'],
+      ['A2', 'E3', 'G3', 'C#4'], ['D2', 'A2', 'D3', 'F3'],
+      ['Bb1', 'F2', 'Bb2', 'D3'], ['A1', 'E2', 'A2', 'C#3'], ['D1', 'A1', 'D2', 'F2']
+    ],
+    bassNotes: ['D1', 'G1', 'A1', 'D1', 'Bb1', 'A1', 'D1']
   },
   getwell: {
     title: 'Gymnopédie No. 1 (Therapeutic)',
-    bpm: 65,
-    orchestration: 'Therapeutic Concert Harp & Cellos',
+    bpm: 64,
+    orchestration: 'Therapeutic Concert Harp, Felt Piano & Bowed Cello',
     instruments: ['Healing Concert Harp', 'Felt Upright Piano', 'Bowed Cello', 'Wooden Flute'],
     notes: [
       { note: 'F#4', duration: 3.0 }, { note: 'A4', duration: 3.0 }, { note: 'G5', duration: 6.0 },
@@ -159,12 +207,18 @@ export const MELODIES: Record<string, MelodyTrack> = {
       { note: 'B3', duration: 3.0 }, { note: 'D4', duration: 3.0 }, { note: 'F#4', duration: 3.0 }, { note: 'A4', duration: 3.0 },
       { note: 'G4', duration: 6.0 },
       { note: 'REST', duration: 1.0 }
-    ]
+    ],
+    chords: [
+      ['G2', 'B3', 'D4', 'F#4'], ['D2', 'F#3', 'A3', 'C#4'],
+      ['G2', 'B3', 'D4', 'F#4'], ['D2', 'F#3', 'A3', 'C#4'],
+      ['B1', 'D3', 'F#3', 'A3'], ['E2', 'G3', 'B3', 'D4']
+    ],
+    bassNotes: ['G1', 'D1', 'G1', 'D1', 'B1', 'E1']
   },
   goodluck: {
     title: 'Bright Morning Hope',
-    bpm: 110,
-    orchestration: 'Bright Morning Chimes & Folk Strings',
+    bpm: 112,
+    orchestration: 'Bright Morning Chimes, Folk Strings & Grand Piano',
     instruments: ['Bright Music Box', 'Grand Piano Chords', 'Acoustic Cello', 'Morning Chimes'],
     notes: [
       { note: 'C4', duration: 1.0 }, { note: 'E4', duration: 1.0 }, { note: 'G4', duration: 1.0 }, { note: 'C5', duration: 1.0 },
@@ -176,12 +230,18 @@ export const MELODIES: Record<string, MelodyTrack> = {
       { note: 'E5', duration: 2.0 }, { note: 'D5', duration: 1.0 }, { note: 'C5', duration: 1.0 },
       { note: 'D5', duration: 4.0 },
       { note: 'REST', duration: 1.0 }
-    ]
+    ],
+    chords: [
+      ['C3', 'E3', 'G3', 'C4'], ['E2', 'B2', 'E3', 'G3'],
+      ['F2', 'C3', 'F3', 'A3'], ['G2', 'D3', 'G3', 'B3'],
+      ['F2', 'C3', 'F3', 'A3'], ['C3', 'G3', 'C4', 'E4'], ['G2', 'D3', 'G3', 'B3']
+    ],
+    bassNotes: ['C2', 'E2', 'F2', 'G1', 'F2', 'C2', 'G1']
   },
   thankyou: {
     title: 'Warm Sweet Gratitude',
-    bpm: 85,
-    orchestration: 'Spanish Classical Guitar & Washi Flute',
+    bpm: 84,
+    orchestration: 'Spanish Classical Guitar, Washi Flute & Chamber Cello',
     instruments: ['Nylon Fingerstyle Guitar', 'Music Box Celeste', 'Chamber Cello', 'Soft Flute'],
     notes: [
       { note: 'G4', duration: 1.5 }, { note: 'E4', duration: 0.5 }, { note: 'C4', duration: 2.0 },
@@ -193,13 +253,19 @@ export const MELODIES: Record<string, MelodyTrack> = {
       { note: 'F5', duration: 1.0 }, { note: 'E5', duration: 1.0 }, { note: 'D5', duration: 2.0 },
       { note: 'C5', duration: 4.0 },
       { note: 'REST', duration: 1.0 }
-    ]
+    ],
+    chords: [
+      ['C3', 'E3', 'G3', 'C4'], ['D3', 'F3', 'A3', 'D4'],
+      ['G2', 'D3', 'G3', 'B3'], ['C3', 'E3', 'G3', 'C4'],
+      ['F2', 'C3', 'F3', 'A3'], ['G2', 'D3', 'G3', 'B3'], ['C3', 'E3', 'G3', 'C4']
+    ],
+    bassNotes: ['C2', 'D2', 'G1', 'C2', 'F2', 'G1', 'C2']
   },
   graduation: {
     title: 'Pomp and Circumstance',
     bpm: 80,
-    orchestration: 'Ceremonial Brass & Philharmonic Strings',
-    instruments: ['Regal Brass Fanfare', 'Grand Piano', 'Bowed Double Bass', 'Orchestral Chimes'],
+    orchestration: 'Ceremonial Brass, Philharmonic Strings & Grand Piano',
+    instruments: ['Regal Brass Fanfare', 'Grand Piano Chords', 'Bowed Double Bass', 'Orchestral Chimes'],
     notes: [
       { note: 'G4', duration: 2.0 }, { note: 'F#4', duration: 1.0 }, { note: 'G4', duration: 1.0 },
       { note: 'A4', duration: 3.0 }, { note: 'E4', duration: 1.0 },
@@ -211,12 +277,55 @@ export const MELODIES: Record<string, MelodyTrack> = {
       { note: 'A4', duration: 2.0 }, { note: 'F#4', duration: 2.0 },
       { note: 'G4', duration: 4.0 },
       { note: 'REST', duration: 1.0 }
-    ]
+    ],
+    chords: [
+      ['G2', 'D3', 'G3', 'B3'], ['D3', 'F#3', 'A3', 'D4'],
+      ['D3', 'F#3', 'A3'], ['G2', 'D3', 'G3', 'B3'],
+      ['G2', 'D3', 'G3', 'B3'], ['C3', 'G3', 'C4', 'E4'],
+      ['D3', 'F#3', 'A3'], ['G2', 'D3', 'G3', 'B3']
+    ],
+    bassNotes: ['G1', 'D2', 'D2', 'G1', 'G1', 'C2', 'D2', 'G1']
+  },
+  deepawali: {
+    title: 'Sacred Diwali Raag of Lights',
+    bpm: 96,
+    orchestration: 'Classical Sitar, Resonant Tanpura & Harmonium Ensemble',
+    instruments: ['Plucked Sitar with Jawari Buzz', 'Resonant Tanpura Drone', 'Warm Harmonium Chords', 'Bowed Cello'],
+    notes: [
+      { note: 'C4', duration: 1.5 }, { note: 'D4', duration: 0.5 }, { note: 'E4', duration: 1.0 }, { note: 'G4', duration: 1.0 },
+      { note: 'A4', duration: 2.0 }, { note: 'C5', duration: 2.0 }, { note: 'D5', duration: 2.0 },
+      { note: 'C5', duration: 1.5 }, { note: 'A4', duration: 0.5 }, { note: 'G4', duration: 2.0 },
+      { note: 'E4', duration: 1.5 }, { note: 'D4', duration: 0.5 }, { note: 'C4', duration: 3.0 },
+      { note: 'REST', duration: 1.0 }
+    ],
+    chords: [
+      ['C3', 'G3', 'C4', 'E4'], ['C3', 'E3', 'G3', 'A3'],
+      ['C3', 'G3', 'C4', 'D4'], ['C3', 'G3', 'C4', 'E4']
+    ],
+    bassNotes: ['C2', 'G1', 'C2', 'C1']
+  },
+  diwali: {
+    title: 'Auspicious Diwali Diyas',
+    bpm: 96,
+    orchestration: 'Auspicious Sitar, Tanpura & Golden Temple Chimes',
+    instruments: ['Plucked Sitar with Jawari Buzz', 'Resonant Tanpura Drone', 'Warm Harmonium Chords', 'Bowed Cello'],
+    notes: [
+      { note: 'C4', duration: 1.5 }, { note: 'D4', duration: 0.5 }, { note: 'E4', duration: 1.0 }, { note: 'G4', duration: 1.0 },
+      { note: 'A4', duration: 2.0 }, { note: 'C5', duration: 2.0 }, { note: 'D5', duration: 2.0 },
+      { note: 'C5', duration: 1.5 }, { note: 'A4', duration: 0.5 }, { note: 'G4', duration: 2.0 },
+      { note: 'E4', duration: 1.5 }, { note: 'D4', duration: 0.5 }, { note: 'C4', duration: 3.0 },
+      { note: 'REST', duration: 1.0 }
+    ],
+    chords: [
+      ['C3', 'G3', 'C4', 'E4'], ['C3', 'E3', 'G3', 'A3'],
+      ['C3', 'G3', 'C4', 'D4'], ['C3', 'G3', 'C4', 'E4']
+    ],
+    bassNotes: ['C2', 'G1', 'C2', 'C1']
   },
   lofi: {
     title: 'Lofi Chill Lullaby',
-    bpm: 75,
-    orchestration: 'Warm Lofi Keys & Vinyl Bass',
+    bpm: 74,
+    orchestration: 'Warm Lofi Rhodes Keys, Deep Upright Bass & Chimes',
     instruments: ['Felt Upright Piano', 'Deep Upright Bass', 'Soft Chimes', 'Mellow Flute'],
     notes: [
       { note: 'C4', duration: 2.0 }, { note: 'E4', duration: 2.0 }, { note: 'G4', duration: 2.0 }, { note: 'B4', duration: 2.0 },
@@ -224,12 +333,17 @@ export const MELODIES: Record<string, MelodyTrack> = {
       { note: 'F4', duration: 2.0 }, { note: 'A4', duration: 2.0 }, { note: 'C5', duration: 2.0 }, { note: 'E5', duration: 2.0 },
       { note: 'G4', duration: 2.0 }, { note: 'B4', duration: 2.0 }, { note: 'D5', duration: 2.0 }, { note: 'F#5', duration: 2.0 },
       { note: 'REST', duration: 1.0 }
-    ]
+    ],
+    chords: [
+      ['C3', 'G3', 'B3', 'E4'], ['A2', 'E3', 'G3', 'C4'],
+      ['F2', 'C3', 'E3', 'A3'], ['G2', 'D3', 'F3', 'B3']
+    ],
+    bassNotes: ['C2', 'A1', 'F1', 'G1']
   },
   acoustic: {
     title: 'Acoustic Sunrise Folk',
-    bpm: 95,
-    orchestration: 'Acoustic Sunrise Guitar & Folk Cello',
+    bpm: 94,
+    orchestration: 'Acoustic Sunrise Fingerstyle Guitar & Folk Cello',
     instruments: ['Acoustic Folk Guitar', 'Chamber Cello', 'Warm Flute', 'Light Chimes'],
     notes: [
       { note: 'G3', duration: 1.0 }, { note: 'D4', duration: 1.0 }, { note: 'G4', duration: 1.0 }, { note: 'B4', duration: 1.0 },
@@ -237,12 +351,17 @@ export const MELODIES: Record<string, MelodyTrack> = {
       { note: 'C4', duration: 1.0 }, { note: 'E4', duration: 1.0 }, { note: 'G4', duration: 1.0 }, { note: 'C5', duration: 1.0 },
       { note: 'E5', duration: 2.0 }, { note: 'C5', duration: 1.0 }, { note: 'G4', duration: 1.0 },
       { note: 'REST', duration: 1.0 }
-    ]
+    ],
+    chords: [
+      ['G2', 'D3', 'G3', 'B3'], ['E2', 'B2', 'E3', 'G3'],
+      ['C3', 'G3', 'C4', 'E4'], ['D3', 'A3', 'D4', 'F#4']
+    ],
+    bassNotes: ['G1', 'E1', 'C2', 'D2']
   },
   piano: {
     title: 'Romantic Piano Romance',
     bpm: 68,
-    orchestration: 'Concert Grand Solo & Chamber Strings',
+    orchestration: 'Concert Grand Solo, Chamber Cello & Ambient String Pad',
     instruments: ['Concert Grand Piano', 'Chamber Cello', 'Ambient Violin Pad'],
     notes: [
       { note: 'F#4', duration: 2.0 }, { note: 'A4', duration: 1.0 }, { note: 'C#5', duration: 1.0 }, { note: 'E5', duration: 4.0 },
@@ -250,74 +369,103 @@ export const MELODIES: Record<string, MelodyTrack> = {
       { note: 'G#5', duration: 2.0 }, { note: 'E5', duration: 2.0 }, { note: 'C#5', duration: 4.0 },
       { note: 'B4', duration: 2.0 }, { note: 'G#4', duration: 2.0 }, { note: 'E4', duration: 4.0 },
       { note: 'REST', duration: 1.0 }
-    ]
+    ],
+    chords: [
+      ['F#2', 'C#3', 'A3', 'E4'], ['D3', 'A3', 'D4', 'F#4'],
+      ['C#3', 'G#3', 'E4', 'G#4'], ['E2', 'B2', 'E3', 'G#3']
+    ],
+    bassNotes: ['F#1', 'D2', 'C#2', 'E1']
   },
   ocean: {
     title: 'Gentle Ocean Harp & Waves',
     bpm: 60,
-    orchestration: 'Gentle Ocean Harp & Ambient Waves',
+    orchestration: 'Gentle Ocean Concert Harp, Ambient Wave Pad & Crystal Celesta',
     instruments: ['Concert Harp', 'Ambient Flute Pad', 'Warm Sub-Bass', 'Crystal Celesta'],
     notes: [
       { note: 'C4', duration: 1.0 }, { note: 'E4', duration: 1.0 }, { note: 'G4', duration: 1.0 }, { note: 'B4', duration: 1.0 },
       { note: 'D5', duration: 1.0 }, { note: 'F#5', duration: 1.0 }, { note: 'A5', duration: 2.0 },
       { note: 'G5', duration: 2.0 }, { note: 'E5', duration: 2.0 }, { note: 'C5', duration: 4.0 },
       { note: 'REST', duration: 1.0 }
-    ]
+    ],
+    chords: [
+      ['C3', 'G3', 'B3', 'E4'], ['F2', 'C3', 'E3', 'A3'],
+      ['A2', 'E3', 'G3', 'C4'], ['G2', 'D3', 'G3', 'B3']
+    ],
+    bassNotes: ['C2', 'F1', 'A1', 'G1']
   },
   festive: {
     title: 'Festive Celebration Chimes',
-    bpm: 130,
-    orchestration: 'Festive Celebration Brass & Bells',
+    bpm: 128,
+    orchestration: 'Festive Celebration Brass, Piano Chords & Glockenspiel',
     instruments: ['Celebration Chimes', 'Grand Piano Chords', 'Double Bass', 'Glockenspiel'],
     notes: [
       { note: 'C5', duration: 1.0 }, { note: 'C5', duration: 0.5 }, { note: 'D5', duration: 0.5 }, { note: 'E5', duration: 1.0 }, { note: 'C5', duration: 1.0 },
       { note: 'E5', duration: 1.0 }, { note: 'C5', duration: 1.0 }, { note: 'E5', duration: 2.0 },
       { note: 'G5', duration: 2.0 }, { note: 'F5', duration: 1.0 }, { note: 'E5', duration: 1.0 }, { note: 'D5', duration: 2.0 },
       { note: 'REST', duration: 1.0 }
-    ]
-  },
-  deepawali: {
-    title: 'Sacred Diwali Raag of Lights',
-    bpm: 96,
-    orchestration: 'Classical Sitar & Tanpura Raag Ensemble',
-    instruments: ['Plucked Sitar with Jawari Buzz', 'Resonant Tanpura Drone', 'Warm Harmonium', 'Bowed Cello'],
-    notes: [
-      { note: 'C4', duration: 1.5 }, { note: 'D4', duration: 0.5 }, { note: 'E4', duration: 1.0 }, { note: 'G4', duration: 1.0 },
-      { note: 'A4', duration: 2.0 }, { note: 'C5', duration: 2.0 }, { note: 'D5', duration: 2.0 },
-      { note: 'C5', duration: 1.5 }, { note: 'A4', duration: 0.5 }, { note: 'G4', duration: 2.0 },
-      { note: 'E4', duration: 1.5 }, { note: 'D4', duration: 0.5 }, { note: 'C4', duration: 3.0 },
-      { note: 'REST', duration: 1.0 }
-    ]
-  },
-  diwali: {
-    title: 'Auspicious Diwali Diyas',
-    bpm: 96,
-    orchestration: 'Auspicious Sitar, Tanpura & Golden Chimes',
-    instruments: ['Plucked Sitar with Jawari Buzz', 'Resonant Tanpura Drone', 'Warm Harmonium', 'Bowed Cello'],
-    notes: [
-      { note: 'C4', duration: 1.5 }, { note: 'D4', duration: 0.5 }, { note: 'E4', duration: 1.0 }, { note: 'G4', duration: 1.0 },
-      { note: 'A4', duration: 2.0 }, { note: 'C5', duration: 2.0 }, { note: 'D5', duration: 2.0 },
-      { note: 'C5', duration: 1.5 }, { note: 'A4', duration: 0.5 }, { note: 'G4', duration: 2.0 },
-      { note: 'E4', duration: 1.5 }, { note: 'D4', duration: 0.5 }, { note: 'C4', duration: 3.0 },
-      { note: 'REST', duration: 1.0 }
-    ]
+    ],
+    chords: [
+      ['C3', 'G3', 'C4', 'E4'], ['C3', 'G3', 'C4', 'E4'],
+      ['G2', 'D3', 'G3', 'B3'], ['C3', 'G3', 'C4', 'E4']
+    ],
+    bassNotes: ['C2', 'C2', 'G1', 'C2']
   }
 };
 
-// Procedural Audio Engine representation
+/**
+ * MelodicSynthesizer
+ * Professional-grade multi-instrument procedural audio engine using Web Audio API.
+ * Features:
+ * - Spatial Stereo Multi-Bus Panorama (Lead Center, Piano L-Center, Cello R-Center, Pluck Right)
+ * - Physical Inharmonic Modeling for Music Box, Bells & Metal Tines
+ * - Multi-string Unison Phasing & Hammer Strike Modeling for Grand Piano
+ * - Bowed Rosin Friction, Helmholtz Cavity & Wood Formant Modeling for Violin/Cello
+ * - Air Embouchure & Chiff Resonance for Wooden Concert Flutes
+ * - Meend Pitch-Bending & Jawari Buzz for Sitar & Resonant Tanpura Drone
+ * - True Polyphonic Harmony Accompaniment (Chords & Counterpoint Bass)
+ * - Stereo Convolver Reverb with Acoustic Hall Impulse Response & Analog Studio Compressor
+ */
 export class MelodicSynthesizer {
   private ctx: AudioContext | null = null;
   private rootGain: GainNode | null = null;
   private isSynthesizing: boolean = false;
 
-  // Realistic Acoustic Processing Chain
+  // Spatial Stereo Bus Architecture
   private busInput: GainNode | null = null;
+  private leadBus: GainNode | null = null;
+  private pianoBus: GainNode | null = null;
+  private bassBus: GainNode | null = null;
+  private specialtyBus: GainNode | null = null;
+
+  // Panners
+  private leadPanner: StereoPannerNode | null = null;
+  private pianoPanner: StereoPannerNode | null = null;
+  private bassPanner: StereoPannerNode | null = null;
+  private specialtyPanner: StereoPannerNode | null = null;
+
+  // Master Acoustic Processing Chain
   private reverbNode: ConvolverNode | null = null;
   private wetGain: GainNode | null = null;
   private dryGain: GainNode | null = null;
   private compressorNode: DynamicsCompressorNode | null = null;
   private warmthFilter: BiquadFilterNode | null = null;
-  
+
+  private bpm: number = 100;
+  private notes: SynthNote[] = [];
+  private currentNoteIndex: number = 0;
+  private nextNoteTime: number = 0;
+  private timerId: any = null;
+
+  private activeInstrument: SynthInstrument = 'celeste';
+  private masterVolume: number = 0.55;
+  private onNoteTriggerCallback?: (noteName: string, durationMs: number) => void;
+
+  // Multi-Instrument Ensemble State
+  private currentOccasion: string = 'birthday';
+  private ensembleMode: boolean = true;
+  private noteCounter: number = 0;
+  private chordIndex: number = 0;
+
   public getAudioContext(): AudioContext | null {
     return this.ctx;
   }
@@ -329,21 +477,6 @@ export class MelodicSynthesizer {
   public getBusInput(): GainNode | null {
     return this.busInput || this.rootGain;
   }
-  
-  private bpm: number = 100;
-  private notes: SynthNote[] = [];
-  private currentNoteIndex: number = 0;
-  private nextNoteTime: number = 0;
-  private timerId: any = null;
-  
-  private activeInstrument: SynthInstrument = 'celeste';
-  private masterVolume: number = 0.5;
-  private onNoteTriggerCallback?: (noteName: string, durationMs: number) => void;
-
-  // Multi-Instrument Ensemble State
-  private currentOccasion: string = 'birthday';
-  private ensembleMode: boolean = true;
-  private noteCounter: number = 0;
 
   public setEnsembleMode(enabled: boolean): void {
     this.ensembleMode = enabled;
@@ -359,63 +492,125 @@ export class MelodicSynthesizer {
 
   constructor() {}
 
-  // Generate procedural stereo acoustic room impulse response for realistic spatial reverberation
-  private createImpulseResponse(ctx: AudioContext, duration = 1.6, decay = 2.4): AudioBuffer {
+  // Generate stereo acoustic concert hall impulse response with early reflections and warm air absorption
+  private createImpulseResponse(ctx: AudioContext, duration = 2.0, decay = 2.2): AudioBuffer {
     const sampleRate = ctx.sampleRate;
     const length = Math.floor(sampleRate * duration);
     const impulse = ctx.createBuffer(2, length, sampleRate);
     const left = impulse.getChannelData(0);
     const right = impulse.getChannelData(1);
 
+    // 1. Early Reflections Cluster (15ms - 80ms)
+    const earlyDelays = [0.018, 0.032, 0.048, 0.065, 0.082];
+    earlyDelays.forEach((delayTime, idx) => {
+      const idxSample = Math.floor(delayTime * sampleRate);
+      if (idxSample < length) {
+        const amp = (0.35 / (idx + 1)) * (idx % 2 === 0 ? 1 : -1);
+        left[idxSample] += amp;
+        right[Math.min(length - 1, idxSample + 40)] += amp * 0.85;
+      }
+    });
+
+    // 2. Diffuse Late Reverberation Tail with High-Frequency Air Damping
     for (let i = 0; i < length; i++) {
       const t = i / length;
-      const n = Math.exp(-t * decay);
-      // High-frequency damping simulates physical wooden/stone hall absorption
-      const damp = 1 - t * 0.55;
-      left[i] = (Math.random() * 2 - 1) * n * damp;
-      right[i] = (Math.random() * 2 - 1) * n * damp;
+      const env = Math.exp(-t * decay);
+      // Frequencies above 4kHz absorb rapidly in physical timber concert halls
+      const damping = Math.max(0.05, 1 - t * 0.68);
+      
+      left[i] += (Math.random() * 2 - 1) * env * damping * 0.8;
+      // Slight stereo phase decorrelation for realistic width
+      right[i] += (Math.random() * 2 - 1) * env * damping * 0.8;
     }
+
     return impulse;
   }
 
-  // Initialize browser AudioContext lazily after user interaction to bypass browser block rules safely
+  // Initialize browser AudioContext lazily after user interaction
   private initContext() {
     if (!this.ctx) {
       const AudioCtxClass = window.AudioContext || (window as any).webkitAudioContext;
       this.ctx = new AudioCtxClass();
-      
-      // Main gain
+
+      // Master output
       this.rootGain = this.ctx.createGain();
       this.rootGain.gain.setValueAtTime(this.masterVolume, this.ctx.currentTime);
       this.rootGain.connect(this.ctx.destination);
 
-      // Acoustic bus input (splits into dry + wet spatial room paths)
+      // Acoustic bus input (collects all panned instrument sections)
       this.busInput = this.ctx.createGain();
 
-      // Master warm compressor (soft analog leveling)
-      this.compressorNode = this.ctx.createDynamicsCompressor();
-      this.compressorNode.threshold.setValueAtTime(-18, this.ctx.currentTime);
-      this.compressorNode.knee.setValueAtTime(24, this.ctx.currentTime);
-      this.compressorNode.ratio.setValueAtTime(3.2, this.ctx.currentTime);
-      this.compressorNode.attack.setValueAtTime(0.005, this.ctx.currentTime);
-      this.compressorNode.release.setValueAtTime(0.25, this.ctx.currentTime);
+      // Create Stereo Panner Nodes & Sub-Buses
+      const canPan = typeof this.ctx.createStereoPanner === 'function';
 
-      // Warm analog low-pass shaping to remove digital harshness
+      this.leadBus = this.ctx.createGain();
+      this.leadBus.gain.setValueAtTime(0.85, this.ctx.currentTime);
+      if (canPan) {
+        this.leadPanner = this.ctx.createStereoPanner();
+        this.leadPanner.pan.setValueAtTime(0.0, this.ctx.currentTime); // Center
+        this.leadBus.connect(this.leadPanner);
+        this.leadPanner.connect(this.busInput);
+      } else {
+        this.leadBus.connect(this.busInput);
+      }
+
+      this.pianoBus = this.ctx.createGain();
+      this.pianoBus.gain.setValueAtTime(0.75, this.ctx.currentTime);
+      if (canPan) {
+        this.pianoPanner = this.ctx.createStereoPanner();
+        this.pianoPanner.pan.setValueAtTime(-0.25, this.ctx.currentTime); // Left-Center
+        this.pianoBus.connect(this.pianoPanner);
+        this.pianoPanner.connect(this.busInput);
+      } else {
+        this.pianoBus.connect(this.busInput);
+      }
+
+      this.bassBus = this.ctx.createGain();
+      this.bassBus.gain.setValueAtTime(0.85, this.ctx.currentTime);
+      if (canPan) {
+        this.bassPanner = this.ctx.createStereoPanner();
+        this.bassPanner.pan.setValueAtTime(0.18, this.ctx.currentTime); // Right-Center
+        this.bassBus.connect(this.bassPanner);
+        this.bassPanner.connect(this.busInput);
+      } else {
+        this.bassBus.connect(this.busInput);
+      }
+
+      this.specialtyBus = this.ctx.createGain();
+      this.specialtyBus.gain.setValueAtTime(0.78, this.ctx.currentTime);
+      if (canPan) {
+        this.specialtyPanner = this.ctx.createStereoPanner();
+        this.specialtyPanner.pan.setValueAtTime(0.35, this.ctx.currentTime); // Wide Right
+        this.specialtyBus.connect(this.specialtyPanner);
+        this.specialtyPanner.connect(this.busInput);
+      } else {
+        this.specialtyBus.connect(this.busInput);
+      }
+
+      // Master Studio Compressor (Soft analog glue)
+      this.compressorNode = this.ctx.createDynamicsCompressor();
+      this.compressorNode.threshold.setValueAtTime(-16, this.ctx.currentTime);
+      this.compressorNode.knee.setValueAtTime(22, this.ctx.currentTime);
+      this.compressorNode.ratio.setValueAtTime(2.8, this.ctx.currentTime);
+      this.compressorNode.attack.setValueAtTime(0.008, this.ctx.currentTime);
+      this.compressorNode.release.setValueAtTime(0.22, this.ctx.currentTime);
+
+      // Warm analog console low-pass roll-off (eliminates harsh digital grit)
       this.warmthFilter = this.ctx.createBiquadFilter();
       this.warmthFilter.type = 'lowpass';
-      this.warmthFilter.frequency.setValueAtTime(7500, this.ctx.currentTime);
+      this.warmthFilter.frequency.setValueAtTime(8200, this.ctx.currentTime);
       this.warmthFilter.Q.setValueAtTime(0.7, this.ctx.currentTime);
 
-      // Convolver reverb
+      // Convolver Reverb with warm concert hall impulse
       try {
         this.reverbNode = this.ctx.createConvolver();
-        this.reverbNode.buffer = this.createImpulseResponse(this.ctx, 1.8, 2.4);
+        this.reverbNode.buffer = this.createImpulseResponse(this.ctx, 2.0, 2.2);
 
         this.wetGain = this.ctx.createGain();
-        this.wetGain.gain.setValueAtTime(0.26, this.ctx.currentTime); // 26% realistic room resonance
+        this.wetGain.gain.setValueAtTime(0.28, this.ctx.currentTime); // 28% warm concert hall air
 
         this.dryGain = this.ctx.createGain();
-        this.dryGain.gain.setValueAtTime(0.85, this.ctx.currentTime);
+        this.dryGain.gain.setValueAtTime(0.82, this.ctx.currentTime);
 
         // Dry path
         this.busInput.connect(this.dryGain);
@@ -426,16 +621,14 @@ export class MelodicSynthesizer {
         this.reverbNode.connect(this.wetGain);
         this.wetGain.connect(this.compressorNode);
 
-        // Output chain: compressor -> warmthFilter -> rootGain -> destination
+        // Compressor -> Warmth Filter -> Root Volume -> Speakers
         this.compressorNode.connect(this.warmthFilter);
         this.warmthFilter.connect(this.rootGain);
       } catch {
-        // Fallback if convolver fails on old browser
         this.busInput.connect(this.rootGain);
       }
     }
-    
-    // Resume context if paused by browser autoplay security guard rails
+
     if (this.ctx && this.ctx.state === 'suspended') {
       this.ctx.resume();
     }
@@ -459,30 +652,31 @@ export class MelodicSynthesizer {
   public playMelody(occasionId: string, instrument: SynthInstrument = 'celeste') {
     this.initContext();
     this.stop(); // Clear any existing scheduler loop
-    
+
     this.currentOccasion = occasionId;
     this.noteCounter = 0;
+    this.chordIndex = 0;
 
     const composition = MELODIES[occasionId] || MELODIES.birthday;
     this.bpm = composition.bpm;
     this.notes = composition.notes;
     this.activeInstrument = instrument;
-    
+
     this.currentNoteIndex = 0;
     this.isSynthesizing = true;
-    
+
     if (this.ctx) {
-      this.nextNoteTime = this.ctx.currentTime + 0.1;
+      this.nextNoteTime = this.ctx.currentTime + 0.08;
       this.schedulerLoop();
     }
   }
 
-  // Stable Web Audio scheduler loop avoiding drifting using lookahead
+  // Lookahead Web Audio scheduler avoiding timing jitter
   private schedulerLoop() {
     if (!this.isSynthesizing || !this.ctx) return;
 
-    const scheduleAheadTime = 0.15; // Schedule 150ms ahead
-    const lookaheadInterval = 40; // Poll every 40ms
+    const scheduleAheadTime = 0.16; // Schedule 160ms ahead
+    const lookaheadInterval = 35; // Check every 35ms
 
     while (this.nextNoteTime < this.ctx.currentTime + scheduleAheadTime) {
       this.scheduleNextNote(this.nextNoteTime);
@@ -494,20 +688,18 @@ export class MelodicSynthesizer {
 
   private advanceNote() {
     if (this.notes.length === 0) return;
-    
+
     const currentNote = this.notes[this.currentNoteIndex];
-    const beatDuration = 60.0 / this.bpm; // duration of 1 beat in seconds
+    const beatDuration = 60.0 / this.bpm;
     const durationSeconds = currentNote.duration * beatDuration;
-    
+
     this.nextNoteTime += durationSeconds;
-    
-    // Infinite loopable compositions
     this.currentNoteIndex = (this.currentNoteIndex + 1) % this.notes.length;
   }
 
   private scheduleNextNote(time: number) {
     if (!this.ctx || !this.rootGain || this.notes.length === 0) return;
-    
+
     const currentNote = this.notes[this.currentNoteIndex];
     if (currentNote.note === 'REST' || currentNote.note === 'R') {
       return;
@@ -519,9 +711,7 @@ export class MelodicSynthesizer {
     const beatDuration = 60.0 / this.bpm;
     const durationSeconds = currentNote.duration * beatDuration;
 
-    // Trigger visual note effects if callback is attached
     if (this.onNoteTriggerCallback) {
-      // Call relative callback in next JS tick
       setTimeout(() => {
         if (this.isSynthesizing) {
           this.onNoteTriggerCallback?.(currentNote.note, durationSeconds * 1000);
@@ -530,150 +720,250 @@ export class MelodicSynthesizer {
     }
 
     this.noteCounter++;
-    const isDownbeat = (this.noteCounter % 3 === 1) || (currentNote.duration >= 2.0);
+    const isDownbeat = (this.noteCounter % 3 === 1) || (currentNote.duration >= 1.5);
 
-    // 1. Primary Lead Voice (Celeste / Metal Bell / Ambient Flute)
-    this.triggerOscillator(freq, time, durationSeconds);
+    // 1. Primary Lead Voice (Celeste, Concert Flute, Bowed Violin, Bell, etc.)
+    this.triggerLeadInstrument(freq, time, durationSeconds);
 
     // 2. Multi-Instrument Acoustic Ensemble Layers
     if (this.ensembleMode) {
-      // 2a. Grand Piano Harmony Chords
-      this.triggerPianoAccompaniment(freq, time, durationSeconds, isDownbeat);
+      const composition = MELODIES[this.currentOccasion] || MELODIES.birthday;
+      const chords = composition.chords;
+      const bassNotes = composition.bassNotes;
 
-      // 2b. Bowed Chamber Cello & Double-Bass Low End
-      this.triggerCelloBass(freq, time, durationSeconds, isDownbeat);
+      // Advance chord index rhythmically on downbeats
+      if (isDownbeat && chords && chords.length > 0) {
+        this.chordIndex = (this.chordIndex + 1) % chords.length;
+      }
 
-      // 2c. Occasion-Specific Specialty Acoustic Instrument (Sitar, Tanpura, Glockenspiel, Harp, Pipe Organ, Nylon Guitar)
-      this.triggerSpecialtyInstrument(freq, time, durationSeconds, this.currentOccasion, isDownbeat);
+      // 2a. Grand Piano Polyphonic Chords & Arpeggio Roll
+      this.triggerPianoEnsemble(freq, time, durationSeconds, chords, isDownbeat);
+
+      // 2b. Bowed Chamber Cello & Deep Contrabass Counterpoint
+      this.triggerCelloBassEnsemble(freq, time, durationSeconds, bassNotes, isDownbeat);
+
+      // 2c. Specialty Acoustic Instrument (Concert Harp, Sitar, Glockenspiel, Spanish Guitar, Pipe Organ)
+      this.triggerSpecialtyEnsemble(freq, time, durationSeconds, this.currentOccasion, isDownbeat);
     }
   }
 
-  private triggerOscillator(freq: number, startTime: number, duration: number) {
-    if (!this.ctx || !this.rootGain) return;
-    const targetBus = this.busInput || this.rootGain;
+  // ====================================================================
+  // 1. LEAD INSTRUMENTS (Physical Acoustic Synthesis & Expressive Nuance)
+  // ====================================================================
+  private triggerLeadInstrument(freq: number, startTime: number, duration: number) {
+    if (!this.ctx) return;
+    const target = this.leadBus || this.busInput || this.rootGain!;
 
     switch (this.activeInstrument) {
       case 'celeste': {
-        // Authentic Acoustic Music Box / Metal Tine
-        // 1. Warm Fundamental (Sine)
+        // Physical Metal Tine / Music Box
+        // Inharmonic partials: f * 1.0, f * 2.756, f * 5.404, f * 8.93 (strike click)
+        const partials = [
+          { mult: 1.0, gain: 0.70, decay: duration * 2.2, type: 'sine' as OscillatorType },
+          { mult: 2.756, gain: 0.26, decay: duration * 1.2, type: 'sine' as OscillatorType },
+          { mult: 5.404, gain: 0.12, decay: duration * 0.6, type: 'sine' as OscillatorType },
+          { mult: 8.93, gain: 0.18, decay: 0.035, type: 'triangle' as OscillatorType } // Strike transient
+        ];
+
+        partials.forEach((p) => {
+          const osc = this.ctx!.createOscillator();
+          const gain = this.ctx!.createGain();
+          osc.type = p.type;
+          osc.frequency.setValueAtTime(freq * p.mult, startTime);
+
+          gain.gain.setValueAtTime(0, startTime);
+          gain.gain.linearRampToValueAtTime(p.gain, startTime + 0.003); // Instant physical hammer
+          gain.gain.exponentialRampToValueAtTime(0.0005, startTime + p.decay);
+
+          osc.connect(gain);
+          gain.connect(target);
+          osc.start(startTime);
+          osc.stop(startTime + p.decay + 0.05);
+        });
+        break;
+      }
+
+      case 'flute': {
+        // Wooden Concert Flute: Air column fundamental, soft octave overtone & delayed singing vibrato
         const osc1 = this.ctx.createOscillator();
-        const gain1 = this.ctx.createGain();
+        const osc2 = this.ctx.createOscillator();
+        const fluteGain = this.ctx.createGain();
+        const bodyFilter = this.ctx.createBiquadFilter();
+
         osc1.type = 'sine';
         osc1.frequency.setValueAtTime(freq, startTime);
 
-        gain1.gain.setValueAtTime(0, startTime);
-        gain1.gain.linearRampToValueAtTime(0.75, startTime + 0.003); // Instant mechanical strike
-        gain1.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 1.8);
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(freq * 2, startTime); // Gentle octave air harmonic
 
-        osc1.connect(gain1);
-        gain1.connect(targetBus);
+        // Expressive Delayed Vibrato (5.3 Hz)
+        const vibratoLfo = this.ctx.createOscillator();
+        const vibratoGain = this.ctx.createGain();
+        vibratoLfo.frequency.setValueAtTime(5.3, startTime);
+        vibratoGain.gain.setValueAtTime(0, startTime);
+        vibratoGain.gain.linearRampToValueAtTime(0, startTime + 0.10); // Stillness at note start
+        vibratoGain.gain.linearRampToValueAtTime(freq * 0.018, startTime + Math.min(duration, 0.45)); // Swelling vibrato
+        vibratoLfo.connect(vibratoGain);
+        vibratoGain.connect(osc1.frequency);
+        vibratoLfo.start(startTime);
+        vibratoLfo.stop(startTime + duration * 1.5);
+
+        // Body Formant Bandpass
+        bodyFilter.type = 'bandpass';
+        bodyFilter.frequency.setValueAtTime(Math.min(3200, Math.max(650, freq * 1.5)), startTime);
+        bodyFilter.Q.setValueAtTime(1.6, startTime);
+
+        // Breath attack envelope (55ms ramp)
+        fluteGain.gain.setValueAtTime(0, startTime);
+        fluteGain.gain.linearRampToValueAtTime(0.48, startTime + 0.055);
+        fluteGain.gain.setValueAtTime(0.42, startTime + duration * 0.75);
+        fluteGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 1.3);
+
+        const subGain = this.ctx.createGain();
+        subGain.gain.setValueAtTime(0.12, startTime);
+
+        osc1.connect(fluteGain);
+        osc2.connect(subGain);
+        subGain.connect(fluteGain);
+        fluteGain.connect(bodyFilter);
+        bodyFilter.connect(target);
+
         osc1.start(startTime);
-        osc1.stop(startTime + duration * 2.0);
-
-        // 2. Warm Second Harmonic (Octave)
-        const osc2 = this.ctx.createOscillator();
-        const gain2 = this.ctx.createGain();
-        osc2.type = 'sine';
-        osc2.frequency.setValueAtTime(freq * 2, startTime);
-
-        gain2.gain.setValueAtTime(0, startTime);
-        gain2.gain.linearRampToValueAtTime(0.22, startTime + 0.003);
-        gain2.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 0.9);
-
-        osc2.connect(gain2);
-        gain2.connect(targetBus);
         osc2.start(startTime);
-        osc2.stop(startTime + duration * 1.0);
+        osc1.stop(startTime + duration * 1.4);
+        osc2.stop(startTime + duration * 1.4);
+        break;
+      }
 
-        // 3. Metallic Tine Pluck Transient (Inharmonic physical chime strike)
-        const tineOsc = this.ctx.createOscillator();
-        const tineGain = this.ctx.createGain();
-        tineOsc.type = 'triangle';
-        tineOsc.frequency.setValueAtTime(freq * 4.18, startTime);
+      case 'violin': {
+        // Concert Solo Violin: Rosin bow friction attack, dual wood/spruce formants, expressive delayed vibrato
+        const sawOsc = this.ctx.createOscillator();
+        const subOsc = this.ctx.createOscillator();
+        const violinGain = this.ctx.createGain();
+        const woodCavity = this.ctx.createBiquadFilter();
+        const spruceBridge = this.ctx.createBiquadFilter();
+        const highRollOff = this.ctx.createBiquadFilter();
 
-        tineGain.gain.setValueAtTime(0, startTime);
-        tineGain.gain.linearRampToValueAtTime(0.18, startTime + 0.002);
-        tineGain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.045); // Dies in 45ms
+        sawOsc.type = 'sawtooth';
+        sawOsc.frequency.setValueAtTime(freq, startTime);
 
-        tineOsc.connect(tineGain);
-        tineGain.connect(targetBus);
-        tineOsc.start(startTime);
-        tineOsc.stop(startTime + 0.05);
+        subOsc.type = 'triangle';
+        subOsc.frequency.setValueAtTime(freq, startTime);
+
+        // Expressive human vibrato (5.6 Hz) ramping smoothly
+        const vibratoLfo = this.ctx.createOscillator();
+        const vibratoGain = this.ctx.createGain();
+        vibratoLfo.frequency.setValueAtTime(5.6, startTime);
+        vibratoGain.gain.setValueAtTime(0, startTime);
+        vibratoGain.gain.linearRampToValueAtTime(0, startTime + 0.08);
+        vibratoGain.gain.linearRampToValueAtTime(freq * 0.02, startTime + Math.min(duration, 0.42)); // 2% pitch nuance
+        vibratoLfo.connect(vibratoGain);
+        vibratoGain.connect(sawOsc.frequency);
+        vibratoLfo.start(startTime);
+        vibratoLfo.stop(startTime + duration * 1.6);
+
+        // Formant 1: Wood body air resonance (480 Hz)
+        woodCavity.type = 'peaking';
+        woodCavity.frequency.setValueAtTime(480, startTime);
+        woodCavity.gain.setValueAtTime(4.5, startTime);
+        woodCavity.Q.setValueAtTime(2.4, startTime);
+
+        // Formant 2: Spruce bridge presence peak (2200 Hz)
+        spruceBridge.type = 'peaking';
+        spruceBridge.frequency.setValueAtTime(2200, startTime);
+        spruceBridge.gain.setValueAtTime(6.0, startTime);
+        spruceBridge.Q.setValueAtTime(2.0, startTime);
+
+        // High frequency smooth roll-off (warm strings)
+        highRollOff.type = 'lowpass';
+        highRollOff.frequency.setValueAtTime(4200, startTime);
+
+        // Horsehair bow draw envelope
+        violinGain.gain.setValueAtTime(0, startTime);
+        violinGain.gain.linearRampToValueAtTime(0.44, startTime + 0.07);
+        violinGain.gain.setValueAtTime(0.38, startTime + duration * 0.75);
+        violinGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 1.5);
+
+        sawOsc.connect(woodCavity);
+        subOsc.connect(woodCavity);
+        woodCavity.connect(spruceBridge);
+        spruceBridge.connect(highRollOff);
+        highRollOff.connect(violinGain);
+        violinGain.connect(target);
+
+        sawOsc.start(startTime);
+        subOsc.start(startTime);
+        sawOsc.stop(startTime + duration * 1.6);
+        subOsc.stop(startTime + duration * 1.6);
         break;
       }
 
       case 'chime': {
-        // Acoustic Symphonic Bell / Tubular Campanella
-        // 1. Dual detuned oscillators for lush acoustic chorus
+        // Symphonic Campanella / Cathedral Chimes: Dual detuned bells + minor-third bell ring
         const oscA = this.ctx.createOscillator();
         const oscB = this.ctx.createOscillator();
+        const oscRing = this.ctx.createOscillator();
         const chimeGain = this.ctx.createGain();
 
         oscA.type = 'sine';
         oscB.type = 'triangle';
         oscA.frequency.setValueAtTime(freq, startTime);
-        oscB.frequency.setValueAtTime(freq * 1.0025, startTime); // Subtle 4-cent physical acoustic chorusing
+        oscB.frequency.setValueAtTime(freq * 1.0028, startTime); // 4.5-cent physical acoustic chorusing
+
+        oscRing.type = 'sine';
+        oscRing.frequency.setValueAtTime(freq * 2.76, startTime); // Quint bell mode
+
+        const ringGain = this.ctx.createGain();
+        ringGain.gain.setValueAtTime(0.18, startTime);
 
         chimeGain.gain.setValueAtTime(0, startTime);
-        chimeGain.gain.linearRampToValueAtTime(0.68, startTime + 0.006);
-        chimeGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 2.4);
+        chimeGain.gain.linearRampToValueAtTime(0.66, startTime + 0.005);
+        chimeGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 2.5);
 
         oscA.connect(chimeGain);
         oscB.connect(chimeGain);
-        chimeGain.connect(targetBus);
+        oscRing.connect(ringGain);
+        ringGain.connect(chimeGain);
+        chimeGain.connect(target);
 
         oscA.start(startTime);
         oscB.start(startTime);
-        oscA.stop(startTime + duration * 2.5);
-        oscB.stop(startTime + duration * 2.5);
-
-        // 2. Chime Harmonic Overtone (Minor Third / Quint bell signature)
-        const overtoneOsc = this.ctx.createOscillator();
-        const overtoneGain = this.ctx.createGain();
-        overtoneOsc.type = 'sine';
-        overtoneOsc.frequency.setValueAtTime(freq * 2.76, startTime);
-
-        overtoneGain.gain.setValueAtTime(0, startTime);
-        overtoneGain.gain.linearRampToValueAtTime(0.16, startTime + 0.008);
-        overtoneGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 1.2);
-
-        overtoneOsc.connect(overtoneGain);
-        overtoneGain.connect(targetBus);
-        overtoneOsc.start(startTime);
-        overtoneOsc.stop(startTime + duration * 1.3);
+        oscRing.start(startTime);
+        oscA.stop(startTime + duration * 2.6);
+        oscB.stop(startTime + duration * 2.6);
+        oscRing.stop(startTime + duration * 1.6);
         break;
       }
 
       case 'ambient': {
-        // Acoustic Chamber String & Warm Flute Pad
+        // Warm Chamber Strings & Woodwind Pad
         const osc = this.ctx.createOscillator();
         const oscGain = this.ctx.createGain();
         const padFilter = this.ctx.createBiquadFilter();
 
-        osc.type = 'triangle';
+        osc.type = 'sawtooth';
         osc.frequency.setValueAtTime(freq, startTime);
 
-        // Dynamic warm acoustic filter sweep
         padFilter.type = 'lowpass';
-        padFilter.frequency.setValueAtTime(800, startTime);
-        padFilter.frequency.linearRampToValueAtTime(2400, startTime + 0.12);
-        padFilter.frequency.exponentialRampToValueAtTime(1400, startTime + duration);
+        padFilter.frequency.setValueAtTime(650, startTime);
+        padFilter.frequency.linearRampToValueAtTime(2200, startTime + 0.15);
+        padFilter.frequency.exponentialRampToValueAtTime(1100, startTime + duration);
 
         oscGain.gain.setValueAtTime(0, startTime);
-        oscGain.gain.linearRampToValueAtTime(0.42, startTime + 0.08); // Gentle acoustic breath
-        oscGain.gain.exponentialRampToValueAtTime(0.01, startTime + duration * 1.1);
+        oscGain.gain.linearRampToValueAtTime(0.38, startTime + 0.1);
+        oscGain.gain.exponentialRampToValueAtTime(0.005, startTime + duration * 1.2);
 
         osc.connect(padFilter);
         padFilter.connect(oscGain);
-        oscGain.connect(targetBus);
+        oscGain.connect(target);
 
         osc.start(startTime);
-        osc.stop(startTime + duration * 1.4);
+        osc.stop(startTime + duration * 1.3);
         break;
       }
 
       case 'arcade': {
-        // Refined Chiptune (Square with anti-aliasing lowpass filter)
+        // Warm Nostalgic Chiptune with Tape Lowpass Filter
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
         const filter = this.ctx.createBiquadFilter();
@@ -682,351 +972,289 @@ export class MelodicSynthesizer {
         osc.frequency.setValueAtTime(freq, startTime);
 
         filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(4500, startTime); // Warm vintage roll-off
+        filter.frequency.setValueAtTime(4200, startTime);
 
         gain.gain.setValueAtTime(0, startTime);
-        gain.gain.linearRampToValueAtTime(0.28, startTime + 0.005);
-        gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 0.7);
+        gain.gain.linearRampToValueAtTime(0.28, startTime + 0.004);
+        gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 0.85);
 
         osc.connect(filter);
         filter.connect(gain);
-        gain.connect(targetBus);
+        gain.connect(target);
 
         osc.start(startTime);
-        osc.stop(startTime + duration * 0.8);
-        break;
-      }
-
-      case 'flute': {
-        // Acoustic Concert Flute (Air column resonance, gentle breath harmonic & delayed lyrical vibrato)
-        const primaryOsc = this.ctx.createOscillator();
-        const overtoneOsc = this.ctx.createOscillator();
-        const fluteGain = this.ctx.createGain();
-        const overtoneGain = this.ctx.createGain();
-        const bodyFilter = this.ctx.createBiquadFilter();
-
-        // 1. Pure wooden tube fundamental
-        primaryOsc.type = 'sine';
-        primaryOsc.frequency.setValueAtTime(freq, startTime);
-
-        // 2. Second harmonic (gentle octave octave air embouchure)
-        overtoneOsc.type = 'triangle';
-        overtoneOsc.frequency.setValueAtTime(freq * 2, startTime);
-
-        // 3. Natural human flute vibrato LFO (5.2 Hz) ramping in after attack
-        const vibratoLfo = this.ctx.createOscillator();
-        const vibratoGain = this.ctx.createGain();
-        vibratoLfo.type = 'sine';
-        vibratoLfo.frequency.setValueAtTime(5.2, startTime);
-        vibratoGain.gain.setValueAtTime(0, startTime);
-        vibratoGain.gain.linearRampToValueAtTime(0, startTime + 0.12); // Subtle initial stillness
-        vibratoGain.gain.linearRampToValueAtTime(freq * 0.016, startTime + Math.min(duration, 0.45)); // Warm 1.6% vibrato depth
-
-        vibratoLfo.connect(vibratoGain);
-        vibratoGain.connect(primaryOsc.frequency);
-        vibratoLfo.start(startTime);
-        vibratoLfo.stop(startTime + duration * 1.5);
-
-        // 4. Acoustic body formant filter
-        bodyFilter.type = 'bandpass';
-        bodyFilter.frequency.setValueAtTime(Math.min(3000, Math.max(600, freq * 1.5)), startTime);
-        bodyFilter.Q.setValueAtTime(1.8, startTime);
-
-        // 5. Breathy embouchure attack & singing decay
-        fluteGain.gain.setValueAtTime(0, startTime);
-        fluteGain.gain.linearRampToValueAtTime(0.48, startTime + 0.06); // Breath attack
-        fluteGain.gain.setValueAtTime(0.44, startTime + duration * 0.7);
-        fluteGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 1.3);
-
-        overtoneGain.gain.setValueAtTime(0, startTime);
-        overtoneGain.gain.linearRampToValueAtTime(0.12, startTime + 0.08);
-        overtoneGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 1.0);
-
-        primaryOsc.connect(fluteGain);
-        overtoneOsc.connect(overtoneGain);
-        overtoneGain.connect(fluteGain);
-
-        fluteGain.connect(bodyFilter);
-        bodyFilter.connect(targetBus);
-
-        primaryOsc.start(startTime);
-        overtoneOsc.start(startTime);
-        primaryOsc.stop(startTime + duration * 1.4);
-        overtoneOsc.stop(startTime + duration * 1.4);
-        break;
-      }
-
-      case 'violin': {
-        // Acoustic Concert Violin (Bowed string sawtooth + dual spruce body formant resonance + expressive vibrato)
-        const bowSawOsc = this.ctx.createOscillator();
-        const bowSubOsc = this.ctx.createOscillator();
-        const violinGain = this.ctx.createGain();
-        const spruceResonance = this.ctx.createBiquadFilter();
-        const highRollOff = this.ctx.createBiquadFilter();
-
-        bowSawOsc.type = 'sawtooth';
-        bowSawOsc.frequency.setValueAtTime(freq, startTime);
-
-        bowSubOsc.type = 'triangle';
-        bowSubOsc.frequency.setValueAtTime(freq, startTime);
-
-        // Expressive finger vibrato LFO (5.6 Hz) ramping smoothly
-        const vibratoLfo = this.ctx.createOscillator();
-        const vibratoGain = this.ctx.createGain();
-        vibratoLfo.type = 'sine';
-        vibratoLfo.frequency.setValueAtTime(5.6, startTime);
-        vibratoGain.gain.setValueAtTime(0, startTime);
-        vibratoGain.gain.linearRampToValueAtTime(0, startTime + 0.08);
-        vibratoGain.gain.linearRampToValueAtTime(freq * 0.019, startTime + Math.min(duration, 0.4)); // Warm sweet vibrato
-
-        vibratoLfo.connect(vibratoGain);
-        vibratoGain.connect(bowSawOsc.frequency);
-        vibratoLfo.start(startTime);
-        vibratoLfo.stop(startTime + duration * 1.6);
-
-        // Acoustic spruce body resonance peak (around 1900 Hz)
-        spruceResonance.type = 'peaking';
-        spruceResonance.frequency.setValueAtTime(1900, startTime);
-        spruceResonance.gain.setValueAtTime(7.0, startTime);
-        spruceResonance.Q.setValueAtTime(2.2, startTime);
-
-        // Warm high-frequency acoustic body roll-off
-        highRollOff.type = 'lowpass';
-        highRollOff.frequency.setValueAtTime(3600, startTime);
-
-        // Bow stroke envelope: tactile ramp up (simulating horsehair friction), sustain, and natural string ring-out
-        violinGain.gain.setValueAtTime(0, startTime);
-        violinGain.gain.linearRampToValueAtTime(0.42, startTime + 0.07); // Gentle bow stroke
-        violinGain.gain.setValueAtTime(0.38, startTime + duration * 0.75);
-        violinGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 1.5);
-
-        bowSawOsc.connect(spruceResonance);
-        bowSubOsc.connect(spruceResonance);
-        spruceResonance.connect(highRollOff);
-        highRollOff.connect(violinGain);
-        violinGain.connect(targetBus);
-
-        bowSawOsc.start(startTime);
-        bowSubOsc.start(startTime);
-        bowSawOsc.stop(startTime + duration * 1.6);
-        bowSubOsc.stop(startTime + duration * 1.6);
+        osc.stop(startTime + duration * 0.9);
         break;
       }
     }
   }
 
-  // Grand Piano Harmony Chords Voice
-  private triggerPianoAccompaniment(freq: number, startTime: number, duration: number, isDownbeat: boolean) {
-    if (!this.ctx || !this.rootGain) return;
-    const targetBus = this.busInput || this.rootGain;
+  // ====================================================================
+  // 2. GRAND PIANO ENSEMBLE (Polyphonic Chords, Unison Phasing & Hammer)
+  // ====================================================================
+  private triggerPianoEnsemble(
+    freq: number,
+    startTime: number,
+    duration: number,
+    chords?: string[][],
+    isDownbeat: boolean = false
+  ) {
+    if (!this.ctx) return;
+    const target = this.pianoBus || this.busInput || this.rootGain!;
 
-    // Grand Piano Hammer & Soundboard
-    // Root or lower fifth / octave chord tone
-    const pianoFreq = freq > 400 ? freq * 0.5 : freq * 0.75;
-    
-    // Fundamental string resonance
-    const stringOsc = this.ctx.createOscillator();
-    const stringGain = this.ctx.createGain();
-    const hammerFilter = this.ctx.createBiquadFilter();
+    // Resolve chord notes: Use defined song chords if available; otherwise resolve warm triad
+    let chordNotes: number[] = [];
+    if (chords && chords.length > 0) {
+      const activeChordStrings = chords[this.chordIndex % chords.length];
+      chordNotes = activeChordStrings.map(n => noteToFreq(n)).filter(f => f > 0);
+    }
 
-    stringOsc.type = 'triangle';
-    stringOsc.frequency.setValueAtTime(pianoFreq, startTime);
+    if (chordNotes.length === 0) {
+      // Harmonic fallback: Root + Major/Minor Third + Fifth
+      const root = freq > 400 ? freq * 0.5 : freq * 0.75;
+      chordNotes = [root, root * 1.2599, root * 1.4983];
+    }
 
-    hammerFilter.type = 'lowpass';
-    hammerFilter.frequency.setValueAtTime(isDownbeat ? 2200 : 1600, startTime);
-    hammerFilter.frequency.exponentialRampToValueAtTime(700, startTime + duration);
+    // Play chord with humanized 18ms finger roll
+    chordNotes.forEach((cFreq, idx) => {
+      const noteDelay = idx * 0.018; // 18ms human strum roll
+      const noteStart = startTime + noteDelay;
 
-    const velocity = isDownbeat ? 0.22 : 0.15;
-    stringGain.gain.setValueAtTime(0, startTime);
-    stringGain.gain.linearRampToValueAtTime(velocity, startTime + 0.004); // Struck wooden hammer
-    stringGain.gain.exponentialRampToValueAtTime(0.001, startTime + Math.max(0.3, duration * 1.5));
+      // 1. Dual unison detuned string oscillators (authentic acoustic unison phasing)
+      const oscA = this.ctx!.createOscillator();
+      const oscB = this.ctx!.createOscillator();
+      const pGain = this.ctx!.createGain();
+      const hammerFilter = this.ctx!.createBiquadFilter();
 
-    stringOsc.connect(hammerFilter);
-    hammerFilter.connect(stringGain);
-    stringGain.connect(targetBus);
+      oscA.type = 'triangle';
+      oscB.type = 'sine';
+      oscA.frequency.setValueAtTime(cFreq * 1.0012, noteStart);
+      oscB.frequency.setValueAtTime(cFreq * 0.9988, noteStart);
 
-    stringOsc.start(startTime);
-    stringOsc.stop(startTime + Math.max(0.4, duration * 1.6));
+      // 2. Felt hammer strike transient (opens bright and damps exponentially)
+      hammerFilter.type = 'lowpass';
+      hammerFilter.frequency.setValueAtTime(isDownbeat ? 2400 : 1800, noteStart);
+      hammerFilter.frequency.exponentialRampToValueAtTime(650, noteStart + duration * 0.9);
 
-    // Wooden soundboard body harmonic
-    const bodyOsc = this.ctx.createOscillator();
-    const bodyGain = this.ctx.createGain();
-    bodyOsc.type = 'sine';
-    bodyOsc.frequency.setValueAtTime(pianoFreq * 0.5, startTime);
+      const vel = (isDownbeat ? 0.16 : 0.11) / Math.max(1, chordNotes.length * 0.65);
+      pGain.gain.setValueAtTime(0, noteStart);
+      pGain.gain.linearRampToValueAtTime(vel, noteStart + 0.005); // Struck hammer
+      pGain.gain.exponentialRampToValueAtTime(0.0005, noteStart + Math.max(0.4, duration * 1.6));
 
-    bodyGain.gain.setValueAtTime(0, startTime);
-    bodyGain.gain.linearRampToValueAtTime(velocity * 0.45, startTime + 0.008);
-    bodyGain.gain.exponentialRampToValueAtTime(0.001, startTime + Math.max(0.25, duration * 1.1));
+      oscA.connect(hammerFilter);
+      oscB.connect(hammerFilter);
+      hammerFilter.connect(pGain);
+      pGain.connect(target);
 
-    bodyOsc.connect(bodyGain);
-    bodyGain.connect(targetBus);
-
-    bodyOsc.start(startTime);
-    bodyOsc.stop(startTime + Math.max(0.3, duration * 1.2));
+      oscA.start(noteStart);
+      oscB.start(noteStart);
+      oscA.stop(noteStart + Math.max(0.45, duration * 1.7));
+      oscB.stop(noteStart + Math.max(0.45, duration * 1.7));
+    });
   }
 
-  // Bowed Chamber Cello & Double-Bass Low End Voice
-  private triggerCelloBass(freq: number, startTime: number, duration: number, isDownbeat: boolean) {
-    if (!this.ctx || !this.rootGain) return;
-    if (!isDownbeat && duration < 1.0) return; // Cello emphasizes rhythmic downbeats & held notes
-    const targetBus = this.busInput || this.rootGain;
+  // ====================================================================
+  // 3. BOWED CHAMBER CELLO & CONTRABASS (Warm Wooden Low-End Foundation)
+  // ====================================================================
+  private triggerCelloBassEnsemble(
+    freq: number,
+    startTime: number,
+    duration: number,
+    bassNotes?: string[],
+    isDownbeat: boolean = false
+  ) {
+    if (!this.ctx) return;
+    if (!isDownbeat && duration < 0.9) return; // Bass anchors measures and held notes
+    const target = this.bassBus || this.busInput || this.rootGain!;
 
-    // Drop into warm cello / double-bass register (C2 - A3, 65Hz - 220Hz)
-    let celloFreq = freq;
-    while (celloFreq > 220) {
-      celloFreq *= 0.5;
+    // Resolve bass frequency
+    let bassFreq = 0;
+    if (bassNotes && bassNotes.length > 0) {
+      const bStr = bassNotes[this.chordIndex % bassNotes.length];
+      bassFreq = noteToFreq(bStr);
+    }
+    if (bassFreq <= 0) {
+      bassFreq = freq;
+      while (bassFreq > 140) {
+        bassFreq *= 0.5;
+      }
     }
 
     const celloOsc = this.ctx.createOscillator();
+    const celloSub = this.ctx.createOscillator();
     const celloGain = this.ctx.createGain();
     const bodyFilter = this.ctx.createBiquadFilter();
 
-    // Natural 4.6Hz bow vibrato LFO
+    // Natural 4.8 Hz cello bow vibrato
     const vibratoLfo = this.ctx.createOscillator();
     const vibratoGain = this.ctx.createGain();
-    vibratoLfo.frequency.setValueAtTime(4.6, startTime);
-    vibratoGain.gain.setValueAtTime(celloFreq * 0.015, startTime); // Subtle 1.5% pitch nuance
+    vibratoLfo.frequency.setValueAtTime(4.8, startTime);
+    vibratoGain.gain.setValueAtTime(bassFreq * 0.014, startTime);
     vibratoLfo.connect(vibratoGain);
     vibratoGain.connect(celloOsc.frequency);
 
     celloOsc.type = 'sawtooth';
-    celloOsc.frequency.setValueAtTime(celloFreq, startTime);
+    celloSub.type = 'triangle';
+    celloOsc.frequency.setValueAtTime(bassFreq, startTime);
+    celloSub.frequency.setValueAtTime(bassFreq * 0.5, startTime); // Deep contrabass sub
 
-    // Warm wooden chamber cello body resonance filter
+    // Cello wood body cavity filter (480 Hz)
     bodyFilter.type = 'lowpass';
-    bodyFilter.frequency.setValueAtTime(520, startTime);
+    bodyFilter.frequency.setValueAtTime(480, startTime);
     bodyFilter.Q.setValueAtTime(1.8, startTime);
 
-    const celloVol = isDownbeat ? 0.20 : 0.13;
+    const bVol = isDownbeat ? 0.22 : 0.14;
     celloGain.gain.setValueAtTime(0, startTime);
-    celloGain.gain.linearRampToValueAtTime(celloVol, startTime + 0.06); // Bow stroke draw
-    celloGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 1.3);
+    celloGain.gain.linearRampToValueAtTime(bVol, startTime + 0.065); // Tactile bow stroke draw
+    celloGain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration * 1.4);
+
+    const subGain = this.ctx.createGain();
+    subGain.gain.setValueAtTime(0.4, startTime);
 
     celloOsc.connect(bodyFilter);
+    celloSub.connect(subGain);
+    subGain.connect(bodyFilter);
     bodyFilter.connect(celloGain);
-    celloGain.connect(targetBus);
+    celloGain.connect(target);
 
     vibratoLfo.start(startTime);
     celloOsc.start(startTime);
-    vibratoLfo.stop(startTime + duration * 1.4);
-    celloOsc.stop(startTime + duration * 1.4);
+    celloSub.start(startTime);
+    vibratoLfo.stop(startTime + duration * 1.5);
+    celloOsc.stop(startTime + duration * 1.5);
+    celloSub.stop(startTime + duration * 1.5);
   }
 
-  // Occasion-Specific Specialty Acoustic Instrument Layer
-  private triggerSpecialtyInstrument(freq: number, startTime: number, duration: number, occasion: string, isDownbeat: boolean) {
-    if (!this.ctx || !this.rootGain) return;
-    const targetBus = this.busInput || this.rootGain;
-
+  // ====================================================================
+  // 4. SPECIALTY ACOUSTIC LAYER (Harp, Sitar, Glockenspiel, Guitar, Organ)
+  // ====================================================================
+  private triggerSpecialtyEnsemble(
+    freq: number,
+    startTime: number,
+    duration: number,
+    occasion: string,
+    isDownbeat: boolean
+  ) {
+    if (!this.ctx) return;
+    const target = this.specialtyBus || this.busInput || this.rootGain!;
     const occ = (occasion || '').toLowerCase();
 
     if (occ.includes('diwali') || occ.includes('deepawali')) {
-      // 1. Classical Acoustic Sitar (Meend pitch bend + Jawari bridge buzz)
+      // Indian Classical Sitar & Tanpura Drone
+      // 1. Plucked Sitar with Meend Pitch-Bend and Jawari Buzz
       const sitarOsc = this.ctx.createOscillator();
       const sitarGain = this.ctx.createGain();
-      const sitarFilter = this.ctx.createBiquadFilter();
+      const jawariFilter = this.ctx.createBiquadFilter();
 
       sitarOsc.type = 'triangle';
-      // Meend ornament: subtle upward pitch bend on pluck
-      sitarOsc.frequency.setValueAtTime(freq * 0.985, startTime);
-      sitarOsc.frequency.exponentialRampToValueAtTime(freq, startTime + 0.08);
+      // Meend ornament: start 35 cents flat and glide smoothly to pitch
+      sitarOsc.frequency.setValueAtTime(freq * 0.98, startTime);
+      sitarOsc.frequency.exponentialRampToValueAtTime(freq, startTime + 0.075);
 
-      // Jawari buzzing overtone filter
-      sitarFilter.type = 'bandpass';
-      sitarFilter.frequency.setValueAtTime(freq * 2.15, startTime);
-      sitarFilter.Q.setValueAtTime(3.2, startTime);
+      // Jawari buzzing overtone
+      jawariFilter.type = 'bandpass';
+      jawariFilter.frequency.setValueAtTime(freq * 2.14, startTime);
+      jawariFilter.Q.setValueAtTime(3.4, startTime);
 
       sitarGain.gain.setValueAtTime(0, startTime);
-      sitarGain.gain.linearRampToValueAtTime(0.20, startTime + 0.005);
-      sitarGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 1.2);
+      sitarGain.gain.linearRampToValueAtTime(0.24, startTime + 0.006);
+      sitarGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 1.3);
 
-      sitarOsc.connect(sitarFilter);
-      sitarFilter.connect(sitarGain);
-      sitarGain.connect(targetBus);
+      sitarOsc.connect(jawariFilter);
+      jawariFilter.connect(sitarGain);
+      sitarGain.connect(target);
 
       sitarOsc.start(startTime);
-      sitarOsc.stop(startTime + duration * 1.3);
+      sitarOsc.stop(startTime + duration * 1.4);
 
-      // 2. Tanpura Resonance Drone on Downbeat
+      // 2. Resonant Tanpura Drone (Sa-Pa, C2 & G2) on downbeat
       if (isDownbeat) {
-        const droneOsc = this.ctx.createOscillator();
-        const droneGain = this.ctx.createGain();
-        droneOsc.type = 'sine';
-        droneOsc.frequency.setValueAtTime(freq * 0.5, startTime);
-        droneGain.gain.setValueAtTime(0, startTime);
-        droneGain.gain.linearRampToValueAtTime(0.12, startTime + 0.1);
-        droneGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 2.0);
+        [freq * 0.5, freq * 0.75].forEach((dFreq, idx) => {
+          const droneOsc = this.ctx!.createOscillator();
+          const droneGain = this.ctx!.createGain();
+          droneOsc.type = 'sine';
+          droneOsc.frequency.setValueAtTime(dFreq, startTime + idx * 0.05);
 
-        droneOsc.connect(droneGain);
-        droneGain.connect(targetBus);
-        droneOsc.start(startTime);
-        droneOsc.stop(startTime + duration * 2.2);
+          droneGain.gain.setValueAtTime(0, startTime + idx * 0.05);
+          droneGain.gain.linearRampToValueAtTime(0.14, startTime + idx * 0.05 + 0.12);
+          droneGain.gain.exponentialRampToValueAtTime(0.0005, startTime + duration * 2.2);
+
+          droneOsc.connect(droneGain);
+          droneGain.connect(target);
+          droneOsc.start(startTime + idx * 0.05);
+          droneOsc.stop(startTime + duration * 2.3);
+        });
       }
-    } else if (occ.includes('christmas') || occ.includes('holiday')) {
-      // Orchestral Sleigh Bell Glockenspiel Sparkle
+    } else if (occ.includes('wedding') || occ.includes('anniversary') || occ.includes('ocean')) {
+      // Concert Harp Rolled Arpeggios
+      const harpFreqs = [freq * 0.5, freq, freq * 1.5];
+      harpFreqs.forEach((hFreq, idx) => {
+        const harpOsc = this.ctx!.createOscillator();
+        const harpGain = this.ctx!.createGain();
+        const harpFilter = this.ctx!.createBiquadFilter();
+
+        harpOsc.type = 'triangle';
+        harpOsc.frequency.setValueAtTime(hFreq, startTime + idx * 0.025);
+
+        harpFilter.type = 'lowpass';
+        harpFilter.frequency.setValueAtTime(3200, startTime + idx * 0.025);
+
+        harpGain.gain.setValueAtTime(0, startTime + idx * 0.025);
+        harpGain.gain.linearRampToValueAtTime(0.14, startTime + idx * 0.025 + 0.004);
+        harpGain.gain.exponentialRampToValueAtTime(0.0008, startTime + idx * 0.025 + duration * 1.5);
+
+        harpOsc.connect(harpFilter);
+        harpFilter.connect(harpGain);
+        harpGain.connect(target);
+
+        harpOsc.start(startTime + idx * 0.025);
+        harpOsc.stop(startTime + idx * 0.025 + duration * 1.6);
+      });
+    } else if (occ.includes('christmas') || occ.includes('goodluck') || occ.includes('festive')) {
+      // Silver Sleigh Glockenspiel Sparkle
       const glockOsc = this.ctx.createOscillator();
       const glockGain = this.ctx.createGain();
       glockOsc.type = 'sine';
-      glockOsc.frequency.setValueAtTime(freq * 2.0, startTime); // Crisp 2x octave bell overtone
+      glockOsc.frequency.setValueAtTime(freq * 2.0, startTime); // Crystal high octave chime
 
       glockGain.gain.setValueAtTime(0, startTime);
-      glockGain.gain.linearRampToValueAtTime(0.18, startTime + 0.003);
+      glockGain.gain.linearRampToValueAtTime(0.16, startTime + 0.002);
       glockGain.gain.exponentialRampToValueAtTime(0.0005, startTime + duration * 1.6);
 
       glockOsc.connect(glockGain);
-      glockGain.connect(targetBus);
+      glockGain.connect(target);
       glockOsc.start(startTime);
       glockOsc.stop(startTime + duration * 1.7);
-    } else if (occ.includes('wedding') || occ.includes('anniversary')) {
-      // Concert Harp Rolled Arpeggio Pluck
-      const harpOsc = this.ctx.createOscillator();
-      const harpGain = this.ctx.createGain();
-      const harpFilter = this.ctx.createBiquadFilter();
-
-      harpOsc.type = 'triangle';
-      harpOsc.frequency.setValueAtTime(freq * 1.5, startTime);
-
-      harpFilter.type = 'lowpass';
-      harpFilter.frequency.setValueAtTime(3200, startTime);
-
-      harpGain.gain.setValueAtTime(0, startTime);
-      harpGain.gain.linearRampToValueAtTime(0.19, startTime + 0.006);
-      harpGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 1.4);
-
-      harpOsc.connect(harpFilter);
-      harpFilter.connect(harpGain);
-      harpGain.connect(targetBus);
-      harpOsc.start(startTime);
-      harpOsc.stop(startTime + duration * 1.5);
     } else if (occ.includes('halloween')) {
       // Gothic Cathedral Pipe Organ Flue Voice
-      const organOsc1 = this.ctx.createOscillator();
-      const organOsc2 = this.ctx.createOscillator();
+      const organOsc = this.ctx.createOscillator();
+      const organSub = this.ctx.createOscillator();
       const organGain = this.ctx.createGain();
-
-      organOsc1.type = 'sawtooth';
-      organOsc2.type = 'triangle';
-      organOsc1.frequency.setValueAtTime(freq * 0.5, startTime); // Sub flue pipe
-      organOsc2.frequency.setValueAtTime(freq, startTime);
-
       const organFilter = this.ctx.createBiquadFilter();
+
+      organOsc.type = 'sawtooth';
+      organSub.type = 'square';
+      organOsc.frequency.setValueAtTime(freq * 0.5, startTime);
+      organSub.frequency.setValueAtTime(freq, startTime);
+
       organFilter.type = 'lowpass';
       organFilter.frequency.setValueAtTime(1400, startTime);
 
       organGain.gain.setValueAtTime(0, startTime);
       organGain.gain.linearRampToValueAtTime(0.16, startTime + 0.04);
-      organGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 1.1);
+      organGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 1.15);
 
-      organOsc1.connect(organFilter);
-      organOsc2.connect(organFilter);
+      organOsc.connect(organFilter);
+      organSub.connect(organFilter);
       organFilter.connect(organGain);
-      organGain.connect(targetBus);
+      organGain.connect(target);
 
-      organOsc1.start(startTime);
-      organOsc2.start(startTime);
-      organOsc1.stop(startTime + duration * 1.2);
-      organOsc2.stop(startTime + duration * 1.2);
-    } else if (occ.includes('thankyou') || occ.includes('getwell') || occ.includes('acoustic')) {
-      // Spanish Classical Nylon Guitar Body Resonance
+      organOsc.start(startTime);
+      organSub.start(startTime);
+      organOsc.stop(startTime + duration * 1.25);
+      organSub.stop(startTime + duration * 1.25);
+    } else if (occ.includes('thankyou') || occ.includes('acoustic') || occ.includes('getwell')) {
+      // Spanish Classical Nylon Guitar Soundhole Resonance
       const guitarOsc = this.ctx.createOscillator();
       const guitarGain = this.ctx.createGain();
       const guitarFilter = this.ctx.createBiquadFilter();
@@ -1035,21 +1263,21 @@ export class MelodicSynthesizer {
       guitarOsc.frequency.setValueAtTime(freq, startTime);
 
       guitarFilter.type = 'bandpass';
-      guitarFilter.frequency.setValueAtTime(850, startTime); // Wooden guitar soundhole formant
-      guitarFilter.Q.setValueAtTime(1.5, startTime);
+      guitarFilter.frequency.setValueAtTime(880, startTime); // Soundhole formant
+      guitarFilter.Q.setValueAtTime(1.8, startTime);
 
       guitarGain.gain.setValueAtTime(0, startTime);
       guitarGain.gain.linearRampToValueAtTime(0.18, startTime + 0.005);
-      guitarGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 1.2);
+      guitarGain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration * 1.2);
 
       guitarOsc.connect(guitarFilter);
       guitarFilter.connect(guitarGain);
-      guitarGain.connect(targetBus);
+      guitarGain.connect(target);
 
       guitarOsc.start(startTime);
       guitarOsc.stop(startTime + duration * 1.3);
     } else if (occ.includes('graduation') || occ.includes('congratulations')) {
-      // Orchestral Fanfare Brass Resonance
+      // Orchestral Brass Fanfare Swell
       const hornOsc = this.ctx.createOscillator();
       const hornGain = this.ctx.createGain();
       const hornFilter = this.ctx.createBiquadFilter();
@@ -1058,19 +1286,19 @@ export class MelodicSynthesizer {
       hornOsc.frequency.setValueAtTime(freq * 0.5, startTime);
 
       hornFilter.type = 'lowpass';
-      hornFilter.frequency.setValueAtTime(1800, startTime);
-      hornFilter.frequency.exponentialRampToValueAtTime(900, startTime + duration);
+      hornFilter.frequency.setValueAtTime(1900, startTime);
+      hornFilter.frequency.exponentialRampToValueAtTime(950, startTime + duration);
 
       hornGain.gain.setValueAtTime(0, startTime);
-      hornGain.gain.linearRampToValueAtTime(0.17, startTime + 0.03);
-      hornGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 1.0);
+      hornGain.gain.linearRampToValueAtTime(0.16, startTime + 0.035);
+      hornGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 1.05);
 
       hornOsc.connect(hornFilter);
       hornFilter.connect(hornGain);
-      hornGain.connect(targetBus);
+      hornGain.connect(target);
 
       hornOsc.start(startTime);
-      hornOsc.stop(startTime + duration * 1.1);
+      hornOsc.stop(startTime + duration * 1.15);
     }
   }
 
@@ -1090,11 +1318,9 @@ export class MelodicSynthesizer {
     return this.isSynthesizing;
   }
 
-  /**
-   * Spooky Procedural Sound Effects Engine (Pure Web Audio synthesis)
-   * Supports: bats (flapping wings), skeleton (bone rattle), ghost (eerie wail),
-   * pumpkin (mystic ember chime), thunder (sub-bass storm rumble), bell (gothic manor chimes).
-   */
+  // ====================================================================
+  // 5. PROCEDURAL SOUND EFFECTS (Bats, Skeleton, Ghost, Thunder, etc.)
+  // ====================================================================
   public playSpookySound(fx: 'bats' | 'skeleton' | 'ghost' | 'pumpkin' | 'thunder' | 'bell'): void {
     this.initContext();
     if (!this.ctx || !this.rootGain) return;
@@ -1109,7 +1335,6 @@ export class MelodicSynthesizer {
 
       switch (fx) {
         case 'bats': {
-          // Rapid fluttering bat wing whooshes
           const flapTimes = [0, 0.07, 0.14, 0.22, 0.30];
           flapTimes.forEach((delay, idx) => {
             const osc = ctx.createOscillator();
@@ -1139,16 +1364,15 @@ export class MelodicSynthesizer {
         }
 
         case 'skeleton': {
-          // Sharp bone clatter / marimba rattle
           const clatterFreqs = [1250, 1050, 1400, 890, 1150, 780];
-          clatterFreqs.forEach((freq, idx) => {
+          clatterFreqs.forEach((c嘍freq, idx) => {
             const delay = idx * 0.055;
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
 
             osc.type = 'triangle';
-            osc.frequency.setValueAtTime(freq, now + delay);
-            osc.frequency.exponentialRampToValueAtTime(freq * 0.8, now + delay + 0.04);
+            osc.frequency.setValueAtTime(c嘍freq, now + delay);
+            osc.frequency.exponentialRampToValueAtTime(c嘍freq * 0.8, now + delay + 0.04);
 
             gain.gain.setValueAtTime(0, now + delay);
             gain.gain.linearRampToValueAtTime(0.65, now + delay + 0.005);
@@ -1164,13 +1388,12 @@ export class MelodicSynthesizer {
         }
 
         case 'ghost': {
-          // Ethereal theremin gliding wail with eerie vibrato
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           const lfo = ctx.createOscillator();
           const lfoGain = ctx.createGain();
 
-          lfo.frequency.setValueAtTime(5.5, now); // 5.5 Hz spooky vibrato
+          lfo.frequency.setValueAtTime(5.5, now);
           lfoGain.gain.setValueAtTime(22, now);
           lfo.connect(osc.frequency);
 
@@ -1194,15 +1417,14 @@ export class MelodicSynthesizer {
         }
 
         case 'pumpkin': {
-          // Mystic ember chime / glowing chord
-          const chord = [293.66, 349.23, 415.30, 493.88, 587.33]; // D diminished 7th
-          chord.forEach((freq, idx) => {
+          const chord = [293.66, 349.23, 415.30, 493.88, 587.33];
+          chord.forEach((cFreq, idx) => {
             const delay = idx * 0.07;
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
 
             osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq, now + delay);
+            osc.frequency.setValueAtTime(cFreq, now + delay);
 
             gain.gain.setValueAtTime(0, now + delay);
             gain.gain.linearRampToValueAtTime(0.45, now + delay + 0.02);
@@ -1218,7 +1440,6 @@ export class MelodicSynthesizer {
         }
 
         case 'thunder': {
-          // Low-frequency storm rumble
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           const filter = ctx.createBiquadFilter();
@@ -1245,7 +1466,6 @@ export class MelodicSynthesizer {
         }
 
         case 'bell': {
-          // Gothic church manor bell
           const partials = [
             { f: 220, g: 0.7, d: 2.5 },
             { f: 330, g: 0.35, d: 2.0 },
@@ -1278,10 +1498,6 @@ export class MelodicSynthesizer {
     }
   }
 
-  /**
-   * High-energy celebratory brass party horns fanfare
-   * Features multi-oscillator brass envelope, punchy attack, and uplifting trumpet/horn progression
-   */
   public playCelebrationHorns() {
     this.initContext();
     if (!this.ctx || !this.rootGain) return;
@@ -1289,13 +1505,11 @@ export class MelodicSynthesizer {
     const now = ctx.currentTime;
 
     try {
-      // Fanfare sequence: G4 -> C5 -> E5 -> G5 sustained triumphant chord
       const fanfareNotes = [
         { note: 'G4', freq: 392.00, time: 0.0, dur: 0.14 },
         { note: 'C5', freq: 523.25, time: 0.14, dur: 0.14 },
         { note: 'E5', freq: 659.25, time: 0.28, dur: 0.16 },
         { note: 'G5', freq: 783.99, time: 0.44, dur: 0.95 },
-        // Accompanying harmony for the sustained chord
         { note: 'E5_harm', freq: 659.25, time: 0.44, dur: 0.95 },
         { note: 'C5_harm', freq: 523.25, time: 0.44, dur: 0.95 }
       ];
@@ -1304,32 +1518,26 @@ export class MelodicSynthesizer {
         const startTime = now + fn.time;
         const dur = fn.dur;
 
-        // Brass Oscillator 1: Sawtooth (Primary body)
         const osc1 = ctx.createOscillator();
         osc1.type = 'sawtooth';
         osc1.frequency.setValueAtTime(fn.freq, startTime);
 
-        // Brass Oscillator 2: Detuned for rich acoustic warmth
         const osc2 = ctx.createOscillator();
         osc2.type = 'sawtooth';
         osc2.frequency.setValueAtTime(fn.freq * 1.004, startTime);
 
-        // Resonant Brass Lowpass Filter
         const filter = ctx.createBiquadFilter();
         filter.type = 'lowpass';
         filter.Q.setValueAtTime(3.2, startTime);
-        // Brass "bite" envelope on filter
         filter.frequency.setValueAtTime(450, startTime);
         filter.frequency.exponentialRampToValueAtTime(2600, startTime + 0.035);
         filter.frequency.exponentialRampToValueAtTime(1400, startTime + dur);
 
-        // Amplitude Gain
         const gain = ctx.createGain();
         gain.gain.setValueAtTime(0, startTime);
         gain.gain.linearRampToValueAtTime(0.35, startTime + 0.025);
         gain.gain.exponentialRampToValueAtTime(0.001, startTime + dur);
 
-        // Subtle horn vibrato on longer notes
         if (dur > 0.4) {
           const lfo = ctx.createOscillator();
           const lfoGain = ctx.createGain();
@@ -1356,10 +1564,6 @@ export class MelodicSynthesizer {
     }
   }
 
-  /**
-   * Confetti Party Popper Sound
-   * Sharp pressurized pop transient + celebratory glitter sparkle
-   */
   public playConfettiPop() {
     this.initContext();
     if (!this.ctx || !this.rootGain) return;
@@ -1367,7 +1571,6 @@ export class MelodicSynthesizer {
     const now = ctx.currentTime;
 
     try {
-      // 1. Noise pop buffer (compressed air release)
       const bufferSize = ctx.sampleRate * 0.08;
       const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
       const output = noiseBuffer.getChannelData(0);
@@ -1393,7 +1596,6 @@ export class MelodicSynthesizer {
       popGain.connect(this.busInput || this.rootGain!);
       whiteNoise.start(now);
 
-      // 2. Rising celebratory party whistle / glissando
       const whistleOsc = ctx.createOscillator();
       const whistleGain = ctx.createGain();
       whistleOsc.type = 'triangle';
@@ -1409,13 +1611,12 @@ export class MelodicSynthesizer {
       whistleOsc.start(now);
       whistleOsc.stop(now + 0.2);
 
-      // 3. Sparkling shimmer bells cascade
-      const chimeFreqs = [1046.50, 1318.51, 1567.98, 2093.00]; // C6, E6, G6, C7
-      chimeFreqs.forEach((freq, idx) => {
+      const chimeFreqs = [1046.50, 1318.51, 1567.98, 2093.00];
+      chimeFreqs.forEach((f, idx) => {
         const chimeOsc = ctx.createOscillator();
         const chimeGain = ctx.createGain();
         chimeOsc.type = 'sine';
-        chimeOsc.frequency.setValueAtTime(freq, now + 0.05 + idx * 0.04);
+        chimeOsc.frequency.setValueAtTime(f, now + 0.05 + idx * 0.04);
 
         chimeGain.gain.setValueAtTime(0, now + 0.05 + idx * 0.04);
         chimeGain.gain.linearRampToValueAtTime(0.2, now + 0.05 + idx * 0.04 + 0.005);
@@ -1431,10 +1632,6 @@ export class MelodicSynthesizer {
     }
   }
 
-  /**
-   * Uplifting Cheer-Up Sunshine Chime
-   * Warm, radiant bell chime for uplifting friendship and encouragement
-   */
   public playCheerChime() {
     this.initContext();
     if (!this.ctx || !this.rootGain) return;
@@ -1442,14 +1639,14 @@ export class MelodicSynthesizer {
     const now = ctx.currentTime;
 
     try {
-      const sunshineChord = [523.25, 659.25, 783.99, 987.77, 1046.50]; // C Major 7th arpeggio
-      sunshineChord.forEach((freq, idx) => {
+      const sunshineChord = [523.25, 659.25, 783.99, 987.77, 1046.50];
+      sunshineChord.forEach((f, idx) => {
         const delay = idx * 0.08;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
 
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, now + delay);
+        osc.frequency.setValueAtTime(f, now + delay);
 
         gain.gain.setValueAtTime(0, now + delay);
         gain.gain.linearRampToValueAtTime(0.35, now + delay + 0.01);
@@ -1467,5 +1664,4 @@ export class MelodicSynthesizer {
   }
 }
 
-// Global single instances keep AudioContext lifecycle clean
 export const globalSynth = new MelodicSynthesizer();

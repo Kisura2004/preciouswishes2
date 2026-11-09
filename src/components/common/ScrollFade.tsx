@@ -4,41 +4,70 @@ interface ScrollFadeProps {
   children: React.ReactNode;
   className?: string;
   delayMs?: number;
+  once?: boolean;
   key?: React.Key;
 }
 
+/**
+ * ScrollFade
+ * High-performance scroll-reveal component.
+ * Animates elements in smoothly once they enter the viewport.
+ * 
+ * Crucial Stability Fix:
+ * Uses `once: true` by default so elements remain visible once revealed.
+ * Disconnecting upon entry completely prevents the infinite layout-oscillation glitch
+ * that occurs when elements exit the top of the screen (where translate-y shifts the
+ * element back across the intersection threshold, causing rapid flickering/jitter).
+ */
 export default function ScrollFade({
   children,
   className = '',
-  delayMs = 0
+  delayMs = 0,
+  once = true
 }: ScrollFadeProps) {
   const [isVisible, setIsVisible] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    // Fast check: If element is already in the viewport on mount, reveal immediately without layout jitter
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      setIsVisible(true);
+      if (once) return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        // Toggle visibility on scroll enter AND scroll exit
         if (entry.isIntersecting) {
           setIsVisible(true);
-        } else {
-          setIsVisible(false);
+          if (once) {
+            // Permanently unobserve once visible to prevent exit glitches at top of viewport
+            observer.unobserve(entry.target);
+          }
+        } else if (!once) {
+          // If once is false, only reset when element scrolled off the BOTTOM of the screen.
+          // NEVER reset when exiting off the TOP (boundingClientRect.top < 0) as that triggers
+          // an infinite transform/intersection feedback loop.
+          if (entry.boundingClientRect.top > 0) {
+            setIsVisible(false);
+          }
         }
       },
       {
-        threshold: 0.15, // Trigger when 15% of element is in viewport
-        rootMargin: '0px 0px -40px 0px'
+        threshold: 0.08, // Trigger gently as soon as element begins entering
+        rootMargin: '0px 0px -20px 0px'
       }
     );
 
-    if (ref.current) {
-      observer.observe(ref.current);
-    }
+    observer.observe(el);
 
     return () => {
       observer.disconnect();
     };
-  }, []);
+  }, [once]);
 
   return (
     <div
@@ -56,3 +85,4 @@ export default function ScrollFade({
     </div>
   );
 }
+
