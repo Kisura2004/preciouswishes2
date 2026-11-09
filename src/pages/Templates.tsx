@@ -8,6 +8,7 @@ import ScrollFade from '../components/common/ScrollFade';
 import Interactive3DTiltCard from '../components/common/Interactive3DTiltCard';
 import { TemplateCardSkeleton } from '../components/common/Skeleton';
 import { CardTemplatePreview } from '../components/CardTemplatePreview';
+import { TemplatePreviewModal } from '../components/TemplatePreviewModal';
 import { useSiteConfig } from '../context/SiteConfigContext';
 
 export default function Templates() {
@@ -18,6 +19,7 @@ export default function Templates() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedOccasionFilter, setSelectedOccasionFilter] = useState('all');
   const [isLoading, setIsLoading] = useState(true);
+  const [previewTemplate, setPreviewTemplate] = useState<(typeof QUICK_BUILD_TEMPLATES)[0] | null>(null);
 
   useEffect(() => {
     setIsLoading(true);
@@ -200,7 +202,7 @@ export default function Templates() {
                           title={template.title}
                           design={template.design}
                           priority={index < 3}
-                          onClick={() => navigate(`/create?template=${template.id}`)}
+                          onClick={() => setPreviewTemplate(template)}
                           className="rounded-none border-0 shadow-none hover:shadow-none"
                         />
                       </div>
@@ -229,6 +231,13 @@ export default function Templates() {
                         <span>Use Template</span>
                         <ArrowRight size={12} />
                       </Link>
+                      <button
+                        type="button"
+                        onClick={() => setPreviewTemplate(template)}
+                        className="rounded-xl border border-stone-200 bg-stone-50 hover:bg-stone-100 py-2.5 px-3 text-xs font-bold text-stone-700 transition cursor-pointer"
+                      >
+                        Preview
+                      </button>
                     </div>
                   </div>
                 </Interactive3DTiltCard>
@@ -313,6 +322,16 @@ export default function Templates() {
           </Link>
         </div>
       </ScrollFade>
+
+      {/* FULL TEMPLATE PREVIEW MODAL */}
+      <TemplatePreviewModal
+        template={previewTemplate}
+        onClose={() => setPreviewTemplate(null)}
+        onCustomize={(tpl) => {
+          setPreviewTemplate(null);
+          navigate(`/create?template=${tpl.id}`);
+        }}
+      />
 
     </div>
   );

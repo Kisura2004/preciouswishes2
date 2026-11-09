@@ -23,6 +23,7 @@ import { OccasionIcon } from '../components/OccasionIcon';
 import { HalloweenWishCreator } from '../components/HalloweenWishCreator';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { CardTemplatePreview } from '../components/CardTemplatePreview';
+import { TemplatePreviewModal } from '../components/TemplatePreviewModal';
 import { useSiteConfig } from '../context/SiteConfigContext';
 
 export default function TemplateCategory() {
@@ -36,6 +37,7 @@ export default function TemplateCategory() {
   const [activeTone, setActiveTone] = useState<string>('all');
   const [wishSearch, setWishSearch] = useState<string>('');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
+  const [previewTemplate, setPreviewTemplate] = useState<(typeof QUICK_BUILD_TEMPLATES)[0] | null>(null);
 
   // Extract from path if loaded on direct SEO route (e.g. /birthday-cards)
   const pathname = typeof window !== 'undefined' 
@@ -268,7 +270,7 @@ export default function TemplateCategory() {
                         title={tpl.title}
                         design={tpl.design}
                         priority={idx < 3}
-                        onClick={() => navigate(`/create?template=${tpl.id}`)}
+                        onClick={() => setPreviewTemplate(tpl)}
                         className="rounded-none border-0 shadow-none hover:shadow-none"
                       />
                     </div>
@@ -284,13 +286,20 @@ export default function TemplateCategory() {
                       </h3>
                     </div>
                   </div>
-                  <div className="p-4 pt-2">
+                  <div className="p-4 pt-2 flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => navigate(`/create?template=${tpl.id}`)}
-                      className="w-full py-2 bg-amber-400 hover:bg-amber-300 text-stone-950 rounded-xl text-xs font-bold transition cursor-pointer shadow-3xs"
+                      className="flex-1 py-2 bg-amber-400 hover:bg-amber-300 text-stone-950 rounded-xl text-xs font-bold transition cursor-pointer shadow-3xs"
                     >
-                      Use This Template
+                      Use Template
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPreviewTemplate(tpl)}
+                      className="py-2 px-3 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-xl text-xs font-bold transition cursor-pointer"
+                    >
+                      Preview
                     </button>
                   </div>
                 </div>
@@ -497,6 +506,16 @@ export default function TemplateCategory() {
           </Link>
         </div>
       </section>
+
+      {/* FULL TEMPLATE PREVIEW MODAL */}
+      <TemplatePreviewModal
+        template={previewTemplate}
+        onClose={() => setPreviewTemplate(null)}
+        onCustomize={(tpl) => {
+          setPreviewTemplate(null);
+          navigate(`/create?template=${tpl.id}`);
+        }}
+      />
 
     </div>
   );

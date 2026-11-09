@@ -694,13 +694,12 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       coverColor: '#090d16',
       coverEmoji: '✨',
       elements: [
-        { id: 'cad_moon', type: 'sticker', x: 50, y: 16, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_celestial_moon, width: 56, height: 56 },
-        { id: 'cad_kicker', type: 'text', x: 50, y: 27, rotation: 0, zIndex: 2, text: 'THE UNIVERSE FAVORS THE BOLD', fontFamily: 'font-cinzel', fontSize: 10, color: '#fef08a', align: 'center', bold: true },
-        { id: 'cad_title', type: 'text', x: 50, y: 39, rotation: 0, zIndex: 3, text: 'May the Stars Guide You', fontFamily: 'font-vibes', fontSize: 38, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#38bdf8', textGlowRadius: 14 },
-        { id: 'cad_quote', type: 'text', x: 50, y: 55, rotation: 0, zIndex: 4, text: '“There is a rhythm in the cosmos that answers the brave heart. Go boldly into the chapters unwritten, where courage meets destiny.”', fontFamily: 'font-serif', fontSize: 14, color: '#e0f2fe', align: 'center', italic: true },
-        { id: 'cad_wreath', type: 'sticker', x: 50, y: 68, rotation: 0, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_laurel_wreath, width: 44, height: 44 },
-        { id: 'cad_body', type: 'text', x: 50, y: 79, rotation: 0, zIndex: 6, text: 'Wishing you boundless luck, shining triumphs, and golden breakthroughs on your extraordinary new journey.', fontFamily: 'font-sans', fontSize: 12, color: '#bae6fd', align: 'center' },
-        { id: 'cad_seal', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_wax_seal_gold, width: 42, height: 42 }
+        { id: 'cad_moon', type: 'sticker', x: 50, y: 14, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_celestial_moon, width: 48, height: 48 },
+        { id: 'cad_kicker', type: 'text', x: 50, y: 24, rotation: 0, zIndex: 2, text: 'THE UNIVERSE FAVORS THE BOLD', fontFamily: 'font-cinzel', fontSize: 10, color: '#fef08a', align: 'center', bold: true },
+        { id: 'cad_title', type: 'text', x: 50, y: 36, rotation: 0, zIndex: 3, text: 'May the Stars Guide You', fontFamily: 'font-vibes', fontSize: 38, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#38bdf8', textGlowRadius: 14 },
+        { id: 'cad_quote', type: 'text', x: 50, y: 52, rotation: 0, zIndex: 4, text: '“There is a rhythm in the cosmos that answers the brave heart. Go boldly into the chapters unwritten, where courage meets destiny.”', fontFamily: 'font-serif', fontSize: 14, color: '#e0f2fe', align: 'center', italic: true },
+        { id: 'cad_body', type: 'text', x: 50, y: 72, rotation: 0, zIndex: 5, text: 'Wishing you boundless luck, shining triumphs, and golden breakthroughs on your extraordinary new journey.', fontFamily: 'font-sans', fontSize: 12, color: '#bae6fd', align: 'center' },
+        { id: 'cad_seal', type: 'sticker', x: 84, y: 88, rotation: -6, zIndex: 6, src: BESPOKE_ASSETS_MAP.art_wax_seal_gold, width: 42, height: 42 }
       ]
     }
   },
@@ -729,13 +728,11 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       coverColor: '#052e16',
       coverEmoji: '🌿',
       elements: [
-        { id: 'nsh_euc', type: 'sticker', x: 50, y: 16, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_gold_eucalyptus, width: 56, height: 56 },
-        { id: 'nsh_kicker', type: 'text', x: 50, y: 27, rotation: 0, zIndex: 2, text: 'A SACRED SANCTUARY FOR RECOVERY', fontFamily: 'font-cinzel', fontSize: 10, color: '#bbf7d0', align: 'center', bold: true },
-        { id: 'nsh_title', type: 'text', x: 50, y: 39, rotation: 0, zIndex: 3, text: 'Wishing You Deep Healing', fontFamily: 'font-vibes', fontSize: 38, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#22c55e', textGlowRadius: 12 },
-        { id: 'nsh_quote', type: 'text', x: 50, y: 55, rotation: 0, zIndex: 4, text: '“In the quiet sanctuary of rest, the body listens, the spirit mends, and every tomorrow brings renewed vitality and light.”', fontFamily: 'font-serif', fontSize: 14, color: '#dcfce7', align: 'center', italic: true },
-        { id: 'nsh_candle', type: 'sticker', x: 50, y: 68, rotation: 0, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_pillar_candle, width: 42, height: 42 },
-        { id: 'nsh_body', type: 'text', x: 50, y: 79, rotation: 0, zIndex: 6, text: 'Take all the quiet, unhurried time you need to recharge and heal. You are held closely in our thoughts, prayers, and warmest wishes.', fontFamily: 'font-sans', fontSize: 12, color: '#f0fdf4', align: 'center' },
-        { id: 'nsh_seal', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_crimson_wax_seal, width: 42, height: 42 }
+        { id: 'nsh_euc', type: 'sticker', x: 18, y: 14, rotation: -20, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_gold_eucalyptus, width: 44, height: 44 },
+        { id: 'nsh_kicker', type: 'text', x: 50, y: 25, rotation: 0, zIndex: 2, text: 'A SACRED SANCTUARY FOR RECOVERY', fontFamily: 'font-cinzel', fontSize: 10, color: '#bbf7d0', align: 'center', bold: true },
+        { id: 'nsh_title', type: 'text', x: 50, y: 38, rotation: 0, zIndex: 3, text: 'Wishing You Deep Healing', fontFamily: 'font-vibes', fontSize: 38, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#22c55e', textGlowRadius: 12 },
+        { id: 'nsh_quote', type: 'text', x: 50, y: 54, rotation: 0, zIndex: 4, text: '“In the quiet sanctuary of rest, the body listens, the spirit mends, and every tomorrow brings renewed vitality and light.”', fontFamily: 'font-serif', fontSize: 14, color: '#dcfce7', align: 'center', italic: true },
+        { id: 'nsh_body', type: 'text', x: 50, y: 74, rotation: 0, zIndex: 5, text: 'Take all the quiet, unhurried time you need to recharge and heal. You are held closely in our thoughts, prayers, and warmest wishes.', fontFamily: 'font-sans', fontSize: 12, color: '#f0fdf4', align: 'center' }
       ]
     }
   },
@@ -764,13 +761,12 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       coverColor: '#17120a',
       coverEmoji: '🏆',
       elements: [
-        { id: 'ilt_trophy', type: 'sticker', x: 50, y: 16, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_victory_trophy, width: 56, height: 56 },
-        { id: 'ilt_kicker', type: 'text', x: 50, y: 27, rotation: 0, zIndex: 2, text: 'EXCELLENCE • COURAGE • TRIUMPH', fontFamily: 'font-cinzel', fontSize: 10, color: '#fbbf24', align: 'center', bold: true },
-        { id: 'ilt_title', type: 'text', x: 50, y: 39, rotation: 0, zIndex: 3, text: 'A Magnificent Victory!', fontFamily: 'font-vibes', fontSize: 40, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#f59e0b', textGlowRadius: 14 },
-        { id: 'ilt_quote', type: 'text', x: 50, y: 55, rotation: 0, zIndex: 4, text: '“Great achievements are not born from chance, but carved by courage, late nights, and the relentless devotion of a passionate spirit.”', fontFamily: 'font-serif', fontSize: 14, color: '#fef3c7', align: 'center', italic: true },
-        { id: 'ilt_wreath', type: 'sticker', x: 50, y: 68, rotation: 0, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_laurel_wreath, width: 44, height: 44 },
-        { id: 'ilt_body', type: 'text', x: 50, y: 79, rotation: 0, zIndex: 6, text: 'A standing ovation for your incredible milestone! May this proud summit be only the opening overture to a lifetime of extraordinary triumphs.', fontFamily: 'font-sans', fontSize: 12, color: '#fef9c3', align: 'center' },
-        { id: 'ilt_seal', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_wax_seal_gold, width: 42, height: 42 }
+        { id: 'ilt_trophy', type: 'sticker', x: 50, y: 14, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_victory_trophy, width: 48, height: 48 },
+        { id: 'ilt_kicker', type: 'text', x: 50, y: 25, rotation: 0, zIndex: 2, text: 'EXCELLENCE • COURAGE • TRIUMPH', fontFamily: 'font-cinzel', fontSize: 10, color: '#fbbf24', align: 'center', bold: true },
+        { id: 'ilt_title', type: 'text', x: 50, y: 37, rotation: 0, zIndex: 3, text: 'A Magnificent Victory!', fontFamily: 'font-vibes', fontSize: 40, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#f59e0b', textGlowRadius: 14 },
+        { id: 'ilt_quote', type: 'text', x: 50, y: 53, rotation: 0, zIndex: 4, text: '“Great achievements are not born from chance, but carved by courage, late nights, and the relentless devotion of a passionate spirit.”', fontFamily: 'font-serif', fontSize: 14, color: '#fef3c7', align: 'center', italic: true },
+        { id: 'ilt_body', type: 'text', x: 50, y: 73, rotation: 0, zIndex: 5, text: 'A standing ovation for your incredible milestone! May this proud summit be only the opening overture to a lifetime of extraordinary triumphs.', fontFamily: 'font-sans', fontSize: 12, color: '#fef9c3', align: 'center' },
+        { id: 'ilt_seal', type: 'sticker', x: 84, y: 88, rotation: 5, zIndex: 6, src: BESPOKE_ASSETS_MAP.art_wax_seal_gold, width: 44, height: 44 }
       ]
     }
   },
@@ -799,13 +795,12 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       coverColor: '#451a03',
       coverEmoji: '🌻',
       elements: [
-        { id: 'gsw_sunflower', type: 'sticker', x: 50, y: 16, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_golden_sunflower, width: 56, height: 56 },
-        { id: 'gsw_kicker', type: 'text', x: 50, y: 27, rotation: 0, zIndex: 2, text: 'KINDNESS • SUNSHINE • APPRECIATION', fontFamily: 'font-cinzel', fontSize: 10, color: '#fef08a', align: 'center', bold: true },
-        { id: 'gsw_title', type: 'text', x: 50, y: 39, rotation: 0, zIndex: 3, text: 'You Bring Sunshine to the World', fontFamily: 'font-vibes', fontSize: 38, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#f59e0b', textGlowRadius: 14 },
-        { id: 'gsw_quote', type: 'text', x: 50, y: 55, rotation: 0, zIndex: 4, text: '“Gratitude is the memory of the heart. When words cannot measure the depth of kindness received, warmth and love fill the silence.”', fontFamily: 'font-serif', fontSize: 14, color: '#ffedd5', align: 'center', italic: true },
-        { id: 'gsw_butterfly', type: 'sticker', x: 50, y: 68, rotation: 0, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_garden_butterfly, width: 44, height: 44 },
-        { id: 'gsw_body', type: 'text', x: 50, y: 79, rotation: 0, zIndex: 6, text: 'Thank you from the bottom of my heart for your generous support, thoughtful care, and beautiful spirit. Having someone like you is an absolute treasure.', fontFamily: 'font-sans', fontSize: 12, color: '#fef3c7', align: 'center' },
-        { id: 'gsw_seal', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_crimson_wax_seal, width: 42, height: 42 }
+        { id: 'gsw_butterfly', type: 'sticker', x: 84, y: 16, rotation: 18, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_garden_butterfly, width: 40, height: 40 },
+        { id: 'gsw_kicker', type: 'text', x: 50, y: 24, rotation: 0, zIndex: 2, text: 'KINDNESS • SUNSHINE • APPRECIATION', fontFamily: 'font-cinzel', fontSize: 10, color: '#fef08a', align: 'center', bold: true },
+        { id: 'gsw_title', type: 'text', x: 50, y: 36, rotation: 0, zIndex: 3, text: 'You Bring Sunshine to the World', fontFamily: 'font-vibes', fontSize: 38, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#f59e0b', textGlowRadius: 14 },
+        { id: 'gsw_quote', type: 'text', x: 50, y: 53, rotation: 0, zIndex: 4, text: '“Gratitude is the memory of the heart. When words cannot measure the depth of kindness received, warmth and love fill the silence.”', fontFamily: 'font-serif', fontSize: 14, color: '#ffedd5', align: 'center', italic: true },
+        { id: 'gsw_body', type: 'text', x: 50, y: 73, rotation: 0, zIndex: 5, text: 'Thank you from the bottom of my heart for your generous support, thoughtful care, and beautiful spirit. Having someone like you is an absolute treasure.', fontFamily: 'font-sans', fontSize: 12, color: '#fef3c7', align: 'center' },
+        { id: 'gsw_seal', type: 'sticker', x: 85, y: 88, rotation: -5, zIndex: 6, src: BESPOKE_ASSETS_MAP.art_crimson_wax_seal, width: 40, height: 40 }
       ]
     }
   },
@@ -834,13 +829,11 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       coverColor: '#4a044e',
       coverEmoji: '🌸',
       elements: [
-        { id: 'pla_rose', type: 'sticker', x: 50, y: 16, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_vintage_rose, width: 56, height: 56 },
-        { id: 'pla_kicker', type: 'text', x: 50, y: 27, rotation: 0, zIndex: 2, text: 'HONORING A LIFETIME OF UNCONDITIONAL DEVOTION', fontFamily: 'font-cinzel', fontSize: 9, color: '#fbcfe8', align: 'center', bold: true },
-        { id: 'pla_title', type: 'text', x: 50, y: 39, rotation: 0, zIndex: 3, text: 'Dearest Mom, With All My Heart', fontFamily: 'font-vibes', fontSize: 38, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#e11d48', textGlowRadius: 14 },
-        { id: 'pla_quote', type: 'text', x: 50, y: 55, rotation: 0, zIndex: 4, text: '“A mother’s love is the quiet harbor in every storm, the steady lamp in every dark room, and the softest, safest place in the whole world.”', fontFamily: 'font-serif', fontSize: 14, color: '#ffe4e6', align: 'center', italic: true },
-        { id: 'pla_lavender', type: 'sticker', x: 50, y: 68, rotation: 0, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_lavender_sprig, width: 44, height: 44 },
-        { id: 'pla_body', type: 'text', x: 50, y: 79, rotation: 0, zIndex: 6, text: 'Thank you for every silent sacrifice, every warm embrace, and every piece of wisdom you shared. You are my greatest inspiration and our purest blessing.', fontFamily: 'font-sans', fontSize: 12, color: '#fff1f2', align: 'center' },
-        { id: 'pla_seal', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_crimson_wax_seal, width: 42, height: 42 }
+        { id: 'pla_kicker', type: 'text', x: 50, y: 24, rotation: 0, zIndex: 1, text: 'HONORING A LIFETIME OF UNCONDITIONAL DEVOTION', fontFamily: 'font-cinzel', fontSize: 9, color: '#fbcfe8', align: 'center', bold: true },
+        { id: 'pla_title', type: 'text', x: 50, y: 38, rotation: 0, zIndex: 2, text: 'Dearest Mom, With All My Heart', fontFamily: 'font-vibes', fontSize: 38, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#e11d48', textGlowRadius: 14 },
+        { id: 'pla_quote', type: 'text', x: 50, y: 54, rotation: 0, zIndex: 3, text: '“A mother’s love is the quiet harbor in every storm, the steady lamp in every dark room, and the softest, safest place in the whole world.”', fontFamily: 'font-serif', fontSize: 14, color: '#ffe4e6', align: 'center', italic: true },
+        { id: 'pla_body', type: 'text', x: 50, y: 74, rotation: 0, zIndex: 4, text: 'Thank you for every silent sacrifice, every warm embrace, and every piece of wisdom you shared. You are my greatest inspiration and our purest blessing.', fontFamily: 'font-sans', fontSize: 12, color: '#fff1f2', align: 'center' },
+        { id: 'pla_seal', type: 'sticker', x: 84, y: 88, rotation: -6, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_crimson_wax_seal, width: 42, height: 42 }
       ]
     }
   },
@@ -869,13 +862,12 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       coverColor: '#3b0717',
       coverEmoji: '💍',
       elements: [
-        { id: 'csd_rings', type: 'sticker', x: 50, y: 16, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_wedding_rings, width: 56, height: 56 },
-        { id: 'csd_kicker', type: 'text', x: 50, y: 27, rotation: 0, zIndex: 2, text: 'TWO HEARTS • ONE BOUNDLESS HORIZON', fontFamily: 'font-cinzel', fontSize: 10, color: '#fef08a', align: 'center', bold: true },
-        { id: 'csd_title', type: 'text', x: 50, y: 39, rotation: 0, zIndex: 3, text: 'A Lifetime of Endless Love', fontFamily: 'font-vibes', fontSize: 40, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#f43f5e', textGlowRadius: 14 },
-        { id: 'csd_quote', type: 'text', x: 50, y: 55, rotation: 0, zIndex: 4, text: '“True love is not just looking at one another, but looking outward together in the same direction, across every tide, sunset, and season.”', fontFamily: 'font-serif', fontSize: 14, color: '#fff1f2', align: 'center', italic: true },
-        { id: 'csd_flutes', type: 'sticker', x: 50, y: 68, rotation: 0, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_champagne_flutes, width: 44, height: 44 },
-        { id: 'csd_body', type: 'text', x: 50, y: 79, rotation: 0, zIndex: 6, text: 'May your marriage be anchored in deep friendship, filled with laughter, and crowned with tender devotion. Congratulations on your magnificent wedding day!', fontFamily: 'font-sans', fontSize: 12, color: '#ffedd5', align: 'center' },
-        { id: 'csd_seal', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_wax_seal_gold, width: 42, height: 42 }
+        { id: 'csd_rings', type: 'sticker', x: 50, y: 14, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_wedding_rings, width: 40, height: 40 },
+        { id: 'csd_kicker', type: 'text', x: 50, y: 25, rotation: 0, zIndex: 2, text: 'TWO HEARTS • ONE BOUNDLESS HORIZON', fontFamily: 'font-cinzel', fontSize: 10, color: '#fef08a', align: 'center', bold: true },
+        { id: 'csd_title', type: 'text', x: 50, y: 37, rotation: 0, zIndex: 3, text: 'A Lifetime of Endless Love', fontFamily: 'font-vibes', fontSize: 40, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#f43f5e', textGlowRadius: 14 },
+        { id: 'csd_quote', type: 'text', x: 50, y: 54, rotation: 0, zIndex: 4, text: '“True love is not just looking at one another, but looking outward together in the same direction, across every tide, sunset, and season.”', fontFamily: 'font-serif', fontSize: 14, color: '#fff1f2', align: 'center', italic: true },
+        { id: 'csd_body', type: 'text', x: 50, y: 73, rotation: 0, zIndex: 5, text: 'May your marriage be anchored in deep friendship, filled with laughter, and crowned with tender devotion. Congratulations on your magnificent wedding day!', fontFamily: 'font-sans', fontSize: 12, color: '#ffedd5', align: 'center' },
+        { id: 'csd_seal', type: 'sticker', x: 85, y: 87, rotation: 4, zIndex: 6, src: BESPOKE_ASSETS_MAP.art_wax_seal_gold, width: 40, height: 40 }
       ]
     }
   },
@@ -904,13 +896,12 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       coverColor: '#0c1527',
       coverEmoji: '🎓',
       elements: [
-        { id: 'ong_cap', type: 'sticker', x: 50, y: 16, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_graduation_cap, width: 56, height: 56 },
-        { id: 'ong_kicker', type: 'text', x: 50, y: 27, rotation: 0, zIndex: 2, text: 'ACADEMIC COMMENCEMENT & HIGHEST HONORS', fontFamily: 'font-cinzel', fontSize: 10, color: '#fef08a', align: 'center', bold: true },
-        { id: 'ong_title', type: 'text', x: 50, y: 39, rotation: 0, zIndex: 3, text: 'The World Awaits Your Brilliance', fontFamily: 'font-vibes', fontSize: 38, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#60a5fa', textGlowRadius: 14 },
-        { id: 'ong_quote', type: 'text', x: 50, y: 55, rotation: 0, zIndex: 4, text: '“Education is not the filling of a vessel, but the kindling of a flame. Go boldly into the world and ignite new wonders of discovery.”', fontFamily: 'font-serif', fontSize: 14, color: '#e0f2fe', align: 'center', italic: true },
-        { id: 'ong_wreath', type: 'sticker', x: 50, y: 68, rotation: 0, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_laurel_wreath, width: 44, height: 44 },
-        { id: 'ong_body', type: 'text', x: 50, y: 79, rotation: 0, zIndex: 6, text: 'Your intellectual curiosity, relentless perseverance, and fearless ambition have carried you to this proud pinnacle. Step proudly into your magnificent future!', fontFamily: 'font-sans', fontSize: 12, color: '#dbeafe', align: 'center' },
-        { id: 'ong_seal', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_wax_seal_gold, width: 42, height: 42 }
+        { id: 'ong_cap', type: 'sticker', x: 50, y: 14, rotation: -4, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_graduation_cap, width: 46, height: 46 },
+        { id: 'ong_kicker', type: 'text', x: 50, y: 25, rotation: 0, zIndex: 2, text: 'ACADEMIC COMMENCEMENT & HIGHEST HONORS', fontFamily: 'font-cinzel', fontSize: 10, color: '#fef08a', align: 'center', bold: true },
+        { id: 'ong_title', type: 'text', x: 50, y: 37, rotation: 0, zIndex: 3, text: 'The World Awaits Your Brilliance', fontFamily: 'font-vibes', fontSize: 38, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#60a5fa', textGlowRadius: 14 },
+        { id: 'ong_quote', type: 'text', x: 50, y: 53, rotation: 0, zIndex: 4, text: '“Education is not the filling of a vessel, but the kindling of a flame. Go boldly into the world and ignite new wonders of discovery.”', fontFamily: 'font-serif', fontSize: 14, color: '#e0f2fe', align: 'center', italic: true },
+        { id: 'ong_body', type: 'text', x: 50, y: 72, rotation: 0, zIndex: 5, text: 'Your intellectual curiosity, relentless perseverance, and fearless ambition have carried you to this proud pinnacle. Step proudly into your magnificent future!', fontFamily: 'font-sans', fontSize: 12, color: '#dbeafe', align: 'center' },
+        { id: 'ong_seal', type: 'sticker', x: 84, y: 87, rotation: 0, zIndex: 6, src: BESPOKE_ASSETS_MAP.art_wax_seal_gold, width: 42, height: 42 }
       ]
     }
   },
@@ -939,13 +930,11 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       coverColor: '#1e2922',
       coverEmoji: '🕊️',
       elements: [
-        { id: 'esp_dove', type: 'sticker', x: 50, y: 16, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_peace_dove, width: 56, height: 56 },
-        { id: 'esp_kicker', type: 'text', x: 50, y: 27, rotation: 0, zIndex: 2, text: 'IN LOVING REMEMBRANCE & GENTLE COMFORT', fontFamily: 'font-cinzel', fontSize: 9, color: '#d1fae5', align: 'center', bold: true },
-        { id: 'esp_title', type: 'text', x: 50, y: 39, rotation: 0, zIndex: 3, text: 'Holding You in Gentle Peace', fontFamily: 'font-vibes', fontSize: 38, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#34d399', textGlowRadius: 14 },
+        { id: 'esp_dove', type: 'sticker', x: 82, y: 16, rotation: -8, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_peace_dove, width: 42, height: 42 },
+        { id: 'esp_kicker', type: 'text', x: 50, y: 25, rotation: 0, zIndex: 2, text: 'IN LOVING REMEMBRANCE & GENTLE COMFORT', fontFamily: 'font-cinzel', fontSize: 9, color: '#d1fae5', align: 'center', bold: true },
+        { id: 'esp_title', type: 'text', x: 50, y: 38, rotation: 0, zIndex: 3, text: 'Holding You in Gentle Peace', fontFamily: 'font-vibes', fontSize: 38, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#34d399', textGlowRadius: 14 },
         { id: 'esp_quote', type: 'text', x: 50, y: 55, rotation: 0, zIndex: 4, text: '“Those we love do not go away; they walk beside us every day—unseen, unheard, but always near, still loved, still missed, and very dear.”', fontFamily: 'font-serif', fontSize: 14, color: '#ecfdf5', align: 'center', italic: true },
-        { id: 'esp_candle', type: 'sticker', x: 50, y: 68, rotation: 0, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_pillar_candle, width: 42, height: 42 },
-        { id: 'esp_body', type: 'text', x: 50, y: 79, rotation: 0, zIndex: 6, text: 'May the tender memories of your beloved bring quiet solace and soft strength to your spirit in the days ahead. Walking beside you in heartfelt thoughts.', fontFamily: 'font-sans', fontSize: 12, color: '#f0fdf4', align: 'center' },
-        { id: 'esp_seal', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_crimson_wax_seal, width: 42, height: 42 }
+        { id: 'esp_body', type: 'text', x: 50, y: 75, rotation: 0, zIndex: 5, text: 'May the tender memories of your beloved bring quiet solace and soft strength to your spirit in the days ahead. Walking beside you in heartfelt thoughts.', fontFamily: 'font-sans', fontSize: 12, color: '#f0fdf4', align: 'center' }
       ]
     }
   },
@@ -974,13 +963,13 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       coverColor: '#181102',
       coverEmoji: '🎂',
       elements: [
-        { id: 'rab_cake', type: 'sticker', x: 50, y: 16, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_tiered_cake, width: 56, height: 56 },
-        { id: 'rab_kicker', type: 'text', x: 50, y: 27, rotation: 0, zIndex: 2, text: 'A MAGNIFICENT CELEBRATION OF LIFE', fontFamily: 'font-cinzel', fontSize: 10, color: '#fef08a', align: 'center', bold: true },
-        { id: 'rab_title', type: 'text', x: 50, y: 39, rotation: 0, zIndex: 3, text: 'Cheers to Your Best Year Yet!', fontFamily: 'font-vibes', fontSize: 40, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#f59e0b', textGlowRadius: 14 },
-        { id: 'rab_quote', type: 'text', x: 50, y: 55, rotation: 0, zIndex: 4, text: '“Count your life by smiles, not tears. Count your age by friends, not years. May every wish you make today return to you as boundless happiness.”', fontFamily: 'font-serif', fontSize: 14, color: '#fef3c7', align: 'center', italic: true },
-        { id: 'rab_flutes', type: 'sticker', x: 50, y: 68, rotation: 0, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_champagne_flutes, width: 44, height: 44 },
-        { id: 'rab_body', type: 'text', x: 50, y: 79, rotation: 0, zIndex: 6, text: 'Raising a golden glass to celebrate the remarkable person you are! Wishing you a year overflowing with vibrant health, deep laughter, and triumphant joy.', fontFamily: 'font-sans', fontSize: 12, color: '#fef9c3', align: 'center' },
-        { id: 'rab_seal', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_wax_seal_gold, width: 42, height: 42 }
+        { id: 'rab_cake', type: 'sticker', x: 50, y: 14, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_tiered_cake, width: 48, height: 48 },
+        { id: 'rab_flutes', type: 'sticker', x: 84, y: 18, rotation: 14, zIndex: 2, src: BESPOKE_ASSETS_MAP.art_champagne_flutes, width: 40, height: 40 },
+        { id: 'rab_kicker', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 3, text: 'A MAGNIFICENT CELEBRATION OF LIFE', fontFamily: 'font-cinzel', fontSize: 10, color: '#fef08a', align: 'center', bold: true },
+        { id: 'rab_title', type: 'text', x: 50, y: 38, rotation: 0, zIndex: 4, text: 'Cheers to Your Best Year Yet!', fontFamily: 'font-vibes', fontSize: 40, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#f59e0b', textGlowRadius: 14 },
+        { id: 'rab_quote', type: 'text', x: 50, y: 54, rotation: 0, zIndex: 5, text: '“Count your life by smiles, not tears. Count your age by friends, not years. May every wish you make today return to you as boundless happiness.”', fontFamily: 'font-serif', fontSize: 14, color: '#fef3c7', align: 'center', italic: true },
+        { id: 'rab_body', type: 'text', x: 50, y: 74, rotation: 0, zIndex: 6, text: 'Raising a golden glass to celebrate the remarkable person you are! Wishing you a year overflowing with vibrant health, deep laughter, and triumphant joy.', fontFamily: 'font-sans', fontSize: 12, color: '#fef9c3', align: 'center' },
+        { id: 'rab_seal', type: 'sticker', x: 84, y: 88, rotation: 6, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_wax_seal_gold, width: 42, height: 42 }
       ]
     }
   },
@@ -1009,13 +998,11 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       coverColor: '#270a11',
       coverEmoji: '🌹',
       elements: [
-        { id: 'lvr_rose', type: 'sticker', x: 50, y: 16, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_vintage_rose, width: 56, height: 56 },
-        { id: 'lvr_kicker', type: 'text', x: 50, y: 27, rotation: 0, zIndex: 2, text: 'SACRED PROMISE & ETERNAL DEVOTION', fontFamily: 'font-cinzel', fontSize: 10, color: '#fbcfe8', align: 'center', bold: true },
-        { id: 'lvr_title', type: 'text', x: 50, y: 39, rotation: 0, zIndex: 3, text: 'Forever & Always My Love', fontFamily: 'font-vibes', fontSize: 40, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#e11d48', textGlowRadius: 14 },
-        { id: 'lvr_quote', type: 'text', x: 50, y: 55, rotation: 0, zIndex: 4, text: '“Whatever our souls are made of, yours and mine are the same. With you, every single year is a deeper love and a brighter grace.”', fontFamily: 'font-serif', fontSize: 14, color: '#ffe4e6', align: 'center', italic: true },
-        { id: 'lvr_rings', type: 'sticker', x: 50, y: 68, rotation: 0, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_wedding_rings, width: 44, height: 44 },
-        { id: 'lvr_body', type: 'text', x: 50, y: 79, rotation: 0, zIndex: 6, text: 'Happy Anniversary! Every heartbeat whispers your name. Thank you for walking through this beautiful lifetime beside me with endless patience, laughter, and true love.', fontFamily: 'font-sans', fontSize: 12, color: '#fecdd3', align: 'center' },
-        { id: 'lvr_seal', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_crimson_wax_seal, width: 42, height: 42 }
+        { id: 'lvr_kicker', type: 'text', x: 50, y: 24, rotation: 0, zIndex: 1, text: 'SACRED PROMISE & ETERNAL DEVOTION', fontFamily: 'font-cinzel', fontSize: 10, color: '#fbcfe8', align: 'center', bold: true },
+        { id: 'lvr_title', type: 'text', x: 50, y: 38, rotation: 0, zIndex: 2, text: 'Forever & Always My Love', fontFamily: 'font-vibes', fontSize: 40, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#e11d48', textGlowRadius: 14 },
+        { id: 'lvr_quote', type: 'text', x: 50, y: 54, rotation: 0, zIndex: 3, text: '“Whatever our souls are made of, yours and mine are the same. With you, every single year is a deeper love and a brighter grace.”', fontFamily: 'font-serif', fontSize: 14, color: '#ffe4e6', align: 'center', italic: true },
+        { id: 'lvr_body', type: 'text', x: 50, y: 74, rotation: 0, zIndex: 4, text: 'Happy Anniversary! Every heartbeat whispers your name. Thank you for walking through this beautiful lifetime beside me with endless patience, laughter, and true love.', fontFamily: 'font-sans', fontSize: 12, color: '#fecdd3', align: 'center' },
+        { id: 'lvr_seal', type: 'sticker', x: 84, y: 88, rotation: -6, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_crimson_wax_seal, width: 42, height: 42 }
       ]
     }
   },
@@ -1044,13 +1031,13 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       coverColor: '#17120a',
       coverEmoji: '🥂',
       elements: [
-        { id: 'gjc_cake', type: 'sticker', x: 50, y: 16, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_tiered_cake, width: 56, height: 56 },
-        { id: 'gjc_kicker', type: 'text', x: 50, y: 27, rotation: 0, zIndex: 2, text: 'A MAGNIFICENT CELEBRATION OF LIFE', fontFamily: 'font-cinzel', fontSize: 10, color: '#fbbf24', align: 'center', bold: true },
-        { id: 'gjc_title', type: 'text', x: 50, y: 39, rotation: 0, zIndex: 3, text: 'Happy Birthday, Joy & Triumphs!', fontFamily: 'font-vibes', fontSize: 40, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#f59e0b', textGlowRadius: 14 },
-        { id: 'gjc_quote', type: 'text', x: 50, y: 55, rotation: 0, zIndex: 4, text: '“The secret of genius is to carry the spirit of youth into old age, and to meet each rising sun with laughter, curiosity, and champagne.”', fontFamily: 'font-serif', fontSize: 14, color: '#fef3c7', align: 'center', italic: true },
-        { id: 'gjc_flutes', type: 'sticker', x: 50, y: 68, rotation: 0, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_champagne_flutes, width: 44, height: 44 },
-        { id: 'gjc_body', type: 'text', x: 50, y: 79, rotation: 0, zIndex: 6, text: 'Raising our crystal flutes to your remarkable journey, generous heart, and sparkling spirit! May your year ahead be crowned with boundless happiness and health.', fontFamily: 'font-sans', fontSize: 12, color: '#fef9c3', align: 'center' },
-        { id: 'gjc_seal', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_wax_seal_gold, width: 42, height: 42 }
+        { id: 'gjc_cake', type: 'sticker', x: 50, y: 14, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_tiered_cake, width: 48, height: 48 },
+        { id: 'gjc_flutes', type: 'sticker', x: 84, y: 18, rotation: 12, zIndex: 2, src: BESPOKE_ASSETS_MAP.art_champagne_flutes, width: 40, height: 40 },
+        { id: 'gjc_kicker', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 3, text: 'A MAGNIFICENT CELEBRATION OF LIFE', fontFamily: 'font-cinzel', fontSize: 10, color: '#fbbf24', align: 'center', bold: true },
+        { id: 'gjc_title', type: 'text', x: 50, y: 38, rotation: 0, zIndex: 4, text: 'Happy Birthday, Joy & Triumphs!', fontFamily: 'font-vibes', fontSize: 40, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#f59e0b', textGlowRadius: 14 },
+        { id: 'gjc_quote', type: 'text', x: 50, y: 54, rotation: 0, zIndex: 5, text: '“The secret of genius is to carry the spirit of youth into old age, and to meet each rising sun with laughter, curiosity, and champagne.”', fontFamily: 'font-serif', fontSize: 14, color: '#fef3c7', align: 'center', italic: true },
+        { id: 'gjc_body', type: 'text', x: 50, y: 74, rotation: 0, zIndex: 6, text: 'Raising our crystal flutes to your remarkable journey, generous heart, and sparkling spirit! May your year ahead be crowned with boundless happiness and health.', fontFamily: 'font-sans', fontSize: 12, color: '#fef9c3', align: 'center' },
+        { id: 'gjc_seal', type: 'sticker', x: 84, y: 88, rotation: 4, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_wax_seal_gold, width: 42, height: 42 }
       ]
     }
   },
@@ -1079,13 +1066,12 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       coverColor: '#2a0a20',
       coverEmoji: '🌸',
       elements: [
-        { id: 'bss_sakura', type: 'sticker', x: 50, y: 16, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_sakura_blossom, width: 56, height: 56 },
-        { id: 'bss_kicker', type: 'text', x: 50, y: 27, rotation: 0, zIndex: 2, text: 'GRACE • KINDNESS • APPRECIATION', fontFamily: 'font-cinzel', fontSize: 10, color: '#fbcfe8', align: 'center', bold: true },
-        { id: 'bss_title', type: 'text', x: 50, y: 39, rotation: 0, zIndex: 3, text: 'Thank You for Your Gentle Light', fontFamily: 'font-vibes', fontSize: 38, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#e11d48', textGlowRadius: 14 },
-        { id: 'bss_quote', type: 'text', x: 50, y: 55, rotation: 0, zIndex: 4, text: '“Kindness is like spring sakura blooming in silence; its fragrance lingers long after the breeze has passed, warming every heart it touches.”', fontFamily: 'font-serif', fontSize: 14, color: '#fce7f3', align: 'center', italic: true },
-        { id: 'bss_butterfly', type: 'sticker', x: 50, y: 68, rotation: 0, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_garden_butterfly, width: 44, height: 44 },
-        { id: 'bss_body', type: 'text', x: 50, y: 79, rotation: 0, zIndex: 6, text: 'Your heartfelt generosity and gentle encouragement made all the difference in the world. Thank you for being such a wonderful, uplifting soul in my life.', fontFamily: 'font-sans', fontSize: 12, color: '#fdf2f8', align: 'center' },
-        { id: 'bss_seal', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_crimson_wax_seal, width: 42, height: 42 }
+        { id: 'bss_butterfly', type: 'sticker', x: 84, y: 16, rotation: 14, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_garden_butterfly, width: 40, height: 40 },
+        { id: 'bss_kicker', type: 'text', x: 50, y: 24, rotation: 0, zIndex: 2, text: 'GRACE • KINDNESS • APPRECIATION', fontFamily: 'font-cinzel', fontSize: 10, color: '#fbcfe8', align: 'center', bold: true },
+        { id: 'bss_title', type: 'text', x: 50, y: 38, rotation: 0, zIndex: 3, text: 'Thank You for Your Gentle Light', fontFamily: 'font-vibes', fontSize: 38, color: '#ffffff', align: 'center', bold: true, textGlowColor: '#e11d48', textGlowRadius: 14 },
+        { id: 'bss_quote', type: 'text', x: 50, y: 54, rotation: 0, zIndex: 4, text: '“Kindness is like spring sakura blooming in silence; its fragrance lingers long after the breeze has passed, warming every heart it touches.”', fontFamily: 'font-serif', fontSize: 14, color: '#fce7f3', align: 'center', italic: true },
+        { id: 'bss_body', type: 'text', x: 50, y: 74, rotation: 0, zIndex: 5, text: 'Your heartfelt generosity and gentle encouragement made all the difference in the world. Thank you for being such a wonderful, uplifting soul in my life.', fontFamily: 'font-sans', fontSize: 12, color: '#fdf2f8', align: 'center' },
+        { id: 'bss_seal', type: 'sticker', x: 84, y: 88, rotation: -4, zIndex: 6, src: BESPOKE_ASSETS_MAP.art_crimson_wax_seal, width: 40, height: 40 }
       ]
     }
   },
@@ -1114,13 +1100,12 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       coverColor: '#18181b',
       coverEmoji: '🥂',
       elements: [
-        { id: 'vpm1', type: 'text', x: 50, y: 15, rotation: 0, zIndex: 1, text: 'LANDMARK MILESTONE CELEBRATION', fontFamily: 'font-cinzel', fontSize: 11, color: '#fbbf24', align: 'center', bold: true },
-        { id: 'vpm2', type: 'sticker', x: 50, y: 28, rotation: 0, zIndex: 2, src: BESPOKE_ASSETS_MAP.art_champagne_flutes, width: 52, height: 52 },
-        { id: 'vpm3', type: 'text', x: 50, y: 42, rotation: 0, zIndex: 3, text: 'Happy Birthday', fontFamily: 'font-serif', fontSize: 38, color: '#ffffff', align: 'center', bold: true, italic: true },
-        { id: 'vpm4', type: 'text', x: 50, y: 52, rotation: 0, zIndex: 4, text: '── ✦ ──', fontFamily: 'font-cinzel', fontSize: 14, color: '#f59e0b', align: 'center' },
-        { id: 'vpm5', type: 'text', x: 50, y: 66, rotation: 0, zIndex: 5, text: 'Raising a crystal glass to your remarkable journey, the wisdom you radiate, and the extraordinary adventures waiting on your horizon.', fontFamily: 'font-cormorant', fontSize: 15, color: '#fef3c7', align: 'center' },
-        { id: 'vpm6', type: 'text', x: 50, y: 80, rotation: 0, zIndex: 6, text: 'Cheers to Life, Laughter & Great Triumph', fontFamily: 'font-serif', fontSize: 11, color: '#f59e0b', align: 'center' },
-        { id: 'vpm7', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_confetti_burst, width: 44, height: 44 }
+        { id: 'vpm2', type: 'sticker', x: 50, y: 14, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_champagne_flutes, width: 44, height: 44 },
+        { id: 'vpm1', type: 'text', x: 50, y: 25, rotation: 0, zIndex: 2, text: 'LANDMARK MILESTONE CELEBRATION', fontFamily: 'font-cinzel', fontSize: 11, color: '#fbbf24', align: 'center', bold: true },
+        { id: 'vpm3', type: 'text', x: 50, y: 38, rotation: 0, zIndex: 3, text: 'Happy Birthday', fontFamily: 'font-serif', fontSize: 38, color: '#ffffff', align: 'center', bold: true, italic: true },
+        { id: 'vpm4', type: 'text', x: 50, y: 48, rotation: 0, zIndex: 4, text: '── ✦ ──', fontFamily: 'font-cinzel', fontSize: 14, color: '#f59e0b', align: 'center' },
+        { id: 'vpm5', type: 'text', x: 50, y: 64, rotation: 0, zIndex: 5, text: 'Raising a crystal glass to your remarkable journey, the wisdom you radiate, and the extraordinary adventures waiting on your horizon.', fontFamily: 'font-cormorant', fontSize: 15, color: '#fef3c7', align: 'center' },
+        { id: 'vpm6', type: 'text', x: 50, y: 80, rotation: 0, zIndex: 6, text: 'Cheers to Life, Laughter & Great Triumph', fontFamily: 'font-serif', fontSize: 11, color: '#f59e0b', align: 'center' }
       ]
     }
   },
@@ -1149,13 +1134,12 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       coverColor: '#3d0a1d',
       coverEmoji: '🌸',
       elements: [
-        { id: 'swg1', type: 'sticker', x: 50, y: 15, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_sakura_blossom, width: 54, height: 54 },
-        { id: 'swg2', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 2, text: 'QUIET REFLECTION & SINCERE THANKS', fontFamily: 'font-cinzel', fontSize: 11, color: '#9f1239', align: 'center', bold: true },
-        { id: 'swg3', type: 'text', x: 50, y: 39, rotation: 0, zIndex: 3, text: 'Thank You So Much', fontFamily: 'font-vibes', fontSize: 40, color: '#881337', align: 'center', bold: true },
-        { id: 'swg4', type: 'text', x: 50, y: 50, rotation: 0, zIndex: 4, text: '── ✦ ──', fontFamily: 'font-cinzel', fontSize: 14, color: '#be123c', align: 'center' },
-        { id: 'swg5', type: 'text', x: 50, y: 66, rotation: 0, zIndex: 5, text: 'Your unexpected kindness touched my heart like gentle morning sunshine. Thank you for your unfailing generosity, steadfast warmth, and gracious spirit.', fontFamily: 'font-cormorant', fontSize: 15, color: '#4c0519', align: 'center', italic: true },
-        { id: 'swg6', type: 'text', x: 50, y: 82, rotation: 0, zIndex: 6, text: 'With Deepest Appreciation & Gratitude', fontFamily: 'font-serif', fontSize: 11, color: '#9f1239', align: 'center' },
-        { id: 'swg7', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_vintage_rose, width: 44, height: 44 }
+        { id: 'swg1', type: 'sticker', x: 50, y: 14, rotation: 0, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_sakura_blossom, width: 46, height: 46 },
+        { id: 'swg2', type: 'text', x: 50, y: 25, rotation: 0, zIndex: 2, text: 'QUIET REFLECTION & SINCERE THANKS', fontFamily: 'font-cinzel', fontSize: 11, color: '#9f1239', align: 'center', bold: true },
+        { id: 'swg3', type: 'text', x: 50, y: 38, rotation: 0, zIndex: 3, text: 'Thank You So Much', fontFamily: 'font-vibes', fontSize: 40, color: '#881337', align: 'center', bold: true },
+        { id: 'swg4', type: 'text', x: 50, y: 48, rotation: 0, zIndex: 4, text: '── ✦ ──', fontFamily: 'font-cinzel', fontSize: 14, color: '#be123c', align: 'center' },
+        { id: 'swg5', type: 'text', x: 50, y: 64, rotation: 0, zIndex: 5, text: 'Your unexpected kindness touched my heart like gentle morning sunshine. Thank you for your unfailing generosity, steadfast warmth, and gracious spirit.', fontFamily: 'font-cormorant', fontSize: 15, color: '#4c0519', align: 'center', italic: true },
+        { id: 'swg6', type: 'text', x: 50, y: 80, rotation: 0, zIndex: 6, text: 'With Deepest Appreciation & Gratitude', fontFamily: 'font-serif', fontSize: 11, color: '#9f1239', align: 'center' }
       ]
     }
   },
@@ -1184,13 +1168,13 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       coverColor: '#361502',
       coverEmoji: '🍁',
       elements: [
-        { id: 'aah1', type: 'text', x: 50, y: 15, rotation: 0, zIndex: 1, text: 'HARVEST TABLE • SEASON OF GRATITUDE', fontFamily: 'font-cinzel', fontSize: 11, color: '#fef08a', align: 'center', bold: true },
-        { id: 'aah2', type: 'sticker', x: 50, y: 28, rotation: 0, zIndex: 2, src: BESPOKE_ASSETS_MAP.art_autumn_pumpkin, width: 52, height: 52 },
-        { id: 'aah3', type: 'text', x: 50, y: 42, rotation: 0, zIndex: 3, text: 'Happy Thanksgiving', fontFamily: 'font-dancing', fontSize: 36, color: '#fef08a', align: 'center', bold: true },
-        { id: 'aah4', type: 'text', x: 50, y: 52, rotation: 0, zIndex: 4, text: '── ✦ ──', fontFamily: 'font-cinzel', fontSize: 14, color: '#fbbf24', align: 'center' },
-        { id: 'aah5', type: 'text', x: 50, y: 66, rotation: 0, zIndex: 5, text: 'Wishing you a harvest of boundless blessings, warm food around a crowded table, and sweet memories with those who bring peace and laughter to your life.', fontFamily: 'font-sans', fontSize: 14, color: '#ffedd5', align: 'center' },
-        { id: 'aah6', type: 'text', x: 50, y: 80, rotation: 0, zIndex: 6, text: 'Grateful for Family, Friendship & Grace', fontFamily: 'font-serif', fontSize: 11, color: '#fed7aa', align: 'center' },
-        { id: 'aah7', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_autumn_maple, width: 46, height: 46 }
+        { id: 'aah7', type: 'sticker', x: 84, y: 16, rotation: 22, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_autumn_maple, width: 42, height: 42 },
+        { id: 'aah1', type: 'text', x: 50, y: 22, rotation: 0, zIndex: 2, text: 'HARVEST TABLE • SEASON OF GRATITUDE', fontFamily: 'font-cinzel', fontSize: 11, color: '#fef08a', align: 'center', bold: true },
+        { id: 'aah3', type: 'text', x: 50, y: 36, rotation: 0, zIndex: 3, text: 'Happy Thanksgiving', fontFamily: 'font-dancing', fontSize: 36, color: '#fef08a', align: 'center', bold: true },
+        { id: 'aah4', type: 'text', x: 50, y: 46, rotation: 0, zIndex: 4, text: '── ✦ ──', fontFamily: 'font-cinzel', fontSize: 14, color: '#fbbf24', align: 'center' },
+        { id: 'aah5', type: 'text', x: 50, y: 62, rotation: 0, zIndex: 5, text: 'Wishing you a harvest of boundless blessings, warm food around a crowded table, and sweet memories with those who bring peace and laughter to your life.', fontFamily: 'font-sans', fontSize: 14, color: '#ffedd5', align: 'center' },
+        { id: 'aah6', type: 'text', x: 50, y: 78, rotation: 0, zIndex: 6, text: 'Grateful for Family, Friendship & Grace', fontFamily: 'font-serif', fontSize: 11, color: '#fed7aa', align: 'center' },
+        { id: 'aah2', type: 'sticker', x: 84, y: 86, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_autumn_pumpkin, width: 44, height: 44 }
       ]
     }
   },
@@ -1219,13 +1203,13 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       coverColor: '#090d16',
       coverEmoji: '✨',
       elements: [
-        { id: 'csg1', type: 'text', x: 50, y: 15, rotation: 0, zIndex: 1, text: 'ACADEMIC EXCELLENCE & HONORS', fontFamily: 'font-cinzel', fontSize: 11, color: '#c7d2fe', align: 'center', bold: true },
-        { id: 'csg2', type: 'sticker', x: 50, y: 28, rotation: 0, zIndex: 2, src: BESPOKE_ASSETS_MAP.art_graduation_cap, width: 54, height: 54 },
-        { id: 'csg3', type: 'text', x: 50, y: 42, rotation: 0, zIndex: 3, text: 'The Future Awaits', fontFamily: 'font-vibes', fontSize: 40, color: '#ffffff', align: 'center', bold: true },
-        { id: 'csg4', type: 'text', x: 50, y: 52, rotation: 0, zIndex: 4, text: '── ✦ ──', fontFamily: 'font-cinzel', fontSize: 14, color: '#818cf8', align: 'center' },
-        { id: 'csg5', type: 'text', x: 50, y: 66, rotation: 0, zIndex: 5, text: 'Congratulations on reaching this summit. Your perseverance, intellectual courage, and relentless dedication have made this victory truly magnificent.', fontFamily: 'font-sans', fontSize: 14, color: '#e2e8f0', align: 'center' },
+        { id: 'csg2', type: 'sticker', x: 50, y: 14, rotation: -3, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_graduation_cap, width: 46, height: 46 },
+        { id: 'csg1', type: 'text', x: 50, y: 25, rotation: 0, zIndex: 2, text: 'ACADEMIC EXCELLENCE & HONORS', fontFamily: 'font-cinzel', fontSize: 11, color: '#c7d2fe', align: 'center', bold: true },
+        { id: 'csg3', type: 'text', x: 50, y: 38, rotation: 0, zIndex: 3, text: 'The Future Awaits', fontFamily: 'font-vibes', fontSize: 40, color: '#ffffff', align: 'center', bold: true },
+        { id: 'csg4', type: 'text', x: 50, y: 48, rotation: 0, zIndex: 4, text: '── ✦ ──', fontFamily: 'font-cinzel', fontSize: 14, color: '#818cf8', align: 'center' },
+        { id: 'csg5', type: 'text', x: 50, y: 64, rotation: 0, zIndex: 5, text: 'Congratulations on reaching this summit. Your perseverance, intellectual courage, and relentless dedication have made this victory truly magnificent.', fontFamily: 'font-sans', fontSize: 14, color: '#e2e8f0', align: 'center' },
         { id: 'csg6', type: 'text', x: 50, y: 80, rotation: 0, zIndex: 6, text: 'Go Forth with Courage, Curiosity & Grace', fontFamily: 'font-serif', fontSize: 11, color: '#a5b4fc', align: 'center' },
-        { id: 'csg7', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_victory_trophy, width: 46, height: 46 }
+        { id: 'csg7', type: 'sticker', x: 84, y: 86, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_victory_trophy, width: 42, height: 42 }
       ]
     }
   },
@@ -1254,13 +1238,12 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       coverColor: '#1c241c',
       coverEmoji: '🕊️',
       elements: [
-        { id: 'gsp1', type: 'text', x: 50, y: 15, rotation: 0, zIndex: 1, text: 'GENTLE COMFORT & SOLACE', fontFamily: 'font-cinzel', fontSize: 11, color: '#3f6212', align: 'center', bold: true },
-        { id: 'gsp2', type: 'sticker', x: 50, y: 28, rotation: 0, zIndex: 2, src: BESPOKE_ASSETS_MAP.art_peace_dove, width: 54, height: 54 },
-        { id: 'gsp3', type: 'text', x: 50, y: 42, rotation: 0, zIndex: 3, text: 'With Deepest Sympathy', fontFamily: 'font-serif', fontSize: 34, color: '#14532d', align: 'center', italic: true },
-        { id: 'gsp4', type: 'text', x: 50, y: 52, rotation: 0, zIndex: 4, text: '── ✦ ──', fontFamily: 'font-cinzel', fontSize: 14, color: '#4d7c0f', align: 'center' },
-        { id: 'gsp5', type: 'text', x: 50, y: 66, rotation: 0, zIndex: 5, text: 'May the tender memories of your beloved bring quiet solace and gentle strength to your spirit during the days ahead. We walk beside you in thoughts.', fontFamily: 'font-cormorant', fontSize: 15, color: '#1e3a1e', align: 'center', italic: true },
-        { id: 'gsp6', type: 'text', x: 50, y: 80, rotation: 0, zIndex: 6, text: 'In Loving Remembrance & Lifelong Care', fontFamily: 'font-serif', fontSize: 11, color: '#3f6212', align: 'center' },
-        { id: 'gsp7', type: 'sticker', x: 50, y: 91, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.art_lavender_sprig, width: 44, height: 44 }
+        { id: 'gsp2', type: 'sticker', x: 82, y: 15, rotation: -6, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_peace_dove, width: 40, height: 40 },
+        { id: 'gsp1', type: 'text', x: 50, y: 24, rotation: 0, zIndex: 2, text: 'GENTLE COMFORT & SOLACE', fontFamily: 'font-cinzel', fontSize: 11, color: '#3f6212', align: 'center', bold: true },
+        { id: 'gsp3', type: 'text', x: 50, y: 38, rotation: 0, zIndex: 3, text: 'With Deepest Sympathy', fontFamily: 'font-serif', fontSize: 34, color: '#14532d', align: 'center', italic: true },
+        { id: 'gsp4', type: 'text', x: 50, y: 48, rotation: 0, zIndex: 4, text: '── ✦ ──', fontFamily: 'font-cinzel', fontSize: 14, color: '#4d7c0f', align: 'center' },
+        { id: 'gsp5', type: 'text', x: 50, y: 64, rotation: 0, zIndex: 5, text: 'May the tender memories of your beloved bring quiet solace and gentle strength to your spirit during the days ahead. We walk beside you in thoughts.', fontFamily: 'font-cormorant', fontSize: 15, color: '#1e3a1e', align: 'center', italic: true },
+        { id: 'gsp6', type: 'text', x: 50, y: 80, rotation: 0, zIndex: 6, text: 'In Loving Remembrance & Lifelong Care', fontFamily: 'font-serif', fontSize: 11, color: '#3f6212', align: 'center' }
       ]
     }
   },
@@ -1281,12 +1264,11 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       aspectRatio: 'portrait',
       musicTrack: 'halloween',
       elements: [
-        { id: 'hlw1', type: 'text', x: 50, y: 18, rotation: 0, zIndex: 1, text: 'HAPPY HALLOWEEN', fontFamily: 'font-cinzel', fontSize: 34, color: '#f97316', align: 'center', bold: true, textGlowColor: '#ea580c', textGlowRadius: 16 },
-        { id: 'hlw2', type: 'text', x: 50, y: 44, rotation: -2, zIndex: 2, text: 'Trick or Treat & Spooky Screams!', fontFamily: 'font-dancing', fontSize: 26, color: '#fef08a', align: 'center', bold: true },
-        { id: 'hlw3', type: 'text', x: 50, y: 74, rotation: 0, zIndex: 3, text: 'Wishing you a night full of witchy brews, sweet candy treats, and thrilling autumn chills!', fontFamily: 'font-sans', fontSize: 15, color: '#f4f4f5', align: 'center' },
-        { id: 'hlw4', type: 'sticker', x: 18, y: 28, rotation: -12, zIndex: 4, src: BESPOKE_ASSETS_MAP.art_midnight_bat },
-        { id: 'hlw5', type: 'sticker', x: 82, y: 28, rotation: 12, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_autumn_pumpkin },
-        { id: 'hlw6', type: 'sticker', x: 50, y: 56, rotation: 0, zIndex: 6, src: BESPOKE_ASSETS_MAP.art_midnight_bat }
+        { id: 'hlw4', type: 'sticker', x: 16, y: 16, rotation: -18, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_midnight_bat, width: 44, height: 44 },
+        { id: 'hlw1', type: 'text', x: 50, y: 22, rotation: 0, zIndex: 2, text: 'HAPPY HALLOWEEN', fontFamily: 'font-cinzel', fontSize: 34, color: '#f97316', align: 'center', bold: true, textGlowColor: '#ea580c', textGlowRadius: 16 },
+        { id: 'hlw2', type: 'text', x: 50, y: 44, rotation: -2, zIndex: 3, text: 'Trick or Treat & Spooky Screams!', fontFamily: 'font-dancing', fontSize: 26, color: '#fef08a', align: 'center', bold: true },
+        { id: 'hlw3', type: 'text', x: 50, y: 72, rotation: 0, zIndex: 4, text: 'Wishing you a night full of witchy brews, sweet candy treats, and thrilling autumn chills!', fontFamily: 'font-sans', fontSize: 15, color: '#f4f4f5', align: 'center' },
+        { id: 'hlw5', type: 'sticker', x: 84, y: 86, rotation: 8, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_autumn_pumpkin, width: 48, height: 48 }
       ]
     }
   },
@@ -1304,11 +1286,11 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       aspectRatio: 'portrait',
       musicTrack: 'halloween',
       elements: [
-        { id: 'hlc1', type: 'text', x: 50, y: 20, rotation: 0, zIndex: 1, text: 'JUST CREEPIN’ IT REAL', fontFamily: 'font-caveat', fontSize: 40, color: '#fed7aa', align: 'center', bold: true },
-        { id: 'hlc2', type: 'text', x: 50, y: 48, rotation: 0, zIndex: 2, text: 'HAVE A FA-BOO-LOUS HALLOWEEN', fontFamily: 'font-serif', fontSize: 22, color: '#fbbf24', align: 'center', bold: true },
-        { id: 'hlc3', type: 'text', x: 50, y: 76, rotation: 0, zIndex: 3, text: 'May your cauldron bubble with happiness, sweet laughter, and mounds of chocolate candy!', fontFamily: 'font-sans', fontSize: 14, color: '#ffedd5', align: 'center' },
-        { id: 'hlc4', type: 'sticker', x: 20, y: 35, rotation: -15, zIndex: 4, src: BESPOKE_ASSETS_MAP.art_autumn_pumpkin },
-        { id: 'hlc5', type: 'sticker', x: 80, y: 35, rotation: 15, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_autumn_maple }
+        { id: 'hlc5', type: 'sticker', x: 84, y: 16, rotation: 25, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_autumn_maple, width: 42, height: 42 },
+        { id: 'hlc1', type: 'text', x: 50, y: 22, rotation: 0, zIndex: 2, text: 'JUST CREEPIN’ IT REAL', fontFamily: 'font-caveat', fontSize: 40, color: '#fed7aa', align: 'center', bold: true },
+        { id: 'hlc2', type: 'text', x: 50, y: 46, rotation: 0, zIndex: 3, text: 'HAVE A FA-BOO-LOUS HALLOWEEN', fontFamily: 'font-serif', fontSize: 22, color: '#fbbf24', align: 'center', bold: true },
+        { id: 'hlc3', type: 'text', x: 50, y: 74, rotation: 0, zIndex: 4, text: 'May your cauldron bubble with happiness, sweet laughter, and mounds of chocolate candy!', fontFamily: 'font-sans', fontSize: 14, color: '#ffedd5', align: 'center' },
+        { id: 'hlc4', type: 'sticker', x: 18, y: 86, rotation: -10, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_autumn_pumpkin, width: 48, height: 48 }
       ]
     }
   },
@@ -1326,11 +1308,11 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       aspectRatio: 'portrait',
       musicTrack: 'halloween',
       elements: [
-        { id: 'hmp1', type: 'text', x: 50, y: 16, rotation: 0, zIndex: 1, text: 'HAPPY HALLOWEEN', fontFamily: 'font-cinzel', fontSize: 32, color: '#f97316', align: 'center', bold: true, textGlowColor: '#ea580c', textGlowRadius: 14 },
-        { id: 'hmp2', type: 'text', x: 50, y: 44, rotation: -1, zIndex: 2, text: 'Wicked Whispers & Candlelight', fontFamily: 'font-dancing', fontSize: 24, color: '#fed7aa', align: 'center', bold: true },
-        { id: 'hmp3', type: 'text', x: 50, y: 76, rotation: 0, zIndex: 3, text: 'May your night be blessed with cozy autumn magic, sweet treats, and feline curiosity!', fontFamily: 'font-sans', fontSize: 14, color: '#ffedd5', align: 'center' },
-        { id: 'hmp4', type: 'sticker', x: 22, y: 30, rotation: -10, zIndex: 4, src: BESPOKE_ASSETS_MAP.art_midnight_bat },
-        { id: 'hmp5', type: 'sticker', x: 78, y: 30, rotation: 10, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_autumn_pumpkin }
+        { id: 'hmp4', type: 'sticker', x: 82, y: 15, rotation: 15, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_midnight_bat, width: 44, height: 44 },
+        { id: 'hmp1', type: 'text', x: 50, y: 20, rotation: 0, zIndex: 2, text: 'HAPPY HALLOWEEN', fontFamily: 'font-cinzel', fontSize: 32, color: '#f97316', align: 'center', bold: true, textGlowColor: '#ea580c', textGlowRadius: 14 },
+        { id: 'hmp2', type: 'text', x: 50, y: 44, rotation: -1, zIndex: 3, text: 'Wicked Whispers & Candlelight', fontFamily: 'font-dancing', fontSize: 24, color: '#fed7aa', align: 'center', bold: true },
+        { id: 'hmp3', type: 'text', x: 50, y: 74, rotation: 0, zIndex: 4, text: 'May your night be blessed with cozy autumn magic, sweet treats, and feline curiosity!', fontFamily: 'font-sans', fontSize: 14, color: '#ffedd5', align: 'center' },
+        { id: 'hmp5', type: 'sticker', x: 18, y: 86, rotation: -8, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_autumn_pumpkin, width: 46, height: 46 }
       ]
     }
   },
@@ -1348,11 +1330,11 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       aspectRatio: 'portrait',
       musicTrack: 'acoustic',
       elements: [
-        { id: 'ath1', type: 'text', x: 50, y: 18, rotation: 0, zIndex: 1, text: 'Grateful & Blessed', fontFamily: 'font-serif', fontSize: 36, color: '#fef3c7', align: 'center', bold: true },
-        { id: 'ath2', type: 'text', x: 50, y: 46, rotation: 0, zIndex: 2, text: 'Warm Autumn Harvest Wishes', fontFamily: 'font-dancing', fontSize: 26, color: '#fbbf24', align: 'center' },
-        { id: 'ath3', type: 'text', x: 50, y: 74, rotation: 0, zIndex: 3, text: 'Wishing you cozy evenings, laughter around the dinner table, and hearts full of gratitude this season.', fontFamily: 'font-sans', fontSize: 14, color: '#ffedd5', align: 'center' },
-        { id: 'ath4', type: 'sticker', x: 50, y: 32, rotation: 0, zIndex: 4, src: BESPOKE_ASSETS_MAP.art_autumn_maple },
-        { id: 'ath5', type: 'sticker', x: 80, y: 60, rotation: 12, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_golden_sunflower }
+        { id: 'ath4', type: 'sticker', x: 84, y: 16, rotation: 20, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_autumn_maple, width: 40, height: 40 },
+        { id: 'ath1', type: 'text', x: 50, y: 22, rotation: 0, zIndex: 2, text: 'Grateful & Blessed', fontFamily: 'font-serif', fontSize: 36, color: '#fef3c7', align: 'center', bold: true },
+        { id: 'ath2', type: 'text', x: 50, y: 44, rotation: 0, zIndex: 3, text: 'Warm Autumn Harvest Wishes', fontFamily: 'font-dancing', fontSize: 26, color: '#fbbf24', align: 'center' },
+        { id: 'ath3', type: 'text', x: 50, y: 72, rotation: 0, zIndex: 4, text: 'Wishing you cozy evenings, laughter around the dinner table, and hearts full of gratitude this season.', fontFamily: 'font-sans', fontSize: 14, color: '#ffedd5', align: 'center' },
+        { id: 'ath5', type: 'sticker', x: 84, y: 86, rotation: 10, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_golden_sunflower, width: 44, height: 44 }
       ]
     }
   },
@@ -1370,11 +1352,11 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       aspectRatio: 'portrait',
       musicTrack: 'meditation',
       elements: [
-        { id: 'ccw1', type: 'text', x: 50, y: 18, rotation: 0, zIndex: 1, text: 'REST & HEAL GENTLY', fontFamily: 'font-serif', fontSize: 32, color: '#fef3c7', align: 'center', bold: true },
-        { id: 'ccw2', type: 'text', x: 50, y: 46, rotation: -1, zIndex: 2, text: 'Sending Warm Thoughts & Cozy Hugs', fontFamily: 'font-caveat', fontSize: 26, color: '#fdba74', align: 'center', bold: true },
-        { id: 'ccw3', type: 'text', x: 50, y: 76, rotation: 0, zIndex: 3, text: 'Take all the quiet time you need to rest and recover. You are held closely in my heart and thoughts.', fontFamily: 'font-sans', fontSize: 14, color: '#f5f5f4', align: 'center' },
-        { id: 'ccw4', type: 'sticker', x: 50, y: 32, rotation: 0, zIndex: 4, src: BESPOKE_ASSETS_MAP.art_cozy_coffee },
-        { id: 'ccw5', type: 'sticker', x: 20, y: 62, rotation: -8, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_lavender_sprig }
+        { id: 'ccw5', type: 'sticker', x: 84, y: 16, rotation: 15, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_lavender_sprig, width: 40, height: 40 },
+        { id: 'ccw1', type: 'text', x: 50, y: 22, rotation: 0, zIndex: 2, text: 'REST & HEAL GENTLY', fontFamily: 'font-serif', fontSize: 32, color: '#fef3c7', align: 'center', bold: true },
+        { id: 'ccw2', type: 'text', x: 50, y: 44, rotation: -1, zIndex: 3, text: 'Sending Warm Thoughts & Cozy Hugs', fontFamily: 'font-caveat', fontSize: 26, color: '#fdba74', align: 'center', bold: true },
+        { id: 'ccw3', type: 'text', x: 50, y: 72, rotation: 0, zIndex: 4, text: 'Take all the quiet time you need to rest and recover. You are held closely in my heart and thoughts.', fontFamily: 'font-sans', fontSize: 14, color: '#f5f5f4', align: 'center' },
+        { id: 'ccw4', type: 'sticker', x: 18, y: 86, rotation: 0, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_cozy_coffee, width: 44, height: 44 }
       ]
     }
   },
@@ -1395,11 +1377,11 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       aspectRatio: 'portrait',
       musicTrack: 'anniversary',
       elements: [
-        { id: 'gfd1', type: 'text', x: 50, y: 22, rotation: 0, zIndex: 1, text: 'HAPPY ANNIVERSARY', fontFamily: 'font-dancing', fontSize: 36, color: '#ffffff', align: 'center', bold: true, textShadowColor: '#be123c', textShadowBlur: 8 },
-        { id: 'gfd2', type: 'text', x: 50, y: 48, rotation: 0, zIndex: 2, text: 'You are my favorite dream come true', fontFamily: 'font-vibes', fontSize: 28, color: '#fef08a', align: 'center', textGlowColor: '#facc15', textGlowRadius: 10 },
-        { id: 'gfd3', type: 'text', x: 50, y: 76, rotation: 0, zIndex: 3, text: 'Living life by your side feels like stepping straight into a magical Studio Ghibli fairytale. I love you endlessly!', fontFamily: 'font-sans', fontSize: 14, color: '#ffffff', align: 'center' },
-        { id: 'gfd4', type: 'sticker', x: 12, y: 15, rotation: -10, zIndex: 4, src: BESPOKE_ASSETS_MAP.art_garden_butterfly },
-        { id: 'gfd5', type: 'sticker', x: 88, y: 15, rotation: 10, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_sakura_blossom }
+        { id: 'gfd4', type: 'sticker', x: 14, y: 15, rotation: -12, zIndex: 1, src: BESPOKE_ASSETS_MAP.art_garden_butterfly, width: 38, height: 38 },
+        { id: 'gfd1', type: 'text', x: 50, y: 22, rotation: 0, zIndex: 2, text: 'HAPPY ANNIVERSARY', fontFamily: 'font-dancing', fontSize: 36, color: '#ffffff', align: 'center', bold: true, textShadowColor: '#be123c', textShadowBlur: 8 },
+        { id: 'gfd2', type: 'text', x: 50, y: 46, rotation: 0, zIndex: 3, text: 'You are my favorite dream come true', fontFamily: 'font-vibes', fontSize: 28, color: '#fef08a', align: 'center', textGlowColor: '#facc15', textGlowRadius: 10 },
+        { id: 'gfd3', type: 'text', x: 50, y: 74, rotation: 0, zIndex: 4, text: 'Living life by your side feels like stepping straight into a magical Studio Ghibli fairytale. I love you endlessly!', fontFamily: 'font-sans', fontSize: 14, color: '#ffffff', align: 'center' },
+        { id: 'gfd5', type: 'sticker', x: 86, y: 86, rotation: 8, zIndex: 5, src: BESPOKE_ASSETS_MAP.art_sakura_blossom, width: 40, height: 40 }
       ]
     }
   },
@@ -1417,10 +1399,10 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       aspectRatio: 'portrait',
       musicTrack: 'anniversary',
       elements: [
-        { id: 'gfe1', type: 'text', x: 50, y: 18, rotation: 0, zIndex: 1, text: 'TO MY FAVORITE PERSON', fontFamily: 'font-cinzel', fontSize: 26, color: '#881337', align: 'center', bold: true },
-        { id: 'gfe2', type: 'text', x: 50, y: 38, rotation: 0, zIndex: 2, text: 'CELEBRATING OUR LOVE', fontFamily: 'font-serif', fontSize: 34, color: '#9f1239', align: 'center', bold: true, italic: true },
+        { id: 'gfe1', type: 'text', x: 50, y: 22, rotation: 0, zIndex: 1, text: 'TO MY FAVORITE PERSON', fontFamily: 'font-cinzel', fontSize: 26, color: '#881337', align: 'center', bold: true },
+        { id: 'gfe2', type: 'text', x: 50, y: 44, rotation: 0, zIndex: 2, text: 'CELEBRATING OUR LOVE', fontFamily: 'font-serif', fontSize: 34, color: '#9f1239', align: 'center', bold: true, italic: true },
         { id: 'gfe3', type: 'text', x: 50, y: 72, rotation: 0, zIndex: 3, text: 'Thank you for filling my ordinary days with extraordinary magic, endless warmth, and boundless joy.', fontFamily: 'font-sans', fontSize: 15, color: '#4c0519', align: 'center' },
-        { id: 'gfe4', type: 'sticker', x: 50, y: 55, rotation: 0, zIndex: 4, src: BESPOKE_ASSETS_MAP.art_wax_seal_gold }
+        { id: 'gfe4', type: 'sticker', x: 84, y: 86, rotation: -6, zIndex: 4, src: BESPOKE_ASSETS_MAP.art_wax_seal_gold, width: 42, height: 42 }
       ]
     }
   },
@@ -1458,10 +1440,9 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       aspectRatio: 'portrait',
       musicTrack: 'anniversary',
       elements: [
-        { id: 'gfm1', type: 'text', x: 50, y: 20, rotation: 0, zIndex: 1, text: 'My Soulmate & Best Friend', fontFamily: 'font-vibes', fontSize: 44, color: '#fca5a5', align: 'center', textGlowColor: '#f43f5e', textGlowRadius: 12 },
+        { id: 'gfm1', type: 'text', x: 50, y: 24, rotation: 0, zIndex: 1, text: 'My Soulmate & Best Friend', fontFamily: 'font-vibes', fontSize: 44, color: '#fca5a5', align: 'center', textGlowColor: '#f43f5e', textGlowRadius: 12 },
         { id: 'gfm2', type: 'text', x: 50, y: 50, rotation: 0, zIndex: 2, text: 'TO EVERLASTING LOVE', fontFamily: 'font-cinzel', fontSize: 24, color: '#fef08a', align: 'center', bold: true, textGradient: 'linear-gradient(135deg, #fef08a, #facc15, #f43f5e)' },
-        { id: 'gfm3', type: 'text', x: 50, y: 78, rotation: 0, zIndex: 3, text: 'In a galaxy of billions, my heart will always choose you. Today, tomorrow, and for all eternity.', fontFamily: 'font-sans', fontSize: 15, color: '#f1f5f9', align: 'center' },
-        { id: 'gfm4', type: 'sticker', x: 50, y: 35, rotation: 0, zIndex: 4, src: BESPOKE_ASSETS_MAP.art_vintage_rose }
+        { id: 'gfm3', type: 'text', x: 50, y: 78, rotation: 0, zIndex: 3, text: 'In a galaxy of billions, my heart will always choose you. Today, tomorrow, and for all eternity.', fontFamily: 'font-sans', fontSize: 15, color: '#f1f5f9', align: 'center' }
       ]
     }
   },

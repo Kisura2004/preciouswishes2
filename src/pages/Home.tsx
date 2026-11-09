@@ -26,7 +26,7 @@ import {
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { CatHeartLogo } from '../components/CatHeartLogo';
 import { OCCASIONS_LIST, QUICK_BUILD_TEMPLATES, QuickTemplate } from '../constants';
-import CardWorkspace from '../components/CardWorkspace';
+import TemplatePreviewModal from '../components/TemplatePreviewModal';
 import StarryBackground3D from '../components/three/StarryBackground3D';
 import ScrollFade from '../components/common/ScrollFade';
 import Interactive3DTiltCard from '../components/common/Interactive3DTiltCard';
@@ -1165,59 +1165,15 @@ export default function Home() {
         </div>
       </section>
 
-      {/* QUICK PREVIEW MODAL */}
-      {previewTemplate && (
-        <div 
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 sm:p-4 backdrop-blur-xs animate-fadeIn"
-          onClick={() => setPreviewTemplate(null)}
-        >
-          <div 
-            className="w-full max-w-lg rounded-3xl bg-white border border-stone-200 p-5 sm:p-6 shadow-2xl space-y-4 max-h-[94vh] flex flex-col"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex justify-between items-center border-b border-stone-100 pb-3">
-              <div>
-                <h3 className="text-base font-bold font-serif text-stone-900 leading-snug">{previewTemplate.title}</h3>
-                <span className="text-[10px] font-mono text-amber-700 uppercase tracking-wider">{previewTemplate.tag || previewTemplate.occasion}</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setPreviewTemplate(null)}
-                className="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-500 hover:text-stone-900 flex items-center justify-center transition cursor-pointer"
-                aria-label="Close Preview"
-              >
-                <X size={16} />
-              </button>
-            </div>
-
-            <div className="w-full h-[460px] sm:h-[500px] flex items-center justify-center overflow-hidden rounded-2xl bg-stone-50/80 border border-stone-100 p-2">
-              <CardWorkspace design={previewTemplate.design} readOnly={true} hideToolbar={true} />
-            </div>
-
-            <div className="flex items-center justify-between gap-3 pt-2 border-t border-stone-100">
-              <button
-                type="button"
-                onClick={() => setPreviewTemplate(null)}
-                className="px-4 py-2 rounded-xl text-xs font-bold text-stone-600 hover:bg-stone-100 cursor-pointer"
-              >
-                Close
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  const tId = previewTemplate.id;
-                  setPreviewTemplate(null);
-                  navigate(`/create?template=${tId}`);
-                }}
-                className="px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-bold cursor-pointer shadow-sm active:scale-98 transition flex items-center gap-1.5"
-              >
-                <span>Customize This Card</span>
-                <ArrowRight size={13} />
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* FULL TEMPLATE PREVIEW MODAL */}
+      <TemplatePreviewModal
+        template={previewTemplate}
+        onClose={() => setPreviewTemplate(null)}
+        onCustomize={(tpl) => {
+          setPreviewTemplate(null);
+          navigate(`/create?template=${tpl.id}`);
+        }}
+      />
 
     </div>
   );

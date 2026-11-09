@@ -28,6 +28,7 @@ import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { QUICK_BUILD_TEMPLATES } from '../constants';
 import { trackCustomEvent } from '../hooks/usePageTracker';
 import { CardTemplatePreview } from '../components/CardTemplatePreview';
+import { TemplatePreviewModal } from '../components/TemplatePreviewModal';
 
 export type KeywordPageType = 
   | 'greeting-card-generator' 
@@ -531,6 +532,7 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
   const [isCopied, setIsCopied] = useState<boolean>(false);
   const [isGenerating, setIsGenerating] = useState<boolean>(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const [previewTemplate, setPreviewTemplate] = useState<(typeof QUICK_BUILD_TEMPLATES)[0] | null>(null);
 
   // Filter templates
   const matchingTemplates = config.occasionFilter === 'all'
@@ -888,7 +890,7 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
                       <CardTemplatePreview
                         title={template.title}
                         design={template.design}
-                        onClick={() => navigate(`/create?template=${template.id}`)}
+                        onClick={() => setPreviewTemplate(template)}
                         className="rounded-none border-0 shadow-none hover:shadow-none"
                       />
                     </div>
@@ -1126,6 +1128,16 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
         </section>
 
       </main>
+
+      {/* FULL TEMPLATE PREVIEW MODAL */}
+      <TemplatePreviewModal
+        template={previewTemplate}
+        onClose={() => setPreviewTemplate(null)}
+        onCustomize={(tpl) => {
+          setPreviewTemplate(null);
+          navigate(`/create?template=${tpl.id}`);
+        }}
+      />
 
     </div>
   );
