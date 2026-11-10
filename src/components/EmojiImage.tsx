@@ -21,7 +21,7 @@ export default function EmojiImage({ emoji, className, alt, style }: EmojiImageP
         alt={alt || 'Custom stamp'} 
         className={`${className || ''} object-contain pointer-events-none select-none`}
         style={style}
-        crossOrigin={emoji.startsWith('data:') ? undefined : 'anonymous'}
+        crossOrigin={emoji.startsWith('http') ? 'anonymous' : undefined}
       />
     );
   }
