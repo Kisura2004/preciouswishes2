@@ -18,7 +18,6 @@ import {
   Gift,
   BookOpen,
   Award,
-  CheckCircle2,
   Check,
   Flame,
   Star
@@ -613,11 +612,6 @@ export default function Home() {
               >
                 <span>Browse Friendship Wishes &rarr;</span>
               </Link>
-            </div>
-
-            <div className="text-[11px] text-stone-500 font-light flex items-center justify-center gap-2 pt-1">
-              <CheckCircle2 size={13} className="text-emerald-600" />
-              <span>Recipients can immediately reply with their own return wish in 1 click!</span>
             </div>
 
           </div>
