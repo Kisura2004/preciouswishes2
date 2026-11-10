@@ -33,14 +33,13 @@ export const CURATED_GALLERY_SHOWCASE: GalleryShowcaseCard[] = [
       coverTitle: 'For My One & Only',
       coverSubtitle: 'A gentle twilight wish delivered with love',
       coverEmoji: 'none',
-      coverStampImage: BESPOKE_ASSETS_MAP.glow_23_lotus,
+      coverStampImage: BESPOKE_ASSETS_MAP.cherry_blossom,
       elements: [
         { id: 'gb1', type: 'text', x: 50, y: 22, rotation: 0, zIndex: 2, text: 'HAPPY ANNIVERSARY', fontFamily: 'font-dancing', fontSize: 34, color: '#ffffff', align: 'center', bold: true, textShadowColor: 'rgba(190, 18, 60, 0.8)', textShadowBlur: 10 },
         { id: 'gb2', type: 'text', x: 50, y: 46, rotation: 0, zIndex: 3, text: 'You are my favorite dream come true', fontFamily: 'font-vibes', fontSize: 26, color: '#fef08a', align: 'center', textGlowColor: '#facc15', textGlowRadius: 10 },
         { id: 'gb3', type: 'text', x: 50, y: 74, rotation: 0, zIndex: 4, text: 'Living life by your side feels like walking through a warm sunlit fairytale. Thank you for every laugh, embrace, and quiet cup of tea.', fontFamily: 'font-sans', fontSize: 14, color: '#ffffff', align: 'center', textShadowColor: 'rgba(0,0,0,0.4)', textShadowBlur: 4 },
-        { id: 'gb4', type: 'sticker', x: 16, y: 16, rotation: -12, zIndex: 5, src: BESPOKE_ASSETS_MAP.glow_21_butterfly, width: 38, height: 38 },
-        { id: 'gb5', type: 'sticker', x: 84, y: 16, rotation: 12, zIndex: 6, src: BESPOKE_ASSETS_MAP.glow_01_heart, width: 38, height: 38 },
-        { id: 'gb6', type: 'sticker', x: 50, y: 58, rotation: 0, zIndex: 7, src: BESPOKE_ASSETS_MAP.glow_33_wreath, width: 32, height: 32 }
+        { id: 'gb4', type: 'sticker', x: 16, y: 16, rotation: -12, zIndex: 5, src: BESPOKE_ASSETS_MAP.monarch_butterfly, width: 38, height: 38 },
+        { id: 'gb5', type: 'sticker', x: 84, y: 16, rotation: 12, zIndex: 6, src: BESPOKE_ASSETS_MAP.twin_hearts, width: 38, height: 38 }
       ]
     }
   },
@@ -63,12 +62,12 @@ export const CURATED_GALLERY_SHOWCASE: GalleryShowcaseCard[] = [
       coverTitle: 'Our Story in Sunlight',
       coverSubtitle: 'Handcrafted with warmth and quiet joy',
       coverEmoji: 'none',
-      coverStampImage: BESPOKE_ASSETS_MAP.glow_40_seal,
+      coverStampImage: BESPOKE_ASSETS_MAP.radiant_sunflower,
       elements: [
         { id: 'cw1', type: 'text', x: 50, y: 24, rotation: 0, zIndex: 2, text: 'Home Is Wherever You Are', fontFamily: 'font-caveat', fontSize: 40, color: '#451a03', align: 'center', bold: true, textShadowColor: 'rgba(255,255,255,0.7)', textShadowBlur: 8 },
         { id: 'cw2', type: 'text', x: 50, y: 48, rotation: 0, zIndex: 3, text: 'OUR BEAUTIFUL DAYS', fontFamily: 'font-cinzel', fontSize: 20, color: '#78350f', align: 'center', bold: true },
         { id: 'cw3', type: 'text', x: 50, y: 74, rotation: 0, zIndex: 4, text: 'Loving you is as natural as breathing and as warm as a lazy Sunday afternoon in the countryside. I treasure you endlessly.', fontFamily: 'font-sans', fontSize: 14, color: '#271003', align: 'center' },
-        { id: 'cw4', type: 'sticker', x: 50, y: 58, rotation: 0, zIndex: 5, src: BESPOKE_ASSETS_MAP.glow_40_seal, width: 34, height: 34 }
+        { id: 'cw4', type: 'sticker', x: 50, y: 58, rotation: 0, zIndex: 5, src: BESPOKE_ASSETS_MAP.radiant_sunflower, width: 34, height: 34 }
       ]
     }
   },
@@ -91,13 +90,13 @@ export const CURATED_GALLERY_SHOWCASE: GalleryShowcaseCard[] = [
       coverTitle: 'Deeply Thankful',
       coverSubtitle: 'For your kindness, care, and generosity',
       coverEmoji: 'none',
-      coverStampImage: BESPOKE_ASSETS_MAP.glow_04_lantern,
+      coverStampImage: BESPOKE_ASSETS_MAP.maple_leaf,
       elements: [
         { id: 'wt1', type: 'text', x: 50, y: 22, rotation: 0, zIndex: 2, text: 'WITH HEARTFELT GRATITUDE', fontFamily: 'font-cinzel', fontSize: 28, color: '#78350f', align: 'center', bold: true },
         { id: 'wt2', type: 'text', x: 50, y: 44, rotation: 0, zIndex: 3, text: 'Thank You For Everything', fontFamily: 'font-vibes', fontSize: 36, color: '#9a3412', align: 'center' },
         { id: 'wt3', type: 'text', x: 50, y: 72, rotation: 0, zIndex: 4, text: 'Your endless generosity, warm smile, and constant support made an incredible difference. Wishing you all the happiness and peace you give so freely to others.', fontFamily: 'font-sans', fontSize: 15, color: '#431407', align: 'center' },
-        { id: 'wt4', type: 'sticker', x: 18, y: 48, rotation: -8, zIndex: 5, src: BESPOKE_ASSETS_MAP.glow_05_sparkle, width: 36, height: 36 },
-        { id: 'wt5', type: 'sticker', x: 82, y: 48, rotation: 8, zIndex: 6, src: BESPOKE_ASSETS_MAP.glow_04_lantern, width: 36, height: 36 }
+        { id: 'wt4', type: 'sticker', x: 18, y: 48, rotation: -8, zIndex: 5, src: BESPOKE_ASSETS_MAP.maple_leaf, width: 36, height: 36 },
+        { id: 'wt5', type: 'sticker', x: 82, y: 48, rotation: 8, zIndex: 6, src: BESPOKE_ASSETS_MAP.steaming_coffee, width: 36, height: 36 }
       ]
     }
   },
@@ -120,14 +119,14 @@ export const CURATED_GALLERY_SHOWCASE: GalleryShowcaseCard[] = [
       coverTitle: 'Warmest Holiday Wishes',
       coverSubtitle: 'May your hearth be cozy and your spirits bright',
       coverEmoji: 'none',
-      coverStampImage: BESPOKE_ASSETS_MAP.glow_04_lantern,
+      coverStampImage: BESPOKE_ASSETS_MAP.christmas_tree,
       elements: [
         { id: 'ch1', type: 'text', x: 50, y: 20, rotation: 0, zIndex: 2, text: 'WARM HOLIDAY WISHES', fontFamily: 'font-cinzel', fontSize: 26, color: '#fef08a', align: 'center', bold: true, textShadowColor: '#b45309', textShadowBlur: 8 },
         { id: 'ch2', type: 'text', x: 50, y: 44, rotation: 0, zIndex: 3, text: 'May Your Days Be Cozy & Bright', fontFamily: 'font-dancing', fontSize: 32, color: '#ffffff', align: 'center', textShadowColor: 'rgba(0,0,0,0.6)', textShadowBlur: 6 },
         { id: 'ch3', type: 'text', x: 50, y: 72, rotation: 0, zIndex: 4, text: 'Gather close around the fire, sip some spiced hot cocoa, and share warm memories with the ones you love most.', fontFamily: 'font-sans', fontSize: 14, color: '#fef3c7', align: 'center' },
-        { id: 'ch4', type: 'sticker', x: 50, y: 56, rotation: 0, zIndex: 5, src: BESPOKE_ASSETS_MAP.glow_04_lantern, width: 36, height: 36 },
-        { id: 'ch5', type: 'sticker', x: 18, y: 22, rotation: -15, zIndex: 6, src: BESPOKE_ASSETS_MAP.glow_05_sparkle, width: 28, height: 28 },
-        { id: 'ch6', type: 'sticker', x: 82, y: 22, rotation: 15, zIndex: 7, src: BESPOKE_ASSETS_MAP.glow_09_gift_box, width: 32, height: 32 }
+        { id: 'ch4', type: 'sticker', x: 50, y: 56, rotation: 0, zIndex: 5, src: BESPOKE_ASSETS_MAP.christmas_tree, width: 36, height: 36 },
+        { id: 'ch5', type: 'sticker', x: 18, y: 22, rotation: -15, zIndex: 6, src: BESPOKE_ASSETS_MAP.holiday_bells, width: 32, height: 32 },
+        { id: 'ch6', type: 'sticker', x: 82, y: 22, rotation: 15, zIndex: 7, src: BESPOKE_ASSETS_MAP.santa_hat, width: 32, height: 32 }
       ]
     }
   },
@@ -150,14 +149,14 @@ export const CURATED_GALLERY_SHOWCASE: GalleryShowcaseCard[] = [
       coverTitle: 'Happy Birthday Celebration',
       coverSubtitle: 'Wishing you sunshine and sweet surprises',
       coverEmoji: 'none',
-      coverStampImage: BESPOKE_ASSETS_MAP.glow_12_cake,
+      coverStampImage: BESPOKE_ASSETS_MAP.cake,
       elements: [
         { id: 'fb1', type: 'text', x: 50, y: 22, rotation: 0, zIndex: 2, text: 'HAPPIEST BIRTHDAY!', fontFamily: 'font-dancing', fontSize: 34, color: '#831843', align: 'center', bold: true },
         { id: 'fb2', type: 'text', x: 50, y: 46, rotation: 0, zIndex: 3, text: 'May this year bloom with wonder', fontFamily: 'font-vibes', fontSize: 26, color: '#9d174d', align: 'center' },
         { id: 'fb3', type: 'text', x: 50, y: 72, rotation: 0, zIndex: 4, text: 'Sending you immense love, endless laughter, and beautiful new adventures. Enjoy your special celebration!', fontFamily: 'font-sans', fontSize: 14, color: '#500724', align: 'center' },
-        { id: 'fb4', type: 'sticker', x: 50, y: 57, rotation: 0, zIndex: 5, src: BESPOKE_ASSETS_MAP.glow_12_cake, width: 38, height: 38 },
-        { id: 'fb5', type: 'sticker', x: 20, y: 20, rotation: -10, zIndex: 6, src: BESPOKE_ASSETS_MAP.glow_26_balloon, width: 32, height: 32 },
-        { id: 'fb6', type: 'sticker', x: 80, y: 20, rotation: 10, zIndex: 7, src: BESPOKE_ASSETS_MAP.glow_11_party_popper, width: 32, height: 32 }
+        { id: 'fb4', type: 'sticker', x: 50, y: 57, rotation: 0, zIndex: 5, src: BESPOKE_ASSETS_MAP.cake, width: 38, height: 38 },
+        { id: 'fb5', type: 'sticker', x: 20, y: 20, rotation: -10, zIndex: 6, src: BESPOKE_ASSETS_MAP.balloons, width: 32, height: 32 },
+        { id: 'fb6', type: 'sticker', x: 80, y: 20, rotation: 10, zIndex: 7, src: BESPOKE_ASSETS_MAP.confetti, width: 32, height: 32 }
       ]
     }
   },
@@ -180,13 +179,13 @@ export const CURATED_GALLERY_SHOWCASE: GalleryShowcaseCard[] = [
       coverTitle: 'Raise a Toast',
       coverSubtitle: 'To another year of brilliance and joy',
       coverEmoji: 'none',
-      coverStampImage: BESPOKE_ASSETS_MAP.glow_22_champagne_flutes,
+      coverStampImage: BESPOKE_ASSETS_MAP.champagne_toast,
       elements: [
         { id: 'ct1', type: 'text', x: 50, y: 24, rotation: 0, zIndex: 2, text: 'CHEERS TO ANOTHER AMAZING YEAR', fontFamily: 'font-cinzel', fontSize: 26, color: '#713f12', align: 'center', bold: true },
         { id: 'ct2', type: 'text', x: 50, y: 46, rotation: 0, zIndex: 3, text: 'Happy Birthday to You', fontFamily: 'font-vibes', fontSize: 38, color: '#854d0e', align: 'center' },
         { id: 'ct3', type: 'text', x: 50, y: 74, rotation: 0, zIndex: 4, text: 'Here is to new milestones, cherished memories, and dreams realized. You deserve all the good things coming your way.', fontFamily: 'font-sans', fontSize: 14, color: '#422006', align: 'center' },
-        { id: 'ct4', type: 'sticker', x: 18, y: 48, rotation: -12, zIndex: 5, src: BESPOKE_ASSETS_MAP.glow_22_champagne_flutes, width: 38, height: 38 },
-        { id: 'ct5', type: 'sticker', x: 82, y: 48, rotation: 12, zIndex: 6, src: BESPOKE_ASSETS_MAP.glow_11_party_popper, width: 34, height: 34 }
+        { id: 'ct4', type: 'sticker', x: 18, y: 48, rotation: -12, zIndex: 5, src: BESPOKE_ASSETS_MAP.champagne_toast, width: 38, height: 38 },
+        { id: 'ct5', type: 'sticker', x: 82, y: 48, rotation: 12, zIndex: 6, src: BESPOKE_ASSETS_MAP.sparklers, width: 34, height: 34 }
       ]
     }
   },
@@ -209,14 +208,14 @@ export const CURATED_GALLERY_SHOWCASE: GalleryShowcaseCard[] = [
       coverTitle: 'To Love & Cherish',
       coverSubtitle: 'Celebrating two hearts joined in harmony',
       coverEmoji: 'none',
-      coverStampImage: BESPOKE_ASSETS_MAP.glow_25_heart_medallion,
+      coverStampImage: BESPOKE_ASSETS_MAP.wedding_rings,
       elements: [
         { id: 'ew1', type: 'text', x: 50, y: 22, rotation: 0, zIndex: 2, text: 'CONGRATULATIONS ON YOUR WEDDING', fontFamily: 'font-cinzel', fontSize: 24, color: '#134e4a', align: 'center', bold: true },
         { id: 'ew2', type: 'text', x: 50, y: 44, rotation: 0, zIndex: 3, text: 'A Lifetime of Love Begins Today', fontFamily: 'font-serif', fontSize: 28, color: '#115e59', align: 'center', italic: true },
         { id: 'ew3', type: 'text', x: 50, y: 72, rotation: 0, zIndex: 4, text: 'May your marriage be filled with tender moments, deep understanding, and boundless laughter for all the years to come.', fontFamily: 'font-sans', fontSize: 14, color: '#042f2e', align: 'center' },
-        { id: 'ew4', type: 'sticker', x: 50, y: 57, rotation: 0, zIndex: 5, src: BESPOKE_ASSETS_MAP.glow_28_dove, width: 36, height: 36 },
-        { id: 'ew5', type: 'sticker', x: 20, y: 22, rotation: -8, zIndex: 6, src: BESPOKE_ASSETS_MAP.glow_33_wreath, width: 32, height: 32 },
-        { id: 'ew6', type: 'sticker', x: 80, y: 22, rotation: 8, zIndex: 7, src: BESPOKE_ASSETS_MAP.glow_19_infinity, width: 32, height: 32 }
+        { id: 'ew4', type: 'sticker', x: 50, y: 57, rotation: 0, zIndex: 5, src: BESPOKE_ASSETS_MAP.wedding_rings, width: 36, height: 36 },
+        { id: 'ew5', type: 'sticker', x: 20, y: 22, rotation: -8, zIndex: 6, src: BESPOKE_ASSETS_MAP.roses, width: 32, height: 32 },
+        { id: 'ew6', type: 'sticker', x: 80, y: 22, rotation: 8, zIndex: 7, src: BESPOKE_ASSETS_MAP.diamond_ring, width: 32, height: 32 }
       ]
     }
   },
@@ -239,13 +238,13 @@ export const CURATED_GALLERY_SHOWCASE: GalleryShowcaseCard[] = [
       coverTitle: 'Peace & Serenity',
       coverSubtitle: 'Sending gentle thoughts your way',
       coverEmoji: 'none',
-      coverStampImage: BESPOKE_ASSETS_MAP.glow_03_shooting_star,
+      coverStampImage: BESPOKE_ASSETS_MAP.monarch_butterfly,
       elements: [
         { id: 'lf1', type: 'text', x: 50, y: 24, rotation: 0, zIndex: 2, text: 'THINKING OF YOU WITH WARMEST WISHES', fontFamily: 'font-cinzel', fontSize: 24, color: '#581c87', align: 'center', bold: true },
         { id: 'lf2', type: 'text', x: 50, y: 46, rotation: 0, zIndex: 3, text: 'Sending Comfort & Sunshine', fontFamily: 'font-dancing', fontSize: 34, color: '#6b21a8', align: 'center' },
         { id: 'lf3', type: 'text', x: 50, y: 74, rotation: 0, zIndex: 4, text: 'Just a gentle reminder of how much you are loved and appreciated. Take time to breathe, relax, and savor this beautiful day.', fontFamily: 'font-sans', fontSize: 14, color: '#3b0764', align: 'center' },
-        { id: 'lf4', type: 'sticker', x: 20, y: 48, rotation: -10, zIndex: 5, src: BESPOKE_ASSETS_MAP.glow_03_shooting_star, width: 34, height: 34 },
-        { id: 'lf5', type: 'sticker', x: 80, y: 48, rotation: 10, zIndex: 6, src: BESPOKE_ASSETS_MAP.glow_21_butterfly, width: 34, height: 34 }
+        { id: 'lf4', type: 'sticker', x: 20, y: 48, rotation: -10, zIndex: 5, src: BESPOKE_ASSETS_MAP.monarch_butterfly, width: 34, height: 34 },
+        { id: 'lf5', type: 'sticker', x: 80, y: 48, rotation: 10, zIndex: 6, src: BESPOKE_ASSETS_MAP.cherry_blossom, width: 34, height: 34 }
       ]
     }
   }

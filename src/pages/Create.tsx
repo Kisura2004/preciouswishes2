@@ -447,8 +447,8 @@ export default function Create() {
   };
 
   const handleAddSticker = (emoji: string) => {
-    const isGlowing = emoji.includes('/glowing/');
-    const defaultSz = isGlowing ? 56 : 50;
+    const isGraphic = emoji.includes('/assets/graphics/') || emoji.includes('/glowing/');
+    const defaultSz = isGraphic ? 56 : 50;
     const stkId = 'stk_' + Math.random().toString(36).substring(2, 9);
     const newSticker: CardElement = {
       id: stkId,
@@ -457,7 +457,7 @@ export default function Create() {
       y: 50 + (Math.random() * 12 - 6),
       width: defaultSz,
       height: defaultSz,
-      rotation: isGlowing ? 0 : Math.random() * 16 - 8,
+      rotation: isGraphic ? 0 : Math.random() * 16 - 8,
       zIndex: design.elements.length + 1,
       src: emoji,
       fontSize: defaultSz
@@ -2281,7 +2281,7 @@ export default function Create() {
                   })}
                 </div>
 
-                {/* Glowing Collection Highlight Banner */}
+                {/* Graphics Highlight Banner */}
                 {stickerCategoryFilter === 'all' && !stickerSearchQuery && (
                   <div className="p-2.5 rounded-xl bg-gradient-to-r from-stone-900 via-stone-850 to-stone-900 border border-amber-500/30 text-amber-200 flex items-center justify-between gap-2 shadow-xs">
                     <div className="flex items-center gap-2">
@@ -2289,8 +2289,8 @@ export default function Create() {
                         ✨
                       </div>
                       <div>
-                        <p className="text-[11px] font-bold text-amber-300">40 Glowing Celebration Icons</p>
-                        <p className="text-[9.5px] text-stone-300 leading-tight">Luminous graphics extracted from the new Wish Studio icon grid</p>
+                        <p className="text-[11px] font-bold text-amber-300">320 Glossy 3D Celebration Graphics</p>
+                        <p className="text-[9.5px] text-stone-300 leading-tight">Categorized across Celebrations, Love, Nature, Food, Symbols, Tech, Sports & Travel</p>
                       </div>
                     </div>
                   </div>
@@ -2301,7 +2301,11 @@ export default function Create() {
                   const query = stickerSearchQuery.trim().toLowerCase();
                   const filtered = STICKERS_GALLERY.filter((stk) => {
                     const matchesCategory = stickerCategoryFilter === 'all' || stk.category === stickerCategoryFilter;
-                    const matchesSearch = !query || stk.label.toLowerCase().includes(query) || stk.category.toLowerCase().includes(query);
+                    const matchesSearch =
+                      !query ||
+                      stk.label.toLowerCase().includes(query) ||
+                      stk.category.toLowerCase().includes(query) ||
+                      (stk as any).tags?.some((t: string) => t.toLowerCase().includes(query));
                     return matchesCategory && matchesSearch;
                   });
 
@@ -2311,7 +2315,7 @@ export default function Create() {
                         <Sparkles className="w-6 h-6 text-stone-300 mx-auto mb-2" />
                         <p className="text-xs font-bold text-stone-700">No graphics found</p>
                         <p className="text-[11px] text-stone-400 mt-1">
-                          No items matching &ldquo;{stickerSearchQuery}&rdquo;. Try searching &ldquo;heart&rdquo;, &ldquo;cake&rdquo;, &ldquo;star&rdquo;, or &ldquo;glow&rdquo;.
+                          No items matching &ldquo;{stickerSearchQuery}&rdquo;. Try searching &ldquo;cake&rdquo;, &ldquo;dog&rdquo;, &ldquo;rose&rdquo;, &ldquo;ring&rdquo;, or &ldquo;coffee&rdquo;.
                         </p>
                         <button
                           type="button"

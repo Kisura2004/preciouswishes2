@@ -2079,11 +2079,11 @@ export default function CardOpeningSimulation({
                   </label>
                   <div className="grid grid-cols-5 gap-2">
                     {[
-                      { uri: BESPOKE_ASSETS_MAP.glow_40_seal, label: 'Gold Wax Seal' },
-                      { uri: BESPOKE_ASSETS_MAP.glow_25_heart_medallion, label: 'Heart Medallion' },
-                      { uri: BESPOKE_ASSETS_MAP.glow_01_heart, label: 'Glowing Heart' },
-                      { uri: BESPOKE_ASSETS_MAP.glow_33_wreath, label: 'Victory Wreath' },
-                      { uri: BESPOKE_ASSETS_MAP.glow_28_dove, label: 'Peace Dove' }
+                      { uri: BESPOKE_ASSETS_MAP.diploma_scroll, label: 'Gold Wax Seal' },
+                      { uri: BESPOKE_ASSETS_MAP.love_letter, label: 'Heart Medallion' },
+                      { uri: BESPOKE_ASSETS_MAP.twin_hearts, label: 'Romantic Hearts' },
+                      { uri: BESPOKE_ASSETS_MAP.laurel_wreath, label: 'Victory Wreath' },
+                      { uri: BESPOKE_ASSETS_MAP.radiant_sunflower, label: 'Sunlight Bloom' }
                     ].map((emblem, i) => (
                       <button
                         key={i}
