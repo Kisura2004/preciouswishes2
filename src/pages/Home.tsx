@@ -766,9 +766,9 @@ export default function Home() {
             ))}
           </div>
 
-          {/* See More Templates Button */}
-          {filteredTemplates.length > visibleCount && (
-            <div className="flex justify-center pt-6">
+          {/* See More Templates & Browse All Templates Navigation */}
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-6">
+            {filteredTemplates.length > visibleCount && (
               <button
                 type="button"
                 onClick={() => setVisibleCount((prev) => prev + 8)}
@@ -777,8 +777,16 @@ export default function Home() {
                 <span>See More Templates</span>
                 <ChevronDown size={14} />
               </button>
-            </div>
-          )}
+            )}
+
+            <Link
+              to="/templates"
+              className="px-6 py-3 rounded-full border border-stone-300 bg-white hover:bg-stone-50 text-stone-900 text-xs font-bold transition flex items-center gap-2 cursor-pointer shadow-2xs hover:shadow-sm"
+            >
+              <span>See All Templates ({QUICK_BUILD_TEMPLATES.length})</span>
+              <ArrowRight size={14} className="text-amber-600" />
+            </Link>
+          </div>
 
           {filteredTemplates.length === 0 && (
             <div className="text-center py-12 space-y-3 bg-stone-50 rounded-2xl border border-stone-200/60">

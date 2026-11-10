@@ -1064,7 +1064,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     design: {
       occasion: 'birthday',
       backgroundColor: '#18181b',
-      backgroundImage: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=85',
+      backgroundImage: 'https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=1200&q=85',
       backgroundImageOpacity: 82,
       borderStyle: 'double',
       borderColor: '#fbbf24',
@@ -1097,7 +1097,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     design: {
       occasion: 'thankyou',
       backgroundColor: '#fff1f2',
-      backgroundImage: 'https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=1200&q=85',
+      backgroundImage: 'https://images.unsplash.com/photo-1528164344705-475426879c0d?auto=format&fit=crop&w=1200&q=85',
       backgroundImageOpacity: 85,
       borderStyle: 'solid',
       borderColor: '#f472b6',
@@ -1196,7 +1196,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     design: {
       occasion: 'sympathy',
       backgroundColor: '#f5f5f4',
-      backgroundImage: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1200&q=85',
+      backgroundImage: 'https://images.unsplash.com/photo-1439853941329-a992045ff459?auto=format&fit=crop&w=1200&q=85',
       backgroundImageOpacity: 82,
       borderStyle: 'solid',
       borderColor: '#86efac',
@@ -2484,7 +2484,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     design: {
       occasion: 'anniversary',
       backgroundColor: '#052e16',
-      backgroundImage: 'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1200&q=80',
+      backgroundImage: 'https://images.unsplash.com/photo-1463936575829-25148e1db1b8?auto=format&fit=crop&w=1200&q=80',
       aspectRatio: 'portrait',
       musicTrack: 'romantic',
       elements: [
@@ -2516,7 +2516,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     "design": {
       "occasion": "goodluck",
       "backgroundColor": "#0a1128",
-      "backgroundImage": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+      "backgroundImage": "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=1200&q=80",
       "backgroundImageOpacity": 75,
       "borderStyle": "solid",
       "borderColor": "#fef08a",
@@ -2590,7 +2590,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     "design": {
       "occasion": "goodluck",
       "backgroundColor": "#1c1917",
-      "backgroundImage": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80",
+      "backgroundImage": "https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=1200&q=80",
       "backgroundImageOpacity": 85,
       "borderStyle": "solid",
       "borderColor": "#fbbf24",
@@ -2810,7 +2810,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     "design": {
       "occasion": "sympathy",
       "backgroundColor": "#0c1a2e",
-      "backgroundImage": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+      "backgroundImage": "https://images.unsplash.com/photo-1498429089284-41f8cf3ffd39?auto=format&fit=crop&w=1200&q=80",
       "backgroundImageOpacity": 75,
       "borderStyle": "solid",
       "borderColor": "#94a3b8",
@@ -2957,7 +2957,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     "design": {
       "occasion": "anniversary",
       "backgroundColor": "#2e0814",
-      "backgroundImage": "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1200&q=80",
+      "backgroundImage": "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1200&q=80",
       "backgroundImageOpacity": 80,
       "borderStyle": "solid",
       "borderColor": "#fda4af",
@@ -3103,7 +3103,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     "design": {
       "occasion": "wedding",
       "backgroundColor": "#14231b",
-      "backgroundImage": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80",
+      "backgroundImage": "https://images.unsplash.com/photo-1523531294919-4bcd7c65e216?auto=format&fit=crop&w=1200&q=80",
       "backgroundImageOpacity": 85,
       "borderStyle": "solid",
       "borderColor": "#86efac",
@@ -3248,7 +3248,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     "design": {
       "occasion": "mothersday",
       "backgroundColor": "#3b0718",
-      "backgroundImage": "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=1200&q=80",
+      "backgroundImage": "https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=1200&q=80",
       "backgroundImageOpacity": 80,
       "borderStyle": "solid",
       "borderColor": "#fbcfe8",
@@ -3321,7 +3321,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     "design": {
       "occasion": "mothersday",
       "backgroundColor": "#1c1917",
-      "backgroundImage": "https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?auto=format&fit=crop&w=1200&q=80",
+      "backgroundImage": "https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?auto=format&fit=crop&w=1200&q=85",
       "backgroundImageOpacity": 80,
       "borderStyle": "solid",
       "borderColor": "#fef08a",
@@ -3394,7 +3394,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     "design": {
       "occasion": "congratulations",
       "backgroundColor": "#0f172a",
-      "backgroundImage": "https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=1200&q=80",
+      "backgroundImage": "https://images.unsplash.com/photo-1532767153582-b1a0e5145009?auto=format&fit=crop&w=1200&q=85",
       "backgroundImageOpacity": 80,
       "borderStyle": "solid",
       "borderColor": "#fed7aa",
@@ -3621,7 +3621,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     "design": {
       "occasion": "anniversary",
       "backgroundColor": "#1f050b",
-      "backgroundImage": "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1200&q=85",
+      "backgroundImage": "https://images.unsplash.com/photo-1548094891-c4969f667149?auto=format&fit=crop&w=1200&q=85",
       "backgroundImageOpacity": 80,
       "borderStyle": "solid",
       "borderColor": "#fda4af",
@@ -3709,7 +3709,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     "design": {
       "occasion": "anniversary",
       "backgroundColor": "#2a0815",
-      "backgroundImage": "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=1200&q=85",
+      "backgroundImage": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=85",
       "backgroundImageOpacity": 80,
       "borderStyle": "solid",
       "borderColor": "#f472b6",
@@ -3797,7 +3797,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     "design": {
       "occasion": "mothersday",
       "backgroundColor": "#1c1917",
-      "backgroundImage": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=85",
+      "backgroundImage": "https://images.unsplash.com/photo-1464820453369-31d2c0b651af?auto=format&fit=crop&w=1200&q=85",
       "backgroundImageOpacity": 80,
       "borderStyle": "double",
       "borderColor": "#fef08a",
@@ -3886,7 +3886,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     "design": {
       "occasion": "congratulations",
       "backgroundColor": "#091b15",
-      "backgroundImage": "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=85",
+      "backgroundImage": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=85",
       "backgroundImageOpacity": 85,
       "borderStyle": "solid",
       "borderColor": "#86efac",
@@ -3974,7 +3974,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     "design": {
       "occasion": "anniversary",
       "backgroundColor": "#1a1008",
-      "backgroundImage": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85",
+      "backgroundImage": "https://images.unsplash.com/photo-1509233725247-49e657c54213?auto=format&fit=crop&w=1200&q=85",
       "backgroundImageOpacity": 85,
       "borderStyle": "double",
       "borderColor": "#fde047",
@@ -4236,7 +4236,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
     "design": {
       "occasion": "anniversary",
       "backgroundColor": "#090e1a",
-      "backgroundImage": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85",
+      "backgroundImage": "https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=1200&q=85",
       "backgroundImageOpacity": 85,
       "borderStyle": "solid",
       "borderColor": "#38bdf8",
