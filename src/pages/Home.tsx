@@ -502,11 +502,6 @@ export default function Home() {
         <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-amber-500/10 via-rose-500/10 to-pink-500/10 border border-amber-300/60 shadow-lg p-6 sm:p-10 bg-white/95">
           <div className="max-w-4xl mx-auto text-center space-y-6">
             
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-xl bg-amber-100 text-amber-900 border border-amber-300/80 text-xs font-bold uppercase tracking-wider">
-              <Gift size={13} className="text-amber-700" />
-              <span>Quick Wishes • 100% Free Forever</span>
-            </div>
-
             <div className="space-y-2">
               <h2 className="text-2xl sm:text-4xl font-serif font-black text-stone-950 tracking-tight">
                 Wish Friends &amp; Cheer People Up in 5 Seconds
