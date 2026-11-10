@@ -34,7 +34,7 @@ import EmojiImage from './EmojiImage';
 import { compressImageBase64, safeHtml2Canvas, buildTextStyle } from '../utils';
 import { exportCardAsImage, CardExportResult } from '../utils/cardExporter';
 import { BlurUpImage } from './BlurUpImage';
-import { BESPOKE_ASSETS_MAP } from '../data/bespokeStickers';
+import { BESPOKE_STICKER_ASSETS, BESPOKE_ASSETS_MAP } from '../data/bespokeStickers';
 
 interface CardOpeningSimulationProps {
   design: CardDesign;
@@ -1937,28 +1937,9 @@ export default function CardOpeningSimulation({
 
             {stampPickerTab === 'emoji' ? (
               <>
-                {/* Handcrafted Vector Wax Seals & Emblems */}
+                {/* Glowing Celebration Graphics & Wax Seals */}
                 <div className="grid grid-cols-4 sm:grid-cols-6 gap-2 max-h-56 overflow-y-auto p-1 scrollbar-thin">
-                  {[
-                    { id: 'art_wax_seal_gold', label: 'Gold Wax Seal', src: BESPOKE_ASSETS_MAP.art_wax_seal_gold },
-                    { id: 'art_crimson_wax_seal', label: 'Crimson Seal', src: BESPOKE_ASSETS_MAP.art_crimson_wax_seal },
-                    { id: 'art_royal_crown', label: 'Royal Crown', src: BESPOKE_ASSETS_MAP.art_royal_crown },
-                    { id: 'art_laurel_wreath', label: 'Laurel Wreath', src: BESPOKE_ASSETS_MAP.art_laurel_wreath },
-                    { id: 'art_peace_dove', label: 'Peace Dove', src: BESPOKE_ASSETS_MAP.art_peace_dove },
-                    { id: 'art_vintage_rose', label: 'Vintage Rose', src: BESPOKE_ASSETS_MAP.art_vintage_rose },
-                    { id: 'art_pillar_candle', label: 'Pillar Candle', src: BESPOKE_ASSETS_MAP.art_pillar_candle },
-                    { id: 'art_festive_diya', label: 'Festive Diya', src: BESPOKE_ASSETS_MAP.art_festive_diya },
-                    { id: 'art_wedding_rings', label: 'Wedding Rings', src: BESPOKE_ASSETS_MAP.art_wedding_rings },
-                    { id: 'art_champagne_flutes', label: 'Champagne Flutes', src: BESPOKE_ASSETS_MAP.art_champagne_flutes },
-                    { id: 'art_graduation_mortarboard', label: 'Graduation Cap', src: BESPOKE_ASSETS_MAP.art_graduation_mortarboard },
-                    { id: 'art_sunflower_bright', label: 'Sunflower', src: BESPOKE_ASSETS_MAP.art_sunflower_bright },
-                    { id: 'art_gold_eucalyptus', label: 'Gold Eucalyptus', src: BESPOKE_ASSETS_MAP.art_gold_eucalyptus },
-                    { id: 'art_autumn_maple', label: 'Autumn Maple', src: BESPOKE_ASSETS_MAP.art_autumn_maple },
-                    { id: 'art_golden_ribbon', label: 'Golden Ribbon', src: BESPOKE_ASSETS_MAP.art_golden_ribbon },
-                    { id: 'art_antique_quill', label: 'Antique Quill', src: BESPOKE_ASSETS_MAP.art_antique_quill },
-                    { id: 'art_golden_stars', label: 'Golden Stars', src: BESPOKE_ASSETS_MAP.art_golden_stars },
-                    { id: 'art_botanical_sprig', label: 'Botanical Sprig', src: BESPOKE_ASSETS_MAP.art_botanical_sprig }
-                  ].map((asset) => {
+                  {BESPOKE_STICKER_ASSETS.map((asset) => {
                     const isSelected = design.coverStampImage === asset.src;
                     return (
                       <button
@@ -2098,11 +2079,11 @@ export default function CardOpeningSimulation({
                   </label>
                   <div className="grid grid-cols-5 gap-2">
                     {[
-                      { uri: BESPOKE_ASSETS_MAP.art_wax_seal_gold, label: 'Gold Wax Seal' },
-                      { uri: BESPOKE_ASSETS_MAP.art_crimson_wax_seal, label: 'Crimson Heart Seal' },
-                      { uri: BESPOKE_ASSETS_MAP.art_vintage_rose, label: 'English Rose' },
-                      { uri: BESPOKE_ASSETS_MAP.art_laurel_wreath, label: 'Laurel Wreath' },
-                      { uri: BESPOKE_ASSETS_MAP.art_peace_dove, label: 'Peace Dove' }
+                      { uri: BESPOKE_ASSETS_MAP.glow_40_seal, label: 'Gold Wax Seal' },
+                      { uri: BESPOKE_ASSETS_MAP.glow_25_heart_medallion, label: 'Heart Medallion' },
+                      { uri: BESPOKE_ASSETS_MAP.glow_01_heart, label: 'Glowing Heart' },
+                      { uri: BESPOKE_ASSETS_MAP.glow_33_wreath, label: 'Victory Wreath' },
+                      { uri: BESPOKE_ASSETS_MAP.glow_28_dove, label: 'Peace Dove' }
                     ].map((emblem, i) => (
                       <button
                         key={i}

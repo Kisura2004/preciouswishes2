@@ -2264,7 +2264,6 @@ export default function Create() {
                 <div className="flex gap-1 overflow-x-auto pb-1 scrollbar-none">
                   {ASSET_CATEGORIES.map((cat) => {
                     const isSelected = stickerCategoryFilter === cat.id;
-                    const isGlowingTab = cat.id === 'glowing';
                     return (
                       <button
                         key={cat.id}
@@ -2272,12 +2271,8 @@ export default function Create() {
                         onClick={() => setStickerCategoryFilter(cat.id)}
                         className={`px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition cursor-pointer flex items-center gap-1 ${
                           isSelected
-                            ? isGlowingTab
-                              ? 'bg-gradient-to-r from-amber-600 to-amber-700 text-white shadow-sm ring-1 ring-amber-400/50'
-                              : 'bg-stone-900 text-white'
-                            : isGlowingTab
-                              ? 'bg-amber-50 text-amber-900 border border-amber-200/80 hover:bg-amber-100'
-                              : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                            ? 'bg-gradient-to-r from-amber-600 to-amber-700 text-white shadow-sm ring-1 ring-amber-400/50'
+                            : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
                         }`}
                       >
                         {cat.label}
@@ -2287,26 +2282,17 @@ export default function Create() {
                 </div>
 
                 {/* Glowing Collection Highlight Banner */}
-                {(stickerCategoryFilter === 'glowing' || (stickerCategoryFilter === 'all' && !stickerSearchQuery)) && (
+                {stickerCategoryFilter === 'all' && !stickerSearchQuery && (
                   <div className="p-2.5 rounded-xl bg-gradient-to-r from-stone-900 via-stone-850 to-stone-900 border border-amber-500/30 text-amber-200 flex items-center justify-between gap-2 shadow-xs">
                     <div className="flex items-center gap-2">
                       <div className="w-6 h-6 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-300 text-xs">
                         ✨
                       </div>
                       <div>
-                        <p className="text-[11px] font-bold text-amber-300">Glowing Wish Card Icons</p>
-                        <p className="text-[9.5px] text-stone-300 leading-tight">40 luminous celebration graphics from the Wish Studio icon grid</p>
+                        <p className="text-[11px] font-bold text-amber-300">40 Glowing Celebration Icons</p>
+                        <p className="text-[9.5px] text-stone-300 leading-tight">Luminous graphics extracted from the new Wish Studio icon grid</p>
                       </div>
                     </div>
-                    {stickerCategoryFilter !== 'glowing' && (
-                      <button
-                        type="button"
-                        onClick={() => setStickerCategoryFilter('glowing')}
-                        className="px-2 py-0.5 rounded-md bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-[10px] font-bold border border-amber-400/30 whitespace-nowrap cursor-pointer transition"
-                      >
-                        View All 40
-                      </button>
-                    )}
                   </div>
                 )}
 
@@ -2341,30 +2327,21 @@ export default function Create() {
                   return (
                     <div className="grid grid-cols-4 gap-2 max-h-[460px] overflow-y-auto pr-1">
                       {filtered.map((stk) => {
-                        const isGlowing = stk.category === 'glowing';
                         return (
                           <button
                             key={stk.id}
                             type="button"
                             onClick={() => handleAddSticker(stk.emoji)}
-                            className={`p-2.5 rounded-2xl flex flex-col items-center justify-center transition-all duration-200 hover:scale-105 cursor-pointer relative group ${
-                              isGlowing
-                                ? 'bg-gradient-to-b from-stone-900 to-stone-950 border border-stone-800 hover:border-amber-400/80 hover:shadow-[0_0_14px_rgba(251,191,36,0.35)]'
-                                : 'bg-stone-50 hover:bg-amber-50/80 border border-stone-200/80 hover:border-amber-300 shadow-3xs'
-                            }`}
+                            className="p-2.5 rounded-2xl flex flex-col items-center justify-center transition-all duration-200 hover:scale-105 cursor-pointer relative group bg-gradient-to-b from-stone-900 to-stone-950 border border-stone-800 hover:border-amber-400/80 hover:shadow-[0_0_14px_rgba(251,191,36,0.35)]"
                             title={stk.label}
                           >
                             <div className="w-8 h-8 flex items-center justify-center">
                               <EmojiImage
                                 emoji={stk.emoji}
-                                className={`w-7 h-7 ${isGlowing ? 'drop-shadow-[0_0_6px_rgba(251,191,36,0.3)]' : ''}`}
+                                className="w-7 h-7 drop-shadow-[0_0_6px_rgba(251,191,36,0.3)]"
                               />
                             </div>
-                            <span
-                              className={`text-[9px] font-medium truncate max-w-full mt-1 text-center ${
-                                isGlowing ? 'text-amber-100/90 group-hover:text-amber-300' : 'text-stone-600'
-                              }`}
-                            >
+                            <span className="text-[9px] font-medium truncate max-w-full mt-1 text-center text-amber-100/90 group-hover:text-amber-300">
                               {stk.label}
                             </span>
                           </button>

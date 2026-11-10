@@ -2,57 +2,87 @@ import sharp from 'sharp';
 import path from 'path';
 import fs from 'fs';
 
-async function processAllExactGrid() {
+async function extractAndInspectAll() {
   const masterPath = path.resolve('assets/graphics/Glowing Wish Card Icon Grid.png');
-  const publicDir = path.resolve('public/assets/graphics/glowing');
-  if (!fs.existsSync(publicDir)) {
-    fs.mkdirSync(publicDir, { recursive: true });
+  const outDir = path.resolve('public/assets/graphics/glowing');
+
+  // Clean out previous graphics in public/assets/graphics/glowing
+  if (fs.existsSync(outDir)) {
+    const existing = fs.readdirSync(outDir);
+    for (const f of existing) {
+      fs.unlinkSync(path.join(outDir, f));
+    }
+  } else {
+    fs.mkdirSync(outDir, { recursive: true });
   }
 
-  const cols = 8;
-  const rows = 5;
-  const totalW = 1774;
-  const totalH = 887;
+  // Copy master grid
+  fs.copyFileSync(masterPath, path.resolve('public/assets/graphics/glowing_wish_card_icon_grid.png'));
 
-  const blackFloor = 22; // threshold for background noise
-  const processedList = [];
+  // Precise cell bounds inside grid lines
+  const rowSlices = [
+    { top: 20, bottom: 195 },   // Row 1
+    { top: 200, bottom: 359 },  // Row 2
+    { top: 364, bottom: 509 },  // Row 3
+    { top: 514, bottom: 660 },  // Row 4
+    { top: 665, bottom: 840 }   // Row 5
+  ];
 
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      const index = r * cols + c + 1;
-      const left = Math.round((c * totalW) / cols);
-      const right = Math.round(((c + 1) * totalW) / cols);
-      const top = Math.round((r * totalH) / rows);
-      const bottom = Math.round(((r + 1) * totalH) / rows);
+  const colSlices = [
+    { left: 21, right: 257 },   // Col 1
+    { left: 262, right: 483 },  // Col 2
+    { left: 488, right: 695 },  // Col 3
+    { left: 700, right: 905 },  // Col 4
+    { left: 910, right: 1111 }, // Col 5
+    { left: 1116, right: 1321 },// Col 6
+    { left: 1326, right: 1524 },// Col 7
+    { left: 1529, right: 1752 } // Col 8
+  ];
 
-      const cellW = right - left;
-      const cellH = bottom - top;
+  const blackFloor = 18;
+  const iconsData = [];
 
-      // Extract cell from master
-      const cellRaw = await sharp(masterPath)
-        .extract({ left, top, width: cellW, height: cellH })
+  let index = 1;
+  for (let r = 0; r < rowSlices.length; r++) {
+    for (let c = 0; c < colSlices.length; c++) {
+      const top = rowSlices[r].top;
+      const height = rowSlices[r].bottom - top;
+      const left = colSlices[c].left;
+      const width = colSlices[c].right - left;
+
+      const rawCell = await sharp(masterPath)
+        .extract({ left, top, width, height })
         .raw()
         .toBuffer({ resolveWithObject: true });
 
-      const cellData = cellRaw.data;
-      const outData = Buffer.alloc(cellW * cellH * 4);
+      const cellData = rawCell.data;
+      const channels = rawCell.info.channels;
+      const outData = Buffer.alloc(width * height * 4);
 
-      for (let i = 0; i < cellData.length; i += 4) {
+      let maxR = 0, maxG = 0, maxB = 0;
+      let brightCount = 0;
+
+      for (let i = 0, j = 0; i < cellData.length; i += channels, j += 4) {
         const rVal = cellData[i];
         const gVal = cellData[i+1];
         const bVal = cellData[i+2];
+
+        if (rVal > maxR) maxR = rVal;
+        if (gVal > maxG) maxG = gVal;
+        if (bVal > maxB) maxB = bVal;
+
         const maxVal = Math.max(rVal, gVal, bVal);
 
         if (maxVal <= blackFloor) {
-          outData[i] = 0;
-          outData[i+1] = 0;
-          outData[i+2] = 0;
-          outData[i+3] = 0;
+          outData[j] = 0;
+          outData[j+1] = 0;
+          outData[j+2] = 0;
+          outData[j+3] = 0;
           continue;
         }
 
+        brightCount++;
         const adjustedMax = (maxVal - blackFloor) / (255 - blackFloor);
-        // Alpha curve preserves radiant glow without leaving dark halos
         const alphaFloat = Math.min(1, Math.pow(adjustedMax, 0.82));
         const alphaByte = Math.round(alphaFloat * 255);
 
@@ -61,17 +91,17 @@ async function processAllExactGrid() {
         const gNorm = Math.min(255, Math.round(Math.max(0, gVal - blackFloor) / unmultFactor));
         const bNorm = Math.min(255, Math.round(Math.max(0, bVal - blackFloor) / unmultFactor));
 
-        outData[i] = rNorm;
-        outData[i+1] = gNorm;
-        outData[i+2] = bNorm;
-        outData[i+3] = alphaByte;
+        outData[j] = rNorm;
+        outData[j+1] = gNorm;
+        outData[j+2] = bNorm;
+        outData[j+3] = alphaByte;
       }
 
       const filename = `glowing_icon_${String(index).padStart(2, '0')}.png`;
-      const outFilePath = path.join(publicDir, filename);
+      const outFilePath = path.join(outDir, filename);
 
-      // Trim excess transparent border and add balanced 8px padding
-      const trimmed = await sharp(outData, { raw: { width: cellW, height: cellH, channels: 4 } })
+      // Trim transparent border and add 8px padding
+      const trimmedBuffer = await sharp(outData, { raw: { width, height, channels: 4 } })
         .trim({ threshold: 4 })
         .extend({
           top: 8,
@@ -83,19 +113,29 @@ async function processAllExactGrid() {
         .png({ quality: 95, compressionLevel: 8 })
         .toBuffer();
 
-      fs.writeFileSync(outFilePath, trimmed);
+      fs.writeFileSync(outFilePath, trimmedBuffer);
 
-      processedList.push({
+      const trimmedMeta = await sharp(trimmedBuffer).metadata();
+
+      iconsData.push({
         index,
         file: filename,
         url: `/assets/graphics/glowing/${filename}`,
         row: r + 1,
-        col: c + 1
+        col: c + 1,
+        width: trimmedMeta.width,
+        height: trimmedMeta.height,
+        brightCount,
+        maxRGB: `rgb(${maxR},${maxG},${maxB})`
       });
+
+      index++;
     }
   }
 
-  console.log(`Generated ${processedList.length} exact grid icons in ${publicDir}`);
+  console.log(`Successfully extracted ${iconsData.length} icons!`);
+  console.log('Sample icons:');
+  console.log(iconsData.slice(0, 10));
 }
 
-processAllExactGrid().catch(console.error);
+extractAndInspectAll().catch(console.error);
