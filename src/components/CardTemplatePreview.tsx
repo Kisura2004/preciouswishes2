@@ -54,16 +54,8 @@ export const CardTemplatePreview: React.FC<CardTemplatePreviewProps> = ({
   const activeBgGradient = design?.backgroundGradient || backgroundGradient;
   const elements = design?.elements || [];
 
-  // Determine proportion
-  const ratioKey = (design?.aspectRatio || 'portrait') as 'portrait' | 'landscape' | 'square';
-  const defaultAspectClass =
-    ratioKey === 'portrait'
-      ? 'aspect-[4/5]'
-      : ratioKey === 'square'
-      ? 'aspect-square'
-      : 'aspect-[4/3]';
-
-  const containerAspect = aspectRatio || defaultAspectClass;
+  // Standard uniform aspect ratio (4:5 portrait) across all card templates and previews
+  const containerAspect = aspectRatio || 'aspect-[4/5]';
 
   return (
     <div

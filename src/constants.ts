@@ -1522,7 +1522,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'congratulations',
       backgroundColor: '#172554',
       backgroundImage: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'congratulations',
       elements: [
         { id: 'cs1', type: 'text', x: 50, y: 28, rotation: 0, zIndex: 1, text: 'CONGRATULATIONS!', fontFamily: 'font-pacifico', fontSize: 34, color: '#ffffff', align: 'center' },
@@ -1544,7 +1544,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       backgroundColor: '#fffbe1',
       backgroundGradient: 'linear-gradient(135deg, #fef9c3, #fef08a)',
       backgroundImage: 'https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'birthday',
       elements: [
         { id: 'dp1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 1, text: 'HAVE A PAWSOME BIRTHDAY!', fontFamily: 'font-pacifico', fontSize: 32, color: '#ffffff', align: 'center', textShadowColor: '#854d0e', textShadowBlur: 8 },
@@ -1566,7 +1566,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       backgroundColor: '#f5f3ff',
       backgroundGradient: 'linear-gradient(135deg, #f5f3ff, #ddd6fe)',
       backgroundImage: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'birthday',
       elements: [
         { id: 'cp1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 1, text: 'HAVE A PURRFECT BIRTHDAY', fontFamily: 'font-serif', fontSize: 32, color: '#ffffff', align: 'center', bold: true, textShadowColor: '#4c1d95', textShadowBlur: 8 },
@@ -1588,7 +1588,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       backgroundColor: '#fffbe1',
       backgroundGradient: 'linear-gradient(135deg, #fef9c3, #fde047)',
       backgroundImage: 'https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'birthday',
       elements: [
         { id: 'dg1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 1, text: 'PAWSOME BIRTHDAY WISHES!', fontFamily: 'font-pacifico', fontSize: 32, color: '#ffffff', align: 'center', textShadowColor: '#713f12', textShadowBlur: 10 },
@@ -1610,7 +1610,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       backgroundColor: '#f5f3ff',
       backgroundGradient: 'linear-gradient(135deg, #f5f3ff, #ddd6fe)',
       backgroundImage: 'https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'birthday',
       elements: [
         { id: 'ct1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 1, text: 'HAVE A PURRFECT BIRTHDAY', fontFamily: 'font-serif', fontSize: 30, color: '#ffffff', align: 'center', bold: true },
@@ -1631,7 +1631,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'mothersday',
       backgroundColor: '#fff5f5',
       backgroundImage: 'https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'birthday',
       elements: [
         { id: 'ms1', type: 'text', x: 50, y: 24, rotation: 0, zIndex: 1, text: 'TO THE BEST MOM IN THE WORLD', fontFamily: 'font-serif', fontSize: 30, color: '#ffffff', align: 'center', bold: true, textShadowColor: '#881337', textShadowBlur: 10 },
@@ -1652,7 +1652,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'mothersday',
       backgroundColor: '#fdf2f8',
       backgroundImage: 'https://images.unsplash.com/photo-1595152772835-219674b2a8a6?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'birthday',
       elements: [
         { id: 'md1', type: 'text', x: 50, y: 24, rotation: 0, zIndex: 1, text: 'SWEETEST HUGS FOR MOM', fontFamily: 'font-vibes', fontSize: 40, color: '#ffffff', align: 'center', textShadowColor: '#9f1239', textShadowBlur: 10 },
@@ -1673,7 +1673,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'birthday',
       backgroundColor: '#fff5f5',
       backgroundImage: 'https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'birthday',
       elements: [
         { id: 'bm1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 1, text: 'HAPPY BIRTHDAY, MOM', fontFamily: 'font-serif', fontSize: 32, color: '#ffffff', align: 'center', bold: true, textShadowColor: '#4c0519', textShadowBlur: 8 },
@@ -1694,7 +1694,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'birthday',
       backgroundColor: '#f8fafc',
       backgroundImage: 'https://images.unsplash.com/photo-1485546246426-74dc88dec4d9?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'birthday',
       elements: [
         { id: 'bd1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 1, text: 'CHEERS TO DAD!', fontFamily: 'font-cinzel', fontSize: 34, color: '#ffffff', align: 'center', bold: true, textShadowColor: '#78350f', textShadowBlur: 10 },
@@ -1736,7 +1736,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'birthday',
       backgroundColor: '#fffaf0',
       backgroundImage: 'https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'birthday',
       elements: [
         { id: 'bgp1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 1, text: 'HAPPY BIRTHDAY, GRANDPA', fontFamily: 'font-cinzel', fontSize: 28, color: '#27272a', align: 'center', bold: true },
@@ -1757,7 +1757,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'birthday',
       backgroundColor: '#fff1f2',
       backgroundImage: 'https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'square',
+      aspectRatio: 'portrait',
       musicTrack: 'birthday',
       elements: [
         { id: 'bgf1', type: 'text', x: 50, y: 24, rotation: 0, zIndex: 1, text: 'Happy Birthday, My Love', fontFamily: 'font-vibes', fontSize: 38, color: '#be123c', align: 'center' },
@@ -1778,7 +1778,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'birthday',
       backgroundColor: '#0f172a',
       backgroundImage: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'birthday',
       elements: [
         { id: 'bbf1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 1, text: 'HAPPY BIRTHDAY, HANDSOME!', fontFamily: 'font-josefin', fontSize: 28, color: '#ffffff', align: 'center', bold: true },
@@ -1799,7 +1799,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'birthday',
       backgroundColor: '#fef08a',
       backgroundImage: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'birthday',
       elements: [
         { id: 'bff1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 1, text: 'HAPPY BIRTHDAY BESTIE!', fontFamily: 'font-pacifico', fontSize: 32, color: '#312e81', align: 'center' },
@@ -1820,7 +1820,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'anniversary',
       backgroundColor: '#fffaf0',
       backgroundImage: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'anniversary',
       elements: [
         { id: 'an1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 1, text: 'Happy Anniversary', fontFamily: 'font-serif', fontSize: 34, color: '#1e293b', align: 'center', bold: true },
@@ -1841,7 +1841,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'thankyou',
       backgroundColor: '#f0fdf4',
       backgroundImage: 'https://images.unsplash.com/photo-1470240731273-7821a6eeb6bd?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'thankyou',
       elements: [
         { id: 'ty1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 1, text: 'THANK YOU SO MUCH', fontFamily: 'font-serif', fontSize: 32, color: '#14532d', align: 'center', bold: true },
@@ -1862,7 +1862,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'christmas',
       backgroundColor: '#fef2f2',
       backgroundImage: 'https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'christmas',
       elements: [
         { id: 'xm1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 1, text: 'MERRY CHRISTMAS', fontFamily: 'font-cinzel', fontSize: 32, color: '#fef08a', align: 'center', bold: true },
@@ -1883,7 +1883,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'wedding',
       backgroundColor: '#fdf2f8',
       backgroundImage: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'wedding',
       elements: [
         { id: 'wd1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 1, text: 'CONGRATULATIONS', fontFamily: 'font-serif', fontSize: 30, color: '#1e293b', align: 'center', bold: true },
@@ -1904,7 +1904,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'getwell',
       backgroundColor: '#f0fdf4',
       backgroundImage: 'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'getwell',
       elements: [
         { id: 'gw1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 1, text: 'GET WELL SOON', fontFamily: 'font-serif', fontSize: 32, color: '#14532d', align: 'center', bold: true },
@@ -1925,7 +1925,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'birthday',
       backgroundColor: '#eff6ff',
       backgroundImage: 'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'birthday',
       elements: [
         { id: 'bb1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 1, text: 'HAPPY BIRTHDAY BOY!', fontFamily: 'font-pacifico', fontSize: 32, color: '#1e3a8a', align: 'center' },
@@ -1946,7 +1946,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'birthday',
       backgroundColor: '#fdf2f8',
       backgroundImage: 'https://images.unsplash.com/photo-1535141192574-5d4897c13136?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'birthday',
       elements: [
         { id: 'bg1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 1, text: 'HAPPY BIRTHDAY PRINCESS!', fontFamily: 'font-vibes', fontSize: 38, color: '#831843', align: 'center' },
@@ -1967,7 +1967,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'birthday',
       backgroundColor: '#f0f9ff',
       backgroundImage: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'birthday',
       elements: [
         { id: 'bs1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 1, text: 'HAPPY BIRTHDAY, SON', fontFamily: 'font-cinzel', fontSize: 30, color: '#ffffff', align: 'center', bold: true },
@@ -1988,7 +1988,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'birthday',
       backgroundColor: '#fefce8',
       backgroundImage: 'https://images.unsplash.com/photo-1528722828814-77b9b83aafb2?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'birthday',
       elements: [
         { id: 'bdg1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 1, text: 'HAPPY BIRTHDAY, DAUGHTER', fontFamily: 'font-serif', fontSize: 30, color: '#14532d', align: 'center', bold: true },
@@ -2009,7 +2009,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'wedding',
       backgroundColor: '#ffffff',
       backgroundImage: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'wedding',
       elements: [
         { id: 'wbr1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 1, text: 'TO THE BEAUTIFUL BRIDE', fontFamily: 'font-cinzel', fontSize: 28, color: '#1e293b', align: 'center', bold: true },
@@ -2030,7 +2030,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'wedding',
       backgroundColor: '#0f172a',
       backgroundImage: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'wedding',
       elements: [
         { id: 'wgr1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 1, text: 'CHEERS TO THE GROOM', fontFamily: 'font-cinzel', fontSize: 30, color: '#ffffff', align: 'center', bold: true },
@@ -2051,7 +2051,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'congratulations',
       backgroundColor: '#1e1b4b',
       backgroundImage: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'congratulations',
       elements: [
         { id: 'gr1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 1, text: 'SHINE ON, GRADUATE!', fontFamily: 'font-serif', fontSize: 34, color: '#ffffff', align: 'center', bold: true, textShadowColor: '#312e81', textShadowBlur: 10 },
@@ -2072,7 +2072,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'birthday',
       backgroundColor: '#0f172a',
       backgroundImage: 'https://images.unsplash.com/photo-1509114397022-ed747cca3f65?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'birthday',
       elements: [
         { id: 'gh1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 1, text: 'WISHING YOU A MAGICAL DAY', fontFamily: 'font-pacifico', fontSize: 32, color: '#ffffff', align: 'center', textShadowColor: '#431407', textShadowBlur: 10 },
@@ -2093,7 +2093,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'birthday',
       backgroundColor: '#3b82f6',
       backgroundImage: 'https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'birthday',
       elements: [
         { id: 'td1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 1, text: 'TIME TO CELEBRATE!', fontFamily: 'font-josefin', fontSize: 34, color: '#ffffff', align: 'center', bold: true, textShadowColor: '#1e3a8a', textShadowBlur: 10 },
@@ -2114,7 +2114,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'thankyou',
       backgroundColor: '#f8fafc',
       backgroundImage: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'thankyou',
       elements: [
         { id: 'ps1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 1, text: 'WITH SINCERE GRATITUDE', fontFamily: 'font-serif', fontSize: 32, color: '#0f172a', align: 'center', bold: true },
@@ -2135,7 +2135,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'birthday',
       backgroundColor: '#fdf2f8',
       backgroundImage: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'birthday',
       elements: [
         { id: 'sis1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 1, text: 'HAPPY BIRTHDAY, SIS!', fontFamily: 'font-vibes', fontSize: 38, color: '#be123c', align: 'center' },
@@ -2156,7 +2156,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'birthday',
       backgroundColor: '#18181b',
       backgroundImage: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'birthday',
       elements: [
         { id: 'bro1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 1, text: 'HAPPY BIRTHDAY, BRO!', fontFamily: 'font-josefin', fontSize: 30, color: '#ffffff', align: 'center', bold: true },
@@ -2177,7 +2177,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'congratulations',
       backgroundColor: '#f0f9ff',
       backgroundImage: 'https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'congratulations',
       elements: [
         { id: 'bbg1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 1, text: 'WELCOME LITTLE ONE!', fontFamily: 'font-serif', fontSize: 30, color: '#0369a1', align: 'center', bold: true },
@@ -2198,7 +2198,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'thankyou',
       backgroundColor: '#fafafa',
       backgroundImage: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'thankyou',
       elements: [
         { id: 'cw1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 1, text: 'WITH SINCERE APPRECIATION', fontFamily: 'font-cinzel', fontSize: 26, color: '#18181b', align: 'center', bold: true },
@@ -2219,7 +2219,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'congratulations',
       backgroundColor: '#0f172a',
       backgroundImage: 'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'congratulations',
       elements: [
         { id: 'rt1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 1, text: 'HAPPY RETIREMENT!', fontFamily: 'font-serif', fontSize: 32, color: '#ffffff', align: 'center', bold: true },
@@ -2238,7 +2238,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'mothersday',
       backgroundColor: '#fff5f5',
       backgroundImage: 'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'acoustic',
       elements: [
         { id: 'md1', type: 'text', x: 50, y: 30, rotation: 0, zIndex: 1, text: "Happy Mother's Day!", fontFamily: 'font-vibes', fontSize: 42, color: '#881337', align: 'center', bold: true },
@@ -2259,7 +2259,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'getwell',
       backgroundColor: '#fefce8',
       backgroundImage: 'https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'acoustic',
       elements: [
         { id: 'nsf1', type: 'text', x: 50, y: 28, rotation: 0, zIndex: 1, text: 'SENDING YOU SUNSHINE', fontFamily: 'font-serif', fontSize: 32, color: '#78350f', align: 'center', bold: true },
@@ -2280,7 +2280,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'birthday',
       backgroundColor: '#fff1f2',
       backgroundImage: 'https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'peaceful',
       elements: [
         { id: 'ncb1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 1, text: 'Wishing You Joy & Renewal', fontFamily: 'font-vibes', fontSize: 38, color: '#881337', align: 'center' },
@@ -2301,7 +2301,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'congratulations',
       backgroundColor: '#f0f9ff',
       backgroundImage: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'congratulations',
       elements: [
         { id: 'nma1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 1, text: 'NO MOUNTAIN TOO HIGH', fontFamily: 'font-cinzel', fontSize: 30, color: '#ffffff', align: 'center', bold: true },
@@ -2322,7 +2322,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'thankyou',
       backgroundColor: '#fef3c7',
       backgroundImage: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'thankyou',
       elements: [
         { id: 'ncc1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 1, text: 'WARM THANKS TO YOU', fontFamily: 'font-serif', fontSize: 32, color: '#451a03', align: 'center', bold: true },
@@ -2343,7 +2343,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'anniversary',
       backgroundColor: '#0f172a',
       backgroundImage: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'anniversary',
       elements: [
         { id: 'nos1', type: 'text', x: 50, y: 28, rotation: 0, zIndex: 1, text: 'Forever & Always', fontFamily: 'font-vibes', fontSize: 44, color: '#ffffff', align: 'center' },
@@ -2364,7 +2364,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
       occasion: 'getwell',
       backgroundColor: '#f0fdf4',
       backgroundImage: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=80',
-      aspectRatio: 'landscape',
+      aspectRatio: 'portrait',
       musicTrack: 'peaceful',
       elements: [
         { id: 'npf1', type: 'text', x: 50, y: 28, rotation: 0, zIndex: 1, text: 'PEACE & RESTFUL HEALING', fontFamily: 'font-serif', fontSize: 30, color: '#064e3b', align: 'center', bold: true },
