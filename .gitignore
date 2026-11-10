@@ -4,5 +4,6 @@ dist/
 coverage/
 .DS_Store
 *.log
+temp_test_icons/
 .env*
 !.env.example
