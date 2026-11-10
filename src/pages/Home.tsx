@@ -49,7 +49,7 @@ export default function Home() {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedOccasionFilter, setSelectedOccasionFilter] = useState<string>('all');
   const [previewTemplate, setPreviewTemplate] = useState<QuickTemplate | null>(null);
-  const [visibleCount, setVisibleCount] = useState<number>(6);
+  const [visibleCount, setVisibleCount] = useState<number>(8);
 
   // Contact Form State
   const [contactForm, setContactForm] = useState({ name: '', email: '', subject: 'General Inquiry', message: '' });
@@ -708,7 +708,7 @@ export default function Home() {
           </div>
 
           {/* Templates Grid with Interactive 3D Card Physics & Scroll Fade */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 pt-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-2">
             {displayedTemplates.map((template, index) => (
               <ScrollFade key={template.id} delayMs={(index % 3) * 80}>
                 <Interactive3DTiltCard className="h-full">
@@ -771,7 +771,7 @@ export default function Home() {
             <div className="flex justify-center pt-6">
               <button
                 type="button"
-                onClick={() => setVisibleCount((prev) => prev + 6)}
+                onClick={() => setVisibleCount((prev) => prev + 8)}
                 className="px-6 py-3 rounded-full bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold transition flex items-center gap-2 cursor-pointer shadow-sm active:scale-98"
               >
                 <span>See More Templates</span>
