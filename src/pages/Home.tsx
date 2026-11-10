@@ -504,7 +504,7 @@ export default function Home() {
             
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-xl bg-amber-100 text-amber-900 border border-amber-300/80 text-xs font-bold uppercase tracking-wider">
               <Gift size={13} className="text-amber-700" />
-              <span>Instant Celebration • 100% Free Forever</span>
+              <span>Quick Wishes • 100% Free Forever</span>
             </div>
 
             <div className="space-y-2">

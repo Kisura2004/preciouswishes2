@@ -217,13 +217,6 @@ export default function Create() {
     ]
   });
 
-  // Automatically switch inspector tab to active element when selected
-  useEffect(() => {
-    if (selectedElementId) {
-      setActivePanelTab('inspector');
-    }
-  }, [selectedElementId]);
-
   // Support pre-populating design from Wishes Library query params
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -464,7 +457,6 @@ export default function Create() {
     };
     setDesign({ ...design, elements: [...design.elements, newSticker] });
     setSelectedElementId(stkId);
-    setActivePanelTab('inspector');
   };
 
   const handlePictureUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
