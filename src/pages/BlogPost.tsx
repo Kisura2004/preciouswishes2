@@ -98,7 +98,7 @@ export default function BlogPost() {
   const relatedPosts = BLOG_POSTS.filter(p => post.relatedSlugs.includes(p.slug));
 
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 font-sans select-none animate-fadeIn">
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 font-sans animate-fadeIn">
       
       {/* BACK LINK */}
       <div className="flex justify-start">

@@ -4,10 +4,12 @@
  * 100% vector SVG data URIs — zero external HTTP dependencies, sharp at 1000% zoom.
  */
 
+import { GLOWING_GRAPHICS_LIST, GLOWING_GRAPHICS_MAP } from './glowingGraphics';
+
 export interface BespokeAsset {
   id: string;
   label: string;
-  category: 'botanical' | 'celebration' | 'wax_seals' | 'love' | 'milestones';
+  category: 'botanical' | 'celebration' | 'wax_seals' | 'love' | 'milestones' | 'glowing';
   dataUri: string;
   defaultWidth: number;
   defaultHeight: number;
@@ -508,6 +510,16 @@ const SVG_MUSIC_CLEF = svgToUri(`
 // ----------------------------------------------------
 
 export const BESPOKE_STICKER_ASSETS: BespokeAsset[] = [
+  // Glowing Wish Collection (40 Luminous Wish Card Icons)
+  ...GLOWING_GRAPHICS_LIST.map((item) => ({
+    id: item.id,
+    label: item.label,
+    category: 'glowing' as const,
+    dataUri: item.url,
+    defaultWidth: item.defaultWidth,
+    defaultHeight: item.defaultHeight
+  })),
+
   // Botanicals
   { id: 'art_vintage_rose', label: 'English Garden Rose', category: 'botanical', dataUri: SVG_VINTAGE_ROSE, defaultWidth: 52, defaultHeight: 52 },
   { id: 'art_laurel_wreath', label: 'Golden Laurel Wreath', category: 'botanical', dataUri: SVG_LAUREL_WREATH, defaultWidth: 52, defaultHeight: 52 },
@@ -550,6 +562,7 @@ export const BESPOKE_STICKER_ASSETS: BespokeAsset[] = [
 
 export const ASSET_CATEGORIES = [
   { id: 'all', label: 'All Artwork' },
+  { id: 'glowing', label: '✨ Glowing Icons' },
   { id: 'celebration', label: 'Celebration' },
   { id: 'botanical', label: 'Botanicals' },
   { id: 'wax_seals', label: 'Wax Seals' },
@@ -558,6 +571,7 @@ export const ASSET_CATEGORIES = [
 ] as const;
 
 export const BESPOKE_ASSETS_MAP: Record<string, string> = {
+  ...GLOWING_GRAPHICS_MAP,
   art_tiered_cake: SVG_TIERED_CAKE,
   art_champagne_flutes: SVG_CHAMPAGNE_FLUTES,
   art_silk_gift_box: SVG_SILK_GIFT_BOX,

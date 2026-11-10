@@ -130,6 +130,7 @@ export default function Create() {
 
   // Stickers search & filter
   const [stickerCategoryFilter, setStickerCategoryFilter] = useState<string>('all');
+  const [stickerSearchQuery, setStickerSearchQuery] = useState<string>('');
 
   // Camera & Crop Modal State
   const [isCameraModalOpen, setIsCameraModalOpen] = useState<boolean>(false);
@@ -446,18 +447,20 @@ export default function Create() {
   };
 
   const handleAddSticker = (emoji: string) => {
+    const isGlowing = emoji.includes('/glowing/');
+    const defaultSz = isGlowing ? 56 : 50;
     const stkId = 'stk_' + Math.random().toString(36).substring(2, 9);
     const newSticker: CardElement = {
       id: stkId,
       type: 'sticker',
-      x: 50 + (Math.random() * 16 - 8),
-      y: 50 + (Math.random() * 16 - 8),
-      width: 50,
-      height: 50,
-      rotation: Math.random() * 20 - 10,
+      x: 50 + (Math.random() * 12 - 6),
+      y: 50 + (Math.random() * 12 - 6),
+      width: defaultSz,
+      height: defaultSz,
+      rotation: isGlowing ? 0 : Math.random() * 16 - 8,
       zIndex: design.elements.length + 1,
       src: emoji,
-      fontSize: 44
+      fontSize: defaultSz
     };
     setDesign({ ...design, elements: [...design.elements, newSticker] });
     setSelectedElementId(stkId);
@@ -2220,51 +2223,156 @@ export default function Create() {
 
             {/* 4. GRAPHICS & STICKERS TAB */}
             {activePanelTab === 'graphics' && (
-              <div className="space-y-4 text-left">
+              <div className="space-y-3.5 text-left">
                 <div className="border-b border-stone-200 pb-2">
-                  <h4 className="text-xs font-bold text-stone-900 uppercase font-mono tracking-wider">
-                    Celebration Stickers & Stamps
-                  </h4>
+                  <div className="flex items-center justify-between">
+                    <h4 className="text-xs font-bold text-stone-900 uppercase font-mono tracking-wider flex items-center gap-1.5">
+                      <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                      Celebration Graphics & Stamps
+                    </h4>
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                      {STICKERS_GALLERY.length} Assets
+                    </span>
+                  </div>
                   <p className="text-[11px] text-stone-500 mt-0.5">
-                    Click to stamp celebratory decorations and flourishes onto your card.
+                    Click any graphic or stamp to place it directly onto your wish card canvas.
                   </p>
+                </div>
+
+                {/* Search Bar */}
+                <div className="relative">
+                  <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none" />
+                  <input
+                    type="text"
+                    placeholder="Search glowing icons, cakes, hearts, stars..."
+                    value={stickerSearchQuery}
+                    onChange={(e) => setStickerSearchQuery(e.target.value)}
+                    className="w-full pl-8 pr-7 py-1.5 bg-stone-100/90 border border-stone-200 rounded-xl text-xs placeholder:text-stone-400 focus:outline-none focus:border-amber-400 focus:bg-white transition"
+                  />
+                  {stickerSearchQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setStickerSearchQuery('')}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 text-xs w-4 h-4 flex items-center justify-center rounded-full hover:bg-stone-200 cursor-pointer"
+                    >
+                      ×
+                    </button>
+                  )}
                 </div>
 
                 {/* Sticker Category Filter */}
                 <div className="flex gap-1 overflow-x-auto pb-1 scrollbar-none">
-                  {ASSET_CATEGORIES.map((cat) => (
-                    <button
-                      key={cat.id}
-                      type="button"
-                      onClick={() => setStickerCategoryFilter(cat.id)}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition cursor-pointer ${
-                        stickerCategoryFilter === cat.id ? 'bg-stone-900 text-white' : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
-                      }`}
-                    >
-                      {cat.label}
-                    </button>
-                  ))}
+                  {ASSET_CATEGORIES.map((cat) => {
+                    const isSelected = stickerCategoryFilter === cat.id;
+                    const isGlowingTab = cat.id === 'glowing';
+                    return (
+                      <button
+                        key={cat.id}
+                        type="button"
+                        onClick={() => setStickerCategoryFilter(cat.id)}
+                        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition cursor-pointer flex items-center gap-1 ${
+                          isSelected
+                            ? isGlowingTab
+                              ? 'bg-gradient-to-r from-amber-600 to-amber-700 text-white shadow-sm ring-1 ring-amber-400/50'
+                              : 'bg-stone-900 text-white'
+                            : isGlowingTab
+                              ? 'bg-amber-50 text-amber-900 border border-amber-200/80 hover:bg-amber-100'
+                              : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                        }`}
+                      >
+                        {cat.label}
+                      </button>
+                    );
+                  })}
                 </div>
 
-                {/* Stickers Grid */}
-                <div className="grid grid-cols-4 gap-2.5 max-h-[460px] overflow-y-auto pr-1">
-                  {STICKERS_GALLERY.filter(stk => stickerCategoryFilter === 'all' || stk.category === stickerCategoryFilter).map((stk) => (
-                    <button
-                      key={stk.id}
-                      type="button"
-                      onClick={() => handleAddSticker(stk.emoji)}
-                      className="p-3 bg-stone-50 hover:bg-amber-50 border border-stone-200/80 rounded-2xl flex flex-col items-center justify-center transition hover:border-amber-300 hover:scale-105 cursor-pointer shadow-3xs"
-                      title={stk.label}
-                    >
-                      <div className="w-8 h-8 flex items-center justify-center">
-                        <EmojiImage emoji={stk.emoji} className="w-7 h-7" />
+                {/* Glowing Collection Highlight Banner */}
+                {(stickerCategoryFilter === 'glowing' || (stickerCategoryFilter === 'all' && !stickerSearchQuery)) && (
+                  <div className="p-2.5 rounded-xl bg-gradient-to-r from-stone-900 via-stone-850 to-stone-900 border border-amber-500/30 text-amber-200 flex items-center justify-between gap-2 shadow-xs">
+                    <div className="flex items-center gap-2">
+                      <div className="w-6 h-6 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-300 text-xs">
+                        ✨
                       </div>
-                      <span className="text-[9px] font-bold text-stone-600 truncate max-w-full mt-1">
-                        {stk.label}
-                      </span>
-                    </button>
-                  ))}
-                </div>
+                      <div>
+                        <p className="text-[11px] font-bold text-amber-300">Glowing Wish Card Icons</p>
+                        <p className="text-[9.5px] text-stone-300 leading-tight">40 luminous celebration graphics from the Wish Studio icon grid</p>
+                      </div>
+                    </div>
+                    {stickerCategoryFilter !== 'glowing' && (
+                      <button
+                        type="button"
+                        onClick={() => setStickerCategoryFilter('glowing')}
+                        className="px-2 py-0.5 rounded-md bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-[10px] font-bold border border-amber-400/30 whitespace-nowrap cursor-pointer transition"
+                      >
+                        View All 40
+                      </button>
+                    )}
+                  </div>
+                )}
+
+                {/* Stickers Grid */}
+                {(() => {
+                  const query = stickerSearchQuery.trim().toLowerCase();
+                  const filtered = STICKERS_GALLERY.filter((stk) => {
+                    const matchesCategory = stickerCategoryFilter === 'all' || stk.category === stickerCategoryFilter;
+                    const matchesSearch = !query || stk.label.toLowerCase().includes(query) || stk.category.toLowerCase().includes(query);
+                    return matchesCategory && matchesSearch;
+                  });
+
+                  if (filtered.length === 0) {
+                    return (
+                      <div className="p-6 text-center rounded-2xl bg-stone-50 border border-stone-200/80">
+                        <Sparkles className="w-6 h-6 text-stone-300 mx-auto mb-2" />
+                        <p className="text-xs font-bold text-stone-700">No graphics found</p>
+                        <p className="text-[11px] text-stone-400 mt-1">
+                          No items matching &ldquo;{stickerSearchQuery}&rdquo;. Try searching &ldquo;heart&rdquo;, &ldquo;cake&rdquo;, &ldquo;star&rdquo;, or &ldquo;glow&rdquo;.
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => { setStickerSearchQuery(''); setStickerCategoryFilter('all'); }}
+                          className="mt-3 px-3 py-1 rounded-lg bg-stone-200 hover:bg-stone-300 text-stone-700 text-xs font-medium cursor-pointer transition"
+                        >
+                          Reset Filters
+                        </button>
+                      </div>
+                    );
+                  }
+
+                  return (
+                    <div className="grid grid-cols-4 gap-2 max-h-[460px] overflow-y-auto pr-1">
+                      {filtered.map((stk) => {
+                        const isGlowing = stk.category === 'glowing';
+                        return (
+                          <button
+                            key={stk.id}
+                            type="button"
+                            onClick={() => handleAddSticker(stk.emoji)}
+                            className={`p-2.5 rounded-2xl flex flex-col items-center justify-center transition-all duration-200 hover:scale-105 cursor-pointer relative group ${
+                              isGlowing
+                                ? 'bg-gradient-to-b from-stone-900 to-stone-950 border border-stone-800 hover:border-amber-400/80 hover:shadow-[0_0_14px_rgba(251,191,36,0.35)]'
+                                : 'bg-stone-50 hover:bg-amber-50/80 border border-stone-200/80 hover:border-amber-300 shadow-3xs'
+                            }`}
+                            title={stk.label}
+                          >
+                            <div className="w-8 h-8 flex items-center justify-center">
+                              <EmojiImage
+                                emoji={stk.emoji}
+                                className={`w-7 h-7 ${isGlowing ? 'drop-shadow-[0_0_6px_rgba(251,191,36,0.3)]' : ''}`}
+                              />
+                            </div>
+                            <span
+                              className={`text-[9px] font-medium truncate max-w-full mt-1 text-center ${
+                                isGlowing ? 'text-amber-100/90 group-hover:text-amber-300' : 'text-stone-600'
+                              }`}
+                            >
+                              {stk.label}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  );
+                })()}
               </div>
             )}
 

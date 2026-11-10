@@ -830,8 +830,8 @@ export default function CardOpeningSimulation({
                         ) : el.type === 'sticker' ? (
                           <div
                             style={{
-                              width: `${el.fontSize || 40}px`,
-                              height: `${el.fontSize || 40}px`,
+                              width: `${el.width || el.fontSize || 40}px`,
+                              height: `${el.height || el.fontSize || 40}px`,
                             }}
                             className="flex items-center justify-center select-none"
                           >
@@ -1742,8 +1742,8 @@ export default function CardOpeningSimulation({
                     ) : el.type === 'sticker' ? (
                       <div
                         style={{
-                          width: `${el.fontSize || 40}px`,
-                          height: `${el.fontSize || 40}px`,
+                          width: `${el.width || el.fontSize || 40}px`,
+                          height: `${el.height || el.fontSize || 40}px`,
                         }}
                         className="flex items-center justify-center select-none"
                       >
