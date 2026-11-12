@@ -44,6 +44,43 @@ import CardWorkspace from './components/CardWorkspace';
 import CardOpeningSimulation from './components/CardOpeningSimulation';
 import RecipientReturnCard from './components/RecipientReturnCard';
 import { db, doc, getDoc } from './lib/firebase';
+import ErrorBoundary from './components/ErrorBoundary';
+
+function PageFallback() {
+  return (
+    <div className="min-h-[50vh] flex flex-col items-center justify-center p-6 space-y-3">
+      <div className="w-12 h-12 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-amber-600 flex items-center justify-center shadow-xs animate-pulse">
+        <CatHeartLogo size={28} />
+      </div>
+      <div className="w-24 h-1 bg-stone-100 rounded-full overflow-hidden">
+        <div className="h-full bg-amber-400 rounded-full animate-pulse w-full" />
+      </div>
+    </div>
+  );
+}
+
+function AdminRouteRedirect() {
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const hostname = window.location.hostname.toLowerCase();
+      // On live production domain, redirect immediately to admin.preciouswishes.com
+      if (hostname === 'preciouswishes.com' || hostname === 'www.preciouswishes.com') {
+        window.location.replace('https://admin.preciouswishes.com');
+      }
+    }
+  }, []);
+
+  return (
+    <Suspense fallback={<PageFallback />}>
+      <Admin />
+    </Suspense>
+  );
+}
+
+function PageTrackerRunner() {
+  usePageTracker();
+  return null;
+}
 
 export default function App() {
   // Synchronous initial check to see if landing on a shared card URL
@@ -225,7 +262,8 @@ export default function App() {
   // Recipient Receiver Mode Layout
   if (isReceiverMode) {
     return (
-      <div id="preciouswishes_receiver_app" className="min-h-screen text-[#4b2a33] flex flex-col font-sans selection:bg-amber-100 bg-[#fffdfa] overflow-x-hidden relative">
+      <ErrorBoundary>
+        <div id="preciouswishes_receiver_app" className="min-h-screen text-[#4b2a33] flex flex-col font-sans selection:bg-amber-100 bg-[#fffdfa] overflow-x-hidden relative">
         
         {/* Minimalist Top Bar for Recipient with direct redirect to original website */}
         <header className="absolute top-0 left-0 right-0 bg-white/90 backdrop-blur-md border-b border-stone-100 py-2.5 px-4 flex items-center justify-center z-40 transition-all select-none shadow-2xs">
@@ -296,10 +334,11 @@ export default function App() {
           </div>
         )}
       </div>
-    );
-  }
+    </ErrorBoundary>
+  );
+}
 
-  // Check if current hostname is the dedicated admin subdomain (admin.preciouswishes.com)
+// Check if current hostname is the dedicated admin subdomain (admin.preciouswishes.com)
   // or local/preview testing with ?subdomain=admin
   const isSubdomainAdmin = typeof window !== 'undefined' && 
     (window.location.hostname === 'admin.preciouswishes.com' || 
@@ -309,65 +348,39 @@ export default function App() {
   // Dedicated Standalone Admin Layout for admin.preciouswishes.com
   if (isSubdomainAdmin) {
     return (
-      <SiteConfigProvider>
-        <BrowserRouter>
-          <div className="min-h-screen bg-stone-100 font-sans text-stone-900">
-            <Routes>
-              <Route path="/" element={<Admin />} />
-              <Route path="/admin" element={<Admin />} />
-              <Route path="*" element={<Admin />} />
-            </Routes>
-          </div>
-        </BrowserRouter>
-      </SiteConfigProvider>
+      <ErrorBoundary>
+        <SiteConfigProvider>
+          <BrowserRouter>
+            <div className="min-h-screen bg-stone-100 font-sans text-stone-900">
+              <Suspense fallback={<PageFallback />}>
+                <Routes>
+                  <Route path="/" element={<Admin />} />
+                  <Route path="/admin" element={<Admin />} />
+                  <Route path="*" element={<Admin />} />
+                </Routes>
+              </Suspense>
+            </div>
+          </BrowserRouter>
+        </SiteConfigProvider>
+      </ErrorBoundary>
     );
   }
 
-function PageFallback() {
-  return (
-    <div className="min-h-[50vh] flex flex-col items-center justify-center p-6 space-y-3">
-      <div className="w-12 h-12 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-amber-600 flex items-center justify-center shadow-xs animate-pulse">
-        <CatHeartLogo size={28} />
-      </div>
-      <div className="w-24 h-1 bg-stone-100 rounded-full overflow-hidden">
-        <div className="h-full bg-amber-400 rounded-full animate-pulse w-full" />
-      </div>
-    </div>
-  );
-}
-
-function AdminRouteRedirect() {
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const hostname = window.location.hostname.toLowerCase();
-      // On live production domain, redirect immediately to admin.preciouswishes.com
-      if (hostname === 'preciouswishes.com' || hostname === 'www.preciouswishes.com') {
-        window.location.replace('https://admin.preciouswishes.com');
-      }
-    }
-  }, []);
-
-  return <Admin />;
-}
-
-function PageTrackerRunner() {
-  usePageTracker();
-  return null;
-}
-
   // Standard Multi-Page Site Navigation Layout
   return (
-    <SiteConfigProvider>
-      <BrowserRouter>
-        <PageTrackerRunner />
-        <div className="min-h-screen bg-[#faf9f6] flex flex-col font-sans text-stone-850">
-          
-          {/* RESPONSIVE HEADER NAVIGATION */}
-          <Navbar />
+    <ErrorBoundary>
+      <SiteConfigProvider>
+        <BrowserRouter>
+          <PageTrackerRunner />
+          <div className="min-h-screen bg-[#faf9f6] flex flex-col font-sans text-stone-850">
+            
+            {/* RESPONSIVE HEADER NAVIGATION */}
+            <Navbar />
 
-          {/* ACTIVE SUBPAGE COMPONENT CONTENT */}
-          <div className="flex-1">
-            <Routes>
+            {/* ACTIVE SUBPAGE COMPONENT CONTENT */}
+            <div className="flex-1">
+              <Suspense fallback={<PageFallback />}>
+                <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/create" element={<Create />} />
               <Route path="/c/:shareId" element={<Create />} />
@@ -442,16 +455,18 @@ function PageTrackerRunner() {
               <Route path="/admin/*" element={<AdminRouteRedirect />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
-          </div>
-
-          {/* ORGANIZED SITE FOOTER */}
-          <Footer />
-
-          {/* COOKIE & PRIVACY CONSENT BANNER FOR ADSENSE COMPLIANCE */}
-          <CookieConsentBanner />
-
+          </Suspense>
         </div>
-      </BrowserRouter>
-    </SiteConfigProvider>
+
+        {/* ORGANIZED SITE FOOTER */}
+        <Footer />
+
+        {/* COOKIE & PRIVACY CONSENT BANNER FOR ADSENSE COMPLIANCE */}
+        <CookieConsentBanner />
+
+      </div>
+    </BrowserRouter>
+  </SiteConfigProvider>
+</ErrorBoundary>
   );
 }

@@ -2881,7 +2881,17 @@ async function run() {
     writeRobotsToFile()
   ]).catch((err) => console.warn("[Startup] Failed to write SEO files to disk:", err));
 
-  if (process.env.NODE_ENV !== "production" && !process.env.VERCEL) {
+  const isProduction =
+    process.env.NODE_ENV === "production" ||
+    Boolean(process.env.VERCEL) ||
+    __filename.includes("dist") ||
+    (fs.existsSync(path.join(process.cwd(), "dist", "index.html")) && process.env.NODE_ENV !== "development");
+
+  if (isProduction && !process.env.NODE_ENV) {
+    process.env.NODE_ENV = "production";
+  }
+
+  if (!isProduction) {
     const vite = await createViteServer({
       server: { middlewareMode: true, allowedHosts: true },
       appType: "custom",
@@ -2889,12 +2899,15 @@ async function run() {
     app.use(vite.middlewares);
     app.use("*", async (req, res, next) => {
       if (req.originalUrl.startsWith("/api")) return next();
+      const cleanPath = (req.originalUrl || req.url || "/").split("?")[0];
+      if (cleanPath.startsWith("/assets/") || (cleanPath.includes(".") && !cleanPath.endsWith(".html"))) {
+        return next();
+      }
       try {
         const indexPath = path.join(process.cwd(), "index.html");
         let template = fs.readFileSync(indexPath, "utf8");
         template = await vite.transformIndexHtml(req.originalUrl, template);
-        const requestPath = (req.originalUrl || req.url || "/").split("?")[0];
-        const html = renderHtmlWithSeo(requestPath, template, req.headers.host);
+        const html = renderHtmlWithSeo(cleanPath, template, req.headers.host);
         res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(html);
       } catch (e: any) {
         vite.ssrFixStacktrace(e);
@@ -2903,17 +2916,43 @@ async function run() {
     });
   } else {
     const distPath = path.join(process.cwd(), "dist");
-    app.use(express.static(distPath, { index: false }));
+    const assetsPath = path.join(distPath, "assets");
+
+    // 1. Explicitly serve static assets with immutable caching and no HTML fallthrough
+    if (fs.existsSync(assetsPath)) {
+      app.use(
+        "/assets",
+        express.static(assetsPath, {
+          immutable: true,
+          maxAge: "1y",
+          fallthrough: false,
+        })
+      );
+    }
+
+    // 2. Serve dist root static files (favicon.ico, preview-banner.png, ads.txt, etc.)
+    if (fs.existsSync(distPath)) {
+      app.use(express.static(distPath, { index: false }));
+    }
+
+    // 3. Catch-all route for SPA navigation
     app.get("*", (req, res, next) => {
       if (req.originalUrl.startsWith("/api")) return next();
+
+      const cleanPath = (req.originalUrl || req.url || "/").split("?")[0];
+
+      // CRITICAL: Never return HTML for missing assets or files with extensions!
+      if (cleanPath.startsWith("/assets/") || /\.[a-zA-Z0-9]+$/.test(cleanPath)) {
+        return res.status(404).type("text/plain").send("Not Found");
+      }
+
       const indexPath = path.join(distPath, "index.html");
       if (fs.existsSync(indexPath)) {
         const template = fs.readFileSync(indexPath, "utf8");
-        const requestPath = (req.originalUrl || req.url || "/").split("?")[0];
-        const html = renderHtmlWithSeo(requestPath, template, req.headers.host);
+        const html = renderHtmlWithSeo(cleanPath, template, req.headers.host);
         return res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(html);
       }
-      res.sendFile(indexPath);
+      return res.status(404).type("text/plain").send("Not Found");
     });
   }
 
