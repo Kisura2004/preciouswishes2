@@ -26,9 +26,9 @@ export interface SiteFeatures {
 }
 
 export const DEFAULT_FEATURES: SiteFeatures = {
-  interactiveWishCardEnabled: false,
-  halloweenWishCardEnabled: false,
-  deepawaliWishCardEnabled: false,
+  interactiveWishCardEnabled: true,
+  halloweenWishCardEnabled: true,
+  deepawaliWishCardEnabled: true,
   festivalYear: 'auto',
 };
 

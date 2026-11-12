@@ -55,7 +55,6 @@ export const STATIC_SITE_ROUTES = [
   '/templates',
   '/gallery',
   '/wish',
-  '/w',
   '/christmas-card',
   '/christmas-cards',
   '/halloween-card',
@@ -205,8 +204,11 @@ export function buildIndexableRoutes(
   const excludedPatterns = [
     /^\*$/,                  // 404 wildcard
     /^\/admin(\/.*)?$/,      // Admin panel (blocked in robots.txt)
-    /^\/c\/:/,               // Private user recipient cards
-    /^\/v\/:/                // Private recipient cards
+    /^\/c(\/.*)?$/,          // Private user recipient cards
+    /^\/v(\/.*)?$/,          // Private recipient cards
+    /^\/w(\/.*)?$/,          // Dynamic user shared wish cards
+    /:wishId/,               // Parameterized wish loader
+    /^\/w$/                  // Bare wish loader prefix
   ];
 
   // Combine provided routes and static routes
@@ -240,6 +242,11 @@ export function buildIndexableRoutes(
           }
         }
       }
+      continue;
+    }
+
+    // Exclude any route that still has unexpanded parameter colons like :wishId, :id, etc.
+    if (route.includes(':')) {
       continue;
     }
 

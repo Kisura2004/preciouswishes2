@@ -67,9 +67,6 @@ app.use((req, res, next) => {
     return res.redirect(301, "/templates/girlfriend");
   }
   if (req.path === "/halloween" || req.path === "/halloween-cards") {
-    if (siteConfig?.features?.halloweenWishCardEnabled === false) {
-      return res.redirect(302, "/");
-    }
     return res.redirect(301, "/halloween-card");
   }
 
@@ -130,9 +127,9 @@ const DEFAULT_CONFIG: SiteConfig = {
     faviconSvg: "" // empty defaults to /favicon.svg
   },
   features: {
-    interactiveWishCardEnabled: false,
-    halloweenWishCardEnabled: false,
-    deepawaliWishCardEnabled: false,
+    interactiveWishCardEnabled: true,
+    halloweenWishCardEnabled: true,
+    deepawaliWishCardEnabled: true,
     festivalYear: "auto"
   },
   templates: [],
@@ -242,51 +239,6 @@ function verifyAdminToken(req: express.Request, res: express.Response, next: exp
   (req as any).adminUsername = activeAdminSessions[token] || "admin";
   next();
 }
-
-// FEATURE ROUTE ACCESS GUARD: Check if feature route is enabled
-function isFeatureRouteAllowed(reqPath: string, features: SiteConfig["features"]): boolean {
-  const p = (reqPath || "/").toLowerCase().split("?")[0].replace(/\/+$/, "") || "/";
-
-  if (features?.halloweenWishCardEnabled !== true) {
-    if (p === "/halloween" || p === "/halloween-card" || p === "/halloween-cards" || p === "/templates/halloween") {
-      return false;
-    }
-  }
-
-  if (features?.deepawaliWishCardEnabled !== true) {
-    if (
-      p === "/deepawali" ||
-      p === "/deepawali-card" ||
-      p === "/deepawali-cards" ||
-      p === "/diwali" ||
-      p === "/diwali-card" ||
-      p === "/diwali-cards" ||
-      p === "/templates/deepawali" ||
-      p === "/templates/diwali"
-    ) {
-      return false;
-    }
-  }
-
-  if (features?.interactiveWishCardEnabled !== true) {
-    if (p === "/wish" || p === "/christmas-card") {
-      return false;
-    }
-  }
-
-  return true;
-}
-
-// Intercept disabled routes and redirect immediately to home with 302
-app.use((req, res, next) => {
-  if (req.path.startsWith("/api") || req.path.startsWith("/assets") || req.path.includes(".")) {
-    return next();
-  }
-  if (!isFeatureRouteAllowed(req.path, siteConfig.features)) {
-    return res.redirect(302, "/");
-  }
-  next();
-});
 
 // PUBLIC API: Get dynamic site config (Branding, Features, Custom Templates, Custom Elements)
 app.get("/api/site-config", (req, res) => {
@@ -1739,9 +1691,9 @@ const KEYWORD_CONFIGS_SERVER: Record<string, KeywordServerConfig> = {
 
 function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfig["features"]): string {
   const p = cleanPath.toLowerCase();
-  const isHalloween = features?.halloweenWishCardEnabled === true;
-  const isDeepawali = features?.deepawaliWishCardEnabled === true;
-  const isHoliday = features?.interactiveWishCardEnabled === true;
+  const isHalloween = true;
+  const isDeepawali = true;
+  const isHoliday = true;
 
   const headerNavLinks = [
     `<a href="/templates" style="color: #44403c; text-decoration: none;">Templates</a>`,

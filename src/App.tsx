@@ -355,23 +355,6 @@ function PageTrackerRunner() {
   return null;
 }
 
-function FeatureRouteGuard({
-  featureKey,
-  children
-}: {
-  featureKey: keyof SiteFeatures;
-  children: React.ReactElement;
-}) {
-  const { siteConfig } = useSiteConfig();
-  const isEnabled = siteConfig.features?.[featureKey] === true;
-
-  if (!isEnabled) {
-    return <Navigate to="/" replace />;
-  }
-
-  return children;
-}
-
   // Standard Multi-Page Site Navigation Layout
   return (
     <SiteConfigProvider>
@@ -392,91 +375,21 @@ function FeatureRouteGuard({
               <Route path="/templates" element={<Templates />} />
               <Route path="/templates/:category" element={<TemplateCategory />} />
               <Route path="/gallery" element={<Gallery />} />
-              <Route
-                path="/wish"
-                element={
-                  <FeatureRouteGuard featureKey="interactiveWishCardEnabled">
-                    <WishCard />
-                  </FeatureRouteGuard>
-                }
-              />
+              <Route path="/wish" element={<WishCard />} />
               <Route path="/w/:wishId" element={<UniversalWishLoader />} />
               <Route path="/w" element={<UniversalWishLoader />} />
-              <Route
-                path="/christmas-card"
-                element={
-                  <FeatureRouteGuard featureKey="interactiveWishCardEnabled">
-                    <WishCard defaultTheme="christmas" />
-                  </FeatureRouteGuard>
-                }
-              />
+              <Route path="/christmas-card" element={<WishCard defaultTheme="christmas" />} />
               <Route path="/christmas/:wishId" element={<UniversalWishLoader />} />
-              <Route
-                path="/halloween-card"
-                element={
-                  <FeatureRouteGuard featureKey="halloweenWishCardEnabled">
-                    <WishCard defaultTheme="halloween" />
-                  </FeatureRouteGuard>
-                }
-              />
-              <Route
-                path="/halloween-cards"
-                element={
-                  <FeatureRouteGuard featureKey="halloweenWishCardEnabled">
-                    <WishCard defaultTheme="halloween" />
-                  </FeatureRouteGuard>
-                }
-              />
+              <Route path="/halloween-card" element={<WishCard defaultTheme="halloween" />} />
+              <Route path="/halloween-cards" element={<WishCard defaultTheme="halloween" />} />
+              <Route path="/halloween" element={<WishCard defaultTheme="halloween" />} />
               <Route path="/halloween/:wishId" element={<UniversalWishLoader />} />
-              <Route
-                path="/halloween"
-                element={
-                  <FeatureRouteGuard featureKey="halloweenWishCardEnabled">
-                    <WishCard defaultTheme="halloween" />
-                  </FeatureRouteGuard>
-                }
-              />
-              <Route
-                path="/deepawali-card"
-                element={
-                  <FeatureRouteGuard featureKey="deepawaliWishCardEnabled">
-                    <DeepawaliCard />
-                  </FeatureRouteGuard>
-                }
-              />
+              <Route path="/deepawali-card" element={<DeepawaliCard />} />
               <Route path="/deepawali/:wishId" element={<UniversalWishLoader />} />
-              <Route
-                path="/diwali-card"
-                element={
-                  <FeatureRouteGuard featureKey="deepawaliWishCardEnabled">
-                    <DeepawaliCard />
-                  </FeatureRouteGuard>
-                }
-              />
-              <Route
-                path="/diwali-cards"
-                element={
-                  <FeatureRouteGuard featureKey="deepawaliWishCardEnabled">
-                    <DeepawaliCard />
-                  </FeatureRouteGuard>
-                }
-              />
-              <Route
-                path="/deepawali"
-                element={
-                  <FeatureRouteGuard featureKey="deepawaliWishCardEnabled">
-                    <DeepawaliCard />
-                  </FeatureRouteGuard>
-                }
-              />
-              <Route
-                path="/diwali"
-                element={
-                  <FeatureRouteGuard featureKey="deepawaliWishCardEnabled">
-                    <DeepawaliCard />
-                  </FeatureRouteGuard>
-                }
-              />
+              <Route path="/diwali-card" element={<DeepawaliCard />} />
+              <Route path="/diwali-cards" element={<DeepawaliCard />} />
+              <Route path="/deepawali" element={<DeepawaliCard />} />
+              <Route path="/diwali" element={<DeepawaliCard />} />
 
               {/* DEDICATED CARD TYPE SEO ROUTES (GOOGLE INDEXED) */}
               <Route path="/birthday-cards" element={<TemplateCategory />} />

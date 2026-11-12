@@ -197,12 +197,18 @@ export default function DeepawaliCard() {
   const hasSpecificReceivedWish = Boolean(wishIdFromUrl || nameFromUrl);
 
   // SEO Schema
+  const currentPath = typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') : '/diwali';
+  const canonicalPath = currentPath && (currentPath.includes('diwali') || currentPath.includes('deepawali'))
+    ? currentPath
+    : '/diwali';
+  const canonicalUrl = `https://preciouswishes.com${canonicalPath}`;
+
   const diwaliSchema = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": `PreciousWishes - Deepawali Festival of Lights Wishes & E-Cards ${festivalYear}`,
     "description": `Send authentic Deepawali (Diwali) greeting cards online with glowing clay diyas, rangoli designs, sparkler fireworks, and spiritual blessings.`,
-    "url": "https://preciouswishes.com/deepawali-card",
+    "url": canonicalUrl,
     "applicationCategory": "GreetingCardApplication",
     "operatingSystem": "All"
   };
@@ -213,6 +219,7 @@ export default function DeepawaliCard() {
       : `Free Deepawali (Diwali) Cards & Wishes ${festivalYear} | PreciousWishes`,
     description: `Send beautiful Deepawali greeting cards online. Choose luminous diya themes, customize personal blessings, and share via WhatsApp.`,
     keywords: `diwali cards, deepawali greeting cards, shubh deepawali wishes ${festivalYear}, diwali greetings online, send diwali card whatsapp, rangoli ecard`,
+    canonicalUrl,
     structuredData: diwaliSchema
   });
 
@@ -289,23 +296,6 @@ export default function DeepawaliCard() {
       : `Shubh Deepawali! ${sName} sent you an interactive festival greeting card with glowing diyas and rangoli. Open your card here: ${url}`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank');
   };
-
-  if (siteConfig.features?.deepawaliWishCardEnabled === false) {
-    return (
-      <div className="min-h-screen bg-stone-950 text-white flex items-center justify-center p-4 text-center font-sans">
-        <div className="max-w-md bg-stone-900 border border-white/10 rounded-3xl p-8 space-y-4 shadow-2xl">
-          <FlickeringDiyaSvg size={54} />
-          <h1 className="text-2xl font-serif font-bold">Deepawali Cards Inactive</h1>
-          <p className="text-xs text-stone-400">
-            This festival feature is currently deactivated in site settings by the administrator.
-          </p>
-          <Link to="/" className="inline-block px-6 py-2.5 rounded-xl bg-amber-400 text-stone-950 text-xs font-bold">
-            Back to Home
-          </Link>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#180902] via-[#0d0401] to-[#040100] text-stone-100 font-sans relative overflow-x-hidden">

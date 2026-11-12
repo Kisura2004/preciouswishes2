@@ -235,12 +235,6 @@
     <priority>0.92</priority>
   </url>
   <url>
-    <loc>https://preciouswishes.com/w</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.92</priority>
-  </url>
-  <url>
     <loc>https://preciouswishes.com/wish</loc>
     <lastmod>2026-11-12</lastmod>
     <changefreq>daily</changefreq>
@@ -505,24 +499,6 @@
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://preciouswishes.com/christmas/:wishId</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://preciouswishes.com/deepawali/:wishId</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://preciouswishes.com/halloween/:wishId</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
     <loc>https://preciouswishes.com/sitemap</loc>
     <lastmod>2026-11-12</lastmod>
     <changefreq>weekly</changefreq>
@@ -530,12 +506,6 @@
   </url>
   <url>
     <loc>https://preciouswishes.com/sitemap.xml</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://preciouswishes.com/w/:wishId</loc>
     <lastmod>2026-11-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>

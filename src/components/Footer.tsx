@@ -9,10 +9,6 @@ export default function Footer() {
   const { siteConfig } = useSiteConfig();
   const siteName = siteConfig?.branding?.siteName || 'PreciousWishes';
 
-  const isWishCardEnabled = siteConfig?.features?.interactiveWishCardEnabled === true;
-  const isHalloweenEnabled = siteConfig?.features?.halloweenWishCardEnabled === true;
-  const isDeepawaliEnabled = siteConfig?.features?.deepawaliWishCardEnabled === true;
-
   const toolsLinks = [
     { label: 'Greeting Card Studio', path: '/create' },
     { label: 'Wishes & Messages Library', path: '/wishes' },
@@ -35,9 +31,9 @@ export default function Footer() {
   ];
 
   const occasionLinks = [
-    ...(isDeepawaliEnabled ? [{ label: 'Deepawali & Diwali Cards', path: '/deepawali-card' }] : []),
-    ...(isHalloweenEnabled ? [{ label: 'Halloween Greeting Cards', path: '/halloween-card' }] : []),
-    ...(isWishCardEnabled ? [{ label: 'Holiday & Christmas Wishes', path: '/wish' }] : []),
+    { label: 'Deepawali & Diwali Cards', path: '/diwali' },
+    { label: 'Halloween Greeting Cards', path: '/halloween-card' },
+    { label: 'Holiday & Christmas Wishes', path: '/christmas-card' },
     { label: 'Birthday Cards & Wishes', path: '/templates/birthday' },
     { label: 'Wedding & Anniversary Cards', path: '/templates/wedding' },
     { label: 'Thank You Cards', path: '/templates/thankyou' },

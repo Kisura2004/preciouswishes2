@@ -29,9 +29,6 @@ import { useSiteConfig } from '../context/SiteConfigContext';
 export default function TemplateCategory() {
   const { category } = useParams();
   const navigate = useNavigate();
-  const { siteConfig } = useSiteConfig();
-  const isHalloweenEnabled = siteConfig?.features?.halloweenWishCardEnabled === true;
-  const isDeepawaliEnabled = siteConfig?.features?.deepawaliWishCardEnabled === true;
 
   const [copiedIndex, setCopiedIndex] = useState<string | null>(null);
   const [activeTone, setActiveTone] = useState<string>('all');
@@ -64,14 +61,6 @@ export default function TemplateCategory() {
     resolvedCategory === 'goodluck' || resolvedCategory === 'good-luck' ? 'goodluck' :
     'birthday';
 
-  // Immediately block public access to disabled festivals
-  if (resolvedCategory === 'halloween' && !isHalloweenEnabled) {
-    return <Navigate to="/templates" replace />;
-  }
-  if ((resolvedCategory === 'deepawali' || resolvedCategory === 'diwali') && !isDeepawaliEnabled) {
-    return <Navigate to="/templates" replace />;
-  }
-
   const content: CategoryContent = CATEGORY_CONTENT[occId] || CATEGORY_CONTENT.birthday;
   const occasionData = OCCASIONS_LIST.find(o => o.id === occId) || { 
     id: occId, 
@@ -80,7 +69,8 @@ export default function TemplateCategory() {
     description: content.tagline 
   };
 
-  const canonicalUrl = `https://preciouswishes.com/templates/${occId}`;
+  const rawPath = typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') : '';
+  const canonicalUrl = rawPath ? `https://preciouswishes.com${rawPath}` : `https://preciouswishes.com/templates/${occId}`;
 
   // Structured Schema.org data for Google Search Indexing
   const structuredData = [

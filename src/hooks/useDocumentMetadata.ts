@@ -8,6 +8,7 @@ interface MetadataProps {
   structuredData?: Record<string, any> | Array<Record<string, any>>;
   ogImage?: string;
   ogType?: string;
+  noindex?: boolean;
 }
 
 export function useDocumentMetadata({
@@ -17,9 +18,18 @@ export function useDocumentMetadata({
   canonicalUrl,
   structuredData,
   ogImage = 'https://preciouswishes.com/preview-banner.png',
-  ogType = 'website'
+  ogType = 'website',
+  noindex = false
 }: MetadataProps) {
   useEffect(() => {
+    // 0. Set robots directive
+    let robots = document.querySelector('meta[name="robots"]');
+    if (!robots) {
+      robots = document.createElement('meta');
+      robots.setAttribute('name', 'robots');
+      document.head.appendChild(robots);
+    }
+    robots.setAttribute('content', noindex ? 'noindex, nofollow' : 'index, follow');
     // 1. Set document title
     document.title = `${title} | PreciousWishes`;
 
@@ -114,7 +124,7 @@ export function useDocumentMetadata({
       scriptJsonLd.textContent = JSON.stringify(finalSchema);
       document.head.appendChild(scriptJsonLd);
     }
-  }, [title, description, keywords, canonicalUrl, structuredData, ogImage, ogType]);
+  }, [title, description, keywords, canonicalUrl, structuredData, ogImage, ogType, noindex]);
 }
 
 function getDefaultSchema(title: string, description: string, url: string) {

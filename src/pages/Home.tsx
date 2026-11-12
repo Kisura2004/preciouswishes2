@@ -37,11 +37,6 @@ import AdSenseBanner from '../components/AdSenseBanner';
 import { CardTemplatePreview } from '../components/CardTemplatePreview';
 
 export default function Home() {
-  const { siteConfig } = useSiteConfig();
-  const isWishCardEnabled = siteConfig.features?.interactiveWishCardEnabled === true;
-  const isHalloweenEnabled = siteConfig.features?.halloweenWishCardEnabled === true;
-  const isDeepawaliEnabled = siteConfig.features?.deepawaliWishCardEnabled === true;
-  const festivalYear = getResolvedFestivalYear(siteConfig.features?.festivalYear);
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -74,9 +69,6 @@ export default function Home() {
 
   // Optimized Search & Filter matching
   const filteredTemplates = QUICK_BUILD_TEMPLATES.filter((tpl) => {
-    if (tpl.occasion === 'halloween' && !isHalloweenEnabled) return false;
-    if ((tpl.occasion === 'deepawali' || tpl.occasion === 'diwali') && !isDeepawaliEnabled) return false;
-
     const matchesOccasion = selectedOccasionFilter === 'all' || tpl.occasion === selectedOccasionFilter;
     
     if (!searchQuery.trim()) {
@@ -206,30 +198,6 @@ export default function Home() {
                 <Send size={13} className="text-amber-200" />
                 <span>Quick Wish (5s)</span>
               </Link>
-              {isDeepawaliEnabled && (
-                <Link
-                  to="/deepawali-card"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-stone-950 px-7 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer shadow-lg hover:shadow-amber-400/40 border border-amber-300 hover:scale-105"
-                >
-                  <span className="tracking-wide">Send Deepawali Wishes</span>
-                </Link>
-              )}
-              {isHalloweenEnabled && (
-                <Link
-                  to="/halloween-card"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-orange-600 via-amber-500 to-purple-600 hover:from-orange-500 hover:to-purple-500 text-white px-7 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer shadow-lg hover:shadow-orange-500/40 border border-orange-400/50 hover:scale-105"
-                >
-                  <span className="tracking-wide">Send Halloween Cards</span>
-                </Link>
-              )}
-              {isWishCardEnabled && (
-                <Link
-                  to="/wish"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-red-600 via-rose-600 to-amber-500 hover:from-red-500 hover:to-amber-400 text-white px-7 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer shadow-lg hover:shadow-red-500/30 border border-red-400/50"
-                >
-                  <span>Send Holiday Wish</span>
-                </Link>
-              )}
               <Link
                 to="/templates"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-amber-400 hover:bg-amber-300 text-stone-950 px-7 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer shadow-lg hover:shadow-amber-400/20"
@@ -247,254 +215,6 @@ export default function Home() {
         </div>
 
       </section>
-
-      {/* DEDICATED SECTION: INTERACTIVE DEEPAWALI CARDS & FESTIVE BLESSINGS */}
-      {isDeepawaliEnabled && (
-        <section id="interactive-deepawali" className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
-          <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#2c1003] via-[#1a0802] to-[#0d0301] border border-amber-500/40 shadow-2xl p-6 sm:p-10 text-white">
-            <div className="absolute top-0 right-0 w-80 h-80 bg-amber-500/15 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-80 h-80 bg-orange-600/15 rounded-full blur-3xl pointer-events-none" />
-
-            <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
-              <div className="space-y-4 max-w-xl text-center md:text-left">
-                <div className="flex items-center justify-center md:justify-start gap-2 text-xs font-mono uppercase tracking-widest text-amber-300 font-bold">
-                  <Flame size={13} className="text-amber-400" />
-                  <span>Auspicious Festival of Lights {festivalYear}</span>
-                </div>
-
-                <h2 className="text-2xl sm:text-4xl font-serif font-bold text-white tracking-tight leading-tight">
-                  Interactive Deepawali Cards & Festive Blessings
-                </h2>
-
-                <p className="text-xs sm:text-sm text-stone-300 font-light leading-relaxed">
-                  Send family, friends, and colleagues personalized Deepawali greeting cards with glowing clay diyas, sacred rangoli designs, sparkler fireworks, and soothing Indian classical chimes. Zero app install and permanent private links.
-                </p>
-
-                <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-1 text-xs text-amber-200 font-medium">
-                  <span className="flex items-center gap-1.5">
-                    <Check size={14} className="text-amber-400 shrink-0" />
-                    <span>Instant WhatsApp & Social Share Link</span>
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <Check size={14} className="text-amber-400 shrink-0" />
-                    <span>Sacred Rangoli & Flickering Clay Diyas</span>
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <Check size={14} className="text-amber-400 shrink-0" />
-                    <span>Zero Sign-up • Permanent Private Link</span>
-                  </span>
-                </div>
-
-                <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
-                  <Link
-                    to="/deepawali-card"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-stone-950 text-xs font-extrabold uppercase tracking-wider transition shadow-lg hover:shadow-amber-400/30 active:scale-97 cursor-pointer"
-                  >
-                    <span>Send a Deepawali Card</span>
-                    <ArrowRight size={14} />
-                  </Link>
-                  <Link
-                    to="/deepawali-card?from=A+Distant+Friend"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition border border-white/20 cursor-pointer"
-                  >
-                    <span>Preview Card Experience</span>
-                  </Link>
-                </div>
-              </div>
-
-              {/* Interactive Preview Teaser Card Graphic */}
-              <div className="w-full max-w-xs shrink-0 transform hover:scale-102 transition duration-300">
-                <Link to="/deepawali-card" className="block relative group cursor-pointer">
-                  <div className="absolute -inset-2 bg-gradient-to-r from-amber-500 via-yellow-400 to-orange-500 rounded-3xl opacity-50 blur-lg group-hover:opacity-80 transition duration-300" />
-                  <div className="relative bg-[#220c02] border border-amber-400/50 rounded-3xl p-6 shadow-2xl text-center space-y-3">
-                    <div className="flex justify-center items-center py-1">
-                      <SacredRangoliMandalaSvg size={84} />
-                    </div>
-                    <div className="flex justify-center items-center -mt-6">
-                      <FlickeringDiyaSvg size={58} />
-                    </div>
-                    <div className="text-xs uppercase tracking-widest text-amber-300 font-bold">
-                      Shubh Deepawali {festivalYear}
-                    </div>
-                    <p className="text-[11px] text-stone-300 font-light">
-                      "May the divine glow of diyas illuminate your home with wealth and peace!"
-                    </p>
-                    <div className="pt-2">
-                      <span className="inline-block px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-orange-500 text-stone-950 text-[10px] font-bold uppercase tracking-wider shadow-md">
-                        Open & Send Yours
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* DEDICATED SECTION: INTERACTIVE HALLOWEEN GREETING CARDS & WISHES */}
-      {isHalloweenEnabled && (
-        <section id="interactive-halloween" className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
-          <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#2a0e2e] via-[#1c082b] to-[#0d0417] border border-orange-500/40 shadow-2xl p-6 sm:p-10 text-white">
-            <div className="absolute top-0 right-0 w-80 h-80 bg-orange-600/15 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-80 h-80 bg-purple-600/15 rounded-full blur-3xl pointer-events-none" />
-
-            <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
-              <div className="space-y-4 max-w-xl text-center md:text-left">
-                <div className="flex items-center justify-center md:justify-start gap-2 text-xs font-mono uppercase tracking-widest text-orange-300 font-bold">
-                  <span>Halloween Greetings &amp; Spooky Wishes</span>
-                </div>
-
-                <h2 className="text-2xl sm:text-4xl font-serif font-bold text-white tracking-tight leading-tight">
-                  Interactive Halloween Cards &amp; Spooky Wishes
-                </h2>
-
-                <p className="text-xs sm:text-sm text-stone-300 font-light leading-relaxed">
-                  Send friends, family, and loved ones animated Halloween cards and harvest greetings. Enter a name, pick from 6 atmospheric themes, and share an instant link with procedural gothic audio and 3D unboxing envelopes.
-                </p>
-
-                <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-1 text-xs text-orange-200 font-medium">
-                  <span className="flex items-center gap-1.5">
-                    <Check size={14} className="text-orange-400 shrink-0" />
-                    <span>Instant WhatsApp &amp; Social Share Link</span>
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <Check size={14} className="text-orange-400 shrink-0" />
-                    <span>Gothic Synthesizer Soundscapes</span>
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <Check size={14} className="text-orange-400 shrink-0" />
-                    <span>Zero App Install • Permanent Private Link</span>
-                  </span>
-                </div>
-
-                <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
-                  <Link
-                    to="/halloween-card"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-orange-500 via-amber-400 to-orange-600 hover:from-orange-400 hover:to-orange-500 text-stone-950 text-xs font-extrabold uppercase tracking-wider transition shadow-lg hover:shadow-orange-500/30 active:scale-97 cursor-pointer"
-                  >
-                    <span>Send a Halloween Card</span>
-                    <ArrowRight size={14} />
-                  </Link>
-                  <Link
-                    to="/halloween-card?from=A+Spooky+Friend"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition border border-white/20 cursor-pointer"
-                  >
-                    <span>Preview Card Experience</span>
-                  </Link>
-                </div>
-              </div>
-
-              {/* Interactive Preview Teaser Card Graphic with Real Vector Assets */}
-              <div className="w-full max-w-xs shrink-0 transform hover:scale-102 transition duration-300">
-                <Link to="/halloween-card" className="block relative group cursor-pointer">
-                  <div className="absolute -inset-2 bg-gradient-to-r from-orange-500 via-amber-400 to-purple-600 rounded-3xl opacity-50 blur-lg group-hover:opacity-80 transition duration-300" />
-                  <div className="relative bg-[#250930] border border-orange-400/50 rounded-3xl p-6 shadow-2xl text-center space-y-3">
-                    <div className="flex justify-center items-center py-2">
-                      <JackOLanternSvg size={64} className="transform group-hover:scale-110 transition duration-300" />
-                    </div>
-                    <div className="text-xs uppercase tracking-widest text-orange-300 font-bold">
-                      Halloween Greeting Card
-                    </div>
-                    <p className="text-[11px] text-stone-300 font-light">
-                      "Wishing you sweet treats, spooky fun, and ancient autumn wonders!"
-                    </p>
-                    <div className="pt-2">
-                      <span className="inline-block px-4 py-1.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-400 text-stone-950 text-[10px] font-bold uppercase tracking-wider shadow-md">
-                        Open &amp; Send Yours
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* DEDICATED SECTION: CHRISTMAS & HOLIDAY WISH SENDER */}
-      {isWishCardEnabled && (
-        <section id="holiday-wish" className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
-          <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#2a0e17] via-[#1a1424] to-[#0c1824] border border-amber-500/30 shadow-2xl p-6 sm:p-10 text-white">
-            <div className="absolute top-0 right-0 w-80 h-80 bg-red-600/10 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-80 h-80 bg-emerald-600/10 rounded-full blur-3xl pointer-events-none" />
-
-            <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
-              <div className="space-y-4 max-w-xl text-center md:text-left">
-                <div className="flex items-center justify-center md:justify-start gap-2 text-xs font-mono uppercase tracking-widest text-amber-300 font-bold">
-                  <Gift size={13} className="text-amber-300" />
-                  <span>Special Feature · Holiday Wish Card</span>
-                </div>
-
-                <h2 className="text-2xl sm:text-4xl font-serif font-bold text-white tracking-tight leading-tight">
-                  Send a Christmas Wish Card in 5 Seconds
-                </h2>
-
-                <p className="text-xs sm:text-sm text-stone-300 font-light leading-relaxed">
-                  No complex customization needed! Just type your name, and send an elegant animated wish card that says <strong>"[Your Name] wished you Merry Christmas"</strong> with snowfall, gentle Jingle Bells melody, and an unwrapping envelope.
-                </p>
-
-                <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-1 text-xs text-amber-200/90 font-medium">
-                  <span className="flex items-center gap-1.5">
-                    <Check size={14} className="text-emerald-400 shrink-0" />
-                    <span>Instant share link & WhatsApp</span>
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <Check size={14} className="text-emerald-400 shrink-0" />
-                    <span>Recipients can click "Make Your Own"</span>
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <Check size={14} className="text-emerald-400 shrink-0" />
-                    <span>Free & No Sign-up</span>
-                  </span>
-                </div>
-
-                <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
-                  <Link
-                    to="/wish"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-stone-950 text-xs font-extrabold uppercase tracking-wider transition shadow-lg hover:shadow-amber-400/20 active:scale-97 cursor-pointer"
-                  >
-                    <span>Open Holiday Wish Card</span>
-                    <ArrowRight size={14} />
-                  </Link>
-                  <Link
-                    to="/wish?from=Santa"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition border border-white/20 cursor-pointer"
-                  >
-                    <span>Preview Card Envelope</span>
-                  </Link>
-                </div>
-              </div>
-
-              {/* Preview Teaser Card Graphic */}
-              <div className="w-full max-w-xs shrink-0 transform hover:scale-102 transition duration-300">
-                <Link to="/wish" className="block relative group cursor-pointer">
-                  <div className="absolute -inset-2 bg-gradient-to-r from-red-500 via-amber-400 to-emerald-500 rounded-3xl opacity-50 blur-lg group-hover:opacity-80 transition duration-300" />
-                  <div className="relative bg-[#3b0a12] border border-amber-400/40 rounded-3xl p-5 shadow-2xl text-center space-y-3">
-                    <div className="flex justify-center items-center py-2">
-                      <GoldenBellClusterSvg size={48} className="transform group-hover:scale-110 transition duration-300" />
-                    </div>
-                    <div className="text-xs uppercase tracking-widest text-amber-300 font-bold">
-                      Holiday Wish Card
-                    </div>
-                    <div className="text-sm font-serif font-bold text-white">
-                      "Sarah wished you Merry Christmas!"
-                    </div>
-                    <div className="text-[11px] text-stone-300 font-light">
-                      Tap to open sealed envelope with falling snow & music
-                    </div>
-                    <div className="pt-2">
-                      <span className="inline-block px-4 py-1.5 rounded-full bg-amber-400 text-stone-950 font-bold text-[11px] uppercase tracking-wider shadow">
-                        Make Your Wish &rarr;
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* DEDICATED SECTION: 5-SECOND ONE-CLICK QUICK WISH SENDER */}
       <section id="quick-wishes" className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
@@ -685,11 +405,7 @@ export default function Home() {
               >
                 All Occasions
               </button>
-              {OCCASIONS_LIST.filter(o => {
-                if (o.id === 'custom') return false;
-                if (o.id === 'halloween' && !isHalloweenEnabled) return false;
-                return true;
-              }).map((occ) => (
+              {OCCASIONS_LIST.filter(o => o.id !== 'custom').map((occ) => (
                 <button
                   key={occ.id}
                   type="button"

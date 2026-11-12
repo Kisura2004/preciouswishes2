@@ -6,10 +6,18 @@ import WishCard from './WishCard';
 import DeepawaliCard from './DeepawaliCard';
 import QuickWishUnwrapExperience, { QuickWishData, QUICK_WISH_THEMES_CONFIG } from '../components/QuickWishUnwrapExperience';
 import { Sparkles } from 'lucide-react';
+import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 
 export default function UniversalWishLoader() {
   const { wishId } = useParams<{ wishId: string }>();
   const [searchParams] = useSearchParams();
+
+  // Dynamic user-shared wishes are unlisted/private and should never be indexed
+  useDocumentMetadata({
+    title: 'Personal Wish Card',
+    description: 'An interactive digital greeting card shared just for you.',
+    noindex: true
+  });
 
   // Quick wish params from URL fallback
   const sParam = searchParams.get('s') || searchParams.get('sender') || '';

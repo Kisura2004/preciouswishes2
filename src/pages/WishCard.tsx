@@ -539,44 +539,6 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
     structuredData: isHalloween ? halloweenSchema : undefined
   });
 
-  const isCardDisabled = isHalloween
-    ? siteConfig.features?.halloweenWishCardEnabled === false
-    : siteConfig.features?.interactiveWishCardEnabled === false;
-
-  if (isCardDisabled) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-[#1a0e14] via-[#0e131d] to-[#070b12] text-white flex items-center justify-center p-4 text-center font-sans">
-        <div className="max-w-md bg-stone-900/90 border border-white/10 rounded-3xl p-8 space-y-5 shadow-2xl backdrop-blur-md">
-          <div className="w-16 h-16 rounded-2xl bg-amber-400/10 border border-amber-400/20 text-amber-300 flex items-center justify-center mx-auto shadow-inner">
-            {isHalloween ? <JackOLanternSvg size={38} /> : <Gift size={32} />}
-          </div>
-          <div className="space-y-2">
-            <h1 className="text-2xl font-serif font-bold text-white">
-              {isHalloween ? 'Halloween Cards Inactive' : 'Interactive Card Inactive'}
-            </h1>
-            <p className="text-xs text-stone-300 leading-relaxed">
-              This seasonal card feature is currently deactivated in site settings by the administrator.
-            </p>
-          </div>
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <Link
-              to="/"
-              className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-bold transition"
-            >
-              Back to Home
-            </Link>
-            <Link
-              to="/create"
-              className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition border border-white/20"
-            >
-              Open Card Studio
-            </Link>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
   // Render Theme Centerpiece Graphic using pristine vector artwork
   const renderCenterpieceIllustration = () => {
     if (!isHalloween) {

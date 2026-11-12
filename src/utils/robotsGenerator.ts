@@ -35,6 +35,9 @@ export const CORE_KEYWORD_LANDING_PAGES = [
   '/christmas-cards',
   '/halloween-card',
   '/halloween-cards',
+  '/diwali',
+  '/diwali-card',
+  '/deepawali-card',
   '/thank-you-cards',
   '/get-well-cards',
   '/congratulations-cards',
@@ -58,7 +61,15 @@ export const DISALLOWED_ROUTES = [
   '/api/',
   '/c/',
   '/v/',
-  '/w/'
+  '/w/',
+  '/w/*',
+  '/*/:wishId',
+  '/christmas/:wishId',
+  '/deepawali/:wishId',
+  '/halloween/:wishId',
+  '/create?*',
+  '/*?template=*',
+  '/*?from=*'
 ];
 
 /**

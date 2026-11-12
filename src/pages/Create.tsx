@@ -85,9 +85,6 @@ type StudioPanelTab = 'inspector' | 'text' | 'photos' | 'graphics' | 'style' | '
 export default function Create() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const { siteConfig } = useSiteConfig();
-  const isHalloweenEnabled = siteConfig?.features?.halloweenWishCardEnabled === true;
-  const isDeepawaliEnabled = siteConfig?.features?.deepawaliWishCardEnabled === true;
 
   // Active Studio Settings Tab (Right Panel)
   const [activePanelTab, setActivePanelTab] = useState<StudioPanelTab>('inspector');
@@ -323,11 +320,14 @@ export default function Create() {
     return () => window.removeEventListener('keydown', handleGlobalKeyDown);
   }, [historyPast, historyFuture, design]);
 
-  // SEO Setup
+  // SEO Setup: Card Studio Editor (Parameterized customization states should not be indexed)
+  const isParameterized = searchParams.has('template') || searchParams.has('occasion') || searchParams.has('cat');
   useDocumentMetadata({
     title: "Card Design Studio - Professional E-Card Editor",
     description: "Design customized digital greeting cards with interactive preview, typography, custom colors, photo assets, and high-resolution export.",
     keywords: "card editor, greeting card studio, custom ecard designer, birthday card maker",
+    canonicalUrl: "https://preciouswishes.com/create",
+    noindex: isParameterized
   });
 
   // Handle URL params and Gallery custom card handoff
@@ -353,43 +353,29 @@ export default function Create() {
     if (templateId) {
       const match = QUICK_BUILD_TEMPLATES.find(t => t.id === templateId);
       if (match) {
-        const isMatchBlocked =
-          (match.occasion === 'halloween' && !isHalloweenEnabled) ||
-          ((match.occasion === 'deepawali' || match.keywords?.includes('diwali')) && !isDeepawaliEnabled);
-
-        if (!isMatchBlocked) {
-          const loadedDesign = JSON.parse(JSON.stringify(match.design));
-          loadedDesign.aspectRatio = loadedDesign.aspectRatio || 'portrait';
-          setDesignState(loadedDesign);
-          window.scrollTo({ top: 0, behavior: 'instant' });
-          return;
-        }
+        const loadedDesign = JSON.parse(JSON.stringify(match.design));
+        loadedDesign.aspectRatio = loadedDesign.aspectRatio || 'portrait';
+        setDesignState(loadedDesign);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        return;
       }
     }
 
     if (occasionParam) {
-      const isOccasionBlocked =
-        (occasionParam === 'halloween' && !isHalloweenEnabled) ||
-        ((occasionParam === 'deepawali' || occasionParam === 'diwali') && !isDeepawaliEnabled);
-
-      if (!isOccasionBlocked) {
-        const templatesForOccasion = QUICK_BUILD_TEMPLATES.filter(t => t.occasion === occasionParam);
-        if (templatesForOccasion.length > 0) {
-          const loadedDesign = JSON.parse(JSON.stringify(templatesForOccasion[0].design));
-          loadedDesign.aspectRatio = loadedDesign.aspectRatio || 'portrait';
-          setDesignState(loadedDesign);
-        } else {
-          setDesignState(prev => ({ ...prev, occasion: occasionParam as CardOccasion, aspectRatio: 'portrait' }));
-        }
-        window.scrollTo({ top: 0, behavior: 'instant' });
+      const templatesForOccasion = QUICK_BUILD_TEMPLATES.filter(t => t.occasion === occasionParam);
+      if (templatesForOccasion.length > 0) {
+        const loadedDesign = JSON.parse(JSON.stringify(templatesForOccasion[0].design));
+        loadedDesign.aspectRatio = loadedDesign.aspectRatio || 'portrait';
+        setDesignState(loadedDesign);
+      } else {
+        setDesignState(prev => ({ ...prev, occasion: occasionParam as CardOccasion, aspectRatio: 'portrait' }));
       }
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
-  }, [searchParams, isHalloweenEnabled, isDeepawaliEnabled]);
+  }, [searchParams]);
 
   // Filter templates
   const filteredTemplates = QUICK_BUILD_TEMPLATES.filter((tpl) => {
-    if (tpl.occasion === 'halloween' && !isHalloweenEnabled) return false;
-    if ((tpl.occasion === 'deepawali' || tpl.occasion === 'diwali' || tpl.keywords?.includes('diwali')) && !isDeepawaliEnabled) return false;
 
     const matchesOccasion = templateOccasionFilter === 'all' || tpl.occasion === templateOccasionFilter;
     if (!templateSearchQuery.trim()) return matchesOccasion;
@@ -2463,8 +2449,8 @@ export default function Create() {
                     'getwell',
                     'sympathy',
                     'christmas',
-                    ...(isHalloweenEnabled ? ['halloween'] : []),
-                    ...(isDeepawaliEnabled ? ['deepawali'] : [])
+                    'halloween',
+                    'deepawali'
                   ].map(occ => (
                     <button
                       key={occ}

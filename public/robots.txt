@@ -18,6 +18,9 @@ Allow: /cheerup-a-friend
 Allow: /christmas-cards
 Allow: /congratulations-card-generator
 Allow: /congratulations-cards
+Allow: /deepawali-card
+Allow: /diwali
+Allow: /diwali-card
 Allow: /diwali-cards
 Allow: /gallery
 Allow: /get-well-cards
@@ -44,6 +47,14 @@ Disallow: /api/
 Disallow: /c/
 Disallow: /v/
 Disallow: /w/
+Disallow: /w/*
+Disallow: /*/:wishId
+Disallow: /christmas/:wishId
+Disallow: /deepawali/:wishId
+Disallow: /halloween/:wishId
+Disallow: /create?*
+Disallow: /*?template=*
+Disallow: /*?from=*
 
 # Googlebot Optimized Directives
 User-agent: Googlebot
@@ -59,6 +70,9 @@ Allow: /cheerup-a-friend
 Allow: /christmas-cards
 Allow: /congratulations-card-generator
 Allow: /congratulations-cards
+Allow: /deepawali-card
+Allow: /diwali
+Allow: /diwali-card
 Allow: /diwali-cards
 Allow: /gallery
 Allow: /get-well-cards
@@ -85,6 +99,14 @@ Disallow: /api/
 Disallow: /c/
 Disallow: /v/
 Disallow: /w/
+Disallow: /w/*
+Disallow: /*/:wishId
+Disallow: /christmas/:wishId
+Disallow: /deepawali/:wishId
+Disallow: /halloween/:wishId
+Disallow: /create?*
+Disallow: /*?template=*
+Disallow: /*?from=*
 
 # Google AdSense Crawler Directives
 User-agent: Mediapartners-Google
@@ -110,6 +132,9 @@ Allow: /cheerup-a-friend
 Allow: /christmas-cards
 Allow: /congratulations-card-generator
 Allow: /congratulations-cards
+Allow: /deepawali-card
+Allow: /diwali
+Allow: /diwali-card
 Allow: /diwali-cards
 Allow: /gallery
 Allow: /get-well-cards
@@ -136,6 +161,14 @@ Disallow: /api/
 Disallow: /c/
 Disallow: /v/
 Disallow: /w/
+Disallow: /w/*
+Disallow: /*/:wishId
+Disallow: /christmas/:wishId
+Disallow: /deepawali/:wishId
+Disallow: /halloween/:wishId
+Disallow: /create?*
+Disallow: /*?template=*
+Disallow: /*?from=*
 
 # Host and Sitemap Definitions
 Host: https://preciouswishes.com

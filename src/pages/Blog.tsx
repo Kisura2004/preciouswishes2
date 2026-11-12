@@ -8,17 +8,7 @@ import { useSiteConfig } from '../context/SiteConfigContext';
 
 export default function Blog() {
   const [isLoading, setIsLoading] = useState(true);
-  const { siteConfig } = useSiteConfig();
-  const isHalloweenEnabled = siteConfig?.features?.halloweenWishCardEnabled === true;
-  const isDeepawaliEnabled = siteConfig?.features?.deepawaliWishCardEnabled === true;
-
-  const visibleBlogPosts = useMemo(() => {
-    return BLOG_POSTS.filter(post => {
-      if (post.category === 'Halloween' && !isHalloweenEnabled) return false;
-      if ((post.category === 'Diwali' || post.slug.includes('diwali') || post.slug.includes('deepawali')) && !isDeepawaliEnabled) return false;
-      return true;
-    });
-  }, [isHalloweenEnabled, isDeepawaliEnabled]);
+  const visibleBlogPosts = BLOG_POSTS;
 
   useEffect(() => {
     const timer = setTimeout(() => setIsLoading(false), 200);

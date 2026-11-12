@@ -9,17 +9,10 @@ export default function BlogPost() {
   const { slug } = useParams();
   const navigate = useNavigate();
   const [activeFaqIdx, setActiveFaqIdx] = useState<number | null>(null);
-  const { siteConfig } = useSiteConfig();
-  const isHalloweenEnabled = siteConfig?.features?.halloweenWishCardEnabled === true;
-  const isDeepawaliEnabled = siteConfig?.features?.deepawaliWishCardEnabled === true;
 
   const post = BLOG_POSTS.find(p => p.slug === slug);
 
-  const isBlocked = 
-    (post?.category === 'Halloween' && !isHalloweenEnabled) ||
-    ((post?.category === 'Diwali' || post?.slug.includes('diwali') || post?.slug.includes('deepawali')) && !isDeepawaliEnabled);
-
-  if (!post || isBlocked) {
+  if (!post) {
     return <Navigate to="/blog" replace />;
   }
 
