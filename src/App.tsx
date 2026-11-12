@@ -59,24 +59,6 @@ function PageFallback() {
   );
 }
 
-function AdminRouteRedirect() {
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const hostname = window.location.hostname.toLowerCase();
-      // On live production domain, redirect immediately to admin.preciouswishes.com
-      if (hostname === 'preciouswishes.com' || hostname === 'www.preciouswishes.com') {
-        window.location.replace('https://admin.preciouswishes.com');
-      }
-    }
-  }, []);
-
-  return (
-    <Suspense fallback={<PageFallback />}>
-      <Admin />
-    </Suspense>
-  );
-}
-
 function PageTrackerRunner() {
   usePageTracker();
   return null;
@@ -338,34 +320,6 @@ export default function App() {
   );
 }
 
-// Check if current hostname is the dedicated admin subdomain (admin.preciouswishes.com)
-  // or local/preview testing with ?subdomain=admin
-  const isSubdomainAdmin = typeof window !== 'undefined' && 
-    (window.location.hostname === 'admin.preciouswishes.com' || 
-     window.location.hostname.startsWith('admin.') || 
-     new URLSearchParams(window.location.search).get('subdomain') === 'admin');
-
-  // Dedicated Standalone Admin Layout for admin.preciouswishes.com
-  if (isSubdomainAdmin) {
-    return (
-      <ErrorBoundary>
-        <SiteConfigProvider>
-          <BrowserRouter>
-            <div className="min-h-screen bg-stone-100 font-sans text-stone-900">
-              <Suspense fallback={<PageFallback />}>
-                <Routes>
-                  <Route path="/" element={<Admin />} />
-                  <Route path="/admin" element={<Admin />} />
-                  <Route path="*" element={<Admin />} />
-                </Routes>
-              </Suspense>
-            </div>
-          </BrowserRouter>
-        </SiteConfigProvider>
-      </ErrorBoundary>
-    );
-  }
-
   // Standard Multi-Page Site Navigation Layout
   return (
     <ErrorBoundary>
@@ -451,8 +405,8 @@ export default function App() {
               <Route path="/blog/:slug" element={<BlogPost />} />
               <Route path="/sitemap.xml" element={<DynamicSitemap />} />
               <Route path="/sitemap" element={<DynamicSitemap />} />
-              <Route path="/admin" element={<AdminRouteRedirect />} />
-              <Route path="/admin/*" element={<AdminRouteRedirect />} />
+              <Route path="/admin" element={<Admin />} />
+              <Route path="/admin/*" element={<Admin />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

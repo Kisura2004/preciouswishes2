@@ -1385,7 +1385,7 @@ export default function Admin() {
             </div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 text-stone-700 text-[11px] font-mono font-medium mb-2 border border-stone-200">
               <Globe size={12} className="text-amber-600" />
-              <span>admin.preciouswishes.com</span>
+              <span>preciouswishes.com/admin</span>
             </div>
             <h1 className="text-2xl font-serif font-bold text-stone-900">Admin Portal</h1>
             <p className="text-xs text-stone-500 mt-1">
@@ -1489,7 +1489,7 @@ export default function Admin() {
                 </span>
                 <span className="bg-stone-800 text-amber-300 border border-stone-700 text-[11px] font-mono px-2.5 py-0.5 rounded-full flex items-center gap-1.5">
                   <Globe size={11} className="text-amber-400" />
-                  admin.preciouswishes.com
+                  preciouswishes.com/admin
                 </span>
               </div>
               <p className="text-xs text-stone-400 mt-0.5">

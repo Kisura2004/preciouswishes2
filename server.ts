@@ -31,38 +31,23 @@ app.use((req, res, next) => {
 // Serve static assets directly from public directory (images, graphics, icons, robots, sitemap)
 app.use(express.static(path.join(process.cwd(), "public")));
 
-// Primary Domain, Subdomain & Protocol Redirect Middleware
+// Primary Domain & Protocol Redirect Middleware
 app.use((req, res, next) => {
   const rawHost = (req.headers.host || "").toLowerCase();
   const host = rawHost.split(":")[0]; // strip port
 
-  // 1. If accessing via admin subdomain (admin.preciouswishes.com or admin.*)
-  if (host === "admin.preciouswishes.com" || host.startsWith("admin.")) {
-    // If HTTP on production domain, upgrade to HTTPS
-    if (req.headers['x-forwarded-proto'] === 'http' && !host.includes('localhost') && !host.includes('127.0.0.1')) {
-      return res.redirect(301, `https://${host}${req.url}`);
-    }
-    return next();
-  }
-
-  // 1b. If requesting /admin or /admin/* on root domain (preciouswishes.com or www.preciouswishes.com), redirect permanently to admin.preciouswishes.com
-  if ((req.path === "/admin" || req.path.startsWith("/admin/")) && (host === "preciouswishes.com" || host === "www.preciouswishes.com")) {
-    const adminPath = req.url.replace(/^\/admin/, "") || "/";
-    return res.redirect(301, `https://admin.preciouswishes.com${adminPath}`);
-  }
-
-  // 2. Redirect www.preciouswishes.com to apex domain https://preciouswishes.com
+  // 1. Redirect www.preciouswishes.com to apex domain https://preciouswishes.com
   // Resolves Google Search Console's "Alternative page with proper canonical tag" issue!
   if (host === "www.preciouswishes.com") {
     return res.redirect(301, `https://preciouswishes.com${req.url}`);
   }
 
-  // 3. HTTP to HTTPS redirect for production domains
+  // 2. HTTP to HTTPS redirect for production domains
   if (req.headers['x-forwarded-proto'] === 'http' && host && !host.includes('localhost') && !host.includes('127.0.0.1')) {
     return res.redirect(301, `https://${host}${req.url}`);
   }
 
-  // 4. Eliminate duplicate paths that cause GSC duplicate/alternative page flags
+  // 3. Eliminate duplicate paths that cause GSC duplicate/alternative page flags
   if (req.path === "/templates/girlfriends-day" || req.path === "/templates/girlfriend-day") {
     return res.redirect(301, "/templates/girlfriend");
   }
@@ -70,7 +55,7 @@ app.use((req, res, next) => {
     return res.redirect(301, "/halloween-card");
   }
 
-  // 5. Trailing slash normalization for non-root paths (e.g. /about/ -> /about)
+  // 4. Trailing slash normalization for non-root paths (e.g. /about/ -> /about)
   if (req.path.length > 1 && req.path.endsWith('/')) {
     const query = req.url.slice(req.path.length);
     const safePath = req.path.slice(0, -1);
@@ -954,11 +939,6 @@ app.get("/sitemap.xml", (req, res) => {
 // AUTOMATED ROBOTS.TXT ROUTE (Directs Googlebot & crawlers to all keyword landing pages)
 app.get("/robots.txt", (req, res) => {
   const host = (req.headers.host || "").toLowerCase().split(":")[0];
-  if (host === "admin.preciouswishes.com" || host.startsWith("admin.")) {
-    res.setHeader("Content-Type", "text/plain; charset=utf-8");
-    return res.status(200).send("User-agent: *\nDisallow: /\n");
-  }
-
   const protocol = req.headers["x-forwarded-proto"] || "https";
   const baseUrl = host.includes("localhost") ? `http://${host}` : `${protocol}://${host}`;
 
@@ -2749,14 +2729,12 @@ function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfig["featur
 }
 
 function renderHtmlWithSeo(reqPath: string, rawHtml: string, hostHeader?: string): string {
-  const host = (hostHeader || "").toLowerCase().split(":")[0];
-  const isAdminSubdomain = host === "admin.preciouswishes.com" || host.startsWith("admin.");
   const cleanPath = reqPath === "/" ? "" : reqPath.replace(/\/+$/, "");
 
   let html = rawHtml;
 
-  // If accessing through admin subdomain or /admin path, inject noindex, nofollow to prevent indexation
-  if (isAdminSubdomain || cleanPath === "/admin") {
+  // If accessing /admin or /admin/*, inject noindex, nofollow to prevent indexation
+  if (cleanPath === "/admin" || cleanPath.startsWith("/admin/")) {
     html = html.replace(/<title>.*?<\/title>/s, `<title>Admin Control Center | PreciousWishes</title>`);
     if (html.includes('name="robots"')) {
       html = html.replace(/<meta name="robots" content=".*?" \/>/s, `<meta name="robots" content="noindex, nofollow" />`);
