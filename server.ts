@@ -2733,6 +2733,11 @@ function renderHtmlWithSeo(reqPath: string, rawHtml: string, hostHeader?: string
 
   let html = rawHtml;
 
+  // Guarantee HTML documents declare <base href="/" /> for relative asset resolution on custom domains
+  if (!html.includes('<base href="')) {
+    html = html.replace("<head>", `<head>\n    <base href="/" />`);
+  }
+
   // If accessing /admin or /admin/*, inject noindex, nofollow to prevent indexation
   if (cleanPath === "/admin" || cleanPath.startsWith("/admin/")) {
     html = html.replace(/<title>.*?<\/title>/s, `<title>Admin Control Center | PreciousWishes</title>`);
@@ -2895,6 +2900,15 @@ async function run() {
   } else {
     const distPath = path.join(process.cwd(), "dist");
     const assetsPath = path.join(distPath, "assets");
+
+    // 0. Normalize any nested relative asset requests from deep routes (e.g. /templates/assets/... -> /assets/...)
+    app.use((req, res, next) => {
+      const assetIdx = req.url.indexOf("/assets/");
+      if (assetIdx > 0) {
+        req.url = req.url.slice(assetIdx);
+      }
+      next();
+    });
 
     // 1. Explicitly serve static assets with immutable caching and no HTML fallthrough
     if (fs.existsSync(assetsPath)) {

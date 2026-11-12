@@ -5,5 +5,21 @@ coverage/
 .DS_Store
 *.log
 temp_test_icons/
+
+# Environment and sensitive credential files
 .env*
 !.env.example
+*.pem
+*.key
+*.cert
+*.crt
+*.p8
+*.p12
+serviceAccountKey*.json
+service-account*.json
+firebase-adminsdk*.json
+
+# Host & IDE cache
+.vercel
+.vscode/
+.idea/
