@@ -1,6 +1,5 @@
 import fs from 'fs';
 import path from 'path';
-import { extractRoutesFromAppTsx } from './sitemapGenerator';
 
 export interface RobotsOptions {
   baseUrl?: string;
@@ -16,9 +15,6 @@ export interface RobotsResult {
   filePath?: string;
 }
 
-/**
- * High-value keyword landing pages that search engines must explicitly prioritize and crawl.
- */
 export const CORE_KEYWORD_LANDING_PAGES = [
   '/quick',
   '/wish-friends',
@@ -56,9 +52,9 @@ export const CORE_KEYWORD_LANDING_PAGES = [
  * Standard disallowed routes for privacy and security.
  */
 export const DISALLOWED_ROUTES = [
+  '/api/',
   '/admin',
   '/admin/*',
-  '/api/',
   '/c/',
   '/v/',
   '/w/',
@@ -74,63 +70,29 @@ export const DISALLOWED_ROUTES = [
 
 /**
  * Generates automated, SEO-optimized robots.txt crawler directives.
+ * Explicitly allows all crawlers (User-agent: *, Allow: /), blocks private/admin/API routes,
+ * and explicitly points to Sitemap: https://preciouswishes.com/sitemap.xml.
  */
 export function generateRobotsTxt(options: RobotsOptions = {}): string {
   const baseUrl = (options.baseUrl || 'https://preciouswishes.com').replace(/\/+$/, '');
-  const scannedRoutes = extractRoutesFromAppTsx(options.appPath);
-
-  // Collect keyword routes from scanned routes or fallback list
-  const keywordRoutes = new Set<string>(CORE_KEYWORD_LANDING_PAGES);
-  for (const r of scannedRoutes) {
-    if (r.includes('generator') || r.endsWith('-cards') || r === '/wishes' || r === '/blog') {
-      keywordRoutes.add(r);
-    }
-  }
-
-  const sortedKeywordRoutes = Array.from(keywordRoutes).sort();
 
   return `# ==============================================================================
-# PreciousWishes Automated robots.txt Directives
+# PreciousWishes robots.txt Directives
 # Dynamic Search Engine Crawling & Indexation Configuration
-# Generated automatically to maximize keyword landing page indexing
 # ==============================================================================
 
-# Universal Crawler Directives
+# Universal Crawler Directives: Allow all crawlers
 User-agent: *
 Allow: /
-Allow: /ads.txt
-${sortedKeywordRoutes.map((r) => `Allow: ${r}`).join('\n')}
-Allow: /templates/*
-Allow: /blog/*
-${DISALLOWED_ROUTES.map((r) => `Disallow: ${r}`).join('\n')}
-
-# Googlebot Optimized Directives
-User-agent: Googlebot
-Allow: /
-Allow: /ads.txt
-${sortedKeywordRoutes.map((r) => `Allow: ${r}`).join('\n')}
-Allow: /templates/*
-Allow: /blog/*
 ${DISALLOWED_ROUTES.map((r) => `Disallow: ${r}`).join('\n')}
 
 # Google AdSense Crawler Directives
 User-agent: Mediapartners-Google
 Allow: /
-Allow: /ads.txt
 
 # Google Display Ads Crawler
 User-agent: Google-Display-Ads-Bot
 Allow: /
-Allow: /ads.txt
-
-# Bingbot Optimized Directives
-User-agent: Bingbot
-Allow: /
-Allow: /ads.txt
-${sortedKeywordRoutes.map((r) => `Allow: ${r}`).join('\n')}
-Allow: /templates/*
-Allow: /blog/*
-${DISALLOWED_ROUTES.map((r) => `Disallow: ${r}`).join('\n')}
 
 # Host and Sitemap Definitions
 Host: ${baseUrl}
@@ -169,7 +131,7 @@ export async function writeRobotsToFile(
 
   return {
     content,
-    allowedCount: CORE_KEYWORD_LANDING_PAGES.length,
+    allowedCount: 1,
     disallowedCount: DISALLOWED_ROUTES.length,
     timestamp: new Date().toISOString(),
     filePath: defaultPublicPath

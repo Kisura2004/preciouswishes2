@@ -52,15 +52,27 @@ export function useDocumentMetadata({
     const defaultKeywords = "free E card generator, free wish sender, free e card, free e wish, birthday wishes, mothers day, free e-cards, ecard maker, birthday wishes e-card, free online e-card maker, digital greeting card generator, send free e-card, e-wish card, free birthday e-cards, custom greeting cards with music";
     metaKeywords.setAttribute('content', keywords || defaultKeywords);
 
-    // 3. Set canonical link
+    // 3. Set self-referencing canonical link with exact apex domain
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement('link');
       canonical.setAttribute('rel', 'canonical');
       document.head.appendChild(canonical);
     }
-    const cleanPath = window.location.pathname === '/' ? '' : window.location.pathname.replace(/\/+$/, '');
-    const currentUrl = canonicalUrl || `https://preciouswishes.com${cleanPath || '/'}`;
+    let currentUrl: string;
+    if (canonicalUrl) {
+      // Force https://preciouswishes.com apex domain and strip trailing slash (except root)
+      currentUrl = canonicalUrl
+        .replace(/^https?:\/\/(www\.)?preciouswishes\.com/i, 'https://preciouswishes.com')
+        .replace(/(.)\/+$/, '$1');
+      if (!currentUrl.startsWith('https://preciouswishes.com')) {
+        const cleanP = currentUrl.replace(/^https?:\/\/[^/]+/, '');
+        currentUrl = `https://preciouswishes.com${cleanP === '/' ? '' : cleanP.replace(/\/+$/, '') || '/'}`;
+      }
+    } else {
+      const cleanPath = window.location.pathname === '/' ? '' : window.location.pathname.replace(/\/+$/, '');
+      currentUrl = `https://preciouswishes.com${cleanPath || '/'}`;
+    }
     canonical.setAttribute('href', currentUrl);
 
     // 4. Set Open Graph & Twitter URLs
