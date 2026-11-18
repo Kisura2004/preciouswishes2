@@ -5,7 +5,6 @@ import { db } from '../lib/firebase';
 import WishCard from './WishCard';
 import DeepawaliCard from './DeepawaliCard';
 import QuickWishUnwrapExperience, { QuickWishData, QUICK_WISH_THEMES_CONFIG } from '../components/QuickWishUnwrapExperience';
-import { Sparkles } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 
 export default function UniversalWishLoader() {
@@ -90,7 +89,10 @@ export default function UniversalWishLoader() {
                 senderName: data.senderName || 'A Caring Friend',
                 recipientName: data.recipientName || '',
                 quickWishType: data.quickWishType || 'birthday_energetic',
-                customMessage: data.customMessage || ''
+                customMessage: data.customMessage || '',
+                templateId: data.templateId,
+                templateTitle: data.templateTitle,
+                templateBackgroundImage: data.templateBackgroundImage
               });
               setTargetType('quick');
             } else {
@@ -118,7 +120,10 @@ export default function UniversalWishLoader() {
                 senderName: data.senderName || 'A Caring Friend',
                 recipientName: data.recipientName || '',
                 quickWishType: data.quickWishType || 'birthday_energetic',
-                customMessage: data.customMessage || ''
+                customMessage: data.customMessage || '',
+                templateId: data.templateId,
+                templateTitle: data.templateTitle,
+                templateBackgroundImage: data.templateBackgroundImage
               });
               setTargetType('quick');
             } else {
@@ -160,8 +165,8 @@ export default function UniversalWishLoader() {
   if (isLoading) {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center p-6 text-center space-y-4 font-sans select-none">
-        <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-400/30 flex items-center justify-center text-amber-600 animate-pulse">
-          <Sparkles size={24} />
+        <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-400/30 flex items-center justify-center text-amber-700 animate-pulse">
+          <div className="w-4 h-4 rounded-full bg-amber-500 shadow-sm" />
         </div>
         <div className="space-y-1">
           <h2 className="text-base font-serif font-bold text-stone-900">Unfolding Keepsake Greeting</h2>

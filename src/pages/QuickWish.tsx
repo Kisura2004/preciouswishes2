@@ -1,31 +1,28 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { 
-  Send, 
-  PartyPopper, 
-  Heart, 
-  Sun, 
-  Flame, 
-  Star, 
   Copy, 
   Check, 
-  Share2, 
-  MessageCircle, 
-  Gift, 
   ArrowRight,
-  ShieldCheck,
   CheckCircle2,
-  Volume2,
   QrCode,
-  X,
-  HelpCircle
+  X
 } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
-import { CatHeartLogo } from '../components/CatHeartLogo';
+import { QUICK_BUILD_TEMPLATES } from '../constants';
+import { CardTemplatePreview } from '../components/CardTemplatePreview';
 import { db, doc, setDoc } from '../lib/firebase';
 import { globalSynth } from '../utils/audioSynth';
 import { QUICK_WISH_THEMES_CONFIG, QuickWishData } from '../components/QuickWishUnwrapExperience';
 import QuickWishUnwrapExperience from '../components/QuickWishUnwrapExperience';
 import AdSenseBanner from '../components/AdSenseBanner';
+
+const VIBE_OCCASIONS: Record<QuickWishData['quickWishType'], string[]> = {
+  birthday_energetic: ['birthday'],
+  cheer_up: ['getwell', 'sympathy'],
+  good_luck: ['goodluck', 'graduation'],
+  daily_sunshine: ['thankyou', 'mothersday'],
+  super_proud: ['congratulations'],
+};
 
 export default function QuickWish() {
   const [senderName, setSenderName] = useState('');
@@ -39,14 +36,32 @@ export default function QuickWish() {
   const [showPreviewModal, setShowPreviewModal] = useState(false);
   const [showQrModal, setShowQrModal] = useState(false);
 
-  // SEO Document Metadata for top search rankings
+  // SEO Document Metadata
   useDocumentMetadata({
     title: 'Free Daily Wishes Platform: Wish Friends & Cheer People Up | PreciousWishes',
-    description: 'Send energetic birthday wishes, good luck confetti with horns, and daily cheer-up cards in 5 seconds. Just enter your name and get an instant shareable 3D gift box link. 100% free with no sign-up.',
+    description: 'Send energetic birthday wishes, good luck confetti with horns, and daily cheer-up cards in moments. Pick a vibe, select a template, and get an instant shareable 3D gift box link. 100% free with no sign-up.',
     keywords: 'wish friends, cheer people, cheerup a friend, free daily wishes, free wish platform, preciouswishes.com, birthday wish generator, good luck wish, online gift box unboxing, send wishes online'
   });
 
   const selectedConfig = QUICK_WISH_THEMES_CONFIG[selectedType];
+
+  // 5 matching templates for the active vibe
+  const matchingTemplates = useMemo(() => {
+    const occs = VIBE_OCCASIONS[selectedType] || ['birthday'];
+    return QUICK_BUILD_TEMPLATES.filter((t) => occs.includes(t.occasion)).slice(0, 5);
+  }, [selectedType]);
+
+  const [selectedTemplateId, setSelectedTemplateId] = useState<string>('');
+
+  useEffect(() => {
+    if (matchingTemplates.length > 0) {
+      setSelectedTemplateId(matchingTemplates[0].id);
+    }
+  }, [selectedType, matchingTemplates]);
+
+  const selectedTemplate = useMemo(() => {
+    return matchingTemplates.find((t) => t.id === selectedTemplateId) || matchingTemplates[0];
+  }, [matchingTemplates, selectedTemplateId]);
 
   const handleTypeSelect = (type: QuickWishData['quickWishType']) => {
     setSelectedType(type);
@@ -61,14 +76,17 @@ export default function QuickWish() {
     } catch {}
   };
 
-  const handleGenerateWish = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!senderName.trim()) return;
+  const handleGenerateAndCopyPreview = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
 
     setIsGenerating(true);
     const wishId = 'qw_' + Math.random().toString(36).substring(2, 9);
-    const finalSender = senderName.trim();
+    const finalSender = senderName.trim() || 'A Caring Friend';
     const finalRecipient = recipientName.trim();
+
+    const tplBg = selectedTemplate?.design?.background?.type === 'image' 
+      ? selectedTemplate.design.background.value 
+      : '';
 
     const payload: QuickWishData = {
       id: wishId,
@@ -76,6 +94,9 @@ export default function QuickWish() {
       recipientName: finalRecipient,
       quickWishType: selectedType,
       customMessage: customMessage.trim() || selectedConfig.defaultMessage,
+      templateId: selectedTemplate?.id,
+      templateTitle: selectedTemplate?.title,
+      templateBackgroundImage: tplBg,
       createdAt: new Date().toISOString()
     };
 
@@ -97,10 +118,23 @@ export default function QuickWish() {
       console.warn('Backend fallback on quick wish:', err);
     }
 
-    // 3. Clean short URL for effortless messaging and social sharing
+    // 3. Clean short URL
     const fullUrl = `${window.location.origin}/w/${wishId}`;
     setGeneratedLink(fullUrl);
+
+    // 4. Copy instantly to clipboard
+    try {
+      await navigator.clipboard.writeText(fullUrl);
+      setIsCopied(true);
+      setTimeout(() => setIsCopied(false), 3000);
+    } catch (copyErr) {
+      console.warn('Clipboard copy fallback:', copyErr);
+    }
+
     setIsGenerating(false);
+
+    // 5. Open preview modal immediately
+    setShowPreviewModal(true);
 
     // Audio cue
     try {
@@ -140,17 +174,16 @@ export default function QuickWish() {
       <section className="relative overflow-hidden bg-gradient-to-b from-amber-50/80 via-rose-50/40 to-[#faf9f6] border-b border-stone-200/60 pt-12 pb-14 px-4 sm:px-6 text-center">
         <div className="max-w-3xl mx-auto space-y-4">
           
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl bg-white/90 border border-amber-200/80 shadow-2xs text-stone-800 text-xs font-bold uppercase tracking-wider">
-            <Gift size={14} className="text-amber-600" />
-            <span>The Effortless 5-Second Wish Creator</span>
+          <div className="inline-flex items-center px-4 py-1.5 rounded-xl bg-white/90 border border-stone-200 shadow-2xs text-stone-700 text-xs font-bold uppercase tracking-wider">
+            <span>Quick Wish Creator</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-black text-stone-950 tracking-tight leading-tight">
-            Send a Free Wish in 5 Seconds — Just Add Your Name
+            Send an Interactive Wish — Pick a Vibe & Share
           </h1>
 
           <p className="text-sm sm:text-base text-stone-600 max-w-xl mx-auto font-light leading-relaxed">
-            Wish friends, cheer people up, and send energetic birthday blasts or good luck confetti with horns. When they open your link, a 3D gift box pops open with music and confetti!
+            Wish friends, cheer people up, and send energetic birthday blasts or uplifting greetings. When they open your link, a 3D gift box pops open with music and confetti!
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2 text-xs text-stone-500 font-medium">
@@ -175,33 +208,32 @@ export default function QuickWish() {
         </div>
       </section>
 
-      {/* CREATOR WIZARD */}
-      <section className="max-w-2xl mx-auto px-4 sm:px-6 -mt-6">
-        <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-stone-200/80 space-y-6">
+      {/* CREATOR WIZARD - Strictly ordered: 1. Names -> 2. Vibes -> 3. Select Template -> 4. Message & Preview/Copy */}
+      <section className="max-w-3xl mx-auto px-4 sm:px-6 -mt-6">
+        <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-stone-200/80 space-y-7">
           
-          <form onSubmit={handleGenerateWish} className="space-y-6">
+          <form onSubmit={handleGenerateAndCopyPreview} className="space-y-7">
             
-            {/* Step 1: Sender & Recipient Name */}
+            {/* Step 1: Names (Both Optional) */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-stone-900 uppercase tracking-wider flex items-center gap-1.5">
-                  <span className="w-5 h-5 rounded-md bg-stone-900 text-white flex items-center justify-center text-[10px]">1</span>
-                  <span>Enter Names</span>
+                  <span className="w-5 h-5 rounded-md bg-stone-900 text-white flex items-center justify-center text-[10px] font-bold">1</span>
+                  <span>Names</span>
                 </span>
-                <span className="text-[11px] text-stone-400 font-light">Only sender name is required</span>
+                <span className="text-[11px] text-stone-400 font-light">Both optional — leave blank to send anonymously</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-stone-700 mb-1">
-                    Your Name (Sender) *
+                    Your Name (Optional)
                   </label>
                   <input
                     type="text"
-                    required
                     value={senderName}
                     onChange={(e) => setSenderName(e.target.value)}
-                    placeholder="e.g. Alex"
+                    placeholder="e.g. Alex (or leave empty)"
                     className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 bg-white"
                   />
                 </div>
@@ -214,21 +246,24 @@ export default function QuickWish() {
                     type="text"
                     value={recipientName}
                     onChange={(e) => setRecipientName(e.target.value)}
-                    placeholder="e.g. Sam or Bestie"
+                    placeholder="e.g. Sam (or leave empty)"
                     className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 bg-white"
                   />
                 </div>
               </div>
             </div>
 
-            {/* Step 2: Choose Occasion / Mood */}
+            {/* Step 2: Celebration Vibe (No icons) */}
             <div className="space-y-3">
-              <span className="text-xs font-bold text-stone-900 uppercase tracking-wider flex items-center gap-1.5">
-                <span className="w-5 h-5 rounded-md bg-stone-900 text-white flex items-center justify-center text-[10px]">2</span>
-                <span>Select Your Celebration Vibe</span>
-              </span>
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-stone-900 uppercase tracking-wider flex items-center gap-1.5">
+                  <span className="w-5 h-5 rounded-md bg-stone-900 text-white flex items-center justify-center text-[10px] font-bold">2</span>
+                  <span>Celebration Vibe</span>
+                </span>
+                <span className="text-[11px] text-stone-400 font-light">Pick a mood to update templates below</span>
+              </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
                 {(Object.keys(QUICK_WISH_THEMES_CONFIG) as Array<QuickWishData['quickWishType']>).map((typeKey) => {
                   const item = QUICK_WISH_THEMES_CONFIG[typeKey];
                   const isSelected = selectedType === typeKey;
@@ -238,80 +273,124 @@ export default function QuickWish() {
                       key={typeKey}
                       type="button"
                       onClick={() => handleTypeSelect(typeKey)}
-                      className={`p-3.5 rounded-2xl border text-left transition cursor-pointer flex items-start gap-3 relative ${
+                      className={`p-3.5 rounded-2xl border text-left transition cursor-pointer flex flex-col justify-between gap-1.5 relative ${
                         isSelected 
-                          ? 'border-amber-500 bg-amber-50/70 ring-2 ring-amber-400/30 shadow-xs' 
+                          ? 'border-stone-900 bg-stone-50 ring-2 ring-stone-900/10 shadow-xs' 
                           : 'border-stone-200 hover:border-stone-300 bg-white'
                       }`}
                     >
-                      <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-                        isSelected ? 'bg-amber-500 text-white' : 'bg-stone-100 text-stone-600'
-                      }`}>
-                        {typeKey === 'birthday_energetic' && <PartyPopper size={18} />}
-                        {typeKey === 'cheer_up' && <Sun size={18} />}
-                        {typeKey === 'good_luck' && <Flame size={18} />}
-                        {typeKey === 'daily_sunshine' && <Heart size={18} />}
-                        {typeKey === 'super_proud' && <Star size={18} />}
+                      <div className="flex items-center justify-between gap-2">
+                        <h4 className="text-xs font-bold text-stone-950 font-serif">
+                          {item.title}
+                        </h4>
+                        {isSelected && (
+                          <span className="text-[9px] font-mono font-bold text-stone-900 uppercase tracking-wider bg-stone-200 px-1.5 py-0.5 rounded">
+                            Selected
+                          </span>
+                        )}
                       </div>
-
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between">
-                          <h4 className="text-xs font-bold text-stone-950 font-serif">
-                            {item.title}
-                          </h4>
-                          {isSelected && <Check size={14} className="text-amber-600 shrink-0" />}
-                        </div>
-                        <p className="text-[11px] text-stone-500 font-light truncate mt-0.5">
-                          {item.badge}
-                        </p>
-                      </div>
+                      <p className="text-[11px] text-stone-500 font-light leading-snug">
+                        {item.badge}
+                      </p>
                     </button>
                   );
                 })}
               </div>
             </div>
 
-            {/* Step 3: Message Preview & Quick Customization */}
-            <div className="space-y-2">
+            {/* Step 3: Select Template (Show 5 templates matching vibe) */}
+            <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-stone-900 uppercase tracking-wider flex items-center gap-1.5">
-                  <span className="w-5 h-5 rounded-md bg-stone-900 text-white flex items-center justify-center text-[10px]">3</span>
-                  <span>Card Message</span>
+                  <span className="w-5 h-5 rounded-md bg-stone-900 text-white flex items-center justify-center text-[10px] font-bold">3</span>
+                  <span>Select Template</span>
                 </span>
-                <button
-                  type="button"
-                  onClick={() => setCustomMessage(selectedConfig.defaultMessage)}
-                  className="text-[11px] text-amber-600 hover:text-amber-700 font-semibold"
-                >
-                  Reset to default
-                </button>
+                <span className="text-[11px] text-stone-400 font-light">5 designs curated for this vibe</span>
               </div>
 
-              <textarea
-                rows={3}
-                value={customMessage}
-                onChange={(e) => setCustomMessage(e.target.value)}
-                placeholder="Write your greeting message..."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 bg-white leading-relaxed"
-              />
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                {matchingTemplates.map((template) => {
+                  const isSelected = selectedTemplateId === template.id;
+                  return (
+                    <div
+                      key={template.id}
+                      onClick={() => setSelectedTemplateId(template.id)}
+                      className={`group relative rounded-2xl border overflow-hidden cursor-pointer transition text-left flex flex-col justify-between bg-white ${
+                        isSelected 
+                          ? 'border-stone-900 ring-2 ring-stone-900/15 shadow-md' 
+                          : 'border-stone-200 hover:border-stone-400 hover:shadow-xs'
+                      }`}
+                    >
+                      <div className="w-full aspect-[4/5] overflow-hidden bg-stone-100 relative">
+                        <CardTemplatePreview
+                          title={template.title}
+                          design={template.design}
+                          fullPreview={true}
+                          priority={true}
+                          className="rounded-none border-0 shadow-none pointer-events-none"
+                        />
+                        {isSelected && (
+                          <div className="absolute top-1.5 right-1.5 bg-stone-950 text-white text-[9px] font-mono font-bold px-1.5 py-0.5 rounded shadow-xs">
+                            Active
+                          </div>
+                        )}
+                      </div>
+                      <div className="p-2 space-y-0.5 bg-white border-t border-stone-100">
+                        <p className="text-[11px] font-bold text-stone-900 line-clamp-1 font-serif">
+                          {template.title}
+                        </p>
+                        <p className="text-[10px] text-stone-400 capitalize">
+                          {template.tag || template.occasion}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
 
-            {/* Submit CTA */}
-            <button
-              type="submit"
-              disabled={isGenerating || !senderName.trim()}
-              className="w-full py-3.5 rounded-2xl bg-stone-950 hover:bg-stone-850 disabled:bg-stone-300 text-white font-bold text-sm shadow-md transition cursor-pointer flex items-center justify-center gap-2 group"
-            >
-              {isGenerating ? (
-                <span>Generating 3D Gift Box...</span>
-              ) : (
-                <>
-                  <Gift size={18} className="group-hover:scale-110 transition-transform text-amber-400" />
-                  <span>Get Instant Share Link</span>
-                  <ArrowRight size={16} />
-                </>
-              )}
-            </button>
+            {/* Step 4: Card Message & Action Button */}
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-stone-900 uppercase tracking-wider flex items-center gap-1.5">
+                    <span className="w-5 h-5 rounded-md bg-stone-900 text-white flex items-center justify-center text-[10px] font-bold">4</span>
+                    <span>Card Message</span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setCustomMessage(selectedConfig.defaultMessage)}
+                    className="text-[11px] text-amber-600 hover:text-amber-700 font-semibold cursor-pointer"
+                  >
+                    Reset to default
+                  </button>
+                </div>
+
+                <textarea
+                  rows={3}
+                  value={customMessage}
+                  onChange={(e) => setCustomMessage(e.target.value)}
+                  placeholder="Write your greeting message..."
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 bg-white leading-relaxed"
+                />
+              </div>
+
+              {/* Single unified button: Shows preview and copies link instantly */}
+              <button
+                type="submit"
+                disabled={isGenerating}
+                className="w-full py-4 rounded-2xl bg-stone-950 hover:bg-stone-850 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-lg transition cursor-pointer flex items-center justify-center gap-2 group"
+              >
+                {isGenerating ? (
+                  <span>Generating Interactive Gift Box...</span>
+                ) : (
+                  <>
+                    <span>Preview Card & Copy Link</span>
+                    <ArrowRight size={16} className="group-hover:translate-x-0.5 transition-transform" />
+                  </>
+                )}
+              </button>
+            </div>
 
           </form>
 
@@ -322,14 +401,14 @@ export default function QuickWish() {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 text-emerald-800 text-xs font-bold">
                   <CheckCircle2 size={16} className="text-emerald-600" />
-                  <span>Your 3D gift box wish is ready to send!</span>
+                  <span>Link copied to clipboard! Ready to share:</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowPreviewModal(true)}
                   className="text-xs text-amber-700 hover:text-amber-900 font-bold underline cursor-pointer"
                 >
-                  Preview Experience
+                  Open Preview
                 </button>
               </div>
 
@@ -380,7 +459,7 @@ export default function QuickWish() {
               </div>
 
               <div className="text-[11px] text-stone-500 text-center font-light pt-1">
-                When your friend opens this link, they will see the 3D gift box pop open with celebratory sound and confetti, and can send you a card back in 5 seconds!
+                When your friend opens this link, they will see the 3D gift box pop open with celebratory sound and confetti, and can send you an interactive card right back!
               </div>
 
             </div>
@@ -409,7 +488,7 @@ export default function QuickWish() {
                 Wish Friends Instant Joy
               </h3>
               <p>
-                A personalized surprise takes only 5 seconds to send, yet brightens someone&apos;s entire day. Scientific studies show that spontaneous expressions of affection and celebration release dopamine and foster deep social bonding.
+                A personalized surprise takes only moments to send, yet brightens someone&apos;s entire day. Spontaneous expressions of affection and celebration release dopamine and foster deep social bonding.
               </p>
             </div>
 
@@ -463,7 +542,7 @@ export default function QuickWish() {
                 Can the receiver send a card back?
               </h4>
               <p className="text-xs text-stone-600 leading-relaxed">
-                Yes! Every card features an instant reciprocal loop at the bottom. As soon as they finish viewing your wish, they can enter their name and send a personalized reciprocal greeting back to you in just 5 seconds.
+                Yes! Every card features an instant reciprocal loop at the bottom. As soon as they finish viewing your wish, they can enter their name and send a personalized reciprocal greeting right back to you.
               </p>
             </div>
           </div>
@@ -487,7 +566,7 @@ export default function QuickWish() {
               <button
                 type="button"
                 onClick={() => setShowPreviewModal(false)}
-                className="p-1 rounded-lg hover:bg-stone-200 text-stone-600"
+                className="p-1 rounded-lg hover:bg-stone-200 text-stone-600 cursor-pointer"
               >
                 <X size={18} />
               </button>
@@ -496,10 +575,13 @@ export default function QuickWish() {
               <QuickWishUnwrapExperience
                 wish={{
                   id: 'preview',
-                  senderName: senderName || 'Alex',
-                  recipientName: recipientName || 'Friend',
+                  senderName: senderName.trim() || 'A Caring Friend',
+                  recipientName: recipientName.trim(),
                   quickWishType: selectedType,
-                  customMessage: customMessage || selectedConfig.defaultMessage
+                  customMessage: customMessage || selectedConfig.defaultMessage,
+                  templateId: selectedTemplate?.id,
+                  templateTitle: selectedTemplate?.title,
+                  templateBackgroundImage: selectedTemplate?.design?.background?.type === 'image' ? selectedTemplate.design.background.value : ''
                 }}
               />
             </div>
@@ -518,7 +600,7 @@ export default function QuickWish() {
               <button
                 type="button"
                 onClick={() => setShowQrModal(false)}
-                className="text-stone-400 hover:text-stone-700"
+                className="text-stone-400 hover:text-stone-700 cursor-pointer"
               >
                 <X size={18} />
               </button>
@@ -539,7 +621,7 @@ export default function QuickWish() {
             <button
               type="button"
               onClick={() => setShowQrModal(false)}
-              className="w-full py-2.5 rounded-xl bg-stone-900 hover:bg-black text-white text-xs font-bold transition"
+              className="w-full py-2.5 rounded-xl bg-stone-900 hover:bg-black text-white text-xs font-bold transition cursor-pointer"
             >
               Done
             </button>

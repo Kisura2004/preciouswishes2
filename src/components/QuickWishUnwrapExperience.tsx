@@ -26,7 +26,141 @@ export interface QuickWishData {
   recipientName?: string;
   quickWishType: 'birthday_energetic' | 'cheer_up' | 'good_luck' | 'daily_sunshine' | 'super_proud';
   customMessage: string;
+  templateId?: string;
+  templateTitle?: string;
+  templateBackgroundImage?: string;
   createdAt?: string;
+}
+
+export function FlowingVectorIllustration({ vibe }: { vibe: QuickWishData['quickWishType'] }) {
+  switch (vibe) {
+    case 'birthday_energetic':
+      return (
+        <svg className="absolute inset-0 w-full h-full pointer-events-none opacity-90" viewBox="0 0 800 600" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bwGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#fff5f5" />
+              <stop offset="50%" stopColor="#fff8f6" />
+              <stop offset="100%" stopColor="#fdf2f4" />
+            </linearGradient>
+            <linearGradient id="bWave1" x1="0%" y1="0%" x2="100%" y2="80%">
+              <stop offset="0%" stopColor="#f43f5e" stopOpacity="0.14" />
+              <stop offset="100%" stopColor="#fb7185" stopOpacity="0.03" />
+            </linearGradient>
+            <linearGradient id="bWave2" x1="100%" y1="20%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#fb923c" stopOpacity="0.12" />
+              <stop offset="100%" stopColor="#e11d48" stopOpacity="0.03" />
+            </linearGradient>
+            <linearGradient id="bWave3" x1="20%" y1="100%" x2="80%" y2="0%">
+              <stop offset="0%" stopColor="#f43f5e" stopOpacity="0.10" />
+              <stop offset="100%" stopColor="#f59e0b" stopOpacity="0.03" />
+            </linearGradient>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#bwGrad1)" />
+          <path d="M-60,180 C140,80 320,280 520,150 C680,50 760,190 860,120 L860,-60 L-60,-60 Z" fill="url(#bWave1)" />
+          <path d="M-60,440 C180,320 340,530 550,380 C710,260 780,440 860,380 L860,660 L-60,660 Z" fill="url(#bWave2)" />
+          <path d="M-60,310 C210,460 430,190 630,330 C750,420 810,350 860,400 L860,660 L-60,660 Z" fill="url(#bWave3)" />
+        </svg>
+      );
+    case 'cheer_up':
+      return (
+        <svg className="absolute inset-0 w-full h-full pointer-events-none opacity-90" viewBox="0 0 800 600" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="cwGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#fffdf7" />
+              <stop offset="50%" stopColor="#fefaf0" />
+              <stop offset="100%" stopColor="#fff8eb" />
+            </linearGradient>
+            <linearGradient id="cWave1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#f59e0b" stopOpacity="0.16" />
+              <stop offset="100%" stopColor="#fbbf24" stopOpacity="0.03" />
+            </linearGradient>
+            <linearGradient id="cWave2" x1="100%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stopColor="#d97706" stopOpacity="0.12" />
+              <stop offset="100%" stopColor="#fef08a" stopOpacity="0.02" />
+            </linearGradient>
+            <linearGradient id="cWave3" x1="0%" y1="50%" x2="100%" y2="50%">
+              <stop offset="0%" stopColor="#fbbf24" stopOpacity="0.12" />
+              <stop offset="100%" stopColor="#f59e0b" stopOpacity="0.03" />
+            </linearGradient>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#cwGrad1)" />
+          <path d="M-60,210 C180,110 310,320 510,190 C670,90 770,230 860,170 L860,-60 L-60,-60 Z" fill="url(#cWave1)" />
+          <path d="M-60,460 C230,350 390,560 590,410 C730,310 800,470 860,410 L860,660 L-60,660 Z" fill="url(#cWave2)" />
+          <path d="M-60,330 C190,490 440,210 650,360 C770,440 810,380 860,420 L860,660 L-60,660 Z" fill="url(#cWave3)" />
+        </svg>
+      );
+    case 'good_luck':
+      return (
+        <svg className="absolute inset-0 w-full h-full pointer-events-none opacity-90" viewBox="0 0 800 600" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gwGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#f4fbf7" />
+              <stop offset="50%" stopColor="#f0fdf6" />
+              <stop offset="100%" stopColor="#eefbf3" />
+            </linearGradient>
+            <linearGradient id="gWave1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#059669" stopOpacity="0.15" />
+              <stop offset="100%" stopColor="#10b981" stopOpacity="0.03" />
+            </linearGradient>
+            <linearGradient id="gWave2" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#0d9488" stopOpacity="0.13" />
+              <stop offset="100%" stopColor="#34d399" stopOpacity="0.03" />
+            </linearGradient>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#gwGrad1)" />
+          <path d="M-60,190 C160,80 320,290 520,160 C680,60 760,200 860,130 L860,-60 L-60,-60 Z" fill="url(#gWave1)" />
+          <path d="M-60,430 C200,320 370,530 570,380 C720,280 790,440 860,380 L860,660 L-60,660 Z" fill="url(#gWave2)" />
+        </svg>
+      );
+    case 'daily_sunshine':
+      return (
+        <svg className="absolute inset-0 w-full h-full pointer-events-none opacity-90" viewBox="0 0 800 600" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="dwGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#faf7fc" />
+              <stop offset="50%" stopColor="#f7f2fb" />
+              <stop offset="100%" stopColor="#fdf4f8" />
+            </linearGradient>
+            <linearGradient id="dWave1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#8b5cf6" stopOpacity="0.14" />
+              <stop offset="100%" stopColor="#a855f7" stopOpacity="0.03" />
+            </linearGradient>
+            <linearGradient id="dWave2" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#ec4899" stopOpacity="0.11" />
+              <stop offset="100%" stopColor="#c084fc" stopOpacity="0.02" />
+            </linearGradient>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#dwGrad1)" />
+          <path d="M-60,210 C170,100 330,310 530,180 C690,80 770,220 860,150 L860,-60 L-60,-60 Z" fill="url(#dWave1)" />
+          <path d="M-60,450 C210,340 370,550 570,400 C720,300 800,460 860,400 L860,660 L-60,660 Z" fill="url(#dWave2)" />
+        </svg>
+      );
+    case 'super_proud':
+    default:
+      return (
+        <svg className="absolute inset-0 w-full h-full pointer-events-none opacity-90" viewBox="0 0 800 600" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="pwGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#f6f9fc" />
+              <stop offset="50%" stopColor="#f0f4fa" />
+              <stop offset="100%" stopColor="#f6f5fe" />
+            </linearGradient>
+            <linearGradient id="pWave1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.15" />
+              <stop offset="100%" stopColor="#6366f1" stopOpacity="0.04" />
+            </linearGradient>
+            <linearGradient id="pWave2" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#d97706" stopOpacity="0.12" />
+              <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.03" />
+            </linearGradient>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#pwGrad1)" />
+          <path d="M-60,200 C160,90 320,300 520,170 C680,70 760,210 860,140 L860,-60 L-60,-60 Z" fill="url(#pWave1)" />
+          <path d="M-60,440 C200,330 360,540 560,390 C710,290 790,450 860,390 L860,660 L-60,660 Z" fill="url(#pWave2)" />
+        </svg>
+      );
+  }
 }
 
 export const QUICK_WISH_THEMES_CONFIG: Record<QuickWishData['quickWishType'], {
@@ -374,13 +508,12 @@ export default function QuickWishUnwrapExperience({ wish }: QuickWishUnwrapProps
             
             {/* Sender & Recipient Header Tag */}
             <div className="space-y-2">
-              <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-white/90 border border-stone-200 shadow-2xs text-stone-800">
-                <Gift size={13} className="text-amber-600" />
+              <span className="inline-flex items-center px-4 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-white/90 border border-stone-200 shadow-2xs text-stone-800">
                 <span>Special Surprise for {wish.recipientName || 'You'}</span>
               </span>
 
               <h1 className="text-2xl sm:text-3xl md:text-4xl font-serif font-black text-stone-950 tracking-tight">
-                {wish.senderName} sent you a heartfelt wish
+                {wish.senderName || 'Someone Special'} sent you a heartfelt wish
               </h1>
               <p className="text-xs sm:text-sm text-stone-600 max-w-sm mx-auto font-light">
                 Tap the present below to pop the ribbons, unwrap the card, and hear the celebration fanfare!
@@ -420,93 +553,102 @@ export default function QuickWishUnwrapExperience({ wish }: QuickWishUnwrapProps
                   </div>
                 </div>
 
-                {/* Center Present Icon and "TAP TO UNWRAP" text */}
-                <div className="relative z-10 flex flex-col items-center gap-1.5 mt-8 text-white drop-shadow-md">
-                  <Gift size={36} className="animate-bounce" />
-                  <span className="text-[11px] font-black tracking-widest uppercase bg-black/30 backdrop-blur-xs px-3 py-1 rounded-lg">
+                {/* Center "TAP TO OPEN" pill - clean and icon-free */}
+                <div className="relative z-10 flex flex-col items-center gap-2 mt-8 text-white drop-shadow-md">
+                  <div className="w-10 h-10 rounded-full border-2 border-white/80 bg-white/20 backdrop-blur-xs flex items-center justify-center animate-pulse shadow-md">
+                    <div className="w-3.5 h-3.5 rounded-full bg-white shadow-xs" />
+                  </div>
+                  <span className="text-[11px] font-black tracking-widest uppercase bg-black/40 backdrop-blur-xs px-3.5 py-1 rounded-lg">
                     Tap to Open
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* Instruction footnote */}
+            {/* Instruction footnote - clean and icon-free */}
             <div className="flex items-center justify-center gap-2 text-stone-500 text-xs">
-              <PartyPopper size={14} className="text-amber-600" />
               <span>Includes celebratory music, confetti, and sound effects</span>
             </div>
 
           </div>
         ) : (
-          /* REVEALED STAGE: Opened Card Presentation */
+          /* REVEALED STAGE: Opened Card Presentation - Clean, neat, no icons, flowing vector background */
           <div className="w-full flex flex-col items-center space-y-6 animate-fadeIn">
             
             {/* The Unfolded Keepsake Card */}
-            <div className="w-full bg-white rounded-3xl p-6 sm:p-8 md:p-10 shadow-2xl border border-stone-200/80 relative overflow-hidden text-center transition-all">
+            <div className="w-full bg-white rounded-3xl p-6 sm:p-9 md:p-11 shadow-2xl border border-stone-200/90 relative overflow-hidden text-center transition-all">
               
-              {/* Decorative Corner Filigrees */}
-              <div className="absolute top-0 left-0 w-24 h-24 bg-gradient-to-br from-amber-100/60 to-transparent pointer-events-none rounded-br-full" />
-              <div className="absolute bottom-0 right-0 w-24 h-24 bg-gradient-to-tl from-rose-100/60 to-transparent pointer-events-none rounded-tl-full" />
+              {/* Flowing Vector Illustration Background fitting the vibe */}
+              <FlowingVectorIllustration vibe={wish.quickWishType} />
 
-              {/* Top Card Badge */}
-              <div className="flex items-center justify-center gap-2 mb-4">
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-xl text-xs font-bold uppercase tracking-wider bg-stone-100 text-stone-800 border border-stone-200/70">
-                  <PartyPopper size={14} className="text-rose-500" />
-                  <span>{config.badge}</span>
-                </span>
-              </div>
-
-              {/* Main Greeting Headline */}
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-black text-stone-950 tracking-tight mb-2">
-                {config.title}
-              </h2>
-
-              {wish.recipientName && (
-                <p className="text-base sm:text-lg font-serif font-semibold text-amber-700 mb-4">
-                  For Dear {wish.recipientName}
-                </p>
+              {/* Subtle template background photo overlay if provided */}
+              {wish.templateBackgroundImage && (
+                <div 
+                  className="absolute inset-0 bg-cover bg-center opacity-15 pointer-events-none mix-blend-multiply"
+                  style={{ backgroundImage: `url(${wish.templateBackgroundImage})` }}
+                />
               )}
 
-              {/* The Heartfelt / Energetic Message Body */}
-              <div className="my-6 p-5 sm:p-6 rounded-2xl bg-stone-50 border border-stone-200/80 text-left relative">
-                <p className="text-sm sm:text-base font-serif text-stone-850 leading-relaxed italic whitespace-pre-line">
-                  &ldquo;{wish.customMessage || config.defaultMessage}&rdquo;
-                </p>
-                <div className="mt-4 pt-3 border-t border-stone-200/60 flex items-center justify-between text-xs text-stone-500 font-sans">
-                  <span>With heartfelt joy,</span>
-                  <span className="font-bold text-stone-900 font-serif text-sm">
-                    {wish.senderName}
+              <div className="relative z-10">
+                {/* Top Card Badge - Clean text only, NO ICONS */}
+                <div className="flex items-center justify-center mb-5">
+                  <span className="px-4 py-1.5 rounded-full text-[11px] font-mono font-bold tracking-widest uppercase bg-stone-900/5 text-stone-700 border border-stone-300/80 backdrop-blur-xs">
+                    {config.badge}
                   </span>
                 </div>
-              </div>
 
-              {/* Audio & Interaction Bar */}
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    triggerCelebrationAudio();
-                    fireConfettiCannon();
-                  }}
-                  className="px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
-                >
-                  <PartyPopper size={14} className="text-amber-600" />
-                  <span>Replay Fanfare & Confetti</span>
-                </button>
+                {/* Main Greeting Headline */}
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-black text-stone-950 tracking-tight mb-2">
+                  {config.title}
+                </h2>
+
+                {wish.recipientName ? (
+                  <p className="text-base sm:text-lg font-serif font-semibold text-stone-700 mb-4">
+                    For Dear {wish.recipientName}
+                  </p>
+                ) : (
+                  <p className="text-sm font-serif font-medium text-stone-500 mb-4">
+                    For You
+                  </p>
+                )}
+
+                {/* The Heartfelt / Energetic Message Body */}
+                <div className="my-6 p-6 sm:p-8 rounded-2xl bg-white/90 backdrop-blur-md border border-stone-200/80 text-left relative shadow-xs">
+                  <p className="text-base sm:text-lg font-serif text-stone-850 leading-relaxed italic whitespace-pre-line">
+                    &ldquo;{wish.customMessage || config.defaultMessage}&rdquo;
+                  </p>
+                  <div className="mt-5 pt-3 border-t border-stone-200/70 flex items-center justify-between text-xs text-stone-500 font-sans">
+                    <span>Sent with warmth</span>
+                    <span className="font-bold text-stone-900 font-serif text-sm">
+                      {wish.senderName || 'A Caring Friend'}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Audio & Interaction Bar - NO ICONS */}
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      triggerCelebrationAudio();
+                      fireConfettiCannon();
+                    }}
+                    className="px-5 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold transition cursor-pointer shadow-xs"
+                  >
+                    Replay Celebration Fanfare
+                  </button>
+                </div>
               </div>
 
             </div>
 
-            {/* VIRAL RECIPROCAL CREATION SECTION: "Send a Wish Back to {senderName} in 5 Seconds!" */}
+            {/* VIRAL RECIPROCAL CREATION SECTION: Clean, icon-free */}
             <div className="w-full bg-white/95 rounded-3xl p-6 sm:p-7 shadow-lg border border-stone-200/80 text-left">
               
               <div className="flex items-center gap-3 border-b border-stone-100 pb-4 mb-4">
-                <div className="w-10 h-10 rounded-xl bg-rose-50 border border-rose-200/70 flex items-center justify-center text-rose-600 shrink-0">
-                  <Heart size={20} className="animate-pulse" />
-                </div>
                 <div>
                   <h3 className="text-sm sm:text-base font-serif font-bold text-stone-950">
-                    Send a Free Wish Back to {wish.senderName} in 5 Seconds
+                    Send a Free Wish Back to {wish.senderName || 'a Friend'}
                   </h3>
                   <p className="text-xs text-stone-500 font-light">
                     Surprise them right back with their own 3D gift box & celebration sound!

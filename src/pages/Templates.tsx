@@ -155,8 +155,8 @@ export default function Templates() {
           </div>
         </div>
 
-        {/* TEMPLATES GRID */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-4 sm:gap-5 lg:gap-6 pt-2">
+        {/* TEMPLATES GRID - 4 Columns for larger cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8 pt-2">
           {filteredTemplates.length === 0 ? (
             <div className="col-span-full text-center py-12 space-y-3 bg-stone-50 rounded-2xl border border-stone-200">
               <p className="text-sm font-bold text-stone-700">No matching card templates found</p>
@@ -232,7 +232,7 @@ export default function Templates() {
           Browse By Category
         </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-4 sm:gap-5 lg:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8">
           {OCCASIONS_LIST.map((occ, index) => {
             const isCustom = occ.id === 'custom';
             return (

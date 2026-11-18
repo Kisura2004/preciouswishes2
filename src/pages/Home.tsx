@@ -44,7 +44,7 @@ export default function Home() {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedOccasionFilter, setSelectedOccasionFilter] = useState<string>('all');
   const [previewTemplate, setPreviewTemplate] = useState<QuickTemplate | null>(null);
-  const [visibleCount, setVisibleCount] = useState<number>(10);
+  const [visibleCount, setVisibleCount] = useState<number>(8);
 
   // Contact Form State
   const [contactForm, setContactForm] = useState({ name: '', email: '', subject: 'General Inquiry', message: '' });
@@ -305,8 +305,8 @@ export default function Home() {
 
           </div>
 
-          {/* Templates Grid with Interactive 3D Card Physics & Scroll Fade */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-4 sm:gap-5 lg:gap-6 pt-2">
+          {/* Templates Grid with Interactive 3D Card Physics & Scroll Fade - 4 Columns */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8 pt-2">
             {displayedTemplates.map((template, index) => (
               <ScrollFade key={template.id} delayMs={(index % 4) * 60}>
                 <Interactive3DTiltCard className="h-full">
@@ -370,7 +370,7 @@ export default function Home() {
             {filteredTemplates.length > visibleCount && (
               <button
                 type="button"
-                onClick={() => setVisibleCount((prev) => prev + 10)}
+                onClick={() => setVisibleCount((prev) => prev + 8)}
                 className="px-6 py-3 rounded-full bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold transition flex items-center gap-2 cursor-pointer shadow-sm active:scale-98"
               >
                 <span>See More Templates</span>
