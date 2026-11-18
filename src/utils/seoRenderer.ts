@@ -1,5 +1,6 @@
 import { CATEGORY_CONTENT } from "../data/categoryContent";
 import { BLOG_POSTS } from "../data/blogPosts";
+import { getMetadataForPath, ROUTE_METADATA, formatSeoTitle, formatSeoDescription } from "./seoMetadata";
 
 export interface SiteConfigFeatures {
   interactiveWishCardEnabled?: boolean;
@@ -20,253 +21,8 @@ export interface SiteConfigInput {
   features?: SiteConfigFeatures;
 }
 
-// Route SEO Metadata Map
-export const ROUTE_SEO: Record<string, { title: string; description: string }> = {
-  "/": {
-    title: "Greeting Card Generator & Wish Maker | PreciousWishes",
-    description: "Create custom birthday cards, congratulations wishes, and greeting cards with 3D folding animations, music, and instant shareable links on PreciousWishes."
-  },
-  "/greeting-card-generator": {
-    title: "Free Greeting Card Generator: Custom E-Cards Online | PreciousWishes",
-    description: "Free greeting card generator with customizable editor, music, and instant shareable links. Design personalized digital cards for any occasion with zero fees or sign-up."
-  },
-  "/birthday-card-generator": {
-    title: "Free Birthday Card Generator & Wish Maker Online | PreciousWishes",
-    description: "Best free birthday card generator. Create personalized birthday e-cards with songs, cake stickers, and instant WhatsApp share links. Free with no data stored."
-  },
-  "/congratulations-card-generator": {
-    title: "Free Congratulations Card Generator Online | PreciousWishes",
-    description: "Design and send custom congratulations cards for graduations, weddings, and milestones with festive music and instant short links. Free with no paywalls or sign-up required."
-  },
-  "/wish-generator": {
-    title: "Free Online Wish Maker & Wish Generator | Make Wishes Online",
-    description: "Make wishes online with our free online wish maker and wish generator. Send interactive wish cards with shareable links and gentle music. No sign-up required."
-  },
-  "/create": {
-    title: "Create E-Card & Custom Wish Card Builder | PreciousWishes",
-    description: "Design your personalized digital wish card with custom text, 3D folding animation, stickers, music, and instant shareable link."
-  },
-  "/templates": {
-    title: "Free E-Card & Wish Card Templates Gallery | PreciousWishes",
-    description: "Browse curated digital greeting card templates for National Girlfriend's Day, birthdays, weddings, anniversaries, holidays, thank you notes, and congratulations."
-  },
-  "/templates/girlfriend": {
-    title: "National Girlfriend's Day Cards | Free Aesthetic E-Cards | PreciousWishes",
-    description: "Send beautiful National Girlfriend's Day digital e-cards today! Free Canva-inspired layouts, Studio Ghibli anime sunset watercolor art, Y2K retro pop, cottagecore, and romantic music."
-  },
-  "/halloween-card": {
-    title: "Free Halloween Cards, Greetings & Spooky E-Cards 2026 | PreciousWishes",
-    description: "Send free animated Halloween cards, spooky greetings, and personalized wishes online. Choose themes, enter your name, and share instantly via WhatsApp or SMS with no app needed."
-  },
-  "/christmas-card": {
-    title: "Free Christmas & Holiday E-Cards | PreciousWishes",
-    description: "Send warm, festive digital Christmas e-cards with falling snow, cozy ambient music, wax seals, and instant shareable links."
-  },
-  "/templates/birthday": {
-    title: "Free Birthday E-Cards & Wish Card Templates | PreciousWishes",
-    description: "Send beautiful personalized birthday wish cards online with music, custom messages, and interactive 3D envelope animation."
-  },
-  "/templates/wedding": {
-    title: "Wedding E-Cards & Custom Wish Cards Templates | PreciousWishes",
-    description: "Celebrate love with elegant digital wedding e-cards, customizable background music, and heartfelt congratulations wishes."
-  },
-  "/templates/anniversary": {
-    title: "Anniversary E-Cards & Wish Cards Templates | PreciousWishes",
-    description: "Send romantic digital anniversary cards with custom music, beautiful fonts, and interactive envelope animation."
-  },
-  "/templates/christmas": {
-    title: "Christmas & Holiday E-Cards Templates | PreciousWishes",
-    description: "Spread festive cheer with Christmas e-cards, holiday wish templates, ambient soundscapes, and digital envelopes."
-  },
-  "/templates/graduation": {
-    title: "Graduation E-Cards & Wish Card Templates | PreciousWishes",
-    description: "Celebrate academic milestones with digital graduation greeting cards, custom messages, and joyful music."
-  },
-  "/templates/get-well": {
-    title: "Get Well Soon Digital Wish Cards Templates | PreciousWishes",
-    description: "Send warm, comforting get-well e-cards with soothing soundscapes and heartfelt encouragement."
-  },
-  "/templates/thank-you": {
-    title: "Thank You E-Cards & Digital Wish Cards | PreciousWishes",
-    description: "Express sincere gratitude with custom thank you e-cards, elegant designs, and instant sharing links."
-  },
-  "/templates/congratulations": {
-    title: "Congratulations Digital Wish Cards | PreciousWishes",
-    description: "Congratulate friends and family on special achievements with animated digital greeting cards."
-  },
-  "/pricing": {
-    title: "Pricing & Platform Guarantee | Free E-Card Maker | PreciousWishes",
-    description: "Create and share unlimited digital e-cards and wish cards completely free. Explore premium features and template options."
-  },
-  "/about": {
-    title: "About PreciousWishes | Free Digital E-Cards & Wish Cards",
-    description: "Learn about PreciousWishes, our mission to make online wish card creation fast, memorable, interactive, and free for all."
-  },
-  "/contact": {
-    title: "Contact Us | PreciousWishes Customer Support",
-    description: "Have questions or feedback? Contact the PreciousWishes team for support with custom e-cards, templates, or account queries."
-  },
-  "/faq": {
-    title: "Frequently Asked Questions | PreciousWishes E-Cards",
-    description: "Find answers to common questions about creating, customizing, sending, and receiving digital wish cards on PreciousWishes."
-  },
-  "/privacy-policy": {
-    title: "Privacy Policy | PreciousWishes",
-    description: "Read the PreciousWishes privacy policy to understand how we protect user data and ensure secure digital card sharing."
-  },
-  "/privacy": {
-    title: "Privacy Policy | PreciousWishes",
-    description: "Read the PreciousWishes privacy policy to understand how we protect user data and ensure secure digital card sharing."
-  },
-  "/terms-of-service": {
-    title: "Terms of Service | PreciousWishes",
-    description: "Review the terms and conditions for creating, sharing, and using digital wish cards on PreciousWishes."
-  },
-  "/terms": {
-    title: "Terms of Service | PreciousWishes",
-    description: "Review the terms and conditions for creating, sharing, and using digital wish cards on PreciousWishes."
-  },
-  "/curation": {
-    title: "Editorial Standards & Curation Guidelines | PreciousWishes",
-    description: "Learn about our ongoing content curation, originality guidelines, fact-checking, and maintenance protocol ensuring high-value digital stationery."
-  },
-  "/blog": {
-    title: "Greeting Card Etiquette, Design & Audio Blog | PreciousWishes",
-    description: "Read insights on writing heartfelt birthday wishes, choosing ambient soundscapes, and designing digital e-cards."
-  },
-  "/blog/how-to-write-touching-birthday-wishes": {
-    title: "How to Write a Heartfelt Birthday Wish: Etiquette Guide | PreciousWishes",
-    description: "Expert tips on writing meaningful birthday messages for friends, family, and loved ones with templates and examples."
-  },
-  "/blog/the-art-of-modern-digital-greeting-cards": {
-    title: "The Art of Modern Digital Greeting Cards | PreciousWishes",
-    description: "Explore the design psychology behind 3D folding cards, ambient audio, and visual physics in digital e-cards."
-  },
-  "/blog/choosing-ambient-soundscapes-for-greetings": {
-    title: "Choosing Ambient Soundscapes for E-Cards | PreciousWishes",
-    description: "Learn how synthesized background music and audio loops enhance the emotional impact of online wish cards."
-  },
-  "/blog/national-girlfriends-day-card-writing-guide": {
-    title: "National Girlfriend's Day Cards & Wishes Writing Guide | PreciousWishes",
-    description: "Celebrate August 1st National Girlfriend's Day with Canva-inspired aesthetic card layouts, Studio Ghibli sunset watercolor art, Y2K retro pop, and romantic messages."
-  },
-  "/blog/digital-wedding-wishes-anniversary-etiquette": {
-    title: "Digital Wedding Wishes & Anniversary Etiquette Guide | PreciousWishes",
-    description: "Discover the art of crafting unforgettable wedding congratulations and romantic anniversary messages with digital e-card etiquette."
-  },
-  "/blog/comforting-get-well-soon-wishes-sympathy-guide": {
-    title: "Comforting Get Well Soon Wishes & Sympathy Card Guide | PreciousWishes",
-    description: "Learn how to express genuine empathy, quiet strength, and comforting encouragement during difficult times with get well e-cards."
-  },
-  "/blog/halloween-wishes-greetings-messages-guide": {
-    title: "100+ Best Halloween Wishes, Spooky Greetings & Rhymes 2026 | PreciousWishes",
-    description: "Discover over 100 spooky, funny, cute, and witchy Halloween wishes, quotes, puns, and rhymes for digital e-cards and autumn greetings."
-  },
-  "/wishes": {
-    title: "Greeting Card Wishes & Message Library: 150+ Inspiring Messages | PreciousWishes",
-    description: "Browse 150+ curated greeting card wishes for Birthdays, Congratulations, Weddings, Thank You, and Holidays. Copy instantly or launch directly into the 3D card maker."
-  },
-  "/editorial-policy": {
-    title: "Editorial Standards & Curation Guidelines | PreciousWishes",
-    description: "Learn about our ongoing content curation, originality guidelines, fact-checking, and maintenance protocol ensuring high-value digital stationery."
-  },
-  "/blog/complete-guide-to-free-greeting-card-generator": {
-    title: "How to Use a Free Greeting Card Generator Online: The Complete 2026 Tutorial | PreciousWishes",
-    description: "Step-by-step guide to designing, customizing, and sharing free digital e-cards with 3D folding envelopes, procedural audio, and zero registration."
-  },
-  "/blog/100-best-birthday-wishes-messages-guide": {
-    title: "100+ Best Birthday Wishes & Messages for Every Relationship | PreciousWishes",
-    description: "Comprehensive guide to writing heartfelt, funny, milestone, and romantic birthday wishes with ready-to-copy card messages."
-  },
-  "/blog/congratulations-card-wishes-etiquette": {
-    title: "50+ Congratulations Card Wishes for Promotions, Graduations & Milestones | PreciousWishes",
-    description: "Master the art of writing celebratory congratulations cards for career advancements, college graduations, new homes, and major achievements."
-  },
-  "/blog/digital-ecards-vs-traditional-paper-cards": {
-    title: "Digital E-Cards vs. Traditional Paper Cards: Cost, Carbon Footprint & Practical Guide | PreciousWishes",
-    description: "In-depth environmental, financial, and interactive comparison between modern digital greeting cards and store-bought paper cards."
-  },
-  "/halloween-cards": {
-    title: "Halloween Greeting Cards & Spooky Wishes Online | PreciousWishes",
-    description: "Send personalized animated Halloween greeting cards and spooky wishes with gothic audio chimes, glowing pumpkins, and 1-tap WhatsApp sharing."
-  },
-  "/birthday-cards": {
-    title: "Birthday Greeting Cards & Custom Wishes Online | PreciousWishes",
-    description: "Create beautiful personalized birthday greeting cards with music, custom messages, and interactive 3D envelope opening."
-  },
-  "/wedding-cards": {
-    title: "Wedding Congratulations Cards & Custom E-Cards | PreciousWishes",
-    description: "Celebrate the happy couple with elegant digital wedding greeting cards, ambient music, and heartfelt blessings."
-  },
-  "/anniversary-cards": {
-    title: "Anniversary Celebration Cards & Romantic Wishes | PreciousWishes",
-    description: "Send romantic digital anniversary cards with custom music, elegant typography, and interactive envelope animation."
-  },
-  "/christmas-cards": {
-    title: "Christmas & Holiday Greeting Cards Online | PreciousWishes",
-    description: "Spread festive cheer with digital Christmas e-cards, snowy animations, cozy soundscapes, and digital envelopes."
-  },
-  "/thank-you-cards": {
-    title: "Thank You & Gratitude E-Cards Online | PreciousWishes",
-    description: "Express sincere gratitude with custom digital thank you cards, elegant designs, and instant sharing links."
-  },
-  "/get-well-cards": {
-    title: "Get Well Soon & Comforting Wish Cards | PreciousWishes",
-    description: "Send warm, comforting get-well e-cards with soothing soundscapes and heartfelt encouragement."
-  },
-  "/congratulations-cards": {
-    title: "Congratulations E-Cards & Celebration Wishes | PreciousWishes",
-    description: "Celebrate milestones, promotions, and achievements with animated digital greeting cards."
-  },
-  "/mothers-day-cards": {
-    title: "Mother's Day Cards & Warm Gratitude Wishes | PreciousWishes",
-    description: "Honor Mom with loving Mother's Day cards, floral watercolor styles, and gentle acoustic chimes."
-  },
-  "/mothersday": {
-    title: "Mother's Day Cards & Warm Gratitude Wishes | PreciousWishes",
-    description: "Honor Mom with loving Mother's Day cards, floral watercolor styles, and gentle acoustic chimes."
-  },
-  "/baby-cards": {
-    title: "New Baby & Baby Shower Congratulations Cards | PreciousWishes",
-    description: "Welcome a precious newborn with sweet pastel and lullaby-themed digital greeting cards."
-  },
-  "/sympathy-cards": {
-    title: "Sympathy & Thinking of You Comfort Cards | PreciousWishes",
-    description: "Send sincere condolence and sympathy cards with serene nature artwork and calming ambient piano melodies."
-  },
-  "/thanksgiving-cards": {
-    title: "Thanksgiving & Autumn Gratitude Cards | PreciousWishes",
-    description: "Send warm Thanksgiving wishes, harvest blessings, and gratitude notes with cozy autumn hues and ambient music."
-  },
-  "/templates/halloween": {
-    title: "Halloween Greeting Cards & Spooky Wishes Online | PreciousWishes",
-    description: "Send personalized animated Halloween greeting cards and spooky wishes with gothic audio chimes, glowing pumpkins, and 1-tap WhatsApp sharing."
-  },
-  "/templates/mothersday": {
-    title: "Mother's Day Cards & Warm Gratitude Wishes | PreciousWishes",
-    description: "Honor Mom with loving Mother's Day cards, floral watercolor styles, and gentle acoustic chimes."
-  },
-  "/templates/baby": {
-    title: "New Baby & Baby Shower Congratulations Cards | PreciousWishes",
-    description: "Welcome a precious newborn with sweet pastel and lullaby-themed digital greeting cards."
-  },
-  "/templates/sympathy": {
-    title: "Sympathy & Thinking of You Comfort Cards | PreciousWishes",
-    description: "Send sincere condolence and sympathy cards with serene nature artwork and calming ambient piano melodies."
-  },
-  "/templates/thanksgiving": {
-    title: "Thanksgiving & Autumn Gratitude Cards | PreciousWishes",
-    description: "Send warm Thanksgiving wishes, harvest blessings, and gratitude notes with cozy autumn hues and ambient music."
-  },
-  "/blog/how-to-send-digital-greeting-card-instantly": {
-    title: "How to Create and Send a Custom Digital Greeting Card in 30 Seconds | PreciousWishes",
-    description: "Learn how to build, personalize, and send interactive digital wish cards directly over WhatsApp, SMS, or iMessage in under 30 seconds."
-  },
-  "/blog/autumn-thanksgiving-wishes-gratitude-guide": {
-    title: "Autumn & Thanksgiving Gratitude Wishes: 45 Heartfelt Messages | PreciousWishes",
-    description: "Express deep appreciation and seasonal warmth with our curated collection of Thanksgiving messages, autumn quotes, and family gratitude wishes."
-  }
-};
+// Route SEO Metadata Map (derived from unified seoMetadata system)
+export const ROUTE_SEO: Record<string, { title: string; description: string }> = ROUTE_METADATA as any;
 
 export function normalizeCategoryPath(pathStr: string): string | null {
   const clean = pathStr.replace(/^\//, '').replace(/\/+$/, '').toLowerCase();
@@ -1584,105 +1340,155 @@ export function renderHtmlWithSeo(reqPath: string, rawHtml: string, hostHeader?:
     html = html.replace("<head>", `<head>\n    <base href="/" />`);
   }
 
-  // If accessing /admin or /admin/*, inject noindex, nofollow to prevent indexation
-  if (cleanPath === "/admin" || cleanPath.startsWith("/admin/")) {
-    html = html.replace(/<title>.*?<\/title>/s, `<title>Admin Control Center | PreciousWishes</title>`);
-    if (html.includes('name="robots"')) {
-      html = html.replace(/<meta name="robots" content=".*?" \/>/s, `<meta name="robots" content="noindex, nofollow" />`);
-    } else {
-      html = html.replace("</head>", `\n    <meta name="robots" content="noindex, nofollow" />\n  </head>`);
-    }
-    return html;
-  }
+  // Resolve dynamic, complete, unified metadata
+  const meta = getMetadataForPath(cleanPath || "/");
 
-  const canonicalUrl = `https://preciouswishes.com${cleanPath || "/"}`;
-  let seo = ROUTE_SEO[cleanPath || "/"];
-  if (!seo) {
-    const catKey = normalizeCategoryPath(cleanPath || "/");
-    if (catKey && CATEGORY_CONTENT[catKey]) {
-      seo = {
-        title: CATEGORY_CONTENT[catKey].metaTitle,
-        description: CATEGORY_CONTENT[catKey].metaDescription
-      };
-    } else if (cleanPath.startsWith("/blog/")) {
-      const slug = cleanPath.replace("/blog/", "");
-      const post = BLOG_POSTS.find(b => b.slug === slug);
-      if (post) {
-        seo = {
-          title: `${post.title} | PreciousWishes`,
-          description: post.description
-        };
-      }
-    } else {
-      const kwKey = cleanPath.replace(/^\//, "");
-      if (KEYWORD_CONFIGS_SERVER[kwKey]) {
-        seo = {
-          title: `${KEYWORD_CONFIGS_SERVER[kwKey].h1} | PreciousWishes`,
-          description: KEYWORD_CONFIGS_SERVER[kwKey].subtitle
-        };
-      } else {
-        seo = {
-          title: "E Cards & Wish Cards Maker | Free Digital Greeting Cards & E-Wish Cards",
-          description: "Create and send free e cards, wish cards, and custom digital greeting cards online with music and instant link sharing."
-        };
-      }
-    }
-  }
-
+  // Title tag (strictly 50–60 characters with primary keyword near front and " | Precious Wishes")
   if (html.includes("<title>")) {
-    html = html.replace(/<title>.*?<\/title>/s, `<title>${seo.title}</title>`);
+    html = html.replace(/<title>.*?<\/title>/s, `<title>${meta.title}</title>`);
+  } else {
+    html = html.replace("</head>", `\n    <title>${meta.title}</title>\n  </head>`);
   }
 
+  // Meta Description (strictly 140–160 characters with clear call to action)
   if (html.includes('name="description"')) {
-    html = html.replace(/<meta name="description" content=".*?" \/>/s, `<meta name="description" content="${seo.description}" />`);
+    html = html.replace(/<meta name="description" content=".*?" \/>/s, `<meta name="description" content="${meta.description}" />`);
+  } else {
+    html = html.replace("</head>", `\n    <meta name="description" content="${meta.description}" />\n  </head>`);
   }
 
-  // Ensure robots tag allows indexing of public pages
+  // Meta Keywords
+  if (html.includes('name="keywords"')) {
+    html = html.replace(/<meta name="keywords" content=".*?" \/>/s, `<meta name="keywords" content="${meta.keywords}" />`);
+  } else {
+    html = html.replace("</head>", `\n    <meta name="keywords" content="${meta.keywords}" />\n  </head>`);
+  }
+
+  // Meta Author
+  if (html.includes('name="author"')) {
+    html = html.replace(/<meta name="author" content=".*?" \/>/s, `<meta name="author" content="${meta.siteName}" />`);
+  }
+
+  // Robots directive (noindex for private/admin, index,follow for public)
+  const robotsContent = meta.noindex ? "noindex, nofollow" : "index, follow";
   if (html.includes('name="robots"')) {
-    html = html.replace(/<meta name="robots" content=".*?" \/>/s, `<meta name="robots" content="index, follow" />`);
+    html = html.replace(/<meta name="robots" content=".*?" \/>/s, `<meta name="robots" content="${robotsContent}" />`);
+  } else {
+    html = html.replace("</head>", `\n    <meta name="robots" content="${robotsContent}" />\n  </head>`);
   }
 
+  // Canonical tag (exact apex domain https://preciouswishes.com)
+  if (html.includes('<link rel="canonical"')) {
+    html = html.replace(/<link rel="canonical" href=".*?" \/>/s, `<link rel="canonical" href="${meta.canonicalUrl}" />`);
+  } else {
+    html = html.replace("</head>", `\n    <link rel="canonical" href="${meta.canonicalUrl}" />\n  </head>`);
+  }
+
+  // Open Graph Tags
+  if (html.includes('property="og:site_name"')) {
+    html = html.replace(/<meta property="og:site_name" content=".*?" \/>/s, `<meta property="og:site_name" content="${meta.siteName}" />`);
+  } else {
+    html = html.replace("</head>", `\n    <meta property="og:site_name" content="${meta.siteName}" />\n  </head>`);
+  }
+
+  if (html.includes('property="og:type"')) {
+    html = html.replace(/<meta property="og:type" content=".*?" \/>/s, `<meta property="og:type" content="${meta.ogType}" />`);
+  } else {
+    html = html.replace("</head>", `\n    <meta property="og:type" content="${meta.ogType}" />\n  </head>`);
+  }
+
+  if (html.includes('property="og:url"')) {
+    html = html.replace(/<meta property="og:url" content=".*?" \/>/s, `<meta property="og:url" content="${meta.canonicalUrl}" />`);
+  } else {
+    html = html.replace("</head>", `\n    <meta property="og:url" content="${meta.canonicalUrl}" />\n  </head>`);
+  }
+
+  if (html.includes('property="og:title"')) {
+    html = html.replace(/<meta property="og:title" content=".*?" \/>/s, `<meta property="og:title" content="${meta.title}" />`);
+  } else {
+    html = html.replace("</head>", `\n    <meta property="og:title" content="${meta.title}" />\n  </head>`);
+  }
+
+  if (html.includes('property="og:description"')) {
+    html = html.replace(/<meta property="og:description" content=".*?" \/>/s, `<meta property="og:description" content="${meta.description}" />`);
+  } else {
+    html = html.replace("</head>", `\n    <meta property="og:description" content="${meta.description}" />\n  </head>`);
+  }
+
+  if (html.includes('property="og:image"')) {
+    html = html.replace(/<meta property="og:image" content=".*?" \/>/s, `<meta property="og:image" content="${meta.ogImage}" />`);
+  } else {
+    html = html.replace("</head>", `\n    <meta property="og:image" content="${meta.ogImage}" />\n  </head>`);
+  }
+
+  if (html.includes('property="og:image:width"')) {
+    html = html.replace(/<meta property="og:image:width" content=".*?" \/>/s, `<meta property="og:image:width" content="1200" />`);
+  } else {
+    html = html.replace("</head>", `\n    <meta property="og:image:width" content="1200" />\n  </head>`);
+  }
+
+  if (html.includes('property="og:image:height"')) {
+    html = html.replace(/<meta property="og:image:height" content=".*?" \/>/s, `<meta property="og:image:height" content="630" />`);
+  } else {
+    html = html.replace("</head>", `\n    <meta property="og:image:height" content="630" />\n  </head>`);
+  }
+
+  // Twitter Card Tags (summary_large_image)
+  if (html.includes('property="twitter:card"')) {
+    html = html.replace(/<meta property="twitter:card" content=".*?" \/>/s, `<meta property="twitter:card" content="summary_large_image" />`);
+  } else {
+    html = html.replace("</head>", `\n    <meta property="twitter:card" content="summary_large_image" />\n  </head>`);
+  }
+
+  if (html.includes('property="twitter:url"')) {
+    html = html.replace(/<meta property="twitter:url" content=".*?" \/>/s, `<meta property="twitter:url" content="${meta.canonicalUrl}" />`);
+  } else {
+    html = html.replace("</head>", `\n    <meta property="twitter:url" content="${meta.canonicalUrl}" />\n  </head>`);
+  }
+
+  if (html.includes('property="twitter:title"')) {
+    html = html.replace(/<meta property="twitter:title" content=".*?" \/>/s, `<meta property="twitter:title" content="${meta.title}" />`);
+  } else {
+    html = html.replace("</head>", `\n    <meta property="twitter:title" content="${meta.title}" />\n  </head>`);
+  }
+
+  if (html.includes('property="twitter:description"')) {
+    html = html.replace(/<meta property="twitter:description" content=".*?" \/>/s, `<meta property="twitter:description" content="${meta.description}" />`);
+  } else {
+    html = html.replace("</head>", `\n    <meta property="twitter:description" content="${meta.description}" />\n  </head>`);
+  }
+
+  if (html.includes('property="twitter:image"')) {
+    html = html.replace(/<meta property="twitter:image" content=".*?" \/>/s, `<meta property="twitter:image" content="${meta.ogImage}" />`);
+  } else {
+    html = html.replace("</head>", `\n    <meta property="twitter:image" content="${meta.ogImage}" />\n  </head>`);
+  }
+
+  // Favicon & Web Manifest Injection
   const faviconHtml = `
     <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="shortcut icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
   `;
 
-  // Always replace or insert clean canonical and social url tags
-  if (html.includes('<link rel="canonical"')) {
-    html = html.replace(/<link rel="canonical" href=".*?" \/>/s, `<link rel="canonical" href="${canonicalUrl}" />`);
-  } else {
-    html = html.replace("</head>", `\n    <link rel="canonical" href="${canonicalUrl}" />\n  </head>`);
-  }
-
-  if (html.includes('property="og:url"')) {
-    html = html.replace(/<meta property="og:url" content=".*?" \/>/s, `<meta property="og:url" content="${canonicalUrl}" />`);
-  } else {
-    html = html.replace("</head>", `\n    <meta property="og:url" content="${canonicalUrl}" />\n  </head>`);
-  }
-
-  if (html.includes('property="twitter:url"')) {
-    html = html.replace(/<meta property="twitter:url" content=".*?" \/>/s, `<meta property="twitter:url" content="${canonicalUrl}" />`);
-  } else {
-    html = html.replace("</head>", `\n    <meta property="twitter:url" content="${canonicalUrl}" />\n  </head>`);
-  }
-
-  // Guarantee Organization Schema with high-resolution PNG logo for Google Search results
-  if (!html.includes('"@type": "Organization"') && !html.includes('"@type":"Organization"')) {
-    const orgSchema = `\n    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"PreciousWishes","url":"https://preciouswishes.com","logo":"https://preciouswishes.com/logo.png","image":"https://preciouswishes.com/preview-banner.png"}</script>`;
-    html = html.replace("</head>", `${orgSchema}\n  </head>`);
-  }
-
-  // Inject favicons only if not already present in template
-  if (!html.includes('rel="icon"')) {
+  if (!html.includes('rel="manifest"')) {
     html = html.replace("</head>", `\n    ${faviconHtml}\n  </head>`);
   }
 
-  // INJECT SYNCHRONOUS PRELOADED SITE CONFIG FOR 0-MS RENDER (NO FLASH OF DISABLED FEATURES)
+  // Guarantee Organization Schema
+  if (!html.includes('"@type": "Organization"') && !html.includes('"@type":"Organization"')) {
+    const orgSchema = `\n    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Precious Wishes","url":"https://preciouswishes.com","logo":"https://preciouswishes.com/logo.png","image":"https://preciouswishes.com/preview-banner.png"}</script>`;
+    html = html.replace("</head>", `${orgSchema}\n  </head>`);
+  }
+
+  // Preload site config
   const preloadedConfigScript = `\n    <script id="__PW_CONFIG__">window.__PRELOADED_SITE_CONFIG__ = ${JSON.stringify({
     branding: config?.branding,
     features: config?.features
@@ -1691,7 +1497,7 @@ export function renderHtmlWithSeo(reqPath: string, rawHtml: string, hostHeader?:
     html = html.replace("</head>", `${preloadedConfigScript}\n  </head>`);
   }
 
-  // PRE-RENDER HTML INTO <div id="root"> FOR ADSENSE CRAWLERS AND SEARCH ENGINES (RESPECTS ACTIVE FEATURE TOGGLES)
+  // Pre-render HTML body into <div id="root">
   const preRenderedBody = getPreRenderedBodyHtml(cleanPath || "/", config?.features as any);
   if (html.includes('<div id="root"></div>')) {
     html = html.replace('<div id="root"></div>', `<div id="root">${preRenderedBody}</div>`);
@@ -1700,4 +1506,4 @@ export function renderHtmlWithSeo(reqPath: string, rawHtml: string, hostHeader?:
   }
 
   return html;
-}
+}

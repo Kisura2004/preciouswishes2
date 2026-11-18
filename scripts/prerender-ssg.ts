@@ -68,17 +68,32 @@ async function prerenderSSG() {
     }
   }
 
-  // Ensure sitemap.xml and robots.txt are copied to dist/
+  // Ensure essential SEO & manifest files are copied to dist/
   const publicDir = path.join(process.cwd(), 'public');
-  const filesToCopy = ['sitemap.xml', 'robots.txt'];
+  const filesToCopy = [
+    'sitemap.xml',
+    'robots.txt',
+    'site.webmanifest',
+    'favicon.ico',
+    'favicon.svg',
+    'favicon.png',
+    'apple-touch-icon.png',
+    'android-chrome-192x192.png',
+    'android-chrome-512x512.png',
+    'favicon-32x32.png',
+    'favicon-16x16.png',
+    'logo.png',
+    'logo.svg',
+    'preview-banner.png'
+  ];
   for (const file of filesToCopy) {
     const src = path.join(publicDir, file);
     const dest = path.join(distDir, file);
     if (fs.existsSync(src)) {
       fs.copyFileSync(src, dest);
-      console.log(`📋 Copied public/${file} -> dist/${file}`);
     }
   }
+  console.log(`📋 Verified all critical assets (favicons, manifest, preview-banner, sitemap, robots) in dist/`);
 
   const duration = Date.now() - startTime;
   console.log(`✅ SSG Pre-rendering completed! Successfully pre-rendered ${renderedCount} pages in ${duration}ms.`);

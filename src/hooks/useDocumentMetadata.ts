@@ -1,4 +1,12 @@
 import { useEffect } from 'react';
+import {
+  formatSeoTitle,
+  formatSeoDescription,
+  BASE_APEX_URL,
+  DEFAULT_OG_IMAGE,
+  DEFAULT_KEYWORDS,
+  SEO_BRAND_NAME
+} from '../utils/seoMetadata';
 
 interface MetadataProps {
   title: string;
@@ -7,8 +15,33 @@ interface MetadataProps {
   canonicalUrl?: string;
   structuredData?: Record<string, any> | Array<Record<string, any>>;
   ogImage?: string;
-  ogType?: string;
+  ogType?: 'website' | 'article';
   noindex?: boolean;
+}
+
+function setOrCreateMeta(selector: string, attrName: string, attrVal: string, content: string) {
+  let el = document.querySelector(selector);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attrName, attrVal);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+}
+
+function setOrCreateLink(rel: string, href: string, extraAttrs?: Record<string, string>) {
+  let el = document.querySelector(`link[rel="${rel}"]`);
+  if (!el) {
+    el = document.createElement('link');
+    el.setAttribute('rel', rel);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('href', href);
+  if (extraAttrs) {
+    for (const [key, val] of Object.entries(extraAttrs)) {
+      el.setAttribute(key, val);
+    }
+  }
 }
 
 export function useDocumentMetadata({
@@ -17,116 +50,70 @@ export function useDocumentMetadata({
   keywords,
   canonicalUrl,
   structuredData,
-  ogImage = 'https://preciouswishes.com/preview-banner.png',
+  ogImage = DEFAULT_OG_IMAGE,
   ogType = 'website',
   noindex = false
 }: MetadataProps) {
   useEffect(() => {
-    // 0. Set robots directive
-    let robots = document.querySelector('meta[name="robots"]');
-    if (!robots) {
-      robots = document.createElement('meta');
-      robots.setAttribute('name', 'robots');
-      document.head.appendChild(robots);
-    }
-    robots.setAttribute('content', noindex ? 'noindex, nofollow' : 'index, follow');
-    // 1. Set document title
-    document.title = `${title} | PreciousWishes`;
+    // 1. Format Title strictly to 50–60 characters with primary keyword near front and " | Precious Wishes"
+    const finalTitle = formatSeoTitle(title);
+    document.title = finalTitle;
 
-    // 2. Set meta description
-    let metaDescription = document.querySelector('meta[name="description"]');
-    if (!metaDescription) {
-      metaDescription = document.createElement('meta');
-      metaDescription.setAttribute('name', 'description');
-      document.head.appendChild(metaDescription);
-    }
-    metaDescription.setAttribute('content', description);
+    // 2. Format Meta Description strictly to 140–160 characters with clear call to action
+    const finalDescription = formatSeoDescription(description);
 
-    // 2b. Set meta keywords for search engines
-    let metaKeywords = document.querySelector('meta[name="keywords"]');
-    if (!metaKeywords) {
-      metaKeywords = document.createElement('meta');
-      metaKeywords.setAttribute('name', 'keywords');
-      document.head.appendChild(metaKeywords);
-    }
-    const defaultKeywords = "free E card generator, free wish sender, free e card, free e wish, birthday wishes, mothers day, free e-cards, ecard maker, birthday wishes e-card, free online e-card maker, digital greeting card generator, send free e-card, e-wish card, free birthday e-cards, custom greeting cards with music";
-    metaKeywords.setAttribute('content', keywords || defaultKeywords);
+    // 3. Set Robots Directive
+    setOrCreateMeta('meta[name="robots"]', 'name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow');
 
-    // 3. Set self-referencing canonical link with exact apex domain
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
+    // 4. Set Meta Description & Keywords
+    setOrCreateMeta('meta[name="description"]', 'name', 'description', finalDescription);
+    setOrCreateMeta('meta[name="keywords"]', 'name', 'keywords', keywords || DEFAULT_KEYWORDS);
+    setOrCreateMeta('meta[name="author"]', 'name', 'author', SEO_BRAND_NAME);
+
+    // 5. Enforce Canonical Tag with apex domain
     let currentUrl: string;
     if (canonicalUrl) {
-      // Force https://preciouswishes.com apex domain and strip trailing slash (except root)
       currentUrl = canonicalUrl
-        .replace(/^https?:\/\/(www\.)?preciouswishes\.com/i, 'https://preciouswishes.com')
+        .replace(/^https?:\/\/(www\.)?preciouswishes\.com/i, BASE_APEX_URL)
         .replace(/(.)\/+$/, '$1');
-      if (!currentUrl.startsWith('https://preciouswishes.com')) {
+      if (!currentUrl.startsWith(BASE_APEX_URL)) {
         const cleanP = currentUrl.replace(/^https?:\/\/[^/]+/, '');
-        currentUrl = `https://preciouswishes.com${cleanP === '/' ? '' : cleanP.replace(/\/+$/, '') || '/'}`;
+        currentUrl = `${BASE_APEX_URL}${cleanP === '/' ? '/' : cleanP.replace(/\/+$/, '') || '/'}`;
       }
     } else {
       const cleanPath = window.location.pathname === '/' ? '' : window.location.pathname.replace(/\/+$/, '');
-      currentUrl = `https://preciouswishes.com${cleanPath || '/'}`;
+      currentUrl = `${BASE_APEX_URL}${cleanPath || '/'}`;
     }
-    canonical.setAttribute('href', currentUrl);
+    setOrCreateLink('canonical', currentUrl);
 
-    // 4. Set Open Graph & Twitter URLs
-    let ogTypeTag = document.querySelector('meta[property="og:type"]');
-    if (!ogTypeTag) {
-      ogTypeTag = document.createElement('meta');
-      ogTypeTag.setAttribute('property', 'og:type');
-      document.head.appendChild(ogTypeTag);
-    }
-    ogTypeTag.setAttribute('content', ogType);
+    // 6. Open Graph Tags
+    setOrCreateMeta('meta[property="og:site_name"]', 'property', 'og:site_name', SEO_BRAND_NAME);
+    setOrCreateMeta('meta[property="og:title"]', 'property', 'og:title', finalTitle);
+    setOrCreateMeta('meta[property="og:description"]', 'property', 'og:description', finalDescription);
+    setOrCreateMeta('meta[property="og:url"]', 'property', 'og:url', currentUrl);
+    setOrCreateMeta('meta[property="og:type"]', 'property', 'og:type', ogType);
+    setOrCreateMeta('meta[property="og:image"]', 'property', 'og:image', ogImage);
+    setOrCreateMeta('meta[property="og:image:width"]', 'property', 'og:image:width', '1200');
+    setOrCreateMeta('meta[property="og:image:height"]', 'property', 'og:image:height', '630');
+    setOrCreateMeta('meta[property="og:image:type"]', 'property', 'og:image:type', 'image/png');
+    setOrCreateMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt', finalTitle);
 
-    let ogTitle = document.querySelector('meta[property="og:title"]');
-    if (!ogTitle) {
-      ogTitle = document.createElement('meta');
-      ogTitle.setAttribute('property', 'og:title');
-      document.head.appendChild(ogTitle);
-    }
-    ogTitle.setAttribute('content', `${title} | PreciousWishes`);
+    // 7. Twitter Card Tags
+    setOrCreateMeta('meta[property="twitter:card"]', 'property', 'twitter:card', 'summary_large_image');
+    setOrCreateMeta('meta[property="twitter:title"]', 'property', 'twitter:title', finalTitle);
+    setOrCreateMeta('meta[property="twitter:description"]', 'property', 'twitter:description', finalDescription);
+    setOrCreateMeta('meta[property="twitter:image"]', 'property', 'twitter:image', ogImage);
+    setOrCreateMeta('meta[property="twitter:image:alt"]', 'property', 'twitter:image:alt', finalTitle);
+    setOrCreateMeta('meta[property="twitter:url"]', 'property', 'twitter:url', currentUrl);
 
-    let ogDesc = document.querySelector('meta[property="og:description"]');
-    if (!ogDesc) {
-      ogDesc = document.createElement('meta');
-      ogDesc.setAttribute('property', 'og:description');
-      document.head.appendChild(ogDesc);
-    }
-    ogDesc.setAttribute('content', description);
+    // 8. Ensure Favicon, Apple Touch Icon & Web Manifest links in <head>
+    setOrCreateLink('icon', '/favicon.ico', { sizes: 'any' });
+    setOrCreateLink('apple-touch-icon', '/apple-touch-icon.png', { sizes: '180x180' });
+    setOrCreateLink('manifest', '/site.webmanifest');
 
-    let ogUrl = document.querySelector('meta[property="og:url"]');
-    if (!ogUrl) {
-      ogUrl = document.createElement('meta');
-      ogUrl.setAttribute('property', 'og:url');
-      document.head.appendChild(ogUrl);
-    }
-    ogUrl.setAttribute('content', currentUrl);
-
-    let twUrl = document.querySelector('meta[property="twitter:url"]');
-    if (!twUrl) {
-      twUrl = document.createElement('meta');
-      twUrl.setAttribute('property', 'twitter:url');
-      document.head.appendChild(twUrl);
-    }
-    twUrl.setAttribute('content', currentUrl);
-
-    let ogImg = document.querySelector('meta[property="og:image"]');
-    if (!ogImg) {
-      ogImg = document.createElement('meta');
-      ogImg.setAttribute('property', 'og:image');
-      document.head.appendChild(ogImg);
-    }
-    ogImg.setAttribute('content', ogImage);
-
-    // 5. Inject Structured Data (JSON-LD)
+    // 9. Structured Data (JSON-LD)
     let scriptJsonLd = document.getElementById('json-ld-structured-data') as HTMLScriptElement | null;
-    const finalSchema = structuredData || getDefaultSchema(title, description, currentUrl);
+    const finalSchema = structuredData || getDefaultSchema(finalTitle, finalDescription, currentUrl);
     if (scriptJsonLd) {
       scriptJsonLd.textContent = JSON.stringify(finalSchema);
     } else {
@@ -148,10 +135,10 @@ function getDefaultSchema(title: string, description: string, url: string) {
     "url": url,
     "publisher": {
       "@type": "Organization",
-      "name": "PreciousWishes",
+      "name": SEO_BRAND_NAME,
       "logo": {
         "@type": "ImageObject",
-        "url": "https://preciouswishes.com/logo.png"
+        "url": `${BASE_APEX_URL}/logo.png`
       }
     }
   };
