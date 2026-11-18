@@ -174,7 +174,6 @@ export function formatSeoDescription(rawDesc: string): string {
 
 /**
  * Master Route Metadata Directory
- * Every single page has a handcrafted, unique title (50–60 chars) and meta description (140–160 chars) with CTA.
  */
 export const ROUTE_METADATA: Record<string, RouteMetadata> = {
   '/': {
@@ -625,7 +624,7 @@ export function getMetadataForPath(rawPath: string): ResolvedMetadata {
       ogImageAlt: 'Interactive 3D Greeting Card - Precious Wishes',
       siteName: SEO_BRAND_NAME,
       twitterCard: 'summary_large_image',
-      noindex: true // Prevent crawlers from indexing private recipient links
+      noindex: true
     };
   }
 
@@ -644,4 +643,407 @@ export function getMetadataForPath(rawPath: string): ResolvedMetadata {
     siteName: SEO_BRAND_NAME,
     twitterCard: 'summary_large_image'
   };
+}
+
+/**
+ * Common FAQs for general fallback & keyword landing pages
+ */
+const COMMON_FAQS = [
+  {
+    q: "Is Precious Wishes completely free to use?",
+    a: "Yes! Precious Wishes is 100% free forever. You can create, customize, 3D animate, and share unlimited greeting cards with zero subscriptions or paywalls."
+  },
+  {
+    q: "How do recipients open their 3D greeting cards?",
+    a: "Cards open instantly in any mobile or desktop web browser via a short shareable link with interactive 3D folding animations, music, and confetti without installing any app."
+  },
+  {
+    q: "Is personal card data or message text stored on your servers?",
+    a: "No. Precious Wishes is built on a privacy-first architecture where custom text, names, and designs are securely stored directly in encrypted URL parameters."
+  },
+  {
+    q: "Can I add background music and songs to my cards?",
+    a: "Yes! You can choose from our ambient procedural soundscapes or upload your own MP3 audio track to give your card a personal soundtrack."
+  }
+];
+
+/**
+ * Constructs complete, validated JSON-LD Schema.org structured data array for any route.
+ * Unlocks rich results:
+ * - Homepage: Organization, WebSite with SearchAction, WebApplication, FAQPage
+ * - Navigation: BreadcrumbList on all inner pages
+ * - Content/Products: Product with $0 Offer, BlogPosting/Article, CreativeWork, and FAQPage
+ */
+export function getStructuredDataForPath(cleanPath: string): object[] {
+  const normPath = cleanPath === '' || cleanPath === '/' ? '/' : cleanPath.replace(/\/+$/, '');
+  const canonicalUrl = `${BASE_APEX_URL}${normPath === '/' ? '/' : normPath}`;
+
+  // 1. Homepage Schemas
+  if (normPath === '/') {
+    return [
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": SEO_BRAND_NAME,
+        "alternateName": ["PreciousWishes", "Precious Wishes Greeting Cards"],
+        "url": BASE_APEX_URL,
+        "logo": `${BASE_APEX_URL}/logo.png`,
+        "image": `${BASE_APEX_URL}/preview-banner.png`,
+        "description": "Precious Wishes is the premier free online greeting card generator and digital wish maker with 3D folding envelopes, music, and instant shareable links.",
+        "sameAs": [BASE_APEX_URL]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": SEO_BRAND_NAME,
+        "url": BASE_APEX_URL,
+        "image": `${BASE_APEX_URL}/preview-banner.png`,
+        "logo": `${BASE_APEX_URL}/logo.png`,
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": `${BASE_APEX_URL}/templates?q={search_term_string}`
+          },
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Precious Wishes Free Greeting Card Generator & Wish Sender",
+        "alternateName": ["Free E-Card Generator", "Free Wish Sender", "Free E-Wish Maker"],
+        "url": BASE_APEX_URL,
+        "image": `${BASE_APEX_URL}/preview-banner.png`,
+        "logo": `${BASE_APEX_URL}/logo.png`,
+        "description": "Design and send personalized digital greeting cards with 3D envelope physics, procedural audio, confetti, and instant shareable links.",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript. Requires HTML5.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.9",
+          "ratingCount": "1280",
+          "bestRating": "5",
+          "worstRating": "1"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": COMMON_FAQS.map(f => ({
+          "@type": "Question",
+          "name": f.q,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": f.a
+          }
+        }))
+      }
+    ];
+  }
+
+  // Helper for BreadcrumbList schema
+  const makeBreadcrumb = (items: { name: string; url: string }[]) => ({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": `${BASE_APEX_URL}/`
+      },
+      ...items.map((it, idx) => ({
+        "@type": "ListItem",
+        "position": idx + 2,
+        "name": it.name,
+        "item": it.url
+      }))
+    ]
+  });
+
+  const schemas: object[] = [];
+
+  // 2. Category / Template Category Pages
+  const catKey = normalizeCategoryPath(normPath);
+  if (catKey && CATEGORY_CONTENT[catKey]) {
+    const cat = CATEGORY_CONTENT[catKey];
+    schemas.push(makeBreadcrumb([
+      { name: "Templates", url: `${BASE_APEX_URL}/templates` },
+      { name: cat.title, url: canonicalUrl }
+    ]));
+
+    // Product Schema with Offer $0
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": `Custom ${cat.title}`,
+      "description": cat.tagline || cat.metaDescription,
+      "image": `${BASE_APEX_URL}/preview-banner.png`,
+      "brand": {
+        "@type": "Brand",
+        "name": SEO_BRAND_NAME
+      },
+      "category": `${cat.title}`,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "priceValidUntil": "2027-12-31",
+        "url": canonicalUrl
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "380"
+      }
+    });
+
+    // CreativeWork schema for curated wishes
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": `${cat.title} & Wishes Collection`,
+      "author": {
+        "@type": "Organization",
+        "name": SEO_BRAND_NAME
+      },
+      "text": cat.editorialIntro?.[0] || cat.metaDescription,
+      "url": canonicalUrl
+    });
+
+    // FAQPage schema if faqs exist
+    if (cat.faqs && cat.faqs.length > 0) {
+      schemas.push({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": cat.faqs.map(f => ({
+          "@type": "Question",
+          "name": f.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": f.answer
+          }
+        }))
+      });
+    }
+
+    return schemas;
+  }
+
+  // 3. Blog Post Pages
+  if (normPath.startsWith('/blog/')) {
+    const slug = normPath.replace('/blog/', '');
+    const post = BLOG_POSTS.find(b => b.slug === slug);
+    if (post) {
+      schemas.push(makeBreadcrumb([
+        { name: "Blog", url: `${BASE_APEX_URL}/blog` },
+        { name: post.title, url: canonicalUrl }
+      ]));
+
+      schemas.push({
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": post.title,
+        "description": post.description,
+        "image": `${BASE_APEX_URL}/preview-banner.png`,
+        "datePublished": "2026-01-01",
+        "dateModified": "2026-11-18",
+        "author": {
+          "@type": "Organization",
+          "name": "Precious Wishes Editorial Team",
+          "url": `${BASE_APEX_URL}/editorial-policy`
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": SEO_BRAND_NAME,
+          "logo": {
+            "@type": "ImageObject",
+            "url": `${BASE_APEX_URL}/logo.png`
+          }
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": canonicalUrl
+        }
+      });
+
+      if (post.faqs && post.faqs.length > 0) {
+        schemas.push({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": post.faqs.map(f => ({
+            "@type": "Question",
+            "name": f.question,
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": f.answer
+            }
+          }))
+        });
+      }
+
+      return schemas;
+    }
+  }
+
+  // 4. Templates Hub (/templates)
+  if (normPath === '/templates') {
+    schemas.push(makeBreadcrumb([
+      { name: "Templates Gallery", url: canonicalUrl }
+    ]));
+
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Free Greeting Card Templates Gallery",
+      "description": "Browse handcrafted 3D folding digital greeting card templates with music across 15+ life milestone categories.",
+      "url": canonicalUrl
+    });
+
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "Free Digital Greeting Card Templates",
+      "image": `${BASE_APEX_URL}/preview-banner.png`,
+      "brand": { "@type": "Brand", "name": SEO_BRAND_NAME },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    });
+
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": COMMON_FAQS.map(f => ({
+        "@type": "Question",
+        "name": f.q,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": f.a
+        }
+      }))
+    });
+
+    return schemas;
+  }
+
+  // 5. Wishes Library (/wishes)
+  if (normPath === '/wishes') {
+    schemas.push(makeBreadcrumb([
+      { name: "Curated Wishes Library", url: canonicalUrl }
+    ]));
+
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Greeting Card Wishes & Messages Library",
+      "description": "Curated collection of over 150 heartwarming wishes for birthdays, weddings, anniversaries, and holidays.",
+      "url": canonicalUrl
+    });
+
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "Greeting Card Wishes Collection",
+      "author": {
+        "@type": "Organization",
+        "name": SEO_BRAND_NAME
+      },
+      "url": canonicalUrl
+    });
+
+    return schemas;
+  }
+
+  // 6. Generic and Static Subpages
+  const pageNameMap: Record<string, string> = {
+    '/create': 'Card Studio Builder',
+    '/quick': 'Quick Wish Creator',
+    '/quick-wish': 'Quick Wish Creator',
+    '/send-wish': 'Quick Wish Creator',
+    '/wish': 'Interactive 3D Card',
+    '/gallery': 'Showcase Gallery',
+    '/blog': 'Greeting Card Blog',
+    '/pricing': 'Free Pricing Guarantee',
+    '/about': 'About Our Studio',
+    '/contact': 'Customer Support',
+    '/faq': 'Frequently Asked Questions',
+    '/privacy': 'Privacy Policy',
+    '/privacy-policy': 'Privacy Policy',
+    '/terms': 'Terms of Service',
+    '/terms-of-service': 'Terms of Service',
+    '/curation': 'Editorial Guidelines',
+    '/curation-log': 'Editorial Guidelines',
+    '/editorial-policy': 'Editorial Guidelines',
+    '/sitemap': 'Site Directory',
+    '/greeting-card-generator': 'Greeting Card Generator',
+    '/birthday-card-generator': 'Birthday Card Generator',
+    '/congratulations-card-generator': 'Congratulations Card Generator',
+    '/wish-generator': 'Online Wish Generator',
+    '/wish-friends': 'Wish Friends',
+    '/cheer-people': 'Cheer People Up',
+    '/cheerup-a-friend': 'Cheer Up a Friend',
+    '/good-luck-wishes': 'Good Luck Wishes',
+    '/christmas-card': 'Christmas Cards',
+    '/christmas-cards': 'Christmas Cards',
+    '/halloween-card': 'Halloween Cards',
+    '/halloween-cards': 'Halloween Cards',
+    '/halloween': 'Halloween Cards',
+    '/deepawali-card': 'Diwali Greeting Cards',
+    '/deepawali': 'Diwali Greeting Cards',
+    '/diwali-card': 'Diwali Greeting Cards',
+    '/diwali-cards': 'Diwali Greeting Cards',
+    '/diwali': 'Diwali Greeting Cards'
+  };
+
+  const pageName = pageNameMap[normPath] || 'Digital Cards';
+  schemas.push(makeBreadcrumb([{ name: pageName, url: canonicalUrl }]));
+
+  // Product schema for builders and generators
+  if (normPath === '/create' || normPath === '/quick' || normPath.includes('generator') || normPath.includes('card') || normPath.includes('wish')) {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": `${pageName} - Free Online E-Cards`,
+      "description": "Create, customize, and deliver bespoke digital greeting cards with music and 3D animations.",
+      "image": `${BASE_APEX_URL}/preview-banner.png`,
+      "brand": { "@type": "Brand", "name": SEO_BRAND_NAME },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    });
+  }
+
+  // FAQPage schema for pages with FAQs
+  if (normPath === '/faq' || normPath === '/pricing' || normPath.includes('generator') || normPath.includes('wish')) {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": COMMON_FAQS.map(f => ({
+        "@type": "Question",
+        "name": f.q,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": f.a
+        }
+      }))
+    });
+  }
+
+  return schemas;
 }

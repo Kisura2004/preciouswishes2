@@ -5,7 +5,8 @@ import {
   BASE_APEX_URL,
   DEFAULT_OG_IMAGE,
   DEFAULT_KEYWORDS,
-  SEO_BRAND_NAME
+  SEO_BRAND_NAME,
+  getStructuredDataForPath
 } from '../utils/seoMetadata';
 
 interface MetadataProps {
@@ -71,6 +72,7 @@ export function useDocumentMetadata({
     setOrCreateMeta('meta[name="author"]', 'name', 'author', SEO_BRAND_NAME);
 
     // 5. Enforce Canonical Tag with apex domain
+    const activePath = window.location.pathname === '/' ? '/' : window.location.pathname.replace(/\/+$/, '') || '/';
     let currentUrl: string;
     if (canonicalUrl) {
       currentUrl = canonicalUrl
@@ -81,8 +83,7 @@ export function useDocumentMetadata({
         currentUrl = `${BASE_APEX_URL}${cleanP === '/' ? '/' : cleanP.replace(/\/+$/, '') || '/'}`;
       }
     } else {
-      const cleanPath = window.location.pathname === '/' ? '' : window.location.pathname.replace(/\/+$/, '');
-      currentUrl = `${BASE_APEX_URL}${cleanPath || '/'}`;
+      currentUrl = `${BASE_APEX_URL}${activePath}`;
     }
     setOrCreateLink('canonical', currentUrl);
 
@@ -113,33 +114,16 @@ export function useDocumentMetadata({
 
     // 9. Structured Data (JSON-LD)
     let scriptJsonLd = document.getElementById('json-ld-structured-data') as HTMLScriptElement | null;
-    const finalSchema = structuredData || getDefaultSchema(finalTitle, finalDescription, currentUrl);
+    const finalSchema = structuredData || getStructuredDataForPath(activePath);
+    const jsonLdString = JSON.stringify(finalSchema, null, 2);
     if (scriptJsonLd) {
-      scriptJsonLd.textContent = JSON.stringify(finalSchema);
+      scriptJsonLd.textContent = jsonLdString;
     } else {
       scriptJsonLd = document.createElement('script');
       scriptJsonLd.id = 'json-ld-structured-data';
       scriptJsonLd.type = 'application/ld+json';
-      scriptJsonLd.textContent = JSON.stringify(finalSchema);
+      scriptJsonLd.textContent = jsonLdString;
       document.head.appendChild(scriptJsonLd);
     }
   }, [title, description, keywords, canonicalUrl, structuredData, ogImage, ogType, noindex]);
-}
-
-function getDefaultSchema(title: string, description: string, url: string) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": title,
-    "description": description,
-    "url": url,
-    "publisher": {
-      "@type": "Organization",
-      "name": SEO_BRAND_NAME,
-      "logo": {
-        "@type": "ImageObject",
-        "url": `${BASE_APEX_URL}/logo.png`
-      }
-    }
-  };
 }

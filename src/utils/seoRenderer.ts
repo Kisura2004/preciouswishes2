@@ -1,6 +1,6 @@
 import { CATEGORY_CONTENT } from "../data/categoryContent";
 import { BLOG_POSTS } from "../data/blogPosts";
-import { getMetadataForPath, ROUTE_METADATA, formatSeoTitle, formatSeoDescription } from "./seoMetadata";
+import { getMetadataForPath, ROUTE_METADATA, formatSeoTitle, formatSeoDescription, getStructuredDataForPath } from "./seoMetadata";
 
 export interface SiteConfigFeatures {
   interactiveWishCardEnabled?: boolean;
@@ -453,8 +453,8 @@ export function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfigF
 
     return `
       ${headerHtml}
-      <script type="application/ld+json">${JSON.stringify(halloweenFaqLd)}</script>
-      <script type="application/ld+json">${JSON.stringify(halloweenBreadcrumbLd)}</script>
+      
+      
       <main style="max-width: 1400px; margin: 0 auto; padding: 40px 24px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
         
         <div style="text-align: center; margin-bottom: 24px;">
@@ -648,9 +648,9 @@ export function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfigF
 
     return `
       ${headerHtml}
-      <script type="application/ld+json">${JSON.stringify(landingWebLd)}</script>
-      <script type="application/ld+json">${JSON.stringify(landingBreadcrumbLd)}</script>
-      <script type="application/ld+json">${JSON.stringify(landingFaqLd)}</script>
+      
+      
+      
       <main style="max-width: 1400px; margin: 0 auto; padding: 40px 24px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
         
         <div style="text-align: center; margin-bottom: 20px;">
@@ -872,9 +872,9 @@ export function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfigF
 
         return `
           ${headerHtml}
-          <script type="application/ld+json">${JSON.stringify(blogPostingLd)}</script>
-          ${faqLd ? `<script type="application/ld+json">${JSON.stringify(faqLd)}</script>` : ''}
-          <script type="application/ld+json">${JSON.stringify(breadcrumbLd)}</script>
+          
+          ${faqLd ? `` : ''}
+          
 
           <main style="max-width: 860px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
             <div style="font-size: 11px; font-weight: bold; color: #ea580c; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;">
@@ -1000,9 +1000,9 @@ export function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfigF
 
     return `
       ${headerHtml}
-      <script type="application/ld+json">${JSON.stringify(catWebPageLd)}</script>
-      <script type="application/ld+json">${JSON.stringify(catBreadcrumbLd)}</script>
-      <script type="application/ld+json">${JSON.stringify(catFaqLd)}</script>
+      
+      
+      
 
       <main style="max-width: 1400px; margin: 0 auto; padding: 40px 24px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
         
@@ -1165,8 +1165,8 @@ export function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfigF
 
     return `
       ${headerHtml}
-      <script type="application/ld+json">${JSON.stringify(faqLd)}</script>
-      <script type="application/ld+json">${JSON.stringify(breadcrumbLd)}</script>
+      
+      
 
       <main style="max-width: 800px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
         <h1 style="font-size: 36px; font-weight: 300; text-align: center; font-family: serif; margin-bottom: 16px;">Support & Frequently Asked Questions</h1>
@@ -1482,13 +1482,19 @@ export function renderHtmlWithSeo(reqPath: string, rawHtml: string, hostHeader?:
     html = html.replace("</head>", `\n    ${faviconHtml}\n  </head>`);
   }
 
-  // Guarantee Organization Schema
-  if (!html.includes('"@type": "Organization"') && !html.includes('"@type":"Organization"')) {
-    const orgSchema = `\n    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Precious Wishes","url":"https://preciouswishes.com","logo":"https://preciouswishes.com/logo.png","image":"https://preciouswishes.com/preview-banner.png"}</script>`;
-    html = html.replace("</head>", `${orgSchema}\n  </head>`);
+    // Inject Complete, Valid JSON-LD Structured Data for this specific route into <head>
+  const structuredData = getStructuredDataForPath(cleanPath || "/");
+  const jsonLdScript = `\n    <script id="json-ld-structured-data" type="application/ld+json">${JSON.stringify(structuredData, null, 2)}</script>`;
+
+  if (html.includes('id="json-ld-structured-data"')) {
+    html = html.replace(/<script id="json-ld-structured-data"[^>]*>.*?<\/script>/s, jsonLdScript);
+  } else if (html.includes('type="application/ld+json"')) {
+    html = html.replace(/<script type="application\/ld\+json"[^>]*>.*?<\/script>/s, jsonLdScript);
+  } else {
+    html = html.replace("</head>", `${jsonLdScript}\n  </head>`);
   }
 
-  // Preload site config
+// Preload site config
   const preloadedConfigScript = `\n    <script id="__PW_CONFIG__">window.__PRELOADED_SITE_CONFIG__ = ${JSON.stringify({
     branding: config?.branding,
     features: config?.features
