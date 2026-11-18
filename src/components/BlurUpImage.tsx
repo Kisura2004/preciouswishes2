@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 
 export interface BlurUpImageProps {
   src: string;
@@ -38,11 +38,19 @@ export const BlurUpImage: React.FC<BlurUpImageProps> = ({
 }) => {
   const [isLoaded, setIsLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
 
-  // Reset loading state if src changes
+  // Synchronize loading state when src changes and detect instant cache hits
   useEffect(() => {
-    setIsLoaded(false);
     setHasError(false);
+
+    // If browser already has image fully cached/decoded in memory, mark as loaded immediately
+    if (imgRef.current?.complete && imgRef.current?.naturalWidth > 0) {
+      setIsLoaded(true);
+      onLoad?.();
+    } else {
+      setIsLoaded(false);
+    }
   }, [src]);
 
   const fitClass = 
@@ -82,12 +90,13 @@ export const BlurUpImage: React.FC<BlurUpImageProps> = ({
       ) : (
         /* 3. High-Res Image with Blur-Up Crossfade */
         <img
+          ref={imgRef}
           src={src}
           alt={alt}
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
           fetchPriority={priority ? 'high' : 'auto'}
-          crossOrigin={crossOrigin || (src?.startsWith('data:') ? undefined : 'anonymous')}
+          crossOrigin={crossOrigin}
           referrerPolicy="no-referrer"
           onLoad={() => {
             setIsLoaded(true);

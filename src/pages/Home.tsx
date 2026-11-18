@@ -20,7 +20,8 @@ import {
   Award,
   Check,
   Flame,
-  Star
+  Star,
+  Sparkles
 } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { CatHeartLogo } from '../components/CatHeartLogo';
@@ -44,7 +45,7 @@ export default function Home() {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedOccasionFilter, setSelectedOccasionFilter] = useState<string>('all');
   const [previewTemplate, setPreviewTemplate] = useState<QuickTemplate | null>(null);
-  const [visibleCount, setVisibleCount] = useState<number>(8);
+  const [visibleCount, setVisibleCount] = useState<number>(10);
 
   // Contact Form State
   const [contactForm, setContactForm] = useState({ name: '', email: '', subject: 'General Inquiry', message: '' });
@@ -193,10 +194,15 @@ export default function Home() {
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3 max-w-2xl mx-auto flex-wrap">
               <Link
                 to="/quick"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-amber-500 via-rose-500 to-pink-500 hover:from-amber-400 hover:to-pink-400 text-white px-7 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer shadow-lg hover:shadow-pink-500/30 border border-pink-400/50 hover:scale-105"
+                className="group relative w-full sm:w-auto inline-flex items-center justify-center rounded-full p-[1.5px] transition-all duration-300 active:scale-97 cursor-pointer shadow-xl hover:shadow-amber-500/20 overflow-hidden bg-gradient-to-r from-amber-400 via-amber-200 to-amber-500 hover:scale-105"
               >
-                <Send size={13} className="text-amber-200" />
-                <span>Quick Wish (5s)</span>
+                <div className="w-full h-full px-7 py-3.5 rounded-full bg-stone-950 transition-colors duration-300 group-hover:bg-stone-900 flex items-center justify-center gap-2">
+                  <Sparkles size={14} className="text-amber-300 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-amber-100 group-hover:text-white">
+                    Quick Wish
+                  </span>
+                </div>
+                <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none" />
               </Link>
               <Link
                 to="/templates"
@@ -214,128 +220,6 @@ export default function Home() {
           </div>
         </div>
 
-      </section>
-
-      {/* DEDICATED SECTION: 5-SECOND ONE-CLICK QUICK WISH SENDER */}
-      <section id="quick-wishes" className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
-        <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-amber-500/10 via-rose-500/10 to-pink-500/10 border border-amber-300/60 shadow-lg p-6 sm:p-10 bg-white/95">
-          <div className="max-w-4xl mx-auto text-center space-y-6">
-            
-            <div className="space-y-2">
-              <h2 className="text-2xl sm:text-4xl font-serif font-black text-stone-950 tracking-tight">
-                Wish Friends &amp; Cheer People Up in 5 Seconds
-              </h2>
-              <p className="text-xs sm:text-sm text-stone-600 max-w-xl mx-auto font-light leading-relaxed">
-                The fastest way to send daily love online. Just enter your name, pick an energetic celebration or heartwarming vibe, and send an interactive 3D gift box with popping confetti and celebratory party horns!
-              </p>
-            </div>
-
-            {/* 4 Featured Quick Wish Vibes */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-left pt-2">
-              
-              <Link
-                to="/quick"
-                className="p-4 rounded-2xl bg-white border border-stone-200 hover:border-rose-400 hover:shadow-md transition group cursor-pointer space-y-2 flex flex-col justify-between"
-              >
-                <div className="space-y-2">
-                  <div className="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-bold">
-                    <Flame size={20} className="group-hover:scale-110 transition-transform" />
-                  </div>
-                  <h3 className="text-sm font-serif font-bold text-stone-950">
-                    Energetic Birthday
-                  </h3>
-                  <p className="text-[11px] text-stone-500 leading-relaxed font-light">
-                    Confetti explosion, brass party horns fanfare, and sweet celebration cheer.
-                  </p>
-                </div>
-                <span className="text-[11px] font-bold text-rose-600 inline-flex items-center gap-1 pt-2">
-                  Send in 5s &rarr;
-                </span>
-              </Link>
-
-              <Link
-                to="/quick"
-                className="p-4 rounded-2xl bg-white border border-stone-200 hover:border-amber-400 hover:shadow-md transition group cursor-pointer space-y-2 flex flex-col justify-between"
-              >
-                <div className="space-y-2">
-                  <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold">
-                    <Heart size={20} className="group-hover:scale-110 transition-transform" />
-                  </div>
-                  <h3 className="text-sm font-serif font-bold text-stone-950">
-                    Cheer Up a Friend
-                  </h3>
-                  <p className="text-[11px] text-stone-500 leading-relaxed font-light">
-                    Warm comforting sunshine, peaceful chimes, and virtual hugs across the miles.
-                  </p>
-                </div>
-                <span className="text-[11px] font-bold text-amber-600 inline-flex items-center gap-1 pt-2">
-                  Send in 5s &rarr;
-                </span>
-              </Link>
-
-              <Link
-                to="/quick"
-                className="p-4 rounded-2xl bg-white border border-stone-200 hover:border-emerald-400 hover:shadow-md transition group cursor-pointer space-y-2 flex flex-col justify-between"
-              >
-                <div className="space-y-2">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
-                    <Flame size={20} className="group-hover:scale-110 transition-transform" />
-                  </div>
-                  <h3 className="text-sm font-serif font-bold text-stone-950">
-                    Good Luck &amp; Crush It
-                  </h3>
-                  <p className="text-[11px] text-stone-500 leading-relaxed font-light">
-                    Blasting victory horns, golden confetti cannons, and total confidence.
-                  </p>
-                </div>
-                <span className="text-[11px] font-bold text-emerald-600 inline-flex items-center gap-1 pt-2">
-                  Send in 5s &rarr;
-                </span>
-              </Link>
-
-              <Link
-                to="/quick"
-                className="p-4 rounded-2xl bg-white border border-stone-200 hover:border-purple-400 hover:shadow-md transition group cursor-pointer space-y-2 flex flex-col justify-between"
-              >
-                <div className="space-y-2">
-                  <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold">
-                    <Star size={20} className="group-hover:scale-110 transition-transform" />
-                  </div>
-                  <h3 className="text-sm font-serif font-bold text-stone-950">
-                    Daily Sunshine Hug
-                  </h3>
-                  <p className="text-[11px] text-stone-500 leading-relaxed font-light">
-                    Cozy morning coffee vibes, friendship blessings, and daily appreciation.
-                  </p>
-                </div>
-                <span className="text-[11px] font-bold text-purple-600 inline-flex items-center gap-1 pt-2">
-                  Send in 5s &rarr;
-                </span>
-              </Link>
-
-            </div>
-
-            {/* Bottom Actions & Viral Loop Callout */}
-            <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
-              <Link
-                to="/quick"
-                className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-stone-950 hover:bg-stone-850 text-white text-xs font-bold tracking-wider uppercase transition shadow-md cursor-pointer hover:scale-105 active:scale-95"
-              >
-                <Gift size={16} className="text-amber-400" />
-                <span>Open 5-Second Wish Creator</span>
-                <ArrowRight size={14} />
-              </Link>
-
-              <Link
-                to="/wish-friends"
-                className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full bg-white hover:bg-stone-50 text-stone-800 text-xs font-bold border border-stone-200 transition"
-              >
-                <span>Browse Friendship Wishes &rarr;</span>
-              </Link>
-            </div>
-
-          </div>
-        </div>
       </section>
 
       {/* QUICK BUILD & SEARCH TEMPLATES SECTION */}
@@ -424,9 +308,9 @@ export default function Home() {
           </div>
 
           {/* Templates Grid with Interactive 3D Card Physics & Scroll Fade */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-6 pt-2">
             {displayedTemplates.map((template, index) => (
-              <ScrollFade key={template.id} delayMs={(index % 3) * 80}>
+              <ScrollFade key={template.id} delayMs={(index % 4) * 60}>
                 <Interactive3DTiltCard className="h-full">
                   <div className="flex flex-col justify-between group relative h-full bg-white rounded-2xl border border-stone-200/90 overflow-hidden hover:border-amber-400 hover:shadow-xl transition duration-300">
                     <div className="space-y-4">
@@ -435,7 +319,7 @@ export default function Home() {
                         <CardTemplatePreview
                           title={template.title}
                           design={template.design}
-                          priority={index < 4}
+                          priority={index < 5}
                           onClick={() => setPreviewTemplate(template)}
                           className="rounded-none border-0 shadow-none hover:shadow-none"
                         />
@@ -487,7 +371,7 @@ export default function Home() {
             {filteredTemplates.length > visibleCount && (
               <button
                 type="button"
-                onClick={() => setVisibleCount((prev) => prev + 8)}
+                onClick={() => setVisibleCount((prev) => prev + 10)}
                 className="px-6 py-3 rounded-full bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold transition flex items-center gap-2 cursor-pointer shadow-sm active:scale-98"
               >
                 <span>See More Templates</span>

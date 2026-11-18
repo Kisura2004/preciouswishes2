@@ -6,7 +6,6 @@ import { OccasionIcon } from '../components/OccasionIcon';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import ScrollFade from '../components/common/ScrollFade';
 import Interactive3DTiltCard from '../components/common/Interactive3DTiltCard';
-import { TemplateCardSkeleton } from '../components/common/Skeleton';
 import { CardTemplatePreview } from '../components/CardTemplatePreview';
 import { TemplatePreviewModal } from '../components/TemplatePreviewModal';
 import { useSiteConfig } from '../context/SiteConfigContext';
@@ -15,14 +14,7 @@ export default function Templates() {
   const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedOccasionFilter, setSelectedOccasionFilter] = useState('all');
-  const [isLoading, setIsLoading] = useState(true);
   const [previewTemplate, setPreviewTemplate] = useState<(typeof QUICK_BUILD_TEMPLATES)[0] | null>(null);
-
-  useEffect(() => {
-    setIsLoading(true);
-    const timer = setTimeout(() => setIsLoading(false), 200);
-    return () => clearTimeout(timer);
-  }, [searchQuery, selectedOccasionFilter]);
 
   useDocumentMetadata({
     title: "Free E-Card Generator & Wish Templates | Birthday Wishes & Greeting Cards",
@@ -41,7 +33,7 @@ export default function Templates() {
   });
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10 font-sans select-none animate-fadeIn">
+    <div className="max-w-[1700px] w-full mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 py-10 space-y-10 font-sans select-none animate-fadeIn">
       
       {/* HEADER PAGE SECTION */}
       <div className="text-center space-y-3 max-w-2xl mx-auto">
@@ -164,12 +156,8 @@ export default function Templates() {
         </div>
 
         {/* TEMPLATES GRID */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 pt-2">
-          {isLoading ? (
-            Array.from({ length: 6 }).map((_, idx) => (
-              <TemplateCardSkeleton key={`skel_${idx}`} />
-            ))
-          ) : filteredTemplates.length === 0 ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-6 pt-2">
+          {filteredTemplates.length === 0 ? (
             <div className="col-span-full text-center py-12 space-y-3 bg-stone-50 rounded-2xl border border-stone-200">
               <p className="text-sm font-bold text-stone-700">No matching card templates found</p>
               <p className="text-xs text-stone-500 font-light">Try searching for keywords like "floral", "sunset", "dog", "coffee", or "birthday".</p>
@@ -182,7 +170,7 @@ export default function Templates() {
             </div>
           ) : (
             filteredTemplates.map((template, index) => (
-              <ScrollFade key={template.id} delayMs={(index % 3) * 80}>
+              <ScrollFade key={template.id} delayMs={(index % 4) * 60}>
                 <Interactive3DTiltCard className="h-full">
                   <div className="flex flex-col justify-between group relative h-full bg-white rounded-2xl border border-stone-200/90 overflow-hidden hover:border-amber-400 hover:shadow-xl transition duration-300">
                     <div className="space-y-4">
@@ -191,7 +179,7 @@ export default function Templates() {
                         <CardTemplatePreview
                           title={template.title}
                           design={template.design}
-                          priority={index < 3}
+                          priority={index < 10}
                           onClick={() => setPreviewTemplate(template)}
                           className="rounded-none border-0 shadow-none hover:shadow-none"
                         />
@@ -243,7 +231,7 @@ export default function Templates() {
           Browse By Category
         </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-6">
           {OCCASIONS_LIST.map((occ, index) => {
             const isCustom = occ.id === 'custom';
             return (
