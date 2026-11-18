@@ -265,3 +265,4 @@ export const PopularWishesDirectory: React.FC<PopularWishesDirectoryProps> = ({
 };
 
 export default PopularWishesDirectory;
+

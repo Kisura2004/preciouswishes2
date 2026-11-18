@@ -181,7 +181,7 @@ export default function Templates() {
                           title={template.title}
                           design={template.design}
                           fullPreview={true}
-                          priority={index < 10}
+                          priority={false}
                           onClick={() => setPreviewTemplate(template)}
                           className="rounded-none border-0 shadow-none hover:shadow-none"
                         />

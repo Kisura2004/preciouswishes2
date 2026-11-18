@@ -327,7 +327,7 @@ export default function QuickWish() {
                           title={template.title}
                           design={template.design}
                           fullPreview={true}
-                          priority={true}
+                          priority={false}
                           className="rounded-none border-0 shadow-none pointer-events-none"
                         />
                         {isSelected && (

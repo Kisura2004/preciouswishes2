@@ -261,7 +261,7 @@ export default function TemplateCategory() {
                         title={tpl.title}
                         design={tpl.design}
                         fullPreview={true}
-                        priority={idx < 5}
+                        priority={false}
                         onClick={() => setPreviewTemplate(tpl)}
                         className="rounded-none border-0 shadow-none hover:shadow-none"
                       />

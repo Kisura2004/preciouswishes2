@@ -42,13 +42,13 @@
     <meta property="twitter:image" content="https://preciouswishes.com/preview-banner.png" />
     <meta property="twitter:image:alt" content="Free Greeting Card & Wish Maker Online | Precious Wishes" />
 
-    <!-- Google Fonts: Preconnect & Asynchronous Loading with font-display: swap -->
+    <!-- Preconnect: Fonts & Unsplash (Maximum 3 preconnect hints for optimal DNS/TCP warmup) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Cinzel:wght@400..800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Dancing+Script:wght@400..700&family=Great+Vibes&family=Instrument+Serif:ital@0;1&family=Josefin+Sans:wght@300..700&family=Plus+Jakarta+Sans:wght@300..800&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Cinzel:wght@400..800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Dancing+Script:wght@400..700&family=Great+Vibes&family=Instrument+Serif:ital@0;1&family=Josefin+Sans:wght@300..700&family=Plus+Jakarta+Sans:wght@300..800&display=swap" media="print" onload="this.media='all'">
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Instrument+Serif:ital@0;1&family=Josefin+Sans:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
     <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Cinzel:wght@400..800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Dancing+Script:wght@400..700&family=Great+Vibes&family=Instrument+Serif:ital@0;1&family=Josefin+Sans:wght@300..700&family=Plus+Jakarta+Sans:wght@300..800&display=swap">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Instrument+Serif:ital@0;1&family=Josefin+Sans:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
     </noscript>
 
     <!-- Favicon & Mobile Site Icons for Google Search, Bing, DuckDuckGo & iOS -->
@@ -71,6 +71,9 @@
         function loadAdSense() {
           if (adsLoaded) return;
           adsLoaded = true;
+          ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function(evt) {
+            window.removeEventListener(evt, loadAdSense);
+          });
           const s = document.createElement('script');
           s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3327472051439291';
           s.async = true;
@@ -79,11 +82,11 @@
         }
         if ('requestIdleCallback' in window) {
           window.requestIdleCallback(function() {
-            setTimeout(loadAdSense, 2500);
-          });
+            setTimeout(loadAdSense, 3500);
+          }, { timeout: 4000 });
         } else {
           window.addEventListener('load', function() {
-            setTimeout(loadAdSense, 2500);
+            setTimeout(loadAdSense, 3500);
           });
         }
         ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function(evt) {

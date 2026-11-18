@@ -1,6 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { QuickTemplate } from '../constants';
-import { db, doc, getDoc, setDoc, collection, getDocs, onSnapshot } from '../lib/firebase';
 
 export interface SiteBranding {
   siteName: string;
@@ -158,58 +157,50 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     let apiTemplates: any[] = [];
     let apiElements: any[] = [];
 
-    // Fast eager fetch of site_config/main for instant feature sync (updates within 50ms without waiting for templates)
-    getDoc(doc(db, 'site_config', 'main')).then((snap) => {
-      if (snap.exists()) {
-        const data = snap.data();
-        if (data && data.features) {
-          const fastFeatures: SiteFeatures = {
-            ...DEFAULT_FEATURES,
-            ...data.features,
-          };
-          setSiteConfig((prev) => ({
-            ...prev,
-            features: fastFeatures,
-          }));
-          try {
-            localStorage.setItem('preciouswishes_features', JSON.stringify(fastFeatures));
-          } catch (e) {}
-        }
-      }
-    }).catch(() => {});
-
-    // Parallel fetch from Firestore AND Server API simultaneously with no-cache headers
-    const [fsRes, tplRes, elRes, apiRes] = await Promise.allSettled([
-      getDoc(doc(db, 'site_config', 'main')),
-      getDocs(collection(db, 'templates')),
-      getDocs(collection(db, 'elements')),
-      fetch('/api/site-config', { cache: 'no-store', headers: { 'Pragma': 'no-cache', 'Cache-Control': 'no-cache' } })
-    ]);
-
-    if (fsRes.status === 'fulfilled' && fsRes.value.exists()) {
-      const data = fsRes.value.data();
-      fsBranding = data.branding || null;
-      fsFeatures = data.features || null;
-      fsFetched = true;
-    }
-
-    if (tplRes.status === 'fulfilled') {
-      tplRes.value.forEach((d) => firestoreTemplates.push(d.data()));
-    }
-
-    if (elRes.status === 'fulfilled') {
-      elRes.value.forEach((d) => firestoreElements.push(d.data()));
-    }
-
-    if (apiRes.status === 'fulfilled' && apiRes.value.ok) {
-      try {
-        const data = await apiRes.value.json();
+    // 1. Fetch from Express Server API first (lightweight JSON, zero client Firebase overhead)
+    try {
+      const apiRes = await fetch('/api/site-config', {
+        cache: 'no-store',
+        headers: { 'Pragma': 'no-cache', 'Cache-Control': 'no-cache' }
+      });
+      if (apiRes.ok) {
+        const data = await apiRes.json();
         if (data.branding) apiBranding = data.branding;
         if (data.features) apiFeatures = data.features;
         if (Array.isArray(data.templates)) apiTemplates = data.templates;
         if (Array.isArray(data.elements)) apiElements = data.elements;
-      } catch (err) {
-        console.warn('API JSON parse error:', err);
+      }
+    } catch (err) {
+      console.warn('API JSON fetch error:', err);
+    }
+
+    // 2. Only import Firebase dynamically if in admin route or if API returned no data
+    const isAdmin = typeof window !== 'undefined' && window.location.pathname.startsWith('/admin');
+    if (isAdmin || (!apiFeatures && !apiTemplates.length)) {
+      try {
+        const { db, doc, getDoc, collection, getDocs } = await import('../lib/firebase');
+        const [fsRes, tplRes, elRes] = await Promise.allSettled([
+          getDoc(doc(db, 'site_config', 'main')),
+          getDocs(collection(db, 'templates')),
+          getDocs(collection(db, 'elements'))
+        ]);
+
+        if (fsRes.status === 'fulfilled' && fsRes.value.exists()) {
+          const data = fsRes.value.data();
+          fsBranding = data.branding || null;
+          fsFeatures = data.features || null;
+          fsFetched = true;
+        }
+
+        if (tplRes.status === 'fulfilled') {
+          tplRes.value.forEach((d) => firestoreTemplates.push(d.data()));
+        }
+
+        if (elRes.status === 'fulfilled') {
+          elRes.value.forEach((d) => firestoreElements.push(d.data()));
+        }
+      } catch (fbErr) {
+        console.warn('Deferred Firestore sync non-fatal error:', fbErr);
       }
     }
 
@@ -241,7 +232,7 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       finalElements = Array.from(map.values());
     }
 
-    // Live Firestore features strictly override server defaults and any stale local cache
+    // Live features override defaults
     const finalFeatures: SiteFeatures = {
       ...DEFAULT_FEATURES,
       ...(apiFeatures || {}),
@@ -294,72 +285,94 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   };
 
   useEffect(() => {
-    fetchConfig();
+    // Initial config is already synchronously populated from preloaded SSR state or localStorage
+    setLoading(false);
 
-    // Subscribe to real-time changes in Firestore (Branding & Feature Toggles)
-    // Instantly fires whenever an admin updates toggles in the admin panel
-    const unsubBranding = onSnapshot(doc(db, 'site_config', 'main'), (docSnap) => {
-      if (docSnap.exists()) {
-        const data = docSnap.data();
-        if (data) {
-          setSiteConfig((prev) => {
-            const nextFeatures: SiteFeatures = {
-              ...DEFAULT_FEATURES,
-              ...(data.features || {}),
-            };
+    // Defer network sync to idle callback to avoid blocking initial paint and TBT
+    let timerId: any;
+    if (typeof window !== 'undefined') {
+      if ('requestIdleCallback' in window) {
+        timerId = (window as any).requestIdleCallback(() => {
+          fetchConfig();
+        }, { timeout: 3500 });
+      } else {
+        timerId = setTimeout(() => {
+          fetchConfig();
+        }, 3000);
+      }
+    }
 
-            try {
-              localStorage.setItem('preciouswishes_features', JSON.stringify(nextFeatures));
-            } catch (storageErr) {}
+    // Realtime Firestore listeners are strictly reserved for Admin sessions only
+    let unsubBranding: (() => void) | undefined;
+    let unsubTemplates: (() => void) | undefined;
+    let unsubElements: (() => void) | undefined;
 
-            const nextBranding: SiteBranding = data.branding ? {
-              ...DEFAULT_BRANDING,
-              ...prev.branding,
-              ...data.branding,
-              logoSvg: data.branding.logoSvg?.trim() || prev.branding.logoSvg || DEFAULT_BRANDING.logoSvg,
-              faviconSvg: data.branding.faviconSvg?.trim() || prev.branding.faviconSvg || DEFAULT_BRANDING.faviconSvg,
-            } : prev.branding;
+    const isAdmin = typeof window !== 'undefined' && window.location.pathname.startsWith('/admin');
+    if (isAdmin) {
+      import('../lib/firebase').then(({ db, doc, collection, onSnapshot }) => {
+        unsubBranding = onSnapshot(doc(db, 'site_config', 'main'), (docSnap) => {
+          if (docSnap.exists()) {
+            const data = docSnap.data();
+            if (data) {
+              setSiteConfig((prev) => {
+                const nextFeatures: SiteFeatures = {
+                  ...DEFAULT_FEATURES,
+                  ...(data.features || {}),
+                };
 
-            // Return a brand new object to force React component tree re-renders across all consumers
-            return {
-              ...prev,
-              branding: nextBranding,
-              features: nextFeatures,
-            };
-          });
+                try {
+                  localStorage.setItem('preciouswishes_features', JSON.stringify(nextFeatures));
+                } catch (storageErr) {}
 
-          if (data.branding?.faviconSvg) {
-            updateFavicon(data.branding.faviconSvg);
+                const nextBranding: SiteBranding = data.branding ? {
+                  ...DEFAULT_BRANDING,
+                  ...prev.branding,
+                  ...data.branding,
+                  logoSvg: data.branding.logoSvg?.trim() || prev.branding.logoSvg || DEFAULT_BRANDING.logoSvg,
+                  faviconSvg: data.branding.faviconSvg?.trim() || prev.branding.faviconSvg || DEFAULT_BRANDING.faviconSvg,
+                } : prev.branding;
+
+                return {
+                  ...prev,
+                  branding: nextBranding,
+                  features: nextFeatures,
+                };
+              });
+
+              if (data.branding?.faviconSvg) {
+                updateFavicon(data.branding.faviconSvg);
+              }
+            }
           }
-        }
-      }
-    }, (err) => console.warn('Realtime site_config listener error:', err));
+        }, (err) => console.warn('Realtime site_config listener error:', err));
 
-    const unsubTemplates = onSnapshot(collection(db, 'templates'), (querySnap) => {
-      const liveTemplates: any[] = [];
-      querySnap.forEach((d) => {
-        if (d.data() && d.data().id) liveTemplates.push(d.data());
-      });
-      if (liveTemplates.length > 0) {
-        setSiteConfig((prev) => ({
-          ...prev,
-          templates: liveTemplates
-        }));
-      }
-    }, (err) => console.warn('Realtime templates listener error:', err));
+        unsubTemplates = onSnapshot(collection(db, 'templates'), (querySnap) => {
+          const liveTemplates: any[] = [];
+          querySnap.forEach((d) => {
+            if (d.data() && d.data().id) liveTemplates.push(d.data());
+          });
+          if (liveTemplates.length > 0) {
+            setSiteConfig((prev) => ({
+              ...prev,
+              templates: liveTemplates
+            }));
+          }
+        }, (err) => console.warn('Realtime templates listener error:', err));
 
-    const unsubElements = onSnapshot(collection(db, 'elements'), (querySnap) => {
-      const liveElements: any[] = [];
-      querySnap.forEach((d) => {
-        if (d.data() && d.data().id) liveElements.push(d.data());
-      });
-      if (liveElements.length > 0) {
-        setSiteConfig((prev) => ({
-          ...prev,
-          elements: liveElements
-        }));
-      }
-    }, (err) => console.warn('Realtime elements listener error:', err));
+        unsubElements = onSnapshot(collection(db, 'elements'), (querySnap) => {
+          const liveElements: any[] = [];
+          querySnap.forEach((d) => {
+            if (d.data() && d.data().id) liveElements.push(d.data());
+          });
+          if (liveElements.length > 0) {
+            setSiteConfig((prev) => ({
+              ...prev,
+              elements: liveElements
+            }));
+          }
+        }, (err) => console.warn('Realtime elements listener error:', err));
+      }).catch((e) => console.warn('Admin realtime setup error:', e));
+    }
 
     // Cross-tab synchronization via BroadcastChannel for instant zero-latency same-origin updates
     let broadcastChannel: BroadcastChannel | null = null;
@@ -413,9 +426,16 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     window.addEventListener('storage', handleStorageChange);
 
     return () => {
-      unsubBranding();
-      unsubTemplates();
-      unsubElements();
+      if (timerId) {
+        if (typeof window !== 'undefined' && 'cancelIdleCallback' in window) {
+          (window as any).cancelIdleCallback(timerId);
+        } else {
+          clearTimeout(timerId);
+        }
+      }
+      unsubBranding?.();
+      unsubTemplates?.();
+      unsubElements?.();
       if (broadcastChannel) broadcastChannel.close();
       window.removeEventListener('storage', handleStorageChange);
     };
@@ -454,13 +474,20 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         window.dispatchEvent(new CustomEvent('preciouswishes_config_updated', { detail: updatedFeatures }));
       }
 
-      // 3. Persist to Firestore as the real-time authoritative source across ALL domains & devices
+      // 3. Persist to Firestore dynamically without bundling Firebase in the initial payload
       // and update Express Server API in parallel
       await Promise.allSettled([
-        setDoc(doc(db, 'site_config', 'main'), {
-          features: updatedFeatures,
-          updatedAt: new Date().toISOString()
-        }, { merge: true }),
+        (async () => {
+          try {
+            const { db, doc, setDoc } = await import('../lib/firebase');
+            await setDoc(doc(db, 'site_config', 'main'), {
+              features: updatedFeatures,
+              updatedAt: new Date().toISOString()
+            }, { merge: true });
+          } catch (fbErr) {
+            console.warn('Firestore updateFeatures non-fatal error:', fbErr);
+          }
+        })(),
         (async () => {
           try {
             const token = localStorage.getItem('preciouswishes_admin_token') || '';

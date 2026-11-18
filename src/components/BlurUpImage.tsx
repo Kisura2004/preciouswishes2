@@ -8,6 +8,7 @@ export interface BlurUpImageProps {
   aspectRatio?: string; // e.g. "aspect-[4/3]", "aspect-[3/4]", "h-32 w-full", etc.
   placeholderColor?: string; // Warm neutral default
   priority?: boolean; // Set true for above-the-fold hero cards (eager + fetchpriority=high)
+  isHeroBanner?: boolean; // Set true only for full-bleed hero banners requiring w=1200
   objectFit?: 'cover' | 'contain' | 'fill';
   width?: number | string;
   height?: number | string;
@@ -25,6 +26,12 @@ export interface BlurUpImageProps {
  * - Native lazy loading and asynchronous decoding
  * - Graceful warm paper fallback on network error
  */
+function getOptimizedUnsplashUrl(url: string, width: number, quality = 70, format = 'webp'): string {
+  if (!url || !url.includes('images.unsplash.com')) return url;
+  const baseUrl = url.split('?')[0];
+  return `${baseUrl}?auto=format&fit=crop&w=${width}&q=${quality}&fm=${format}`;
+}
+
 export const BlurUpImage: React.FC<BlurUpImageProps> = ({
   src,
   alt,
@@ -33,6 +40,7 @@ export const BlurUpImage: React.FC<BlurUpImageProps> = ({
   aspectRatio = 'aspect-[4/3]',
   placeholderColor = '#f5f0e8',
   priority = false,
+  isHeroBanner = false,
   objectFit = 'cover',
   width = 400,
   height = 300,
@@ -43,6 +51,48 @@ export const BlurUpImage: React.FC<BlurUpImageProps> = ({
   const [isLoaded, setIsLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
+
+  // Responsive Unsplash WebP and size optimization:
+  // Desktop grid cards render at 329x329 to 495x329, so capped at w=600&q=75&fm=webp
+  // Mobile devices use w=480&q=70&fm=webp
+  // Only full-bleed hero banners with isHeroBanner=true request up to w=1200
+  const isUnsplash = typeof src === 'string' && src.includes('images.unsplash.com');
+  const responsiveSrcSet = isUnsplash
+    ? isHeroBanner
+      ? `${getOptimizedUnsplashUrl(src, 480, 70, 'webp')} 480w, ${getOptimizedUnsplashUrl(src, 800, 75, 'webp')} 800w, ${getOptimizedUnsplashUrl(src, 1200, 80, 'webp')} 1200w`
+      : `${getOptimizedUnsplashUrl(src, 480, 70, 'webp')} 480w, ${getOptimizedUnsplashUrl(src, 600, 75, 'webp')} 600w`
+    : undefined;
+
+  const responsiveSizes = isUnsplash
+    ? isHeroBanner
+      ? '(max-width: 640px) 480px, (max-width: 1024px) 800px, 1200px'
+      : '(max-width: 640px) 480px, 600px'
+    : undefined;
+
+  const resolvedSrc = isUnsplash
+    ? getOptimizedUnsplashUrl(src, isHeroBanner ? 1200 : 600, isHeroBanner ? 80 : 75, 'webp')
+    : src;
+
+  // Responsive Unsplash WebP and size optimization:
+  // Desktop grid cards render at 329x329 to 495x329, so capped at w=600&q=75&fm=webp
+  // Mobile devices use w=480&q=70&fm=webp
+  // Only full-bleed hero banners with isHeroBanner=true request up to w=1200
+  const isUnsplash = typeof src === 'string' && src.includes('images.unsplash.com');
+  const responsiveSrcSet = isUnsplash
+    ? isHeroBanner
+      ? `${getOptimizedUnsplashUrl(src, 480, 70, 'webp')} 480w, ${getOptimizedUnsplashUrl(src, 800, 75, 'webp')} 800w, ${getOptimizedUnsplashUrl(src, 1200, 80, 'webp')} 1200w`
+      : `${getOptimizedUnsplashUrl(src, 480, 70, 'webp')} 480w, ${getOptimizedUnsplashUrl(src, 600, 75, 'webp')} 600w`
+    : undefined;
+
+  const responsiveSizes = isUnsplash
+    ? isHeroBanner
+      ? '(max-width: 640px) 480px, (max-width: 1024px) 800px, 1200px'
+      : '(max-width: 640px) 480px, 600px'
+    : undefined;
+
+  const resolvedSrc = isUnsplash
+    ? getOptimizedUnsplashUrl(src, isHeroBanner ? 1200 : 600, isHeroBanner ? 80 : 75, 'webp')
+    : src;
 
   // Synchronize loading state when src changes and detect instant cache hits
   useEffect(() => {
@@ -92,10 +142,12 @@ export const BlurUpImage: React.FC<BlurUpImageProps> = ({
           <span className="text-[10px] text-stone-500 font-mono">Stationery preview</span>
         </div>
       ) : (
-        /* 3. High-Res Image with Blur-Up Crossfade */
+        /* 3. High-Res Image with Blur-Up Crossfade and Responsive WebP */
         <img
           ref={imgRef}
-          src={src}
+          src={resolvedSrc}
+          srcSet={responsiveSrcSet}
+          sizes={responsiveSizes}
           alt={alt}
           width={width}
           height={height}

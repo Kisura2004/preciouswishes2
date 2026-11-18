@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { motion } from 'motion/react';
 import { 
   ArrowRight, 
   Search,
@@ -53,6 +52,20 @@ export default function Home() {
   // FAQ Accordion State
   const [faqSearch, setFaqSearch] = useState('');
   const [faqActiveIdx, setFaqActiveIdx] = useState<number | null>(null);
+
+  // Viewport detection to skip heavy 3D WebGL on mobile devices (< 768px)
+  const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return true;
+    return window.innerWidth < 768;
+  });
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobileViewport(window.innerWidth < 768);
+    };
+    window.addEventListener('resize', handleResize, { passive: true });
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   // Auto Scroll to Hash (#about, #contact, #faq) on load or location hash change
   useEffect(() => {
@@ -166,10 +179,21 @@ export default function Home() {
       <section className="relative w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 text-center animate-fadeIn my-4">
         
         <div className="relative rounded-3xl overflow-hidden border border-amber-500/20 shadow-2xl py-20 sm:py-28 lg:py-36 px-6 sm:px-12 flex flex-col justify-center items-center min-h-[580px] sm:min-h-[660px] lg:min-h-[740px] bg-stone-950">
-          {/* Three.js 3D Cosmic Background Layer */}
-          <React.Suspense fallback={<div className="absolute inset-0 bg-stone-950" />}>
-            <StarryBackground3D className="rounded-3xl" intensity="full" />
-          </React.Suspense>
+          {/* Cosmic Background Layer: Three.js on desktop, pure CSS on mobile to eliminate CPU freeze */}
+          {!isMobileViewport ? (
+            <React.Suspense fallback={<div className="absolute inset-0 bg-stone-950" />}>
+              <StarryBackground3D className="rounded-3xl" intensity="full" />
+            </React.Suspense>
+          ) : (
+            <div
+              className="absolute inset-0 rounded-3xl pointer-events-none overflow-hidden select-none z-0"
+              style={{
+                background: 'radial-gradient(ellipse at 50% 100%, #050814 0%, #020308 60%, #010204 100%)'
+              }}
+            >
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(253,230,138,0.12)_0%,transparent_50%),radial-gradient(circle_at_80%_70%,rgba(217,119,6,0.08)_0%,transparent_60%)] pointer-events-none" />
+            </div>
+          )}
 
           {/* Foreground Interactive Content Layer */}
           <div className="relative z-10 space-y-8 max-w-4xl mx-auto my-auto">
@@ -177,7 +201,7 @@ export default function Home() {
             <div className="flex flex-col items-center justify-center">
               <div className="relative group p-2">
                 <div className="absolute -inset-1 bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-200 rounded-full blur-xl opacity-40 group-hover:opacity-70 transition duration-500"></div>
-                <CatHeartLogo size={104} className="relative transform hover:scale-105 transition duration-300" />
+                <CatHeartLogo size={104} priority={true} className="relative transform hover:scale-105 transition duration-300" />
               </div>
             </div>
 
@@ -320,7 +344,7 @@ export default function Home() {
                           title={template.title}
                           design={template.design}
                           fullPreview={true}
-                          priority={index < 6}
+                          priority={false}
                           onClick={() => setPreviewTemplate(template)}
                           className="rounded-none border-0 shadow-none hover:shadow-none"
                         />
@@ -420,53 +444,41 @@ export default function Home() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-30px" }}
-            transition={{ duration: 0.4, delay: 0 }}
-            className="p-6 border border-stone-200 rounded-2xl bg-white space-y-3"
-          >
-            <div className="h-8 w-8 rounded-lg bg-stone-100 flex items-center justify-center text-stone-800 text-sm font-bold">
-              1
+          <ScrollFade delayMs={0}>
+            <div className="p-6 border border-stone-200 rounded-2xl bg-white space-y-3 h-full">
+              <div className="h-8 w-8 rounded-lg bg-stone-100 flex items-center justify-center text-stone-800 text-sm font-bold">
+                1
+              </div>
+              <h3 className="text-sm font-bold text-stone-900 font-serif">Pick or Customize</h3>
+              <p className="text-xs text-stone-500 font-light leading-relaxed">
+                Choose a pre-written template or write your own message in our studio.
+              </p>
             </div>
-            <h3 className="text-sm font-bold text-stone-900 font-serif">Pick or Customize</h3>
-            <p className="text-xs text-stone-500 font-light leading-relaxed">
-              Choose a pre-written template or write your own message in our studio.
-            </p>
-          </motion.div>
+          </ScrollFade>
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-30px" }}
-            transition={{ duration: 0.4, delay: 0.12 }}
-            className="p-6 border border-stone-200 rounded-2xl bg-white space-y-3"
-          >
-            <div className="h-8 w-8 rounded-lg bg-stone-100 flex items-center justify-center text-stone-800 text-sm font-bold">
-              2
+          <ScrollFade delayMs={120}>
+            <div className="p-6 border border-stone-200 rounded-2xl bg-white space-y-3 h-full">
+              <div className="h-8 w-8 rounded-lg bg-stone-100 flex items-center justify-center text-stone-800 text-sm font-bold">
+                2
+              </div>
+              <h3 className="text-sm font-bold text-stone-900 font-serif">Add Music & Stamps</h3>
+              <p className="text-xs text-stone-500 font-light leading-relaxed">
+                Enhance your card with charming stamps and background music.
+              </p>
             </div>
-            <h3 className="text-sm font-bold text-stone-900 font-serif">Add Music & Stamps</h3>
-            <p className="text-xs text-stone-500 font-light leading-relaxed">
-              Enhance your card with charming stamps and background music.
-            </p>
-          </motion.div>
+          </ScrollFade>
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-30px" }}
-            transition={{ duration: 0.4, delay: 0.24 }}
-            className="p-6 border border-stone-200 rounded-2xl bg-white space-y-3"
-          >
-            <div className="h-8 w-8 rounded-lg bg-stone-100 flex items-center justify-center text-stone-800 text-sm font-bold">
-              3
+          <ScrollFade delayMs={240}>
+            <div className="p-6 border border-stone-200 rounded-2xl bg-white space-y-3 h-full">
+              <div className="h-8 w-8 rounded-lg bg-stone-100 flex items-center justify-center text-stone-800 text-sm font-bold">
+                3
+              </div>
+              <h3 className="text-sm font-bold text-stone-900 font-serif">Instant Link Sharing</h3>
+              <p className="text-xs text-stone-500 font-light leading-relaxed">
+                Generate a lightweight share link. Your recipient opens an elegant card on any device.
+              </p>
             </div>
-            <h3 className="text-sm font-bold text-stone-900 font-serif">Instant Link Sharing</h3>
-            <p className="text-xs text-stone-500 font-light leading-relaxed">
-              Generate a lightweight share link. Your recipient opens an elegant card on any device.
-            </p>
-          </motion.div>
+          </ScrollFade>
         </div>
       </section>
 

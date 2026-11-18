@@ -236,7 +236,7 @@ export default function Gallery() {
                 <GalleryCardThumbnail
                   design={item.design}
                   title={item.title}
-                  priority={idx < 3}
+                  priority={false}
                   onClick={() => setSelectedPreviewCard(item.design)}
                 />
 

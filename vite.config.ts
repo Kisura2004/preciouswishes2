@@ -13,6 +13,9 @@ export default defineConfig(() => {
       },
     },
     build: {
+      target: 'es2020',
+      minify: 'esbuild',
+      cssMinify: true,
       chunkSizeWarningLimit: 1000,
       rollupOptions: {
         output: {
@@ -38,6 +41,12 @@ export default defineConfig(() => {
           }
         }
       }
+    },
+    esbuild: {
+      legalComments: 'none',
+      minifyIdentifiers: true,
+      minifySyntax: true,
+      minifyWhitespace: true,
     },
     server: {
       allowedHosts: true as const,

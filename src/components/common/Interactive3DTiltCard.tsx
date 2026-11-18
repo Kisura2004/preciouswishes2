@@ -21,7 +21,8 @@ export default function Interactive3DTiltCard({
   const [isHovered, setIsHovered] = useState(false);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
+    if (!isHovered || !cardRef.current) return;
+    if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(hover: none)').matches) return;
     const rect = cardRef.current.getBoundingClientRect();
     const width = rect.width;
     const height = rect.height;
@@ -49,6 +50,7 @@ export default function Interactive3DTiltCard({
   };
 
   const handleMouseEnter = () => {
+    if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(hover: none)').matches) return;
     setIsHovered(true);
   };
 

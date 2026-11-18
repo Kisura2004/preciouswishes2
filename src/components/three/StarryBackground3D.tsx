@@ -53,6 +53,18 @@ export default function StarryBackground3D({
   useEffect(() => {
     if (!containerRef.current || !canvasRef.current) return;
 
+    // Detect mobile viewport or low-power hardware to completely eliminate main-thread CPU freeze
+    const isMobile = typeof window !== 'undefined' && (
+      window.innerWidth < 768 ||
+      (typeof navigator !== 'undefined' && navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
+      (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    );
+
+    if (isMobile) {
+      // Return early: pure CSS cosmic gradient is already rendered with 0 WebGL / 0 CPU overhead
+      return;
+    }
+
     const width = containerRef.current.clientWidth || window.innerWidth;
     const height = containerRef.current.clientHeight || window.innerHeight;
 
@@ -342,10 +354,30 @@ export default function StarryBackground3D({
       }
 
       renderer.render(scene, camera);
-      animId = requestAnimationFrame(animate);
+      if (isRenderLoopActive) {
+        animId = requestAnimationFrame(animate);
+      }
     };
 
-    animate();
+    let isRenderLoopActive = true;
+    let observer: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          if (!isRenderLoopActive) {
+            isRenderLoopActive = true;
+            clock.start();
+            animId = requestAnimationFrame(animate);
+          }
+        } else {
+          isRenderLoopActive = false;
+          cancelAnimationFrame(animId);
+        }
+      }, { threshold: 0.05 });
+      observer.observe(containerRef.current);
+    } else {
+      animate();
+    }
 
     // Resize Observer
     const handleResize = () => {
@@ -362,7 +394,9 @@ export default function StarryBackground3D({
     resizeObserver.observe(containerRef.current);
 
     return () => {
+      isRenderLoopActive = false;
       cancelAnimationFrame(animId);
+      if (observer) observer.disconnect();
       window.removeEventListener('mousemove', handlePointerMove);
       resizeObserver.disconnect();
       renderer.dispose();
@@ -385,6 +419,8 @@ export default function StarryBackground3D({
         background: 'radial-gradient(ellipse at 50% 100%, #050814 0%, #020308 60%, #010204 100%)'
       }}
     >
+      {/* Lightweight CSS Cosmic Ambient Glow Layer */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(253,230,138,0.12)_0%,transparent_50%),radial-gradient(circle_at_80%_70%,rgba(217,119,6,0.08)_0%,transparent_60%)] pointer-events-none" />
       <canvas ref={canvasRef} className="w-full h-full block opacity-95" />
     </div>
   );

@@ -1,7 +1,6 @@
 import React from 'react';
 import { CardDesign, CardElement } from './types';
 import LZString from 'lz-string';
-import html2canvas from 'html2canvas';
 
 const KEY_MAP_DESIGN: Record<string, string> = {
   occasion: 'oc',
@@ -400,6 +399,8 @@ export async function safeHtml2Canvas(element: HTMLElement, options: any): Promi
   }
 
   try {
+    const html2canvasModule = await import('html2canvas');
+    const html2canvas = html2canvasModule.default || (html2canvasModule as any);
     const canvas = await html2canvas(element, options);
     return canvas;
   } finally {
