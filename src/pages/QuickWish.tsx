@@ -17,7 +17,6 @@ import { globalSynth } from '../utils/audioSynth';
 import { QUICK_WISH_THEMES_CONFIG, QuickWishData } from '../components/QuickWishUnwrapExperience';
 import QuickWishUnwrapExperience from '../components/QuickWishUnwrapExperience';
 import AdSenseBanner from '../components/AdSenseBanner';
-import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
 
 const VIBE_OCCASIONS: Record<QuickWishData['quickWishType'], string[]> = {
   birthday_energetic: ['birthday'],
@@ -620,12 +619,6 @@ export default function QuickWish() {
         />
       )}
 
-      {/* POPULAR OCCASIONS DIRECTORY & INTERNAL LINKING */}
-      <PopularWishesDirectory
-        title="Need More Customization? Explore Card Presets & Studios"
-        subtitle="Looking to upload custom photos, write longer letters, or pick custom soundscapes? Browse our full card categories:"
-        limit={8}
-      />
 
       {/* QR CODE MODAL */}
       {showQrModal && (

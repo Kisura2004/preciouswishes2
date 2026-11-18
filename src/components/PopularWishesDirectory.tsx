@@ -176,11 +176,7 @@ export const PopularWishesDirectory: React.FC<PopularWishesDirectoryProps> = ({
       className={`rounded-3xl bg-white border border-stone-200/90 p-6 sm:p-10 shadow-xs space-y-8 my-8 font-sans ${className}`}
     >
       {/* SECTION HEADER */}
-      <div className="space-y-3 max-w-2xl">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-[10px] font-mono font-bold uppercase tracking-wider text-amber-900">
-          <Sparkles size={12} className="text-amber-600" />
-          <span>Internal Discovery Hub</span>
-        </div>
+      <div className="space-y-2 max-w-2xl">
         <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900 tracking-tight leading-tight">
           {title}
         </h2>
