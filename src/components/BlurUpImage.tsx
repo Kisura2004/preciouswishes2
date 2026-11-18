@@ -73,27 +73,6 @@ export const BlurUpImage: React.FC<BlurUpImageProps> = ({
     ? getOptimizedUnsplashUrl(src, isHeroBanner ? 1200 : 600, isHeroBanner ? 80 : 75, 'webp')
     : src;
 
-  // Responsive Unsplash WebP and size optimization:
-  // Desktop grid cards render at 329x329 to 495x329, so capped at w=600&q=75&fm=webp
-  // Mobile devices use w=480&q=70&fm=webp
-  // Only full-bleed hero banners with isHeroBanner=true request up to w=1200
-  const isUnsplash = typeof src === 'string' && src.includes('images.unsplash.com');
-  const responsiveSrcSet = isUnsplash
-    ? isHeroBanner
-      ? `${getOptimizedUnsplashUrl(src, 480, 70, 'webp')} 480w, ${getOptimizedUnsplashUrl(src, 800, 75, 'webp')} 800w, ${getOptimizedUnsplashUrl(src, 1200, 80, 'webp')} 1200w`
-      : `${getOptimizedUnsplashUrl(src, 480, 70, 'webp')} 480w, ${getOptimizedUnsplashUrl(src, 600, 75, 'webp')} 600w`
-    : undefined;
-
-  const responsiveSizes = isUnsplash
-    ? isHeroBanner
-      ? '(max-width: 640px) 480px, (max-width: 1024px) 800px, 1200px'
-      : '(max-width: 640px) 480px, 600px'
-    : undefined;
-
-  const resolvedSrc = isUnsplash
-    ? getOptimizedUnsplashUrl(src, isHeroBanner ? 1200 : 600, isHeroBanner ? 80 : 75, 'webp')
-    : src;
-
   // Synchronize loading state when src changes and detect instant cache hits
   useEffect(() => {
     setHasError(false);
