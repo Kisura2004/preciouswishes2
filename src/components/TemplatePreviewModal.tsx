@@ -8,12 +8,14 @@ export interface TemplatePreviewModalProps {
   template: QuickTemplate | null;
   onClose: () => void;
   onCustomize?: (template: QuickTemplate) => void;
+  actionLabel?: string;
 }
 
 export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
   template,
   onClose,
   onCustomize,
+  actionLabel = 'Customize Card',
 }) => {
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
 
@@ -168,7 +170,7 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
               onClick={handleCustomize}
               className="flex-1 sm:flex-initial px-5 sm:px-6 py-2 sm:py-2.5 min-h-[40px] rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-bold cursor-pointer shadow-xs active:scale-98 transition flex items-center justify-center gap-1.5"
             >
-              <span>Customize Card</span>
+              <span>{actionLabel}</span>
               <ArrowRight size={13} />
             </button>
           </div>

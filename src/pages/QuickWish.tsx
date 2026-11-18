@@ -5,11 +5,13 @@ import {
   ArrowRight,
   CheckCircle2,
   QrCode,
-  X
+  X,
+  Eye
 } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
-import { QUICK_BUILD_TEMPLATES } from '../constants';
+import { QUICK_BUILD_TEMPLATES, QuickTemplate } from '../constants';
 import { CardTemplatePreview } from '../components/CardTemplatePreview';
+import { TemplatePreviewModal } from '../components/TemplatePreviewModal';
 import { db, doc, setDoc } from '../lib/firebase';
 import { globalSynth } from '../utils/audioSynth';
 import { QUICK_WISH_THEMES_CONFIG, QuickWishData } from '../components/QuickWishUnwrapExperience';
@@ -36,6 +38,7 @@ export default function QuickWish() {
   const [isCopied, setIsCopied] = useState(false);
   const [showPreviewModal, setShowPreviewModal] = useState(false);
   const [showQrModal, setShowQrModal] = useState(false);
+  const [previewModalTemplate, setPreviewModalTemplate] = useState<QuickTemplate | null>(null);
 
   // SEO Document Metadata
   useDocumentMetadata({
@@ -85,9 +88,7 @@ export default function QuickWish() {
     const finalSender = senderName.trim() || 'A Caring Friend';
     const finalRecipient = recipientName.trim();
 
-    const tplBg = selectedTemplate?.design?.background?.type === 'image' 
-      ? selectedTemplate.design.background.value 
-      : '';
+    const tplBg = selectedTemplate?.design?.backgroundImage || '';
 
     const payload: QuickWishData = {
       id: wishId,
@@ -171,46 +172,20 @@ export default function QuickWish() {
   return (
     <div className="min-h-screen bg-[#faf9f6] text-stone-900 font-sans selection:bg-amber-100 pb-16">
       
-      {/* HERO SECTION */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-amber-50/80 via-rose-50/40 to-[#faf9f6] border-b border-stone-200/60 pt-12 pb-14 px-4 sm:px-6 text-center">
-        <div className="max-w-3xl mx-auto space-y-4">
-          
-          <div className="inline-flex items-center px-4 py-1.5 rounded-xl bg-white/90 border border-stone-200 shadow-2xs text-stone-700 text-xs font-bold uppercase tracking-wider">
-            <span>Quick Wish Creator</span>
-          </div>
-
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-black text-stone-950 tracking-tight leading-tight">
-            Send an Interactive Wish — Pick a Vibe & Share
+      {/* MINIMAL HERO SECTION */}
+      <section className="pt-8 pb-5 px-4 sm:px-6 text-center">
+        <div className="max-w-2xl mx-auto space-y-2">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-serif font-black text-stone-900 tracking-tight">
+            Send an Interactive Wish
           </h1>
-
-          <p className="text-sm sm:text-base text-stone-600 max-w-xl mx-auto font-light leading-relaxed">
-            Wish friends, cheer people up, and send energetic birthday blasts or uplifting greetings. When they open your link, a 3D gift box pops open with music and confetti!
+          <p className="text-xs sm:text-sm text-stone-500 font-light max-w-lg mx-auto leading-relaxed">
+            Pick a vibe, select a template, and send an instant 3D gift box with music and confetti.
           </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-2 text-xs text-stone-500 font-medium">
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 size={15} className="text-emerald-600" />
-              <span>100% Free Forever</span>
-            </span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 size={15} className="text-emerald-600" />
-              <span>No Sign-Up or App Required</span>
-            </span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 size={15} className="text-emerald-600" />
-              <span>3D Gift Box & Audio Confetti</span>
-            </span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 size={15} className="text-emerald-600" />
-              <span>Instant Reciprocal Reply Loop</span>
-            </span>
-          </div>
-
         </div>
       </section>
 
       {/* CREATOR WIZARD - Strictly ordered: 1. Names -> 2. Vibes -> 3. Select Template -> 4. Message & Preview/Copy */}
-      <section className="max-w-3xl mx-auto px-4 sm:px-6 -mt-6">
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 mt-2">
         <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-stone-200/80 space-y-7">
           
           <form onSubmit={handleGenerateAndCopyPreview} className="space-y-7">
@@ -299,26 +274,26 @@ export default function QuickWish() {
               </div>
             </div>
 
-            {/* Step 3: Select Template (Show 5 templates matching vibe) */}
+            {/* Step 3: Select Template */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-stone-900 uppercase tracking-wider flex items-center gap-1.5">
                   <span className="w-5 h-5 rounded-md bg-stone-900 text-white flex items-center justify-center text-[10px] font-bold">3</span>
                   <span>Select Template</span>
                 </span>
-                <span className="text-[11px] text-stone-400 font-light">5 designs curated for this vibe</span>
+                <span className="text-[11px] text-stone-400 font-light">Click card to select · Click Preview to view design</span>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4">
                 {matchingTemplates.map((template) => {
                   const isSelected = selectedTemplateId === template.id;
                   return (
                     <div
                       key={template.id}
                       onClick={() => setSelectedTemplateId(template.id)}
-                      className={`group relative rounded-2xl border overflow-hidden cursor-pointer transition text-left flex flex-col justify-between bg-white ${
+                      className={`group relative rounded-2xl border overflow-hidden cursor-pointer transition-all duration-200 text-left flex flex-col justify-between bg-white ${
                         isSelected 
-                          ? 'border-stone-900 ring-2 ring-stone-900/15 shadow-md' 
+                          ? 'border-amber-600 ring-2 ring-amber-500/25 shadow-md -translate-y-0.5' 
                           : 'border-stone-200 hover:border-stone-400 hover:shadow-xs'
                       }`}
                     >
@@ -328,21 +303,52 @@ export default function QuickWish() {
                           design={template.design}
                           fullPreview={true}
                           priority={false}
+                          showHoverOverlay={false}
                           className="rounded-none border-0 shadow-none pointer-events-none"
                         />
                         {isSelected && (
-                          <div className="absolute top-1.5 right-1.5 bg-stone-950 text-white text-[9px] font-mono font-bold px-1.5 py-0.5 rounded shadow-xs">
-                            Active
+                          <div className="absolute top-2 right-2 bg-stone-950 text-white text-[9px] font-mono font-bold px-2 py-0.5 rounded-full shadow-sm flex items-center gap-1 z-20">
+                            <Check size={10} className="text-emerald-400" />
+                            <span>Active</span>
                           </div>
                         )}
+                        {/* Hover Quick Preview Button Overlay */}
+                        <div className="absolute inset-0 bg-stone-950/35 backdrop-blur-[1px] opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-2 z-10">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setPreviewModalTemplate(template);
+                            }}
+                            className="px-3 py-1.5 rounded-xl bg-white text-stone-950 text-[11px] font-bold shadow-md flex items-center gap-1.5 transition active:scale-95 cursor-pointer hover:bg-stone-50"
+                          >
+                            <Eye size={12} className="text-amber-600" />
+                            <span>Preview</span>
+                          </button>
+                        </div>
                       </div>
-                      <div className="p-2 space-y-0.5 bg-white border-t border-stone-100">
-                        <p className="text-[11px] font-bold text-stone-900 line-clamp-1 font-serif">
+
+                      <div className="p-2.5 space-y-1 bg-white border-t border-stone-100">
+                        <p className="text-xs font-bold text-stone-900 line-clamp-2 min-h-[32px] font-serif leading-snug">
                           {template.title}
                         </p>
-                        <p className="text-[10px] text-stone-400 capitalize">
-                          {template.tag || template.occasion}
-                        </p>
+                        <div className="flex items-center justify-between gap-1 pt-0.5">
+                          <span className="text-[10px] font-mono text-amber-800 bg-amber-50/90 border border-amber-200/50 px-1.5 py-0.5 rounded capitalize truncate">
+                            {template.tag || template.occasion}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setPreviewModalTemplate(template);
+                            }}
+                            className="text-[11px] text-stone-500 hover:text-stone-900 font-semibold px-1.5 py-0.5 hover:bg-stone-100 rounded flex items-center gap-1 cursor-pointer transition"
+                            title="Preview full card"
+                          >
+                            <Eye size={11} />
+                            <span>Preview</span>
+                          </button>
+                        </div>
                       </div>
                     </div>
                   );
@@ -376,21 +382,32 @@ export default function QuickWish() {
                 />
               </div>
 
-              {/* Single unified button: Shows preview and copies link instantly */}
-              <button
-                type="submit"
-                disabled={isGenerating}
-                className="w-full py-4 rounded-2xl bg-stone-950 hover:bg-stone-850 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-lg transition cursor-pointer flex items-center justify-center gap-2 group"
-              >
-                {isGenerating ? (
-                  <span>Generating Interactive Gift Box...</span>
-                ) : (
-                  <>
-                    <span>Preview Card & Copy Link</span>
-                    <ArrowRight size={16} className="group-hover:translate-x-0.5 transition-transform" />
-                  </>
-                )}
-              </button>
+              {/* Action Buttons: Preview Card & Copy Link */}
+              <div className="flex flex-col sm:flex-row gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setShowPreviewModal(true)}
+                  className="flex-1 py-3.5 px-4 rounded-2xl border border-stone-300 hover:border-stone-800 bg-white hover:bg-stone-50 text-stone-900 font-bold text-xs sm:text-sm transition cursor-pointer flex items-center justify-center gap-2 shadow-2xs active:scale-[0.99]"
+                >
+                  <Eye size={15} className="text-amber-600" />
+                  <span>Preview Card ({selectedTemplate?.title ? selectedTemplate.title.slice(0, 16) + '...' : 'Gift Box'})</span>
+                </button>
+
+                <button
+                  type="submit"
+                  disabled={isGenerating}
+                  className="flex-1 py-3.5 px-5 rounded-2xl bg-stone-950 hover:bg-stone-850 active:scale-[0.99] text-white font-bold text-xs sm:text-sm shadow-md transition cursor-pointer flex items-center justify-center gap-2 group"
+                >
+                  {isGenerating ? (
+                    <span>Generating Gift Box...</span>
+                  ) : (
+                    <>
+                      <span>Show Preview & Copy Link</span>
+                      <ArrowRight size={15} className="group-hover:translate-x-0.5 transition-transform" />
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
 
           </form>
@@ -582,12 +599,25 @@ export default function QuickWish() {
                   customMessage: customMessage || selectedConfig.defaultMessage,
                   templateId: selectedTemplate?.id,
                   templateTitle: selectedTemplate?.title,
-                  templateBackgroundImage: selectedTemplate?.design?.background?.type === 'image' ? selectedTemplate.design.background.value : ''
+                  templateBackgroundImage: selectedTemplate?.design?.backgroundImage || ''
                 }}
               />
             </div>
           </div>
         </div>
+      )}
+
+      {/* FULL TEMPLATE PREVIEW MODAL */}
+      {previewModalTemplate && (
+        <TemplatePreviewModal
+          template={previewModalTemplate}
+          actionLabel="Select This Template"
+          onClose={() => setPreviewModalTemplate(null)}
+          onCustomize={(tpl) => {
+            setSelectedTemplateId(tpl.id);
+            setPreviewModalTemplate(null);
+          }}
+        />
       )}
 
       {/* POPULAR OCCASIONS DIRECTORY & INTERNAL LINKING */}

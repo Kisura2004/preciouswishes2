@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { 
   Gift, 
   Volume2, 
@@ -19,6 +19,8 @@ import {
 import { globalSynth } from '../utils/audioSynth';
 import { CatHeartLogo } from './CatHeartLogo';
 import { db, doc, setDoc } from '../lib/firebase';
+import { QUICK_BUILD_TEMPLATES } from '../constants';
+import { CardTemplatePreview } from './CardTemplatePreview';
 
 export interface QuickWishData {
   id: string;
@@ -265,11 +267,22 @@ export default function QuickWishUnwrapExperience({ wish }: QuickWishUnwrapProps
   const animationFrameRef = useRef<number | null>(null);
   const config = QUICK_WISH_THEMES_CONFIG[wish.quickWishType] || QUICK_WISH_THEMES_CONFIG.birthday_energetic;
 
+  const matchedTemplate = useMemo(() => {
+    if (wish.templateId) {
+      return QUICK_BUILD_TEMPLATES.find((t) => t.id === wish.templateId) || null;
+    }
+    return null;
+  }, [wish.templateId]);
+
   // Sound triggering helper
   const triggerCelebrationAudio = () => {
     if (isSoundMuted) return;
     try {
-      if (config.soundType === 'horns') {
+      if (matchedTemplate?.design?.musicTrack && matchedTemplate.design.musicTrack !== 'none') {
+        const instrument = matchedTemplate.design.musicInstrument || 'chime';
+        globalSynth.playMelody(matchedTemplate.design.musicTrack, instrument as any);
+        setTimeout(() => globalSynth.playConfettiPop(), 120);
+      } else if (config.soundType === 'horns') {
         globalSynth.playCelebrationHorns();
         setTimeout(() => globalSynth.playConfettiPop(), 120);
       } else {
@@ -581,25 +594,25 @@ export default function QuickWishUnwrapExperience({ wish }: QuickWishUnwrapProps
               {/* Flowing Vector Illustration Background fitting the vibe */}
               <FlowingVectorIllustration vibe={wish.quickWishType} />
 
-              {/* Subtle template background photo overlay if provided */}
-              {wish.templateBackgroundImage && (
+              {/* Template background photo overlay if provided */}
+              {(matchedTemplate?.design?.backgroundImage || wish.templateBackgroundImage) && (
                 <div 
                   className="absolute inset-0 bg-cover bg-center opacity-15 pointer-events-none mix-blend-multiply"
-                  style={{ backgroundImage: `url(${wish.templateBackgroundImage})` }}
+                  style={{ backgroundImage: `url(${matchedTemplate?.design?.backgroundImage || wish.templateBackgroundImage})` }}
                 />
               )}
 
               <div className="relative z-10">
                 {/* Top Card Badge - Clean text only, NO ICONS */}
-                <div className="flex items-center justify-center mb-5">
+                <div className="flex items-center justify-center mb-4">
                   <span className="px-4 py-1.5 rounded-full text-[11px] font-mono font-bold tracking-widest uppercase bg-stone-900/5 text-stone-700 border border-stone-300/80 backdrop-blur-xs">
-                    {config.badge}
+                    {matchedTemplate ? `${matchedTemplate.tag || matchedTemplate.occasion} · ${config.badge}` : config.badge}
                   </span>
                 </div>
 
                 {/* Main Greeting Headline */}
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-black text-stone-950 tracking-tight mb-2">
-                  {config.title}
+                  {matchedTemplate ? matchedTemplate.title : config.title}
                 </h2>
 
                 {wish.recipientName ? (
@@ -612,8 +625,25 @@ export default function QuickWishUnwrapExperience({ wish }: QuickWishUnwrapProps
                   </p>
                 )}
 
+                {/* The Exact Card Template Preview Selected by Sender */}
+                {matchedTemplate && (
+                  <div className="w-full max-w-[270px] xs:max-w-[310px] sm:max-w-[350px] mx-auto shadow-2xl rounded-2xl overflow-hidden my-6 border border-stone-200/90 transform hover:scale-[1.01] transition-transform">
+                    <CardTemplatePreview
+                      title={matchedTemplate.title}
+                      design={matchedTemplate.design}
+                      fullPreview={true}
+                      showHoverOverlay={false}
+                    />
+                  </div>
+                )}
+
                 {/* The Heartfelt / Energetic Message Body */}
-                <div className="my-6 p-6 sm:p-8 rounded-2xl bg-white/90 backdrop-blur-md border border-stone-200/80 text-left relative shadow-xs">
+                <div className="my-6 p-6 sm:p-8 rounded-2xl bg-white/95 backdrop-blur-md border border-stone-200/80 text-left relative shadow-xs">
+                  {wish.recipientName && (
+                    <p className="text-[11px] font-mono font-bold text-amber-800 uppercase tracking-wider mb-2">
+                      Personal Note For {wish.recipientName}
+                    </p>
+                  )}
                   <p className="text-base sm:text-lg font-serif text-stone-850 leading-relaxed italic whitespace-pre-line">
                     &ldquo;{wish.customMessage || config.defaultMessage}&rdquo;
                   </p>
