@@ -106,10 +106,10 @@ export const BlurUpImage: React.FC<BlurUpImageProps> = ({
             setHasError(true);
             onError?.();
           }}
-          className={`w-full h-full ${fitClass} transition-all duration-700 ease-out transform ${
+          className={`w-full h-full ${fitClass} transition-opacity duration-300 ease-out ${
             isLoaded 
-              ? 'blur-0 scale-100 opacity-100' 
-              : 'blur-md scale-105 opacity-0'
+              ? 'opacity-100' 
+              : 'opacity-90'
           } ${className}`}
         />
       )}

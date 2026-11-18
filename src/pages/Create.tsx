@@ -2485,6 +2485,7 @@ export default function Create() {
                         <CardTemplatePreview
                           title={tpl.title}
                           design={tpl.design}
+                          fullPreview={true}
                           showTitleOverlay={false}
                           className="rounded-none border-0 shadow-none hover:shadow-none"
                         />

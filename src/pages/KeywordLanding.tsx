@@ -890,6 +890,7 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
                       <CardTemplatePreview
                         title={template.title}
                         design={template.design}
+                        fullPreview={true}
                         onClick={() => setPreviewTemplate(template)}
                         className="rounded-none border-0 shadow-none hover:shadow-none"
                       />

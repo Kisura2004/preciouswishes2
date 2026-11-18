@@ -143,7 +143,7 @@ export default function TemplateCategory() {
   ];
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-14 font-sans select-none animate-fadeIn">
+    <div className="max-w-[1700px] w-full mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 py-10 space-y-14 font-sans select-none animate-fadeIn">
       
       {/* BREADCRUMB & BACK NAVIGATION */}
       <nav className="flex items-center justify-between text-xs text-stone-500">
@@ -248,8 +248,8 @@ export default function TemplateCategory() {
               </Link>
             </div>
             
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
-              {matching.slice(0, 6).map((tpl, idx) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-4 sm:gap-5 lg:gap-6">
+              {matching.map((tpl, idx) => (
                 <div
                   key={tpl.id}
                   className="bg-white border border-stone-200/90 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-amber-400 hover:shadow-xl transition group"
@@ -259,7 +259,8 @@ export default function TemplateCategory() {
                       <CardTemplatePreview
                         title={tpl.title}
                         design={tpl.design}
-                        priority={idx < 3}
+                        fullPreview={true}
+                        priority={idx < 5}
                         onClick={() => setPreviewTemplate(tpl)}
                         className="rounded-none border-0 shadow-none hover:shadow-none"
                       />
