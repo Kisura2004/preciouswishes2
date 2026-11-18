@@ -408,7 +408,11 @@ export function CropImageModal({ isOpen, onClose, imageSrc, onApplyCrop }: CropI
             {/* Base Image Display */}
             <img
               src={imageSrc}
-              alt="Cropping target"
+              alt="Cropping target preview"
+              width={600}
+              height={450}
+              loading="eager"
+              decoding="async"
               crossOrigin="anonymous"
               style={{
                 transform: `rotate(${rotation}deg) scaleX(${flipH ? -1 : 1})`,

@@ -851,7 +851,11 @@ export default function CardOpeningSimulation({
                           >
                             <img
                               src={el.src}
-                              alt="Custom design snapshot"
+                              alt={el.alt || "Custom design snapshot photograph"}
+                              width={Math.round(el.width || 300)}
+                              height={Math.round(el.height || 300)}
+                              loading="lazy"
+                              decoding="async"
                               crossOrigin={el.src?.startsWith('data:') ? undefined : 'anonymous'}
                               referrerPolicy="no-referrer"
                               className="h-full w-full object-cover"
@@ -945,7 +949,11 @@ export default function CardOpeningSimulation({
                       <div className="h-24 w-20 rounded-lg border-2 border-white/90 shadow overflow-hidden bg-rose-50/20 rotate-[-1deg] relative group cursor-pointer mb-1 shrink-0">
                         <img 
                           src={design.coverImage} 
-                          alt="Cover graphic upload" 
+                          alt="Cover keepsake photograph" 
+                          width={80}
+                          height={96}
+                          loading="lazy"
+                          decoding="async"
                           className="h-full w-full object-cover" 
                           crossOrigin={design.coverImage?.startsWith('data:') ? undefined : 'anonymous'} 
                           referrerPolicy="no-referrer" 
@@ -1764,7 +1772,11 @@ export default function CardOpeningSimulation({
                       >
                         <img
                           src={el.src}
-                          alt="Custom layout element"
+                          alt={el.alt || "Custom layout element attachment"}
+                          width={Math.round(el.width || 300)}
+                          height={Math.round(el.height || 300)}
+                          loading="lazy"
+                          decoding="async"
                           crossOrigin={el.src?.startsWith('data:') ? undefined : 'anonymous'}
                           referrerPolicy="no-referrer"
                           className="h-full w-full object-cover"
@@ -1844,6 +1856,10 @@ export default function CardOpeningSimulation({
               <img
                 src={downloadModalUrl}
                 alt="High-Resolution Generated PreciousWishes E-Card"
+                width={downloadMeta?.width || 800}
+                height={downloadMeta?.height || 600}
+                loading="lazy"
+                decoding="async"
                 className="max-h-[50vh] object-contain rounded-xl shadow-md border border-stone-200/60"
               />
             </div>
@@ -1854,7 +1870,7 @@ export default function CardOpeningSimulation({
                 onClick={() => {
                   const newTab = window.open();
                   if (newTab) {
-                    newTab.document.write(`<title>PreciousWishes Card HD</title><body style="margin:0;background:#111;display:flex;align-items:center;justify-content:center;min-height:100vh;"><img src="${downloadModalUrl}" style="max-width:100%;height:auto;margin:auto;" /></body>`);
+                    newTab.document.write(`<title>PreciousWishes Card HD</title><body style="margin:0;background:#111;display:flex;align-items:center;justify-content:center;min-height:100vh;"><img src="${downloadModalUrl}" alt="PreciousWishes Card HD" width="${downloadMeta?.width || 1200}" height="${downloadMeta?.height || 900}" loading="eager" decoding="async" style="max-width:100%;height:auto;margin:auto;" /></body>`);
                   }
                 }}
                 className="px-4 py-2.5 rounded-xl border border-stone-300 hover:bg-stone-100 text-stone-800 text-xs font-bold transition cursor-pointer flex items-center gap-1.5"
@@ -1957,7 +1973,7 @@ export default function CardOpeningSimulation({
                         }`}
                         title={asset.label}
                       >
-                        <img src={asset.src} alt={asset.label} className="h-8 w-8 object-contain pointer-events-none" />
+                        <img src={asset.src} alt={asset.label || "Design stamp asset"} width={32} height={32} loading="lazy" decoding="async" className="h-8 w-8 object-contain pointer-events-none" />
                       </button>
                     );
                   })}
@@ -2096,7 +2112,7 @@ export default function CardOpeningSimulation({
                         className="h-12 flex flex-col items-center justify-center p-1.5 rounded-xl border border-stone-200 hover:border-amber-400 hover:bg-amber-50 transition cursor-pointer"
                         title={emblem.label}
                       >
-                        <img src={emblem.uri} alt={emblem.label} className="w-8 h-8 object-contain" />
+                        <img src={emblem.uri} alt={emblem.label || "Wax seal emblem"} width={32} height={32} loading="lazy" decoding="async" className="w-8 h-8 object-contain" />
                       </button>
                     ))}
                   </div>

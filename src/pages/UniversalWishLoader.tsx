@@ -169,7 +169,7 @@ export default function UniversalWishLoader() {
           <div className="w-4 h-4 rounded-full bg-amber-500 shadow-sm" />
         </div>
         <div className="space-y-1">
-          <h2 className="text-base font-serif font-bold text-stone-900">Unfolding Keepsake Greeting</h2>
+          <h1 className="text-base font-serif font-bold text-stone-900">Unfolding Keepsake Greeting</h1>
           <p className="text-xs text-stone-500 font-light">Loading personalized message and celebration soundscape...</p>
         </div>
       </div>

@@ -9,6 +9,8 @@ export interface BlurUpImageProps {
   placeholderColor?: string; // Warm neutral default
   priority?: boolean; // Set true for above-the-fold hero cards (eager + fetchpriority=high)
   objectFit?: 'cover' | 'contain' | 'fill';
+  width?: number | string;
+  height?: number | string;
   onLoad?: () => void;
   onError?: () => void;
   crossOrigin?: 'anonymous' | 'use-credentials' | '';
@@ -32,6 +34,8 @@ export const BlurUpImage: React.FC<BlurUpImageProps> = ({
   placeholderColor = '#f5f0e8',
   priority = false,
   objectFit = 'cover',
+  width = 400,
+  height = 300,
   onLoad,
   onError,
   crossOrigin
@@ -93,6 +97,8 @@ export const BlurUpImage: React.FC<BlurUpImageProps> = ({
           ref={imgRef}
           src={src}
           alt={alt}
+          width={width}
+          height={height}
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
           fetchPriority={priority ? 'high' : 'auto'}

@@ -676,10 +676,10 @@ export default function Create() {
 
           {/* Occasion Selector Pill with OccasionIcon */}
           <div className="flex items-center gap-1 shrink-0" title={`Card Occasion: ${currentOccasionObj.label}`}>
-            <span className="text-xs font-bold text-stone-900 flex items-center gap-1 font-serif">
+            <h1 className="text-xs font-bold text-stone-900 flex items-center gap-1 font-serif m-0">
               <OccasionIcon id={design.occasion || 'birthday'} size={14} className="text-amber-600 shrink-0" />
-              <span className="hidden md:inline">{currentOccasionObj.label} Card</span>
-            </span>
+              <span>{currentOccasionObj.label} Card Studio</span>
+            </h1>
           </div>
 
           <div className="h-4 w-px bg-stone-200 hidden lg:block shrink-0" />
@@ -1436,7 +1436,11 @@ export default function Create() {
                         <div className="p-3 bg-stone-50 border border-stone-200 rounded-2xl flex items-center gap-3">
                           <img
                             src={selectedElement.src}
-                            alt="Selected"
+                            alt={selectedElement.name || "Selected photo asset"}
+                            width={64}
+                            height={64}
+                            loading="lazy"
+                            decoding="async"
                             className="w-16 h-16 object-cover rounded-xl border border-stone-200"
                           />
                           <div className="flex-1 space-y-1">
@@ -2723,7 +2727,11 @@ export default function Create() {
             <div className="rounded-2xl overflow-hidden border border-stone-200 max-h-72 flex items-center justify-center bg-stone-100 p-2">
               <img
                 src={downloadModalUrl}
-                alt="Card preview"
+                alt="PreciousWishes greeting card design preview"
+                width={downloadMeta?.width || 600}
+                height={downloadMeta?.height || 450}
+                loading="lazy"
+                decoding="async"
                 className="max-h-64 object-contain rounded-lg shadow-md"
               />
             </div>

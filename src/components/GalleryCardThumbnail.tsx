@@ -44,7 +44,9 @@ export const GalleryCardThumbnail: React.FC<GalleryCardThumbnailProps> = ({
         <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.03] overflow-hidden">
           <BlurUpImage
             src={design.backgroundImage}
-            alt={title || "Card background"}
+            alt={`${title} Digital Greeting Card Showcase`}
+            width={400}
+            height={300}
             aspectRatio="h-full w-full"
             priority={priority}
             placeholderColor={design.backgroundColor || '#fffdfa'}

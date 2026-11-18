@@ -174,7 +174,7 @@ export default function FAQ() {
                 >
                   <div className="space-y-1">
                     <span className="text-[9px] font-mono font-bold text-stone-450 uppercase tracking-widest">{faq.cat}</span>
-                    <h3 className="text-xs sm:text-sm font-bold text-stone-950">{faq.q}</h3>
+                    <h2 className="text-xs sm:text-sm font-bold text-stone-950">{faq.q}</h2>
                   </div>
                   <div className="text-stone-400 shrink-0">
                     {isOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}

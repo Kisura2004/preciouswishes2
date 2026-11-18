@@ -55,6 +55,7 @@ export interface CardElement {
   
   // Image / Sticker specific properties
   name?: string;
+  alt?: string;
   src?: string; // base64 payload or emoji icon string
   aspectRatio?: string | number;
   borderRadius?: number; // in pixels/percentage for uploaded images

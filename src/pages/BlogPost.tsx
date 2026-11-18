@@ -180,9 +180,9 @@ export default function BlogPost() {
         <section className="border-t border-stone-200 pt-12 space-y-6">
           <div className="space-y-1">
             <HelpCircle size={20} className="text-stone-400" />
-            <h3 className="text-sm font-bold text-stone-950 uppercase tracking-wider font-mono">
+            <h2 className="text-sm font-bold text-stone-950 uppercase tracking-wider font-mono">
               Article Frequently Asked Questions
-            </h3>
+            </h2>
             <p className="text-xs text-stone-500 font-light">Further insights related to this article topic:</p>
           </div>
 
@@ -219,9 +219,9 @@ export default function BlogPost() {
       {/* RELATED POSTS SECTION */}
       {relatedPosts.length > 0 && (
         <section className="border-t border-stone-200 pt-12 space-y-6">
-          <h3 className="text-sm font-bold text-stone-950 uppercase tracking-wider font-mono">
+          <h2 className="text-sm font-bold text-stone-950 uppercase tracking-wider font-mono">
             Related Insights
-          </h3>
+          </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {relatedPosts.map((rel) => (

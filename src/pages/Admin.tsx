@@ -2639,7 +2639,7 @@ export default function Admin() {
                   <div className="p-4 rounded-xl bg-white border border-stone-200 flex flex-col gap-2">
                     <span className="text-[11px] font-bold text-stone-500 uppercase tracking-wider">Site Logo</span>
                     <div className="p-3 bg-stone-900 rounded-xl flex items-center justify-center min-h-[64px]">
-                      <img src="/logo.png" alt="PreciousWishes Logo" className="max-h-12 w-auto object-contain" />
+                      <img src="/logo.png" alt="PreciousWishes Logo" width={180} height={48} loading="lazy" decoding="async" className="max-h-12 w-auto object-contain" />
                     </div>
                   </div>
 
@@ -2648,7 +2648,7 @@ export default function Admin() {
                     <span className="text-[11px] font-bold text-stone-500 uppercase tracking-wider">Browser Favicon</span>
                     <div className="p-3 bg-stone-100 rounded-xl flex items-center justify-center min-h-[64px]">
                       <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-stone-200 text-stone-800 text-xs font-medium border border-stone-300">
-                        <img src="/favicon-32x32.png" alt="Favicon" className="w-4 h-4 shrink-0 rounded-xs" />
+                        <img src="/favicon-32x32.png" alt="Favicon" width={16} height={16} loading="lazy" decoding="async" className="w-4 h-4 shrink-0 rounded-xs" />
                         <span>{siteNameInput || 'PreciousWishes'}</span>
                       </div>
                     </div>
@@ -2707,7 +2707,7 @@ export default function Admin() {
                     >
                       <div className="text-3xl my-1 flex items-center justify-center h-12">
                         {elem.imageSrc ? (
-                          <img src={elem.imageSrc} alt={elem.label} className="h-10 w-10 object-contain" />
+                          <img src={elem.imageSrc} alt={elem.label || "Design element"} width={40} height={40} loading="lazy" decoding="async" className="h-10 w-10 object-contain" />
                         ) : (
                           <span>{elem.emoji || '✨'}</span>
                         )}
@@ -3319,7 +3319,7 @@ export default function Admin() {
                     title={stk.label}
                   >
                     {stk.emoji.startsWith('/') || stk.emoji.startsWith('http') || stk.emoji.startsWith('data:') ? (
-                      <img src={stk.emoji} alt={stk.label} className="w-8 h-8 object-contain pointer-events-none rounded-sm" />
+                      <img src={stk.emoji} alt={stk.label || "Sticker"} width={32} height={32} loading="lazy" decoding="async" className="w-8 h-8 object-contain pointer-events-none rounded-sm" />
                     ) : (
                       <span className="text-2xl">{stk.emoji}</span>
                     )}
@@ -3617,7 +3617,7 @@ export default function Admin() {
                 )}
                 {elemImageSrc && !elemUploading && (
                   <div className="flex items-center gap-2 p-2 bg-white rounded-lg border border-stone-200">
-                    <img src={elemImageSrc} alt="Sticker Preview" className="w-8 h-8 object-contain" />
+                    <img src={elemImageSrc} alt="Sticker Preview" width={32} height={32} loading="lazy" decoding="async" className="w-8 h-8 object-contain" />
                     <span className="text-[10px] text-emerald-700 font-semibold truncate">✓ Image processed and attached</span>
                   </div>
                 )}

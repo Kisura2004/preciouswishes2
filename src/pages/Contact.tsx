@@ -48,7 +48,7 @@ export default function Contact() {
                 <CheckCircle size={20} className="animate-bounce" />
               </div>
               <div className="space-y-1">
-                <h3 className="text-sm font-bold text-stone-950">Message Sent Safely!</h3>
+                <h2 className="text-sm font-bold text-stone-950">Message Sent Safely!</h2>
                 <p className="text-xs text-stone-500 font-light leading-relaxed max-w-xs">
                   Thank you for reaching out, {formState.name}. Our creative support editors will review your inquiry and reply via email within 24 hours.
                 </p>
@@ -129,9 +129,9 @@ export default function Contact() {
         {/* SIDE BAR DETAILS */}
         <div className="flex flex-col justify-between py-2 space-y-8">
           <div className="space-y-5">
-            <h3 className="text-sm font-bold text-stone-950 uppercase tracking-wider font-mono">
+            <h2 className="text-sm font-bold text-stone-950 uppercase tracking-wider font-mono">
               Contact Details
-            </h3>
+            </h2>
             
             <div className="space-y-4">
               <div className="flex gap-4 items-start">

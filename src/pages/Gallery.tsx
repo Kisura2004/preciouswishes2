@@ -222,9 +222,9 @@ export default function Gallery() {
 
                 {/* Title & Cozy Note */}
                 <div>
-                  <h3 className="text-lg font-serif font-bold text-stone-950 group-hover:text-amber-700 transition-colors">
+                  <h2 className="text-lg font-serif font-bold text-stone-950 group-hover:text-amber-700 transition-colors">
                     {item.title}
-                  </h3>
+                  </h2>
                   {item.cozyNote && (
                     <p className="text-xs text-stone-500 font-light mt-1 line-clamp-2 leading-relaxed">
                       {item.cozyNote}

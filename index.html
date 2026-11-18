@@ -42,10 +42,14 @@
     <meta property="twitter:image" content="https://preciouswishes.com/preview-banner.png" />
     <meta property="twitter:image:alt" content="Free Greeting Card & Wish Maker Online | Precious Wishes" />
 
-    <!-- Google Fonts: Cormorant Garamond, Instrument Serif, Plus Jakarta Sans, Cinzel, Great Vibes, Caveat -->
+    <!-- Google Fonts: Preconnect & Asynchronous Loading with font-display: swap -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Cinzel:wght@400..800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Dancing+Script:wght@400..700&family=Great+Vibes&family=Instrument+Serif:ital@0;1&family=Josefin+Sans:wght@300..700&family=Plus+Jakarta+Sans:wght@300..800&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Cinzel:wght@400..800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Dancing+Script:wght@400..700&family=Great+Vibes&family=Instrument+Serif:ital@0;1&family=Josefin+Sans:wght@300..700&family=Plus+Jakarta+Sans:wght@300..800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Cinzel:wght@400..800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Dancing+Script:wght@400..700&family=Great+Vibes&family=Instrument+Serif:ital@0;1&family=Josefin+Sans:wght@300..700&family=Plus+Jakarta+Sans:wght@300..800&display=swap" media="print" onload="this.media='all'">
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Cinzel:wght@400..800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Dancing+Script:wght@400..700&family=Great+Vibes&family=Instrument+Serif:ital@0;1&family=Josefin+Sans:wght@300..700&family=Plus+Jakarta+Sans:wght@300..800&display=swap">
+    </noscript>
 
     <!-- Favicon & Mobile Site Icons for Google Search, Bing, DuckDuckGo & iOS -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -59,9 +63,34 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- Google AdSense Account Verification & Ad Script -->
+    <!-- Google AdSense Account Verification & Deferral for 95+ Core Web Vitals -->
     <meta name="google-adsense-account" content="ca-pub-3327472051439291" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3327472051439291" crossorigin="anonymous"></script>
+    <script>
+      (function() {
+        let adsLoaded = false;
+        function loadAdSense() {
+          if (adsLoaded) return;
+          adsLoaded = true;
+          const s = document.createElement('script');
+          s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3327472051439291';
+          s.async = true;
+          s.crossOrigin = 'anonymous';
+          document.head.appendChild(s);
+        }
+        if ('requestIdleCallback' in window) {
+          window.requestIdleCallback(function() {
+            setTimeout(loadAdSense, 2500);
+          });
+        } else {
+          window.addEventListener('load', function() {
+            setTimeout(loadAdSense, 2500);
+          });
+        }
+        ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function(evt) {
+          window.addEventListener(evt, loadAdSense, { once: true, passive: true });
+        });
+      })();
+    </script>
 
     <!-- Structured Data JSON-LD for Google Search & Rich Snippets -->
     <script id="json-ld-structured-data" type="application/ld+json">

@@ -108,9 +108,9 @@ export default function Blog() {
                 </div>
 
                 <div className="space-y-2">
-                  <h3 className="text-lg font-bold text-stone-950 group-hover:text-stone-850 transition duration-150 font-serif leading-tight">
+                  <h2 className="text-lg font-bold text-stone-950 group-hover:text-stone-850 transition duration-150 font-serif leading-tight">
                     {post.title}
-                  </h3>
+                  </h2>
                   <p className="text-xs text-stone-500 font-light leading-relaxed line-clamp-3">
                     {post.description}
                   </p>

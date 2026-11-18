@@ -40,10 +40,9 @@ import { usePageTracker } from './hooks/usePageTracker';
 // Core types & utilities
 import { CardDesign } from './types';
 import { deserializeCard } from './utils';
-import CardWorkspace from './components/CardWorkspace';
-import CardOpeningSimulation from './components/CardOpeningSimulation';
-import RecipientReturnCard from './components/RecipientReturnCard';
-import { db, doc, getDoc } from './lib/firebase';
+const CardWorkspace = lazy(() => import('./components/CardWorkspace'));
+const CardOpeningSimulation = lazy(() => import('./components/CardOpeningSimulation'));
+const RecipientReturnCard = lazy(() => import('./components/RecipientReturnCard'));
 import ErrorBoundary from './components/ErrorBoundary';
 
 function PageFallback() {
@@ -127,8 +126,9 @@ export default function App() {
     }
 
     if (shareId) {
-      // 1. Try fetching from Firebase Firestore directly first
-      getDoc(doc(db, 'shared_cards', shareId))
+      // 1. Try fetching from Firebase Firestore directly first via dynamic import
+      import('./lib/firebase')
+        .then(({ db, doc, getDoc }) => getDoc(doc(db, 'shared_cards', shareId)))
         .then((docSnap) => {
           if (docSnap.exists() && docSnap.data().design) {
             setDesign(docSnap.data().design);
@@ -266,19 +266,21 @@ export default function App() {
         </header>
 
         <main className="flex-1 w-full max-w-4xl mx-auto p-4 pt-20 sm:p-6 sm:pt-24 md:p-8 md:pt-28 flex flex-col items-center justify-center animate-fadeIn">
-          {canvasOption === 'flat' ? (
-            <div className="w-full max-w-xl flex flex-col items-center justify-center">
-              <CardWorkspace design={design} readOnly={true} />
-            </div>
-          ) : (
-            <CardOpeningSimulation design={design} onUpdateDesign={setDesign} readOnly={true} />
-          )}
+          <Suspense fallback={<PageFallback />}>
+            {canvasOption === 'flat' ? (
+              <div className="w-full max-w-xl flex flex-col items-center justify-center">
+                <CardWorkspace design={design} readOnly={true} />
+              </div>
+            ) : (
+              <CardOpeningSimulation design={design} onUpdateDesign={setDesign} readOnly={true} />
+            )}
 
-          {/* Quick Return Wish Generator for the Recipient */}
-          <RecipientReturnCard 
-            senderName={design.title || 'Your Friend'} 
-            defaultOccasion={design.occasion || 'general'} 
-          />
+            {/* Quick Return Wish Generator for the Recipient */}
+            <RecipientReturnCard 
+              senderName={design.title || 'Your Friend'} 
+              defaultOccasion={design.occasion || 'general'} 
+            />
+          </Suspense>
 
           {/* Direct CTA back to main app */}
           <div className="mt-8 text-center">
@@ -328,11 +330,16 @@ export default function App() {
           <PageTrackerRunner />
           <div className="min-h-screen bg-[#faf9f6] flex flex-col font-sans text-stone-850">
             
+            {/* ACCESSIBILITY SKIP NAVIGATION LINK */}
+            <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-3 focus:bg-amber-400 focus:text-stone-950 focus:font-bold focus:rounded-lg focus:m-2">
+              Skip to main content
+            </a>
+
             {/* RESPONSIVE HEADER NAVIGATION */}
             <Navbar />
 
             {/* ACTIVE SUBPAGE COMPONENT CONTENT */}
-            <div className="flex-1">
+            <main id="main-content" className="flex-1">
               <Suspense fallback={<PageFallback />}>
                 <Routes>
               <Route path="/" element={<Home />} />
@@ -410,7 +417,7 @@ export default function App() {
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
-        </div>
+        </main>
 
         {/* ORGANIZED SITE FOOTER */}
         <Footer />

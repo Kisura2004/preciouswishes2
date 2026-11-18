@@ -67,7 +67,9 @@ export const CardTemplatePreview: React.FC<CardTemplatePreviewProps> = ({
         <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.03] overflow-hidden z-0">
           <BlurUpImage
             src={activeBgImage}
-            alt={title || 'Template artwork preview'}
+            alt={title ? `${title} Greeting Card Template Design` : 'PreciousWishes Greeting Card Template Preview'}
+            width={400}
+            height={500}
             aspectRatio="h-full w-full"
             priority={priority}
             placeholderColor={activeBgColor || '#f5f0e8'}

@@ -1327,6 +1327,10 @@ export default function CardWorkspace({
                       <img
                         src={el.src}
                         alt="Workspace preview photo uploaded"
+                        width={Math.round(el.width || 120)}
+                        height={Math.round(el.height || 100)}
+                        loading="lazy"
+                        decoding="async"
                         crossOrigin={el.src?.startsWith('data:') ? undefined : 'anonymous'}
                         referrerPolicy="no-referrer"
                         className="h-full w-full object-cover pointer-events-none"

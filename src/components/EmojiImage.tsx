@@ -18,7 +18,11 @@ export default function EmojiImage({ emoji, className, alt, style }: EmojiImageP
     return (
       <img 
         src={emoji} 
-        alt={alt || 'Custom stamp'} 
+        alt={alt || 'Custom stamp embellishment'} 
+        width={32}
+        height={32}
+        loading="lazy"
+        decoding="async"
         className={`${className || ''} object-contain pointer-events-none select-none`}
         style={style}
         crossOrigin={emoji.startsWith('http') ? 'anonymous' : undefined}

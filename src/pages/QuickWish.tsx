@@ -609,7 +609,11 @@ export default function QuickWish() {
             <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200 flex justify-center">
               <img 
                 src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(generatedLink)}`} 
-                alt="QR Code to unwrap wish" 
+                alt="QR Code to scan and unwrap greeting wish" 
+                width={176}
+                height={176}
+                loading="lazy"
+                decoding="async"
                 className="w-44 h-44 rounded-xl"
               />
             </div>

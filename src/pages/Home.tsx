@@ -25,8 +25,8 @@ import {
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { CatHeartLogo } from '../components/CatHeartLogo';
 import { OCCASIONS_LIST, QUICK_BUILD_TEMPLATES, QuickTemplate } from '../constants';
-import TemplatePreviewModal from '../components/TemplatePreviewModal';
-import StarryBackground3D from '../components/three/StarryBackground3D';
+const TemplatePreviewModal = React.lazy(() => import('../components/TemplatePreviewModal'));
+const StarryBackground3D = React.lazy(() => import('../components/three/StarryBackground3D'));
 import ScrollFade from '../components/common/ScrollFade';
 import Interactive3DTiltCard from '../components/common/Interactive3DTiltCard';
 import { JackOLanternSvg } from '../components/HalloweenAssets';
@@ -167,7 +167,9 @@ export default function Home() {
         
         <div className="relative rounded-3xl overflow-hidden border border-amber-500/20 shadow-2xl py-20 sm:py-28 lg:py-36 px-6 sm:px-12 flex flex-col justify-center items-center min-h-[580px] sm:min-h-[660px] lg:min-h-[740px] bg-stone-950">
           {/* Three.js 3D Cosmic Background Layer */}
-          <StarryBackground3D className="rounded-3xl" intensity="full" />
+          <React.Suspense fallback={<div className="absolute inset-0 bg-stone-950" />}>
+            <StarryBackground3D className="rounded-3xl" intensity="full" />
+          </React.Suspense>
 
           {/* Foreground Interactive Content Layer */}
           <div className="relative z-10 space-y-8 max-w-4xl mx-auto my-auto">
@@ -762,14 +764,18 @@ export default function Home() {
       </section>
 
       {/* FULL TEMPLATE PREVIEW MODAL */}
-      <TemplatePreviewModal
-        template={previewTemplate}
-        onClose={() => setPreviewTemplate(null)}
-        onCustomize={(tpl) => {
-          setPreviewTemplate(null);
-          navigate(`/create?template=${tpl.id}`);
-        }}
-      />
+      {previewTemplate && (
+        <React.Suspense fallback={null}>
+          <TemplatePreviewModal
+            template={previewTemplate}
+            onClose={() => setPreviewTemplate(null)}
+            onCustomize={(tpl) => {
+              setPreviewTemplate(null);
+              navigate(`/create?template=${tpl.id}`);
+            }}
+          />
+        </React.Suspense>
+      )}
 
     </div>
   );
