@@ -20,8 +20,7 @@ import {
   Award,
   Check,
   Flame,
-  Star,
-  Sparkles
+  Star
 } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { CatHeartLogo } from '../components/CatHeartLogo';
@@ -166,38 +165,37 @@ export default function Home() {
       {/* HERO SECTION WITH 3D STARRY NIGHT BACKGROUND */}
       <section className="relative w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 text-center animate-fadeIn my-4">
         
-        <div className="relative rounded-3xl overflow-hidden border border-amber-500/20 shadow-2xl p-8 sm:p-12 space-y-8 bg-stone-950">
+        <div className="relative rounded-3xl overflow-hidden border border-amber-500/20 shadow-2xl py-20 sm:py-28 lg:py-36 px-6 sm:px-12 flex flex-col justify-center items-center min-h-[580px] sm:min-h-[660px] lg:min-h-[740px] bg-stone-950">
           {/* Three.js 3D Cosmic Background Layer */}
           <StarryBackground3D className="rounded-3xl" intensity="full" />
 
           {/* Foreground Interactive Content Layer */}
-          <div className="relative z-10 space-y-6 max-w-4xl mx-auto">
+          <div className="relative z-10 space-y-8 max-w-4xl mx-auto my-auto">
             {/* MINIMALIST LOGO DISPLAY */}
             <div className="flex flex-col items-center justify-center">
               <div className="relative group p-2">
                 <div className="absolute -inset-1 bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-200 rounded-full blur-xl opacity-40 group-hover:opacity-70 transition duration-500"></div>
-                <CatHeartLogo size={96} className="relative transform hover:scale-105 transition duration-300" />
+                <CatHeartLogo size={104} className="relative transform hover:scale-105 transition duration-300" />
               </div>
             </div>
 
-            <div className="space-y-3 max-w-2xl mx-auto pt-1">
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif text-white leading-snug tracking-tight font-normal drop-shadow-md">
+            <div className="space-y-4 max-w-2xl mx-auto pt-1">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif text-white leading-tight tracking-tight font-normal drop-shadow-md">
                 Handcrafted Digital Greeting Cards
               </h1>
               
-              <p className="text-xs sm:text-sm text-stone-300 font-light max-w-lg mx-auto leading-relaxed">
+              <p className="text-sm sm:text-base text-stone-300 font-light max-w-xl mx-auto leading-relaxed">
                 Compose heartfelt greetings with 3D folding envelopes and soothing melodies, sent instantly with zero sign-up.
               </p>
             </div>
             
             {/* Primary Action Buttons */}
-            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3 max-w-2xl mx-auto flex-wrap">
+            <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3.5 max-w-2xl mx-auto flex-wrap">
               <Link
                 to="/quick"
                 className="group relative w-full sm:w-auto inline-flex items-center justify-center rounded-full p-[1.5px] transition-all duration-300 active:scale-97 cursor-pointer shadow-xl hover:shadow-amber-500/20 overflow-hidden bg-gradient-to-r from-amber-400 via-amber-200 to-amber-500 hover:scale-105"
               >
-                <div className="w-full h-full px-7 py-3.5 rounded-full bg-stone-950 transition-colors duration-300 group-hover:bg-stone-900 flex items-center justify-center gap-2">
-                  <Sparkles size={14} className="text-amber-300 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
+                <div className="w-full h-full px-8 py-3.5 rounded-full bg-stone-950 transition-colors duration-300 group-hover:bg-stone-900 flex items-center justify-center">
                   <span className="text-xs font-extrabold uppercase tracking-wider text-amber-100 group-hover:text-white">
                     Quick Wish
                   </span>
@@ -206,13 +204,13 @@ export default function Home() {
               </Link>
               <Link
                 to="/templates"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-amber-400 hover:bg-amber-300 text-stone-950 px-7 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer shadow-lg hover:shadow-amber-400/20"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-amber-400 hover:bg-amber-300 text-stone-950 px-8 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer shadow-lg hover:shadow-amber-400/20"
               >
                 <span>Quick Build</span>
               </Link>
               <Link
                 to="/create?mode=customize"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white/10 hover:bg-white/20 text-white backdrop-blur-md px-7 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer border border-white/20 shadow-md"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white/10 hover:bg-white/20 text-white backdrop-blur-md px-8 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer border border-white/20 shadow-md"
               >
                 <span>Customize Studio</span>
               </Link>

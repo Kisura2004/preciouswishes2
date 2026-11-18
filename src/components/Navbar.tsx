@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Mail, ShieldCheck, Sparkles } from 'lucide-react';
+import { Menu, X, Mail, ShieldCheck } from 'lucide-react';
 import { CatHeartLogo } from './CatHeartLogo';
 import { useSiteConfig } from '../context/SiteConfigContext';
 
@@ -52,13 +52,12 @@ export default function Navbar() {
                 <Link
                   key={item.path}
                   to={item.path}
-                  className={`group relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold tracking-wide transition-all duration-300 cursor-pointer overflow-hidden border border-amber-400/60 shadow-xs hover:shadow-md hover:shadow-amber-500/20 active:scale-95 ${
+                  className={`group relative inline-flex items-center rounded-full px-3.5 py-1.5 text-xs font-bold tracking-wide transition-all duration-300 cursor-pointer overflow-hidden border border-amber-400/60 shadow-xs hover:shadow-md hover:shadow-amber-500/20 active:scale-95 ${
                     isActive(item.path)
                       ? 'bg-stone-950 text-amber-300 ring-2 ring-amber-400/50 scale-105'
                       : 'bg-stone-900 text-amber-200 hover:text-amber-100 hover:bg-stone-950'
                   }`}
                 >
-                  <Sparkles size={12} className="text-amber-400 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
                   <span className="tracking-wide uppercase text-[10.5px] font-extrabold">{item.label}</span>
                   <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/15 to-transparent pointer-events-none" />
                 </Link>
@@ -112,9 +111,8 @@ export default function Navbar() {
                   key={item.path}
                   to={item.path}
                   onClick={() => setIsOpen(false)}
-                  className="flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-amber-100 bg-stone-950 border border-amber-400/60 shadow-md text-center hover:bg-stone-900"
+                  className="flex items-center justify-center rounded-xl px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-amber-100 bg-stone-950 border border-amber-400/60 shadow-md text-center hover:bg-stone-900"
                 >
-                  <Sparkles size={14} className="text-amber-400" />
                   <span>{item.label}</span>
                 </Link>
               );
