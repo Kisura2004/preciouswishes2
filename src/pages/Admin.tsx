@@ -120,8 +120,6 @@ export default function Admin() {
   // Form States - Branding
   const [siteNameInput, setSiteNameInput] = useState<string>(siteConfig.branding.siteName || 'PreciousWishes');
   const [taglineInput, setTaglineInput] = useState<string>(siteConfig.branding.tagline || '');
-  const [logoSvgInput, setLogoSvgInput] = useState<string>(siteConfig.branding.logoSvg || '');
-  const [faviconSvgInput, setFaviconSvgInput] = useState<string>(siteConfig.branding.faviconSvg || '');
   const [brandingStatus, setBrandingStatus] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
   // Form States - Change Credentials
@@ -241,8 +239,6 @@ export default function Admin() {
   useEffect(() => {
     setSiteNameInput(siteConfig.branding.siteName || 'PreciousWishes');
     setTaglineInput(siteConfig.branding.tagline || '');
-    setLogoSvgInput(siteConfig.branding.logoSvg || '');
-    setFaviconSvgInput(siteConfig.branding.faviconSvg || '');
   }, [siteConfig]);
 
   const fetchAnalytics = async () => {
@@ -518,8 +514,8 @@ export default function Admin() {
     const brandingData = {
       siteName: siteNameInput,
       tagline: taglineInput,
-      logoSvg: logoSvgInput,
-      faviconSvg: faviconSvgInput
+      logoSvg: '',
+      faviconSvg: ''
     };
 
     let savedOnFirestore = false;
@@ -554,7 +550,6 @@ export default function Admin() {
     };
     localStorage.setItem('preciouswishes_site_config', JSON.stringify(updatedLocal));
     await refreshSiteConfig();
-    updateFavicon(faviconSvgInput);
 
     setBrandingStatus({
       type: 'success',
@@ -1314,60 +1309,6 @@ export default function Admin() {
     const filtered = (currentLocal.elements || []).filter((el: any) => el.id !== id);
     localStorage.setItem('preciouswishes_site_config', JSON.stringify({ ...currentLocal, elements: filtered }));
     await refreshSiteConfig();
-  };
-
-  // Handle Logo File Upload Helper
-  const handleLogoFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    if (file.type.includes('svg') || file.name.endsWith('.svg')) {
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        setLogoSvgInput((event.target?.result as string) || '');
-      };
-      reader.readAsText(file);
-    } else {
-      const reader = new FileReader();
-      reader.onload = async (event) => {
-        if (event.target?.result) {
-          try {
-            const compressed = await compressImageBase64(event.target.result as string, 300);
-            setLogoSvgInput(compressed);
-          } catch (_) {
-            setLogoSvgInput(event.target.result as string);
-          }
-        }
-      };
-      reader.readAsDataURL(file);
-    }
-  };
-
-  // Handle Favicon File Upload Helper
-  const handleFaviconFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    if (file.type.includes('svg') || file.name.endsWith('.svg')) {
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        setFaviconSvgInput((event.target?.result as string) || '');
-      };
-      reader.readAsText(file);
-    } else {
-      const reader = new FileReader();
-      reader.onload = async (event) => {
-        if (event.target?.result) {
-          try {
-            const compressed = await compressFaviconBase64(event.target.result as string, 128);
-            setFaviconSvgInput(compressed);
-          } catch (_) {
-            setFaviconSvgInput(event.target.result as string);
-          }
-        }
-      };
-      reader.readAsDataURL(file);
-    }
   };
 
   // --- CLEAN UNAUTHENTICATED LOGIN SCREEN ---
@@ -2681,118 +2622,36 @@ export default function Admin() {
                 </div>
               </div>
 
-              {/* LOGO SECTION */}
+              {/* CURRENT BRAND ASSETS DISPLAY */}
               <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-4">
-                <div className="flex items-center justify-between flex-wrap gap-2">
+                <div className="flex items-center justify-between">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-stone-900 flex items-center gap-2">
                     <ImageIcon size={16} className="text-amber-600" />
-                    <span>Website Logo (Header & Footer)</span>
+                    <span>Active Brand Assets</span>
                   </h3>
-                  <div className="flex items-center gap-2">
-                    <label className="px-3 py-1.5 rounded-xl bg-white border border-stone-300 text-stone-700 hover:bg-stone-100 text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5 shadow-xs">
-                      <Upload size={13} className="text-amber-600" />
-                      <span>Upload Logo File</span>
-                      <input type="file" accept=".svg,image/*" onChange={handleLogoFileUpload} className="hidden" />
-                    </label>
-                    <button
-                      type="button"
-                      onClick={() => setLogoSvgInput('')}
-                      className="px-2.5 py-1.5 rounded-xl text-stone-500 hover:text-stone-900 text-xs cursor-pointer"
-                    >
-                      Reset Default
-                    </button>
+                  <span className="text-[11px] font-medium text-stone-500 bg-stone-200/80 px-2.5 py-1 rounded-full">
+                    Production Sourced
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {/* Active Logo Display */}
+                  <div className="p-4 rounded-xl bg-white border border-stone-200 flex flex-col gap-2">
+                    <span className="text-[11px] font-bold text-stone-500 uppercase tracking-wider">Site Logo</span>
+                    <div className="p-3 bg-stone-900 rounded-xl flex items-center justify-center min-h-[64px]">
+                      <img src="/logo.png" alt="PreciousWishes Logo" className="max-h-12 w-auto object-contain" />
+                    </div>
                   </div>
-                </div>
 
-                <div>
-                  <label className="block text-[11px] font-semibold text-stone-600 mb-1">
-                    Custom Logo SVG Code / Base64 Image URL
-                  </label>
-                  <textarea
-                    rows={3}
-                    value={logoSvgInput}
-                    onChange={(e) => setLogoSvgInput(e.target.value)}
-                    placeholder="Paste SVG code (<svg ...>), Base64 Data URL, or upload file directly above"
-                    className="w-full p-3 rounded-xl border border-stone-300 font-mono text-[11px] text-stone-800 bg-white focus:ring-2 focus:ring-amber-500"
-                  />
-                </div>
-
-                {/* Live Logo Preview */}
-                <div className="p-4 rounded-xl bg-white border border-stone-200 flex items-center gap-4">
-                  <span className="text-xs font-bold text-stone-500">Live Preview:</span>
-                  <div className="flex items-center gap-3 p-2 px-4 rounded-xl bg-stone-900 text-white">
-                    {logoSvgInput.trim() ? (
-                      logoSvgInput.trim().startsWith('<svg') ? (
-                        <div
-                          className="w-10 h-8 flex items-center justify-center"
-                          dangerouslySetInnerHTML={{ __html: logoSvgInput }}
-                        />
-                      ) : (
-                        <img src={logoSvgInput} alt="Logo Preview" className="w-10 h-8 object-contain" />
-                      )
-                    ) : (
-                      <CatHeartLogo size={36} />
-                    )}
-                    <span className="font-serif font-bold text-sm tracking-tight">
-                      {siteNameInput || 'PreciousWishes'}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* FAVICON SECTION */}
-              <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-4">
-                <div className="flex items-center justify-between flex-wrap gap-2">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-stone-900 flex items-center gap-2">
-                    <Globe size={16} className="text-amber-600" />
-                    <span>Browser Favicon (1:1 Ratio)</span>
-                  </h3>
-                  <div className="flex items-center gap-2">
-                    <label className="px-3 py-1.5 rounded-xl bg-white border border-stone-300 text-stone-700 hover:bg-stone-100 text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5 shadow-xs">
-                      <Upload size={13} className="text-amber-600" />
-                      <span>Upload Favicon File</span>
-                      <input type="file" accept=".svg,image/*" onChange={handleFaviconFileUpload} className="hidden" />
-                    </label>
-                    <button
-                      type="button"
-                      onClick={() => setFaviconSvgInput('')}
-                      className="px-2.5 py-1.5 rounded-xl text-stone-500 hover:text-stone-900 text-xs cursor-pointer"
-                    >
-                      Reset Default
-                    </button>
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-[11px] font-semibold text-stone-600 mb-1">
-                    Custom Favicon SVG Code / Image URL
-                  </label>
-                  <textarea
-                    rows={3}
-                    value={faviconSvgInput}
-                    onChange={(e) => setFaviconSvgInput(e.target.value)}
-                    placeholder="Paste 1:1 SVG code or URL, or upload file directly above"
-                    className="w-full p-3 rounded-xl border border-stone-300 font-mono text-[11px] text-stone-800 bg-white focus:ring-2 focus:ring-amber-500"
-                  />
-                </div>
-
-                {/* Live Favicon Preview */}
-                <div className="p-4 rounded-xl bg-white border border-stone-200 flex items-center gap-4">
-                  <span className="text-xs font-bold text-stone-500">Browser Tab Preview:</span>
-                  <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-stone-200 text-stone-800 text-xs font-medium border border-stone-300">
-                    {faviconSvgInput.trim() ? (
-                      faviconSvgInput.trim().startsWith('<svg') ? (
-                        <div
-                          className="w-4 h-4 flex items-center justify-center shrink-0"
-                          dangerouslySetInnerHTML={{ __html: faviconSvgInput }}
-                        />
-                      ) : (
-                        <img src={faviconSvgInput} alt="Favicon Preview" className="w-4 h-4 object-contain shrink-0" />
-                      )
-                    ) : (
-                      <img src="/favicon.svg" alt="Default Favicon" className="w-4 h-4 shrink-0" />
-                    )}
-                    <span>{siteNameInput || 'PreciousWishes'}</span>
+                  {/* Active Favicon Display */}
+                  <div className="p-4 rounded-xl bg-white border border-stone-200 flex flex-col gap-2">
+                    <span className="text-[11px] font-bold text-stone-500 uppercase tracking-wider">Browser Favicon</span>
+                    <div className="p-3 bg-stone-100 rounded-xl flex items-center justify-center min-h-[64px]">
+                      <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-stone-200 text-stone-800 text-xs font-medium border border-stone-300">
+                        <img src="/favicon-32x32.png" alt="Favicon" className="w-4 h-4 shrink-0 rounded-xs" />
+                        <span>{siteNameInput || 'PreciousWishes'}</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>

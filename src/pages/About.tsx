@@ -18,7 +18,7 @@ export default function About() {
       "@type": "Organization",
       "name": "PreciousWishes",
       "url": "https://preciouswishes.com",
-      "logo": "https://preciouswishes.com/logo.svg",
+      "logo": "https://preciouswishes.com/logo.png",
       "description": "Independent digital stationery publisher creating free interactive greeting cards with 3D envelope physics and procedural ambient audio."
     }
   ];

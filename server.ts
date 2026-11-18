@@ -1387,35 +1387,19 @@ const ROUTE_SEO: Record<string, { title: string; description: string }> = {
   }
 };
 
-// SERVE FAVICON ENDPOINTS FOR SEARCH ENGINE CRAWLERS (Google, Bing, DuckDuckGo)
-app.get(["/favicon.ico", "/favicon.svg", "/favicon.png", "/apple-touch-icon.png", "/android-chrome-192x192.png", "/android-chrome-512x512.png", "/favicon-32x32.png", "/favicon-16x16.png"], (req, res) => {
-  const customFavicon = siteConfig?.branding?.faviconSvg?.trim();
-
-  if (customFavicon) {
-    if (customFavicon.startsWith("<") || customFavicon.includes("<svg")) {
-      return res.type("image/svg+xml").set({ "Cache-Control": "public, max-age=86400" }).send(customFavicon);
-    }
-    if (customFavicon.startsWith("data:image/")) {
-      const matches = customFavicon.match(/^data:(image\/[a-zA-Z+]+);base64,(.+)$/);
-      if (matches) {
-        const mimeType = matches[1];
-        const buffer = Buffer.from(matches[2], "base64");
-        return res.type(mimeType).set({ "Cache-Control": "public, max-age=86400" }).send(buffer);
-      }
-    }
-  }
-
+// SERVE FAVICON & LOGO ENDPOINTS FOR SEARCH ENGINE CRAWLERS (Google, Bing, DuckDuckGo)
+app.get(["/favicon.ico", "/favicon.svg", "/favicon.png", "/apple-touch-icon.png", "/android-chrome-192x192.png", "/android-chrome-512x512.png", "/favicon-32x32.png", "/favicon-16x16.png", "/logo.png", "/logo.svg", "/preview-banner.png"], (req, res) => {
   const reqFile = req.path.replace(/^\//, "");
   let targetPath = path.join(process.cwd(), "public", reqFile);
   if (!fs.existsSync(targetPath)) {
-    targetPath = path.join(process.cwd(), "public", "favicon.svg");
+    targetPath = path.join(process.cwd(), "dist", reqFile);
   }
 
   if (fs.existsSync(targetPath)) {
     const ext = path.extname(targetPath).toLowerCase();
-    let contentType = "image/svg+xml";
-    if (ext === ".png") contentType = "image/png";
-    else if (ext === ".ico") contentType = "image/x-icon";
+    let contentType = "image/png";
+    if (ext === ".ico") contentType = "image/x-icon";
+    else if (ext === ".svg") contentType = "image/svg+xml";
     return res.type(contentType).set({ "Cache-Control": "public, max-age=86400" }).sendFile(targetPath);
   }
 
@@ -2827,7 +2811,7 @@ function renderHtmlWithSeo(reqPath: string, rawHtml: string, hostHeader?: string
 
   // Guarantee Organization Schema with high-resolution PNG logo for Google Search results
   if (!html.includes('"@type": "Organization"') && !html.includes('"@type":"Organization"')) {
-    const orgSchema = `\n    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"PreciousWishes","url":"https://preciouswishes.com","logo":"https://preciouswishes.com/android-chrome-512x512.png","image":"https://preciouswishes.com/android-chrome-512x512.png"}</script>`;
+    const orgSchema = `\n    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"PreciousWishes","url":"https://preciouswishes.com","logo":"https://preciouswishes.com/logo.png","image":"https://preciouswishes.com/preview-banner.png"}</script>`;
     html = html.replace("</head>", `${orgSchema}\n  </head>`);
   }
 

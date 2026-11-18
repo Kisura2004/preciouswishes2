@@ -129,53 +129,8 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   const [siteConfig, setSiteConfig] = useState<SiteConfigState>(getInitialSiteConfig);
   const [loading, setLoading] = useState<boolean>(true);
 
-  const updateFavicon = (faviconContent: string) => {
-    try {
-      if (typeof document === 'undefined') return;
-
-      let iconUrl = '';
-      let type = 'image/svg+xml';
-
-      const trimmed = (faviconContent || '').trim();
-
-      if (!trimmed) {
-        iconUrl = '/favicon.svg?v=goldheart';
-        type = 'image/svg+xml';
-      } else if (trimmed.startsWith('<') || trimmed.includes('<svg')) {
-        const encoded = encodeURIComponent(trimmed);
-        iconUrl = `data:image/svg+xml;charset=utf-8,${encoded}`;
-        type = 'image/svg+xml';
-      } else if (trimmed.startsWith('data:')) {
-        iconUrl = trimmed;
-        if (trimmed.startsWith('data:image/png')) type = 'image/png';
-        else if (trimmed.startsWith('data:image/jpeg') || trimmed.startsWith('data:image/jpg')) type = 'image/jpeg';
-        else if (trimmed.startsWith('data:image/svg+xml')) type = 'image/svg+xml';
-        else type = 'image/png';
-      } else {
-        iconUrl = trimmed;
-        if (trimmed.endsWith('.png')) type = 'image/png';
-        else if (trimmed.endsWith('.jpg') || trimmed.endsWith('.jpeg')) type = 'image/jpeg';
-        else type = 'image/svg+xml';
-      }
-
-      // Remove ALL existing favicon links to override static index.html icons completely
-      const existingIcons = document.querySelectorAll("link[rel*='icon']");
-      existingIcons.forEach((el) => el.remove());
-
-      // Create new clean favicon link tag
-      const link = document.createElement('link');
-      link.rel = 'icon';
-      link.type = type;
-      link.href = iconUrl;
-      document.head.appendChild(link);
-
-      const shortcutLink = document.createElement('link');
-      shortcutLink.rel = 'shortcut icon';
-      shortcutLink.href = iconUrl;
-      document.head.appendChild(shortcutLink);
-    } catch (e) {
-      console.warn('Could not update favicon element:', e);
-    }
+  const updateFavicon = (_faviconContent?: string) => {
+    // Production favicon is permanently maintained via static site assets (/favicon.ico, /favicon-32x32.png, /apple-touch-icon.png)
   };
 
   const fetchConfig = async () => {
