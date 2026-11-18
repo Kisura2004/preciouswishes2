@@ -9,6 +9,7 @@ import Interactive3DTiltCard from '../components/common/Interactive3DTiltCard';
 import { CardTemplatePreview } from '../components/CardTemplatePreview';
 import { TemplatePreviewModal } from '../components/TemplatePreviewModal';
 import { useSiteConfig } from '../context/SiteConfigContext';
+import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
 
 export default function Templates() {
   const navigate = useNavigate();
@@ -283,6 +284,13 @@ export default function Templates() {
           })}
         </div>
       </div>
+
+      {/* POPULAR OCCASIONS DIRECTORY & INTERNAL LINKING */}
+      <PopularWishesDirectory
+        title="Popular Card Categories & Direct Wish Generators"
+        subtitle="Looking for dedicated holiday designs or instant sentiment tools? Browse our top categories below:"
+        limit={8}
+      />
 
       {/* INNER FOOTNOTE ADVICE WITH SCROLL FADE */}
       <ScrollFade>

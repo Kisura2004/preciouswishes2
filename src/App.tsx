@@ -367,16 +367,23 @@ export default function App() {
 
               {/* DEDICATED CARD TYPE SEO ROUTES (GOOGLE INDEXED) */}
               <Route path="/birthday-cards" element={<TemplateCategory />} />
+              <Route path="/birthday-wishes" element={<TemplateCategory />} />
               <Route path="/wedding-cards" element={<TemplateCategory />} />
+              <Route path="/wedding-wishes" element={<TemplateCategory />} />
               <Route path="/anniversary-cards" element={<TemplateCategory />} />
+              <Route path="/anniversary-wishes" element={<TemplateCategory />} />
               <Route path="/christmas-cards" element={<TemplateCategory />} />
               <Route path="/thank-you-cards" element={<TemplateCategory />} />
+              <Route path="/thank-you-wishes" element={<TemplateCategory />} />
               <Route path="/get-well-cards" element={<TemplateCategory />} />
+              <Route path="/get-well-wishes" element={<TemplateCategory />} />
               <Route path="/congratulations-cards" element={<TemplateCategory />} />
+              <Route path="/congratulations-wishes" element={<TemplateCategory />} />
               <Route path="/mothers-day-cards" element={<TemplateCategory />} />
               <Route path="/mothersday" element={<TemplateCategory />} />
               <Route path="/baby-cards" element={<TemplateCategory />} />
               <Route path="/sympathy-cards" element={<TemplateCategory />} />
+              <Route path="/sympathy-wishes" element={<TemplateCategory />} />
               <Route path="/thanksgiving-cards" element={<TemplateCategory />} />
               
               {/* INSTANT 5-SECOND QUICK WISH GENERATOR */}

@@ -5,6 +5,7 @@ import { BLOG_POSTS } from '../data/blogPosts';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { BlogCardSkeleton } from '../components/common/Skeleton';
 import { useSiteConfig } from '../context/SiteConfigContext';
+import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
 
 export default function Blog() {
   const [isLoading, setIsLoading] = useState(true);
@@ -132,6 +133,13 @@ export default function Blog() {
           ))
         )}
       </div>
+
+      {/* POPULAR OCCASIONS & INTERNAL LINKING */}
+      <PopularWishesDirectory
+        title="Popular Greeting Card Occasions & Digital Keepsakes"
+        subtitle="Bring our etiquette insights to life with free 3D folding greeting cards and ambient music."
+        limit={8}
+      />
 
     </div>
   );

@@ -26,6 +26,7 @@ import {
   MarigoldGarlandSvg 
 } from '../components/DeepawaliAssets';
 import { db, doc, getDoc, setDoc } from '../lib/firebase';
+import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
 
 export interface DeepawaliThemeOption {
   id: string;
@@ -643,6 +644,14 @@ export default function DeepawaliCard() {
             </button>
           </form>
         </section>
+
+        {/* RELATED CELEBRATION OCCASIONS & WISHES DIRECTORY */}
+        <PopularWishesDirectory
+          currentCategory="diwali"
+          title="Explore More Festive Keepsakes & Occasion Cards"
+          subtitle="Discover digital greeting cards for birthdays, congratulations, Christmas, and everyday sunshine with 3D envelope physics."
+          limit={8}
+        />
 
       </main>
     </div>

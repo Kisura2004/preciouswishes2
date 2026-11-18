@@ -15,6 +15,7 @@ import {
   Share2
 } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
+import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
 
 interface WishQuote {
   id: string;
@@ -707,6 +708,13 @@ export default function WishesLibrary() {
           </div>
         </div>
       </section>
+
+      {/* POPULAR CARD OCCASIONS & CATEGORIES DIRECTORY */}
+      <PopularWishesDirectory
+        title="Ready to Send These Wishes in a 3D Greeting Card?"
+        subtitle="Turn any message above into a tactile 3D folding envelope card with soothing melodies and instant sharing."
+        limit={8}
+      />
 
     </div>
   );

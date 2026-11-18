@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { HelpCircle, Search, ChevronDown, ChevronUp } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
+import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
 
 interface FAQItem {
   q: string;
@@ -195,6 +196,13 @@ export default function FAQ() {
           </div>
         )}
       </div>
+
+      {/* POPULAR OCCASIONS & CATEGORIES DIRECTORY */}
+      <PopularWishesDirectory
+        title="Ready to Create or Send a Card?"
+        subtitle="Now that you know how our 3D folding envelopes and procedural music work, explore popular card templates:"
+        limit={8}
+      />
 
     </div>
   );

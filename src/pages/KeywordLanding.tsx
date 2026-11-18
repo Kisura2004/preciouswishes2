@@ -29,6 +29,7 @@ import { QUICK_BUILD_TEMPLATES } from '../constants';
 import { trackCustomEvent } from '../hooks/usePageTracker';
 import { CardTemplatePreview } from '../components/CardTemplatePreview';
 import { TemplatePreviewModal } from '../components/TemplatePreviewModal';
+import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
 
 export type KeywordPageType = 
   | 'greeting-card-generator' 
@@ -1127,6 +1128,14 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
             })}
           </div>
         </section>
+
+        {/* RELATED CATEGORIES & INTERNAL LINKING DIRECTORY */}
+        <PopularWishesDirectory
+          currentCategory={pageType}
+          title="Related Greeting Card Categories & Occasion Wishes"
+          subtitle="Explore additional celebratory occasions and instant sentiment generators with 3D folding envelopes and music."
+          limit={8}
+        />
 
       </main>
 

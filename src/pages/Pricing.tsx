@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Check, Star, ShieldCheck, Heart, HelpCircle, ArrowRight, Zap, Gift } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
+import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
 
 export default function Pricing() {
   const structuredData = [
@@ -261,6 +262,13 @@ export default function Pricing() {
           </div>
         </div>
       </section>
+
+      {/* POPULAR OCCASIONS & CATEGORIES DIRECTORY */}
+      <PopularWishesDirectory
+        title="Ready to Create Your Free Greeting Card?"
+        subtitle="Enjoy zero paywalls forever. Choose from our popular card categories below to begin designing:"
+        limit={8}
+      />
 
     </div>
   );

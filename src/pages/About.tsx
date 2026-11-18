@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Heart, ShieldCheck, Music, Star, Users, CheckCircle, ArrowRight, Award, BookOpen } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { CatHeartLogo } from '../components/CatHeartLogo';
+import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
 
 export default function About() {
   const structuredData = [
@@ -167,6 +168,13 @@ export default function About() {
           To maintain our infrastructure, audio synthesis pipelines, and editorial staff without charging users, PreciousWishes partners with high-quality advertising networks, including <strong>Google AdSense</strong>. We enforce strict ad quality standards: advertisements are strictly non-intrusive, never block greeting unboxing, and never mislead our visitors. For more details on how we maintain editorial independence, read our <Link to="/editorial-policy" className="text-amber-800 font-semibold underline">Editorial Policy</Link>.
         </p>
       </section>
+
+      {/* POPULAR OCCASIONS & CATEGORIES DIRECTORY */}
+      <PopularWishesDirectory
+        title="Explore Handcrafted Card Categories & Sentiments"
+        subtitle="Discover our most popular greeting cards, birthday wishes, and festival celebrations with 3D envelope physics."
+        limit={8}
+      />
 
       {/* CALL TO ACTION */}
       <section className="text-center space-y-4 pt-4">

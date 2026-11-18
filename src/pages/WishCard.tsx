@@ -28,6 +28,7 @@ import {
   Zap
 } from 'lucide-react';
 import { db, doc, getDoc, setDoc } from '../lib/firebase';
+import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
 import { CatHeartLogo } from '../components/CatHeartLogo';
 import { globalSynth } from '../utils/audioSynth';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
@@ -1537,6 +1538,13 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
             })}
           </div>
         </section>
+
+        {/* RELATED GREETING OCCASIONS & WISHES DIRECTORY */}
+        <PopularWishesDirectory
+          title="Explore More Greeting Occasions & Digital Keepsakes"
+          subtitle="Looking for other celebrations? Browse our free interactive cards for birthdays, weddings, anniversaries, and cheer-ups."
+          limit={8}
+        />
 
       </main>
 

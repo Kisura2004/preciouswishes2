@@ -25,6 +25,7 @@ import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { CardTemplatePreview } from '../components/CardTemplatePreview';
 import { TemplatePreviewModal } from '../components/TemplatePreviewModal';
 import { useSiteConfig } from '../context/SiteConfigContext';
+import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
 
 export default function TemplateCategory() {
   const { category } = useParams();
@@ -36,9 +37,9 @@ export default function TemplateCategory() {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
   const [previewTemplate, setPreviewTemplate] = useState<(typeof QUICK_BUILD_TEMPLATES)[0] | null>(null);
 
-  // Extract from path if loaded on direct SEO route (e.g. /birthday-cards)
+  // Extract from path if loaded on direct SEO route (e.g. /birthday-cards or /birthday-wishes)
   const pathname = typeof window !== 'undefined' 
-    ? window.location.pathname.replace(/^\//, '').replace(/-cards$/, '').toLowerCase() 
+    ? window.location.pathname.replace(/^\//, '').replace(/-(cards|wishes)$/, '').toLowerCase() 
     : '';
   const resolvedCategory = (category || pathname).toLowerCase();
   
@@ -478,6 +479,14 @@ export default function TemplateCategory() {
           })}
         </div>
       </section>
+
+      {/* RELATED CATEGORIES & POPULAR WISHES DIRECTORY (INTERNAL LINKING) */}
+      <PopularWishesDirectory
+        currentCategory={occId}
+        title={`Explore Related Categories & Occasion Cards`}
+        subtitle={`Looking for another celebration? Browse our curated collection of free digital cards with 3D unboxing envelopes and procedural audio.`}
+        limit={8}
+      />
 
       {/* BOTTOM CALL TO ACTION */}
       <section className="text-center py-8 border-t border-stone-200/70 space-y-4">

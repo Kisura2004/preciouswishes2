@@ -4,6 +4,7 @@ import { Calendar, Clock, ArrowLeft, ArrowRight, User, HelpCircle, ChevronDown, 
 import { BLOG_POSTS } from '../data/blogPosts';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { useSiteConfig } from '../context/SiteConfigContext';
+import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
 
 export default function BlogPost() {
   const { slug } = useParams();
@@ -245,6 +246,13 @@ export default function BlogPost() {
           </div>
         </section>
       )}
+
+      {/* POPULAR CARD OCCASIONS & WISHES DIRECTORY */}
+      <PopularWishesDirectory
+        title="Ready to Send an Interactive E-Card?"
+        subtitle="Turn these etiquette guidelines into a memorable digital card with 3D folding physics and music."
+        limit={8}
+      />
 
     </div>
   );
