@@ -539,11 +539,11 @@ export function Spooky3DBackground({
     // 6. MAIN ANIMATION RENDER LOOP
     // ==========================================
     let animationFrameId: number;
-    const clock = new THREE.Clock();
+    const startTime = performance.now();
 
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
-      const elapsed = clock.getElapsedTime();
+      const elapsed = (performance.now() - startTime) * 0.001;
 
       // Smooth Camera Parallax
       camera.position.x += (targetCameraX - camera.position.x) * 0.05;

@@ -279,6 +279,9 @@ export default function Home() {
                 <Search size={16} />
               </div>
               <input
+                id="template-search"
+                name="templateSearch"
+                aria-label="Search templates"
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -588,7 +591,7 @@ export default function Home() {
               <div className="h-10 w-10 rounded-xl bg-white border border-stone-200/60 flex items-center justify-center">
                 <Shield size={16} className="text-stone-700" />
               </div>
-              <h4 className="text-xs font-bold text-stone-950">Zero Personal Data Storage</h4>
+              <h3 className="text-xs font-bold text-stone-950">Zero Personal Data Storage</h3>
               <p className="text-[11px] text-stone-500 leading-relaxed font-light">
                 We never store your private card messages, recipient names, or contact lists in any database. Sentiments remain strictly between you and your recipient via client-side link encoding.
               </p>
@@ -598,7 +601,7 @@ export default function Home() {
               <div className="h-10 w-10 rounded-xl bg-white border border-stone-200/60 flex items-center justify-center">
                 <Award size={16} className="text-amber-600" />
               </div>
-              <h4 className="text-xs font-bold text-stone-950">Respectful Advertising</h4>
+              <h3 className="text-xs font-bold text-stone-950">Respectful Advertising</h3>
               <p className="text-[11px] text-stone-500 leading-relaxed font-light">
                 Flashing banners and autoplay video ruin emotional moments. PreciousWishes follows Better Ads Standards with non-intrusive placements that support free card creation.
               </p>
@@ -608,7 +611,7 @@ export default function Home() {
               <div className="h-10 w-10 rounded-xl bg-white border border-stone-200/60 flex items-center justify-center">
                 <Music size={16} className="text-amber-600" />
               </div>
-              <h4 className="text-xs font-bold text-stone-950">Procedural Soundscapes</h4>
+              <h3 className="text-xs font-bold text-stone-950">Procedural Soundscapes</h3>
               <p className="text-[11px] text-stone-500 leading-relaxed font-light">
                 Our audio synthesis engine dynamically outputs warm chimes and piano chords to settle the mind and ensure your card is read with deep, unhurried attention.
               </p>
@@ -728,6 +731,9 @@ export default function Home() {
           <div className="relative max-w-md mx-auto">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400" size={14} />
             <input
+              id="faq-search"
+              name="faqSearch"
+              aria-label="Search questions"
               type="text"
               value={faqSearch}
               onChange={(e) => setFaqSearch(e.target.value)}
@@ -757,7 +763,7 @@ export default function Home() {
                   >
                     <div className="space-y-0.5">
                       <span className="text-[9px] font-mono font-bold text-stone-400 uppercase tracking-widest">{faq.cat}</span>
-                      <h4 className="text-xs font-bold text-stone-900">{faq.q}</h4>
+                      <h3 className="text-xs font-bold text-stone-900">{faq.q}</h3>
                     </div>
                     <div className="text-stone-400 shrink-0">
                       {isOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}

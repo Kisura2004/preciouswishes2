@@ -176,9 +176,9 @@ export const CardTemplatePreview: React.FC<CardTemplatePreviewProps> = ({
             })
           ) : (
             <div className="flex flex-col items-center justify-center text-center p-4">
-              <h4 className="text-base font-serif font-bold text-stone-900 px-4 py-2 rounded-2xl bg-white/90 backdrop-blur-xs border border-stone-200/80 shadow-md">
+              <h3 className="text-base font-serif font-bold text-stone-900 px-4 py-2 rounded-2xl bg-white/90 backdrop-blur-xs border border-stone-200/80 shadow-md">
                 {title}
-              </h4>
+              </h3>
             </div>
           )}
         </div>

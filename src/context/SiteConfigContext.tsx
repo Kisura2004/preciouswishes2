@@ -161,17 +161,18 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     try {
       const apiRes = await fetch('/api/site-config', {
         cache: 'no-store',
-        headers: { 'Pragma': 'no-cache', 'Cache-Control': 'no-cache' }
+        headers: { 'Pragma': 'no-cache', 'Cache-Control': 'no-cache', 'Accept': 'application/json' }
       });
-      if (apiRes.ok) {
+      const contentType = apiRes.headers.get('content-type') || '';
+      if (apiRes.ok && contentType.includes('application/json')) {
         const data = await apiRes.json();
         if (data.branding) apiBranding = data.branding;
         if (data.features) apiFeatures = data.features;
         if (Array.isArray(data.templates)) apiTemplates = data.templates;
         if (Array.isArray(data.elements)) apiElements = data.elements;
       }
-    } catch (err) {
-      console.warn('API JSON fetch error:', err);
+    } catch {
+      // Fallback silently to Firestore or defaults without console errors
     }
 
     // 2. Only import Firebase dynamically if in admin route or if API returned no data

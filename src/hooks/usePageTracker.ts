@@ -12,6 +12,8 @@ export function usePageTracker() {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    // Skip tracking on localhost / local test environments to prevent 404s and data pollution
+    if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') return;
 
     // Detect device category
     const width = window.innerWidth;
@@ -57,6 +59,7 @@ export function trackCustomEvent(
   details?: { path?: string; cardId?: string; channel?: string }
 ) {
   if (typeof window === 'undefined') return;
+  if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') return;
 
   const width = window.innerWidth;
   let device: 'mobile' | 'desktop' | 'tablet' = 'desktop';

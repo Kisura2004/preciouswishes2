@@ -284,12 +284,15 @@ export default function StarryBackground3D({
 
     // 10. Main Render Loop with Dynamic Star Twinkling Shimmer
     let animId: number;
-    let clock = new THREE.Clock();
+    let lastTime = performance.now();
+    let elapsedTime = 0;
     let cometTimer = 0;
 
     const animate = () => {
-      const delta = clock.getDelta();
-      const elapsedTime = clock.getElapsedTime();
+      const now = performance.now();
+      const delta = Math.min((now - lastTime) / 1000, 0.1);
+      lastTime = now;
+      elapsedTime += delta;
 
       // Damped smooth camera parallax
       currentMouseX += (targetMouseX - currentMouseX) * 0.035;
@@ -366,7 +369,7 @@ export default function StarryBackground3D({
         if (entry.isIntersecting) {
           if (!isRenderLoopActive) {
             isRenderLoopActive = true;
-            clock.start();
+            lastTime = performance.now();
             animId = requestAnimationFrame(animate);
           }
         } else {
