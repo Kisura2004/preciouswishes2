@@ -46,10 +46,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Instrument+Serif:ital@0;1&family=Josefin+Sans:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Instrument+Serif:ital@0;1&family=Josefin+Sans:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Instrument+Serif:ital@0;1&family=Josefin+Sans:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
     </noscript>
+
+    <!-- Preload Critical Above-The-Fold Hero Logo for Instant First Paint (<2.5s Mobile LCP) -->
+    <link rel="preload" as="image" href="/logo.webp" type="image/webp" fetchpriority="high" />
 
     <!-- Favicon & Mobile Site Icons for Google Search, Bing, DuckDuckGo & iOS -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -63,37 +66,8 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- Google AdSense Account Verification & Deferral for 95+ Core Web Vitals -->
+    <!-- Google AdSense Account Verification -->
     <meta name="google-adsense-account" content="ca-pub-3327472051439291" />
-    <script>
-      (function() {
-        let adsLoaded = false;
-        function loadAdSense() {
-          if (adsLoaded) return;
-          adsLoaded = true;
-          ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function(evt) {
-            window.removeEventListener(evt, loadAdSense);
-          });
-          const s = document.createElement('script');
-          s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3327472051439291';
-          s.async = true;
-          s.crossOrigin = 'anonymous';
-          document.head.appendChild(s);
-        }
-        if ('requestIdleCallback' in window) {
-          window.requestIdleCallback(function() {
-            setTimeout(loadAdSense, 3500);
-          }, { timeout: 4000 });
-        } else {
-          window.addEventListener('load', function() {
-            setTimeout(loadAdSense, 3500);
-          });
-        }
-        ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function(evt) {
-          window.addEventListener(evt, loadAdSense, { once: true, passive: true });
-        });
-      })();
-    </script>
 
     <!-- Structured Data JSON-LD for Google Search & Rich Snippets -->
     <script id="json-ld-structured-data" type="application/ld+json">
@@ -189,5 +163,44 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+
+    <!-- Google AdSense & FundingChoices Consent Deferral for Mobile LCP Optimization (<2.5s) -->
+    <script>
+      (function() {
+        var adsLoaded = false;
+        function loadAdSense() {
+          if (adsLoaded) return;
+          adsLoaded = true;
+          ['scroll', 'pointerdown', 'touchstart'].forEach(function(evt) {
+            window.removeEventListener(evt, loadAdSense);
+          });
+          var s = document.createElement('script');
+          s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3327472051439291';
+          s.async = true;
+          s.crossOrigin = 'anonymous';
+          document.head.appendChild(s);
+        }
+
+        function scheduleAdSense() {
+          if ('requestIdleCallback' in window) {
+            window.requestIdleCallback(function() {
+              setTimeout(loadAdSense, 1500);
+            }, { timeout: 3500 });
+          } else {
+            setTimeout(loadAdSense, 2000);
+          }
+        }
+
+        if (document.readyState === 'complete') {
+          scheduleAdSense();
+        } else {
+          window.addEventListener('load', scheduleAdSense, { once: true });
+        }
+
+        ['scroll', 'pointerdown', 'touchstart'].forEach(function(evt) {
+          window.addEventListener(evt, loadAdSense, { once: true, passive: true });
+        });
+      })();
+    </script>
   </body>
 </html>

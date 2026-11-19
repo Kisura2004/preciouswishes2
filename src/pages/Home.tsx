@@ -176,7 +176,7 @@ export default function Home() {
     <div className="space-y-16 py-12 font-sans select-none overflow-x-hidden bg-paper-texture">
       
       {/* HERO SECTION WITH 3D STARRY NIGHT BACKGROUND */}
-      <section className="relative w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 text-center animate-fadeIn my-4">
+      <section className="relative w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 text-center my-4">
         
         <div className="relative rounded-3xl overflow-hidden border border-amber-500/20 shadow-2xl py-20 sm:py-28 lg:py-36 px-6 sm:px-12 flex flex-col justify-center items-center min-h-[580px] sm:min-h-[660px] lg:min-h-[740px] bg-stone-950">
           {/* Cosmic Background Layer: Three.js on desktop, pure CSS on mobile to eliminate CPU freeze */}
