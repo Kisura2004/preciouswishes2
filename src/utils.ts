@@ -442,9 +442,19 @@ export function buildTextStyle(el: CardElement): React.CSSProperties {
 
   // Text Shadow & Glow
   const shadowParts: string[] = [];
+  
+  // High-contrast edge definition to ensure text is sharp & visible on any background without darkening artwork
+  shadowParts.push('0 1px 2px rgba(0, 0, 0, 0.95)');
+  shadowParts.push('0 2px 5px rgba(0, 0, 0, 0.9)');
+  shadowParts.push('0 0 1px rgba(0, 0, 0, 1)');
+
   if (el.textShadowColor && (el.textShadowBlur || el.textShadowOffsetX || el.textShadowOffsetY)) {
-    shadowParts.push(`${el.textShadowOffsetX || 2}px ${el.textShadowOffsetY || 2}px ${el.textShadowBlur || 4}px ${el.textShadowColor}`);
+    shadowParts.push(`${el.textShadowOffsetX || 2}px ${el.textShadowOffsetY || 2}px ${el.textShadowBlur || 8}px ${el.textShadowColor}`);
+    shadowParts.push(`0 0 ${Math.max(12, (el.textShadowBlur || 8) * 1.5)}px ${el.textShadowColor}`);
+  } else {
+    shadowParts.push('0 4px 14px rgba(0, 0, 0, 0.85)');
   }
+
   if (el.textGlowColor && el.textGlowRadius) {
     shadowParts.push(`0 0 ${el.textGlowRadius}px ${el.textGlowColor}`);
     shadowParts.push(`0 0 ${Math.round(el.textGlowRadius * 1.5)}px ${el.textGlowColor}`);
@@ -459,12 +469,13 @@ export function buildTextStyle(el: CardElement): React.CSSProperties {
 
   return {
     fontSize: `${el.fontSize || 16}px`,
-    color: isGradient ? 'transparent' : (el.color || '#373234'),
+    color: isGradient ? 'transparent' : (el.color || '#ffffff'),
     textAlign: el.align || 'center',
     background: isGradient ? el.textGradient : undefined,
     WebkitBackgroundClip: isGradient ? 'text' : undefined,
     WebkitTextFillColor: isGradient ? 'transparent' : undefined,
     textShadow: textShadowCss,
     WebkitTextStroke: webkitTextStroke,
+    filter: 'drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85))',
   };
 }

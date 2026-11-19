@@ -77,16 +77,6 @@ export const CardTemplatePreview: React.FC<CardTemplatePreviewProps> = ({
             placeholderColor={activeBgColor || '#f5f0e8'}
             className="w-full h-full object-cover"
           />
-          {/* Contrast-enhancing color-matching overlay: blends the template's background color with the artwork to ensure text readability */}
-          {!onlyBackground && (
-            <div 
-              className="absolute inset-0 bg-black/45 pointer-events-none" 
-              style={{ 
-                backgroundColor: activeBgColor ? `${activeBgColor}aa` : 'rgba(0,0,0,0.5)',
-                mixBlendMode: 'multiply'
-              }}
-            />
-          )}
         </div>
       ) : (
         <div
@@ -97,12 +87,8 @@ export const CardTemplatePreview: React.FC<CardTemplatePreviewProps> = ({
         />
       )}
 
-      {/* 2. Paper Lighting & Contrast Vignette to guarantee text legibility */}
-      {!onlyBackground ? (
-        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/25 to-black/70 pointer-events-none z-1" />
-      ) : (
-        <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent pointer-events-none z-1" />
-      )}
+      {/* 2. Delicate Stationery Paper Lighting (zero artificial darkening, preserving 100% natural artwork brightness) */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-white/10 pointer-events-none opacity-20 z-1" />
 
       {/* 3. Decorative Border (if configured in template design) */}
       {design?.borderStyle && design.borderStyle !== 'none' && (
@@ -142,11 +128,15 @@ export const CardTemplatePreview: React.FC<CardTemplatePreviewProps> = ({
                         fontSize: `${scaledFontSize}px`,
                         color: el.color || '#ffffff',
                         textAlign: el.align || 'center',
-                        textShadow: el.textGlowColor
-                          ? `0 0 ${Math.max(6, Math.round((el.textGlowRadius || 10) * 0.8))}px ${el.textGlowColor}, 0 2px 6px rgba(0,0,0,0.9)`
-                          : el.textShadowColor
-                          ? `0 2px 6px ${el.textShadowColor}, 0 1px 3px rgba(0,0,0,0.9)`
-                          : '0 2px 8px rgba(0,0,0,0.95), 0 1px 3px rgba(0,0,0,0.95), 0 0 12px rgba(0,0,0,0.7)',
+                        textShadow: [
+                          '0 1px 2px rgba(0, 0, 0, 0.95)',
+                          '0 2px 5px rgba(0, 0, 0, 0.9)',
+                          '0 0 1px rgba(0, 0, 0, 1)',
+                          el.textGlowColor ? `0 0 ${Math.max(6, Math.round((el.textGlowRadius || 10) * 0.8))}px ${el.textGlowColor}` : null,
+                          el.textShadowColor ? `0 2px 8px ${el.textShadowColor}, 0 0 16px ${el.textShadowColor}` : null,
+                          '0 4px 14px rgba(0, 0, 0, 0.85)',
+                        ].filter(Boolean).join(', '),
+                        filter: 'drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85))',
                         lineHeight: '1.35',
                       }}
                       className={`${fontClass} ${el.bold ? 'font-bold' : ''} ${el.italic ? 'italic' : ''} whitespace-pre-wrap select-none`}
