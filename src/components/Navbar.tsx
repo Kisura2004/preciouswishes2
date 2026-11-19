@@ -12,6 +12,7 @@ export default function Navbar() {
 
   const navItems = [
     { label: 'Home', path: '/' },
+    { label: 'Christmas Wish', path: '/christmas', isFestive: true },
     { label: 'Quick Wish', path: '/quick', isQuick: true },
     { label: 'Create Card', path: '/create' },
     { label: 'Templates', path: '/templates' },
@@ -47,6 +48,29 @@ export default function Navbar() {
         {/* DESKTOP NAV */}
         <nav className="hidden md:flex items-center gap-1.5 bg-stone-200/50 p-1 rounded-full border border-stone-200/60">
           {navItems.map((item) => {
+            if (item.isFestive) {
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={`group relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold tracking-wide transition-all duration-300 cursor-pointer overflow-hidden border shadow-xs hover:shadow-md active:scale-95 ${
+                    isActive(item.path)
+                      ? 'bg-gradient-to-r from-red-900 via-stone-900 to-emerald-900 text-amber-200 border-amber-400/80 ring-2 ring-red-400/40 scale-105'
+                      : 'bg-gradient-to-r from-red-950 via-stone-950 to-emerald-950 text-red-100 hover:text-white border-red-500/50 hover:border-red-400 hover:shadow-red-900/30'
+                  }`}
+                >
+                  <span className="relative z-10 flex items-center gap-1.5">
+                    <span className="text-xs">🎄</span>
+                    <span className="tracking-wide uppercase text-[10.5px] font-extrabold text-red-100 group-hover:text-amber-200 transition-colors">
+                      {item.label}
+                    </span>
+                    <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+                  </span>
+                  <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none" />
+                </Link>
+              );
+            }
+
             if (item.isQuick) {
               return (
                 <Link
@@ -105,6 +129,23 @@ export default function Navbar() {
       {isOpen && (
         <div className="md:hidden border-t border-stone-200 bg-stone-50 px-4 py-4 space-y-2 animate-fadeIn shadow-lg">
           {navItems.map((item) => {
+            if (item.isFestive) {
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  onClick={() => setIsOpen(false)}
+                  className="flex items-center justify-between rounded-xl px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-amber-100 bg-gradient-to-r from-red-950 via-stone-950 to-emerald-950 border border-red-500/60 shadow-md hover:bg-stone-900"
+                >
+                  <div className="flex items-center gap-2">
+                    <span className="text-base">🎄</span>
+                    <span>Christmas Card Maker</span>
+                  </div>
+                  <span className="px-2 py-0.5 rounded-full text-[9px] bg-red-600/80 text-white font-mono border border-red-300/40">SPECIAL EVENT</span>
+                </Link>
+              );
+            }
+
             if (item.isQuick) {
               return (
                 <Link

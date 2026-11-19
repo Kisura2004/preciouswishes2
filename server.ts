@@ -1170,7 +1170,7 @@ async function run() {
   const isProduction =
     process.env.NODE_ENV === "production" ||
     Boolean(process.env.VERCEL) ||
-    __filename.includes("dist") ||
+    (typeof __filename !== "undefined" ? __filename.includes("dist") : import.meta.url.includes("dist")) ||
     (fs.existsSync(path.join(process.cwd(), "dist", "index.html")) && process.env.NODE_ENV !== "development");
 
   if (isProduction && !process.env.NODE_ENV) {

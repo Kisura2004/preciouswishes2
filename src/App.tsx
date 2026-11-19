@@ -31,6 +31,7 @@ const EditorialPolicy = lazy(() => import('./pages/EditorialPolicy'));
 const CurationLog = lazy(() => import('./pages/CurationLog'));
 const KeywordLanding = lazy(() => import('./pages/KeywordLanding'));
 const DeepawaliCard = lazy(() => import('./pages/DeepawaliCard'));
+const ChristmasCard = lazy(() => import('./pages/ChristmasCard'));
 const UniversalWishLoader = lazy(() => import('./pages/UniversalWishLoader'));
 const QuickWish = lazy(() => import('./pages/QuickWish'));
 const DynamicSitemap = lazy(() => import('./pages/DynamicSitemap'));
@@ -352,8 +353,12 @@ export default function App() {
               <Route path="/wish" element={<WishCard />} />
               <Route path="/w/:wishId" element={<UniversalWishLoader />} />
               <Route path="/w" element={<UniversalWishLoader />} />
-              <Route path="/christmas-card" element={<WishCard defaultTheme="christmas" />} />
-              <Route path="/christmas/:wishId" element={<UniversalWishLoader />} />
+              {/* CHRISTMAS SPECIAL EVENT CARD MAKER */}
+              <Route path="/christmas" element={<ChristmasCard />} />
+              <Route path="/christmas-card" element={<ChristmasCard />} />
+              <Route path="/christmas-wish" element={<ChristmasCard />} />
+              <Route path="/xmas" element={<ChristmasCard />} />
+              <Route path="/christmas/:wishId" element={<ChristmasCard />} />
               <Route path="/halloween-card" element={<WishCard defaultTheme="halloween" />} />
               <Route path="/halloween-cards" element={<WishCard defaultTheme="halloween" />} />
               <Route path="/halloween" element={<WishCard defaultTheme="halloween" />} />
