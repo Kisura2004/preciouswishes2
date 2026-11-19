@@ -526,7 +526,7 @@ export default function Home() {
       </section>
 
       {/* ADSENSE UNIT: SUB-HERO EDITORIAL DIVIDER */}
-      <AdSenseBanner slot="3327472051439291" format="auto" />
+      <AdSenseBanner format="auto" />
 
       {/* HISTORICAL & CREATIVE GUIDES SECTION (HIGH VALUE EDITORIAL FOR ADSENSE) */}
       <section className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 space-y-8">
@@ -569,7 +569,7 @@ export default function Home() {
       </section>
 
       {/* ADSENSE UNIT: EDITORIAL CONTENT DIVIDER */}
-      <AdSenseBanner slot="3327472051439291" format="horizontal" />
+      <AdSenseBanner format="horizontal" />
 
       {/* ABOUT US & EDITORIAL TRANSPARENCY SECTION (ADSENSE COMPLIANT) */}
       <section id="about" className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 pt-4 space-y-8 scroll-mt-24">
@@ -762,7 +762,7 @@ export default function Home() {
                     className="w-full px-5 py-3.5 flex items-center justify-between text-left font-sans gap-4 cursor-pointer"
                   >
                     <div className="space-y-0.5">
-                      <span className="text-[9px] font-mono font-bold text-stone-400 uppercase tracking-widest">{faq.cat}</span>
+                      <span className="text-[9px] font-mono font-bold text-stone-500 uppercase tracking-widest">{faq.cat}</span>
                       <h3 className="text-xs font-bold text-stone-900">{faq.q}</h3>
                     </div>
                     <div className="text-stone-400 shrink-0">

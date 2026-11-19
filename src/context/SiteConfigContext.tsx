@@ -175,9 +175,9 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       // Fallback silently to Firestore or defaults without console errors
     }
 
-    // 2. Only import Firebase dynamically if in admin route or if API returned no data
+    // 2. Only import Firebase dynamically if in admin route
     const isAdmin = typeof window !== 'undefined' && window.location.pathname.startsWith('/admin');
-    if (isAdmin || (!apiFeatures && !apiTemplates.length)) {
+    if (isAdmin) {
       try {
         const { db, doc, getDoc, collection, getDocs } = await import('../lib/firebase');
         const [fsRes, tplRes, elRes] = await Promise.allSettled([
