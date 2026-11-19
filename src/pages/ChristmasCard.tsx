@@ -42,6 +42,7 @@ export interface ChristmasThemeOption {
   accentText: string;
   tagline: string;
   defaultMessage: string;
+  imageSrc: string;
   renderIllustration: () => React.ReactNode;
 }
 
@@ -56,13 +57,20 @@ export const CHRISTMAS_THEMES: ChristmasThemeOption[] = [
     accentText: '#fecaca',
     tagline: 'Delivering Warmth & Belly Laughs',
     defaultMessage: 'May your Christmas be wrapped in warmth, filled with belly laughs, and blessed with joyful holiday surprises from Santa! Wishing you and your loved ones the merriest holiday season!',
+    imageSrc: '/assets/christmas/santa_claus.png',
     renderIllustration: () => (
       <div className="relative flex flex-col items-center justify-center py-2">
-        <JollySantaClausSvg size={108} className="transform hover:scale-105 transition-transform duration-300" />
+        <img
+          src="/assets/christmas/santa_claus.png"
+          alt="Jolly Santa Claus"
+          width={120}
+          height={120}
+          className="w-28 h-28 object-contain drop-shadow-[0_8px_20px_rgba(220,38,38,0.4)] transform hover:scale-105 transition-transform duration-300 select-none"
+        />
         <div className="flex items-center justify-center gap-2 mt-1">
-          <ChristmasHollySvg size={24} />
+          <ChristmasHollySvg size={20} />
           <span className="text-[11px] font-mono tracking-widest text-red-200 uppercase font-semibold">North Pole Magic</span>
-          <ChristmasHollySvg size={24} />
+          <ChristmasHollySvg size={20} />
         </div>
       </div>
     )
@@ -77,13 +85,20 @@ export const CHRISTMAS_THEMES: ChristmasThemeOption[] = [
     accentText: '#a7f3d0',
     tagline: 'A Bright Beacon of Wonder',
     defaultMessage: 'Like Rudolph’s bright beacon through a snowy winter night, may hope, wonder, and endless joy illuminate your path this Christmas. Sending you the warmest holiday hugs!',
+    imageSrc: '/assets/christmas/reindeer_rudolph.png',
     renderIllustration: () => (
       <div className="relative flex flex-col items-center justify-center py-2">
-        <MajesticReindeerSvg size={108} hasGlow={true} className="transform hover:scale-105 transition-transform duration-300" />
+        <img
+          src="/assets/christmas/reindeer_rudolph.png"
+          alt="Rudolph the Reindeer"
+          width={120}
+          height={120}
+          className="w-28 h-28 object-contain drop-shadow-[0_8px_20px_rgba(239,68,68,0.45)] transform hover:scale-105 transition-transform duration-300 select-none"
+        />
         <div className="flex items-center justify-center gap-2 mt-1">
-          <GoldenBellClusterSvg size={26} />
+          <GoldenBellClusterSvg size={22} />
           <span className="text-[11px] font-mono tracking-widest text-emerald-200 uppercase font-semibold">Guided by Wonder</span>
-          <GoldenBellClusterSvg size={26} />
+          <GoldenBellClusterSvg size={22} />
         </div>
       </div>
     )
@@ -98,9 +113,16 @@ export const CHRISTMAS_THEMES: ChristmasThemeOption[] = [
     accentText: '#fef08a',
     tagline: 'Serene Peace & Eternal Hope',
     defaultMessage: 'May the evergreen spirit of Christmas bring serene peace to your heart, quiet joy to your soul, and radiant holiday light to every corner of your home. Merry Christmas!',
+    imageSrc: '/assets/christmas/christmas_tree.png',
     renderIllustration: () => (
       <div className="relative flex flex-col items-center justify-center py-1">
-        <HighQualityChristmasTreeSvg size={118} twinkle={true} />
+        <img
+          src="/assets/christmas/christmas_tree.png"
+          alt="Evergreen Christmas Tree"
+          width={128}
+          height={160}
+          className="w-28 h-36 object-contain drop-shadow-[0_8px_24px_rgba(251,191,36,0.45)] transform hover:scale-105 transition-transform duration-300 select-none"
+        />
       </div>
     )
   },
@@ -114,13 +136,20 @@ export const CHRISTMAS_THEMES: ChristmasThemeOption[] = [
     accentText: '#fed7aa',
     tagline: 'Warm Fires & Cherished Moments',
     defaultMessage: 'Hear the holiday bells ring in health, sweet comfort, and togetherness! Here is to crackling fireplaces, warm drinks, and treasured moments with those who mean the most.',
+    imageSrc: '/assets/christmas/golden_bells.png',
     renderIllustration: () => (
-      <div className="relative flex flex-col items-center justify-center py-3 space-y-2">
-        <GoldenBellClusterSvg size={68} className="transform hover:scale-105 transition-transform duration-300" />
+      <div className="relative flex flex-col items-center justify-center py-2 space-y-1">
+        <img
+          src="/assets/christmas/golden_bells.png"
+          alt="Golden Jingle Bells"
+          width={100}
+          height={100}
+          className="w-24 h-24 object-contain drop-shadow-[0_8px_20px_rgba(245,158,11,0.5)] transform hover:scale-105 transition-transform duration-300 select-none"
+        />
         <div className="flex items-center justify-center gap-2">
-          <ChristmasHollySvg size={24} />
+          <ChristmasHollySvg size={20} />
           <span className="text-[11px] font-mono tracking-widest text-amber-200 uppercase font-semibold">Cozy Holiday Hearth</span>
-          <ChristmasHollySvg size={24} />
+          <ChristmasHollySvg size={20} />
         </div>
       </div>
     )
@@ -192,7 +221,7 @@ export default function ChristmasCard() {
   // SEO Metadata
   useDocumentMetadata({
     title: isReceiverMode 
-      ? `🎄 Merry Christmas ${activeRecipient}! A Special Holiday Card from ${activeSender}` 
+      ? `Merry Christmas ${activeRecipient}! A Special Holiday Card from ${activeSender}` 
       : `Christmas Card Maker Online: Quick Heartfelt 3D Holiday Wishes (${festivalYear}) | PreciousWishes`,
     description: `Send lovely Christmas wishes with Santa, reindeer, evergreen pines, and jingle bells. Features gentle snowfall, 3D envelope unboxing, and instant private shareable links. 100% free with zero sign-up.`,
     keywords: 'christmas card maker, free christmas wishes, merry christmas ecard, send christmas card online, santa claus wish, reindeer greeting card, holiday 3d envelope with music, free xmas card generator'
@@ -339,8 +368,8 @@ export default function ChristmasCard() {
 
                 {/* Golden Wax Seal Button */}
                 <div className="relative z-10 group-hover:scale-110 transition-transform duration-300 flex flex-col items-center gap-2">
-                  <div className="h-16 w-16 rounded-full bg-gradient-to-br from-amber-300 via-amber-500 to-amber-700 shadow-[0_0_24px_rgba(251,191,36,0.8)] border-2 border-yellow-200 flex items-center justify-center text-stone-950">
-                    <GoldenBellClusterSvg size={32} />
+                  <div className="h-16 w-16 rounded-full bg-gradient-to-br from-amber-300 via-amber-500 to-amber-700 shadow-[0_0_24px_rgba(251,191,36,0.8)] border-2 border-yellow-200 flex items-center justify-center text-stone-950 p-2.5 overflow-hidden">
+                    <img src="/assets/christmas/golden_bells.png" alt="Wax Seal Bells" width={44} height={44} className="w-11 h-11 object-contain drop-shadow-sm select-none" />
                   </div>
                   <span className="text-[11px] font-mono uppercase tracking-widest text-amber-300 font-bold animate-pulse">
                     Tap to Open Card
@@ -388,7 +417,7 @@ export default function ChristmasCard() {
 
                 {/* Holiday Footer Seal */}
                 <div className="relative z-10 pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-stone-400 font-mono">
-                  <span>🎄 PreciousWishes</span>
+                  <span>PreciousWishes</span>
                   <span className="text-amber-400 font-semibold">{activeTheme.tagline}</span>
                 </div>
               </div>
@@ -473,7 +502,7 @@ export default function ChristmasCard() {
                       type="text"
                       value={senderName}
                       onChange={(e) => setSenderName(e.target.value)}
-                      placeholder="e.g. Kisura, The Wijeweeraw Family..."
+                      placeholder="e.g. Aunt Sarah, The Miller Family..."
                       className="w-full px-4 py-2.5 rounded-xl bg-stone-950 border border-stone-700 text-white text-xs placeholder-stone-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition"
                     />
                   </div>
@@ -487,7 +516,7 @@ export default function ChristmasCard() {
                   <span>Select a Handcrafted Holiday Atmosphere</span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {CHRISTMAS_THEMES.map((theme) => {
                     const isSelected = selectedThemeId === theme.id;
                     return (
@@ -498,17 +527,28 @@ export default function ChristmasCard() {
                           setSelectedThemeId(theme.id);
                           setCustomMessage(theme.defaultMessage);
                         }}
-                        className={`p-3 rounded-2xl border text-left transition-all duration-300 cursor-pointer flex flex-col justify-between gap-2 ${
+                        className={`p-3 rounded-2xl border text-left transition-all duration-300 cursor-pointer flex items-center gap-3 ${
                           isSelected
-                            ? 'bg-red-950/40 border-amber-400 shadow-md ring-1 ring-amber-400/40'
+                            ? 'bg-red-950/50 border-amber-400 shadow-md ring-1 ring-amber-400/40'
                             : 'bg-stone-950/60 border-stone-800 hover:border-stone-700'
                         }`}
                       >
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-white">{theme.name}</span>
-                          {isSelected && <CheckCircle2 size={15} className="text-amber-400 shrink-0" />}
+                        <div className="w-12 h-12 rounded-xl bg-black/40 border border-white/10 flex items-center justify-center shrink-0 p-1">
+                          <img
+                            src={theme.imageSrc}
+                            alt={theme.name}
+                            width={40}
+                            height={40}
+                            className="w-10 h-10 object-contain drop-shadow-sm select-none"
+                          />
                         </div>
-                        <span className="text-[10px] text-stone-400 font-light">{theme.subtitle}</span>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs font-bold text-white truncate">{theme.name}</span>
+                            {isSelected && <CheckCircle2 size={14} className="text-amber-400 shrink-0 ml-1" />}
+                          </div>
+                          <span className="text-[10px] text-stone-400 font-light block truncate">{theme.subtitle}</span>
+                        </div>
                       </button>
                     );
                   })}
@@ -597,7 +637,7 @@ export default function ChristmasCard() {
                     {/* Quick WhatsApp Share */}
                     <div className="flex items-center gap-2 pt-1">
                       <a
-                        href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`🎄 Merry Christmas ${activeRecipient}! I made a special interactive holiday card for you with falling snow and 3D envelope: ${generatedLink}`)}`}
+                        href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`Merry Christmas ${activeRecipient}! I made a special interactive holiday card for you with falling snow and 3D envelope: ${generatedLink}`)}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex-1 py-2 rounded-xl bg-emerald-600/90 hover:bg-emerald-600 text-white text-xs font-bold text-center transition flex items-center justify-center gap-1.5 shadow-sm"
@@ -661,7 +701,7 @@ export default function ChristmasCard() {
               </div>
 
               <div className="text-[11px] text-stone-400 font-light text-center">
-                ✨ Free forever • 3D envelope physics • Procedural chimes • Zero ads for recipient
+                Free forever • 3D envelope physics • Procedural chimes • Zero ads for recipient
               </div>
             </div>
           </div>

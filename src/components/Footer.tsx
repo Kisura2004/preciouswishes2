@@ -154,6 +154,7 @@ export default function Footer() {
           <div className="flex flex-wrap items-center gap-4 text-[11px]">
             <Link to="/about" className="hover:text-stone-900 underline font-medium">About Us</Link>
             <Link to="/contact" className="hover:text-stone-900 underline font-medium">Contact Support</Link>
+            <a href="tel:+94783790678" className="hover:text-stone-900 underline font-medium font-mono">Ads: +94 783790678</a>
             <Link to="/privacy-policy" className="hover:text-stone-900 underline font-medium">Privacy Policy</Link>
             <Link to="/terms-of-service" className="hover:text-stone-900 underline">Terms of Service</Link>
             <Link to="/editorial-policy" className="hover:text-stone-900 underline">Editorial Policy</Link>

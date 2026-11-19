@@ -60,7 +60,6 @@ export default function Navbar() {
                   }`}
                 >
                   <span className="relative z-10 flex items-center gap-1.5">
-                    <span className="text-xs">🎄</span>
                     <span className="tracking-wide uppercase text-[10.5px] font-extrabold text-red-100 group-hover:text-amber-200 transition-colors">
                       {item.label}
                     </span>
@@ -137,10 +136,7 @@ export default function Navbar() {
                   onClick={() => setIsOpen(false)}
                   className="flex items-center justify-between rounded-xl px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-amber-100 bg-gradient-to-r from-red-950 via-stone-950 to-emerald-950 border border-red-500/60 shadow-md hover:bg-stone-900"
                 >
-                  <div className="flex items-center gap-2">
-                    <span className="text-base">🎄</span>
-                    <span>Christmas Card Maker</span>
-                  </div>
+                  <span className="tracking-wider">Christmas Card Maker</span>
                   <span className="px-2 py-0.5 rounded-full text-[9px] bg-red-600/80 text-white font-mono border border-red-300/40">SPECIAL EVENT</span>
                 </Link>
               );

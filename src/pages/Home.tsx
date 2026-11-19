@@ -205,20 +205,6 @@ export default function Home() {
               </div>
             </div>
 
-            {/* FESTIVE EVENT PILL */}
-            <div className="flex items-center justify-center -my-2">
-              <Link
-                to="/christmas"
-                className="group inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-red-950/90 via-stone-900/90 to-emerald-950/90 border border-red-500/50 hover:border-red-400 text-red-100 hover:text-white text-xs font-semibold tracking-wide transition-all duration-300 shadow-md hover:shadow-red-900/40 hover:scale-105 active:scale-95"
-              >
-                <span className="text-sm">🎄</span>
-                <span className="text-[11.5px]">Holiday Special: <span className="text-amber-300 font-bold">Christmas Card Maker</span></span>
-                <span className="text-[9.5px] uppercase font-extrabold tracking-wider px-2 py-0.5 rounded-full bg-red-600/90 text-white shadow-xs">
-                  Quick Wish
-                </span>
-              </Link>
-            </div>
-
             <div className="space-y-4 max-w-2xl mx-auto pt-1">
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif text-white leading-tight tracking-tight font-normal drop-shadow-md">
                 Handcrafted Digital Greeting Cards

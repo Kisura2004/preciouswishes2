@@ -165,7 +165,7 @@ export default function About() {
           <span>Publishing &amp; Commercial Ethics Disclosure</span>
         </h3>
         <p className="text-stone-700 font-light leading-relaxed">
-          To maintain our infrastructure, audio synthesis pipelines, and editorial staff without charging users, PreciousWishes partners with high-quality advertising networks, including <strong>Google AdSense</strong>. We enforce strict ad quality standards: advertisements are strictly non-intrusive, never block greeting unboxing, and never mislead our visitors. For more details on how we maintain editorial independence, read our <Link to="/editorial-policy" className="text-amber-800 font-semibold underline">Editorial Policy</Link>.
+          To maintain our infrastructure, audio synthesis pipelines, and editorial staff without charging users, PreciousWishes partners with high-quality advertising networks, including <strong>Google AdSense</strong>. We enforce strict ad quality standards: advertisements are strictly non-intrusive, never block greeting unboxing, and never mislead our visitors. For direct brand partnerships or advertising inquiries, contact our advertising team at <a href="tel:+94783790678" className="text-amber-800 font-semibold underline font-mono">+94 783790678</a>. For more details on how we maintain editorial independence, read our <Link to="/editorial-policy" className="text-amber-800 font-semibold underline">Editorial Policy</Link>.
         </p>
       </section>
 
