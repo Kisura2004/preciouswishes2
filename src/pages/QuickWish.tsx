@@ -119,8 +119,8 @@ export default function QuickWish() {
       console.warn('Backend fallback on quick wish:', err);
     }
 
-    // 3. Clean short URL
-    const fullUrl = `${window.location.origin}/w/${wishId}`;
+    // 3. Clean short URL with template parameters
+    const fullUrl = `${window.location.origin}/w/${wishId}?tid=${encodeURIComponent(selectedTemplate?.id || '')}&t=${selectedType}&s=${encodeURIComponent(finalSender)}&to=${encodeURIComponent(finalRecipient)}`;
     setGeneratedLink(fullUrl);
 
     // 4. Copy instantly to clipboard
@@ -289,7 +289,10 @@ export default function QuickWish() {
                   return (
                     <div
                       key={template.id}
-                      onClick={() => setSelectedTemplateId(template.id)}
+                      onClick={() => {
+                        setSelectedTemplateId(template.id);
+                        setPreviewModalTemplate(template);
+                      }}
                       className={`group relative rounded-2xl border overflow-hidden cursor-pointer transition-all duration-200 text-left flex flex-col justify-between bg-white ${
                         isSelected 
                           ? 'border-amber-600 ring-2 ring-amber-500/25 shadow-md -translate-y-0.5' 
@@ -300,7 +303,7 @@ export default function QuickWish() {
                         <CardTemplatePreview
                           title={template.title}
                           design={template.design}
-                          fullPreview={true}
+                          onlyBackground={true}
                           priority={false}
                           showHoverOverlay={false}
                           className="rounded-none border-0 shadow-none pointer-events-none"
@@ -311,19 +314,12 @@ export default function QuickWish() {
                             <span>Active</span>
                           </div>
                         )}
-                        {/* Hover Quick Preview Button Overlay */}
-                        <div className="absolute inset-0 bg-stone-950/35 backdrop-blur-[1px] opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-2 z-10">
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setPreviewModalTemplate(template);
-                            }}
-                            className="px-3 py-1.5 rounded-xl bg-white text-stone-950 text-[11px] font-bold shadow-md flex items-center gap-1.5 transition active:scale-95 cursor-pointer hover:bg-stone-50"
-                          >
+                        {/* Hover Quick Preview Overlay */}
+                        <div className="absolute inset-0 bg-stone-950/25 backdrop-blur-[1px] opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-2 z-10 pointer-events-none">
+                          <span className="px-3 py-1.5 rounded-xl bg-white text-stone-950 text-[11px] font-bold shadow-md flex items-center gap-1.5">
                             <Eye size={12} className="text-amber-600" />
-                            <span>Preview</span>
-                          </button>
+                            <span>Click to Preview</span>
+                          </span>
                         </div>
                       </div>
 
@@ -339,6 +335,7 @@ export default function QuickWish() {
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
+                              setSelectedTemplateId(template.id);
                               setPreviewModalTemplate(template);
                             }}
                             className="text-[11px] text-stone-500 hover:text-stone-900 font-semibold px-1.5 py-0.5 hover:bg-stone-100 rounded flex items-center gap-1 cursor-pointer transition"

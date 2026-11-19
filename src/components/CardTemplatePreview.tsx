@@ -18,6 +18,7 @@ export interface CardTemplatePreviewProps {
   showHoverOverlay?: boolean;
   showTitleOverlay?: boolean;
   fullPreview?: boolean;
+  onlyBackground?: boolean;
 }
 
 function getFontFamilyClass(fontId: string): string {
@@ -47,6 +48,7 @@ export const CardTemplatePreview: React.FC<CardTemplatePreviewProps> = ({
   showHoverOverlay = true,
   showTitleOverlay = false,
   fullPreview = true,
+  onlyBackground = false,
 }) => {
   // Resolve design properties
   const activeBgImage = design?.backgroundImage || backgroundImage;
@@ -75,6 +77,16 @@ export const CardTemplatePreview: React.FC<CardTemplatePreviewProps> = ({
             placeholderColor={activeBgColor || '#f5f0e8'}
             className="w-full h-full object-cover"
           />
+          {/* Contrast-enhancing color-matching overlay: blends the template's background color with the artwork to ensure text readability */}
+          {!onlyBackground && (
+            <div 
+              className="absolute inset-0 bg-black/45 pointer-events-none" 
+              style={{ 
+                backgroundColor: activeBgColor ? `${activeBgColor}aa` : 'rgba(0,0,0,0.5)',
+                mixBlendMode: 'multiply'
+              }}
+            />
+          )}
         </div>
       ) : (
         <div
@@ -85,8 +97,12 @@ export const CardTemplatePreview: React.FC<CardTemplatePreviewProps> = ({
         />
       )}
 
-      {/* 2. Tactile Paper Lighting & Vignette for physical stationery warmth */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-white/20 pointer-events-none opacity-60 group-hover:opacity-40 transition-opacity z-1" />
+      {/* 2. Paper Lighting & Contrast Vignette to guarantee text legibility */}
+      {!onlyBackground ? (
+        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/25 to-black/70 pointer-events-none z-1" />
+      ) : (
+        <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent pointer-events-none z-1" />
+      )}
 
       {/* 3. Decorative Border (if configured in template design) */}
       {design?.borderStyle && design.borderStyle !== 'none' && (
@@ -100,81 +116,83 @@ export const CardTemplatePreview: React.FC<CardTemplatePreviewProps> = ({
       )}
 
       {/* 4. Card Content: Full authentic greeting card design preview */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden p-3 sm:p-4 z-10 flex flex-col justify-center">
-        {elements.length > 0 ? (
-          elements.map((el) => {
-            const fontClass = el.type === 'text' ? getFontFamilyClass(el.fontFamily || 'font-sans') : '';
-            // Scaled font size: crisp, readable text that fits cards perfectly
-            const scaledFontSize = el.fontSize ? Math.max(9, Math.round(el.fontSize * 0.72)) : 13;
+      {!onlyBackground && (
+        <div className="absolute inset-0 pointer-events-none overflow-hidden p-3 sm:p-4 z-10 flex flex-col justify-center">
+          {elements.length > 0 ? (
+            elements.map((el) => {
+              const fontClass = el.type === 'text' ? getFontFamilyClass(el.fontFamily || 'font-sans') : '';
+              // Scaled font size: crisp, readable text that fits cards perfectly
+              const scaledFontSize = el.fontSize ? Math.max(9, Math.round(el.fontSize * 0.72)) : 13;
 
-            return (
-              <div
-                key={el.id}
-                style={{
-                  position: 'absolute',
-                  left: `${el.x}%`,
-                  top: `${el.y}%`,
-                  transform: `translate(-50%, -50%) rotate(${el.rotation || 0}deg)`,
-                  zIndex: el.zIndex || 1,
-                  maxWidth: '88%',
-                }}
-              >
-                {el.type === 'text' ? (
-                  <p
-                    style={{
-                      fontSize: `${scaledFontSize}px`,
-                      color: el.color || '#1c1917',
-                      textAlign: el.align || 'center',
-                      textShadow: el.textGlowColor
-                        ? `0 0 ${Math.max(4, Math.round((el.textGlowRadius || 8) * 0.7))}px ${el.textGlowColor}`
-                        : el.textShadowColor
-                        ? `0 2px 4px ${el.textShadowColor}`
-                        : '0 1px 2px rgba(0,0,0,0.3)',
-                      lineHeight: '1.35',
-                    }}
-                    className={`${fontClass} ${el.bold ? 'font-bold' : ''} ${el.italic ? 'italic' : ''} whitespace-pre-wrap select-none`}
-                  >
-                    {el.text || ''}
-                  </p>
-                ) : el.type === 'image' ? (
-                  <div
-                    style={{
-                      width: `${Math.max(45, Math.round((el.width || 120) * 0.72))}px`,
-                      height: `${Math.max(35, Math.round((el.height || 100) * 0.72))}px`,
-                      borderRadius: `${Math.max(4, Math.round((el.borderRadius ?? 8) * 0.72))}px`,
-                    }}
-                    className="overflow-hidden border border-white/80 shadow-sm"
-                  >
-                    <BlurUpImage
-                      src={el.src}
-                      alt="Card element"
-                      aspectRatio="h-full w-full"
-                      priority={priority}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                ) : el.type === 'sticker' ? (
-                  <div
-                    style={{
-                      width: `${Math.max(26, Math.round((el.width || el.fontSize || 40) * 0.8))}px`,
-                      height: `${Math.max(26, Math.round((el.height || el.fontSize || 40) * 0.8))}px`,
-                    }}
-                    className="flex items-center justify-center filter drop-shadow-sm"
-                  >
-                    <EmojiImage emoji={el.src || ''} className="max-w-full max-h-full object-contain" />
-                  </div>
-                ) : null}
-              </div>
-            );
-          })
-        ) : (
-          <div className="flex flex-col items-center justify-center text-center p-4">
-            <h4 className="text-base font-serif font-bold text-stone-900 px-4 py-2 rounded-2xl bg-white/90 backdrop-blur-xs border border-stone-200/80 shadow-md">
-              {title}
-            </h4>
-          </div>
-        )}
-      </div>
+              return (
+                <div
+                  key={el.id}
+                  style={{
+                    position: 'absolute',
+                    left: `${el.x}%`,
+                    top: `${el.y}%`,
+                    transform: `translate(-50%, -50%) rotate(${el.rotation || 0}deg)`,
+                    zIndex: el.zIndex || 1,
+                    maxWidth: '88%',
+                  }}
+                >
+                  {el.type === 'text' ? (
+                    <p
+                      style={{
+                        fontSize: `${scaledFontSize}px`,
+                        color: el.color || '#ffffff',
+                        textAlign: el.align || 'center',
+                        textShadow: el.textGlowColor
+                          ? `0 0 ${Math.max(6, Math.round((el.textGlowRadius || 10) * 0.8))}px ${el.textGlowColor}, 0 2px 6px rgba(0,0,0,0.9)`
+                          : el.textShadowColor
+                          ? `0 2px 6px ${el.textShadowColor}, 0 1px 3px rgba(0,0,0,0.9)`
+                          : '0 2px 8px rgba(0,0,0,0.95), 0 1px 3px rgba(0,0,0,0.95), 0 0 12px rgba(0,0,0,0.7)',
+                        lineHeight: '1.35',
+                      }}
+                      className={`${fontClass} ${el.bold ? 'font-bold' : ''} ${el.italic ? 'italic' : ''} whitespace-pre-wrap select-none`}
+                    >
+                      {el.text || ''}
+                    </p>
+                  ) : el.type === 'image' ? (
+                    <div
+                      style={{
+                        width: `${Math.max(45, Math.round((el.width || 120) * 0.72))}px`,
+                        height: `${Math.max(35, Math.round((el.height || 100) * 0.72))}px`,
+                        borderRadius: `${Math.max(4, Math.round((el.borderRadius ?? 8) * 0.72))}px`,
+                      }}
+                      className="overflow-hidden border border-white/80 shadow-sm"
+                    >
+                      <BlurUpImage
+                        src={el.src}
+                        alt="Card element"
+                        aspectRatio="h-full w-full"
+                        priority={priority}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  ) : el.type === 'sticker' ? (
+                    <div
+                      style={{
+                        width: `${Math.max(26, Math.round((el.width || el.fontSize || 40) * 0.8))}px`,
+                        height: `${Math.max(26, Math.round((el.height || el.fontSize || 40) * 0.8))}px`,
+                      }}
+                      className="flex items-center justify-center filter drop-shadow-sm"
+                    >
+                      <EmojiImage emoji={el.src || ''} className="max-w-full max-h-full object-contain" />
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })
+          ) : (
+            <div className="flex flex-col items-center justify-center text-center p-4">
+              <h4 className="text-base font-serif font-bold text-stone-900 px-4 py-2 rounded-2xl bg-white/90 backdrop-blur-xs border border-stone-200/80 shadow-md">
+                {title}
+              </h4>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* 5. Optional explicit title overlay (when specifically requested) */}
       {showTitleOverlay && title && (

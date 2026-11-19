@@ -269,10 +269,21 @@ export default function QuickWishUnwrapExperience({ wish }: QuickWishUnwrapProps
 
   const matchedTemplate = useMemo(() => {
     if (wish.templateId) {
-      return QUICK_BUILD_TEMPLATES.find((t) => t.id === wish.templateId) || null;
+      const found = QUICK_BUILD_TEMPLATES.find((t) => t.id === wish.templateId);
+      if (found) return found;
     }
-    return null;
-  }, [wish.templateId]);
+    if (wish.templateBackgroundImage) {
+      const foundByBg = QUICK_BUILD_TEMPLATES.find(t => t.design.backgroundImage === wish.templateBackgroundImage);
+      if (foundByBg) return foundByBg;
+    }
+    // Fallback based on vibe
+    const occs = wish.quickWishType === 'cheer_up' ? ['getwell', 'sympathy']
+      : wish.quickWishType === 'good_luck' ? ['goodluck', 'graduation']
+      : wish.quickWishType === 'daily_sunshine' ? ['thankyou', 'mothersday']
+      : wish.quickWishType === 'super_proud' ? ['congratulations']
+      : ['birthday'];
+    return QUICK_BUILD_TEMPLATES.find(t => occs.includes(t.occasion)) || null;
+  }, [wish.templateId, wish.templateBackgroundImage, wish.quickWishType]);
 
   // Sound triggering helper
   const triggerCelebrationAudio = () => {

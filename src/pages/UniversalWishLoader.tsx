@@ -5,6 +5,7 @@ import { db } from '../lib/firebase';
 import WishCard from './WishCard';
 import DeepawaliCard from './DeepawaliCard';
 import QuickWishUnwrapExperience, { QuickWishData, QUICK_WISH_THEMES_CONFIG } from '../components/QuickWishUnwrapExperience';
+import { QUICK_BUILD_TEMPLATES } from '../constants';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 
 export default function UniversalWishLoader() {
@@ -23,9 +24,10 @@ export default function UniversalWishLoader() {
   const toParam = searchParams.get('to') || searchParams.get('recipient') || '';
   const tParam = (searchParams.get('t') || searchParams.get('type') || '') as QuickWishData['quickWishType'];
   const mParam = searchParams.get('m') || searchParams.get('msg') || searchParams.get('message') || '';
+  const tidParam = searchParams.get('tid') || searchParams.get('template') || searchParams.get('templateId') || '';
 
   const [quickWishData, setQuickWishData] = useState<QuickWishData | null>(() => {
-    if (sParam) {
+    if (sParam || tidParam) {
       const validTypes: Array<QuickWishData['quickWishType']> = [
         'birthday_energetic', 'cheer_up', 'good_luck', 'daily_sunshine', 'super_proud'
       ];
@@ -33,12 +35,17 @@ export default function UniversalWishLoader() {
         ? tParam 
         : (tParam === ('birthday' as any) ? 'birthday_energetic' : (tParam === ('cheerup' as any) ? 'cheer_up' : 'birthday_energetic'));
 
+      const matched = tidParam ? QUICK_BUILD_TEMPLATES.find(t => t.id === tidParam) : null;
+
       return {
         id: wishId || 'qw_instant',
         senderName: sParam,
         recipientName: toParam,
         quickWishType: resolvedType,
-        customMessage: mParam || QUICK_WISH_THEMES_CONFIG[resolvedType]?.defaultMessage || ''
+        customMessage: mParam || QUICK_WISH_THEMES_CONFIG[resolvedType]?.defaultMessage || '',
+        templateId: tidParam || undefined,
+        templateTitle: matched?.title,
+        templateBackgroundImage: matched?.design?.backgroundImage
       };
     }
     return null;
@@ -84,15 +91,17 @@ export default function UniversalWishLoader() {
             if (data?.theme === 'deepawali') {
               setTargetType('deepawali');
             } else if (data?.quickWishType || data?.id?.startsWith('qw_') || data?.occasion === 'birthday') {
+              const resolvedTid = data.templateId || tidParam;
+              const matched = resolvedTid ? QUICK_BUILD_TEMPLATES.find(t => t.id === resolvedTid) : null;
               setQuickWishData({
                 id: data.id || wishId!,
-                senderName: data.senderName || 'A Caring Friend',
-                recipientName: data.recipientName || '',
-                quickWishType: data.quickWishType || 'birthday_energetic',
-                customMessage: data.customMessage || '',
-                templateId: data.templateId,
-                templateTitle: data.templateTitle,
-                templateBackgroundImage: data.templateBackgroundImage
+                senderName: data.senderName || sParam || 'A Caring Friend',
+                recipientName: data.recipientName || toParam || '',
+                quickWishType: data.quickWishType || (tParam as any) || 'birthday_energetic',
+                customMessage: data.customMessage || mParam || '',
+                templateId: resolvedTid,
+                templateTitle: data.templateTitle || matched?.title,
+                templateBackgroundImage: data.templateBackgroundImage || matched?.design?.backgroundImage
               });
               setTargetType('quick');
             } else {
@@ -115,15 +124,17 @@ export default function UniversalWishLoader() {
             if (data?.theme === 'deepawali') {
               setTargetType('deepawali');
             } else if (data?.quickWishType || data?.id?.startsWith('qw_') || data?.occasion === 'birthday') {
+              const resolvedTid = data.templateId || tidParam;
+              const matched = resolvedTid ? QUICK_BUILD_TEMPLATES.find(t => t.id === resolvedTid) : null;
               setQuickWishData({
                 id: data.id || wishId!,
-                senderName: data.senderName || 'A Caring Friend',
-                recipientName: data.recipientName || '',
-                quickWishType: data.quickWishType || 'birthday_energetic',
-                customMessage: data.customMessage || '',
-                templateId: data.templateId,
-                templateTitle: data.templateTitle,
-                templateBackgroundImage: data.templateBackgroundImage
+                senderName: data.senderName || sParam || 'A Caring Friend',
+                recipientName: data.recipientName || toParam || '',
+                quickWishType: data.quickWishType || (tParam as any) || 'birthday_energetic',
+                customMessage: data.customMessage || mParam || '',
+                templateId: resolvedTid,
+                templateTitle: data.templateTitle || matched?.title,
+                templateBackgroundImage: data.templateBackgroundImage || matched?.design?.backgroundImage
               });
               setTargetType('quick');
             } else {
@@ -139,13 +150,18 @@ export default function UniversalWishLoader() {
 
       if (isMounted) {
         // If it starts with qw_, provide quick wish fallback
-        if (wishId!.startsWith('qw_') || sParam) {
+        if (wishId!.startsWith('qw_') || sParam || tidParam) {
+          const resolvedTid = tidParam;
+          const matched = resolvedTid ? QUICK_BUILD_TEMPLATES.find(t => t.id === resolvedTid) : null;
           setQuickWishData({
             id: wishId!,
-            senderName: sParam || 'Your Friend',
+            senderName: sParam || 'A Caring Friend',
             recipientName: toParam || '',
-            quickWishType: 'birthday_energetic',
-            customMessage: mParam || QUICK_WISH_THEMES_CONFIG.birthday_energetic.defaultMessage
+            quickWishType: (tParam as any) || 'birthday_energetic',
+            customMessage: mParam || QUICK_WISH_THEMES_CONFIG['birthday_energetic'].defaultMessage,
+            templateId: resolvedTid || undefined,
+            templateTitle: matched?.title,
+            templateBackgroundImage: matched?.design?.backgroundImage
           });
           setTargetType('quick');
         } else {
@@ -160,7 +176,7 @@ export default function UniversalWishLoader() {
     return () => {
       isMounted = false;
     };
-  }, [wishId, targetType, isLoading, sParam, toParam, mParam]);
+  }, [wishId, targetType, isLoading, sParam, toParam, mParam, tidParam, tParam]);
 
   if (isLoading) {
     return (
