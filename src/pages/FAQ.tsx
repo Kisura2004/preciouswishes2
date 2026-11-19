@@ -174,10 +174,10 @@ export default function FAQ() {
                   className="w-full px-5 py-4 flex items-center justify-between text-left font-sans gap-4"
                 >
                   <div className="space-y-1">
-                    <span className="text-[9px] font-mono font-bold text-stone-450 uppercase tracking-widest">{faq.cat}</span>
+                    <span className="text-[9px] font-mono font-bold text-stone-600 uppercase tracking-widest">{faq.cat}</span>
                     <h2 className="text-xs sm:text-sm font-bold text-stone-950">{faq.q}</h2>
                   </div>
-                  <div className="text-stone-400 shrink-0">
+                  <div className="text-stone-500 shrink-0">
                     {isOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                   </div>
                 </button>

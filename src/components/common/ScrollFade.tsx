@@ -32,11 +32,9 @@ export default function ScrollFade({
     const el = ref.current;
     if (!el) return;
 
-    // Fast check: If element is already in the viewport on mount, reveal immediately without layout jitter
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight && rect.bottom > 0) {
+    if (!('IntersectionObserver' in window)) {
       setIsVisible(true);
-      if (once) return;
+      return;
     }
 
     const observer = new IntersectionObserver(

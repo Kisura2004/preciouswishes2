@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Send, CheckCircle, HelpCircle, Phone } from 'lucide-react';
+import { Mail, Send, CheckCircle, Phone } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 
 export default function Contact() {
@@ -154,20 +154,6 @@ export default function Contact() {
                 <div>
                   <h4 className="text-xs font-bold text-stone-950">Direct Email</h4>
                   <p className="text-xs text-stone-500 font-light mt-0.5">preciouswishes.contactus@gmail.com</p>
-                </div>
-              </div>
-
-              <div className="flex gap-4 items-start">
-                <div className="h-10 w-10 rounded-xl bg-stone-50 border border-stone-150 flex items-center justify-center shrink-0">
-                  <HelpCircle size={15} className="text-stone-700" />
-                </div>
-                <div>
-                  <h4 className="text-xs font-bold text-stone-950">Mailing Address</h4>
-                  <p className="text-xs text-stone-500 font-light mt-0.5 leading-relaxed">
-                    PreciousWishes Media Inc.<br />
-                    548 Market Street, Suite 89201<br />
-                    San Francisco, CA 94104
-                  </p>
                 </div>
               </div>
             </div>

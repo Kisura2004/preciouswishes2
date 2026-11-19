@@ -186,7 +186,6 @@ export default function TermsOfService() {
         <div className="pt-1 text-xs space-y-1 font-mono text-stone-300">
           <p><strong>PreciousWishes Operations</strong></p>
           <p><strong>Email:</strong> <a href="mailto:preciouswishes.contactus@gmail.com" className="text-amber-400 underline">preciouswishes.contactus@gmail.com</a></p>
-          <p><strong>Mailing Address:</strong> 548 Market Street, Suite 89201, San Francisco, CA 94104</p>
         </div>
       </section>
 

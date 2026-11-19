@@ -762,10 +762,10 @@ export default function Home() {
                     className="w-full px-5 py-3.5 flex items-center justify-between text-left font-sans gap-4 cursor-pointer"
                   >
                     <div className="space-y-0.5">
-                      <span className="text-[9px] font-mono font-bold text-stone-500 uppercase tracking-widest">{faq.cat}</span>
+                      <span className="text-[9px] font-mono font-bold text-stone-600 uppercase tracking-widest">{faq.cat}</span>
                       <h3 className="text-xs font-bold text-stone-900">{faq.q}</h3>
                     </div>
-                    <div className="text-stone-400 shrink-0">
+                    <div className="text-stone-500 shrink-0">
                       {isOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                     </div>
                   </button>
