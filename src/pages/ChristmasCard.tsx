@@ -171,10 +171,16 @@ export default function ChristmasCard() {
   // SEO Metadata
   useDocumentMetadata({
     title: isReceiverMode 
-      ? `Merry Christmas ${activeRecipient}! A Special Holiday Card from ${activeSender}` 
-      : `Christmas Card Maker Online: Quick Heartfelt 3D Holiday Wishes (${festivalYear}) | PreciousWishes`,
-    description: `Create handcrafted Christmas cards with Santa, reindeer, evergreen pines, and jingle bells. Features gentle snowfall, 3D envelope unboxing, and instant private shareable links. 100% free with zero sign-up.`,
-    keywords: 'christmas card maker, free christmas wishes, merry christmas ecard, send christmas card online, santa claus wish, reindeer greeting card, holiday 3d envelope with music, free xmas card generator'
+      ? (activeSender && activeSender !== 'A Dear Friend'
+          ? `You received a 3D musical card from ${activeSender} ✉️`
+          : `Someone sent you a 3D musical card ✉️`)
+      : `Christmas Card Maker Online: Quick Heartfelt 3D Holiday Wishes (${festivalYear})`,
+    description: isReceiverMode
+      ? 'Tap to break the wax seal and open your animated greeting card.'
+      : `Create handcrafted Christmas cards with Santa, reindeer, evergreen pines, and jingle bells. Features gentle snowfall, 3D envelope unboxing, and instant private shareable links. 100% free with zero sign-up.`,
+    keywords: 'christmas card maker, free christmas wishes, merry christmas ecard, send christmas card online, santa claus wish, reindeer greeting card, holiday 3d envelope with music, free xmas card generator',
+    ogImage: 'https://preciouswishes.com/og-envelope.png',
+    noindex: isReceiverMode
   });
 
   // Audio cleanup on unmount
@@ -397,7 +403,7 @@ export default function ChristmasCard() {
 
                 {/* Sender Signature */}
                 <div className="relative z-10 pt-1 text-center">
-                  <span className="text-[10px] font-mono text-stone-400 uppercase tracking-widest block">With Warmest Love From</span>
+                  <span className="text-[10px] font-mono text-stone-300 uppercase tracking-widest block">With Warmest Love From</span>
                   <span className="text-base font-serif italic text-amber-200 font-bold">
                     {activeSender}
                   </span>
@@ -496,7 +502,7 @@ export default function ChristmasCard() {
                     </div>
 
                     <div className="relative z-10 pt-1 text-center">
-                      <span className="text-[10px] font-mono text-stone-400 uppercase tracking-widest block">With Warmest Love From</span>
+                      <span className="text-[10px] font-mono text-stone-300 uppercase tracking-widest block">With Warmest Love From</span>
                       <span className="text-base font-serif italic text-amber-200 font-bold">
                         {activeSender}
                       </span>

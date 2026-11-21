@@ -26,74 +26,39 @@ export interface ResolvedMetadata {
   noindex?: boolean;
 }
 
-export const SEO_BRAND_NAME = 'Precious Wishes';
+export const SEO_BRAND_NAME = 'PreciousWishes';
 export const SEO_TITLE_SUFFIX = ` | ${SEO_BRAND_NAME}`;
 export const BASE_APEX_URL = 'https://preciouswishes.com';
 export const DEFAULT_OG_IMAGE = `${BASE_APEX_URL}/preview-banner.png`;
+export const ENVELOPE_OG_IMAGE = `${BASE_APEX_URL}/og-envelope.png`;
 export const DEFAULT_KEYWORDS = 'free greeting card, wish maker, birthday card generator, online wishes, e-cards with music, 3D greeting cards, send wishes online';
 
 /**
- * Format any title to strictly guarantee:
- * 1. 50–60 characters in total length
- * 2. Primary keyword near the front
- * 3. Exact suffix: " | Precious Wishes"
+ * Format any title to guarantee:
+ * 1. Clean page title
+ * 2. Exactly one brand suffix: " | PreciousWishes" (zero double-suffix bugs)
  */
 export function formatSeoTitle(rawTitle: string): string {
-  const SUFFIX = SEO_TITLE_SUFFIX; // " | Precious Wishes" (18 chars)
-  const MIN_TOTAL = 50;
-  const MAX_TOTAL = 60;
-  const MIN_PREFIX = MIN_TOTAL - SUFFIX.length; // 32 chars
-  const MAX_PREFIX = MAX_TOTAL - SUFFIX.length; // 42 chars
+  const SUFFIX = SEO_TITLE_SUFFIX;
 
-  // Strip existing brand suffixes
+  // Thoroughly strip any existing brand suffixes or trailing delimiters
   let clean = (rawTitle || '')
-    .replace(/\s*\|\s*Precious\s*Wishes/gi, '')
-    .replace(/\s*\|\s*PreciousWishes/gi, '')
+    .replace(/\s*[|–—-]\s*Precious\s*Wishes/gi, '')
+    .replace(/\s*[|–—-]\s*PreciousWishes/gi, '')
+    .replace(/\s*[|–—-]\s*Precious/gi, '')
+    .replace(/\|+$/, '')
     .trim();
 
   if (!clean) {
-    clean = 'Free Greeting Card & Wish Maker';
+    return `Free Greeting Card & Wish Maker${SUFFIX}`;
   }
 
-  // Already in valid length window
-  if (clean.length >= MIN_PREFIX && clean.length <= MAX_PREFIX) {
-    return `${clean}${SUFFIX}`;
+  // If title already has the clean suffix, return as-is
+  if (clean.endsWith(SUFFIX.trim())) {
+    return clean;
   }
 
-  // If too long, truncate cleanly at word boundary
-  if (clean.length > MAX_PREFIX) {
-    let truncated = clean.substring(0, MAX_PREFIX);
-    const lastSpace = truncated.lastIndexOf(' ');
-    if (lastSpace >= MIN_PREFIX) {
-      truncated = truncated.substring(0, lastSpace);
-    }
-    truncated = truncated.replace(/[,;:\-–—|/&.]+$/, '').trim();
-    if (truncated.length < MIN_PREFIX) {
-      truncated = clean.substring(0, MAX_PREFIX).trim();
-    }
-    return `${truncated}${SUFFIX}`;
-  }
-
-  // If too short, append natural keyword expansions to achieve 50-60 characters
-  const naturalExpansions = [
-    `${clean} & Free E-Cards Online`,
-    `${clean} & Digital E-Cards`,
-    `${clean} Greeting Cards Online`,
-    `${clean} & Custom Wishes`,
-    `${clean} & Online Wishes`,
-    `${clean} Online Cards`
-  ];
-
-  for (const exp of naturalExpansions) {
-    if (exp.length >= MIN_PREFIX && exp.length <= MAX_PREFIX) {
-      return `${exp}${SUFFIX}`;
-    }
-  }
-
-  let padded = `${clean} & Online Wishes`;
-  if (padded.length > MAX_PREFIX) padded = padded.substring(0, MAX_PREFIX).trim();
-  while (padded.length < MIN_PREFIX) padded += '!';
-  return `${padded}${SUFFIX}`;
+  return `${clean}${SUFFIX}`;
 }
 
 /**
@@ -177,299 +142,299 @@ export function formatSeoDescription(rawDesc: string): string {
  */
 export const ROUTE_METADATA: Record<string, RouteMetadata> = {
   '/': {
-    title: 'Free Greeting Card & Wish Maker Online | Precious Wishes',
+    title: 'Free Greeting Card & Wish Maker Online',
     description: 'Create custom birthday cards, congratulations wishes, and 3D folding greeting cards with music. Design and share your personalized digital card now!'
   },
   '/create': {
-    title: 'Create Digital Greeting Cards & Wishes | Precious Wishes',
+    title: 'Create Digital Greeting Cards & Wishes',
     description: 'Design personalized digital greeting cards with 3D envelope unboxing, custom text, stickers, and music. Start creating your free custom e-card today!'
   },
   '/templates': {
-    title: 'Free Greeting Card Templates Gallery | Precious Wishes',
+    title: 'Free Greeting Card Templates Gallery',
     description: 'Browse curated digital greeting card templates for birthdays, weddings, anniversaries, and holidays with music. Choose your template and send wishes now!'
   },
   '/quick': {
-    title: 'Fast Daily Wish Creator & E-Cards | Precious Wishes',
+    title: 'Fast Daily Wish Creator & E-Cards',
     description: 'Send quick daily wishes and cheerful greetings with celebratory confetti, party horns, and 3D gift unboxing. Create and share your instant wish now!'
   },
   '/quick-wish': {
-    title: 'Fast Daily Wish Creator & E-Cards | Precious Wishes',
+    title: 'Fast Daily Wish Creator & E-Cards',
     description: 'Send quick daily wishes and cheerful greetings with celebratory confetti, party horns, and 3D gift unboxing. Create and share your instant wish now!'
   },
   '/send-wish': {
-    title: 'Fast Daily Wish Creator & E-Cards | Precious Wishes',
+    title: 'Fast Daily Wish Creator & E-Cards',
     description: 'Send quick daily wishes and cheerful greetings with celebratory confetti, party horns, and 3D gift unboxing. Create and share your instant wish now!'
   },
   '/greeting-card-generator': {
-    title: 'Free Greeting Card Generator Online | Precious Wishes',
+    title: 'Free Greeting Card Generator Online',
     description: 'Make custom digital greeting cards for any occasion with interactive 3D folding animations, music, and short links. Design and send your free card now!'
   },
   '/birthday-card-generator': {
-    title: 'Birthday Card Generator & Wish Maker | Precious Wishes',
+    title: 'Birthday Card Generator & Wish Maker',
     description: 'Design personalized birthday e-cards with cake stamps, happy birthday music chimes, and instant WhatsApp sharing. Create your custom birthday card now!'
   },
   '/congratulations-card-generator': {
-    title: 'Congratulations Card Generator Online | Precious Wishes',
+    title: 'Congratulations Card Generator Online',
     description: 'Create celebratory congratulations cards for graduations, weddings, and milestones with festive fanfare music. Send your free congratulations card today!'
   },
   '/wish-generator': {
-    title: 'Free Online Wish Generator & Maker | Precious Wishes',
+    title: 'Free Online Wish Generator & Maker',
     description: 'Generate heartfelt digital wishes and personalized greetings with 3D envelope animations and gentle music. Create and share your meaningful wish now!'
   },
   '/wish-friends': {
-    title: 'Wish Friends Online with Custom Cards | Precious Wishes',
+    title: 'Wish Friends Online with Custom Cards',
     description: 'Send warm digital greeting cards to wish friends happiness, good health, and success with popping confetti. Create and share a personalized friend wish today!'
   },
   '/cheer-people': {
-    title: 'Cheer People Up with Uplifting Wishes | Precious Wishes',
+    title: 'Cheer People Up with Uplifting Wishes',
     description: 'Brighten someone\'s day with virtual sunshine hugs, comforting chimes, and uplifting digital greeting cards. Send a thoughtful cheering card right now!'
   },
   '/cheerup-a-friend': {
-    title: 'Cheer Up a Friend with Comfort Wishes | Precious Wishes',
+    title: 'Cheer Up a Friend with Comfort Wishes',
     description: 'Send comforting sunshine wishes, virtual hugs, and peaceful acoustic melodies across the miles. Create your heartfelt cheer-up greeting card today!'
   },
   '/good-luck-wishes': {
-    title: 'Good Luck Wishes & Victory E-Cards | Precious Wishes',
+    title: 'Good Luck Wishes & Victory E-Cards',
     description: 'Send victory horns, golden confetti, and inspiring good luck wishes for exams, new jobs, and big milestones. Design and send your good luck card now!'
   },
   '/christmas-card': {
-    title: 'Christmas Cards & Holiday Greetings | Precious Wishes',
+    title: 'Christmas Cards & Holiday Greetings',
     description: 'Send festive Christmas greeting cards with falling snow, cozy ambient music, wax seals, and instant short links. Create your free holiday e-card today!'
   },
   '/christmas-cards': {
-    title: 'Christmas Cards & Holiday Greetings | Precious Wishes',
+    title: 'Christmas Cards & Holiday Greetings',
     description: 'Send festive Christmas greeting cards with falling snow, cozy ambient music, wax seals, and instant short links. Create your free holiday e-card today!'
   },
   '/halloween-card': {
-    title: 'Halloween Cards & Spooky Greetings | Precious Wishes',
+    title: 'Halloween Cards & Spooky Greetings',
     description: 'Create animated Halloween greeting cards and spooky wishes with eerie soundscapes, glowing pumpkins, and confetti. Design your free Halloween card now!'
   },
   '/halloween-cards': {
-    title: 'Halloween Cards & Spooky Greetings | Precious Wishes',
+    title: 'Halloween Cards & Spooky Greetings',
     description: 'Create animated Halloween greeting cards and spooky wishes with eerie soundscapes, glowing pumpkins, and confetti. Design your free Halloween card now!'
   },
   '/halloween': {
-    title: 'Halloween Cards & Spooky Greetings | Precious Wishes',
+    title: 'Halloween Cards & Spooky Greetings',
     description: 'Create animated Halloween greeting cards and spooky wishes with eerie soundscapes, glowing pumpkins, and confetti. Design your free Halloween card now!'
   },
   '/deepawali-card': {
-    title: 'Diwali & Deepawali Greeting Cards | Precious Wishes',
+    title: 'Diwali & Deepawali Greeting Cards',
     description: 'Send luminous Diwali greeting cards with glowing diyas, rangoli patterns, and festive soundscapes. Celebrate the festival of lights and send wishes now!'
   },
   '/deepawali': {
-    title: 'Diwali & Deepawali Greeting Cards | Precious Wishes',
+    title: 'Diwali & Deepawali Greeting Cards',
     description: 'Send luminous Diwali greeting cards with glowing diyas, rangoli patterns, and festive soundscapes. Celebrate the festival of lights and send wishes now!'
   },
   '/diwali-card': {
-    title: 'Diwali & Deepawali Greeting Cards | Precious Wishes',
+    title: 'Diwali & Deepawali Greeting Cards',
     description: 'Send luminous Diwali greeting cards with glowing diyas, rangoli patterns, and festive soundscapes. Celebrate the festival of lights and send wishes now!'
   },
   '/diwali-cards': {
-    title: 'Diwali & Deepawali Greeting Cards | Precious Wishes',
+    title: 'Diwali & Deepawali Greeting Cards',
     description: 'Send luminous Diwali greeting cards with glowing diyas, rangoli patterns, and festive soundscapes. Celebrate the festival of lights and send wishes now!'
   },
   '/diwali': {
-    title: 'Diwali & Deepawali Greeting Cards | Precious Wishes',
+    title: 'Diwali & Deepawali Greeting Cards',
     description: 'Send luminous Diwali greeting cards with glowing diyas, rangoli patterns, and festive soundscapes. Celebrate the festival of lights and send wishes now!'
   },
   '/birthday-cards': {
-    title: 'Birthday Greeting Cards & 3D Wishes | Precious Wishes',
+    title: 'Birthday Greeting Cards & 3D Wishes',
     description: 'Create personalized birthday greeting cards with 3D envelope unboxing, cheerful melody chimes, and cake stamps. Customize and send your birthday card now!'
   },
   '/wedding-cards': {
-    title: 'Wedding Greeting Cards & Wishes | Precious Wishes',
+    title: 'Wedding Greeting Cards & Wishes',
     description: 'Celebrate marriage and romantic devotion with elegant digital wedding greeting cards, custom fonts, and music. Design your free wedding wishes card today!'
   },
   '/anniversary-cards': {
-    title: 'Anniversary Cards & Romantic Wishes | Precious Wishes',
+    title: 'Anniversary Cards & Romantic Wishes',
     description: 'Honor love and milestone anniversaries with romantic digital greeting cards, ambient melodies, and custom fonts. Create and send your anniversary card now!'
   },
   '/mothers-day-cards': {
-    title: 'Mother\'s Day Cards & Warm Wishes | Precious Wishes',
+    title: 'Mother\'s Day Cards & Warm Wishes',
     description: 'Express heartfelt gratitude to Mom with floral digital Mother\'s Day cards, acoustic chimes, and loving messages. Customize and send your card today!'
   },
   '/mothersday': {
-    title: 'Mother\'s Day Cards & Warm Wishes | Precious Wishes',
+    title: 'Mother\'s Day Cards & Warm Wishes',
     description: 'Express heartfelt gratitude to Mom with floral digital Mother\'s Day cards, acoustic chimes, and loving messages. Customize and send your card today!'
   },
   '/baby-cards': {
-    title: 'New Baby Shower & Newborn E-Cards | Precious Wishes',
+    title: 'New Baby Shower & Newborn E-Cards',
     description: 'Celebrate newborn blessings and baby showers with gentle pastel digital greeting cards and lullaby soundscapes. Create your free baby congratulations card now!'
   },
   '/sympathy-cards': {
-    title: 'Sympathy Cards & Condolence Wishes | Precious Wishes',
+    title: 'Sympathy Cards & Condolence Wishes',
     description: 'Send comforting sympathy greeting cards and heartfelt condolences with serene nature art and peaceful piano melodies. Share your sincere comfort note today!'
   },
   '/thank-you-cards': {
-    title: 'Thank You Cards & Gratitude Wishes | Precious Wishes',
+    title: 'Thank You Cards & Gratitude Wishes',
     description: 'Express heartfelt appreciation with custom digital thank you cards, elegant typography, and acoustic harmonies. Create and send your thank you card today!'
   },
   '/get-well-cards': {
-    title: 'Get Well Soon Cards & Healing Wishes | Precious Wishes',
+    title: 'Get Well Soon Cards & Healing Wishes',
     description: 'Send warm get well soon greeting cards, restorative wishes, and soothing ambient melodies across the miles. Design your thoughtful get well card today!'
   },
   '/congratulations-cards': {
-    title: 'Congratulations Cards & Milestones | Precious Wishes',
+    title: 'Congratulations Cards & Milestones',
     description: 'Celebrate graduations, career promotions, and major victories with animated digital greeting cards and fanfare. Send your free congratulations e-card now!'
   },
   '/thanksgiving-cards': {
-    title: 'Thanksgiving Cards & Autumn Wishes | Precious Wishes',
+    title: 'Thanksgiving Cards & Autumn Wishes',
     description: 'Share gratitude, harvest blessings, and autumn greetings with cozy watercolor cards and gentle ambient music. Create your personalized Thanksgiving card now!'
   },
   '/templates/birthday': {
-    title: 'Birthday Greeting Cards & 3D Wishes | Precious Wishes',
+    title: 'Birthday Greeting Cards & 3D Wishes',
     description: 'Create personalized birthday greeting cards with 3D envelope unboxing, cheerful melody chimes, and cake stamps. Customize and send your birthday card now!'
   },
   '/templates/wedding': {
-    title: 'Wedding Greeting Cards & Wishes | Precious Wishes',
+    title: 'Wedding Greeting Cards & Wishes',
     description: 'Celebrate marriage and romantic devotion with elegant digital wedding greeting cards, custom fonts, and music. Design your free wedding wishes card today!'
   },
   '/templates/anniversary': {
-    title: 'Anniversary Cards & Romantic Wishes | Precious Wishes',
+    title: 'Anniversary Cards & Romantic Wishes',
     description: 'Honor love and milestone anniversaries with romantic digital greeting cards, ambient melodies, and custom fonts. Create and send your anniversary card now!'
   },
   '/templates/christmas': {
-    title: 'Christmas Cards & Holiday Greetings | Precious Wishes',
+    title: 'Christmas Cards & Holiday Greetings',
     description: 'Send festive Christmas greeting cards with falling snow, cozy ambient music, wax seals, and instant short links. Create your free holiday e-card today!'
   },
   '/templates/halloween': {
-    title: 'Halloween Cards & Spooky Greetings | Precious Wishes',
+    title: 'Halloween Cards & Spooky Greetings',
     description: 'Create animated Halloween greeting cards and spooky wishes with eerie soundscapes, glowing pumpkins, and confetti. Design your free Halloween card now!'
   },
   '/templates/deepawali': {
-    title: 'Diwali & Deepawali Greeting Cards | Precious Wishes',
+    title: 'Diwali & Deepawali Greeting Cards',
     description: 'Send luminous Diwali greeting cards with glowing diyas, rangoli patterns, and festive soundscapes. Celebrate the festival of lights and send wishes now!'
   },
   '/templates/diwali': {
-    title: 'Diwali & Deepawali Greeting Cards | Precious Wishes',
+    title: 'Diwali & Deepawali Greeting Cards',
     description: 'Send luminous Diwali greeting cards with glowing diyas, rangoli patterns, and festive soundscapes. Celebrate the festival of lights and send wishes now!'
   },
   '/templates/mothers-day': {
-    title: 'Mother\'s Day Cards & Warm Wishes | Precious Wishes',
+    title: 'Mother\'s Day Cards & Warm Wishes',
     description: 'Express heartfelt gratitude to Mom with floral digital Mother\'s Day cards, acoustic chimes, and loving messages. Customize and send your card today!'
   },
   '/templates/mothersday': {
-    title: 'Mother\'s Day Cards & Warm Wishes | Precious Wishes',
+    title: 'Mother\'s Day Cards & Warm Wishes',
     description: 'Express heartfelt gratitude to Mom with floral digital Mother\'s Day cards, acoustic chimes, and loving messages. Customize and send your card today!'
   },
   '/templates/baby': {
-    title: 'New Baby Shower & Newborn E-Cards | Precious Wishes',
+    title: 'New Baby Shower & Newborn E-Cards',
     description: 'Celebrate newborn blessings and baby showers with gentle pastel digital greeting cards and lullaby soundscapes. Create your free baby congratulations card now!'
   },
   '/templates/new-baby': {
-    title: 'New Baby Shower & Newborn E-Cards | Precious Wishes',
+    title: 'New Baby Shower & Newborn E-Cards',
     description: 'Celebrate newborn blessings and baby showers with gentle pastel digital greeting cards and lullaby soundscapes. Create your free baby congratulations card now!'
   },
   '/templates/sympathy': {
-    title: 'Sympathy Cards & Condolence Wishes | Precious Wishes',
+    title: 'Sympathy Cards & Condolence Wishes',
     description: 'Send comforting sympathy greeting cards and heartfelt condolences with serene nature art and peaceful piano melodies. Share your sincere comfort note today!'
   },
   '/templates/thank-you': {
-    title: 'Thank You Cards & Gratitude Wishes | Precious Wishes',
+    title: 'Thank You Cards & Gratitude Wishes',
     description: 'Express heartfelt appreciation with custom digital thank you cards, elegant typography, and acoustic harmonies. Create and send your thank you card today!'
   },
   '/templates/thankyou': {
-    title: 'Thank You Cards & Gratitude Wishes | Precious Wishes',
+    title: 'Thank You Cards & Gratitude Wishes',
     description: 'Express heartfelt appreciation with custom digital thank you cards, elegant typography, and acoustic harmonies. Create and send your thank you card today!'
   },
   '/templates/get-well': {
-    title: 'Get Well Soon Cards & Healing Wishes | Precious Wishes',
+    title: 'Get Well Soon Cards & Healing Wishes',
     description: 'Send warm get well soon greeting cards, restorative wishes, and soothing ambient melodies across the miles. Design your thoughtful get well card today!'
   },
   '/templates/getwell': {
-    title: 'Get Well Soon Cards & Healing Wishes | Precious Wishes',
+    title: 'Get Well Soon Cards & Healing Wishes',
     description: 'Send warm get well soon greeting cards, restorative wishes, and soothing ambient melodies across the miles. Design your thoughtful get well card today!'
   },
   '/templates/congratulations': {
-    title: 'Congratulations Cards & Milestones | Precious Wishes',
+    title: 'Congratulations Cards & Milestones',
     description: 'Celebrate graduations, career promotions, and major victories with animated digital greeting cards and fanfare. Send your free congratulations e-card now!'
   },
   '/templates/thanksgiving': {
-    title: 'Thanksgiving Cards & Autumn Wishes | Precious Wishes',
+    title: 'Thanksgiving Cards & Autumn Wishes',
     description: 'Share gratitude, harvest blessings, and autumn greetings with cozy watercolor cards and gentle ambient music. Create your personalized Thanksgiving card now!'
   },
   '/templates/girlfriend': {
-    title: 'Girlfriend\'s Day Cards & E-Cards | Precious Wishes',
+    title: 'Girlfriend\'s Day Cards & E-Cards',
     description: 'Send aesthetic National Girlfriend\'s Day digital e-cards with romantic watercolor art, Y2K vibes, and music. Create your personalized girlfriend card now!'
   },
   '/templates/graduation': {
-    title: 'Graduation Cards & Diploma Wishes | Precious Wishes',
+    title: 'Graduation Cards & Diploma Wishes',
     description: 'Honor academic graduation milestones with custom digital greeting cards, triumphant music, and heartfelt advice. Design and send your graduation card now!'
   },
   '/templates/goodluck': {
-    title: 'Good Luck Cards & Success Wishes | Precious Wishes',
+    title: 'Good Luck Cards & Success Wishes',
     description: 'Wish friends and colleagues total success on exams, job interviews, and competitions with victory cards. Create and share your free good luck card now!'
   },
   '/templates/apology': {
-    title: 'Apology Cards & Forgiveness Wishes | Precious Wishes',
+    title: 'Apology Cards & Forgiveness Wishes',
     description: 'Send sincere apologies and heartfelt reconciliation messages with gentle typography and peaceful music. Express your genuine feelings and send a card now!'
   },
   '/gallery': {
-    title: 'Greeting Card Showcase & Gallery | Precious Wishes',
+    title: 'Greeting Card Showcase & Gallery',
     description: 'Explore public greeting card designs, community wish creations, and inspirational digital stationery. Browse the gallery and customize your favorite card!'
   },
   '/wish': {
-    title: 'Interactive 3D Wish Card Creator | Precious Wishes',
+    title: 'Interactive 3D Wish Card Creator',
     description: 'Experience our interactive 3D envelope unboxing with custom animated confetti, party horns, and sound effects. Create and share your interactive card now!'
   },
   '/wishes': {
-    title: 'Greeting Card Wishes & Messages | Precious Wishes',
+    title: 'Greeting Card Wishes & Messages',
     description: 'Browse 150+ curated greeting card messages for birthdays, weddings, milestones, and holidays. Copy your favorite text or launch it into a 3D card right now!'
   },
   '/pricing': {
-    title: 'Free E-Card Generator Pricing Plan | Precious Wishes',
+    title: 'Free E-Card Generator Pricing Plan',
     description: 'Precious Wishes is 100% free with unlimited digital cards, 3D envelope animations, music, and zero subscriptions. Start creating your free custom card today!'
   },
   '/about': {
-    title: 'About Our Free Digital Card Studio | Precious Wishes',
+    title: 'About Our Free Digital Card Studio',
     description: 'Learn about Precious Wishes and our mission to provide handcrafted, privacy-first 3D digital cards with music for all. Explore our story and make a card now!'
   },
   '/contact': {
-    title: 'Contact Customer Support & Help | Precious Wishes',
+    title: 'Contact Customer Support & Help',
     description: 'Have questions, feedback, or need assistance with digital cards? Contact the Precious Wishes support team today. Send us a message and we will reply soon!'
   },
   '/faq': {
-    title: 'Frequently Asked Questions & FAQs | Precious Wishes',
+    title: 'Frequently Asked Questions & FAQs',
     description: 'Find answers about designing custom e-cards, adding background audio, sharing encrypted short links, and privacy. Explore our FAQs and create your card now!'
   },
   '/privacy': {
-    title: 'Privacy Policy & Data Protection | Precious Wishes',
+    title: 'Privacy Policy & Data Protection',
     description: 'Review how Precious Wishes protects user privacy with zero data tracking, encrypted URL parameters, and safe sharing. Read our privacy policy and learn more!'
   },
   '/privacy-policy': {
-    title: 'Privacy Policy & Data Protection | Precious Wishes',
+    title: 'Privacy Policy & Data Protection',
     description: 'Review how Precious Wishes protects user privacy with zero data tracking, encrypted URL parameters, and safe sharing. Read our privacy policy and learn more!'
   },
   '/terms': {
-    title: 'Terms of Service & Usage Policy | Precious Wishes',
+    title: 'Terms of Service & Usage Policy',
     description: 'Read our terms and conditions for creating, sharing, and personalizing free digital greeting cards on Precious Wishes. Review our terms of service today!'
   },
   '/terms-of-service': {
-    title: 'Terms of Service & Usage Policy | Precious Wishes',
+    title: 'Terms of Service & Usage Policy',
     description: 'Read our terms and conditions for creating, sharing, and personalizing free digital greeting cards on Precious Wishes. Review our terms of service today!'
   },
   '/curation': {
-    title: 'Editorial Policy & Content Standards | Precious Wishes',
+    title: 'Editorial Policy & Content Standards',
     description: 'Discover our editorial guidelines, fact-checking principles, and content curation standards for digital stationery. Learn about our editorial policies today!'
   },
   '/curation-log': {
-    title: 'Editorial Policy & Content Standards | Precious Wishes',
+    title: 'Editorial Policy & Content Standards',
     description: 'Discover our editorial guidelines, fact-checking principles, and content curation standards for digital stationery. Learn about our editorial policies today!'
   },
   '/editorial-policy': {
-    title: 'Editorial Policy & Content Standards | Precious Wishes',
+    title: 'Editorial Policy & Content Standards',
     description: 'Discover our editorial guidelines, fact-checking principles, and content curation standards for digital stationery. Learn about our editorial policies today!'
   },
   '/blog': {
-    title: 'Greeting Card Guides & Wish Ideas | Precious Wishes',
+    title: 'Greeting Card Guides & Wish Ideas',
     description: 'Explore expert guides on writing touching birthday wishes, choosing ambient soundscapes, and digital card etiquette. Read our latest articles and learn more!'
   },
   '/sitemap': {
-    title: 'HTML Site Directory & Page Index | Precious Wishes',
+    title: 'HTML Site Directory & Page Index',
     description: 'Navigate all pages, greeting card categories, template galleries, and blog articles across Precious Wishes. Explore our comprehensive site directory now!'
   },
   '/admin': {
-    title: 'Admin Control Center & Management | Precious Wishes',
+    title: 'Admin Control Center & Management',
     description: 'Secure administration panel for managing templates, site features, and digital card configurations. Sign in to your authorized administrator account now!',
     noindex: true
   }
@@ -609,19 +574,39 @@ export function getMetadataForPath(rawPath: string): ResolvedMetadata {
     };
   }
 
-  // 5. Shared wish/card receiving routes (/w/:id, /c/:id, /v/:id)
-  if (/^\/(w|c|v)\//.test(cleanPath)) {
+  // 5. Shared wish/card receiving routes (/w/:id, /c/:id, /v/:id, /card, /view, /open, etc. and query param cards)
+  const isSharedCardRoute = /^\/(w|c|v|card|view|open)(\/|$)/.test(cleanPath) ||
+    /^\/(christmas|halloween|deepawali)\/[^/]+$/.test(cleanPath) ||
+    rawPath.includes('?c=') || rawPath.includes('?card=') || rawPath.includes('?s=') || rawPath.includes('?sender=') || rawPath.includes('?wishId=');
+
+  if (isSharedCardRoute) {
+    let senderName = '';
+    try {
+      const qIdx = rawPath.indexOf('?');
+      if (qIdx !== -1) {
+        const searchParams = new URLSearchParams(rawPath.substring(qIdx));
+        senderName = searchParams.get('s') || searchParams.get('sender') || '';
+      }
+    } catch {}
+
+    const cleanSender = senderName.trim();
+    const dynamicOgTitle = cleanSender 
+      ? `You received a 3D musical card from ${cleanSender} ✉️`
+      : 'Someone sent you a 3D musical card ✉️';
+    const dynamicOgDesc = 'Tap to break the wax seal and open your animated greeting card.';
+    const envelopeImage = `${BASE_APEX_URL}/og-envelope.png`;
+
     return {
-      title: formatSeoTitle('Interactive 3D Greeting Card & Wish'),
-      description: formatSeoDescription('You have received a special interactive 3D greeting card with personalized wishes, custom animation, and ambient music.'),
+      title: dynamicOgTitle,
+      description: dynamicOgDesc,
       keywords: DEFAULT_KEYWORDS,
       canonicalUrl,
       ogType: 'website',
-      ogImage: DEFAULT_OG_IMAGE,
+      ogImage: envelopeImage,
       ogImageWidth: 1200,
       ogImageHeight: 630,
       ogImageType: 'image/png',
-      ogImageAlt: 'Interactive 3D Greeting Card - Precious Wishes',
+      ogImageAlt: dynamicOgTitle,
       siteName: SEO_BRAND_NAME,
       twitterCard: 'summary_large_image',
       noindex: true
@@ -858,9 +843,9 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
         "datePublished": "2026-01-01",
         "dateModified": "2026-11-18",
         "author": {
-          "@type": "Organization",
-          "name": "Precious Wishes Editorial Team",
-          "url": `${BASE_APEX_URL}/editorial-policy`
+          "@type": "Person",
+          "name": (post as any).author || "Kisura N. Wijeweera",
+          "url": `${BASE_APEX_URL}/about`
         },
         "publisher": {
           "@type": "Organization",

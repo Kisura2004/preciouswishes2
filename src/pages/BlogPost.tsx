@@ -232,7 +232,7 @@ export default function BlogPost() {
                 className="group p-5 border border-stone-150 hover:border-stone-250 bg-white rounded-2xl transition flex flex-col justify-between h-40"
               >
                 <div className="space-y-1.5">
-                  <span className="text-[9px] font-mono font-bold text-stone-400 uppercase tracking-widest">{rel.category}</span>
+                  <span className="text-[9px] font-mono font-bold text-stone-600 uppercase tracking-widest">{rel.category}</span>
                   <h4 className="text-xs sm:text-sm font-bold text-stone-950 group-hover:text-stone-800 leading-snug">
                     {rel.title}
                   </h4>

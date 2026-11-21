@@ -842,7 +842,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "the-evolution-of-christmas-cards-and-holiday-gifting",
     title: "From Victorian Pen Strokes to Digital Keepsakes: The Fascinating History of Christmas Cards and Holiday Gifting",
     description: "A journey through 180 years of holiday tradition: how Sir Henry Cole's 1843 London card sparked a worldwide ritual, how modest winter tokens evolved into modern gift-giving, and why personal holiday sentiments still outshine material gifts.",
-    author: "PreciousWishes Editorial Team",
+    author: "Kisura N. Wijeweera",
     date: "November 19, 2026",
     readTime: "7 min read",
     category: "Holiday & Culture",

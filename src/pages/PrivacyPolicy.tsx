@@ -25,7 +25,7 @@ export default function PrivacyPolicy() {
   ];
 
   useDocumentMetadata({
-    title: "Privacy Policy & Cookie Disclosures | PreciousWishes",
+    title: "Privacy Policy & Cookie Disclosures",
     description: "Read our official Privacy Policy. PreciousWishes operates a privacy-first, zero-registration platform with clear Google AdSense cookie disclosures, GDPR, CCPA, and COPPA protections.",
     keywords: "privacy policy, zero data collection, google adsense cookies, dart cookies, gdpr compliant ecard, ccpa privacy, safe digital greeting cards",
     canonicalUrl: "https://preciouswishes.com/privacy-policy",

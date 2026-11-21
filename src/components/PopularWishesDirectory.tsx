@@ -206,7 +206,7 @@ export const PopularWishesDirectory: React.FC<PopularWishesDirectoryProps> = ({
               </div>
 
               <div>
-                <span className="text-[10px] font-mono text-stone-400 uppercase tracking-widest block mb-0.5">
+                <span className="text-[10px] font-mono text-stone-600 uppercase tracking-widest block mb-0.5">
                   {item.category}
                 </span>
                 <h3 className="text-sm font-serif font-bold text-stone-900 group-hover:text-amber-700 transition-colors leading-snug">

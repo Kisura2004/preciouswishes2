@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Eye, ArrowRight, Music, Tag, PlusCircle, Heart, Search, SlidersHorizontal, X } from 'lucide-react';
-import { db, collection, onSnapshot } from '../lib/firebase';
+import { db } from '../lib/firebase';
+import { collection, getDocs } from 'firebase/firestore';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import CardOpeningSimulation from '../components/CardOpeningSimulation';
 import { GalleryCardThumbnail } from '../components/GalleryCardThumbnail';
@@ -17,16 +18,17 @@ export default function Gallery() {
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   useDocumentMetadata({
-    title: "Curated E-Card Gallery | PreciousWishes",
+    title: "Curated E-Card Gallery",
     description: "Explore handcrafted digital e-cards featuring warm cozy aesthetics, physical envelope opening physics, customized typography, and peaceful soundscapes.",
     keywords: "ecard gallery, digital greeting cards, e-card showcase, birthday card gallery, cozy digital wishes"
   });
 
   useEffect(() => {
-    // Listen for any community or user-saved gallery cards in Firestore
-    const unsub = onSnapshot(
-      collection(db, 'gallery_cards'),
-      (snapshot) => {
+    // One-time fetch of community or user-saved gallery cards from Firestore (no long-polling stream)
+    let isMounted = true;
+    getDocs(collection(db, 'gallery_cards'))
+      .then((snapshot) => {
+        if (!isMounted) return;
         const items: GalleryShowcaseCard[] = [];
         snapshot.forEach((doc) => {
           const data = doc.data();
@@ -51,14 +53,15 @@ export default function Gallery() {
         items.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
         setFirestoreItems(items);
         setLoading(false);
-      },
-      (err) => {
-        console.warn('Gallery Firestore realtime error (using curated showcase):', err);
-        setLoading(false);
-      }
-    );
+      })
+      .catch((err) => {
+        console.warn('Gallery Firestore fetch error (using curated showcase):', err);
+        if (isMounted) setLoading(false);
+      });
 
-    return () => unsub();
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   // Merge Curated Studio cards with Firestore cards (avoiding duplicates by id)

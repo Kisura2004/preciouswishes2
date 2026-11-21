@@ -78,7 +78,7 @@ export default function TemplateCategory() {
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      "name": `${content.title} | PreciousWishes`,
+      "name": content.title,
       "description": content.metaDescription,
       "url": canonicalUrl
     },

@@ -216,11 +216,17 @@ export default function DeepawaliCard() {
 
   useDocumentMetadata({
     title: hasSpecificReceivedWish
-      ? `${currentSender} wished you a Happy Deepawali ${festivalYear}! | PreciousWishes`
-      : `Free Deepawali (Diwali) Cards & Wishes ${festivalYear} | PreciousWishes`,
-    description: `Send beautiful Deepawali greeting cards online. Choose luminous diya themes, customize personal blessings, and share via WhatsApp.`,
+      ? (currentSender && currentSender !== 'A Caring Friend'
+          ? `You received a 3D musical card from ${currentSender} ✉️`
+          : `Someone sent you a 3D musical card ✉️`)
+      : `Free Deepawali (Diwali) Cards & Wishes ${festivalYear}`,
+    description: hasSpecificReceivedWish
+      ? 'Tap to break the wax seal and open your animated greeting card.'
+      : `Send beautiful Deepawali greeting cards online. Choose luminous diya themes, customize personal blessings, and share via WhatsApp.`,
     keywords: `diwali cards, deepawali greeting cards, shubh deepawali wishes ${festivalYear}, diwali greetings online, send diwali card whatsapp, rangoli ecard`,
     canonicalUrl,
+    ogImage: 'https://preciouswishes.com/og-envelope.png',
+    noindex: hasSpecificReceivedWish,
     structuredData: diwaliSchema
   });
 

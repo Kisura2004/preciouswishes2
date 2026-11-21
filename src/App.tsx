@@ -37,6 +37,7 @@ const QuickWish = lazy(() => import('./pages/QuickWish'));
 const DynamicSitemap = lazy(() => import('./pages/DynamicSitemap'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 import { usePageTracker } from './hooks/usePageTracker';
+import { useDocumentMetadata } from './hooks/useDocumentMetadata';
 
 // Core types & utilities
 import { CardDesign } from './types';
@@ -62,6 +63,110 @@ function PageFallback() {
 function PageTrackerRunner() {
   usePageTracker();
   return null;
+}
+
+function RecipientReceiverView({
+  design,
+  setDesign,
+  canvasOption,
+  customAlert,
+  setCustomAlert
+}: {
+  design: CardDesign;
+  setDesign: React.Dispatch<React.SetStateAction<CardDesign>>;
+  canvasOption: 'flat' | '3D';
+  customAlert: { message: string; title?: string } | null;
+  setCustomAlert: React.Dispatch<React.SetStateAction<{ message: string; title?: string } | null>>;
+}) {
+  const senderName = (((design as any)?.title || (design as any)?.senderName || '') as string).trim();
+  const receiverTitle = senderName && senderName !== 'Someone' && senderName !== 'Untitled Card'
+    ? `You received a 3D musical card from ${senderName} ✉️`
+    : `Someone sent you a 3D musical card ✉️`;
+
+  useDocumentMetadata({
+    title: receiverTitle,
+    description: 'Tap to break the wax seal and open your animated greeting card.',
+    ogImage: 'https://preciouswishes.com/og-envelope.png',
+    noindex: true
+  });
+
+  return (
+    <ErrorBoundary>
+      <div id="preciouswishes_receiver_app" className="min-h-screen text-[#4b2a33] flex flex-col font-sans selection:bg-amber-100 bg-[#fffdfa] overflow-x-hidden relative">
+      
+      {/* Minimalist Top Bar for Recipient with direct redirect to original website */}
+      <header className="absolute top-0 left-0 right-0 bg-white/90 backdrop-blur-md border-b border-stone-100 py-2.5 px-4 flex items-center justify-center z-40 transition-all select-none shadow-2xs">
+        <a
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            window.location.href = window.location.origin + '/';
+          }}
+          className="flex items-center gap-2 group hover:opacity-85 transition cursor-pointer p-1 rounded-xl"
+          title="Go to PreciousWishes Homepage"
+        >
+          <CatHeartLogo size={30} />
+          <span className="text-sm font-semibold tracking-tight text-stone-950 font-serif group-hover:text-amber-600 transition-colors">
+            PreciousWishes
+          </span>
+        </a>
+      </header>
+
+      <main className="flex-1 w-full max-w-4xl mx-auto p-4 pt-20 sm:p-6 sm:pt-24 md:p-8 md:pt-28 flex flex-col items-center justify-center animate-fadeIn">
+        <Suspense fallback={<PageFallback />}>
+          {canvasOption === 'flat' ? (
+            <div className="w-full max-w-xl flex flex-col items-center justify-center">
+              <CardWorkspace design={design} readOnly={true} />
+            </div>
+          ) : (
+            <CardOpeningSimulation design={design} onUpdateDesign={setDesign} readOnly={true} />
+          )}
+
+          {/* Quick Return Wish Generator for the Recipient */}
+          <RecipientReturnCard 
+            senderName={(design as any).title || (design as any).senderName || 'Your Friend'} 
+            defaultOccasion={design.occasion || 'general'} 
+          />
+        </Suspense>
+
+        {/* Direct CTA back to main app */}
+        <div className="mt-8 text-center">
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              window.location.href = window.location.origin + '/';
+            }}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-stone-50 text-stone-800 text-xs font-bold shadow-xs border border-stone-200 hover:border-amber-400 transition cursor-pointer"
+          >
+            <CatHeartLogo size={18} />
+            <span>Create your own card on PreciousWishes &rarr;</span>
+          </a>
+        </div>
+      </main>
+
+      {/* CUSTOM ALERT WARNING MODAL FOR RECEIVING VIEW */}
+      {customAlert && (
+        <div className="fixed inset-0 z-55 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-sm rounded-3xl border border-stone-200 bg-white p-6 shadow-2xl animate-fadeIn">
+            <h3 className="text-base font-bold text-stone-900 mb-2 font-serif">{customAlert.title || 'Information'}</h3>
+            <p className="text-xs text-stone-600 leading-relaxed mb-5">
+              {customAlert.message}
+            </p>
+            <div className="flex justify-end">
+              <button
+                onClick={() => setCustomAlert(null)}
+                className="rounded-xl bg-stone-950 hover:bg-stone-900 px-5 py-2 text-xs font-bold text-white transition cursor-pointer"
+              >
+                Dismiss Notice
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  </ErrorBoundary>
+  );
 }
 
 export default function App() {
@@ -245,83 +350,15 @@ export default function App() {
   // Recipient Receiver Mode Layout
   if (isReceiverMode) {
     return (
-      <ErrorBoundary>
-        <div id="preciouswishes_receiver_app" className="min-h-screen text-[#4b2a33] flex flex-col font-sans selection:bg-amber-100 bg-[#fffdfa] overflow-x-hidden relative">
-        
-        {/* Minimalist Top Bar for Recipient with direct redirect to original website */}
-        <header className="absolute top-0 left-0 right-0 bg-white/90 backdrop-blur-md border-b border-stone-100 py-2.5 px-4 flex items-center justify-center z-40 transition-all select-none shadow-2xs">
-          <a
-            href="/"
-            onClick={(e) => {
-              e.preventDefault();
-              window.location.href = window.location.origin + '/';
-            }}
-            className="flex items-center gap-2 group hover:opacity-85 transition cursor-pointer p-1 rounded-xl"
-            title="Go to PreciousWishes Homepage"
-          >
-            <CatHeartLogo size={30} />
-            <span className="text-sm font-semibold tracking-tight text-stone-950 font-serif group-hover:text-amber-600 transition-colors">
-              PreciousWishes
-            </span>
-          </a>
-        </header>
-
-        <main className="flex-1 w-full max-w-4xl mx-auto p-4 pt-20 sm:p-6 sm:pt-24 md:p-8 md:pt-28 flex flex-col items-center justify-center animate-fadeIn">
-          <Suspense fallback={<PageFallback />}>
-            {canvasOption === 'flat' ? (
-              <div className="w-full max-w-xl flex flex-col items-center justify-center">
-                <CardWorkspace design={design} readOnly={true} />
-              </div>
-            ) : (
-              <CardOpeningSimulation design={design} onUpdateDesign={setDesign} readOnly={true} />
-            )}
-
-            {/* Quick Return Wish Generator for the Recipient */}
-            <RecipientReturnCard 
-              senderName={design.title || 'Your Friend'} 
-              defaultOccasion={design.occasion || 'general'} 
-            />
-          </Suspense>
-
-          {/* Direct CTA back to main app */}
-          <div className="mt-8 text-center">
-            <a
-              href="/"
-              onClick={(e) => {
-                e.preventDefault();
-                window.location.href = window.location.origin + '/';
-              }}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-stone-50 text-stone-800 text-xs font-bold shadow-xs border border-stone-200 hover:border-amber-400 transition cursor-pointer"
-            >
-              <CatHeartLogo size={18} />
-              <span>Create your own card on PreciousWishes &rarr;</span>
-            </a>
-          </div>
-        </main>
-
-        {/* CUSTOM ALERT WARNING MODAL FOR RECEIVING VIEW */}
-        {customAlert && (
-          <div className="fixed inset-0 z-55 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-            <div className="w-full max-w-sm rounded-3xl border border-stone-200 bg-white p-6 shadow-2xl animate-fadeIn">
-              <h3 className="text-base font-bold text-stone-900 mb-2 font-serif">{customAlert.title || 'Information'}</h3>
-              <p className="text-xs text-stone-600 leading-relaxed mb-5">
-                {customAlert.message}
-              </p>
-              <div className="flex justify-end">
-                <button
-                  onClick={() => setCustomAlert(null)}
-                  className="rounded-xl bg-stone-950 hover:bg-stone-900 px-5 py-2 text-xs font-bold text-white transition cursor-pointer"
-                >
-                  Dismiss Notice
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-    </ErrorBoundary>
-  );
-}
+      <RecipientReceiverView
+        design={design}
+        setDesign={setDesign}
+        canvasOption={canvasOption}
+        customAlert={customAlert}
+        setCustomAlert={setCustomAlert}
+      />
+    );
+  }
 
   // Standard Multi-Page Site Navigation Layout
   return (
@@ -353,6 +390,12 @@ export default function App() {
               <Route path="/wish" element={<WishCard />} />
               <Route path="/w/:wishId" element={<UniversalWishLoader />} />
               <Route path="/w" element={<UniversalWishLoader />} />
+              <Route path="/card" element={<UniversalWishLoader />} />
+              <Route path="/card/:wishId" element={<UniversalWishLoader />} />
+              <Route path="/view" element={<UniversalWishLoader />} />
+              <Route path="/view/:wishId" element={<UniversalWishLoader />} />
+              <Route path="/open" element={<UniversalWishLoader />} />
+              <Route path="/open/:wishId" element={<UniversalWishLoader />} />
               {/* CHRISTMAS SPECIAL EVENT CARD MAKER */}
               <Route path="/christmas" element={<ChristmasCard />} />
               <Route path="/christmas-card" element={<ChristmasCard />} />

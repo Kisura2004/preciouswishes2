@@ -38,18 +38,14 @@ export default function Footer() {
     { label: 'Curated Wishes & Quotes Library', path: '/wishes', title: 'Over 200+ human-written messages, sentiments, and literary quotes' },
   ];
 
-  // 3. Trust & Google E-E-A-T Editorial Standards
+  // 3. Trust & Core Company Links
   const trustAndLegalLinks = [
-    { label: 'Our Story & Design Craft', path: '/about', title: 'Learn about our human-centered stationery publisher' },
-    { label: 'Contact & Support Desk', path: '/contact', title: 'Get in touch with our design editors and support team' },
-    { label: 'Privacy Policy & Data Sovereignty', path: '/privacy-policy', title: 'Strict zero-server message storage policy' },
+    { label: 'About Our Mission & Creator', path: '/about', title: 'Learn about our independent digital stationery platform' },
+    { label: 'Contact & Support Desk', path: '/contact', title: 'Get in touch with our design and support team' },
+    { label: 'Privacy Policy', path: '/privacy-policy', title: 'Strict zero-server message storage policy' },
     { label: 'Terms of Service', path: '/terms-of-service', title: 'Platform terms, fair usage, and guarantees' },
-    { label: 'Editorial & Fact-Checking Policy', path: '/editorial-policy', title: 'Our human curation and quality review standards' },
-    { label: 'Monthly Curation Log', path: '/curation', title: 'Changelog of handcrafted card templates and wishes' },
-    { label: '100% Free Platform Guarantee', path: '/pricing', title: 'Why PreciousWishes is forever free without paywalls' },
     { label: 'Frequently Asked Questions (FAQ)', path: '/faq', title: 'Answers about card sharing, music, and envelope physics' },
-    { label: 'Greeting Card Blog & Guides', path: '/blog', title: 'Guides on card writing etiquette and design' },
-    { label: 'Dynamic XML Sitemap', path: '/sitemap.xml', title: 'Complete crawlable directory of all pages' },
+    { label: 'Greeting Card Blog & Guides', path: '/blog', title: 'Guides on card writing etiquette and design' }
   ];
 
   return (
@@ -157,9 +153,6 @@ export default function Footer() {
             <a href="tel:+94783790678" className="hover:text-stone-900 underline font-medium font-mono">Ads: +94 783790678</a>
             <Link to="/privacy-policy" className="hover:text-stone-900 underline font-medium">Privacy Policy</Link>
             <Link to="/terms-of-service" className="hover:text-stone-900 underline">Terms of Service</Link>
-            <Link to="/editorial-policy" className="hover:text-stone-900 underline">Editorial Policy</Link>
-            <Link to="/pricing" className="hover:text-stone-900 underline">Free Guarantee</Link>
-            <a href="/googlec2e2e0415fd16888.html" className="hover:text-stone-900" target="_blank" rel="noreferrer">Google Verification</a>
           </div>
         </div>
 

@@ -59,6 +59,12 @@ export const DISALLOWED_ROUTES = [
   '/v/',
   '/w/',
   '/w/*',
+  '/card',
+  '/card/*',
+  '/view',
+  '/view/*',
+  '/open',
+  '/open/*',
   '/*/:wishId',
   '/christmas/:wishId',
   '/deepawali/:wishId',
@@ -71,6 +77,7 @@ export const DISALLOWED_ROUTES = [
 /**
  * Generates automated, SEO-optimized robots.txt crawler directives.
  * Explicitly allows all crawlers (User-agent: *, Allow: /), blocks private/admin/API routes,
+ * ensures Googlebot and Mediapartners-Google can crawl all public assets,
  * and explicitly points to Sitemap: https://preciouswishes.com/sitemap.xml.
  */
 export function generateRobotsTxt(options: RobotsOptions = {}): string {
@@ -80,6 +87,14 @@ export function generateRobotsTxt(options: RobotsOptions = {}): string {
 # PreciousWishes robots.txt Directives
 # Dynamic Search Engine Crawling & Indexation Configuration
 # ==============================================================================
+
+# Googlebot Directives: Full access to public pages, CSS, JS, and assets
+User-agent: Googlebot
+Allow: /
+Allow: /*.js
+Allow: /*.css
+Allow: /assets/
+${DISALLOWED_ROUTES.map((r) => `Disallow: ${r}`).join('\n')}
 
 # Universal Crawler Directives: Allow all crawlers
 User-agent: *

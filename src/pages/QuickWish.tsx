@@ -41,7 +41,7 @@ export default function QuickWish() {
 
   // SEO Document Metadata
   useDocumentMetadata({
-    title: 'Free Daily Wishes Platform: Wish Friends & Cheer People Up | PreciousWishes',
+    title: 'Free Daily Wishes Platform: Wish Friends & Cheer People Up',
     description: 'Send energetic birthday wishes, good luck confetti with horns, and daily cheer-up cards in moments. Pick a vibe, select a template, and get an instant shareable 3D gift box link. 100% free with no sign-up.',
     keywords: 'wish friends, cheer people, cheerup a friend, free daily wishes, free wish platform, preciouswishes.com, birthday wish generator, good luck wish, online gift box unboxing, send wishes online'
   });
@@ -564,7 +564,7 @@ export default function QuickWish() {
 
         {/* Compliant AdSense Banner */}
         <div className="pt-4">
-          <AdSenseBanner slot="7890123456" />
+          <AdSenseBanner format="auto" />
         </div>
 
       </section>

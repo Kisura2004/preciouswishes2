@@ -73,6 +73,7 @@ async function prerenderSSG() {
   const filesToCopy = [
     'sitemap.xml',
     'robots.txt',
+    'ads.txt',
     'site.webmanifest',
     'favicon.ico',
     'favicon.svg',
@@ -84,7 +85,8 @@ async function prerenderSSG() {
     'favicon-16x16.png',
     'logo.png',
     'logo.svg',
-    'preview-banner.png'
+    'preview-banner.png',
+    'og-envelope.png'
   ];
   for (const file of filesToCopy) {
     const src = path.join(publicDir, file);

@@ -34,7 +34,7 @@ export default function DynamicSitemap() {
 
   // Document metadata for search bots and crawlers
   useDocumentMetadata({
-    title: "Dynamic XML Sitemap & Search Engine Index | PreciousWishes",
+    title: "Dynamic XML Sitemap & Search Engine Index",
     description: "Complete dynamic XML sitemap indexing all interactive e-card routes, festival wishes, card templates, and editorial blog posts for Google Search and web crawlers.",
     keywords: "sitemap.xml, dynamic sitemap, e-card routes, blog sitemap, google index, preciouswishes sitemap"
   });

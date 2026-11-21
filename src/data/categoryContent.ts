@@ -31,7 +31,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     id: "birthday",
     title: "Birthday Greeting Cards & Heartfelt Wishes",
     tagline: "Celebrate life's precious milestones with bespoke digital stationery and melodic chimes",
-    metaTitle: "Free Birthday Cards Online: 3D E-Cards & Wishes Maker | PreciousWishes",
+    metaTitle: "Free Birthday Cards Online: 3D E-Cards & Wishes Maker",
     metaDescription: "Design custom birthday cards with 3D envelope unboxing, cake stamps, and ambient chimes. Explore 30+ curated birthday wishes for friends, family, and coworkers.",
     keywords: "free birthday cards, birthday card maker, online birthday wishes, birthday ecard with music, happy birthday card generator, milestone birthday wishes",
     editorialIntro: [
@@ -193,7 +193,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     id: "wedding",
     title: "Wedding Congratulations Cards & Marriage Wishes",
     tagline: "Honor two souls joining in lifelong devotion with romantic stationery and golden harmonies",
-    metaTitle: "Free Wedding Cards Online: 3D Congratulations E-Cards | PreciousWishes",
+    metaTitle: "Free Wedding Cards Online: 3D Congratulations E-Cards",
     metaDescription: "Celebrate the newlyweds with elegant digital wedding cards. 3D unboxing envelopes, romantic soundscapes, and 30+ touching wedding wishes and blessings.",
     keywords: "wedding cards, free wedding ecard, wedding congratulations card, marriage wishes, wedding blessing card, romantic card maker, free wedding card generator",
     editorialIntro: [
@@ -292,7 +292,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     id: "anniversary",
     title: "Anniversary Celebration Cards & Devotion Wishes",
     tagline: "Commemorate the enduring triumph of shared years, patient devotion, and deep partnership",
-    metaTitle: "Free Anniversary Cards Online: Romantic E-Cards & Wishes | PreciousWishes",
+    metaTitle: "Free Anniversary Cards Online: Romantic E-Cards & Wishes",
     metaDescription: "Create romantic anniversary cards with 3D folding envelopes and soft acoustic soundscapes. Explore touching anniversary messages for partners and parents.",
     keywords: "anniversary cards, free anniversary ecard, wedding anniversary wishes, romantic anniversary card, anniversary card maker, happy anniversary message",
     editorialIntro: [
@@ -358,7 +358,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     id: "thankyou",
     title: "Thank You & Gratitude Greeting Cards",
     tagline: "Express profound appreciation for kindness, hospitality, mentorship, and generous gifts",
-    metaTitle: "Free Thank You Cards Online: Custom Gratitude E-Cards | PreciousWishes",
+    metaTitle: "Free Thank You Cards Online: Custom Gratitude E-Cards",
     metaDescription: "Send heartfelt thank you cards online. Choose botanical deckle edges, soothing ambient audio, and 20+ authentic gratitude messages for kindness and support.",
     keywords: "thank you cards, free thank you ecard, gratitude card maker, appreciation cards online, thank you note generator, send thank you card",
     editorialIntro: [
@@ -410,7 +410,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     id: "getwell",
     title: "Get Well Soon & Restorative Healing Cards",
     tagline: "Wrap sick or recovering loved ones in soft comfort, gentle thoughts, and healing patience",
-    metaTitle: "Free Get Well Soon Cards Online: Healing E-Cards & Wishes | PreciousWishes",
+    metaTitle: "Free Get Well Soon Cards Online: Healing E-Cards & Wishes",
     metaDescription: "Comfort loved ones with gentle get well cards. Calming natural landscapes, soothing chime audio, and compassionate recovery messages with zero reply pressure.",
     keywords: "get well soon cards, free get well ecard, healing wishes, recovery greeting cards, comforting card maker, get well message ideas",
     editorialIntro: [
@@ -466,7 +466,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     id: "congratulations",
     title: "Congratulations & Triumphant Celebration Cards",
     tagline: "Celebrate new jobs, hard-earned promotions, graduations, and monumental victories",
-    metaTitle: "Free Congratulations Cards Online: Celebration E-Cards | PreciousWishes",
+    metaTitle: "Free Congratulations Cards Online: Celebration E-Cards",
     metaDescription: "Honor achievements with celebratory fanfare music, golden confetti, and custom congratulations cards. Perfect for promotions, new homes, and victories.",
     keywords: "congratulations cards, free congratulations ecard, achievement card maker, congrats ecard with sound, celebrate victory online",
     editorialIntro: [
@@ -518,7 +518,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     id: "sympathy",
     title: "Sympathy, Condolence & Bereavement Cards",
     tagline: "Offer tender, quiet solace to those walking through the valley of grief and heartbreak",
-    metaTitle: "Free Sympathy Cards Online: Condolence E-Cards & Solace | PreciousWishes",
+    metaTitle: "Free Sympathy Cards Online: Condolence E-Cards & Solace",
     metaDescription: "Send gentle digital sympathy cards. Soothing natural watercolors, soft acoustic cello melodies, and respectful condolence words with zero conversational pressure.",
     keywords: "sympathy cards, free sympathy ecard, condolence cards online, bereavement wishes, words of comfort for loss, digital sympathy card maker",
     editorialIntro: [
@@ -574,7 +574,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     id: "goodluck",
     title: "Good Luck & New Beginnings Cards",
     tagline: "Inspire courage, focus, and radiant fortune for bold new chapters and adventures",
-    metaTitle: "Free Good Luck Cards Online: Best Wishes & Courage E-Cards | PreciousWishes",
+    metaTitle: "Free Good Luck Cards Online: Best Wishes & Courage E-Cards",
     metaDescription: "Send inspirational good luck cards for exams, job interviews, competitions, and new adventures. Ambient starry horizons and energizing music soundscapes.",
     keywords: "good luck cards, free good luck ecard, best wishes card, good luck for exams, interview good luck message, digital good luck card maker",
     editorialIntro: [
@@ -621,7 +621,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     id: "christmas",
     title: "Christmas & Holiday Greeting Cards",
     tagline: "Fill homes with festive warmth, winter wonderland landscapes, and joyous chimes",
-    metaTitle: "Free Christmas Cards Online: Holiday E-Cards & Wishes | PreciousWishes",
+    metaTitle: "Free Christmas Cards Online: Holiday E-Cards & Wishes",
     metaDescription: "Design magical Christmas cards with 3D envelope physics, snowflake patterns, pine tree stamps, and cozy holiday carols. Free instant WhatsApp share links.",
     keywords: "christmas cards, free christmas ecard, holiday card maker, merry christmas wishes online, holiday greeting cards, 3d christmas cards",
     editorialIntro: [
@@ -673,7 +673,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     id: "mothersday",
     title: "Mother's Day Cards & Heartfelt Mom Wishes",
     tagline: "Honor maternal grace, selfless sacrifice, and unconditional love with floral stationery",
-    metaTitle: "Free Mother's Day Cards Online: E-Cards for Mom | PreciousWishes",
+    metaTitle: "Free Mother's Day Cards Online: E-Cards for Mom",
     metaDescription: "Design touching Mother's Day cards with blush floral botanicals, gentle harp melodies, and 20+ heartfelt messages honoring moms, grandmothers, and mentors.",
     keywords: "mothers day cards, free mothers day ecard, mom cards online, mothers day wishes, send mothers day card, card maker for mom",
     editorialIntro: [
@@ -721,7 +721,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     id: "graduation",
     title: "Graduation Congratulations Cards & Bright Horizons",
     tagline: "Applaud academic triumph, relentless perseverance, and the exciting dawn of adulthood",
-    metaTitle: "Free Graduation Cards Online: 3D Congratulations E-Cards | PreciousWishes",
+    metaTitle: "Free Graduation Cards Online: 3D Congratulations E-Cards",
     metaDescription: "Honor new graduates with customized congratulations cards. Graduation cap stamps, triumphant fanfare music, and inspiring messages for high school and college grads.",
     keywords: "graduation cards, free graduation ecard, college graduation wishes, high school grad cards, congrats graduate card generator",
     editorialIntro: [
@@ -764,7 +764,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     id: "thanksgiving",
     title: "Thanksgiving Cards & Autumn Harvest Blessings",
     tagline: "Gather hearts in gratitude, golden leaves, and comforting autumn celebrations",
-    metaTitle: "Free Thanksgiving Cards Online: Harvest Blessings E-Cards | PreciousWishes",
+    metaTitle: "Free Thanksgiving Cards Online: Harvest Blessings E-Cards",
     metaDescription: "Send warm Thanksgiving cards with cozy autumn hues, harvest pumpkin art, ambient music, and 20+ grateful messages for friends, family, and hosts.",
     keywords: "thanksgiving cards, free thanksgiving ecard, harvest blessing card, gratitude ecards, thanksgiving message ideas",
     editorialIntro: [
@@ -802,7 +802,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     id: "girlfriend",
     title: "National Girlfriend's Day & Romantic Appreciation Cards",
     tagline: "Celebrate your girlfriend with aesthetic watercolor palettes, romantic piano, and sweet love notes",
-    metaTitle: "National Girlfriend's Day Cards Online: Romantic E-Cards | PreciousWishes",
+    metaTitle: "National Girlfriend's Day Cards Online: Romantic E-Cards",
     metaDescription: "Celebrate National Girlfriend's Day and romance with aesthetic digital cards. Studio Ghibli watercolors, gentle piano, and 25+ touching romantic messages.",
     keywords: "girlfriends day cards, romantic girlfriend cards, national girlfriends day ecard, cute cards for girlfriend, romantic love messages",
     editorialIntro: [
@@ -845,7 +845,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     id: "baby",
     title: "New Baby & Newborn Welcome Cards",
     tagline: "Welcome precious new life with pastel stationery, lullaby chimes, and loving blessings",
-    metaTitle: "Free New Baby Cards Online: Newborn Congratulations E-Cards | PreciousWishes",
+    metaTitle: "Free New Baby Cards Online: Newborn Congratulations E-Cards",
     metaDescription: "Welcome a sweet newborn into the world with custom baby congratulations cards. Soft lullaby music box chimes, pastel balloons, and heartfelt blessings for parents.",
     keywords: "new baby cards, free newborn ecard, baby shower cards, welcome baby wishes, baby congratulations generator",
     editorialIntro: [
@@ -883,7 +883,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     id: "apology",
     title: "Sincere Apology & I'm Sorry Cards",
     tagline: "Extend humble amends, heartfelt reconciliation, and tender reassurance across distances",
-    metaTitle: "Free I'm Sorry & Apology Cards Online: Solace E-Cards | PreciousWishes",
+    metaTitle: "Free I'm Sorry & Apology Cards Online: Solace E-Cards",
     metaDescription: "Send thoughtful apology cards with humble watercolor tones, quiet cello soundscapes, and sincere words of reconciliation with no pressure.",
     keywords: "apology cards, im sorry ecard, sincere apology message, reconciliation card maker, forgive me card",
     editorialIntro: [

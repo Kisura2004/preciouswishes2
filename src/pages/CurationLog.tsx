@@ -40,7 +40,7 @@ const CURATION_ENTRIES: CurationEntry[] = [
       "Streamlined Short Seasonal Links: Standardized seasonal links to clean, compact /w/:wishId routes, reducing link payload size by over 70%.",
       "Handcrafted Physical Atelier Additions: Released Forest Emerald Gold Filigree, Sacred Terracotta Diya Rangoli, and Botanical Eucalyptus Deckle Edge cards."
     ],
-    auditedBy: "Julian Thorne (Lead Audio Acoustician) & Maya Lin (Lead Typography & UI)"
+    auditedBy: "Kisura N. Wijeweera (Lead Developer & Designer)"
   },
   {
     version: "v2.6.0",
@@ -55,7 +55,7 @@ const CURATION_ENTRIES: CurationEntry[] = [
       "Verified Authorized Digital Sellers (ads.txt) endpoint complying with IAB Tech Lab standards.",
       "Conducted site-wide copy and typography audit ensuring 100% clean typography without informal emoji clutter in editorial sections."
     ],
-    auditedBy: "Elena Vasquez (Creative Director) & Julian Thorne (Cultural Etiquette)"
+    auditedBy: "Kisura N. Wijeweera (Lead Developer & Designer)"
   },
   {
     version: "v2.5.0",
@@ -70,7 +70,7 @@ const CURATION_ENTRIES: CurationEntry[] = [
       "Enhanced mobile touch gestures for responsive envelope opening on iOS Safari and Android Chrome.",
       "Created 100+ original Halloween greeting quotes categorized by relationship and tone."
     ],
-    auditedBy: "Liam Vance (UX Architect) & Maya Lin (Visual Stylist)"
+    auditedBy: "Kisura N. Wijeweera (Lead Developer & Designer)"
   },
   {
     version: "v2.4.0",
@@ -85,7 +85,7 @@ const CURATION_ENTRIES: CurationEntry[] = [
       "Zero-database URL serialization optimization reducing payload string size by 35% via LZ compression.",
       "Implemented AdSense-compliant Cookie Consent Banner supporting GDPR and CCPA requirements."
     ],
-    auditedBy: "Liam Vance (UX Architect) & Elena Vasquez (Creative Director)"
+    auditedBy: "Kisura N. Wijeweera (Lead Developer & Designer)"
   },
   {
     version: "v2.3.0",
@@ -100,7 +100,7 @@ const CURATION_ENTRIES: CurationEntry[] = [
       "Formulated 4-part heartfelt messaging framework incorporated into all editorial inspiration libraries.",
       "Launched Editorial Policy and Content Quality Guidelines establishing human authorship standards."
     ],
-    auditedBy: "Elena Vasquez (Creative Director) & Julian Thorne (Etiquette Consultant)"
+    auditedBy: "Kisura N. Wijeweera (Lead Developer & Designer)"
   },
   {
     version: "v2.0.0",
@@ -115,7 +115,7 @@ const CURATION_ENTRIES: CurationEntry[] = [
       "Published initial comprehensive Etiquette Guides for Milestone Birthdays and Wedding Toasts.",
       "Guaranteed perpetual free tier funded entirely by respectful, non-intrusive advertising."
     ],
-    auditedBy: "Full Editorial Board & Engineering Staff"
+    auditedBy: "Kisura N. Wijeweera (Lead Developer & Designer)"
   }
 ];
 
@@ -131,14 +131,14 @@ export default function CurationLog() {
     {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
-      "name": "Curation Log & Ongoing Structural Maintenance Journal | PreciousWishes",
+      "name": "Curation Log & Ongoing Structural Maintenance Journal",
       "description": "Chronological log of editorial additions, seasonal template releases, audio synthesis upgrades, and quality assurance maintenance at PreciousWishes.",
       "url": "https://preciouswishes.com/curation"
     }
   ];
 
   useDocumentMetadata({
-    title: "Curation & Structural Maintenance Log | PreciousWishes",
+    title: "Curation & Structural Maintenance Log",
     description: "Explore the ongoing curation, monthly stationery updates, quality assurance audits, and structural maintenance records of PreciousWishes.",
     keywords: "curation log, website changelog, structural maintenance, stationery updates, quality audits, preciouswishes history",
     canonicalUrl: "https://preciouswishes.com/curation",

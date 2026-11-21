@@ -3,6 +3,33 @@
 # Dynamic Search Engine Crawling & Indexation Configuration
 # ==============================================================================
 
+# Googlebot Directives: Full access to public pages, CSS, JS, and assets
+User-agent: Googlebot
+Allow: /
+Allow: /*.js
+Allow: /*.css
+Allow: /assets/
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin/*
+Disallow: /c/
+Disallow: /v/
+Disallow: /w/
+Disallow: /w/*
+Disallow: /card
+Disallow: /card/*
+Disallow: /view
+Disallow: /view/*
+Disallow: /open
+Disallow: /open/*
+Disallow: /*/:wishId
+Disallow: /christmas/:wishId
+Disallow: /deepawali/:wishId
+Disallow: /halloween/:wishId
+Disallow: /create?*
+Disallow: /*?template=*
+Disallow: /*?from=*
+
 # Universal Crawler Directives: Allow all crawlers
 User-agent: *
 Allow: /
@@ -13,6 +40,12 @@ Disallow: /c/
 Disallow: /v/
 Disallow: /w/
 Disallow: /w/*
+Disallow: /card
+Disallow: /card/*
+Disallow: /view
+Disallow: /view/*
+Disallow: /open
+Disallow: /open/*
 Disallow: /*/:wishId
 Disallow: /christmas/:wishId
 Disallow: /deepawali/:wishId

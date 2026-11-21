@@ -58,8 +58,9 @@ export default function AdSenseBanner({
     }
   }, [isVisible]);
 
-  // Only assign valid numeric ad slot IDs (not the account publisher ID)
-  const validSlot = slot && slot !== '3327472051439291' && /^\d{8,12}$/.test(slot) ? slot : undefined;
+  // Only assign valid numeric ad slot IDs (not the account publisher ID or dummy strings)
+  const isDummySlot = slot === '7890123456' || slot === '1234567890' || slot === '0123456789';
+  const validSlot = slot && !isDummySlot && slot !== '3327472051439291' && /^\d{8,12}$/.test(slot) ? slot : undefined;
 
   return (
     <aside
@@ -67,7 +68,7 @@ export default function AdSenseBanner({
       aria-label="Advertisement"
       className={`w-full max-w-4xl mx-auto my-8 px-4 text-center ${className}`}
     >
-      <div className="text-[10px] font-mono uppercase tracking-widest text-stone-400 mb-1 select-none">
+      <div className="text-[10px] font-mono uppercase tracking-widest text-stone-600 mb-1 select-none">
         Advertisement
       </div>
       <div

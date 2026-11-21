@@ -12,19 +12,25 @@ export default function UniversalWishLoader() {
   const { wishId } = useParams<{ wishId: string }>();
   const [searchParams] = useSearchParams();
 
-  // Dynamic user-shared wishes are unlisted/private and should never be indexed
-  useDocumentMetadata({
-    title: 'Personal Wish Card',
-    description: 'An interactive digital greeting card shared just for you.',
-    noindex: true
-  });
-
   // Quick wish params from URL fallback
   const sParam = searchParams.get('s') || searchParams.get('sender') || '';
   const toParam = searchParams.get('to') || searchParams.get('recipient') || '';
   const tParam = (searchParams.get('t') || searchParams.get('type') || '') as QuickWishData['quickWishType'];
   const mParam = searchParams.get('m') || searchParams.get('msg') || searchParams.get('message') || '';
   const tidParam = searchParams.get('tid') || searchParams.get('template') || searchParams.get('templateId') || '';
+
+  // Dynamic user-shared wishes: Social preview metadata (WhatsApp / iMessage) without indexing
+  const senderDisplay = sParam.trim();
+  const dynamicCardTitle = senderDisplay
+    ? `You received a 3D musical card from ${senderDisplay} ✉️`
+    : `Someone sent you a 3D musical card ✉️`;
+
+  useDocumentMetadata({
+    title: dynamicCardTitle,
+    description: 'Tap to break the wax seal and open your animated greeting card.',
+    ogImage: 'https://preciouswishes.com/og-envelope.png',
+    noindex: true
+  });
 
   const [quickWishData, setQuickWishData] = useState<QuickWishData | null>(() => {
     if (sParam || tidParam) {

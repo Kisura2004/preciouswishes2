@@ -166,7 +166,7 @@ export default function Home() {
   };
 
   useDocumentMetadata({
-    title: "Digital Greeting Cards & Celebration Wishes | PreciousWishes",
+    title: "Digital Greeting Cards & Celebration Wishes",
     description: "Design meaningful digital greeting cards and celebration wishes with gentle ambient music, 3D envelope physics, and instant shareable links. Zero sign-up required.",
     keywords: "digital greeting cards, celebration wishes, e-cards with music, send birthday wishes, online greetings, wedding wishes, holiday cards, diwali wishes, christmas cards, animated greeting cards",
     structuredData: homeSchema

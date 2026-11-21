@@ -7,14 +7,14 @@ export default function EditorialPolicy() {
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      "name": "Editorial Standards & Content Quality Guidelines | PreciousWishes",
+      "name": "Editorial Standards & Content Quality Guidelines",
       "description": "Learn about the curation process, editorial standards, and content maintenance behind PreciousWishes digital stationery.",
       "url": "https://preciouswishes.com/editorial-policy"
     }
   ];
 
   useDocumentMetadata({
-    title: "Editorial Standards & Curation Guidelines | PreciousWishes",
+    title: "Editorial Standards & Curation Guidelines",
     description: "Our commitment to quality, originality, ongoing curation, and factual accuracy across all greeting card templates, wishes, and etiquette guides.",
     keywords: "editorial standards, content curation guidelines, ongoing maintenance, quality assurance, preciouswishes editorial",
     canonicalUrl: "https://preciouswishes.com/editorial-policy",

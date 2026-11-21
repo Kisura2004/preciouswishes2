@@ -22,7 +22,7 @@ export interface SitemapResult {
   timestamp: string;
 }
 
-// Known template categories to expand for /templates/:category
+// Known canonical template categories to expand for /templates/:category
 export const EXPANDABLE_TEMPLATE_CATEGORIES = [
   'birthday',
   'wedding',
@@ -30,41 +30,30 @@ export const EXPANDABLE_TEMPLATE_CATEGORIES = [
   'christmas',
   'halloween',
   'deepawali',
-  'diwali',
   'thanksgiving',
   'mothersday',
-  'mothers-day',
   'baby',
-  'new-baby',
   'sympathy',
   'getwell',
-  'get-well',
   'thankyou',
-  'thank-you',
   'congratulations',
   'graduation',
   'goodluck',
-  'girlfriend',
-  'apology'
+  'girlfriend'
 ];
 
-// Baseline indexable routes in PreciousWishes
+// Baseline indexable routes in PreciousWishes (Clean core canonical pages only)
 export const STATIC_SITE_ROUTES = [
   '/',
   '/create',
   '/templates',
   '/gallery',
-  '/wish',
   '/christmas-card',
   '/christmas-cards',
   '/halloween-card',
   '/halloween-cards',
-  '/halloween',
   '/deepawali-card',
   '/diwali-card',
-  '/diwali-cards',
-  '/deepawali',
-  '/diwali',
   '/birthday-cards',
   '/birthday-wishes',
   '/wedding-cards',
@@ -88,24 +77,16 @@ export const STATIC_SITE_ROUTES = [
   '/congratulations-card-generator',
   '/wish-generator',
   '/quick',
-  '/send-wish',
-  '/quick-wish',
   '/wish-friends',
   '/cheer-people',
   '/cheerup-a-friend',
   '/good-luck-wishes',
   '/wishes',
-  '/editorial-policy',
-  '/pricing',
   '/about',
   '/contact',
   '/faq',
   '/privacy-policy',
-  '/privacy',
   '/terms-of-service',
-  '/terms',
-  '/curation',
-  '/curation-log',
   '/blog'
 ];
 
@@ -195,6 +176,21 @@ export function getRouteMetadata(routePath: string): {
   return { priority: 0.80, changefreq: 'weekly', category: 'general' };
 }
 
+// Static baseline release date for core routes (conforms to real content dates)
+export const STATIC_CONTENT_RELEASE_DATE = '2026-11-20';
+
+function parsePostDateToIso(dateStr: string): string {
+  try {
+    const d = new Date(dateStr);
+    if (!isNaN(d.getTime())) {
+      return d.toISOString().split('T')[0];
+    }
+  } catch {
+    // ignore
+  }
+  return STATIC_CONTENT_RELEASE_DATE;
+}
+
 /**
  * Expands all static, dynamic parameterized template routes, and all blog posts into indexable routes.
  */
@@ -203,19 +199,37 @@ export function buildIndexableRoutes(
   sourceRoutes: string[] = STATIC_SITE_ROUTES
 ): SitemapRouteEntry[] {
   const baseUrl = (options.baseUrl || 'https://preciouswishes.com').replace(/\/+$/, '');
-  const today = options.today || new Date().toISOString().split('T')[0];
+  const defaultLastmod = options.today || STATIC_CONTENT_RELEASE_DATE;
+
+  const blogDateMap: Record<string, string> = {};
+  if (Array.isArray(BLOG_POSTS)) {
+    for (const post of BLOG_POSTS) {
+      if (post.slug) {
+        blogDateMap[`/blog/${post.slug}`] = parsePostDateToIso(post.date);
+      }
+    }
+  }
 
   const expandedRoutes: string[] = [];
 
-  // Exclude private / dynamic user state routes from search index
+  // Exclude private / dynamic user state routes, thin, and redirect pages from search index
   const excludedPatterns = [
     /^\*$/,                  // 404 wildcard
     /^\/admin(\/.*)?$/,      // Admin panel (blocked in robots.txt)
     /^\/c(\/.*)?$/,          // Private user recipient cards
     /^\/v(\/.*)?$/,          // Private recipient cards
     /^\/w(\/.*)?$/,          // Dynamic user shared wish cards
+    /^\/card(\/.*)?$/,       // Dynamic user shared cards
+    /^\/view(\/.*)?$/,       // Dynamic user shared views
+    /^\/open(\/.*)?$/,       // Dynamic user shared open
     /:wishId/,               // Parameterized wish loader
-    /^\/w$/                  // Bare wish loader prefix
+    /^\/w$/,                 // Bare wish loader prefix
+    /^\/google/,             // Google verification files
+    /^\/curation/,           // Internal curation changelog
+    /^\/editorial-policy/,   // Thin policy page
+    /^\/pricing/,            // Guarantee page
+    /^\/privacy$/,           // Redirect alias
+    /^\/terms$/              // Redirect alias
   ];
 
   // Combine provided routes and static routes
@@ -297,7 +311,7 @@ export function buildIndexableRoutes(
     return {
       path: cleanPath,
       loc,
-      lastmod: today,
+      lastmod: blogDateMap[cleanPath] || defaultLastmod,
       changefreq: meta.changefreq,
       priority: meta.priority,
       category: meta.category

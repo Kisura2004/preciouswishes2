@@ -68,7 +68,7 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
     badge: 'Universal Greeting Card Generator',
     h1: 'Free Greeting Card Generator Online',
     subtitle: 'Create and send customized digital greeting cards for any life milestone. Choose artisanal templates, personalize typography and acoustics, and share via encrypted short links in seconds. Free digital stationery with zero personal data stored.',
-    metaTitle: 'Free Greeting Card Generator: Custom E-Cards Online | PreciousWishes',
+    metaTitle: 'Free Greeting Card Generator: Custom E-Cards Online',
     metaDescription: 'Free greeting card generator with customizable editor, multi-instrument music, and instant shareable links. Design personalized digital cards for any occasion with zero fees or sign-up.',
     keywords: 'greeting card generator, free greeting card generator, card generator online, make cards online, digital card generator, free e-card maker, shareable greeting cards',
     occasionFilter: 'all',
@@ -127,10 +127,10 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
   },
   'birthday-card-generator': {
     type: 'birthday-card-generator',
-    badge: '#1 Free Birthday Card Generator',
+    badge: 'Birthday Greeting Card Generator',
     h1: 'Free Birthday Card Generator & Wish Maker',
     subtitle: 'Generate personalized birthday cards with cake stamps, festive balloon animations, happy birthday music chimes, and instant WhatsApp share links. Free with no account required.',
-    metaTitle: 'Free Birthday Card Generator & Wish Maker Online | PreciousWishes',
+    metaTitle: 'Free Birthday Card Generator & Wish Maker Online',
     metaDescription: 'Best free birthday card generator. Create personalized birthday e-cards with songs, cake stickers, and instant WhatsApp share links. Free with no data stored.',
     keywords: 'birthday card generator, free birthday card generator, birthday wish generator, birthday cards online, make birthday wishes online, birthday e-card maker, free birthday card with music',
     occasionFilter: 'birthday',
@@ -188,7 +188,7 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
     badge: 'Milestone Celebration Generator',
     h1: 'Free Congratulations Card Generator Online',
     subtitle: 'Design and send celebratory e-cards for graduations, weddings, promotions, and major achievements with festive music and instant short links. Free with no paywalls or sign-up required.',
-    metaTitle: 'Free Congratulations Card Generator Online | PreciousWishes',
+    metaTitle: 'Free Congratulations Card Generator Online',
     metaDescription: 'Design and send custom congratulations cards for graduations, weddings, and milestones with festive music and instant short links. Free forever with no paywalls or sign-up required.',
     keywords: 'congratulations card generator, congratulations cards online, wedding card generator, graduation card generator, free congratulations e-card, milestone celebration generator',
     occasionFilter: 'congratulations',
@@ -242,7 +242,7 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
     badge: 'Free Online Wish Maker & Generator',
     h1: 'Free Online Wish Maker & Wish Generator',
     subtitle: 'Make wishes online and send interactive wish cards instantly. Type your name, pick an occasion, and share an unboxing envelope wish card with gentle music in 5 seconds. No sign-up required.',
-    metaTitle: 'Free Online Wish Maker & Wish Generator | Make Wishes Online',
+    metaTitle: 'Free Online Wish Maker & Wish Generator',
     metaDescription: 'Make wishes online with our free online wish maker and wish generator. Send interactive wish cards with shareable links and gentle music. No sign-up required.',
     keywords: 'free wish card, free online wish maker, wish generator, make wishes online, online wish maker, send wish online, free e-wish generator, instant wish card link',
     occasionFilter: 'all',
@@ -300,7 +300,7 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
     badge: 'Friendship Appreciation Keepsakes',
     h1: 'Wish Friends with Instant 3D Celebration Cards',
     subtitle: 'Looking to wish friends a wonderful day, happy birthday, or just say hello? Enter your name and send a personalized 3D gift box with bursting confetti and uplifting fanfare in 5 seconds. 100% free with no sign-up.',
-    metaTitle: 'Wish Friends Online Free: Instant 3D Cards & Confetti | PreciousWishes',
+    metaTitle: 'Wish Friends Online Free: Instant 3D Cards & Confetti',
     metaDescription: 'Wish friends happiness, love, and celebration in 5 seconds. Free digital gift boxes with confetti, party horns, and gentle chimes. Send free wishes to friends on preciouswishes.com.',
     keywords: 'wish friends, wish friends online, send wishes to friends, daily friendship wishes, cheer people, preciouswishes.com, free wish platform, friendship card generator',
     occasionFilter: 'birthday',
@@ -354,7 +354,7 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
     badge: 'Uplifting & Encouragement Care Cards',
     h1: 'Send Encouragement & Cheer-Up Care Cards Online',
     subtitle: 'Brighten someone\'s difficult day with thoughtful words of strength, gentle golden acoustic chimes, and an interactive 3D unboxing experience. Ideal for coworkers coping with burnout, friends navigating life stress, or loved ones in recovery.',
-    metaTitle: 'Encouragement & Cheer-Up Care Cards Online Free | PreciousWishes',
+    metaTitle: 'Encouragement & Cheer-Up Care Cards Online Free',
     metaDescription: 'Send thoughtful encouragement cards and uplifting wishes to support coworkers, family, and loved ones through tough times. Free 3D unboxing cards with soothing chimes on preciouswishes.com.',
     keywords: 'encouragement cards, cheer people up, uplifting wishes, comfort cards online, support cards, mental health care card, send positive thoughts, get well encouragement',
     occasionFilter: 'getwell',
@@ -412,7 +412,7 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
     badge: 'Best Friend Comfort & Smile Cards',
     h1: 'Cheer Up a Friend: Free Virtual Hugs & Confetti Cards',
     subtitle: 'When your best friend or companion is having a rough day, remind them how cherished they are. Send an instant cheer-up card with bursting celebratory confetti, warm acoustic guitar melodies, and unconditional friendship love. 100% free with no apps required.',
-    metaTitle: 'Cheer Up a Friend: Free Virtual Hugs & Confetti Cards | PreciousWishes',
+    metaTitle: 'Cheer Up a Friend: Free Virtual Hugs & Confetti Cards',
     metaDescription: 'Cheer up your best friend with instant 3D gift box unboxing, warm words of encouragement, and celebration confetti. 100% free with zero sign-up on preciouswishes.com.',
     keywords: 'cheer up a friend, cheer up friend card, virtual hugs for best friend, friendship cheer up, brighten friend day, friend encouragement card, friendship ecard free',
     occasionFilter: 'getwell',
@@ -470,7 +470,7 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
     badge: 'Good Luck & Victory Horns',
     h1: 'Good Luck Wishes with Blasting Confetti & Fanfare Horns',
     subtitle: 'Wish someone the best of luck for exams, job interviews, competitions, and new beginnings. High-energy celebratory brass horns and confetti cannons in 5 seconds. Free on preciouswishes.com.',
-    metaTitle: 'Good Luck Wishes with Confetti & Party Horns | PreciousWishes',
+    metaTitle: 'Good Luck Wishes with Confetti & Party Horns',
     metaDescription: 'Send high-energy good luck wishes with celebratory brass horns and confetti blasts. Perfect for exams, interviews, and big milestones on preciouswishes.com.',
     keywords: 'good luck wishes, send good luck wish, good luck cards with sound, confetti blasting wishes, cheer people, wish friends, free wish platform, preciouswishes.com',
     occasionFilter: 'congratulations',
@@ -930,61 +930,6 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
         </div>
 
         {/* ========================================================================= */}
-        {/* HOW IT WORKS IN 3 SIMPLE STEPS                                            */}
-        {/* ========================================================================= */}
-        <section className="rounded-3xl bg-white border border-stone-200 p-6 sm:p-10 shadow-xs space-y-8 text-left">
-          <div className="space-y-2 max-w-2xl">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-amber-800 bg-amber-50 px-3 py-1 rounded-full">
-              Seamless Workflow
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900">
-              How to Create & Share Your Card in 3 Simple Steps
-            </h2>
-            <p className="text-xs sm:text-sm text-stone-500 font-light leading-relaxed">
-              No account creation, no credit card verification, and no software installations required. Here is how our zero-friction platform operates:
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 rounded-2xl bg-stone-50/70 border border-stone-200/80 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-900 flex items-center justify-center font-mono font-bold text-sm">
-                01
-              </div>
-              <h3 className="text-base font-serif font-bold text-stone-900">
-                Pick Your Canvas & Theme
-              </h3>
-              <p className="text-xs text-stone-600 font-light leading-relaxed">
-                Select from artisanal templates designed for milestone birthdays, romantic notes, weddings, encouragement, or holidays. Every layout features curated color harmony and seasonal textures.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-stone-50/70 border border-stone-200/80 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-rose-100 text-rose-900 flex items-center justify-center font-mono font-bold text-sm">
-                02
-              </div>
-              <h3 className="text-base font-serif font-bold text-stone-900">
-                Personalize Typography & Audio
-              </h3>
-              <p className="text-xs text-stone-600 font-light leading-relaxed">
-                Type your personal sentiments, choose Google Fonts, add festive emoji stickers or wax seals, and pair your card with realistic acoustic guitar, piano, or fanfare music tracks.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-stone-50/70 border border-stone-200/80 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-900 flex items-center justify-center font-mono font-bold text-sm">
-                03
-              </div>
-              <h3 className="text-base font-serif font-bold text-stone-900">
-                Instant 3D Unboxing Delivery
-              </h3>
-              <p className="text-xs text-stone-600 font-light leading-relaxed">
-                Copy your encrypted short link or share directly via WhatsApp, iMessage, or email. The recipient taps the link and experiences realistic 3D envelope opening physics directly in their browser.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* ========================================================================= */}
         {/* EDITORIAL ETIQUETTE & WRITING MASTERCLASS                                 */}
         {/* ========================================================================= */}
         <section className="rounded-3xl bg-white border border-stone-200 p-6 sm:p-10 shadow-xs space-y-6 text-left">
@@ -993,10 +938,10 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
               Writing Masterclass
             </span>
             <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900">
-              Expert Etiquette & Sentiment Writing Tips
+              Expert Etiquette &amp; Sentiment Writing Tips
             </h2>
             <p className="text-xs sm:text-sm text-stone-500 font-light leading-relaxed">
-              Crafting a memorable greeting card is an art of intentionality. Here are professional guidelines tailored for {config.badge.toLowerCase()}:
+              Crafting a memorable greeting card is an art of intentionality. Here are thoughtful etiquette and sentiment guidelines tailored for your greeting message:
             </p>
           </div>
 
@@ -1019,68 +964,6 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
                 </p>
               </div>
             ))}
-          </div>
-        </section>
-
-        {/* ========================================================================= */}
-        {/* HIGH-VALUE EDITORIAL COMPARISON: WHY PRECIOUSWISHES VS STORE/APPS         */}
-        {/* ========================================================================= */}
-        <section className="rounded-3xl bg-white border border-stone-200 p-6 sm:p-10 shadow-xs space-y-6">
-          <div className="space-y-2 text-left max-w-2xl">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-stone-500 bg-stone-100 px-3 py-1 rounded-full">
-              Why We Are #1
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900">
-              Why Choose Our {config.badge}?
-            </h2>
-            <p className="text-xs sm:text-sm text-stone-500 font-light leading-relaxed">
-              Traditional paper cards and commercial e-card apps clutter you with paid subscriptions, hidden fees, and invasive tracking. Here is how PreciousWishes compares:
-            </p>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs border-collapse">
-              <thead>
-                <tr className="border-b border-stone-200 text-stone-500 uppercase tracking-wider font-mono">
-                  <th className="py-3 px-4 font-bold">Feature</th>
-                  <th className="py-3 px-4 font-bold text-amber-700">PreciousWishes</th>
-                  <th className="py-3 px-4 font-bold text-stone-400">Other E-Card Apps</th>
-                  <th className="py-3 px-4 font-bold text-stone-400">Store-Bought Paper</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-stone-100 text-stone-600">
-                <tr>
-                  <td className="py-3 px-4 font-semibold text-stone-900">Pricing & Subscriptions</td>
-                  <td className="py-3 px-4 text-emerald-700 font-bold">100% Free Forever • Zero Hidden Fees</td>
-                  <td className="py-3 px-4 text-stone-400">$4.99/month subscription paywalls</td>
-                  <td className="py-3 px-4 text-stone-400">$5.00–$8.50 per single card</td>
-                </tr>
-                <tr>
-                  <td className="py-3 px-4 font-semibold text-stone-900">Delivery Speed</td>
-                  <td className="py-3 px-4 text-emerald-700 font-bold">Instant (&lt; 1s via Short Link)</td>
-                  <td className="py-3 px-4 text-stone-500">Requires recipient email install</td>
-                  <td className="py-3 px-4 text-stone-400">3–7 days postal transit</td>
-                </tr>
-                <tr>
-                  <td className="py-3 px-4 font-semibold text-stone-900">Privacy & Data Storing</td>
-                  <td className="py-3 px-4 text-emerald-700 font-bold">Zero Data Stored • No Sign-up</td>
-                  <td className="py-3 px-4 text-stone-400">Mandatory account & marketing emails</td>
-                  <td className="py-3 px-4 text-stone-500">Private offline delivery</td>
-                </tr>
-                <tr>
-                  <td className="py-3 px-4 font-semibold text-stone-900">Skeuomorphic Unboxing</td>
-                  <td className="py-3 px-4 text-amber-700 font-bold">3D Folding Covers & Wax Seals</td>
-                  <td className="py-3 px-4 text-stone-400">Static flat GIF or PNG image</td>
-                  <td className="py-3 px-4 text-stone-500">Physical paper fold</td>
-                </tr>
-                <tr>
-                  <td className="py-3 px-4 font-semibold text-stone-900">Interactive Audio</td>
-                  <td className="py-3 px-4 text-amber-700 font-bold">Synthesizer Melodies & Custom MP3s</td>
-                  <td className="py-3 px-4 text-stone-400">No music or locked behind paywall</td>
-                  <td className="py-3 px-4 text-stone-400">Completely silent</td>
-                </tr>
-              </tbody>
-            </table>
           </div>
         </section>
 

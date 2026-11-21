@@ -28,7 +28,7 @@ export default function Pricing() {
   ];
 
   useDocumentMetadata({
-    title: "Free Forever Platform: No Subscriptions or Paywalls | PreciousWishes",
+    title: "Free Forever Platform: No Subscriptions or Paywalls",
     description: "PreciousWishes is a free digital greeting card generator. Unlimited custom cards, 3D envelope physics, procedural audio, and instant sharing with zero fees.",
     keywords: "free greeting cards, free e cards no subscription, free wish maker, no paywall ecard generator, free birthday card online",
     canonicalUrl: "https://preciouswishes.com/pricing",

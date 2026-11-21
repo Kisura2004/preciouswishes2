@@ -525,18 +525,26 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
     }
   };
 
+  const isSharedRecipientCard = Boolean(activeWish && activeWish.id !== 'default');
+
   useDocumentMetadata({
-    title: isHalloween
-      ? (activeWish && activeWish.id !== 'default' 
-          ? `${currentDisplayName} sent you a Halloween Card! | PreciousWishes` 
-          : "Free Halloween Cards, Greetings & Spooky E-Cards 2026 | PreciousWishes")
-      : `${currentDisplayName} wished you Merry Christmas! | PreciousWishes`,
-    description: isHalloween
-      ? "Send free animated Halloween greeting cards and spooky wishes instantly online. Choose eerie themes, enter your name, and share via WhatsApp with no app required."
-      : `A warm, interactive Christmas greeting wish card from ${currentDisplayName}. Tap to open the envelope and send your own wish!`,
+    title: isSharedRecipientCard
+      ? (currentDisplayName && currentDisplayName !== 'A Caring Friend'
+          ? `You received a 3D musical card from ${currentDisplayName} ✉️`
+          : `Someone sent you a 3D musical card ✉️`)
+      : (isHalloween
+          ? "Free Halloween Cards, Greetings & Spooky E-Cards 2026"
+          : "Free Holiday Cards & Celebration Wishes"),
+    description: isSharedRecipientCard
+      ? "Tap to break the wax seal and open your animated greeting card."
+      : (isHalloween
+          ? "Send free animated Halloween greeting cards and spooky wishes instantly online. Choose eerie themes, enter your name, and share via WhatsApp with no app required."
+          : "Create and send warm, interactive celebration greeting wish cards. Tap to open the envelope and send your own wish!"),
     keywords: isHalloween
       ? "halloween cards, free halloween ecards, halloween greetings, halloween wishes, send halloween card online, spooky greeting cards, trick or treat cards, animated halloween wishes, halloween card messages, free e-card maker"
       : "christmas wish card, merry christmas wish, interactive christmas card, free wish sender, holiday greeting",
+    ogImage: 'https://preciouswishes.com/og-envelope.png',
+    noindex: isSharedRecipientCard,
     structuredData: isHalloween ? halloweenSchema : undefined
   });
 

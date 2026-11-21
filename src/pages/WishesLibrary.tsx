@@ -419,7 +419,7 @@ export default function WishesLibrary() {
   ];
 
   useDocumentMetadata({
-    title: "Greeting Card Wishes & Message Library: 150+ Inspiring Messages | PreciousWishes",
+    title: "Greeting Card Wishes & Message Library: 150+ Inspiring Messages",
     description: "Find the perfect words for any greeting card. Curated birthday wishes, wedding congratulations, thank you notes, and sympathy messages with instant one-click card creation.",
     keywords: "greeting card wishes, birthday message quotes, what to write in birthday card, wedding wishes etiquette, free wish library, congratulations card message",
     canonicalUrl: "https://preciouswishes.com/wishes",

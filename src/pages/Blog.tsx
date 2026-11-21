@@ -21,7 +21,7 @@ export default function Blog() {
       "@context": "https://schema.org",
       "@type": "Blog",
       "name": "The PreciousWishes Blog",
-      "description": "Read creative insights from the PreciousWishes editorial team. Learn how to write heartfelt wishes, select perfect soundscapes, and design unforgettable digital eCards.",
+      "description": "Read creative insights, sentiment etiquette, and digital stationery craftsmanship guides authored by Kisura N. Wijeweera.",
       "url": "https://preciouswishes.com/blog",
       "blogPost": visibleBlogPosts.map(post => ({
         "@type": "BlogPosting",
@@ -57,7 +57,7 @@ export default function Blog() {
 
   useDocumentMetadata({
     title: "Greeting Card Etiquette, Design & Audio Blog",
-    description: "Read creative insights from the PreciousWishes editorial team. Learn how to write heartfelt wishes, select perfect soundscapes, and design unforgettable digital eCards.",
+    description: "Read creative insights, sentiment etiquette, and digital stationery craftsmanship guides authored by Kisura N. Wijeweera.",
     keywords: "ecard blog, greeting card guide, birthday wishes guide, how to write card wish, digital ecard tips, girlfriend day card message",
     canonicalUrl: "https://preciouswishes.com/blog",
     structuredData
