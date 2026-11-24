@@ -5,6 +5,7 @@ import { BlurUpImage } from './BlurUpImage';
 import EmojiImage from './EmojiImage';
 import { ArrowRight, Eye } from 'lucide-react';
 import { CardLayoutDecoration } from './CardLayoutDecoration';
+import { buildTextStyle, getTextElementWidths } from '../utils';
 
 export interface CardTemplatePreviewProps {
   title?: string;
@@ -135,18 +136,10 @@ export const CardTemplatePreview: React.FC<CardTemplatePreviewProps> = ({
                   {el.type === 'text' ? (
                     <p
                       style={{
+                        ...buildTextStyle(el),
                         fontSize: `${scaledFontSize}px`,
-                        color: el.color || '#ffffff',
-                        textAlign: el.align || 'center',
-                        textShadow: [
-                          '0 1px 2px rgba(0, 0, 0, 0.95)',
-                          '0 2px 5px rgba(0, 0, 0, 0.9)',
-                          '0 0 1px rgba(0, 0, 0, 1)',
-                          el.textGlowColor ? `0 0 ${Math.max(6, Math.round((el.textGlowRadius || 10) * 0.8))}px ${el.textGlowColor}` : null,
-                          el.textShadowColor ? `0 2px 8px ${el.textShadowColor}, 0 0 16px ${el.textShadowColor}` : null,
-                          '0 4px 14px rgba(0, 0, 0, 0.85)',
-                        ].filter(Boolean).join(', '),
-                        filter: 'drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85))',
+                        width: getTextElementWidths(el, 'portrait', true).width,
+                        maxWidth: getTextElementWidths(el, 'portrait', true).maxWidth,
                         lineHeight: '1.35',
                       }}
                       className={`${fontClass} ${el.bold ? 'font-bold' : ''} ${el.italic ? 'italic' : ''} whitespace-pre-wrap select-none`}
@@ -193,8 +186,7 @@ export const CardTemplatePreview: React.FC<CardTemplatePreviewProps> = ({
           )}
         </div>
       )}
-
-      {/* 5. Optional explicit title overlay (when specifically requested) */}
+        {/* 5. Optional explicit title overlay (when specifically requested) */}
       {showTitleOverlay && title && (
         <div className="absolute bottom-2.5 inset-x-2.5 z-20 pointer-events-none">
           <div className="bg-stone-900/80 backdrop-blur-sm text-white px-2.5 py-1 rounded-xl text-[10px] font-medium tracking-tight text-center truncate shadow-xs">

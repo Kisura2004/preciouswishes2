@@ -8,20 +8,27 @@ export interface UserPhoto {
 
 export type CardOccasion =
   | 'birthday'
+  | 'thank-you'
+  | 'congratulations'
+  | 'wedding'
+  | 'anniversary'
+  | 'graduation'
+  | 'get-well'
+  | 'sympathy'
+  | 'good-luck'
+  | 'holidays-christmas'
+  | 'festivals'
+  | 'family-days'
   | 'mothersday'
   | 'halloween'
   | 'christmas'
   | 'deepawali'
-  | 'wedding'
   | 'goodluck'
-  | 'congratulations'
   | 'getwell'
-  | 'anniversary'
   | 'thankyou'
-  | 'graduation'
-  | 'sympathy'
   | 'apology'
-  | 'custom';
+  | 'custom'
+  | (string & {});
 
 export interface CardElement {
   id: string;
@@ -67,7 +74,19 @@ export type CardLayoutVariant =
   | 'vintage-postcard' 
   | 'bold-pop' 
   | 'luxury-foil' 
-  | 'botanical-quiet';
+  | 'botanical-quiet'
+  | 'editorial-frame'
+  | 'swiss-grid-poster'
+  | 'polaroid-postcard'
+  | 'monogram-foil'
+  | 'arch-gallery'
+  | 'retro-ticket-stub'
+  | 'botanical-note'
+  | 'split-vertical'
+  | 'bold-type-block'
+  | 'circular-medallion'
+  | 'magazine-cover'
+  | 'letterpress-crest';
 
 export type CardTone = 'playful' | 'warm' | 'punchy' | 'formal';
 

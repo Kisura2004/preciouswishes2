@@ -31,7 +31,7 @@ import { CardDesign } from '../types';
 import { RATIO_PROFILES, FONTS_LIST } from '../constants';
 import { globalSynth, MELODIES, SynthInstrument } from '../utils/audioSynth';
 import EmojiImage from './EmojiImage';
-import { compressImageBase64, safeHtml2Canvas, buildTextStyle } from '../utils';
+import { compressImageBase64, safeHtml2Canvas, buildTextStyle, getTextElementWidths } from '../utils';
 import { exportCardAsImage, CardExportResult } from '../utils/cardExporter';
 import { BlurUpImage } from './BlurUpImage';
 import { BESPOKE_STICKER_ASSETS, BESPOKE_ASSETS_MAP } from '../data/bespokeStickers';
@@ -72,6 +72,8 @@ export default function CardOpeningSimulation({
   const [isEmojiPickerOpen, setIsEmojiPickerOpen] = useState<boolean>(false);
   const [isCoverStyleOpen, setIsCoverStyleOpen] = useState<boolean>(false);
   const [stampPickerTab, setStampPickerTab] = useState<'emoji' | 'custom'>('emoji');
+
+
   
   // Custom synth settings
   const [activeTrack, setActiveTrack] = useState<string>(design.musicTrack || design.occasion || 'birthday');
@@ -827,7 +829,7 @@ export default function CardOpeningSimulation({
                 {design.backgroundPattern === 'stripes' && <div className="pointer-events-none absolute inset-0 pattern-stripes opacity-40" />}
                 {design.backgroundPattern === 'stripes-white' && <div className="pointer-events-none absolute inset-0 pattern-stripes-white opacity-40" />}
 
-                {/* Structural Interior Layout Decoration (5 distinct variants) */}
+                {/* Structural Interior Layout Decoration (5 distinct variants + 12 modular layouts) */}
                 <CardLayoutDecoration 
                   layoutVariant={design.layoutVariant} 
                   tone={design.tone}
@@ -837,6 +839,7 @@ export default function CardOpeningSimulation({
                 <div className={`absolute inset-0 p-3 overflow-hidden transition-opacity duration-300 ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
                   {design.elements.map((el) => {
                     const fontClass = el.type === 'text' ? getFontFamilyClass(el.fontFamily || 'font-sans') : '';
+                    const widthStyles = getTextElementWidths(el, currentRatio as any, true);
                     return (
                       <div
                         key={el.id}
@@ -851,50 +854,54 @@ export default function CardOpeningSimulation({
                       >
                         {el.type === 'text' ? (
                           <p
-                            style={buildTextStyle(el)}
-                            className={`${fontClass} leading-relaxed whitespace-pre-wrap max-w-[280px] ${el.bold ? 'font-bold' : ''} ${el.italic ? 'italic' : ''}`}
+                            style={{
+                              ...buildTextStyle(el),
+                              width: widthStyles.width,
+                              maxWidth: widthStyles.maxWidth,
+                            }}
+                            className={`${fontClass} leading-relaxed whitespace-pre-wrap ${el.bold ? 'font-bold' : ''} ${el.italic ? 'italic' : ''}`}
                           >
                             {el.text}
                           </p>
                         ) : el.type === 'sticker' ? (
-                          <div
-                            style={{
-                              width: `${el.width || el.fontSize || 40}px`,
-                              height: `${el.height || el.fontSize || 40}px`,
-                            }}
-                            className="flex items-center justify-center select-none"
-                          >
-                            <EmojiImage
-                              emoji={el.src || '💝'}
-                              className="max-w-full max-h-full object-contain"
-                            />
-                          </div>
-                        ) : el.type === 'image' ? (
-                          <div
-                            style={{
-                              width: `${el.width || 120}px`,
-                              height: `${el.height || 100}px`,
-                              borderRadius: `${el.borderRadius || 0}px`
-                            }}
-                            className="overflow-hidden border border-amber-100 shadow-sm"
-                          >
-                            <img
-                              src={el.src}
-                              alt={el.alt || "Custom design snapshot photograph"}
-                              width={Math.round(el.width || 300)}
-                              height={Math.round(el.height || 300)}
-                              loading="lazy"
-                              decoding="async"
-                              crossOrigin={el.src?.startsWith('data:') ? undefined : 'anonymous'}
-                              referrerPolicy="no-referrer"
-                              className="h-full w-full object-cover"
-                            />
-                          </div>
-                        ) : null}
-                      </div>
-                    );
-                  })}
-                </div>
+                            <div
+                              style={{
+                                width: `${el.width || el.fontSize || 40}px`,
+                                height: `${el.height || el.fontSize || 40}px`,
+                              }}
+                              className="flex items-center justify-center select-none"
+                            >
+                              <EmojiImage
+                                emoji={el.src || '💝'}
+                                className="max-w-full max-h-full object-contain"
+                              />
+                            </div>
+                          ) : el.type === 'image' ? (
+                            <div
+                              style={{
+                                width: `${el.width || 120}px`,
+                                height: `${el.height || 100}px`,
+                                borderRadius: `${el.borderRadius || 0}px`
+                              }}
+                              className="overflow-hidden border border-amber-100 shadow-sm"
+                            >
+                              <img
+                                src={el.src}
+                                alt={el.alt || "Custom design snapshot photograph"}
+                                width={Math.round(el.width || 300)}
+                                height={Math.round(el.height || 300)}
+                                loading="lazy"
+                                decoding="async"
+                                crossOrigin={el.src?.startsWith('data:') ? undefined : 'anonymous'}
+                                referrerPolicy="no-referrer"
+                                className="h-full w-full object-cover"
+                              />
+                            </div>
+                          ) : null}
+                        </div>
+                      );
+                    })}
+                  </div>
 
                 {/* Soft spine shade fold on right */}
                 <div className="absolute top-0 left-0 w-4 h-full bg-gradient-to-r from-stone-900/10 to-transparent pointer-events-none" />
@@ -1747,7 +1754,7 @@ export default function CardOpeningSimulation({
             {design.backgroundPattern === 'crosshatch' && <div className="pointer-events-none absolute inset-0 pattern-crosshatch opacity-40" />}
             {design.backgroundPattern === 'mesh' && <div className="pointer-events-none absolute inset-0 pattern-mesh opacity-70" />}
 
-            {/* Structural Interior Layout Decoration (5 distinct variants) */}
+            {/* Structural Interior Layout Decoration (5 distinct variants + 12 modular layouts) */}
             <CardLayoutDecoration 
               layoutVariant={design.layoutVariant} 
               tone={design.tone}
@@ -1757,6 +1764,7 @@ export default function CardOpeningSimulation({
             <div className="absolute inset-0 p-4 overflow-hidden">
               {design.elements.map((el) => {
                 const fontClass = el.type === 'text' ? getFontFamilyClass(el.fontFamily || 'font-sans') : '';
+                const widthStyles = getTextElementWidths(el, currentRatio as any, false);
                 return (
                   <div
                     key={el.id}
@@ -1772,56 +1780,58 @@ export default function CardOpeningSimulation({
                     {el.type === 'text' ? (
                       <p
                         style={{
+                          ...buildTextStyle(el),
                           fontSize: `${el.fontSize || 16}px`,
+                          width: widthStyles.width,
+                          maxWidth: widthStyles.maxWidth,
                           color: el.color || '#372d30',
                           textAlign: el.align || 'center',
                           whiteSpace: 'pre-wrap',
-                          maxWidth: '280px'
                         }}
                         className={`${fontClass} leading-relaxed ${el.bold ? 'font-bold' : ''} ${el.italic ? 'italic' : ''}`}
                       >
                         {el.text}
                       </p>
                     ) : el.type === 'sticker' ? (
-                      <div
-                        style={{
-                          width: `${el.width || el.fontSize || 40}px`,
-                          height: `${el.height || el.fontSize || 40}px`,
-                        }}
-                        className="flex items-center justify-center select-none"
-                      >
-                        <EmojiImage
-                          emoji={el.src || '💝'}
-                          className="max-w-full max-h-full object-contain"
-                        />
-                      </div>
-                    ) : el.type === 'image' ? (
-                      <div
-                        style={{
-                          width: `${el.width || 120}px`,
-                          height: `${el.height || 100}px`,
-                          borderRadius: `${el.borderRadius || 0}px`,
-                          borderColor: '#fef3c7'
-                        }}
-                        className="overflow-hidden border shadow-sm"
-                      >
-                        <img
-                          src={el.src}
-                          alt={el.alt || "Custom layout element attachment"}
-                          width={Math.round(el.width || 300)}
-                          height={Math.round(el.height || 300)}
-                          loading="lazy"
-                          decoding="async"
-                          crossOrigin={el.src?.startsWith('data:') ? undefined : 'anonymous'}
-                          referrerPolicy="no-referrer"
-                          className="h-full w-full object-cover"
-                        />
-                      </div>
-                    ) : null}
-                  </div>
-                );
-              })}
-            </div>
+                        <div
+                          style={{
+                            width: `${el.width || el.fontSize || 40}px`,
+                            height: `${el.height || el.fontSize || 40}px`,
+                          }}
+                          className="flex items-center justify-center select-none"
+                        >
+                          <EmojiImage
+                            emoji={el.src || '💝'}
+                            className="max-w-full max-h-full object-contain"
+                          />
+                        </div>
+                      ) : el.type === 'image' ? (
+                        <div
+                          style={{
+                            width: `${el.width || 120}px`,
+                            height: `${el.height || 100}px`,
+                            borderRadius: `${el.borderRadius || 0}px`,
+                            borderColor: '#fef3c7'
+                          }}
+                          className="overflow-hidden border shadow-sm"
+                        >
+                          <img
+                            src={el.src}
+                            alt={el.alt || "Custom layout element attachment"}
+                            width={Math.round(el.width || 300)}
+                            height={Math.round(el.height || 300)}
+                            loading="lazy"
+                            decoding="async"
+                            crossOrigin={el.src?.startsWith('data:') ? undefined : 'anonymous'}
+                            referrerPolicy="no-referrer"
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+                      ) : null}
+                    </div>
+                  );
+                })}
+              </div>
           </div>
         </div>
       </div>

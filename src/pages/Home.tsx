@@ -82,7 +82,10 @@ export default function Home() {
 
   // Optimized Search & Filter matching
   const filteredTemplates = QUICK_BUILD_TEMPLATES.filter((tpl) => {
-    const matchesOccasion = selectedOccasionFilter === 'all' || tpl.occasion === selectedOccasionFilter;
+    const matchesOccasion = 
+      selectedOccasionFilter === 'all' || 
+      tpl.occasion === selectedOccasionFilter || 
+      tpl.category === selectedOccasionFilter;
     
     if (!searchQuery.trim()) {
       return matchesOccasion;
@@ -93,7 +96,16 @@ export default function Home() {
     const tokens = rawQuery.split(/\s+/).filter(w => !stopwords.includes(w));
     const effectiveTokens = tokens.length > 0 ? tokens : [rawQuery];
 
-    const searchableText = `${tpl.title} ${tpl.tag} ${tpl.description} ${tpl.occasion} ${(tpl.keywords || []).join(' ')}`.toLowerCase();
+    const searchableText = [
+      tpl.title || '',
+      tpl.category || '',
+      tpl.occasion || '',
+      tpl.tag || '',
+      (tpl.tags || []).join(' '),
+      (tpl.keywords || []).join(' '),
+      tpl.defaultMessage || '',
+      tpl.description || ''
+    ].join(' ').toLowerCase();
 
     const matchesSearch = effectiveTokens.every(token => searchableText.includes(token));
     return matchesOccasion && matchesSearch;

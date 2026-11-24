@@ -451,43 +451,196 @@ export async function safeHtml2Canvas(element: HTMLElement, options: any): Promi
  */
 export function buildTextStyle(el: CardElement): React.CSSProperties {
   const isGradient = !!el.textGradient && el.textGradient !== 'none';
+  const colorStr = (el.color || '#ffffff').toLowerCase().trim();
+  
+  // Detect if text color is dark (charcoal, brown, dark green, dark slate) vs light (white, cream, gold)
+  const isDarkColor = 
+    colorStr.startsWith('#1') || 
+    colorStr.startsWith('#2') || 
+    colorStr.startsWith('#3') || 
+    colorStr.startsWith('#4') || 
+    colorStr.startsWith('#5') ||
+    colorStr.startsWith('#78') ||
+    colorStr.startsWith('#92') ||
+    colorStr.startsWith('#b4') ||
+    colorStr.startsWith('#06') ||
+    colorStr.startsWith('#0f') ||
+    colorStr === '#000000' ||
+    colorStr === 'black';
 
   // Text Shadow & Glow
   const shadowParts: string[] = [];
-  
-  // High-contrast edge definition to ensure text is sharp & visible on any background without darkening artwork
-  shadowParts.push('0 1px 2px rgba(0, 0, 0, 0.95)');
-  shadowParts.push('0 2px 5px rgba(0, 0, 0, 0.9)');
-  shadowParts.push('0 0 1px rgba(0, 0, 0, 1)');
 
   if (el.textShadowColor && (el.textShadowBlur || el.textShadowOffsetX || el.textShadowOffsetY)) {
-    shadowParts.push(`${el.textShadowOffsetX || 2}px ${el.textShadowOffsetY || 2}px ${el.textShadowBlur || 8}px ${el.textShadowColor}`);
-    shadowParts.push(`0 0 ${Math.max(12, (el.textShadowBlur || 8) * 1.5)}px ${el.textShadowColor}`);
-  } else {
-    shadowParts.push('0 4px 14px rgba(0, 0, 0, 0.85)');
+    shadowParts.push(`${el.textShadowOffsetX ?? 2}px ${el.textShadowOffsetY ?? 2}px ${el.textShadowBlur ?? 8}px ${el.textShadowColor}`);
+    shadowParts.push('0 0 ' + Math.max(12, (el.textShadowBlur || 8) * 1.5) + 'px ' + el.textShadowColor);
+  } else if (!isDarkColor) {
+    // Only apply crisp legibility shadow for light text over photographic/dark backdrops
+    shadowParts.push('0 1px 3px rgba(0, 0, 0, 0.6)');
+    shadowParts.push('0 2px 8px rgba(0, 0, 0, 0.4)');
   }
 
   if (el.textGlowColor && el.textGlowRadius) {
-    shadowParts.push(`0 0 ${el.textGlowRadius}px ${el.textGlowColor}`);
-    shadowParts.push(`0 0 ${Math.round(el.textGlowRadius * 1.5)}px ${el.textGlowColor}`);
+    shadowParts.push('0 0 ' + el.textGlowRadius + 'px ' + el.textGlowColor);
+    shadowParts.push('0 0 ' + Math.round(el.textGlowRadius * 1.5) + 'px ' + el.textGlowColor);
   }
 
   const textShadowCss = shadowParts.length > 0 ? shadowParts.join(', ') : undefined;
 
   // Text Stroke / Outline
   const webkitTextStroke = (el.textBorderWidth && el.textBorderWidth > 0 && el.textBorderColor)
-    ? `${el.textBorderWidth}px ${el.textBorderColor}`
+    ? el.textBorderWidth + 'px ' + el.textBorderColor
     : undefined;
 
   return {
-    fontSize: `${el.fontSize || 16}px`,
-    color: isGradient ? 'transparent' : (el.color || '#ffffff'),
+    fontSize: (el.fontSize || 16) + 'px',
+    color: isGradient ? 'transparent' : (el.color || '#1c1917'),
     textAlign: el.align || 'center',
     background: isGradient ? el.textGradient : undefined,
     WebkitBackgroundClip: isGradient ? 'text' : undefined,
     WebkitTextFillColor: isGradient ? 'transparent' : undefined,
     textShadow: textShadowCss,
     WebkitTextStroke: webkitTextStroke,
-    filter: 'drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85))',
+    filter: (!isDarkColor && shadowParts.length > 0) ? 'drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3))' : undefined,
   };
+}
+
+
+/**
+ * Resolves layout-aware width and maxWidth for text elements so that short badges
+ * hug their content (preventing accidental overlay/click capture), and long messages
+ * take advantage of wider aspect ratios without wrapping excessively into tall vertical blocks.
+ */
+export function getTextElementWidths(
+  el: CardElement,
+  aspectRatio: 'portrait' | 'landscape' | 'square' = 'portrait',
+  isSimulation = false
+): { width: string; maxWidth: string } {
+  const isShort = (el.text || '').length <= 32;
+  const isSplit = el.x !== undefined && (el.x > 62 || el.x < 38);
+
+  if (isShort) {
+    return {
+      width: 'max-content',
+      maxWidth: isSplit ? (isSimulation ? '45%' : '48%') : '92%',
+    };
+  }
+
+  if (el.width && el.width > 0) {
+    return {
+      width: `${el.width}px`,
+      maxWidth: '92%',
+    };
+  }
+
+  // Adaptive defaults by aspect ratio
+  if (isSplit) {
+    return {
+      width: 'auto',
+      maxWidth: isSimulation ? '160px' : '220px',
+    };
+  }
+
+  if (aspectRatio === 'landscape') {
+    return {
+      width: 'auto',
+      maxWidth: isSimulation ? '320px' : '520px',
+    };
+  }
+
+  if (aspectRatio === 'square') {
+    return {
+      width: 'auto',
+      maxWidth: isSimulation ? '260px' : '440px',
+    };
+  }
+
+  // Portrait default
+  return {
+    width: 'auto',
+    maxWidth: isSimulation ? '220px' : '360px',
+  };
+}
+
+/**
+ * Intelligently adapts element positions and dimensions when switching aspect ratios
+ * (e.g. from portrait 5:7 to landscape 4:3 or square 1:1) so content never collides,
+ * overlaps, or looks squished/jumbled.
+ */
+export function adaptElementsForRatio(
+  elements: CardElement[],
+  fromRatio: 'portrait' | 'landscape' | 'square',
+  toRatio: 'portrait' | 'landscape' | 'square'
+): CardElement[] {
+  if (fromRatio === toRatio || !elements || elements.length === 0) {
+    return elements;
+  }
+
+  return elements.map((el) => {
+    const updated = { ...el };
+
+    // Image adaptations
+    if (updated.type === 'image') {
+      if (fromRatio === 'portrait' && toRatio === 'landscape') {
+        // Landscape has less vertical height (600 vs 700) but more width (800 vs 500)
+        if (updated.height && updated.height > 160) {
+          updated.height = Math.round(updated.height * 0.82);
+        }
+        if (updated.width && updated.width < 340) {
+          updated.width = Math.min(380, Math.round(updated.width * 1.08));
+        }
+        // Nudge closer to upper half if centered vertically
+        if (updated.y > 30 && updated.y < 50) {
+          updated.y = Math.round(updated.y * 0.92);
+        }
+      } else if (fromRatio === 'landscape' && toRatio === 'portrait') {
+        // Portrait has more vertical height (700 vs 600)
+        if (updated.height && updated.height < 220) {
+          updated.height = Math.round(updated.height * 1.15);
+        }
+        if (updated.width && updated.width > 280) {
+          updated.width = Math.max(240, Math.round(updated.width * 0.92));
+        }
+        if (updated.y > 25 && updated.y < 45) {
+          updated.y = Math.min(42, Math.round(updated.y * 1.08));
+        }
+      } else if (toRatio === 'square') {
+        if (updated.height && updated.height > 180) {
+          updated.height = Math.round(updated.height * 0.9);
+        }
+      }
+    }
+
+    // Text adaptations
+    if (updated.type === 'text') {
+      const isHeadline = (updated.fontSize && updated.fontSize >= 22) || (updated.id ? updated.id.includes('-hl') : false);
+      const isMessage = (updated.id ? updated.id.includes('-msg') : false) || ((updated.text?.length || 0) > 35);
+      const isTopBadge = updated.y < 20;
+      const isBottomFooter = updated.y > 80;
+
+      if (fromRatio === 'portrait' && toRatio === 'landscape') {
+        if (isTopBadge) {
+          updated.y = Math.max(7, Math.round(updated.y * 0.85));
+        } else if (isBottomFooter) {
+          updated.y = Math.min(94, Math.round(updated.y * 1.04));
+        } else if (isHeadline && updated.y > 45) {
+          updated.y = Math.round(updated.y * 0.94);
+        } else if (isMessage && updated.y > 60) {
+          updated.y = Math.round(updated.y * 0.97);
+        }
+      } else if (fromRatio === 'landscape' && toRatio === 'portrait') {
+        if (isTopBadge) {
+          updated.y = Math.min(15, Math.round(updated.y * 1.15));
+        } else if (isBottomFooter) {
+          updated.y = Math.max(84, Math.round(updated.y * 0.96));
+        } else if (isHeadline && updated.y > 40) {
+          updated.y = Math.min(62, Math.round(updated.y * 1.06));
+        } else if (isMessage && updated.y > 55) {
+          updated.y = Math.min(78, Math.round(updated.y * 1.03));
+        }
+      }
+    }
+
+    return updated;
+  });
 }

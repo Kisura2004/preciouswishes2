@@ -71,7 +71,7 @@ import CardWorkspace from '../components/CardWorkspace';
 import CardOpeningSimulation from '../components/CardOpeningSimulation';
 import { CameraSnapModal } from '../components/CameraSnapModal';
 import { CropImageModal } from '../components/CropImageModal';
-import { compressImageBase64, getImageDimensions } from '../utils';
+import { compressImageBase64, getImageDimensions, adaptElementsForRatio } from '../utils';
 import { exportCardAsImage, CardExportResult } from '../utils/cardExporter';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { db, doc, setDoc } from '../lib/firebase';
@@ -267,7 +267,11 @@ export default function Create() {
   };
 
   const handleSelectRatioAndGoToCanvas = (ratioKey: 'portrait' | 'landscape' | 'square') => {
-    setDesign((prev) => ({ ...prev, aspectRatio: ratioKey }));
+    setDesign((prev) => {
+      const current = prev.aspectRatio || 'portrait';
+      const adapted = current === ratioKey ? prev.elements : adaptElementsForRatio(prev.elements, current, ratioKey);
+      return { ...prev, aspectRatio: ratioKey, elements: adapted };
+    });
     try {
       sessionStorage.setItem('preciouswishes_ratio_chosen', 'true');
     } catch {}

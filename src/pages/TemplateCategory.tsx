@@ -37,30 +37,53 @@ export default function TemplateCategory() {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
   const [previewTemplate, setPreviewTemplate] = useState<(typeof QUICK_BUILD_TEMPLATES)[0] | null>(null);
 
+  const CANONICAL_CATEGORY_MAP: Record<string, string> = {
+    birthday: 'birthday',
+    'thank-you': 'thank-you',
+    thankyou: 'thank-you',
+    thanksgiving: 'thank-you',
+    congratulations: 'congratulations',
+    baby: 'congratulations',
+    'new-baby': 'congratulations',
+    wedding: 'wedding',
+    anniversary: 'anniversary',
+    girlfriend: 'anniversary',
+    'girlfriend-day': 'anniversary',
+    'girlfriends-day': 'anniversary',
+    graduation: 'graduation',
+    'get-well': 'get-well',
+    getwell: 'get-well',
+    sympathy: 'sympathy',
+    apology: 'sympathy',
+    'good-luck': 'good-luck',
+    goodluck: 'good-luck',
+    'holidays-christmas': 'holidays-christmas',
+    christmas: 'holidays-christmas',
+    holiday: 'holidays-christmas',
+    holidays: 'holidays-christmas',
+    festivals: 'festivals',
+    diwali: 'festivals',
+    deepawali: 'festivals',
+    eid: 'festivals',
+    'family-days': 'family-days',
+    mothersday: 'family-days',
+    'mothers-day': 'family-days',
+    'mother-day': 'family-days',
+    fathersday: 'family-days',
+    'fathers-day': 'family-days',
+    'father-day': 'family-days',
+  };
+
   // Extract from path if loaded on direct SEO route (e.g. /birthday-cards or /birthday-wishes)
   const pathname = typeof window !== 'undefined' 
     ? window.location.pathname.replace(/^\//, '').replace(/-(cards|wishes)$/, '').toLowerCase() 
     : '';
-  const resolvedCategory = (category || pathname).toLowerCase();
-  
-  const occId = 
-    resolvedCategory === 'birthday' ? 'birthday' :
-    resolvedCategory === 'wedding' ? 'wedding' :
-    resolvedCategory === 'anniversary' ? 'anniversary' :
-    resolvedCategory === 'christmas' ? 'christmas' :
-    resolvedCategory === 'halloween' ? 'halloween' :
-    resolvedCategory === 'thank-you' || resolvedCategory === 'thankyou' ? 'thankyou' :
-    resolvedCategory === 'get-well' || resolvedCategory === 'getwell' ? 'getwell' :
-    resolvedCategory === 'congratulations' ? 'congratulations' :
-    resolvedCategory === 'mothers-day' || resolvedCategory === 'mothersday' ? 'mothersday' :
-    resolvedCategory === 'baby' || resolvedCategory === 'new-baby' ? 'baby' :
-    resolvedCategory === 'sympathy' ? 'sympathy' :
-    resolvedCategory === 'thanksgiving' ? 'thanksgiving' :
-    resolvedCategory === 'graduation' ? 'graduation' :
-    resolvedCategory === 'apology' ? 'apology' :
-    resolvedCategory === 'girlfriend' || resolvedCategory === 'girlfriends-day' ? 'girlfriend' :
-    resolvedCategory === 'goodluck' || resolvedCategory === 'good-luck' ? 'goodluck' :
-    'birthday';
+  const rawParam = (category || pathname).toLowerCase();
+  const occId = CANONICAL_CATEGORY_MAP[rawParam] || 'birthday';
+
+  if (category && rawParam !== occId && CANONICAL_CATEGORY_MAP[rawParam]) {
+    return <Navigate to={`/templates/${occId}`} replace />;
+  }
 
   const content: CategoryContent = CATEGORY_CONTENT[occId] || CATEGORY_CONTENT.birthday;
   const occasionData = OCCASIONS_LIST.find(o => o.id === occId) || { 
@@ -226,7 +249,7 @@ export default function TemplateCategory() {
       {/* MATCHING TEMPLATES SHOWCASE */}
       {(() => {
         const matching = QUICK_BUILD_TEMPLATES.filter(
-          (t) => t.occasion === occId || t.keywords.some((kw) => kw.toLowerCase().includes(occId))
+          (t) => t.occasion === occId || t.category === occId || t.keywords.some((kw) => kw.toLowerCase().includes(occId))
         );
         if (matching.length === 0) return null;
         return (

@@ -37,7 +37,7 @@ import { CardLayoutDecoration } from './CardLayoutDecoration';
 import { FONTS_LIST, TEXT_GRADIENTS, RATIO_PROFILES } from '../constants';
 import EmojiImage from './EmojiImage';
 import ColorSpectrumPicker from './ColorSpectrumPicker';
-import { buildTextStyle } from '../utils';
+import { buildTextStyle, getTextElementWidths, adaptElementsForRatio } from '../utils';
 import { RatioIcon } from './RatioIcon';
 import { CropImageModal } from './CropImageModal';
 import { HelpTooltip } from './HelpTooltip';
@@ -961,7 +961,12 @@ export default function CardWorkspace({
                 <button
                   key={ratioKey}
                   type="button"
-                  onClick={() => onUpdateDesign?.({ ...design, aspectRatio: ratioKey })}
+                  onClick={() => {
+                    if (!onUpdateDesign) return;
+                    if (currentRatio === ratioKey) return;
+                    const adapted = adaptElementsForRatio(design.elements, currentRatio, ratioKey);
+                    onUpdateDesign({ ...design, aspectRatio: ratioKey, elements: adapted });
+                  }}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                     isActive
                       ? 'bg-amber-400 text-stone-950 shadow-xs ring-2 ring-amber-500/40 scale-[1.02]'
@@ -1211,6 +1216,7 @@ export default function CardWorkspace({
             {design.elements.map((el) => {
               const isSelected = !readOnly && el.id === selectedElementId;
               const fontClass = el.type === 'text' ? getFontFamilyClass(el.fontFamily || 'font-sans') : '';
+              const widthStyles = getTextElementWidths(el, currentRatio, false);
               
               return (
                 <div
@@ -1293,8 +1299,8 @@ export default function CardWorkspace({
                         <p
                           style={{
                             ...buildTextStyle(el),
-                            width: el.width ? `${el.width}px` : (el.fontSize && el.fontSize > 24 ? '360px' : '260px'),
-                            maxWidth: '100%',
+                            width: widthStyles.width,
+                            maxWidth: widthStyles.maxWidth,
                             whiteSpace: 'pre-wrap',
                             wordBreak: 'break-word',
                           }}

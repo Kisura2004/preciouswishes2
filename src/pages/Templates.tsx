@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Gift, Search, ArrowRight, Filter, X } from 'lucide-react';
-import { OCCASIONS_LIST, QUICK_BUILD_TEMPLATES } from '../constants';
+import { OCCASIONS_LIST, QUICK_BUILD_TEMPLATES, TRENDING_TAGS } from '../constants';
 import { OccasionIcon } from '../components/OccasionIcon';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import ScrollFade from '../components/common/ScrollFade';
@@ -14,6 +14,7 @@ import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
 export default function Templates() {
   const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedTag, setSelectedTag] = useState('all');
   const [selectedOccasionFilter, setSelectedOccasionFilter] = useState('all');
   const [previewTemplate, setPreviewTemplate] = useState<(typeof QUICK_BUILD_TEMPLATES)[0] | null>(null);
 
@@ -24,13 +25,32 @@ export default function Templates() {
   });
 
   const filteredTemplates = QUICK_BUILD_TEMPLATES.filter((tpl) => {
-    const matchesOccasion = selectedOccasionFilter === 'all' || tpl.occasion === selectedOccasionFilter;
+    const matchesOccasion = 
+      selectedOccasionFilter === 'all' || 
+      tpl.occasion === selectedOccasionFilter || 
+      tpl.category === selectedOccasionFilter;
 
-    if (!searchQuery.trim()) return matchesOccasion;
+    const searchableText = [
+      tpl.title || '',
+      tpl.category || '',
+      tpl.occasion || '',
+      tpl.tag || '',
+      (tpl.tags || []).join(' '),
+      (tpl.keywords || []).join(' '),
+      tpl.defaultMessage || '',
+      tpl.description || ''
+    ].join(' ').toLowerCase();
+
+    const matchesTag = 
+      selectedTag === 'all' || 
+      (tpl.tags && tpl.tags.some(t => t.toLowerCase() === selectedTag.toLowerCase())) ||
+      (tpl.tag && tpl.tag.toLowerCase() === selectedTag.toLowerCase()) ||
+      searchableText.includes(selectedTag.toLowerCase());
+
+    if (!searchQuery.trim()) return matchesOccasion && matchesTag;
 
     const rawQuery = searchQuery.toLowerCase().trim();
-    const searchableText = `${tpl.title} ${tpl.tag} ${tpl.description} ${tpl.occasion} ${(tpl.keywords || []).join(' ')}`.toLowerCase();
-    return matchesOccasion && searchableText.includes(rawQuery);
+    return matchesOccasion && matchesTag && searchableText.includes(rawQuery);
   });
 
   return (
@@ -128,31 +148,31 @@ export default function Templates() {
           {/* Quick search tag shortcuts */}
           <div className="flex items-center gap-1.5 flex-wrap pt-1">
             <span className="text-[10px] font-bold text-stone-400 uppercase tracking-wider font-mono mr-1">Trending Tags:</span>
-            {[
-              { tag: 'diwali', label: 'Diwali & Deepawali' },
-              { tag: 'ghibli', label: 'Studio Ghibli' },
-              { tag: 'floral', label: 'Floral Watercolor' },
-              { tag: 'canva', label: 'Canva Editorial' },
-              { tag: 'sunflower', label: 'Sunflowers' },
-              { tag: 'cherry blossom', label: 'Sakura' },
-              { tag: 'dog', label: 'Dogs & Pets' },
-              { tag: 'coffee', label: 'Cozy Coffee' },
-              { tag: 'mountain', label: 'Mountains' },
-              { tag: 'ocean', label: 'Ocean Sunset' }
-            ].map(({ tag, label }) => (
-              <button
-                key={tag}
-                type="button"
-                onClick={() => setSearchQuery(tag)}
-                className={`text-[11px] px-2.5 py-1 rounded-lg border transition cursor-pointer ${
-                  searchQuery.toLowerCase() === tag
-                    ? 'bg-amber-100 border-amber-400 text-amber-950 font-bold'
-                    : 'bg-stone-50 hover:bg-stone-100 border-stone-200 text-stone-600'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
+            {TRENDING_TAGS.map((tag) => {
+              const isActive = selectedTag.toLowerCase() === tag.toLowerCase() || searchQuery.toLowerCase() === tag.toLowerCase();
+              return (
+                <button
+                  key={tag}
+                  type="button"
+                  onClick={() => {
+                    if (selectedTag.toLowerCase() === tag.toLowerCase()) {
+                      setSelectedTag('all');
+                      setSearchQuery('');
+                    } else {
+                      setSelectedTag(tag);
+                      setSearchQuery(tag);
+                    }
+                  }}
+                  className={`text-[11px] px-2.5 py-1 rounded-lg border transition cursor-pointer ${
+                    isActive
+                      ? 'bg-amber-100 border-amber-400 text-amber-950 font-bold'
+                      : 'bg-stone-50 hover:bg-stone-100 border-stone-200 text-stone-600'
+                  }`}
+                >
+                  {tag}
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -161,9 +181,9 @@ export default function Templates() {
           {filteredTemplates.length === 0 ? (
             <div className="col-span-full text-center py-12 space-y-3 bg-stone-50 rounded-2xl border border-stone-200">
               <p className="text-sm font-bold text-stone-700">No matching card templates found</p>
-              <p className="text-xs text-stone-500 font-light">Try searching for keywords like "floral", "sunset", "dog", "coffee", or "birthday".</p>
+              <p className="text-xs text-stone-500 font-light">Try searching for keywords like "minimal", "candlelight", "wildflower", "espresso", or "champagne".</p>
               <button
-                onClick={() => { setSearchQuery(''); setSelectedOccasionFilter('all'); }}
+                onClick={() => { setSearchQuery(''); setSelectedTag('all'); setSelectedOccasionFilter('all'); }}
                 className="mt-2 text-xs font-bold text-amber-600 hover:text-amber-700 underline"
               >
                 Reset Search Filters

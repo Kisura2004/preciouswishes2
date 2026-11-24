@@ -48,9 +48,35 @@ app.use((req, res, next) => {
     return res.redirect(301, `https://${host}${req.url}`);
   }
 
-  // 3. Eliminate duplicate paths that cause GSC duplicate/alternative page flags
-  if (req.path === "/templates/girlfriends-day" || req.path === "/templates/girlfriend-day") {
-    return res.redirect(301, "/templates/girlfriend");
+  // 3. Eliminate duplicate paths that cause GSC duplicate/alternative page flags & consolidate 12 canonical template categories
+  const templateCategoryRedirects: Record<string, string> = {
+    '/templates/thankyou': '/templates/thank-you',
+    '/templates/thanksgiving': '/templates/thank-you',
+    '/templates/getwell': '/templates/get-well',
+    '/templates/goodluck': '/templates/good-luck',
+    '/templates/christmas': '/templates/holidays-christmas',
+    '/templates/holiday': '/templates/holidays-christmas',
+    '/templates/holidays': '/templates/holidays-christmas',
+    '/templates/mothersday': '/templates/family-days',
+    '/templates/mothers-day': '/templates/family-days',
+    '/templates/mother-day': '/templates/family-days',
+    '/templates/fathersday': '/templates/family-days',
+    '/templates/fathers-day': '/templates/family-days',
+    '/templates/father-day': '/templates/family-days',
+    '/templates/diwali': '/templates/festivals',
+    '/templates/deepawali': '/templates/festivals',
+    '/templates/eid': '/templates/festivals',
+    '/templates/girlfriend': '/templates/anniversary',
+    '/templates/girlfriend-day': '/templates/anniversary',
+    '/templates/girlfriends-day': '/templates/anniversary',
+    '/templates/baby': '/templates/congratulations',
+    '/templates/new-baby': '/templates/congratulations',
+    '/templates/apology': '/templates/sympathy',
+  };
+  const targetCategoryRedirect = templateCategoryRedirects[req.path.toLowerCase()];
+  if (targetCategoryRedirect) {
+    const query = req.url.slice(req.path.length);
+    return res.redirect(301, targetCategoryRedirect + query);
   }
   if (req.path === "/halloween" || req.path === "/halloween-cards") {
     return res.redirect(301, "/halloween-card");
@@ -826,7 +852,7 @@ app.post("/api/share", (req, res) => {
   }
 
   const shares = readShares();
-  
+
   let shortId = typeof requestedId === 'string' && requestedId.trim().length >= 4 ? requestedId.trim() : "";
 
   if (!shortId) {
