@@ -181,7 +181,7 @@ export default function PrivacyPolicy() {
           7. Children&apos;s Online Privacy Protection Act (COPPA)
         </h2>
         <p className="text-xs text-stone-600 font-light leading-relaxed">
-          Protecting the privacy of young children is especially important to us. PreciousWishes is a general audience stationery website and does not knowingly collect personally identifiable information from children under the age of 13. Because our site requires no account creation, children may view and create digital wishes without providing names, phone numbers, or physical addresses. If a parent or guardian believes that a child has submitted personal information through our contact form, please notify us immediately at <a href="mailto:preciouswishes.contactus@gmail.com" className="text-amber-700 underline font-semibold">preciouswishes.contactus@gmail.com</a>, and we will promptly remove such records from our logs.
+          Protecting the privacy of young children is especially important to us. PreciousWishes is a general audience stationery website and does not knowingly collect personally identifiable information from children under the age of 13. Because our site requires no account creation, children may view and create digital wishes without providing names, phone numbers, or physical addresses. If a parent or guardian believes that a child has submitted personal information through our contact form, please notify us immediately at <a href="mailto:hello@preciouswishes.com" className="text-amber-700 underline font-semibold">hello@preciouswishes.com</a>, and we will promptly remove such records from our logs.
         </p>
       </section>
 
@@ -216,7 +216,7 @@ export default function PrivacyPolicy() {
         </p>
         <div className="pt-1 text-xs space-y-1 font-mono text-stone-300">
           <p><strong>Entity:</strong> PreciousWishes Digital Publishing</p>
-          <p><strong>Email:</strong> <a href="mailto:preciouswishes.contactus@gmail.com" className="text-amber-400 underline">preciouswishes.contactus@gmail.com</a></p>
+          <p><strong>Email:</strong> <a href="mailto:hello@preciouswishes.com" className="text-amber-400 underline">hello@preciouswishes.com</a></p>
           <p><strong>Response SLA:</strong> Inquiries are addressed within 24 to 48 business hours.</p>
           <p><strong>Website:</strong> <a href="https://preciouswishes.com" className="text-amber-400 underline">https://preciouswishes.com</a></p>
         </div>

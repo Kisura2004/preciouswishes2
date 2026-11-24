@@ -643,10 +643,10 @@ export default function Home() {
                     <span className="font-mono text-[11px] uppercase tracking-wider font-bold">Official Support Email</span>
                   </div>
                   <a
-                    href="mailto:preciouswishes.contactus@gmail.com"
+                    href="mailto:hello@preciouswishes.com"
                     className="text-base sm:text-lg font-mono font-bold text-stone-950 hover:text-amber-700 transition break-all block"
                   >
-                    preciouswishes.contactus@gmail.com
+                    hello@preciouswishes.com
                   </a>
                 </div>
               </div>
@@ -654,7 +654,7 @@ export default function Home() {
 
             <div className="pt-4 flex items-center gap-3">
               <a
-                href="mailto:preciouswishes.contactus@gmail.com"
+                href="mailto:hello@preciouswishes.com"
                 className="flex-1 rounded-xl bg-stone-950 hover:bg-stone-900 text-white py-3 px-4 text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer shadow-xs"
               >
                 <Mail size={14} />
@@ -662,7 +662,7 @@ export default function Home() {
               </a>
               <button
                 onClick={() => {
-                  navigator.clipboard.writeText('preciouswishes.contactus@gmail.com');
+                  navigator.clipboard.writeText('hello@preciouswishes.com');
                   alert('Copied support email to clipboard!');
                 }}
                 className="rounded-xl border border-stone-200 bg-stone-100 hover:bg-stone-200 text-stone-800 py-3 px-4 text-xs font-bold transition cursor-pointer"

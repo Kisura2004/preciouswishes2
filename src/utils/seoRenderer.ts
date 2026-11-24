@@ -1196,7 +1196,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfigF
 
         <section style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px;">
           <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 12px;">Get in Touch</h2>
-          <p>Email Support: <strong>preciouswishes.contactus@gmail.com</strong></p>
+          <p>Email Support: <strong>hello@preciouswishes.com</strong></p>
           <p>Response SLA: We respond to user queries within 24 business hours.</p>
           <p>Topics: Card Customization, Template Requests, Link Sharing, Technical Support, Privacy Queries.</p>
         </section>
@@ -1258,7 +1258,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfigF
         <p>Users in the European Economic Area (EEA), UK, and California are entitled to clear data rights under the GDPR and CCPA. Because PreciousWishes does not store personal card records, usernames, or contact directories, no personal profile databases exist to be sold, tracked, or monetized.</p>
 
         <h2 style="font-size: 18px; font-weight: bold; margin-top: 24px; color: #1c1917;">4. Safe Browsing &amp; Contact</h2>
-        <p>PreciousWishes adheres strictly to Google Safe Browsing quality guidelines. We never prompt executable downloads (.exe, .apk) or run intrusive trackers. For inquiries, contact <strong>preciouswishes.contactus@gmail.com</strong>.</p>
+        <p>PreciousWishes adheres strictly to Google Safe Browsing quality guidelines. We never prompt executable downloads (.exe, .apk) or run intrusive trackers. For inquiries, contact <strong>hello@preciouswishes.com</strong>.</p>
       </main>
       ${footerHtml}
     `;

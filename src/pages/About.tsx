@@ -12,7 +12,7 @@ import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
 export const CREATOR_NAME = "Kisura N. Wijeweera";
 export const CREATOR_ROLE = "Independent Software Developer & Designer";
 export const CREATOR_LOCATION = "Sri Lanka";
-export const CREATOR_EMAIL = "preciouswishes.contactus@gmail.com";
+export const CREATOR_EMAIL = "hello@preciouswishes.com";
 export const CREATOR_GITHUB = "https://github.com/Kisura2004";
 export const CREATOR_LINKEDIN = "https://linkedin.com/in/kisura"; // Replace with your LinkedIn profile URL
 export const CREATOR_TWITTER = "https://x.com/kisura"; // Replace with your X (Twitter) profile URL

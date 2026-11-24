@@ -161,7 +161,7 @@ export default function TermsOfService() {
           <li>A statement that you have a good-faith belief that use of the material is not authorized by the copyright owner.</li>
         </ul>
         <p className="text-xs text-stone-600 font-light pt-1">
-          DMCA notices should be sent via email to: <a href="mailto:preciouswishes.contactus@gmail.com?subject=DMCA%20Takedown%20Notice" className="text-amber-700 underline font-semibold">preciouswishes.contactus@gmail.com</a>.
+          DMCA notices should be sent via email to: <a href="mailto:hello@preciouswishes.com?subject=DMCA%20Takedown%20Notice" className="text-amber-700 underline font-semibold">hello@preciouswishes.com</a>.
         </p>
       </section>
 
@@ -185,7 +185,7 @@ export default function TermsOfService() {
         </p>
         <div className="pt-1 text-xs space-y-1 font-mono text-stone-300">
           <p><strong>PreciousWishes Operations</strong></p>
-          <p><strong>Email:</strong> <a href="mailto:preciouswishes.contactus@gmail.com" className="text-amber-400 underline">preciouswishes.contactus@gmail.com</a></p>
+          <p><strong>Email:</strong> <a href="mailto:hello@preciouswishes.com" className="text-amber-400 underline">hello@preciouswishes.com</a></p>
         </div>
       </section>
 

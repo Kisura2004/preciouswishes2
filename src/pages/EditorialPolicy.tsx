@@ -129,7 +129,7 @@ export default function EditorialPolicy() {
           We welcome reader corrections regarding factual errors, historical milestone dates, or technical glitches. When an error is identified, we promptly update the affected article with transparent revision notes.
         </p>
         <p className="text-xs text-stone-600 font-light">
-          To submit a correction or suggest an occasion template, please contact our editorial desk at <a href="mailto:preciouswishes.contactus@gmail.com?subject=Editorial%20Correction" className="text-amber-700 font-semibold underline">preciouswishes.contactus@gmail.com</a>.
+          To submit a correction or suggest an occasion template, please contact our editorial desk at <a href="mailto:hello@preciouswishes.com?subject=Editorial%20Correction" className="text-amber-700 font-semibold underline">hello@preciouswishes.com</a>.
         </p>
       </section>
 
