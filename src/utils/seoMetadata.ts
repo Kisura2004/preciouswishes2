@@ -87,7 +87,7 @@ export function formatSeoDescription(rawDesc: string): string {
   ];
 
   const hasCta = /(now|today|start|send|create|browse|design|explore|customize)\s*[!.]?$/i.test(desc) ||
-                 /(now!|today!|start now|send now|create now)/i.test(desc);
+    /(now!|today!|start now|send now|create now)/i.test(desc);
 
   // If already in 140-160 and has a CTA, return directly
   if (desc.length >= MIN_LEN && desc.length <= MAX_LEN && hasCta) {
@@ -447,7 +447,7 @@ export function normalizeCategoryPath(pathStr: string): string | null {
   const clean = pathStr.replace(/^\//, '').replace(/\/+$/, '').toLowerCase();
   const catFromTemplates = clean.startsWith('templates/') ? clean.replace('templates/', '') : clean;
   const directKey = catFromTemplates.replace(/-cards$/, '');
-  
+
   if (CATEGORY_CONTENT[directKey]) return directKey;
 
   const aliasMap: Record<string, string> = {
@@ -587,10 +587,10 @@ export function getMetadataForPath(rawPath: string): ResolvedMetadata {
         const searchParams = new URLSearchParams(rawPath.substring(qIdx));
         senderName = searchParams.get('s') || searchParams.get('sender') || '';
       }
-    } catch {}
+    } catch { }
 
     const cleanSender = senderName.trim();
-    const dynamicOgTitle = cleanSender 
+    const dynamicOgTitle = cleanSender
       ? `You received a 3D musical card from ${cleanSender} ✉️`
       : 'Someone sent you a 3D musical card ✉️';
     const dynamicOgDesc = 'Tap to break the wax seal and open your animated greeting card.';

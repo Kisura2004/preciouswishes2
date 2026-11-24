@@ -1,20 +1,20 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { 
-  ArrowRight, 
-  Gift, 
-  Cake, 
-  Trophy, 
-  Heart, 
-  Send, 
-  Copy, 
-  Check, 
-  MessageCircle, 
-  Volume2, 
-  ShieldCheck, 
-  CheckCircle2, 
-  ChevronDown, 
-  ChevronUp, 
+import {
+  ArrowRight,
+  Gift,
+  Cake,
+  Trophy,
+  Heart,
+  Send,
+  Copy,
+  Check,
+  MessageCircle,
+  Volume2,
+  ShieldCheck,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Star,
   ExternalLink,
   Sparkles,
@@ -31,10 +31,10 @@ import { CardTemplatePreview } from '../components/CardTemplatePreview';
 import { TemplatePreviewModal } from '../components/TemplatePreviewModal';
 import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
 
-export type KeywordPageType = 
-  | 'greeting-card-generator' 
-  | 'birthday-card-generator' 
-  | 'congratulations-card-generator' 
+export type KeywordPageType =
+  | 'greeting-card-generator'
+  | 'birthday-card-generator'
+  | 'congratulations-card-generator'
   | 'wish-generator'
   | 'wish-friends'
   | 'cheer-people'
@@ -628,8 +628,8 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
-      }).catch(() => {});
-    } catch {}
+      }).catch(() => { });
+    } catch { }
 
     const link = `${window.location.origin}/w/${wishId}`;
 
@@ -658,17 +658,17 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
 
   return (
     <div className="w-full bg-[#faf9f6] text-stone-900 font-sans select-none overflow-x-hidden">
-      
+
       {/* EXPANSIVE FULL-WIDTH HERO SECTION (UP TO 1700px) */}
       <section className="relative w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 pt-8 pb-12 sm:pt-12 sm:pb-16">
-        
+
         {/* Hero Card Container */}
         <div className={`relative rounded-3xl overflow-hidden bg-gradient-to-br ${config.heroGradient} p-8 sm:p-12 lg:p-16 text-white shadow-2xl space-y-8`}>
           <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute bottom-0 left-0 w-96 h-96 bg-black/20 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6">
-            
+
             {/* Pill Badge */}
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white text-xs font-bold uppercase tracking-wider shadow-sm">
               {config.icon}
@@ -714,10 +714,10 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
       <main className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 py-4 space-y-16">
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-start">
-          
+
           {/* LEFT COLUMN: IN-PAGE INSTANT GENERATOR (5 COLS ON DESKTOP) */}
           <div className="lg:col-span-5 bg-white border border-stone-200/90 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
-            
+
             <div className="space-y-1.5 text-left border-b border-stone-100 pb-4">
               <span className="text-[10px] font-mono uppercase tracking-widest text-amber-700 font-bold bg-amber-50 px-2.5 py-1 rounded-md">
                 Fast Generation
@@ -731,7 +731,7 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
             </div>
 
             <form onSubmit={handleGenerateInstantWish} className="space-y-4 text-left">
-              
+
               {/* Sender Name */}
               <div className="space-y-1">
                 <label className="text-xs font-bold text-stone-850 block">
@@ -779,11 +779,10 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
                       key={idx}
                       type="button"
                       onClick={() => setSelectedWishMessage(wish)}
-                      className={`text-left text-xs p-2.5 rounded-xl border transition cursor-pointer ${
-                        selectedWishMessage === wish
-                          ? 'border-amber-500 bg-amber-50/80 text-stone-950 font-medium'
-                          : 'border-stone-200 bg-white hover:bg-stone-50 text-stone-600'
-                      }`}
+                      className={`text-left text-xs p-2.5 rounded-xl border transition cursor-pointer ${selectedWishMessage === wish
+                        ? 'border-amber-500 bg-amber-50/80 text-stone-950 font-medium'
+                        : 'border-stone-200 bg-white hover:bg-stone-50 text-stone-600'
+                        }`}
                     >
                       "{wish}"
                     </button>
@@ -860,7 +859,7 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
 
           {/* RIGHT COLUMN: PRE-MADE TEMPLATE SHOWCASE (7 COLS ON DESKTOP) */}
           <div className="lg:col-span-7 space-y-6">
-            
+
             <div className="flex items-center justify-between border-b border-stone-200 pb-3">
               <div>
                 <h2 className="text-xl sm:text-2xl font-serif font-bold text-stone-900">

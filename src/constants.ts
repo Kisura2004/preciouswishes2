@@ -1,4 +1,4 @@
-import { CardDesign, CardOccasion } from './types';
+import { CardDesign, CardOccasion, CardLayoutVariant, CardTone, CardParticleEffect } from './types';
 import { BESPOKE_STICKER_ASSETS, BESPOKE_ASSETS_MAP } from './data/bespokeStickers';
 
 export const OCCASIONS_LIST = [
@@ -663,6 +663,9 @@ export interface QuickTemplate {
   description: string;
   tag: string;
   keywords: string[];
+  layoutVariant?: CardLayoutVariant;
+  tone?: CardTone;
+  particleEffect?: CardParticleEffect;
   design: CardDesign;
 }
 
@@ -722,7 +725,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 52,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Every great journey begins with the courage to leap toward unwritten horizons.",
+          "text": "You've Got This!",
           "fontFamily": "font-serif",
           "fontSize": 14.5,
           "color": "#f0f9ff",
@@ -738,7 +741,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 73,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Wishing you daring adventures and shining breakthroughs.",
+          "text": "Trust your hard work, take a deep breath, and go crush it. We are all rooting for you!",
           "fontFamily": "font-sans",
           "fontSize": 12.5,
           "color": "#bae6fd",
@@ -747,8 +750,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#0284c7",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "editorial-minimal",
+      "tone": "punchy",
+      "particleEffect": "none"
+    },
+    "layoutVariant": "editorial-minimal",
+    "tone": "punchy",
+    "particleEffect": "none"
   },
   {
     "id": "nordic_sage_sanctuary_healing",
@@ -789,7 +798,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 31,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Peace, Rest & Steady Restoration",
+          "text": "Rest Up & Feel Better",
           "fontFamily": "font-serif",
           "fontSize": 28,
           "color": "#ffffff",
@@ -805,7 +814,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 52,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Breathe in the quiet stillness. Allow yourself the gentle grace to rest, heal, and rebuild your strength.",
+          "text": "Don't worry about a single thing today. Stay cozy, sip some warm tea, and let your body heal.",
           "fontFamily": "font-serif",
           "fontSize": 14,
           "color": "#ecfdf5",
@@ -821,7 +830,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 72,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Sending you quiet comfort and restorative healing energy.",
+          "text": "Cheering you on toward 100%!",
           "fontFamily": "font-sans",
           "fontSize": 12.5,
           "color": "#a7f3d0",
@@ -830,8 +839,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#059669",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "vintage-postcard",
+      "tone": "punchy",
+      "particleEffect": "fireflies"
+    },
+    "layoutVariant": "vintage-postcard",
+    "tone": "punchy",
+    "particleEffect": "fireflies"
   },
   {
     "id": "imperial_laurel_triumphant_gold",
@@ -929,8 +944,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#d97706",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "bold-pop",
+      "tone": "punchy",
+      "particleEffect": "confetti"
+    },
+    "layoutVariant": "bold-pop",
+    "tone": "punchy",
+    "particleEffect": "confetti"
   },
   {
     "id": "golden_sunflower_cottagecore_warmth",
@@ -971,7 +992,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 30,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Gratitude as Warm as Summer Sun",
+          "text": "Huge Thanks!",
           "fontFamily": "font-serif",
           "fontSize": 34,
           "color": "#ffffff",
@@ -987,7 +1008,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 52,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Your kindness was like sunbeams through a morning window—comforting, generous, and unforgettable.",
+          "text": "Seriously, you are an absolute lifesaver. Thank you so much for having my back and being so generous.",
           "fontFamily": "font-serif",
           "fontSize": 14.5,
           "color": "#fefce8",
@@ -1003,7 +1024,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 73,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Thank you for being such a bright light in my world.",
+          "text": "Deeply appreciate you!",
           "fontFamily": "font-sans",
           "fontSize": 12.5,
           "color": "#fef08a",
@@ -1012,8 +1033,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#b45309",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "luxury-foil",
+      "tone": "warm",
+      "particleEffect": "sparks"
+    },
+    "layoutVariant": "luxury-foil",
+    "tone": "warm",
+    "particleEffect": "sparks"
   },
   {
     "id": "provencal_lavender_afternoon_tea",
@@ -1095,8 +1122,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#be185d",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "botanical-quiet",
+      "tone": "playful",
+      "particleEffect": "petals"
+    },
+    "layoutVariant": "botanical-quiet",
+    "tone": "playful",
+    "particleEffect": "petals"
   },
   {
     "id": "coastal_sunset_diamond_vows",
@@ -1178,8 +1211,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#c2410c",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "editorial-minimal",
+      "tone": "formal",
+      "particleEffect": "petals"
+    },
+    "layoutVariant": "editorial-minimal",
+    "tone": "formal",
+    "particleEffect": "petals"
   },
   {
     "id": "oxford_navy_graduation_distinction",
@@ -1277,8 +1316,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#1d4ed8",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "vintage-postcard",
+      "tone": "warm",
+      "particleEffect": "fireflies"
+    },
+    "layoutVariant": "vintage-postcard",
+    "tone": "warm",
+    "particleEffect": "fireflies"
   },
   {
     "id": "eternal_solace_peaceful_grace",
@@ -1360,8 +1405,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#475569",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "bold-pop",
+      "tone": "formal",
+      "particleEffect": "confetti"
+    },
+    "layoutVariant": "bold-pop",
+    "tone": "formal",
+    "particleEffect": "confetti"
   },
   {
     "id": "retro_arcade_pixel_birthday",
@@ -1418,7 +1469,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 35,
           "rotation": 0,
           "zIndex": 4,
-          "text": "High Score Birthday!",
+          "text": "Cheers to You!",
           "fontFamily": "font-caveat",
           "fontSize": 36,
           "color": "#ffffff",
@@ -1434,7 +1485,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 56,
           "rotation": 0,
           "zIndex": 4,
-          "text": "New level unlocked! May your upcoming run be free of lag, packed with legendary loot, and full of victory royales.",
+          "text": "Another year older, bolder, and even more wonderful. Have an absolute blast today!",
           "fontFamily": "font-sans",
           "fontSize": 13.5,
           "color": "#faf5ff",
@@ -1450,7 +1501,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 76,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Game on, champion—have an epic birthday!",
+          "text": "Happy Birthday!",
           "fontFamily": "font-sans",
           "fontSize": 12.5,
           "color": "#e9d5ff",
@@ -1459,8 +1510,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#7e22ce",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "luxury-foil",
+      "tone": "punchy",
+      "particleEffect": "sparks"
+    },
+    "layoutVariant": "luxury-foil",
+    "tone": "punchy",
+    "particleEffect": "sparks"
   },
   {
     "id": "luxury_velvet_rose_anniversary",
@@ -1558,8 +1615,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#be123c",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "botanical-quiet",
+      "tone": "warm",
+      "particleEffect": "petals"
+    },
+    "layoutVariant": "botanical-quiet",
+    "tone": "warm",
+    "particleEffect": "petals"
   },
   {
     "id": "golden_jubilee_champagne_celebration",
@@ -1616,7 +1679,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 33,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Fifty Years of Radiance & Wisdom",
+          "text": "Happy Birthday!",
           "fontFamily": "font-cinzel",
           "fontSize": 30,
           "color": "#ffffff",
@@ -1632,7 +1695,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 53,
           "rotation": 0,
           "zIndex": 4,
-          "text": "A half-century of courage, gracious hospitality, and a life lived with exquisite style and purpose.",
+          "text": "Time to celebrate you! Eat the cake, turn up the music, and make some great memories.",
           "fontFamily": "font-serif",
           "fontSize": 13.5,
           "color": "#fffbeb",
@@ -1648,7 +1711,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 73,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Raising our finest glass to your golden milestone.",
+          "text": "Wishing you the happiest year yet!",
           "fontFamily": "font-sans",
           "fontSize": 12,
           "color": "#fde68a",
@@ -1657,8 +1720,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#b45309",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "editorial-minimal",
+      "tone": "warm",
+      "particleEffect": "none"
+    },
+    "layoutVariant": "editorial-minimal",
+    "tone": "warm",
+    "particleEffect": "none"
   },
   {
     "id": "botanical_solace_sakura_gratitude",
@@ -1715,7 +1784,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 34,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Thank You with All My Heart",
+          "text": "You're the Best",
           "fontFamily": "font-serif",
           "fontSize": 29,
           "color": "#ffffff",
@@ -1731,7 +1800,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 54,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Like delicate petals that brighten a quiet path, your thoughtfulness touched my life in the loveliest way.",
+          "text": "Could not have pulled this off without you. Thank you for showing up with so much warmth and support.",
           "fontFamily": "font-serif",
           "fontSize": 13.5,
           "color": "#fdf2f8",
@@ -1747,7 +1816,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 74,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Forever grateful for your warmth and care.",
+          "text": "So thankful for everything!",
           "fontFamily": "font-sans",
           "fontSize": 12.5,
           "color": "#fbcfe8",
@@ -1756,8 +1825,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#db2777",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "vintage-postcard",
+      "tone": "playful",
+      "particleEffect": "fireflies"
+    },
+    "layoutVariant": "vintage-postcard",
+    "tone": "playful",
+    "particleEffect": "fireflies"
   },
   {
     "id": "vintage_press_champagne_milestone",
@@ -1814,7 +1889,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 34,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Aged to Perfection",
+          "text": "Another Trip Around the Sun",
           "fontFamily": "font-serif",
           "fontSize": 29,
           "color": "#ffffff",
@@ -1830,7 +1905,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 54,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Some things merely grow older; others gain depth, character, and an irresistible charm. You are the latter.",
+          "text": "May your year be packed with spontaneous adventures, delicious coffee, and huge wins.",
           "fontFamily": "font-serif",
           "fontSize": 13.5,
           "color": "#fffbeb",
@@ -1846,7 +1921,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 74,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Cheers to your sharp mind and timeless wit!",
+          "text": "Have the best celebration!",
           "fontFamily": "font-sans",
           "fontSize": 12.5,
           "color": "#fde68a",
@@ -1855,8 +1930,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#d97706",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "bold-pop",
+      "tone": "playful",
+      "particleEffect": "confetti"
+    },
+    "layoutVariant": "bold-pop",
+    "tone": "playful",
+    "particleEffect": "confetti"
   },
   {
     "id": "sakura_washi_springtime_gratitude",
@@ -1913,7 +1994,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 36,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Your Grace Touched My Soul",
+          "text": "Grateful for You",
           "fontFamily": "font-vibes",
           "fontSize": 38,
           "color": "#ffffff",
@@ -1929,7 +2010,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 58,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Words feel small beside the quiet generosity, patience, and warmth you brought into my life.",
+          "text": "Just a heartfelt note to say thank you for being in my corner. Your kindness meant the world to me.",
           "fontFamily": "font-serif",
           "fontSize": 14,
           "color": "#fdf2f8",
@@ -1945,7 +2026,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 78,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Deeply, endlessly thankful for you.",
+          "text": "With sincere appreciation!",
           "fontFamily": "font-sans",
           "fontSize": 12,
           "color": "#fbcfe8",
@@ -1954,8 +2035,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#db2777",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "luxury-foil",
+      "tone": "punchy",
+      "particleEffect": "sparks"
+    },
+    "layoutVariant": "luxury-foil",
+    "tone": "punchy",
+    "particleEffect": "sparks"
   },
   {
     "id": "autumn_amber_harvest_thanksgiving",
@@ -2012,7 +2099,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 33,
           "rotation": 0,
           "zIndex": 4,
-          "text": "A Table Rich with Gratitude",
+          "text": "A Million Thanks",
           "fontFamily": "font-cinzel",
           "fontSize": 30,
           "color": "#ffffff",
@@ -2028,7 +2115,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 53,
           "rotation": 0,
           "zIndex": 4,
-          "text": "For the warm laughter around the table, the shelter of good company, and the sacred gifts of this season.",
+          "text": "Thank you for your advice, your patience, and your wonderful spirit. You made a huge difference.",
           "fontFamily": "font-serif",
           "fontSize": 13.5,
           "color": "#fff7ed",
@@ -2044,7 +2131,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 73,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Wishing you peace, abundance, and heartfelt Thanksgiving warmth.",
+          "text": "Big thanks and warm hugs!",
           "fontFamily": "font-sans",
           "fontSize": 12,
           "color": "#fed7aa",
@@ -2053,8 +2140,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#c2410c",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "botanical-quiet",
+      "tone": "playful",
+      "particleEffect": "petals"
+    },
+    "layoutVariant": "botanical-quiet",
+    "tone": "playful",
+    "particleEffect": "petals"
   },
   {
     "id": "celestial_starlight_graduation_achievement",
@@ -2136,8 +2229,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#4338ca",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "editorial-minimal",
+      "tone": "warm",
+      "particleEffect": "fireflies"
+    },
+    "layoutVariant": "editorial-minimal",
+    "tone": "warm",
+    "particleEffect": "fireflies"
   },
   {
     "id": "gentle_solace_peaceful_sympathy",
@@ -2219,8 +2318,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#475569",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "vintage-postcard",
+      "tone": "formal",
+      "particleEffect": "fireflies"
+    },
+    "layoutVariant": "vintage-postcard",
+    "tone": "formal",
+    "particleEffect": "fireflies"
   },
   {
     "id": "halloween_spooky_haunted_eve",
@@ -2318,8 +2423,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#ea580c",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "bold-pop",
+      "tone": "punchy",
+      "particleEffect": "confetti"
+    },
+    "layoutVariant": "bold-pop",
+    "tone": "punchy",
+    "particleEffect": "confetti"
   },
   {
     "id": "halloween_cozy_pumpkin_patch",
@@ -2417,8 +2528,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#c2410c",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "luxury-foil",
+      "tone": "warm",
+      "particleEffect": "sparks"
+    },
+    "layoutVariant": "luxury-foil",
+    "tone": "warm",
+    "particleEffect": "sparks"
   },
   {
     "id": "halloween_midnight_pumpkin_cat",
@@ -2516,8 +2633,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#7e22ce",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "botanical-quiet",
+      "tone": "playful",
+      "particleEffect": "petals"
+    },
+    "layoutVariant": "botanical-quiet",
+    "tone": "playful",
+    "particleEffect": "petals"
   },
   {
     "id": "autumn_harvest_cozy_blessings",
@@ -2574,7 +2697,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 35,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Grateful for Cozy Days & Big Hearts",
+          "text": "Huge Thanks!",
           "fontFamily": "font-caveat",
           "fontSize": 36,
           "color": "#ffffff",
@@ -2590,7 +2713,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 56,
           "rotation": 0,
           "zIndex": 4,
-          "text": "There is nothing sweeter in this season than warm fires, honest company, and people who make life easier.",
+          "text": "Seriously, you are an absolute lifesaver. Thank you so much for having my back and being so generous.",
           "fontFamily": "font-sans",
           "fontSize": 13.5,
           "color": "#fff7ed",
@@ -2606,7 +2729,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 76,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Thank you for bringing your warmth to every room you enter.",
+          "text": "Deeply appreciate you!",
           "fontFamily": "font-caveat",
           "fontSize": 13.5,
           "color": "#fed7aa",
@@ -2615,8 +2738,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#c2410c",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "editorial-minimal",
+      "tone": "playful",
+      "particleEffect": "none"
+    },
+    "layoutVariant": "editorial-minimal",
+    "tone": "playful",
+    "particleEffect": "none"
   },
   {
     "id": "cozy_coffee_warm_healing",
@@ -2673,7 +2802,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 35,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Take It One Gentle Sip at a Time",
+          "text": "Sending Warm Hugs",
           "fontFamily": "font-caveat",
           "fontSize": 36,
           "color": "#ffffff",
@@ -2689,7 +2818,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 56,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Wrap yourself in blankets, put the busy world on pause, and let everyone else take care of things today.",
+          "text": "Taking it one day at a time. Sending lots of love, restful comfort, and healing energy your way.",
           "fontFamily": "font-sans",
           "fontSize": 13.5,
           "color": "#fffbeb",
@@ -2705,7 +2834,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 76,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Wishing you a cozy, restful, and speedy recovery!",
+          "text": "Hope you're back on your feet soon!",
           "fontFamily": "font-caveat",
           "fontSize": 13.5,
           "color": "#fde68a",
@@ -2714,8 +2843,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#b45309",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "vintage-postcard",
+      "tone": "punchy",
+      "particleEffect": "fireflies"
+    },
+    "layoutVariant": "vintage-postcard",
+    "tone": "punchy",
+    "particleEffect": "fireflies"
   },
   {
     "id": "ghibli_sunset_meadow",
@@ -2797,8 +2932,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#7e22ce",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "bold-pop",
+      "tone": "playful",
+      "particleEffect": "sparks"
+    },
+    "layoutVariant": "bold-pop",
+    "tone": "playful",
+    "particleEffect": "sparks"
   },
   {
     "id": "canva_terracotta_editorial",
@@ -2896,8 +3037,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#c2410c",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "luxury-foil",
+      "tone": "punchy",
+      "particleEffect": "sparks"
+    },
+    "layoutVariant": "luxury-foil",
+    "tone": "punchy",
+    "particleEffect": "sparks"
   },
   {
     "id": "cottagecore_wildflowers",
@@ -2979,8 +3126,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#a16207",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "botanical-quiet",
+      "tone": "warm",
+      "particleEffect": "petals"
+    },
+    "layoutVariant": "botanical-quiet",
+    "tone": "warm",
+    "particleEffect": "petals"
   },
   {
     "id": "midnight_velvet_rose",
@@ -3078,8 +3231,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#be123c",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "editorial-minimal",
+      "tone": "playful",
+      "particleEffect": "sparks"
+    },
+    "layoutVariant": "editorial-minimal",
+    "tone": "playful",
+    "particleEffect": "sparks"
   },
   {
     "id": "bday_floral_art",
@@ -3120,7 +3279,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 30,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Bloom in All Your Radiance",
+          "text": "It's Your Special Day!",
           "fontFamily": "font-dancing",
           "fontSize": 34,
           "color": "#ffffff",
@@ -3136,7 +3295,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 52,
           "rotation": 0,
           "zIndex": 4,
-          "text": "May this fresh year unfold like petals in morning light, bringing beauty, calm, and sweet triumphs.",
+          "text": "Sending giant hugs, endless laughter, and the biggest birthday wishes your way.",
           "fontFamily": "font-serif",
           "fontSize": 14.5,
           "color": "#fdf2f8",
@@ -3152,7 +3311,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 73,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Wishing you a birthday as lovely and vibrant as you are.",
+          "text": "You deserve all the good things today!",
           "fontFamily": "font-sans",
           "fontSize": 12.5,
           "color": "#fbcfe8",
@@ -3161,8 +3320,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#db2777",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "vintage-postcard",
+      "tone": "punchy",
+      "particleEffect": "fireflies"
+    },
+    "layoutVariant": "vintage-postcard",
+    "tone": "punchy",
+    "particleEffect": "fireflies"
   },
   {
     "id": "wed_gold_art",
@@ -3260,8 +3425,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#a16207",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "bold-pop",
+      "tone": "formal",
+      "particleEffect": "petals"
+    },
+    "layoutVariant": "bold-pop",
+    "tone": "formal",
+    "particleEffect": "petals"
   },
   {
     "id": "anniv_sunset_art",
@@ -3343,8 +3514,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#c2410c",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "luxury-foil",
+      "tone": "playful",
+      "particleEffect": "sparks"
+    },
+    "layoutVariant": "luxury-foil",
+    "tone": "playful",
+    "particleEffect": "sparks"
   },
   {
     "id": "xmas_winter_art",
@@ -3426,8 +3603,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#b91c1c",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "botanical-quiet",
+      "tone": "punchy",
+      "particleEffect": "petals"
+    },
+    "layoutVariant": "botanical-quiet",
+    "tone": "punchy",
+    "particleEffect": "petals"
   },
   {
     "id": "ty_botanical_art",
@@ -3484,7 +3667,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 34,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Thank You for Going Above & Beyond",
+          "text": "You're the Best",
           "fontFamily": "font-serif",
           "fontSize": 29,
           "color": "#ffffff",
@@ -3500,7 +3683,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 54,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Your thoughtfulness made all the difference when it mattered most, and it will never be forgotten.",
+          "text": "Could not have pulled this off without you. Thank you for showing up with so much warmth and support.",
           "fontFamily": "font-serif",
           "fontSize": 13.5,
           "color": "#ecfdf5",
@@ -3516,7 +3699,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 74,
           "rotation": 0,
           "zIndex": 4,
-          "text": "With deepest appreciation and warm respect.",
+          "text": "So thankful for everything!",
           "fontFamily": "font-sans",
           "fontSize": 12.5,
           "color": "#a7f3d0",
@@ -3525,8 +3708,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#059669",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "editorial-minimal",
+      "tone": "warm",
+      "particleEffect": "none"
+    },
+    "layoutVariant": "editorial-minimal",
+    "tone": "warm",
+    "particleEffect": "none"
   },
   {
     "id": "congrat_sparkle_art",
@@ -3624,8 +3813,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#b45309",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "vintage-postcard",
+      "tone": "playful",
+      "particleEffect": "fireflies"
+    },
+    "layoutVariant": "vintage-postcard",
+    "tone": "playful",
+    "particleEffect": "fireflies"
   },
   {
     "id": "bday_dog_photo",
@@ -3682,7 +3877,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 35,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Have a Pawsome Birthday!",
+          "text": "Big Birthday Love",
           "fontFamily": "font-caveat",
           "fontSize": 36,
           "color": "#ffffff",
@@ -3698,7 +3893,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 56,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Hope your day is packed with belly scratches, favorite treats, sunny outdoor romps, and cozy couch naps!",
+          "text": "So grateful to celebrate another year of your kindness, jokes, and bright energy.",
           "fontFamily": "font-sans",
           "fontSize": 13.5,
           "color": "#fefce8",
@@ -3714,7 +3909,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 76,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Sending tail wags, slobbery kisses, and lots of puppy love!",
+          "text": "Cheers to another amazing year!",
           "fontFamily": "font-caveat",
           "fontSize": 13.5,
           "color": "#fef08a",
@@ -3723,8 +3918,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#a16207",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "bold-pop",
+      "tone": "punchy",
+      "particleEffect": "confetti"
+    },
+    "layoutVariant": "bold-pop",
+    "tone": "punchy",
+    "particleEffect": "confetti"
   },
   {
     "id": "bday_cat_photo",
@@ -3781,7 +3982,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 35,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Purrfect Birthday Wishes!",
+          "text": "Cheers to You!",
           "fontFamily": "font-caveat",
           "fontSize": 36,
           "color": "#ffffff",
@@ -3797,7 +3998,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 56,
           "rotation": 0,
           "zIndex": 4,
-          "text": "May you snooze in the warmest sunspots, demand attention on your own terms, and reign supreme today.",
+          "text": "Another year older, bolder, and even more wonderful. Have an absolute blast today!",
           "fontFamily": "font-sans",
           "fontSize": 13.5,
           "color": "#faf5ff",
@@ -3813,7 +4014,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 76,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Feline fine on your special day—have a meow-tastic birthday!",
+          "text": "Happy Birthday!",
           "fontFamily": "font-caveat",
           "fontSize": 13.5,
           "color": "#e9d5ff",
@@ -3822,8 +4023,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#7e22ce",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "luxury-foil",
+      "tone": "playful",
+      "particleEffect": "sparks"
+    },
+    "layoutVariant": "luxury-foil",
+    "tone": "playful",
+    "particleEffect": "sparks"
   },
   {
     "id": "bday_dog",
@@ -3880,7 +4087,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 35,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Unleash the Birthday Fun!",
+          "text": "Happy Birthday!",
           "fontFamily": "font-caveat",
           "fontSize": 36,
           "color": "#ffffff",
@@ -3896,7 +4103,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 56,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Another year older, wiser, and even more loved by everyone who knows you. Time to fetch some cake!",
+          "text": "Time to celebrate you! Eat the cake, turn up the music, and make some great memories.",
           "fontFamily": "font-sans",
           "fontSize": 13.5,
           "color": "#fffbeb",
@@ -3912,7 +4119,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 76,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Wishing you a happy, tail-wagging, bark-tastic birthday!",
+          "text": "Wishing you the happiest year yet!",
           "fontFamily": "font-sans",
           "fontSize": 12.5,
           "color": "#fde68a",
@@ -3921,8 +4128,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#b45309",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "botanical-quiet",
+      "tone": "warm",
+      "particleEffect": "petals"
+    },
+    "layoutVariant": "botanical-quiet",
+    "tone": "warm",
+    "particleEffect": "petals"
   },
   {
     "id": "bday_cat",
@@ -3979,7 +4192,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 35,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Have a Clawsome Birthday!",
+          "text": "Another Trip Around the Sun",
           "fontFamily": "font-caveat",
           "fontSize": 36,
           "color": "#ffffff",
@@ -3995,7 +4208,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 56,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Hope your special day is filled with gourmet tuna, sunlit naps, playful yarn chases, and royal treatment!",
+          "text": "May your year be packed with spontaneous adventures, delicious coffee, and huge wins.",
           "fontFamily": "font-sans",
           "fontSize": 13.5,
           "color": "#e0e7ff",
@@ -4011,7 +4224,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 76,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Meow-zel Tov to the coolest cat in town!",
+          "text": "Have the best celebration!",
           "fontFamily": "font-sans",
           "fontSize": 12.5,
           "color": "#c7d2fe",
@@ -4020,8 +4233,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#4338ca",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "editorial-minimal",
+      "tone": "punchy",
+      "particleEffect": "fireflies"
+    },
+    "layoutVariant": "editorial-minimal",
+    "tone": "punchy",
+    "particleEffect": "fireflies"
   },
   {
     "id": "bday_mom_son",
@@ -4119,8 +4338,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#c2410c",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "vintage-postcard",
+      "tone": "warm",
+      "particleEffect": "petals"
+    },
+    "layoutVariant": "vintage-postcard",
+    "tone": "warm",
+    "particleEffect": "petals"
   },
   {
     "id": "bday_mom_daughter",
@@ -4218,8 +4443,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#be185d",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "bold-pop",
+      "tone": "playful",
+      "particleEffect": "petals"
+    },
+    "layoutVariant": "bold-pop",
+    "tone": "playful",
+    "particleEffect": "petals"
   },
   {
     "id": "bday_mom",
@@ -4276,7 +4507,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 34,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Everything Beautiful Starts with You",
+          "text": "It's Your Special Day!",
           "fontFamily": "font-serif",
           "fontSize": 29,
           "color": "#ffffff",
@@ -4292,7 +4523,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 54,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Thank you for the warm hugs, the quiet sacrifices, and for always being my safe harbor and greatest cheerleader.",
+          "text": "Sending giant hugs, endless laughter, and the biggest birthday wishes your way.",
           "fontFamily": "font-serif",
           "fontSize": 13.5,
           "color": "#fdf2f8",
@@ -4308,7 +4539,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 74,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Happy Birthday to the most loving heart in the world, Mom!",
+          "text": "You deserve all the good things today!",
           "fontFamily": "font-sans",
           "fontSize": 12.5,
           "color": "#fbcfe8",
@@ -4317,8 +4548,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#be185d",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "luxury-foil",
+      "tone": "punchy",
+      "particleEffect": "sparks"
+    },
+    "layoutVariant": "luxury-foil",
+    "tone": "punchy",
+    "particleEffect": "sparks"
   },
   {
     "id": "bday_dad",
@@ -4375,7 +4612,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 33,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Cheers to You, Dad!",
+          "text": "Big Birthday Love",
           "fontFamily": "font-cinzel",
           "fontSize": 30,
           "color": "#ffffff",
@@ -4391,7 +4628,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 53,
           "rotation": 0,
           "zIndex": 4,
-          "text": "For the timeless wisdom, the barbecue laughs, and the calm strength that kept us steady through every storm.",
+          "text": "So grateful to celebrate another year of your kindness, jokes, and bright energy.",
           "fontFamily": "font-serif",
           "fontSize": 13.5,
           "color": "#fffbeb",
@@ -4407,7 +4644,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 73,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Proud every single day to call you my father. Happy Birthday!",
+          "text": "Cheers to another amazing year!",
           "fontFamily": "font-sans",
           "fontSize": 12,
           "color": "#fde68a",
@@ -4416,8 +4653,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#b45309",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "botanical-quiet",
+      "tone": "playful",
+      "particleEffect": "petals"
+    },
+    "layoutVariant": "botanical-quiet",
+    "tone": "playful",
+    "particleEffect": "petals"
   },
   {
     "id": "bday_grandma",
@@ -4458,7 +4701,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 30,
           "rotation": 0,
           "zIndex": 4,
-          "text": "To Our Sweetest Grandma",
+          "text": "Cheers to You!",
           "fontFamily": "font-dancing",
           "fontSize": 34,
           "color": "#ffffff",
@@ -4474,7 +4717,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 52,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Your hugs cure everything, your kitchen smells like heaven, and your love holds our whole family together.",
+          "text": "Another year older, bolder, and even more wonderful. Have an absolute blast today!",
           "fontFamily": "font-serif",
           "fontSize": 14.5,
           "color": "#fdf2f8",
@@ -4490,7 +4733,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 73,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Wishing you a birthday wrapped in comfort, warmth, and peace.",
+          "text": "Happy Birthday!",
           "fontFamily": "font-sans",
           "fontSize": 12.5,
           "color": "#fbcfe8",
@@ -4499,8 +4742,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#be185d",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "editorial-minimal",
+      "tone": "warm",
+      "particleEffect": "none"
+    },
+    "layoutVariant": "editorial-minimal",
+    "tone": "warm",
+    "particleEffect": "none"
   },
   {
     "id": "bday_grandpa",
@@ -4557,7 +4806,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 33,
           "rotation": 0,
           "zIndex": 4,
-          "text": "A Salute to the Patriarch",
+          "text": "Happy Birthday!",
           "fontFamily": "font-cinzel",
           "fontSize": 30,
           "color": "#ffffff",
@@ -4573,7 +4822,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 53,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Thank you for the great stories, the pocket money, and the lifetime of honest advice that still rings true today.",
+          "text": "Time to celebrate you! Eat the cake, turn up the music, and make some great memories.",
           "fontFamily": "font-serif",
           "fontSize": 13.5,
           "color": "#fefce8",
@@ -4589,7 +4838,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 73,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Happy Birthday, Grandpa—you are truly one of a kind!",
+          "text": "Wishing you the happiest year yet!",
           "fontFamily": "font-sans",
           "fontSize": 12,
           "color": "#fef08a",
@@ -4598,8 +4847,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#a16207",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "vintage-postcard",
+      "tone": "punchy",
+      "particleEffect": "fireflies"
+    },
+    "layoutVariant": "vintage-postcard",
+    "tone": "punchy",
+    "particleEffect": "fireflies"
   },
   {
     "id": "bday_girlfriend",
@@ -4656,7 +4911,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 36,
           "rotation": 0,
           "zIndex": 4,
-          "text": "You Make Every Day Magical",
+          "text": "Another Trip Around the Sun",
           "fontFamily": "font-vibes",
           "fontSize": 38,
           "color": "#ffffff",
@@ -4672,7 +4927,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 58,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Your smile is my favorite view, and loving you is the easiest, sweetest thing in the world.",
+          "text": "May your year be packed with spontaneous adventures, delicious coffee, and huge wins.",
           "fontFamily": "font-serif",
           "fontSize": 14,
           "color": "#fff1f2",
@@ -4688,7 +4943,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 78,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Happy Birthday, my beautiful girl. Today is all about you!",
+          "text": "Have the best celebration!",
           "fontFamily": "font-sans",
           "fontSize": 12,
           "color": "#fecdd3",
@@ -4697,8 +4952,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#e11d48",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "bold-pop",
+      "tone": "playful",
+      "particleEffect": "confetti"
+    },
+    "layoutVariant": "bold-pop",
+    "tone": "playful",
+    "particleEffect": "confetti"
   },
   {
     "id": "bday_boyfriend",
@@ -4755,7 +5016,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 35,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Happy Birthday, Handsome!",
+          "text": "It's Your Special Day!",
           "fontFamily": "font-dancing",
           "fontSize": 36,
           "color": "#ffffff",
@@ -4771,7 +5032,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 56,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Life is so much louder, brighter, and funnier with you around. Thanks for stealing my heart (and my fries).",
+          "text": "Sending giant hugs, endless laughter, and the biggest birthday wishes your way.",
           "fontFamily": "font-sans",
           "fontSize": 13.5,
           "color": "#f0f9ff",
@@ -4787,7 +5048,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 76,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Here is to another year of awesome adventures together!",
+          "text": "You deserve all the good things today!",
           "fontFamily": "font-sans",
           "fontSize": 12.5,
           "color": "#bae6fd",
@@ -4796,8 +5057,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#0284c7",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "luxury-foil",
+      "tone": "warm",
+      "particleEffect": "sparks"
+    },
+    "layoutVariant": "luxury-foil",
+    "tone": "warm",
+    "particleEffect": "sparks"
   },
   {
     "id": "bday_friend",
@@ -4854,7 +5121,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 35,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Cheers to My Best Friend!",
+          "text": "Big Birthday Love",
           "fontFamily": "font-caveat",
           "fontSize": 36,
           "color": "#ffffff",
@@ -4870,7 +5137,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 56,
           "rotation": 0,
           "zIndex": 4,
-          "text": "We've shared late-night laughs, questionable decisions, and the kind of friendship that never fades.",
+          "text": "So grateful to celebrate another year of your kindness, jokes, and bright energy.",
           "fontFamily": "font-sans",
           "fontSize": 13.5,
           "color": "#fffbeb",
@@ -4886,7 +5153,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 76,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Happy Birthday! May your drink be strong and your day legendary!",
+          "text": "Cheers to another amazing year!",
           "fontFamily": "font-caveat",
           "fontSize": 13.5,
           "color": "#fde68a",
@@ -4895,8 +5162,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#b45309",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "botanical-quiet",
+      "tone": "punchy",
+      "particleEffect": "petals"
+    },
+    "layoutVariant": "botanical-quiet",
+    "tone": "punchy",
+    "particleEffect": "petals"
   },
   {
     "id": "anniv_couple",
@@ -4994,8 +5267,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#a16207",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "editorial-minimal",
+      "tone": "warm",
+      "particleEffect": "sparks"
+    },
+    "layoutVariant": "editorial-minimal",
+    "tone": "warm",
+    "particleEffect": "sparks"
   },
   {
     "id": "ty_teacher",
@@ -5052,7 +5331,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 33,
           "rotation": 0,
           "zIndex": 4,
-          "text": "To a Mentor Who Changed My Horizon",
+          "text": "Grateful for You",
           "fontFamily": "font-cinzel",
           "fontSize": 30,
           "color": "#ffffff",
@@ -5068,7 +5347,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 53,
           "rotation": 0,
           "zIndex": 4,
-          "text": "A truly great teacher does not merely give answers; they ignite the curiosity to discover who we can become.",
+          "text": "Just a heartfelt note to say thank you for being in my corner. Your kindness meant the world to me.",
           "fontFamily": "font-serif",
           "fontSize": 13.5,
           "color": "#fefce8",
@@ -5084,7 +5363,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 73,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Thank you for believing in me and lighting the path forward.",
+          "text": "With sincere appreciation!",
           "fontFamily": "font-sans",
           "fontSize": 12,
           "color": "#fef08a",
@@ -5093,8 +5372,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#a16207",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "vintage-postcard",
+      "tone": "punchy",
+      "particleEffect": "fireflies"
+    },
+    "layoutVariant": "vintage-postcard",
+    "tone": "punchy",
+    "particleEffect": "fireflies"
   },
   {
     "id": "xmas_family",
@@ -5192,8 +5477,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#b91c1c",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "bold-pop",
+      "tone": "punchy",
+      "particleEffect": "sparks"
+    },
+    "layoutVariant": "bold-pop",
+    "tone": "punchy",
+    "particleEffect": "sparks"
   },
   {
     "id": "wed_newlyweds",
@@ -5291,8 +5582,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#b45309",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "luxury-foil",
+      "tone": "formal",
+      "particleEffect": "petals"
+    },
+    "layoutVariant": "luxury-foil",
+    "tone": "formal",
+    "particleEffect": "petals"
   },
   {
     "id": "gw_cheer",
@@ -5349,7 +5646,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 35,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Get Well Soon & Stronger Than Ever",
+          "text": "Thinking of You",
           "fontFamily": "font-dancing",
           "fontSize": 36,
           "color": "#ffffff",
@@ -5365,7 +5662,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 56,
           "rotation": 0,
           "zIndex": 4,
-          "text": "The room simply isn't as bright without your smile and laughter. Rest up, take it easy, and come back soon!",
+          "text": "Just wanted to send a little sunshine to brighten your day. Take all the time you need to recover.",
           "fontFamily": "font-sans",
           "fontSize": 13.5,
           "color": "#fffbeb",
@@ -5381,7 +5678,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 76,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Wrapped in love and warmest healing hugs!",
+          "text": "Wishing you a smooth, gentle recovery!",
           "fontFamily": "font-sans",
           "fontSize": 12.5,
           "color": "#fde68a",
@@ -5390,8 +5687,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#b45309",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "botanical-quiet",
+      "tone": "punchy",
+      "particleEffect": "petals"
+    },
+    "layoutVariant": "botanical-quiet",
+    "tone": "punchy",
+    "particleEffect": "petals"
   },
   {
     "id": "bday_boy",
@@ -5448,7 +5751,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 35,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Happy Birthday, Young Champion!",
+          "text": "Cheers to You!",
           "fontFamily": "font-caveat",
           "fontSize": 36,
           "color": "#ffffff",
@@ -5464,7 +5767,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 56,
           "rotation": 0,
           "zIndex": 4,
-          "text": "May your day be packed with your favorite games, epic surprises, and the biggest slice of birthday cake!",
+          "text": "Another year older, bolder, and even more wonderful. Have an absolute blast today!",
           "fontFamily": "font-sans",
           "fontSize": 13.5,
           "color": "#f0f9ff",
@@ -5480,7 +5783,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 76,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Keep being curious, brave, and awesome!",
+          "text": "Happy Birthday!",
           "fontFamily": "font-sans",
           "fontSize": 12.5,
           "color": "#bae6fd",
@@ -5489,8 +5792,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#0284c7",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "editorial-minimal",
+      "tone": "punchy",
+      "particleEffect": "none"
+    },
+    "layoutVariant": "editorial-minimal",
+    "tone": "punchy",
+    "particleEffect": "none"
   },
   {
     "id": "bday_girl",
@@ -5547,7 +5856,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 36,
           "rotation": 0,
           "zIndex": 4,
-          "text": "To the Birthday Star!",
+          "text": "Happy Birthday!",
           "fontFamily": "font-vibes",
           "fontSize": 38,
           "color": "#ffffff",
@@ -5563,7 +5872,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 58,
           "rotation": 0,
           "zIndex": 4,
-          "text": "You bring so much joy, kindness, and magic everywhere you go. Wear your crown proudly today!",
+          "text": "Time to celebrate you! Eat the cake, turn up the music, and make some great memories.",
           "fontFamily": "font-serif",
           "fontSize": 14,
           "color": "#fdf2f8",
@@ -5579,7 +5888,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 78,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Wishing you a fairy-tale birthday filled with sweet surprises!",
+          "text": "Wishing you the happiest year yet!",
           "fontFamily": "font-sans",
           "fontSize": 12,
           "color": "#fbcfe8",
@@ -5588,8 +5897,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#db2777",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "vintage-postcard",
+      "tone": "playful",
+      "particleEffect": "fireflies"
+    },
+    "layoutVariant": "vintage-postcard",
+    "tone": "playful",
+    "particleEffect": "fireflies"
   },
   {
     "id": "bday_son",
@@ -5646,7 +5961,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 34,
           "rotation": 0,
           "zIndex": 4,
-          "text": "To Our Incredible Son",
+          "text": "Another Trip Around the Sun",
           "fontFamily": "font-serif",
           "fontSize": 29,
           "color": "#ffffff",
@@ -5662,7 +5977,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 54,
           "rotation": 0,
           "zIndex": 4,
-          "text": "We are so deeply proud of the thoughtful, capable, and kind man you have become. Never lose your spark.",
+          "text": "May your year be packed with spontaneous adventures, delicious coffee, and huge wins.",
           "fontFamily": "font-serif",
           "fontSize": 13.5,
           "color": "#eff6ff",
@@ -5678,7 +5993,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 74,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Happy Birthday, son—we love you beyond measure.",
+          "text": "Have the best celebration!",
           "fontFamily": "font-sans",
           "fontSize": 12.5,
           "color": "#bfdbfe",
@@ -5687,8 +6002,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#1d4ed8",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "bold-pop",
+      "tone": "warm",
+      "particleEffect": "confetti"
+    },
+    "layoutVariant": "bold-pop",
+    "tone": "warm",
+    "particleEffect": "confetti"
   },
   {
     "id": "bday_daughter",
@@ -5745,7 +6066,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 36,
           "rotation": 0,
           "zIndex": 4,
-          "text": "The Light of Our World",
+          "text": "It's Your Special Day!",
           "fontFamily": "font-vibes",
           "fontSize": 38,
           "color": "#ffffff",
@@ -5761,7 +6082,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 58,
           "rotation": 0,
           "zIndex": 4,
-          "text": "From your first steps to the inspiring woman you are today, you have brought endless sunshine into our lives.",
+          "text": "Sending giant hugs, endless laughter, and the biggest birthday wishes your way.",
           "fontFamily": "font-serif",
           "fontSize": 14,
           "color": "#fefce8",
@@ -5777,7 +6098,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 78,
           "rotation": 0,
           "zIndex": 4,
-          "text": "May all your dreams take flight this year. Happy Birthday, sweetheart!",
+          "text": "You deserve all the good things today!",
           "fontFamily": "font-sans",
           "fontSize": 12,
           "color": "#fef08a",
@@ -5786,8 +6107,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#a16207",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "luxury-foil",
+      "tone": "punchy",
+      "particleEffect": "sparks"
+    },
+    "layoutVariant": "luxury-foil",
+    "tone": "punchy",
+    "particleEffect": "sparks"
   },
   {
     "id": "wed_bride",
@@ -5885,8 +6212,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#db2777",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "botanical-quiet",
+      "tone": "formal",
+      "particleEffect": "petals"
+    },
+    "layoutVariant": "botanical-quiet",
+    "tone": "formal",
+    "particleEffect": "petals"
   },
   {
     "id": "wed_groom",
@@ -5984,8 +6317,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#475569",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "editorial-minimal",
+      "tone": "formal",
+      "particleEffect": "petals"
+    },
+    "layoutVariant": "editorial-minimal",
+    "tone": "formal",
+    "particleEffect": "petals"
   },
   {
     "id": "grad_success",
@@ -6067,8 +6406,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#b45309",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "vintage-postcard",
+      "tone": "punchy",
+      "particleEffect": "fireflies"
+    },
+    "layoutVariant": "vintage-postcard",
+    "tone": "punchy",
+    "particleEffect": "fireflies"
   },
   {
     "id": "art_ghibli_sunset",
@@ -6109,7 +6454,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 30,
           "rotation": 0,
           "zIndex": 4,
-          "text": "A Gentle Breeze Across Summer Hills",
+          "text": "Big Birthday Love",
           "fontFamily": "font-serif",
           "fontSize": 34,
           "color": "#ffffff",
@@ -6125,7 +6470,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 52,
           "rotation": 0,
           "zIndex": 4,
-          "text": "May quiet moments of wonder, warm evening sunlight, and soft adventures greet you in this new chapter.",
+          "text": "So grateful to celebrate another year of your kindness, jokes, and bright energy.",
           "fontFamily": "font-serif",
           "fontSize": 14.5,
           "color": "#faf5ff",
@@ -6141,7 +6486,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 73,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Happy Birthday to a truly gentle and imaginative soul.",
+          "text": "Cheers to another amazing year!",
           "fontFamily": "font-sans",
           "fontSize": 12.5,
           "color": "#e9d5ff",
@@ -6150,8 +6495,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#7e22ce",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "bold-pop",
+      "tone": "playful",
+      "particleEffect": "confetti"
+    },
+    "layoutVariant": "bold-pop",
+    "tone": "playful",
+    "particleEffect": "confetti"
   },
   {
     "id": "art_3d_party",
@@ -6208,7 +6559,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 35,
           "rotation": 0,
           "zIndex": 4,
-          "text": "It's Time to Party!",
+          "text": "Cheers to You!",
           "fontFamily": "font-caveat",
           "fontSize": 36,
           "color": "#ffffff",
@@ -6224,7 +6575,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 56,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Turn up the music, blow out the candles, and let the good times roll all night long!",
+          "text": "Another year older, bolder, and even more wonderful. Have an absolute blast today!",
           "fontFamily": "font-sans",
           "fontSize": 13.5,
           "color": "#fdf2f8",
@@ -6240,7 +6591,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 76,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Wishing you the happiest, wildest, most unforgettable birthday!",
+          "text": "Happy Birthday!",
           "fontFamily": "font-sans",
           "fontSize": 12.5,
           "color": "#fbcfe8",
@@ -6249,8 +6600,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#be185d",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "luxury-foil",
+      "tone": "warm",
+      "particleEffect": "sparks"
+    },
+    "layoutVariant": "luxury-foil",
+    "tone": "warm",
+    "particleEffect": "sparks"
   },
   {
     "id": "art_pencil_rose",
@@ -6291,7 +6648,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 30,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Thank You, Truly",
+          "text": "A Million Thanks",
           "fontFamily": "font-vibes",
           "fontSize": 34,
           "color": "#ffffff",
@@ -6307,7 +6664,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 52,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Simple gestures of genuine human goodness leave the deepest, most enduring impressions upon the heart.",
+          "text": "Thank you for your advice, your patience, and your wonderful spirit. You made a huge difference.",
           "fontFamily": "font-serif",
           "fontSize": 14.5,
           "color": "#fafafa",
@@ -6323,7 +6680,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 73,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Sending you my most sincere and heartfelt gratitude.",
+          "text": "Big thanks and warm hugs!",
           "fontFamily": "font-sans",
           "fontSize": 12.5,
           "color": "#e5e5e5",
@@ -6332,8 +6689,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#525252",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "botanical-quiet",
+      "tone": "playful",
+      "particleEffect": "petals"
+    },
+    "layoutVariant": "botanical-quiet",
+    "tone": "playful",
+    "particleEffect": "petals"
   },
   {
     "id": "bday_sister",
@@ -6390,7 +6753,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 35,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Happy Birthday to My Sister!",
+          "text": "Happy Birthday!",
           "fontFamily": "font-dancing",
           "fontSize": 36,
           "color": "#ffffff",
@@ -6406,7 +6769,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 56,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Thanks for always having my back, giving the realest advice, and making life ten times funnier.",
+          "text": "Time to celebrate you! Eat the cake, turn up the music, and make some great memories.",
           "fontFamily": "font-sans",
           "fontSize": 13.5,
           "color": "#fdf2f8",
@@ -6422,7 +6785,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 76,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Love you more than words can say—let's celebrate big!",
+          "text": "Wishing you the happiest year yet!",
           "fontFamily": "font-sans",
           "fontSize": 12.5,
           "color": "#fbcfe8",
@@ -6431,8 +6794,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#db2777",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "editorial-minimal",
+      "tone": "playful",
+      "particleEffect": "none"
+    },
+    "layoutVariant": "editorial-minimal",
+    "tone": "playful",
+    "particleEffect": "none"
   },
   {
     "id": "bday_brother",
@@ -6489,7 +6858,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 34,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Cheers to My Brother!",
+          "text": "Another Trip Around the Sun",
           "fontFamily": "font-serif",
           "fontSize": 29,
           "color": "#ffffff",
@@ -6505,7 +6874,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 54,
           "rotation": 0,
           "zIndex": 4,
-          "text": "No matter how old we get, you will always be the guy I call when things get real or when I need a good laugh.",
+          "text": "May your year be packed with spontaneous adventures, delicious coffee, and huge wins.",
           "fontFamily": "font-serif",
           "fontSize": 13.5,
           "color": "#f0f9ff",
@@ -6521,7 +6890,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 74,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Proud to have you in my corner, bro. Have a blast today!",
+          "text": "Have the best celebration!",
           "fontFamily": "font-sans",
           "fontSize": 12.5,
           "color": "#bae6fd",
@@ -6530,8 +6899,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#0284c7",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "vintage-postcard",
+      "tone": "warm",
+      "particleEffect": "fireflies"
+    },
+    "layoutVariant": "vintage-postcard",
+    "tone": "warm",
+    "particleEffect": "fireflies"
   },
   {
     "id": "baby_welcome",
@@ -6613,8 +6988,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#7e22ce",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "bold-pop",
+      "tone": "punchy",
+      "particleEffect": "confetti"
+    },
+    "layoutVariant": "bold-pop",
+    "tone": "punchy",
+    "particleEffect": "confetti"
   },
   {
     "id": "ty_coworker",
@@ -6671,7 +7052,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 34,
           "rotation": 0,
           "zIndex": 4,
-          "text": "To a Colleague Who Makes Hard Days Look Easy",
+          "text": "Huge Thanks!",
           "fontFamily": "font-serif",
           "fontSize": 29,
           "color": "#ffffff",
@@ -6687,7 +7068,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 54,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Great projects succeed because of people like you—dependable, brilliant, and always ready to lift the whole team.",
+          "text": "Seriously, you are an absolute lifesaver. Thank you so much for having my back and being so generous.",
           "fontFamily": "font-serif",
           "fontSize": 13.5,
           "color": "#f8fafc",
@@ -6703,7 +7084,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 74,
           "rotation": 0,
           "zIndex": 4,
-          "text": "So fortunate and grateful to collaborate with you every day.",
+          "text": "Deeply appreciate you!",
           "fontFamily": "font-sans",
           "fontSize": 12.5,
           "color": "#cbd5e1",
@@ -6712,8 +7093,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#475569",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "luxury-foil",
+      "tone": "warm",
+      "particleEffect": "sparks"
+    },
+    "layoutVariant": "luxury-foil",
+    "tone": "warm",
+    "particleEffect": "sparks"
   },
   {
     "id": "retire_milestone",
@@ -6811,8 +7198,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#b45309",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "botanical-quiet",
+      "tone": "punchy",
+      "particleEffect": "petals"
+    },
+    "layoutVariant": "botanical-quiet",
+    "tone": "punchy",
+    "particleEffect": "petals"
   },
   {
     "id": "mothers-day-blooms",
@@ -6910,8 +7303,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#be185d",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "editorial-minimal",
+      "tone": "punchy",
+      "particleEffect": "petals"
+    },
+    "layoutVariant": "editorial-minimal",
+    "tone": "punchy",
+    "particleEffect": "petals"
   },
   {
     "id": "nat_sunflower_field",
@@ -6952,7 +7351,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 30,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Sunbeams on Your Path to Healing",
+          "text": "Rest Up & Feel Better",
           "fontFamily": "font-serif",
           "fontSize": 34,
           "color": "#ffffff",
@@ -6968,7 +7367,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 52,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Like golden petals turning toward the dawn, may each passing day bring warmth, renewal, and lighter spirits.",
+          "text": "Don't worry about a single thing today. Stay cozy, sip some warm tea, and let your body heal.",
           "fontFamily": "font-serif",
           "fontSize": 14.5,
           "color": "#fefce8",
@@ -6984,7 +7383,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 73,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Thinking of you with heartfelt care and tender wishes.",
+          "text": "Cheering you on toward 100%!",
           "fontFamily": "font-sans",
           "fontSize": 12.5,
           "color": "#fef08a",
@@ -6993,8 +7392,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#a16207",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "vintage-postcard",
+      "tone": "warm",
+      "particleEffect": "fireflies"
+    },
+    "layoutVariant": "vintage-postcard",
+    "tone": "warm",
+    "particleEffect": "fireflies"
   },
   {
     "id": "nat_cherry_blossom",
@@ -7035,7 +7440,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 30,
           "rotation": 0,
           "zIndex": 4,
-          "text": "A Springtime Awakening",
+          "text": "It's Your Special Day!",
           "fontFamily": "font-serif",
           "fontSize": 34,
           "color": "#ffffff",
@@ -7051,7 +7456,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 52,
           "rotation": 0,
           "zIndex": 4,
-          "text": "May this fresh birthday bring fragrant blossoms, gentle rains of renewal, and a heart full of hope.",
+          "text": "Sending giant hugs, endless laughter, and the biggest birthday wishes your way.",
           "fontFamily": "font-serif",
           "fontSize": 14.5,
           "color": "#fff1f2",
@@ -7067,7 +7472,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 73,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Wishing you a peaceful, beautiful birthday celebration.",
+          "text": "You deserve all the good things today!",
           "fontFamily": "font-sans",
           "fontSize": 12.5,
           "color": "#fecdd3",
@@ -7076,8 +7481,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#e11d48",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "bold-pop",
+      "tone": "warm",
+      "particleEffect": "confetti"
+    },
+    "layoutVariant": "bold-pop",
+    "tone": "warm",
+    "particleEffect": "confetti"
   },
   {
     "id": "nat_mountain_adventure",
@@ -7175,8 +7586,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#0284c7",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "luxury-foil",
+      "tone": "punchy",
+      "particleEffect": "sparks"
+    },
+    "layoutVariant": "luxury-foil",
+    "tone": "punchy",
+    "particleEffect": "sparks"
   },
   {
     "id": "nat_cozy_coffee",
@@ -7233,7 +7650,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 35,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Thanks a Latte for Everything!",
+          "text": "You're the Best",
           "fontFamily": "font-caveat",
           "fontSize": 36,
           "color": "#ffffff",
@@ -7249,7 +7666,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 56,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Your helpful hand and sunny attitude rescued my day just when I needed it most. You are simply the best.",
+          "text": "Could not have pulled this off without you. Thank you for showing up with so much warmth and support.",
           "fontFamily": "font-sans",
           "fontSize": 13.5,
           "color": "#fffbeb",
@@ -7265,7 +7682,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 76,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Next coffee is 100% on me! Thank you so much.",
+          "text": "So thankful for everything!",
           "fontFamily": "font-caveat",
           "fontSize": 13.5,
           "color": "#fde68a",
@@ -7274,8 +7691,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#b45309",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "botanical-quiet",
+      "tone": "warm",
+      "particleEffect": "petals"
+    },
+    "layoutVariant": "botanical-quiet",
+    "tone": "warm",
+    "particleEffect": "petals"
   },
   {
     "id": "nat_ocean_sunset",
@@ -7357,8 +7780,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#7e22ce",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "editorial-minimal",
+      "tone": "playful",
+      "particleEffect": "sparks"
+    },
+    "layoutVariant": "editorial-minimal",
+    "tone": "playful",
+    "particleEffect": "sparks"
   },
   {
     "id": "nat_pine_forest",
@@ -7415,7 +7844,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 34,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Stillness & Deep Healing",
+          "text": "Sending Warm Hugs",
           "fontFamily": "font-serif",
           "fontSize": 29,
           "color": "#ffffff",
@@ -7431,7 +7860,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 54,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Find sanctuary in the quiet rhythm of the pines. There is no rush—healing happens in patient moments.",
+          "text": "Taking it one day at a time. Sending lots of love, restful comfort, and healing energy your way.",
           "fontFamily": "font-serif",
           "fontSize": 13.5,
           "color": "#ecfdf5",
@@ -7447,7 +7876,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 74,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Sending peace, comfort, and steady renewal.",
+          "text": "Hope you're back on your feet soon!",
           "fontFamily": "font-sans",
           "fontSize": 12.5,
           "color": "#a7f3d0",
@@ -7456,8 +7885,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#059669",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "vintage-postcard",
+      "tone": "punchy",
+      "particleEffect": "fireflies"
+    },
+    "layoutVariant": "vintage-postcard",
+    "tone": "punchy",
+    "particleEffect": "fireflies"
   },
   {
     "id": "deepawali_golden_diya_blessings",
@@ -7555,8 +7990,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#b45309",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "bold-pop",
+      "tone": "warm",
+      "particleEffect": "confetti"
+    },
+    "layoutVariant": "bold-pop",
+    "tone": "warm",
+    "particleEffect": "confetti"
   },
   {
     "id": "deepawali_sacred_lotus_rangoli",
@@ -7654,8 +8095,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#c2410c",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "luxury-foil",
+      "tone": "playful",
+      "particleEffect": "sparks"
+    },
+    "layoutVariant": "luxury-foil",
+    "tone": "playful",
+    "particleEffect": "sparks"
   },
   {
     "id": "deepawali_golden_sparklers",
@@ -7753,8 +8200,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#b45309",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "botanical-quiet",
+      "tone": "punchy",
+      "particleEffect": "petals"
+    },
+    "layoutVariant": "botanical-quiet",
+    "tone": "punchy",
+    "particleEffect": "petals"
   },
   {
     "id": "xmas_vintage_pine_wreath",
@@ -7852,8 +8305,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#b91c1c",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "editorial-minimal",
+      "tone": "warm",
+      "particleEffect": "sparks"
+    },
+    "layoutVariant": "editorial-minimal",
+    "tone": "warm",
+    "particleEffect": "sparks"
   },
   {
     "id": "bday_amber_noir_toast",
@@ -7910,7 +8369,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 34,
           "rotation": 0,
           "zIndex": 4,
-          "text": "A Smooth Vintage Celebration",
+          "text": "Big Birthday Love",
           "fontFamily": "font-serif",
           "fontSize": 29,
           "color": "#ffffff",
@@ -7926,7 +8385,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 54,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Tonight we raise an amber glass to great conversation, sharp wit, and a man who sets the standard.",
+          "text": "So grateful to celebrate another year of your kindness, jokes, and bright energy.",
           "fontFamily": "font-serif",
           "fontSize": 13.5,
           "color": "#fffbeb",
@@ -7942,7 +8401,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 74,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Happy Birthday—keep setting the bar higher.",
+          "text": "Cheers to another amazing year!",
           "fontFamily": "font-sans",
           "fontSize": 12.5,
           "color": "#fde68a",
@@ -7951,8 +8410,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#b45309",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "vintage-postcard",
+      "tone": "warm",
+      "particleEffect": "fireflies"
+    },
+    "layoutVariant": "vintage-postcard",
+    "tone": "warm",
+    "particleEffect": "fireflies"
   },
   {
     "id": "anniv_emerald_botanical",
@@ -8050,8 +8515,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#059669",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "bold-pop",
+      "tone": "punchy",
+      "particleEffect": "sparks"
+    },
+    "layoutVariant": "bold-pop",
+    "tone": "punchy",
+    "particleEffect": "sparks"
   },
   {
     "id": "goodluck_zen_enso_horizons",
@@ -8108,7 +8579,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 34,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Fortune Follows the Brave",
+          "text": "Excited for Your Next Step",
           "fontFamily": "font-serif",
           "fontSize": 29,
           "color": "#ffffff",
@@ -8124,7 +8595,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 54,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Trust your internal compass, embrace the unknown, and let your quiet resilience pave the path forward.",
+          "text": "Big opportunities happen for people who dare to leap. You are going to do extraordinary things.",
           "fontFamily": "font-serif",
           "fontSize": 13.5,
           "color": "#fffbeb",
@@ -8149,8 +8620,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#d97706",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "luxury-foil",
+      "tone": "punchy",
+      "particleEffect": "sparks"
+    },
+    "layoutVariant": "luxury-foil",
+    "tone": "punchy",
+    "particleEffect": "sparks"
   },
   {
     "id": "goodluck_summit_golden_ascent",
@@ -8207,7 +8684,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 33,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Rise to Your Moment",
+          "text": "You've Got This!",
           "fontFamily": "font-cinzel",
           "fontSize": 30,
           "color": "#ffffff",
@@ -8223,7 +8700,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 53,
           "rotation": 0,
           "zIndex": 4,
-          "text": "The trail may be steep and untrodden, but the vista from your triumph will be unforgettable.",
+          "text": "Trust your hard work, take a deep breath, and go crush it. We are all rooting for you!",
           "fontFamily": "font-serif",
           "fontSize": 13.5,
           "color": "#fffbeb",
@@ -8248,8 +8725,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#b45309",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "botanical-quiet",
+      "tone": "playful",
+      "particleEffect": "petals"
+    },
+    "layoutVariant": "botanical-quiet",
+    "tone": "playful",
+    "particleEffect": "petals"
   },
   {
     "id": "graduation_crimson_ivy_distinction",
@@ -8347,8 +8830,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#be123c",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "editorial-minimal",
+      "tone": "punchy",
+      "particleEffect": "none"
+    },
+    "layoutVariant": "editorial-minimal",
+    "tone": "punchy",
+    "particleEffect": "none"
   },
   {
     "id": "graduation_starlight_pioneer",
@@ -8446,8 +8935,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#0284c7",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "vintage-postcard",
+      "tone": "warm",
+      "particleEffect": "fireflies"
+    },
+    "layoutVariant": "vintage-postcard",
+    "tone": "warm",
+    "particleEffect": "fireflies"
   },
   {
     "id": "sympathy_ocean_solace_remembrance",
@@ -8529,8 +9024,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#475569",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "bold-pop",
+      "tone": "formal",
+      "particleEffect": "confetti"
+    },
+    "layoutVariant": "bold-pop",
+    "tone": "formal",
+    "particleEffect": "confetti"
   },
   {
     "id": "sympathy_candlelit_serenity",
@@ -8612,8 +9113,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#d97706",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "luxury-foil",
+      "tone": "formal",
+      "particleEffect": "sparks"
+    },
+    "layoutVariant": "luxury-foil",
+    "tone": "formal",
+    "particleEffect": "sparks"
   },
   {
     "id": "anniversary_midnight_velvet_romance",
@@ -8711,8 +9218,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#be123c",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "botanical-quiet",
+      "tone": "warm",
+      "particleEffect": "petals"
+    },
+    "layoutVariant": "botanical-quiet",
+    "tone": "warm",
+    "particleEffect": "petals"
   },
   {
     "id": "anniversary_parisian_bistro_love",
@@ -8810,8 +9323,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#b45309",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "editorial-minimal",
+      "tone": "playful",
+      "particleEffect": "sparks"
+    },
+    "layoutVariant": "editorial-minimal",
+    "tone": "playful",
+    "particleEffect": "sparks"
   },
   {
     "id": "wedding_tuscany_olive_grove_vows",
@@ -8909,8 +9428,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#a16207",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "vintage-postcard",
+      "tone": "formal",
+      "particleEffect": "petals"
+    },
+    "layoutVariant": "vintage-postcard",
+    "tone": "formal",
+    "particleEffect": "petals"
   },
   {
     "id": "wedding_pearl_botanical_elegance",
@@ -9008,8 +9533,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#059669",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "bold-pop",
+      "tone": "formal",
+      "particleEffect": "petals"
+    },
+    "layoutVariant": "bold-pop",
+    "tone": "formal",
+    "particleEffect": "petals"
   },
   {
     "id": "mothersday_peony_maternal_grace",
@@ -9107,8 +9638,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#be185d",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "luxury-foil",
+      "tone": "playful",
+      "particleEffect": "petals"
+    },
+    "layoutVariant": "luxury-foil",
+    "tone": "playful",
+    "particleEffect": "petals"
   },
   {
     "id": "mothersday_sunlit_wildflower_haven",
@@ -9190,8 +9727,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#a16207",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "botanical-quiet",
+      "tone": "punchy",
+      "particleEffect": "petals"
+    },
+    "layoutVariant": "botanical-quiet",
+    "tone": "punchy",
+    "particleEffect": "petals"
   },
   {
     "id": "congratulations_starlight_nursery_miracle",
@@ -9289,8 +9832,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#4338ca",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "editorial-minimal",
+      "tone": "punchy",
+      "particleEffect": "none"
+    },
+    "layoutVariant": "editorial-minimal",
+    "tone": "punchy",
+    "particleEffect": "none"
   },
   {
     "id": "congratulations_highland_whiskey_honor",
@@ -9388,8 +9937,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#b45309",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "vintage-postcard",
+      "tone": "playful",
+      "particleEffect": "fireflies"
+    },
+    "layoutVariant": "vintage-postcard",
+    "tone": "playful",
+    "particleEffect": "fireflies"
   },
   {
     "id": "birthday_kyoto_lantern_festival",
@@ -9446,7 +10001,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 34,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Lanterns in the Evening Sky",
+          "text": "Cheers to You!",
           "fontFamily": "font-serif",
           "fontSize": 29,
           "color": "#ffffff",
@@ -9462,7 +10017,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 54,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Like paper lanterns floating upon calm water, may your hopes rise gently and light your path with joy.",
+          "text": "Another year older, bolder, and even more wonderful. Have an absolute blast today!",
           "fontFamily": "font-serif",
           "fontSize": 13.5,
           "color": "#ecfdf5",
@@ -9478,7 +10033,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 74,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Wishing you serene health, balance, and quiet happiness.",
+          "text": "Happy Birthday!",
           "fontFamily": "font-sans",
           "fontSize": 12.5,
           "color": "#a7f3d0",
@@ -9487,8 +10042,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#059669",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "bold-pop",
+      "tone": "punchy",
+      "particleEffect": "confetti"
+    },
+    "layoutVariant": "bold-pop",
+    "tone": "punchy",
+    "particleEffect": "confetti"
   },
   {
     "id": "valentine_midnight_velvet_roses",
@@ -9586,8 +10147,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#be123c",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "luxury-foil",
+      "tone": "warm",
+      "particleEffect": "sparks"
+    },
+    "layoutVariant": "luxury-foil",
+    "tone": "warm",
+    "particleEffect": "sparks"
   },
   {
     "id": "girlfriend_starlit_peonies_magic",
@@ -9685,8 +10252,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#be185d",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "botanical-quiet",
+      "tone": "playful",
+      "particleEffect": "petals"
+    },
+    "layoutVariant": "botanical-quiet",
+    "tone": "playful",
+    "particleEffect": "petals"
   },
   {
     "id": "mother_garden_grace_devotion",
@@ -9784,8 +10357,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#059669",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "editorial-minimal",
+      "tone": "punchy",
+      "particleEffect": "petals"
+    },
+    "layoutVariant": "editorial-minimal",
+    "tone": "punchy",
+    "particleEffect": "petals"
   },
   {
     "id": "father_alpine_timber_steadfast",
@@ -9842,7 +10421,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 33,
           "rotation": 0,
           "zIndex": 4,
-          "text": "To My Father: My Anchor & Guide",
+          "text": "Grateful for You",
           "fontFamily": "font-cinzel",
           "fontSize": 30,
           "color": "#ffffff",
@@ -9858,7 +10437,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 53,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Through calm waters and rocky mountain trails, your steady wisdom and quiet sacrifice shaped who I am.",
+          "text": "Just a heartfelt note to say thank you for being in my corner. Your kindness meant the world to me.",
           "fontFamily": "font-serif",
           "fontSize": 13.5,
           "color": "#ecfdf5",
@@ -9874,7 +10453,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 73,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Thank you for always standing tall for our family, Dad.",
+          "text": "With sincere appreciation!",
           "fontFamily": "font-sans",
           "fontSize": 12,
           "color": "#a7f3d0",
@@ -9883,8 +10462,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#059669",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "vintage-postcard",
+      "tone": "warm",
+      "particleEffect": "fireflies"
+    },
+    "layoutVariant": "vintage-postcard",
+    "tone": "warm",
+    "particleEffect": "fireflies"
   },
   {
     "id": "wife_sunset_waters_soulmate",
@@ -9982,8 +10567,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#c2410c",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "bold-pop",
+      "tone": "playful",
+      "particleEffect": "sparks"
+    },
+    "layoutVariant": "bold-pop",
+    "tone": "playful",
+    "particleEffect": "sparks"
   },
   {
     "id": "friend_cafe_terrace_sunbeams",
@@ -10040,7 +10631,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 35,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Thank You for Being My Person",
+          "text": "A Million Thanks",
           "fontFamily": "font-caveat",
           "fontSize": 36,
           "color": "#ffffff",
@@ -10056,7 +10647,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 56,
           "rotation": 0,
           "zIndex": 4,
-          "text": "For listening without judgment, laughing at the silly things, and always knowing what to say over coffee.",
+          "text": "Thank you for your advice, your patience, and your wonderful spirit. You made a huge difference.",
           "fontFamily": "font-sans",
           "fontSize": 13.5,
           "color": "#fffbeb",
@@ -10072,7 +10663,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 76,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Friendships like ours are pure gold. Love you tons!",
+          "text": "Big thanks and warm hugs!",
           "fontFamily": "font-caveat",
           "fontSize": 13.5,
           "color": "#fde68a",
@@ -10081,8 +10672,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#b45309",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "luxury-foil",
+      "tone": "playful",
+      "particleEffect": "sparks"
+    },
+    "layoutVariant": "luxury-foil",
+    "tone": "playful",
+    "particleEffect": "sparks"
   },
   {
     "id": "checking_in_raindrops_solace",
@@ -10123,7 +10720,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 31,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Just Checking In on You",
+          "text": "Thinking of You",
           "fontFamily": "font-serif",
           "fontSize": 28,
           "color": "#ffffff",
@@ -10139,7 +10736,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 52,
           "rotation": 0,
           "zIndex": 4,
-          "text": "No need to reply, no pressure to be okay right now. Just wanted you to know you are held gently in my thoughts.",
+          "text": "Just wanted to send a little sunshine to brighten your day. Take all the time you need to recover.",
           "fontFamily": "font-serif",
           "fontSize": 14,
           "color": "#f0f9ff",
@@ -10155,7 +10752,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 72,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Here whenever you need an ear, a warm hug, or quiet company.",
+          "text": "Wishing you a smooth, gentle recovery!",
           "fontFamily": "font-sans",
           "fontSize": 12.5,
           "color": "#bae6fd",
@@ -10164,8 +10761,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#0284c7",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "botanical-quiet",
+      "tone": "punchy",
+      "particleEffect": "petals"
+    },
+    "layoutVariant": "botanical-quiet",
+    "tone": "punchy",
+    "particleEffect": "petals"
   },
   {
     "id": "boyfriend_campfire_stargazing",
@@ -10263,8 +10866,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#c2410c",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "editorial-minimal",
+      "tone": "playful",
+      "particleEffect": "sparks"
+    },
+    "layoutVariant": "editorial-minimal",
+    "tone": "playful",
+    "particleEffect": "sparks"
   },
   {
     "id": "grandparents_fireside_hearth_legacy",
@@ -10321,7 +10930,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 33,
           "rotation": 0,
           "zIndex": 4,
-          "text": "The Warmest Hands in Our History",
+          "text": "Huge Thanks!",
           "fontFamily": "font-cinzel",
           "fontSize": 30,
           "color": "#ffffff",
@@ -10337,7 +10946,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 53,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Your stories by the fireside, gentle hugs, and boundless patience are the greatest treasures of our lives.",
+          "text": "Seriously, you are an absolute lifesaver. Thank you so much for having my back and being so generous.",
           "fontFamily": "font-serif",
           "fontSize": 13.5,
           "color": "#fffbeb",
@@ -10353,7 +10962,7 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "y": 73,
           "rotation": 0,
           "zIndex": 4,
-          "text": "Thank you for building our family with love, pride, and grace.",
+          "text": "Deeply appreciate you!",
           "fontFamily": "font-sans",
           "fontSize": 12,
           "color": "#fde68a",
@@ -10362,8 +10971,14 @@ export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
           "textShadowColor": "#b45309",
           "textShadowBlur": 6
         }
-      ]
-    }
+      ],
+      "layoutVariant": "vintage-postcard",
+      "tone": "playful",
+      "particleEffect": "fireflies"
+    },
+    "layoutVariant": "vintage-postcard",
+    "tone": "playful",
+    "particleEffect": "fireflies"
   }
 ];
 

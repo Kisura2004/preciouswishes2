@@ -18,7 +18,7 @@ import {
   Sparkles,
   Upload
 } from 'lucide-react';
-import { CardDesign, UserPhoto } from '../types';
+import { CardDesign, UserPhoto, CardLayoutVariant, CardTone, CardParticleEffect } from '../types';
 import { TEMPLATE_STOCK_BACKGROUNDS, TemplateStockBackground } from '../constants';
 import ColorSpectrumPicker from './ColorSpectrumPicker';
 import { BlurUpImage } from './BlurUpImage';
@@ -31,7 +31,7 @@ export interface ColorAndStyleStudioProps {
   onUploadCustomImage?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   onCustomImageUpload?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   userPhotos?: UserPhoto[];
-  defaultTab?: 'templates' | 'solid' | 'gradients' | 'patterns' | 'art';
+  defaultTab?: 'templates' | 'layouts' | 'solid' | 'gradients' | 'patterns' | 'art';
 }
 
 // Preset Gradients
@@ -63,6 +63,59 @@ const PATTERN_OPTIONS = [
   { id: 'mesh', name: 'Gradient Mesh', class: 'pattern-mesh' }
 ];
 
+export const LAYOUT_VARIANTS: { id: CardLayoutVariant; name: string; desc: string; icon: string; badge: string }[] = [
+  {
+    id: 'editorial-minimal',
+    name: 'Editorial Minimal',
+    desc: 'Asymmetric headline, crisp paper texture, minimal issue badge & clean whitespace',
+    icon: '✦',
+    badge: 'Modern'
+  },
+  {
+    id: 'vintage-postcard',
+    name: 'Vintage Postcard',
+    desc: 'Classic postcard split layout, postage stamp + postmark, address lines',
+    icon: '✉',
+    badge: 'Retro'
+  },
+  {
+    id: 'bold-pop',
+    name: 'Bold Pop',
+    desc: 'Thick brutalist border, sticker badges, vibrant color blocking, high energy',
+    icon: '★',
+    badge: 'Vibrant'
+  },
+  {
+    id: 'luxury-foil',
+    name: 'Luxury Foil',
+    desc: 'Double-line gold metallic frame, classic serif typography, centered crest',
+    icon: '❖',
+    badge: 'Classic'
+  },
+  {
+    id: 'botanical-quiet',
+    name: 'Botanical Quiet',
+    desc: 'Soft organic wash, generous margins, minimal corner leaf sprigs, calm serif',
+    icon: '🌿',
+    badge: 'Serene'
+  }
+];
+
+export const TONE_OPTIONS: { id: CardTone; name: string; desc: string }[] = [
+  { id: 'playful', name: 'Playful', desc: 'Fun, bubbly & upbeat' },
+  { id: 'warm', name: 'Warm', desc: 'Heartfelt, cozy & loving' },
+  { id: 'punchy', name: 'Punchy', desc: 'Short, direct & impactful' },
+  { id: 'formal', name: 'Formal', desc: 'Elegant, ceremonial & dignified' },
+];
+
+export const PARTICLE_EFFECT_OPTIONS: { id: CardParticleEffect; name: string; icon: string }[] = [
+  { id: 'confetti', name: 'Confetti', icon: '🎉' },
+  { id: 'petals', name: 'Petals', icon: '🌸' },
+  { id: 'sparks', name: 'Sparks', icon: '✨' },
+  { id: 'fireflies', name: 'Fireflies', icon: '💡' },
+  { id: 'none', name: 'None (Still)', icon: '🚫' },
+];
+
 // Occasion categories for filtering template stock backgrounds
 const TEMPLATE_BG_CATEGORIES = [
   { id: 'all', label: 'All Backdrops' },
@@ -87,7 +140,7 @@ export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
   userPhotos = [],
   defaultTab = 'templates'
 }) => {
-  const [activeTab, setActiveTab] = useState<'templates' | 'solid' | 'gradients' | 'patterns' | 'art'>(defaultTab);
+  const [activeTab, setActiveTab] = useState<'templates' | 'layouts' | 'solid' | 'gradients' | 'patterns' | 'art'>(defaultTab);
 
   // Template backgrounds filter & search states
   const [bgCategoryFilter, setBgCategoryFilter] = useState<string>('all');
@@ -313,6 +366,17 @@ export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
         </button>
         <button
           type="button"
+          onClick={() => setActiveTab('layouts')}
+          className={`shrink-0 sm:flex-1 py-1.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer ${
+            activeTab === 'layouts' ? 'bg-amber-600 text-white shadow-3xs font-extrabold' : 'hover:text-stone-900'
+          }`}
+          title="Select distinct card interior layout style"
+        >
+          <Sparkles size={13} className={activeTab === 'layouts' ? 'text-amber-200' : 'text-amber-600'} />
+          <span>Layout Style</span>
+        </button>
+        <button
+          type="button"
           onClick={() => setActiveTab('solid')}
           className={`shrink-0 sm:flex-1 py-1.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer ${
             activeTab === 'solid' ? 'bg-white text-stone-900 shadow-3xs font-extrabold' : 'hover:text-stone-900'
@@ -485,6 +549,112 @@ export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
                 );
               })
             )}
+          </div>
+        </div>
+      )}
+
+      {/* TAB: CARD INTERIOR LAYOUT VARIANTS & PARTICLES */}
+      {activeTab === 'layouts' && (
+        <div className="space-y-4 animate-fadeIn">
+          {/* Section: Layout Variant */}
+          <div className="space-y-2">
+            <div className="flex justify-between items-center">
+              <span className="text-xs font-black uppercase tracking-wider text-stone-800">
+                Card Interior Layout Structure
+              </span>
+              <span className="text-[10px] text-stone-500 font-medium">
+                5 Distinct Styles
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {LAYOUT_VARIANTS.map((variant) => {
+                const isSelected = (design.layoutVariant || 'luxury-foil') === variant.id;
+                return (
+                  <button
+                    key={variant.id}
+                    type="button"
+                    onClick={() => applyDesignUpdate({ layoutVariant: variant.id })}
+                    className={`p-3 rounded-xl border text-left transition flex items-start gap-2.5 cursor-pointer ${
+                      isSelected
+                        ? 'bg-amber-50/70 border-amber-500 ring-2 ring-amber-400 shadow-xs'
+                        : 'bg-white border-stone-200 hover:border-stone-400 hover:bg-stone-50/50'
+                    }`}
+                  >
+                    <span className="text-lg shrink-0 mt-0.5">{variant.icon}</span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="text-xs font-bold text-stone-900 truncate">
+                          {variant.name}
+                        </span>
+                        <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-stone-100 font-mono text-stone-600 uppercase">
+                          {variant.badge}
+                        </span>
+                      </div>
+                      <p className="text-[10px] text-stone-500 leading-tight mt-0.5">
+                        {variant.desc}
+                      </p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Section: Tone of Voice */}
+          <div className="space-y-2 pt-2 border-t border-stone-200/80">
+            <span className="text-xs font-black uppercase tracking-wider text-stone-800">
+              Message Tone
+            </span>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+              {TONE_OPTIONS.map((t) => {
+                const isSelected = (design.tone || 'warm') === t.id;
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => applyDesignUpdate({ tone: t.id })}
+                    className={`py-2 px-2.5 rounded-xl border text-center transition cursor-pointer ${
+                      isSelected
+                        ? 'bg-stone-900 text-white border-stone-900 shadow-2xs font-extrabold'
+                        : 'bg-white text-stone-700 border-stone-200 hover:border-stone-400 font-medium'
+                    }`}
+                  >
+                    <div className="text-xs">{t.name}</div>
+                    <div className={`text-[9px] truncate ${isSelected ? 'text-stone-300' : 'text-stone-400'}`}>
+                      {t.desc}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Section: Opening Celebration Particle Effect */}
+          <div className="space-y-2 pt-2 border-t border-stone-200/80">
+            <span className="text-xs font-black uppercase tracking-wider text-stone-800">
+              Celebration Particles
+            </span>
+            <div className="grid grid-cols-3 sm:grid-cols-5 gap-1.5">
+              {PARTICLE_EFFECT_OPTIONS.map((p) => {
+                const isSelected = (design.particleEffect || 'confetti') === p.id;
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => applyDesignUpdate({ particleEffect: p.id })}
+                    className={`py-2 px-1 rounded-xl border flex flex-col items-center justify-center gap-1 transition cursor-pointer ${
+                      isSelected
+                        ? 'bg-amber-500 text-white border-amber-600 shadow-2xs font-extrabold'
+                        : 'bg-white text-stone-700 border-stone-200 hover:border-stone-400 font-medium'
+                    }`}
+                  >
+                    <span className="text-base">{p.icon}</span>
+                    <span className="text-[10px] truncate max-w-full">{p.name}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       )}

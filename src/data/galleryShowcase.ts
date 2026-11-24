@@ -1,13 +1,16 @@
-import { CardDesign } from '../types';
+import { CardDesign, CardLayoutVariant, CardTone, CardParticleEffect } from '../types';
 import { BESPOKE_ASSETS_MAP } from './bespokeStickers';
 
 export interface GalleryShowcaseCard {
   id: string;
   title: string;
   occasion: string;
-  description: string;
   tag: string;
   cozyNote: string;
+  description: string;
+  layoutVariant?: CardLayoutVariant;
+  tone?: CardTone;
+  particleEffect?: CardParticleEffect;
   design: CardDesign;
   createdAt?: string;
 }
@@ -17,11 +20,17 @@ export const CURATED_GALLERY_SHOWCASE: GalleryShowcaseCard[] = [
     id: 'showcase_ghibli_sunset',
     title: 'Studio Ghibli Sunset Meadow',
     occasion: 'anniversary',
-    tag: 'Ghibli Style • Romance',
-    cozyNote: 'Soft twilight pastel palette with golden lettering',
-    description: 'Dreamy watercolor sunset meadow inspired by classic animation. Features warm glowing hand-script typography and gentle cherry blossoms.',
+    tag: 'Editorial Modern • Romance',
+    cozyNote: 'Twilight pastel palette with clean asymmetric headline',
+    description: 'Dreamy watercolor sunset meadow with an asymmetric editorial headline, fine paper grain, and cherry blossoms.',
+    layoutVariant: 'editorial-minimal',
+    tone: 'warm',
+    particleEffect: 'petals',
     design: {
       occasion: 'anniversary',
+      layoutVariant: 'editorial-minimal',
+      tone: 'warm',
+      particleEffect: 'petals',
       backgroundColor: '#fdf2f8',
       backgroundImage: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80',
       backgroundImageOpacity: 92,
@@ -35,9 +44,9 @@ export const CURATED_GALLERY_SHOWCASE: GalleryShowcaseCard[] = [
       coverEmoji: 'none',
       coverStampImage: BESPOKE_ASSETS_MAP.cherry_blossom,
       elements: [
-        { id: 'gb1', type: 'text', x: 50, y: 22, rotation: 0, zIndex: 2, text: 'HAPPY ANNIVERSARY', fontFamily: 'font-dancing', fontSize: 34, color: '#ffffff', align: 'center', bold: true, textShadowColor: 'rgba(190, 18, 60, 0.8)', textShadowBlur: 10 },
-        { id: 'gb2', type: 'text', x: 50, y: 46, rotation: 0, zIndex: 3, text: 'You are my favorite dream come true', fontFamily: 'font-vibes', fontSize: 26, color: '#fef08a', align: 'center', textGlowColor: '#facc15', textGlowRadius: 10 },
-        { id: 'gb3', type: 'text', x: 50, y: 74, rotation: 0, zIndex: 4, text: 'Living life by your side feels like walking through a warm sunlit fairytale. Thank you for every laugh, embrace, and quiet cup of tea.', fontFamily: 'font-sans', fontSize: 14, color: '#ffffff', align: 'center', textShadowColor: 'rgba(0,0,0,0.4)', textShadowBlur: 4 }
+        { id: 'gb1', type: 'text', x: 40, y: 22, rotation: 0, zIndex: 2, text: 'Happy Anniversary', fontFamily: 'font-dancing', fontSize: 36, color: '#ffffff', align: 'left', bold: true, textShadowColor: 'rgba(190, 18, 60, 0.8)', textShadowBlur: 10 },
+        { id: 'gb2', type: 'text', x: 40, y: 44, rotation: 0, zIndex: 3, text: 'Still my favorite human in the world.', fontFamily: 'font-vibes', fontSize: 26, color: '#fef08a', align: 'left', textGlowColor: '#facc15', textGlowRadius: 10 },
+        { id: 'gb3', type: 'text', x: 50, y: 74, rotation: 0, zIndex: 4, text: 'Life with you is the easiest, sweetest adventure. Thanks for every laugh, late-night snack run, and quiet morning tea.', fontFamily: 'font-sans', fontSize: 14, color: '#ffffff', align: 'center', textShadowColor: 'rgba(0,0,0,0.4)', textShadowBlur: 4 }
       ]
     }
   },
@@ -45,11 +54,17 @@ export const CURATED_GALLERY_SHOWCASE: GalleryShowcaseCard[] = [
     id: 'showcase_cottagecore_wildflowers',
     title: 'Cottagecore Wildflower Haven',
     occasion: 'anniversary',
-    tag: 'Cottagecore Warmth',
-    cozyNote: 'Sun-dappled meadow with amber calligraphy',
-    description: 'Golden sunlit meadow blossoms with deep honey and terracotta handwriting. Perfect for romantic anniversaries and heartfelt memories.',
+    tag: 'Vintage Postcard Split',
+    cozyNote: 'Sun-dappled meadow with postmark & handwritten note',
+    description: 'Golden sunlit meadow blossoms designed in an authentic vintage postcard split layout with postage stamp, postmark cancellation, and address lines.',
+    layoutVariant: 'vintage-postcard',
+    tone: 'playful',
+    particleEffect: 'fireflies',
     design: {
       occasion: 'anniversary',
+      layoutVariant: 'vintage-postcard',
+      tone: 'playful',
+      particleEffect: 'fireflies',
       backgroundColor: '#fffdf7',
       backgroundImage: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80',
       backgroundImageOpacity: 88,
@@ -62,9 +77,8 @@ export const CURATED_GALLERY_SHOWCASE: GalleryShowcaseCard[] = [
       coverEmoji: 'none',
       coverStampImage: BESPOKE_ASSETS_MAP.radiant_sunflower,
       elements: [
-        { id: 'cw1', type: 'text', x: 50, y: 24, rotation: 0, zIndex: 2, text: 'Home Is Wherever You Are', fontFamily: 'font-caveat', fontSize: 40, color: '#451a03', align: 'center', bold: true, textShadowColor: 'rgba(255,255,255,0.7)', textShadowBlur: 8 },
-        { id: 'cw2', type: 'text', x: 50, y: 48, rotation: 0, zIndex: 3, text: 'OUR BEAUTIFUL DAYS', fontFamily: 'font-cinzel', fontSize: 20, color: '#78350f', align: 'center', bold: true },
-        { id: 'cw3', type: 'text', x: 50, y: 74, rotation: 0, zIndex: 4, text: 'Loving you is as natural as breathing and as warm as a lazy Sunday afternoon in the countryside. I treasure you endlessly.', fontFamily: 'font-sans', fontSize: 14, color: '#271003', align: 'center' }
+        { id: 'cw1', type: 'text', x: 30, y: 32, rotation: 0, zIndex: 2, text: 'Still falling for you.', fontFamily: 'font-caveat', fontSize: 32, color: '#451a03', align: 'center', bold: true, textShadowColor: 'rgba(255,255,255,0.7)', textShadowBlur: 8 },
+        { id: 'cw2', type: 'text', x: 30, y: 55, rotation: 0, zIndex: 3, text: 'Another year of choosing you, every single day. Happy anniversary, my love!', fontFamily: 'font-sans', fontSize: 13, color: '#271003', align: 'center' }
       ]
     }
   },
@@ -72,11 +86,17 @@ export const CURATED_GALLERY_SHOWCASE: GalleryShowcaseCard[] = [
     id: 'showcase_warm_terracotta',
     title: 'Warm Terracotta & Dried Botanicals',
     occasion: 'thankyou',
-    tag: 'Heartfelt Gratitude',
-    cozyNote: 'Earthy ceramic tones with elegant Roman typography',
-    description: 'Artisan landscape design inspired by botanical pressed flowers, morning coffee, and heartfelt thank-you sentiments.',
+    tag: 'Bold Pop Accent',
+    cozyNote: 'Earthy tones with chunky sticker badges & high energy',
+    description: 'Modern neo-brutalist pop card with chunky borders, sticker badges, and high-energy heartfelt appreciation.',
+    layoutVariant: 'bold-pop',
+    tone: 'punchy',
+    particleEffect: 'confetti',
     design: {
       occasion: 'thankyou',
+      layoutVariant: 'bold-pop',
+      tone: 'punchy',
+      particleEffect: 'confetti',
       backgroundColor: '#fef3c7',
       backgroundImage: 'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1200&q=80',
       backgroundImageOpacity: 85,
@@ -89,9 +109,9 @@ export const CURATED_GALLERY_SHOWCASE: GalleryShowcaseCard[] = [
       coverEmoji: 'none',
       coverStampImage: BESPOKE_ASSETS_MAP.maple_leaf,
       elements: [
-        { id: 'wt1', type: 'text', x: 50, y: 22, rotation: 0, zIndex: 2, text: 'WITH HEARTFELT GRATITUDE', fontFamily: 'font-cinzel', fontSize: 28, color: '#78350f', align: 'center', bold: true },
-        { id: 'wt2', type: 'text', x: 50, y: 44, rotation: 0, zIndex: 3, text: 'Thank You For Everything', fontFamily: 'font-vibes', fontSize: 36, color: '#9a3412', align: 'center' },
-        { id: 'wt3', type: 'text', x: 50, y: 72, rotation: 0, zIndex: 4, text: 'Your endless generosity, warm smile, and constant support made an incredible difference. Wishing you all the happiness and peace you give so freely to others.', fontFamily: 'font-sans', fontSize: 15, color: '#431407', align: 'center' }
+        { id: 'wt1', type: 'text', x: 50, y: 28, rotation: 0, zIndex: 2, text: 'BIG BIG THANKS!', fontFamily: 'font-sans', fontSize: 32, color: '#1c1917', align: 'center', bold: true },
+        { id: 'wt2', type: 'text', x: 50, y: 52, rotation: 0, zIndex: 3, text: 'Seriously, you are the absolute best.', fontFamily: 'font-caveat', fontSize: 26, color: '#9a3412', align: 'center', bold: true },
+        { id: 'wt3', type: 'text', x: 50, y: 74, rotation: 0, zIndex: 4, text: 'Could not have pulled this off without you. Thank you for showing up and having my back!', fontFamily: 'font-sans', fontSize: 14, color: '#292524', align: 'center' }
       ]
     }
   },
@@ -99,11 +119,17 @@ export const CURATED_GALLERY_SHOWCASE: GalleryShowcaseCard[] = [
     id: 'showcase_cozy_hearth',
     title: 'Cozy Hearth & Winter Glow',
     occasion: 'christmas',
-    tag: 'Warm Holiday Comfort',
-    cozyNote: 'Crackling firelight with pine cones and amber cocoa',
-    description: 'A deeply comforting winter evening card featuring glowing fireplace warmth, hot cocoa, and golden handwritten holiday greetings.',
+    tag: 'Luxury Gold Foil',
+    cozyNote: 'Crackling firelight with double gold frame & royal crest',
+    description: 'A deeply comforting winter evening card featuring glowing fireplace warmth, double metallic gold inner frame, and centered crest divider.',
+    layoutVariant: 'luxury-foil',
+    tone: 'warm',
+    particleEffect: 'sparks',
     design: {
       occasion: 'christmas',
+      layoutVariant: 'luxury-foil',
+      tone: 'warm',
+      particleEffect: 'sparks',
       backgroundColor: '#1c1917',
       backgroundImage: 'https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=1200&q=80',
       backgroundImageOpacity: 85,
@@ -116,9 +142,9 @@ export const CURATED_GALLERY_SHOWCASE: GalleryShowcaseCard[] = [
       coverEmoji: 'none',
       coverStampImage: BESPOKE_ASSETS_MAP.christmas_tree,
       elements: [
-        { id: 'ch1', type: 'text', x: 50, y: 20, rotation: 0, zIndex: 2, text: 'WARM HOLIDAY WISHES', fontFamily: 'font-cinzel', fontSize: 26, color: '#fef08a', align: 'center', bold: true, textShadowColor: '#b45309', textShadowBlur: 8 },
-        { id: 'ch2', type: 'text', x: 50, y: 44, rotation: 0, zIndex: 3, text: 'May Your Days Be Cozy & Bright', fontFamily: 'font-dancing', fontSize: 32, color: '#ffffff', align: 'center', textShadowColor: 'rgba(0,0,0,0.6)', textShadowBlur: 6 },
-        { id: 'ch3', type: 'text', x: 50, y: 72, rotation: 0, zIndex: 4, text: 'Gather close around the fire, sip some spiced hot cocoa, and share warm memories with the ones you love most.', fontFamily: 'font-sans', fontSize: 14, color: '#fef3c7', align: 'center' }
+        { id: 'ch1', type: 'text', x: 50, y: 24, rotation: 0, zIndex: 2, text: 'WARM HOLIDAY WISHES', fontFamily: 'font-cinzel', fontSize: 24, color: '#fef08a', align: 'center', bold: true, textShadowColor: '#b45309', textShadowBlur: 8 },
+        { id: 'ch2', type: 'text', x: 50, y: 46, rotation: 0, zIndex: 3, text: 'May Your Days Be Cozy & Bright', fontFamily: 'font-dancing', fontSize: 30, color: '#ffffff', align: 'center', textShadowColor: 'rgba(0,0,0,0.6)', textShadowBlur: 6 },
+        { id: 'ch3', type: 'text', x: 50, y: 72, rotation: 0, zIndex: 4, text: 'Warm drinks, hot cocoa, and restful moments with the ones you love most.', fontFamily: 'font-sans', fontSize: 14, color: '#fef3c7', align: 'center' }
       ]
     }
   },
@@ -126,11 +152,17 @@ export const CURATED_GALLERY_SHOWCASE: GalleryShowcaseCard[] = [
     id: 'showcase_floral_birthday',
     title: 'Floral Watercolor Birthday Bloom',
     occasion: 'birthday',
-    tag: 'Fresh Morning Florals',
-    cozyNote: 'Delicate botanical blooms with joyful script',
-    description: 'Bright and cheerful spring watercolor card featuring morning sunshine, peony blossoms, and a sweet celebratory birthday wish.',
+    tag: 'Botanical Quiet Elegance',
+    cozyNote: 'Peony blossoms with clean corner botanical leaf sprigs',
+    description: 'Bright and cheerful spring watercolor card featuring morning sunshine, peony blossoms, and serene botanical corner accents.',
+    layoutVariant: 'botanical-quiet',
+    tone: 'playful',
+    particleEffect: 'petals',
     design: {
       occasion: 'birthday',
+      layoutVariant: 'botanical-quiet',
+      tone: 'playful',
+      particleEffect: 'petals',
       backgroundColor: '#fff7ed',
       backgroundImage: 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=1200&q=80',
       backgroundImageOpacity: 88,
@@ -143,9 +175,9 @@ export const CURATED_GALLERY_SHOWCASE: GalleryShowcaseCard[] = [
       coverEmoji: 'none',
       coverStampImage: BESPOKE_ASSETS_MAP.cake,
       elements: [
-        { id: 'fb1', type: 'text', x: 50, y: 22, rotation: 0, zIndex: 2, text: 'HAPPIEST BIRTHDAY!', fontFamily: 'font-dancing', fontSize: 34, color: '#831843', align: 'center', bold: true },
-        { id: 'fb2', type: 'text', x: 50, y: 46, rotation: 0, zIndex: 3, text: 'May this year bloom with wonder', fontFamily: 'font-vibes', fontSize: 26, color: '#9d174d', align: 'center' },
-        { id: 'fb3', type: 'text', x: 50, y: 72, rotation: 0, zIndex: 4, text: 'Sending you immense love, endless laughter, and beautiful new adventures. Enjoy your special celebration!', fontFamily: 'font-sans', fontSize: 14, color: '#500724', align: 'center' }
+        { id: 'fb1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 2, text: 'HAPPIEST BIRTHDAY!', fontFamily: 'font-dancing', fontSize: 34, color: '#831843', align: 'center', bold: true },
+        { id: 'fb2', type: 'text', x: 50, y: 48, rotation: 0, zIndex: 3, text: 'Cheers to another year of you', fontFamily: 'font-vibes', fontSize: 26, color: '#9d174d', align: 'center' },
+        { id: 'fb3', type: 'text', x: 50, y: 72, rotation: 0, zIndex: 4, text: 'May this year bring you good coffee, easy mornings, and all the big wins you have been chasing. Have the best celebration!', fontFamily: 'font-sans', fontSize: 13.5, color: '#500724', align: 'center' }
       ]
     }
   },
@@ -153,11 +185,17 @@ export const CURATED_GALLERY_SHOWCASE: GalleryShowcaseCard[] = [
     id: 'showcase_champagne_twilight',
     title: 'Champagne Sparkle & Golden Twilight',
     occasion: 'birthday',
-    tag: 'Golden Hour Sparkle',
-    cozyNote: 'Festive bubbles with golden foil calligraphy',
-    description: 'Golden hour bokeh background with warm shimmering confetti and celebratory champagne glasses.',
+    tag: 'Bold Pop Celebration',
+    cozyNote: 'Festive bubbles with punchy celebration badges',
+    description: 'Golden hour bokeh background with warm celebratory energy, thick bold frame, and celebratory confetti particles.',
+    layoutVariant: 'bold-pop',
+    tone: 'punchy',
+    particleEffect: 'confetti',
     design: {
       occasion: 'birthday',
+      layoutVariant: 'bold-pop',
+      tone: 'punchy',
+      particleEffect: 'confetti',
       backgroundColor: '#fefce8',
       backgroundImage: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80',
       backgroundImageOpacity: 90,
@@ -170,9 +208,9 @@ export const CURATED_GALLERY_SHOWCASE: GalleryShowcaseCard[] = [
       coverEmoji: 'none',
       coverStampImage: BESPOKE_ASSETS_MAP.champagne_toast,
       elements: [
-        { id: 'ct1', type: 'text', x: 50, y: 24, rotation: 0, zIndex: 2, text: 'CHEERS TO ANOTHER AMAZING YEAR', fontFamily: 'font-cinzel', fontSize: 26, color: '#713f12', align: 'center', bold: true },
-        { id: 'ct2', type: 'text', x: 50, y: 46, rotation: 0, zIndex: 3, text: 'Happy Birthday to You', fontFamily: 'font-vibes', fontSize: 38, color: '#854d0e', align: 'center' },
-        { id: 'ct3', type: 'text', x: 50, y: 74, rotation: 0, zIndex: 4, text: 'Here is to new milestones, cherished memories, and dreams realized. You deserve all the good things coming your way.', fontFamily: 'font-sans', fontSize: 14, color: '#422006', align: 'center' }
+        { id: 'ct1', type: 'text', x: 50, y: 26, rotation: 0, zIndex: 2, text: 'ANOTHER YEAR OLDER & BOLDER', fontFamily: 'font-sans', fontSize: 26, color: '#1c1917', align: 'center', bold: true },
+        { id: 'ct2', type: 'text', x: 50, y: 50, rotation: 0, zIndex: 3, text: 'Happy Birthday!', fontFamily: 'font-vibes', fontSize: 36, color: '#854d0e', align: 'center' },
+        { id: 'ct3', type: 'text', x: 50, y: 74, rotation: 0, zIndex: 4, text: 'Time to celebrate you! Eat the cake, dance a little, and make this your best chapter yet.', fontFamily: 'font-sans', fontSize: 14, color: '#422006', align: 'center' }
       ]
     }
   },
@@ -180,11 +218,17 @@ export const CURATED_GALLERY_SHOWCASE: GalleryShowcaseCard[] = [
     id: 'showcase_eucalyptus_wedding',
     title: 'Eucalyptus & Ivory Linen Wedding',
     occasion: 'wedding',
-    tag: 'Botanical Romance',
+    tag: 'Luxury Gold Foil Crest',
     cozyNote: 'Fresh organic greens with timeless Roman lettering',
-    description: 'Calm and sophisticated ivory linen with soft watercolor eucalyptus foliage. Perfect for weddings, vows, and milestone engagements.',
+    description: 'Calm and sophisticated ivory linen with soft watercolor eucalyptus foliage and a double metallic gold frame.',
+    layoutVariant: 'luxury-foil',
+    tone: 'formal',
+    particleEffect: 'petals',
     design: {
       occasion: 'wedding',
+      layoutVariant: 'luxury-foil',
+      tone: 'formal',
+      particleEffect: 'petals',
       backgroundColor: '#f8fafc',
       backgroundImage: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80',
       backgroundImageOpacity: 86,
@@ -207,11 +251,17 @@ export const CURATED_GALLERY_SHOWCASE: GalleryShowcaseCard[] = [
     id: 'showcase_lavender_dusk',
     title: 'Lavender Fields at Golden Sunset',
     occasion: 'thankyou',
-    tag: 'Peaceful Nature',
+    tag: 'Editorial Minimalist Folio',
     cozyNote: 'Fragrant purple meadows under a warm twilight sky',
-    description: 'Serene landscape featuring fragrant blooming lavender fields, comforting cursive typography, and warm well-wishes.',
+    description: 'Serene landscape featuring fragrant blooming lavender fields with minimalist editorial folio and warm well-wishes.',
+    layoutVariant: 'editorial-minimal',
+    tone: 'warm',
+    particleEffect: 'fireflies',
     design: {
       occasion: 'thankyou',
+      layoutVariant: 'editorial-minimal',
+      tone: 'warm',
+      particleEffect: 'fireflies',
       backgroundColor: '#faf5ff',
       backgroundImage: 'https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?auto=format&fit=crop&w=1200&q=80',
       backgroundImageOpacity: 88,
@@ -224,9 +274,9 @@ export const CURATED_GALLERY_SHOWCASE: GalleryShowcaseCard[] = [
       coverEmoji: 'none',
       coverStampImage: BESPOKE_ASSETS_MAP.monarch_butterfly,
       elements: [
-        { id: 'lf1', type: 'text', x: 50, y: 24, rotation: 0, zIndex: 2, text: 'THINKING OF YOU WITH WARMEST WISHES', fontFamily: 'font-cinzel', fontSize: 24, color: '#581c87', align: 'center', bold: true },
-        { id: 'lf2', type: 'text', x: 50, y: 46, rotation: 0, zIndex: 3, text: 'Sending Comfort & Sunshine', fontFamily: 'font-dancing', fontSize: 34, color: '#6b21a8', align: 'center' },
-        { id: 'lf3', type: 'text', x: 50, y: 74, rotation: 0, zIndex: 4, text: 'Just a gentle reminder of how much you are loved and appreciated. Take time to breathe, relax, and savor this beautiful day.', fontFamily: 'font-sans', fontSize: 14, color: '#3b0764', align: 'center' }
+        { id: 'lf1', type: 'text', x: 38, y: 26, rotation: 0, zIndex: 2, text: 'THINKING OF YOU', fontFamily: 'font-cinzel', fontSize: 22, color: '#581c87', align: 'left', bold: true },
+        { id: 'lf2', type: 'text', x: 38, y: 48, rotation: 0, zIndex: 3, text: 'Sending Comfort & Good Energy', fontFamily: 'font-dancing', fontSize: 28, color: '#6b21a8', align: 'left' },
+        { id: 'lf3', type: 'text', x: 50, y: 74, rotation: 0, zIndex: 4, text: 'Just a reminder that you are doing great. Take a deep breath today, go slow, and know you are deeply appreciated.', fontFamily: 'font-sans', fontSize: 14, color: '#3b0764', align: 'center' }
       ]
     }
   }

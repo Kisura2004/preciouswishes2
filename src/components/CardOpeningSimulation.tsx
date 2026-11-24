@@ -35,6 +35,7 @@ import { compressImageBase64, safeHtml2Canvas, buildTextStyle } from '../utils';
 import { exportCardAsImage, CardExportResult } from '../utils/cardExporter';
 import { BlurUpImage } from './BlurUpImage';
 import { BESPOKE_STICKER_ASSETS, BESPOKE_ASSETS_MAP } from '../data/bespokeStickers';
+import { CardLayoutDecoration } from './CardLayoutDecoration';
 
 interface CardOpeningSimulationProps {
   design: CardDesign;
@@ -357,38 +358,53 @@ export default function CardOpeningSimulation({
 
   // Full-screen theme particles animator
   useEffect(() => {
-    if (!isOpen) {
+    if (!isOpen || design.particleEffect === 'none') {
       setScreenParticles([]);
       return;
     }
 
-    // Determine characters based on theme/occasion
-    const theme = (design.occasion || 'birthday').toLowerCase();
+    // Determine characters based on particleEffect or fallback theme/occasion
+    const effect = design.particleEffect;
     let candidates: string[] = ['⭐', '💫', '🪄'];
     
-    if (theme === 'christmas') {
-      candidates = ['❄️', '❄', '🌨️', '✧'];
-    } else if (theme === 'birthday') {
-      candidates = ['🎉', '🎈', '🎂', '🥳', '🎁'];
-    } else if (theme === 'wedding' || theme === 'anniversary') {
-      candidates = ['💖', '❤️', '💝', '💕', '🌹'];
-    } else if (theme === 'congratulations') {
-      candidates = ['⭐', '🎉', '🏆', '👏', '🌟'];
-    } else if (theme === 'goodluck') {
-      candidates = ['🍀', '⭐', '🌟', '🪙', '🐞'];
-    } else if (theme === 'getwell' || theme === 'thankyou') {
-      candidates = ['🌸', '🌼', '💐', '💕', '🌿'];
-    } else if (theme === 'graduation') {
-      candidates = ['🎓', '⭐', '📜', '🌟', '🎉'];
-    } else if (theme === 'apology') {
-      candidates = ['🥺', '❤️', '🙏', '🌸', '✨'];
-    } else if (theme === 'custom') {
-      candidates = ['✨', '⭐', '💖', '🌈', '🎨'];
+    if (effect === 'petals') {
+      candidates = ['🌸', '🌺', '🌹', '🪷', '🍃', '💮'];
+    } else if (effect === 'sparks') {
+      candidates = ['✨', '⚡', '💫', '🌟', '✦', '⭐'];
+    } else if (effect === 'fireflies') {
+      candidates = ['✨', '🟡', '💡', '🌟', '🔆'];
+    } else if (effect === 'confetti') {
+      candidates = ['🎉', '🎊', '✨', '⭐', '🎈'];
+    } else {
+      const theme = (design.occasion || 'birthday').toLowerCase();
+      if (theme === 'christmas') {
+        candidates = ['❄️', '❄', '🌨️', '✧'];
+      } else if (theme === 'birthday') {
+        candidates = ['🎉', '🎈', '🎂', '🥳', '🎁'];
+      } else if (theme === 'wedding' || theme === 'anniversary') {
+        candidates = ['💖', '❤️', '💝', '💕', '🌹'];
+      } else if (theme === 'congratulations') {
+        candidates = ['⭐', '🎉', '🏆', '👏', '🌟'];
+      } else if (theme === 'goodluck') {
+        candidates = ['🍀', '⭐', '🌟', '🪙', '🐞'];
+      } else if (theme === 'getwell' || theme === 'thankyou') {
+        candidates = ['🌸', '🌼', '💐', '💕', '🌿'];
+      } else if (theme === 'graduation') {
+        candidates = ['🎓', '⭐', '📜', '🌟', '🎉'];
+      } else if (theme === 'apology') {
+        candidates = ['🥺', '❤️', '🙏', '🌸', '✨'];
+      } else if (theme === 'custom') {
+        candidates = ['✨', '⭐', '💖', '🌈', '🎨'];
+      }
     }
+
+    const theme = (design.occasion || 'birthday').toLowerCase();
+    const isPetals = effect === 'petals';
+    const isFireflies = effect === 'fireflies';
 
     // Interval to spawn new particles
     const spawnTimer = setInterval(() => {
-      const numToSpawn = theme === 'christmas' ? 3 : 2;
+      const numToSpawn = theme === 'christmas' ? 3 : (isPetals ? 2 : (isFireflies ? 1 : 2));
       const newSpawn: typeof screenParticles = [];
       for (let i = 0; i < numToSpawn; i++) {
         const char = candidates[Math.floor(Math.random() * candidates.length)];
@@ -396,21 +412,27 @@ export default function CardOpeningSimulation({
           ? 14 + Math.random() * 24
           : (char === '🎈' ? 24 + Math.random() * 16 : 14 + Math.random() * 18);
         
+        const speedY = isFireflies
+          ? 0.4 + Math.random() * 0.6
+          : (isPetals 
+              ? 0.8 + Math.random() * 1.0 
+              : (theme === 'christmas' ? 0.8 + Math.random() * 1.2 : 1.5 + Math.random() * 2.5));
+
         newSpawn.push({
           id: screenParticleIdRef.current++,
           x: Math.random() * 100,
           y: -15,
           size,
           char,
-          speedY: theme === 'christmas' ? 0.8 + Math.random() * 1.2 : 1.5 + Math.random() * 2.5,
-          speedX: -0.6 + Math.random() * 1.2,
+          speedY,
+          speedX: isFireflies ? -0.8 + Math.random() * 1.6 : -0.6 + Math.random() * 1.2,
           rotation: Math.random() * 360,
-          rotSpeed: -3 + Math.random() * 6,
+          rotSpeed: isFireflies ? -1 + Math.random() * 2 : -3 + Math.random() * 6,
           opacity: 0.6 + Math.random() * 0.4
         });
       }
       setScreenParticles(prev => [...prev.slice(-80), ...newSpawn]);
-    }, theme === 'christmas' ? 180 : 250);
+    }, theme === 'christmas' ? 180 : (isFireflies ? 300 : 250));
 
     // Continuous physics frame update
     let animId: number;
@@ -421,7 +443,7 @@ export default function CardOpeningSimulation({
           .map(p => ({
             ...p,
             y: p.y + (p.speedY * 0.5), // gentle drift multiplier
-            x: p.x + (p.speedX * 0.5) + (theme === 'christmas' ? Math.sin(p.y * 0.05 + p.id) * 0.1 : 0), // wavy snow
+            x: p.x + (p.speedX * 0.5) + (isPetals ? Math.sin(p.y * 0.08 + p.id) * 0.25 : (theme === 'christmas' ? Math.sin(p.y * 0.05 + p.id) * 0.1 : 0)), // sway
             rotation: p.rotation + p.rotSpeed,
           }))
           .filter(p => p.y < 115);
@@ -434,10 +456,11 @@ export default function CardOpeningSimulation({
       clearInterval(spawnTimer);
       cancelAnimationFrame(animId);
     };
-  }, [isOpen, design.occasion]);
+  }, [isOpen, design.occasion, design.particleEffect]);
 
   // Confetti trigger
   const spawnConfetti = () => {
+    if (design.particleEffect === 'none') return;
     const colors = ['#f472b6', '#fb7185', '#f43f5e', '#fb923c', '#fbbf24', '#34d399', '#60a5fa', '#c084fc'];
     const shapes: ('circle' | 'heart' | 'star')[] = ['circle', 'heart', 'star'];
     const list: typeof particles = [];
@@ -803,6 +826,12 @@ export default function CardOpeningSimulation({
                 {design.backgroundPattern === 'dots-white' && <div className="pointer-events-none absolute inset-0 pattern-dots-white opacity-40" />}
                 {design.backgroundPattern === 'stripes' && <div className="pointer-events-none absolute inset-0 pattern-stripes opacity-40" />}
                 {design.backgroundPattern === 'stripes-white' && <div className="pointer-events-none absolute inset-0 pattern-stripes-white opacity-40" />}
+
+                {/* Structural Interior Layout Decoration (5 distinct variants) */}
+                <CardLayoutDecoration 
+                  layoutVariant={design.layoutVariant} 
+                  tone={design.tone}
+                />
 
                 {/* Render Canvas element nodes */}
                 <div className={`absolute inset-0 p-3 overflow-hidden transition-opacity duration-300 ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
@@ -1717,6 +1746,12 @@ export default function CardOpeningSimulation({
             {design.backgroundPattern === 'stripes-white' && <div className="pointer-events-none absolute inset-0 pattern-stripes-white opacity-40" />}
             {design.backgroundPattern === 'crosshatch' && <div className="pointer-events-none absolute inset-0 pattern-crosshatch opacity-40" />}
             {design.backgroundPattern === 'mesh' && <div className="pointer-events-none absolute inset-0 pattern-mesh opacity-70" />}
+
+            {/* Structural Interior Layout Decoration (5 distinct variants) */}
+            <CardLayoutDecoration 
+              layoutVariant={design.layoutVariant} 
+              tone={design.tone}
+            />
 
             {/* Render Canvas element nodes flatly */}
             <div className="absolute inset-0 p-4 overflow-hidden">

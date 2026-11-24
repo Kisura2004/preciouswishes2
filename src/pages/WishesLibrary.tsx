@@ -1,16 +1,16 @@
 import React, { useState, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { 
-  Search, 
-  Copy, 
-  Check, 
-  Filter, 
-  Gift, 
-  Heart, 
-  Smile, 
-  Award, 
-  Clock, 
-  PenTool, 
+import {
+  Search,
+  Copy,
+  Check,
+  Filter,
+  Gift,
+  Heart,
+  Smile,
+  Award,
+  Clock,
+  PenTool,
   ArrowRight,
   Share2
 } from 'lucide-react';
@@ -430,7 +430,7 @@ export default function WishesLibrary() {
     return WISHES_DATABASE.filter((w) => {
       const matchOccasion = selectedOccasion === 'all' || w.occasion === selectedOccasion;
       const matchTone = selectedTone === 'all' || w.tone === selectedTone;
-      const matchSearch = searchQuery.trim() === '' || 
+      const matchSearch = searchQuery.trim() === '' ||
         w.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
         w.message.toLowerCase().includes(searchQuery.toLowerCase()) ||
         w.occasionLabel.toLowerCase().includes(searchQuery.toLowerCase());
@@ -467,7 +467,7 @@ export default function WishesLibrary() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 font-sans select-none animate-fadeIn">
-      
+
       {/* HEADER SECTION */}
       <div className="text-center space-y-3 max-w-2xl mx-auto">
         <h1 className="text-3xl sm:text-5xl font-serif font-bold text-stone-900 tracking-tight leading-tight">
@@ -509,11 +509,10 @@ export default function WishesLibrary() {
             <button
               key={cat.id}
               onClick={() => setSelectedOccasion(cat.id)}
-              className={`px-3.5 py-1.5 rounded-xl font-medium transition cursor-pointer whitespace-nowrap text-xs ${
-                selectedOccasion === cat.id
-                  ? 'bg-stone-900 text-white shadow-xs'
-                  : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
-              }`}
+              className={`px-3.5 py-1.5 rounded-xl font-medium transition cursor-pointer whitespace-nowrap text-xs ${selectedOccasion === cat.id
+                ? 'bg-stone-900 text-white shadow-xs'
+                : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                }`}
             >
               {cat.label}
             </button>
@@ -528,11 +527,10 @@ export default function WishesLibrary() {
               <button
                 key={t}
                 onClick={() => setSelectedTone(t)}
-                className={`px-2.5 py-1 rounded-lg capitalize transition cursor-pointer ${
-                  selectedTone === t
-                    ? 'bg-amber-100 text-amber-900 font-bold border border-amber-300'
-                    : 'text-stone-500 hover:text-stone-800'
-                }`}
+                className={`px-2.5 py-1 rounded-lg capitalize transition cursor-pointer ${selectedTone === t
+                  ? 'bg-amber-100 text-amber-900 font-bold border border-amber-300'
+                  : 'text-stone-500 hover:text-stone-800'
+                  }`}
               >
                 {t}
               </button>
@@ -549,16 +547,14 @@ export default function WishesLibrary() {
               role="switch"
               aria-checked={includeAuthorAttribution}
               onClick={() => setIncludeAuthorAttribution(!includeAuthorAttribution)}
-              className={`relative inline-flex h-5 w-10 shrink-0 cursor-pointer rounded-full transition-colors duration-200 ease-in-out border ${
-                includeAuthorAttribution ? 'bg-amber-600 border-amber-700' : 'bg-stone-300 border-stone-400'
-              }`}
+              className={`relative inline-flex h-5 w-10 shrink-0 cursor-pointer rounded-full transition-colors duration-200 ease-in-out border ${includeAuthorAttribution ? 'bg-amber-600 border-amber-700' : 'bg-stone-300 border-stone-400'
+                }`}
               title="Toggle whether to display the author attribution on the card or message"
             >
               <span
                 aria-hidden="true"
-                className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-xs transition duration-200 ease-in-out ${
-                  includeAuthorAttribution ? 'translate-x-5' : 'translate-x-0.5'
-                }`}
+                className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-xs transition duration-200 ease-in-out ${includeAuthorAttribution ? 'translate-x-5' : 'translate-x-0.5'
+                  }`}
               />
             </button>
             <span className="font-bold text-[10px] uppercase font-mono w-7 text-stone-700">

@@ -33,6 +33,7 @@ import {
   X
 } from 'lucide-react';
 import { CardDesign, CardElement } from '../types';
+import { CardLayoutDecoration } from './CardLayoutDecoration';
 import { FONTS_LIST, TEXT_GRADIENTS, RATIO_PROFILES } from '../constants';
 import EmojiImage from './EmojiImage';
 import ColorSpectrumPicker from './ColorSpectrumPicker';
@@ -1199,6 +1200,12 @@ export default function CardWorkspace({
                 <div className="pointer-events-none absolute inset-0 pattern-mesh opacity-70 z-0" />
               )}
             </div>
+
+            {/* Structural Interior Layout Decoration */}
+            <CardLayoutDecoration 
+              layoutVariant={design.layoutVariant} 
+              tone={design.tone}
+            />
 
             {/* Elements render chain */}
             {design.elements.map((el) => {

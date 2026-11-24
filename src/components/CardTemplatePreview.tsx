@@ -4,6 +4,7 @@ import { FONTS_LIST } from '../constants';
 import { BlurUpImage } from './BlurUpImage';
 import EmojiImage from './EmojiImage';
 import { ArrowRight, Eye } from 'lucide-react';
+import { CardLayoutDecoration } from './CardLayoutDecoration';
 
 export interface CardTemplatePreviewProps {
   title?: string;
@@ -98,6 +99,15 @@ export const CardTemplatePreview: React.FC<CardTemplatePreviewProps> = ({
             border: `${Math.max(1, (design.borderWidth ?? 2) * (fullPreview ? 0.75 : 0.5))}px ${design.borderStyle} ${design.borderColor ?? '#d97706'}`,
             borderRadius: `${Math.max(2, (design.borderRadius ?? 8) * (fullPreview ? 0.75 : 0.5))}px`,
           }}
+        />
+      )}
+
+      {/* Structural Interior Layout Decoration */}
+      {!onlyBackground && (
+        <CardLayoutDecoration 
+          layoutVariant={design?.layoutVariant} 
+          tone={design?.tone}
+          isMini={!fullPreview}
         />
       )}
 

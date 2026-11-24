@@ -24,6 +24,9 @@ const KEY_MAP_DESIGN: Record<string, string> = {
   customAudioUrl: 'au',
   customAudioBase64: 'ab',
   customAudioName: 'an',
+  layoutVariant: 'lv',
+  tone: 'to',
+  particleEffect: 'pe',
 };
 
 const KEY_MAP_ELEMENT: Record<string, string> = {
@@ -320,7 +323,11 @@ export function deserializeCard(param: string): CardDesign | null {
 
     // If it's a legacy uncompressed card design with direct keys, return it immediately
     if ('occasion' in parsed) {
-      return parsed as CardDesign;
+      const card = parsed as CardDesign;
+      card.layoutVariant = card.layoutVariant || 'luxury-foil';
+      card.tone = card.tone || 'warm';
+      card.particleEffect = card.particleEffect || 'confetti';
+      return card;
     }
 
     // Otherwise, reverse-map the abbreviated keys back to standard property names
@@ -347,6 +354,11 @@ export function deserializeCard(param: string): CardDesign | null {
         fullDesign[fullKey] = value;
       }
     }
+
+    // Safe fallback for older shared links
+    fullDesign.layoutVariant = fullDesign.layoutVariant || 'luxury-foil';
+    fullDesign.tone = fullDesign.tone || 'warm';
+    fullDesign.particleEffect = fullDesign.particleEffect || 'confetti';
 
     return fullDesign as CardDesign;
   } catch (err) {

@@ -62,9 +62,23 @@ export interface CardElement {
   objectFit?: 'cover' | 'contain';
 }
 
+export type CardLayoutVariant = 
+  | 'editorial-minimal' 
+  | 'vintage-postcard' 
+  | 'bold-pop' 
+  | 'luxury-foil' 
+  | 'botanical-quiet';
+
+export type CardTone = 'playful' | 'warm' | 'punchy' | 'formal';
+
+export type CardParticleEffect = 'confetti' | 'petals' | 'sparks' | 'fireflies' | 'none';
+
 export interface CardDesign {
   occasion: CardOccasion;
   aspectRatio?: 'landscape' | 'portrait' | 'square';
+  layoutVariant?: CardLayoutVariant;
+  tone?: CardTone;
+  particleEffect?: CardParticleEffect;
   backgroundColor: string;
   backgroundGradient?: string;
   backgroundPattern?: string; // e.g., 'none', 'dots', 'stripes', 'stars', 'hearts'

@@ -187,7 +187,7 @@ export const QUICK_WISH_THEMES_CONFIG: Record<QuickWishData['quickWishType'], {
     ribbonColor: 'bg-amber-300',
     accentColor: 'text-rose-600',
     bgGradient: 'from-amber-50 via-rose-50/70 to-pink-50',
-    defaultMessage: 'Happy Birthday! May your day be filled with tremendous laughter, sweet surprises, and unstoppable good vibes! You deserve all the joy in the world!',
+    defaultMessage: 'Happy Birthday! Grab the biggest slice of cake, turn up the music, and enjoy every minute today. You deserve the best year yet!',
     soundType: 'horns',
     icon: 'party'
   },
@@ -200,7 +200,7 @@ export const QUICK_WISH_THEMES_CONFIG: Record<QuickWishData['quickWishType'], {
     ribbonColor: 'bg-white',
     accentColor: 'text-amber-600',
     bgGradient: 'from-amber-50/90 via-yellow-50/60 to-stone-50',
-    defaultMessage: 'Just wanted to remind you that you are deeply appreciated and stronger than whatever you are facing today. Keep your head high and your smile bright — brighter days are here!',
+    defaultMessage: 'Just a quick reminder: you are doing amazing, even on the days that feel messy. Take it easy today, stay cozy, and know I am always in your corner!',
     soundType: 'chime',
     icon: 'sun'
   },
@@ -213,7 +213,7 @@ export const QUICK_WISH_THEMES_CONFIG: Record<QuickWishData['quickWishType'], {
     ribbonColor: 'bg-amber-300',
     accentColor: 'text-emerald-700',
     bgGradient: 'from-emerald-50 via-teal-50/70 to-slate-50',
-    defaultMessage: 'Sending you boundless luck, razor-sharp focus, and total confidence! You have worked so hard for this — now go out there and own the moment!',
+    defaultMessage: 'You have got this in the bag! Trust yourself, take a deep breath, and go crush it today. Cheering you on all the way!',
     soundType: 'horns',
     icon: 'flame'
   },
@@ -226,7 +226,7 @@ export const QUICK_WISH_THEMES_CONFIG: Record<QuickWishData['quickWishType'], {
     ribbonColor: 'bg-pink-200',
     accentColor: 'text-purple-700',
     bgGradient: 'from-violet-50 via-purple-50/70 to-stone-50',
-    defaultMessage: 'Wishing you a peaceful morning, a productive afternoon, and a cozy evening! Thinking of you today and sending the warmest friendship hugs across the miles.',
+    defaultMessage: 'Hope your coffee is strong, your inbox is quiet, and your day goes smooth. Just wanted to send some love and good energy your way!',
     soundType: 'chime',
     icon: 'heart'
   },
@@ -239,7 +239,7 @@ export const QUICK_WISH_THEMES_CONFIG: Record<QuickWishData['quickWishType'], {
     ribbonColor: 'bg-yellow-300',
     accentColor: 'text-indigo-700',
     bgGradient: 'from-blue-50 via-indigo-50/70 to-stone-50',
-    defaultMessage: 'Congratulations! Seeing your passion, dedication, and growth pays off is so inspiring. Standing on your cheering squad today and celebrating you!',
+    defaultMessage: 'Look at you go! Huge congrats on this milestone—you put in the work and made it happen. So incredibly proud of you!',
     soundType: 'horns',
     icon: 'star'
   }

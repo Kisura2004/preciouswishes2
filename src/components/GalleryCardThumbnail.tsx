@@ -4,6 +4,7 @@ import { RATIO_PROFILES, FONTS_LIST } from '../constants';
 import EmojiImage from './EmojiImage';
 import { Eye, Music } from 'lucide-react';
 import { BlurUpImage } from './BlurUpImage';
+import { CardLayoutDecoration } from './CardLayoutDecoration';
 
 interface GalleryCardThumbnailProps {
   design: CardDesign;
@@ -75,6 +76,13 @@ export const GalleryCardThumbnail: React.FC<GalleryCardThumbnailProps> = ({
           }}
         />
       )}
+
+      {/* Structural Interior Layout Decoration */}
+      <CardLayoutDecoration 
+        layoutVariant={design.layoutVariant} 
+        tone={design.tone}
+        isMini={true}
+      />
 
       {/* Rendered Elements Preview (Scaled for thumbnail fidelity) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden p-3">
