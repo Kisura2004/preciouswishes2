@@ -76,13 +76,18 @@ export default function Gallery() {
     { id: 'anniversary', label: 'Anniversary & Romance' },
     { id: 'birthday', label: 'Birthdays' },
     { id: 'thankyou', label: 'Thank You & Gratitude' },
+    { id: 'congratulations', label: 'Milestones & Cheers' },
     { id: 'wedding', label: 'Weddings & Vows' },
     { id: 'christmas', label: 'Holidays & Winter' },
   ];
 
+  const normalizeOccasion = (occ?: string) => (occ || '').replace(/[-_]/g, '').toLowerCase();
+
   const filteredItems = useMemo(() => {
     return allGalleryItems.filter((item) => {
-      const matchesCategory = activeFilter === 'all' || item.occasion === activeFilter;
+      const matchesCategory =
+        activeFilter === 'all' ||
+        normalizeOccasion(item.occasion) === normalizeOccasion(activeFilter);
       const q = searchQuery.trim().toLowerCase();
       const matchesSearch =
         !q ||
@@ -141,7 +146,7 @@ export default function Gallery() {
               const count =
                 cat.id === 'all'
                   ? allGalleryItems.length
-                  : allGalleryItems.filter((i) => i.occasion === cat.id).length;
+                  : allGalleryItems.filter((i) => normalizeOccasion(i.occasion) === normalizeOccasion(cat.id)).length;
 
               return (
                 <button

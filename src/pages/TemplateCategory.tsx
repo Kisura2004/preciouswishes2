@@ -282,6 +282,10 @@ export default function TemplateCategory() {
                     <div className="w-full overflow-hidden bg-stone-100 border-b border-stone-100">
                       <CardTemplatePreview
                         title={tpl.title}
+                        templateId={tpl.id}
+                        headline={tpl.headline}
+                        message={tpl.defaultMessage}
+                        image={tpl.image}
                         design={tpl.design}
                         fullPreview={true}
                         priority={false}

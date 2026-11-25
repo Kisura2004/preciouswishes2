@@ -1,6 +1,9 @@
 import { CardDesign, CardOccasion, CardLayoutVariant, CardTone, CardParticleEffect } from './types';
 import { BESPOKE_STICKER_ASSETS, BESPOKE_ASSETS_MAP } from './data/bespokeStickers';
 import { BATCH_1_TEMPLATES } from './data/batch1Templates';
+import { BATCH_2_TEMPLATES } from './data/batch2Templates';
+import { BATCH_3_TEMPLATES } from './data/batch3Templates';
+import { BATCH_4_TEMPLATES } from './data/batch4Templates';
 
 export const OCCASIONS_LIST = [
   { id: 'birthday', label: 'Birthday', icon: 'birthday', description: 'Warm birthday wishes for loved ones' },
@@ -687,7 +690,7 @@ export interface QuickTemplate {
   design: CardDesign;
 }
 
-export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = BATCH_1_TEMPLATES as unknown as QuickTemplate[];
+export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [...BATCH_1_TEMPLATES, ...BATCH_2_TEMPLATES, ...BATCH_3_TEMPLATES, ...BATCH_4_TEMPLATES] as unknown as QuickTemplate[];
 
 export const TEMPLATES_PRESETS: Record<string, CardDesign[]> = {
   birthday: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'birthday' || t.category === 'birthday').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),

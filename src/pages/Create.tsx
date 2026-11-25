@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams, useParams } from 'react-router-dom';
 import {
   Type,
   Image as ImageIcon,
@@ -71,10 +71,10 @@ import CardWorkspace from '../components/CardWorkspace';
 import CardOpeningSimulation from '../components/CardOpeningSimulation';
 import { CameraSnapModal } from '../components/CameraSnapModal';
 import { CropImageModal } from '../components/CropImageModal';
-import { compressImageBase64, getImageDimensions, adaptElementsForRatio } from '../utils';
+import { compressImageBase64, getImageDimensions, adaptElementsForRatio, serializeCard, deserializeCard } from '../utils';
 import { exportCardAsImage, CardExportResult } from '../utils/cardExporter';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
-import { db, doc, setDoc } from '../lib/firebase';
+import { db, doc, setDoc, getDoc } from '../lib/firebase';
 import EmojiImage from '../components/EmojiImage';
 import { ASSET_CATEGORIES } from '../data/bespokeStickers';
 import { BlurUpImage } from '../components/BlurUpImage';
@@ -85,6 +85,7 @@ type StudioPanelTab = 'inspector' | 'text' | 'photos' | 'graphics' | 'style' | '
 export default function Create() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const { shareId } = useParams<{ shareId?: string }>();
 
   // Active Studio Settings Tab (Right Panel)
   const [activePanelTab, setActivePanelTab] = useState<StudioPanelTab>('inspector');
@@ -592,7 +593,8 @@ export default function Create() {
       }
     }
 
-    const shortUrl = `${baseHost}/c/${shortId}`;
+    const serialized = serializeCard(cleanDesign);
+    const shortUrl = `${baseHost}/c/${shortId}#c=${serialized}`;
 
     try {
       await setDoc(doc(db, 'shared_cards', shortId), {
@@ -2492,6 +2494,10 @@ export default function Create() {
                       >
                         <CardTemplatePreview
                           title={tpl.title}
+                          templateId={tpl.id}
+                          headline={tpl.headline}
+                          message={tpl.defaultMessage}
+                          image={tpl.image}
                           design={tpl.design}
                           fullPreview={true}
                           showTitleOverlay={false}

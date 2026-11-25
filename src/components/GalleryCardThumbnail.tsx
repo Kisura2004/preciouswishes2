@@ -1,10 +1,11 @@
 import React from 'react';
 import { CardDesign } from '../types';
-import { RATIO_PROFILES, FONTS_LIST } from '../constants';
+import { RATIO_PROFILES, FONTS_LIST, QUICK_BUILD_TEMPLATES } from '../constants';
 import EmojiImage from './EmojiImage';
 import { Eye, Music } from 'lucide-react';
 import { BlurUpImage } from './BlurUpImage';
 import { CardLayoutDecoration } from './CardLayoutDecoration';
+import { ModularCardInterior, isModularLayoutVariant } from './templates/ModularCardInterior';
 
 interface GalleryCardThumbnailProps {
   design: CardDesign;
@@ -32,8 +33,8 @@ export const GalleryCardThumbnail: React.FC<GalleryCardThumbnailProps> = ({
     ratioKey === 'portrait'
       ? 'aspect-[5/7]'
       : ratioKey === 'square'
-      ? 'aspect-[1/1]'
-      : 'aspect-[4/3]';
+        ? 'aspect-[1/1]'
+        : 'aspect-[4/3]';
 
   return (
     <div
@@ -77,79 +78,97 @@ export const GalleryCardThumbnail: React.FC<GalleryCardThumbnailProps> = ({
         />
       )}
 
-      {/* Structural Interior Layout Decoration */}
-      <CardLayoutDecoration 
-        layoutVariant={design.layoutVariant} 
-        tone={design.tone}
-        isMini={true}
-      />
+      {/* Render Modular Layout if applicable */}
+      {isModularLayoutVariant(design.layoutVariant) ? (
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <ModularCardInterior
+            templateId={(design as any)?.templateId}
+            layoutVariant={design.layoutVariant}
+            headline={(design.elements || []).find((e) => e.id.endsWith('-hl') || e.id.endsWith('-headline') || (e.type === 'text' && (e.fontSize || 0) >= 20))?.text}
+            message={(design.elements || []).find((e) => e.id.endsWith('-msg') || e.id.endsWith('-message') || (e.type === 'text' && (e.text || '').length > 25))?.text}
+            image={(design.elements || []).find((e) => e.type === 'image')?.src || design.backgroundImage}
+            backgroundColor={design.backgroundColor}
+            isMini={true}
+            className="w-full h-full"
+          />
+        </div>
+      ) : (
+        <>
+          {/* Structural Interior Layout Decoration */}
+          <CardLayoutDecoration
+            layoutVariant={design.layoutVariant}
+            tone={design.tone}
+            isMini={true}
+          />
 
-      {/* Rendered Elements Preview (Scaled for thumbnail fidelity) */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden p-3">
-        {(design.elements || []).map((el) => {
-          const fontClass = el.type === 'text' ? getFontFamilyClass(el.fontFamily || 'font-sans') : '';
-          // Scale font size down proportionally for mini canvas preview
-          const scaledFontSize = el.fontSize ? Math.max(9, Math.round(el.fontSize * 0.42)) : 11;
+          {/* Rendered Elements Preview (Scaled for thumbnail fidelity) */}
+          <div className="absolute inset-0 pointer-events-none overflow-hidden p-3">
+            {(design.elements || []).map((el) => {
+              const fontClass = el.type === 'text' ? getFontFamilyClass(el.fontFamily || 'font-sans') : '';
+              // Scale font size down proportionally for mini canvas preview
+              const scaledFontSize = el.fontSize ? Math.max(9, Math.round(el.fontSize * 0.42)) : 11;
 
-          return (
-            <div
-              key={el.id}
-              style={{
-                position: 'absolute',
-                left: `${el.x}%`,
-                top: `${el.y}%`,
-                transform: `translate(-50%, -50%) rotate(${el.rotation || 0}deg)`,
-                zIndex: el.zIndex || 1,
-                maxWidth: '85%',
-              }}
-            >
-              {el.type === 'text' ? (
-                <p
-                  style={{
-                    fontSize: `${scaledFontSize}px`,
-                    color: el.color || '#1c1917',
-                    textAlign: el.align || 'center',
-                    textShadow: el.textShadowColor
-                      ? `0 1px 4px ${el.textShadowColor}`
-                      : '0 1px 2px rgba(255,255,255,0.8)',
-                    lineHeight: '1.25',
-                  }}
-                  className={`${fontClass} ${el.bold ? 'font-bold' : ''} ${el.italic ? 'italic' : ''} whitespace-pre-wrap line-clamp-2`}
-                >
-                  {el.text || ''}
-                </p>
-              ) : el.type === 'image' ? (
+              return (
                 <div
+                  key={el.id}
                   style={{
-                    width: `${Math.max(36, Math.round((el.width || 120) * 0.38))}px`,
-                    height: `${Math.max(30, Math.round((el.height || 100) * 0.38))}px`,
-                    borderRadius: `${Math.max(3, Math.round((el.borderRadius ?? 8) * 0.4))}px`,
+                    position: 'absolute',
+                    left: `${el.x}%`,
+                    top: `${el.y}%`,
+                    transform: `translate(-50%, -50%) rotate(${el.rotation || 0}deg)`,
+                    zIndex: el.zIndex || 1,
+                    maxWidth: '85%',
                   }}
-                  className="overflow-hidden border border-white/80 shadow-xs"
                 >
-                  <BlurUpImage
-                    src={el.src}
-                    alt="Card art"
-                    aspectRatio="h-full w-full"
-                    priority={priority}
-                    className="w-full h-full object-cover"
-                  />
+                  {el.type === 'text' ? (
+                    <p
+                      style={{
+                        fontSize: `${scaledFontSize}px`,
+                        color: el.color || '#1c1917',
+                        textAlign: el.align || 'center',
+                        textShadow: el.textShadowColor
+                          ? `0 1px 4px ${el.textShadowColor}`
+                          : '0 1px 2px rgba(255,255,255,0.8)',
+                        lineHeight: '1.25',
+                      }}
+                      className={`${fontClass} ${el.bold ? 'font-bold' : ''} ${el.italic ? 'italic' : ''} whitespace-pre-wrap line-clamp-2`}
+                    >
+                      {el.text || ''}
+                    </p>
+                  ) : el.type === 'image' ? (
+                    <div
+                      style={{
+                        width: `${Math.max(36, Math.round((el.width || 120) * 0.38))}px`,
+                        height: `${Math.max(30, Math.round((el.height || 100) * 0.38))}px`,
+                        borderRadius: `${Math.max(3, Math.round((el.borderRadius ?? 8) * 0.4))}px`,
+                      }}
+                      className="overflow-hidden border border-white/80 shadow-xs"
+                    >
+                      <BlurUpImage
+                        src={el.src}
+                        alt="Card art"
+                        aspectRatio="h-full w-full"
+                        priority={priority}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  ) : el.type === 'sticker' ? (
+                    <div
+                      style={{
+                        width: `${Math.max(20, Math.round((el.width || el.fontSize || 40) * 0.55))}px`,
+                        height: `${Math.max(20, Math.round((el.height || el.fontSize || 40) * 0.55))}px`,
+                      }}
+                      className="flex items-center justify-center"
+                    >
+                      <EmojiImage emoji={el.src || ''} className="max-w-full max-h-full object-contain" />
+                    </div>
+                  ) : null}
                 </div>
-              ) : el.type === 'sticker' ? (
-                <div
-                  style={{
-                    width: `${Math.max(20, Math.round((el.width || el.fontSize || 40) * 0.55))}px`,
-                    height: `${Math.max(20, Math.round((el.height || el.fontSize || 40) * 0.55))}px`,
-                  }}
-                  className="flex items-center justify-center"
-                >
-                  <EmojiImage emoji={el.src || '✨'} className="max-w-full max-h-full object-contain" />
-                </div>
-              ) : null}
-            </div>
-          );
-        })}
-      </div>
+              );
+            })}
+          </div>
+        </>
+      )}
 
       {/* Top right ratio badge */}
       <div className="absolute top-2.5 right-2.5 z-20">

@@ -641,6 +641,10 @@ export default function QuickWishUnwrapExperience({ wish }: QuickWishUnwrapProps
                   <div className="w-full max-w-[270px] xs:max-w-[310px] sm:max-w-[350px] mx-auto shadow-2xl rounded-2xl overflow-hidden my-6 border border-stone-200/90 transform hover:scale-[1.01] transition-transform">
                     <CardTemplatePreview
                       title={matchedTemplate.title}
+                      templateId={matchedTemplate.id}
+                      headline={matchedTemplate.headline}
+                      message={matchedTemplate.defaultMessage}
+                      image={matchedTemplate.image}
                       design={matchedTemplate.design}
                       fullPreview={true}
                       showHoverOverlay={false}

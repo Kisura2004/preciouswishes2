@@ -86,7 +86,46 @@ export type CardLayoutVariant =
   | 'bold-type-block'
   | 'circular-medallion'
   | 'magazine-cover'
-  | 'letterpress-crest';
+  | 'letterpress-crest'
+  // Batch 3 Layouts (Redesigned Asymmetric Boutique Print)
+  | 'tea-asymmetric-strip'
+  | 'fern-architectural-inset'
+  | 'chamomile-botanical-scan'
+  | 'healing-corner-letterpress'
+  | 'olive-botanical-scan'
+  | 'horizon-mono-editorial'
+  | 'candle-asymmetric-strip'
+  | 'solace-negative-letterpress'
+  | 'sunbeam-quadrant-editorial'
+  | 'road-asymmetric-editorial'
+  | 'clover-botanical-scan'
+  | 'vermillion-edge-band'
+  // Legacy Batch 3 variants (for backward-compatibility)
+  | 'apothecary-label'
+  | 'window-pane-grid'
+  | 'ruled-letter-sheet'
+  | 'tactile-paper-inset'
+  | 'herbarium-sheet'
+  | 'negative-space-monolith'
+  | 'horizon-strip'
+  | 'warm-vigil-glow'
+  | 'euro-matchbox'
+  | 'departure-tag'
+  | 'diagonal-split'
+  | 'vintage-bookplate'
+  // Batch 4 Layouts (Asymmetric Boutique Print)
+  | 'asymmetric-right-strip'
+  | 'numeral-header-photo'
+  | 'negative-space-letterpress'
+  | 'corner-inset-editorial'
+  | 'top-right-quadrant-photo'
+  | 'architectural-inset'
+  | 'edge-bleed-left-strip'
+  | 'swiss-editorial-type'
+  | 'botanical-scan-asymmetric'
+  | 'quiet-corner-letterpress'
+  | 'top-left-mono-photo'
+  | 'architectural-edge-band';
 
 export type CardTone = 'playful' | 'warm' | 'punchy' | 'formal';
 

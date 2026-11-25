@@ -36,6 +36,7 @@ import { exportCardAsImage, CardExportResult } from '../utils/cardExporter';
 import { BlurUpImage } from './BlurUpImage';
 import { BESPOKE_STICKER_ASSETS, BESPOKE_ASSETS_MAP } from '../data/bespokeStickers';
 import { CardLayoutDecoration } from './CardLayoutDecoration';
+import { ModularCardInterior, isModularLayoutVariant } from './templates/ModularCardInterior';
 
 interface CardOpeningSimulationProps {
   design: CardDesign;
@@ -58,6 +59,21 @@ export default function CardOpeningSimulation({
   onRequestShare,
   onRequestDownload
 }: CardOpeningSimulationProps) {
+  // Extract custom text and image if custom elements exist
+  const textElements = (design.elements || []).filter((e) => e.type === 'text' && e.text);
+  const headlineEl = (design.elements || []).find(
+    (e) => e.id.endsWith('-hl') || e.id.endsWith('-headline') || (e.type === 'text' && (e.fontSize || 0) >= 20)
+  ) || textElements[0];
+
+  const messageEl = (design.elements || []).find(
+    (e) => (e.id.endsWith('-msg') || e.id.endsWith('-message')) && e.id !== headlineEl?.id
+  ) || textElements.find((e) => e.id !== headlineEl?.id) || textElements[1];
+
+  const customHeadline = headlineEl?.text;
+  const customMessage = messageEl?.text;
+  const customImage = (design.elements || []).find((e) => e.type === 'image')?.src || design.backgroundImage;
+  const isModular = isModularLayoutVariant(design.layoutVariant);
+
   const [isOpen, setIsOpen] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [volume, setVolume] = useState<number>(0.5);
@@ -830,13 +846,27 @@ export default function CardOpeningSimulation({
                 {design.backgroundPattern === 'stripes-white' && <div className="pointer-events-none absolute inset-0 pattern-stripes-white opacity-40" />}
 
                 {/* Structural Interior Layout Decoration (5 distinct variants + 12 modular layouts) */}
-                <CardLayoutDecoration 
-                  layoutVariant={design.layoutVariant} 
-                  tone={design.tone}
-                />
+                {isModular ? (
+                  <div className={`absolute inset-0 overflow-hidden transition-opacity duration-300 ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+                    <ModularCardInterior
+                      templateId={(design as any).templateId || (design as any).id}
+                      layoutVariant={design.layoutVariant}
+                      headline={customHeadline}
+                      message={customMessage}
+                      image={customImage}
+                      backgroundColor={design.backgroundColor}
+                      className="w-full h-full"
+                    />
+                  </div>
+                ) : (
+                  <>
+                    <CardLayoutDecoration 
+                      layoutVariant={design.layoutVariant} 
+                      tone={design.tone}
+                    />
 
-                {/* Render Canvas element nodes */}
-                <div className={`absolute inset-0 p-3 overflow-hidden transition-opacity duration-300 ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+                    {/* Render Canvas element nodes */}
+                    <div className={`absolute inset-0 p-3 overflow-hidden transition-opacity duration-300 ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
                   {design.elements.map((el) => {
                     const fontClass = el.type === 'text' ? getFontFamilyClass(el.fontFamily || 'font-sans') : '';
                     const widthStyles = getTextElementWidths(el, currentRatio as any, true);
@@ -902,6 +932,8 @@ export default function CardOpeningSimulation({
                       );
                     })}
                   </div>
+                  </>
+                )}
 
                 {/* Soft spine shade fold on right */}
                 <div className="absolute top-0 left-0 w-4 h-full bg-gradient-to-r from-stone-900/10 to-transparent pointer-events-none" />
@@ -1755,13 +1787,27 @@ export default function CardOpeningSimulation({
             {design.backgroundPattern === 'mesh' && <div className="pointer-events-none absolute inset-0 pattern-mesh opacity-70" />}
 
             {/* Structural Interior Layout Decoration (5 distinct variants + 12 modular layouts) */}
-            <CardLayoutDecoration 
-              layoutVariant={design.layoutVariant} 
-              tone={design.tone}
-            />
+            {isModular ? (
+              <div className="absolute inset-0 overflow-hidden">
+                <ModularCardInterior
+                  templateId={(design as any).templateId || (design as any).id}
+                  layoutVariant={design.layoutVariant}
+                  headline={customHeadline}
+                  message={customMessage}
+                  image={customImage}
+                  backgroundColor={design.backgroundColor}
+                  className="w-full h-full"
+                />
+              </div>
+            ) : (
+              <>
+                <CardLayoutDecoration 
+                  layoutVariant={design.layoutVariant} 
+                  tone={design.tone}
+                />
 
-            {/* Render Canvas element nodes flatly */}
-            <div className="absolute inset-0 p-4 overflow-hidden">
+                {/* Render Canvas element nodes flatly */}
+                <div className="absolute inset-0 p-4 overflow-hidden">
               {design.elements.map((el) => {
                 const fontClass = el.type === 'text' ? getFontFamilyClass(el.fontFamily || 'font-sans') : '';
                 const widthStyles = getTextElementWidths(el, currentRatio as any, false);
@@ -1832,6 +1878,8 @@ export default function CardOpeningSimulation({
                   );
                 })}
               </div>
+              </>
+            )}
           </div>
         </div>
       </div>

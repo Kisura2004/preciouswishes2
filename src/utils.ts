@@ -474,10 +474,9 @@ export function buildTextStyle(el: CardElement): React.CSSProperties {
   if (el.textShadowColor && (el.textShadowBlur || el.textShadowOffsetX || el.textShadowOffsetY)) {
     shadowParts.push(`${el.textShadowOffsetX ?? 2}px ${el.textShadowOffsetY ?? 2}px ${el.textShadowBlur ?? 8}px ${el.textShadowColor}`);
     shadowParts.push('0 0 ' + Math.max(12, (el.textShadowBlur || 8) * 1.5) + 'px ' + el.textShadowColor);
-  } else if (!isDarkColor) {
-    // Only apply crisp legibility shadow for light text over photographic/dark backdrops
+  } else if (!isDarkColor && (colorStr === '#ffffff' || colorStr === '#fff' || colorStr === 'white' || colorStr === '#fafafa' || colorStr === '#f8fafc')) {
+    // Only apply subtle, crisp legibility shadow for pure white text over photographic/dark backdrops
     shadowParts.push('0 1px 3px rgba(0, 0, 0, 0.6)');
-    shadowParts.push('0 2px 8px rgba(0, 0, 0, 0.4)');
   }
 
   if (el.textGlowColor && el.textGlowRadius) {
@@ -501,7 +500,6 @@ export function buildTextStyle(el: CardElement): React.CSSProperties {
     WebkitTextFillColor: isGradient ? 'transparent' : undefined,
     textShadow: textShadowCss,
     WebkitTextStroke: webkitTextStroke,
-    filter: (!isDarkColor && shadowParts.length > 0) ? 'drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3))' : undefined,
   };
 }
 

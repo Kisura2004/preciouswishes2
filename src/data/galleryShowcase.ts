@@ -279,5 +279,38 @@ export const CURATED_GALLERY_SHOWCASE: GalleryShowcaseCard[] = [
         { id: 'lf3', type: 'text', x: 50, y: 74, rotation: 0, zIndex: 4, text: 'Just a reminder that you are doing great. Take a deep breath today, go slow, and know you are deeply appreciated.', fontFamily: 'font-sans', fontSize: 14, color: '#3b0764', align: 'center' }
       ]
     }
+  },
+  {
+    id: 'showcase_golden_horizon_congrats',
+    title: 'A Grand Triumph & Golden Horizon',
+    occasion: 'congratulations',
+    tag: 'Bold Typography • Milestone',
+    cozyNote: 'Deep twilight mountain peak with champagne gold type',
+    description: 'Breathtaking sunrise ridge celebrating a major milestone, graduation, or personal triumph with bold celebratory typography.',
+    layoutVariant: 'magazine-cover',
+    tone: 'formal',
+    particleEffect: 'sparks',
+    design: {
+      occasion: 'congratulations',
+      layoutVariant: 'magazine-cover',
+      tone: 'formal',
+      particleEffect: 'sparks',
+      backgroundColor: '#0f172a',
+      backgroundImage: '/templates/batch-1/congrats-new-horizon.webp',
+      backgroundImageOpacity: 95,
+      aspectRatio: 'portrait',
+      musicTrack: 'congratulations',
+      coverColor: '#0f172a',
+      coverGradient: 'linear-gradient(135deg, #0f172a, #1e293b, #d97706)',
+      coverTitle: 'A GRAND TRIUMPH',
+      coverSubtitle: 'Celebrating your achievement',
+      coverEmoji: 'none',
+      coverStampImage: BESPOKE_ASSETS_MAP.laurel_crest,
+      elements: [
+        { id: 'gc1', type: 'text', x: 50, y: 28, rotation: 0, zIndex: 2, text: 'A GRAND TRIUMPH', fontFamily: 'font-serif', fontSize: 32, color: '#fef3c7', align: 'center', bold: true },
+        { id: 'gc2', type: 'text', x: 50, y: 52, rotation: 0, zIndex: 3, text: 'You set the standard.', fontFamily: 'font-sans', fontSize: 22, color: '#fde68a', align: 'center' },
+        { id: 'gc3', type: 'text', x: 50, y: 74, rotation: 0, zIndex: 4, text: 'Here is to the grit, vision, and heart that carried you to this moment. Could not be prouder of everything you have accomplished.', fontFamily: 'font-sans', fontSize: 13.5, color: '#ffffff', align: 'center' }
+      ]
+    }
   }
 ];

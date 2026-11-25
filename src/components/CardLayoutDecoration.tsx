@@ -41,12 +41,6 @@ export const CardLayoutDecoration: React.FC<CardLayoutDecorationProps> = ({
           {/* Inset Double Hairline Border */}
           <div className="absolute inset-2 sm:inset-3 border border-stone-300/80 rounded-sm" />
           <div className="absolute inset-2.5 sm:inset-4 border border-stone-200/50 rounded-xs" />
-
-          {/* Minimalist corner crop marks */}
-          <div className="absolute top-1 left-1 w-2.5 h-2.5 border-t border-l border-stone-400/50" />
-          <div className="absolute top-1 right-1 w-2.5 h-2.5 border-t border-r border-stone-400/50" />
-          <div className="absolute bottom-1 left-1 w-2.5 h-2.5 border-b border-l border-stone-400/50" />
-          <div className="absolute bottom-1 right-1 w-2.5 h-2.5 border-b border-r border-stone-400/50" />
         </div>
       );
 
@@ -58,12 +52,6 @@ export const CardLayoutDecoration: React.FC<CardLayoutDecorationProps> = ({
         <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
           {/* Geometric Grid Border */}
           <div className="absolute inset-2 sm:inset-3 border-2 border-amber-200/30 rounded-xs" />
-          
-          {/* Horizontal Grid Divider Rules */}
-          <div className="absolute top-[16%] left-3 right-3 h-[1px] bg-amber-200/20" />
-          <div className="absolute top-[28%] left-3 right-3 h-[1px] bg-amber-200/20" />
-          <div className="absolute top-[70%] left-3 right-3 h-[1px] bg-amber-200/20" />
-          <div className="absolute top-[84%] left-3 right-3 h-[1px] bg-amber-200/20" />
 
           {/* Accent Corner Blocks */}
           <div className="absolute top-2 left-2 w-2 h-2 bg-amber-300/40" />
@@ -89,9 +77,6 @@ export const CardLayoutDecoration: React.FC<CardLayoutDecorationProps> = ({
               <span className="text-[6px] font-mono text-amber-900/40">★ 2026 ★</span>
             </div>
           </div>
-
-          {/* Subtle Center Divider Line */}
-          <div className="absolute top-[58%] bottom-10 left-1/2 -translate-x-1/2 w-[1px] bg-stone-300/40 border-r border-dashed border-stone-300/60 hidden sm:block" />
         </div>
       );
 
@@ -113,10 +98,6 @@ export const CardLayoutDecoration: React.FC<CardLayoutDecorationProps> = ({
           <div className={`absolute top-2 right-2 ${isMini ? 'w-3 h-3' : 'w-5 h-5'} border-t-2 border-r-2 border-amber-400/60`} />
           <div className={`absolute bottom-2 left-2 ${isMini ? 'w-3 h-3' : 'w-5 h-5'} border-b-2 border-l-2 border-amber-400/60`} />
           <div className={`absolute bottom-2 right-2 ${isMini ? 'w-3 h-3' : 'w-5 h-5'} border-b-2 border-r-2 border-amber-400/60`} />
-
-          {/* Subtle Center Foil Crest Divider */}
-          <div className="absolute top-[20%] left-1/2 -translate-x-1/2 w-16 h-[1px] bg-gradient-to-r from-transparent via-amber-400/40 to-transparent" />
-          <div className="absolute bottom-[16%] left-1/2 -translate-x-1/2 w-20 h-[1px] bg-gradient-to-r from-transparent via-amber-400/40 to-transparent" />
         </div>
       );
 
@@ -128,9 +109,6 @@ export const CardLayoutDecoration: React.FC<CardLayoutDecorationProps> = ({
         <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
           {/* Inset Botanical Framing Border */}
           <div className="absolute inset-2.5 sm:inset-3.5 border border-amber-700/20 rounded-2xl" />
-
-          {/* Subtle Arched Guideline for center photo */}
-          <div className="absolute top-[16%] left-1/2 -translate-x-1/2 w-[62%] h-[42%] border border-amber-800/15 rounded-t-full pointer-events-none" />
 
           {/* Soft Floral Leaf Corner Accents (SVGs) */}
           <svg className="absolute top-2.5 left-2.5 w-6 h-6 text-amber-800/30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25">
@@ -152,9 +130,6 @@ export const CardLayoutDecoration: React.FC<CardLayoutDecorationProps> = ({
         <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
           {/* Ticket Border Frame */}
           <div className="absolute inset-2 sm:inset-3 border-2 border-amber-800/30 rounded-lg" />
-
-          {/* Perforated Dashed Coupon Divider Line */}
-          <div className="absolute top-[68%] left-2 right-2 border-b-2 border-dashed border-amber-800/30" />
 
           {/* Ticket Edge Semicircle Cutout Notches */}
           <div className="absolute top-[68%] -left-3 -translate-y-1/2 w-6 h-6 rounded-full bg-stone-100 border border-amber-800/30" />
@@ -194,7 +169,7 @@ export const CardLayoutDecoration: React.FC<CardLayoutDecorationProps> = ({
       return (
         <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
           {/* Left Tinted Background Panel (46% width) */}
-          <div className="absolute top-0 bottom-0 left-0 w-[46%] bg-stone-200/40 border-r border-stone-300/60" />
+          <div className="absolute top-0 bottom-0 left-0 w-[46%] bg-stone-200/40" />
 
           {/* Fine Outer Inset Rule */}
           <div className="absolute inset-2 sm:inset-3 border border-stone-300/40 rounded-sm" />
@@ -217,9 +192,6 @@ export const CardLayoutDecoration: React.FC<CardLayoutDecorationProps> = ({
           <div className="absolute top-2 right-2 w-3 h-3 bg-emerald-400/40" />
           <div className="absolute bottom-2 left-2 w-3 h-3 bg-emerald-400/40" />
           <div className="absolute bottom-2 right-2 w-3 h-3 bg-emerald-400/40" />
-
-          {/* Horizontal Accent Ticks */}
-          <div className="absolute top-[52%] left-3 right-3 h-[1px] bg-emerald-400/20" />
         </div>
       );
 
@@ -234,10 +206,6 @@ export const CardLayoutDecoration: React.FC<CardLayoutDecorationProps> = ({
 
           {/* Concentric Medallion Guideline Circles around center photo */}
           <div className="absolute top-[34%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 rounded-full border border-amber-300/20 pointer-events-none" />
-          <div className="absolute top-[34%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 rounded-full border border-dashed border-amber-300/15 pointer-events-none" />
-
-          {/* Starburst Accent Points */}
-          <div className="absolute top-[34%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-[1px] bg-gradient-to-r from-transparent via-amber-300/15 to-transparent pointer-events-none" />
         </div>
       );
 
@@ -247,18 +215,8 @@ export const CardLayoutDecoration: React.FC<CardLayoutDecorationProps> = ({
     case 'magazine-cover':
       return (
         <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
-          {/* Editorial Masthead Top Rule */}
-          <div className="absolute top-[14%] left-3 right-3 h-[1px] bg-stone-700/60" />
-          
           {/* Outer Thin Border */}
           <div className="absolute inset-2 sm:inset-3 border border-stone-800 rounded-sm" />
-
-          {/* Story Divider Rule */}
-          <div className="absolute top-[75%] left-4 right-4 h-[1px] bg-stone-700/40" />
-
-          {/* Minimal Corner Crosshairs */}
-          <div className="absolute top-2 left-2 w-2 h-2 border-t border-l border-amber-500/40" />
-          <div className="absolute top-2 right-2 w-2 h-2 border-t border-r border-amber-500/40" />
         </div>
       );
 
@@ -272,15 +230,292 @@ export const CardLayoutDecoration: React.FC<CardLayoutDecorationProps> = ({
           <div className="absolute inset-2 sm:inset-3 border border-stone-300 rounded-sm shadow-[inset_0_1px_4px_rgba(0,0,0,0.03)]" />
           <div className="absolute inset-3 sm:inset-4 border border-stone-200/80 rounded-xs" />
 
-          {/* Laurel Branch Crest SVG Motif in Top Center */}
-          <svg className="absolute top-4 left-1/2 -translate-x-1/2 w-14 h-14 text-amber-800/20 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2">
+          {/* Laurel Branch Crest SVG Motif in Top Center with clean spacing */}
+          <svg className="absolute top-6 left-1/2 -translate-x-1/2 w-12 h-12 text-amber-800/25 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2">
             <path d="M12 2C8 6 6 12 7 18C10 18 12 16 12 12C12 16 14 18 17 18C18 12 16 6 12 2Z" />
             <path d="M5 8C3 12 4 16 7 19" />
             <path d="M19 8C21 12 20 16 17 19" />
           </svg>
+        </div>
+      );
 
-          {/* Subtle Bottom Seal Ring */}
-          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full border border-amber-800/15 pointer-events-none" />
+    // =========================================================================
+    // BATCH 3 NEW LAYOUTS (12 Unique Variants - Redesigned by Graphic Designer)
+    // =========================================================================
+
+    // -------------------------------------------------------------------------
+    // 13. apothecary-label (getwell-tea-apothecary)
+    // -------------------------------------------------------------------------
+    case 'apothecary-label':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          {/* Subtle warm herbal parchment grain & vignette */}
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(254,243,199,0.15)_0%,rgba(180,83,9,0.06)_100%)]" />
+
+          {/* Double thin hairline outer frame with rounded inner corners */}
+          <div className="absolute inset-2 sm:inset-3 border-2 border-amber-900/40 rounded-lg shadow-[inset_0_0_12px_rgba(120,53,15,0.04)]" />
+          <div className="absolute inset-3 sm:inset-4.5 border border-dashed border-amber-900/30 rounded-md" />
+
+          {/* Intricate Victorian Filigree Corner Rosettes */}
+          <svg className="absolute top-2 left-2 w-7 h-7 text-amber-900/50" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="1.2">
+            <path d="M4 18C4 10 10 4 18 4M4 4h14v14" />
+            <circle cx="9" cy="9" r="2" fill="currentColor" opacity="0.3" />
+          </svg>
+          <svg className="absolute top-2 right-2 w-7 h-7 text-amber-900/50 -scale-x-100" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="1.2">
+            <path d="M4 18C4 10 10 4 18 4M4 4h14v14" />
+            <circle cx="9" cy="9" r="2" fill="currentColor" opacity="0.3" />
+          </svg>
+          <svg className="absolute bottom-2 left-2 w-7 h-7 text-amber-900/50 -scale-y-100" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="1.2">
+            <path d="M4 18C4 10 10 4 18 4M4 4h14v14" />
+            <circle cx="9" cy="9" r="2" fill="currentColor" opacity="0.3" />
+          </svg>
+          <svg className="absolute bottom-2 right-2 w-7 h-7 text-amber-900/50 -scale-100" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="1.2">
+            <path d="M4 18C4 10 10 4 18 4M4 4h14v14" />
+            <circle cx="9" cy="9" r="2" fill="currentColor" opacity="0.3" />
+          </svg>
+        </div>
+      );
+
+    // =========================================================================
+    // BATCH 3 LAYOUTS: REDESIGNED ASYMMETRIC BOUTIQUE PRINT (Zero random lines!)
+    // =========================================================================
+
+    // 13. tea-asymmetric-strip (getwell-steeping-tea)
+    case 'tea-asymmetric-strip':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          {/* Warm Honeyed Cotton Paper Grain */}
+          <div className="absolute inset-0 bg-stone-900/[0.02] mix-blend-multiply" />
+          {/* Subtle Warm Amber Glow in Right Half */}
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_50%,rgba(217,119,6,0.06)_0%,transparent_60%)]" />
+        </div>
+      );
+
+    // 14. fern-architectural-inset (getwell-sunlit-fern)
+    case 'fern-architectural-inset':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          {/* Pale Eucalyptus Sage Paper Grain */}
+          <div className="absolute inset-0 bg-stone-900/[0.025] mix-blend-multiply" />
+        </div>
+      );
+
+    // 15. chamomile-botanical-scan (getwell-pressed-chamomile)
+    case 'chamomile-botanical-scan':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          {/* Pristine Textured Ivory Watercolor Rag Grain */}
+          <div className="absolute inset-0 bg-stone-900/[0.015] mix-blend-multiply" />
+        </div>
+      );
+
+    // 16. healing-corner-letterpress (getwell-quiet-letterpress)
+    case 'healing-corner-letterpress':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          {/* Warm Dove-Taupe Letterpress Stock Grain */}
+          <div className="absolute inset-0 bg-stone-900/[0.025] mix-blend-multiply" />
+        </div>
+      );
+
+    // 17. olive-botanical-scan (sympathy-pressed-olive)
+    case 'olive-botanical-scan':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          {/* Soft Warm Off-White Museum Rag Grain */}
+          <div className="absolute inset-0 bg-stone-900/[0.015] mix-blend-multiply" />
+        </div>
+      );
+
+    // 18. horizon-mono-editorial (sympathy-quiet-horizon)
+    case 'horizon-mono-editorial':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          {/* Speckled Recycled Oat Cardstock Fiber Grain */}
+          <div className="absolute inset-0 bg-stone-900/[0.03] mix-blend-multiply" />
+          <div className="absolute top-4 right-6 w-1 h-1 rounded-full bg-stone-500/20" />
+          <div className="absolute bottom-8 left-8 w-1 h-1 rounded-full bg-stone-500/20" />
+        </div>
+      );
+
+    // 19. candle-asymmetric-strip (sympathy-taper-candle)
+    case 'candle-asymmetric-strip':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          {/* Deep Slate Charcoal Paper Grain */}
+          <div className="absolute inset-0 bg-stone-950/[0.04] mix-blend-multiply" />
+          {/* Warm Candlelight Atmospheric Aura */}
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_50%,rgba(245,158,11,0.08)_0%,transparent_60%)]" />
+        </div>
+      );
+
+    // 20. solace-negative-letterpress (sympathy-stone-letterpress)
+    case 'solace-negative-letterpress':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          {/* Mineral Stone-Grey Letterpress Stock Grain */}
+          <div className="absolute inset-0 bg-stone-900/[0.025] mix-blend-multiply" />
+        </div>
+      );
+
+    // 21. sunbeam-quadrant-editorial (goodluck-golden-sunbeam)
+    case 'sunbeam-quadrant-editorial':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          {/* Warm Ochre-Sand Paper Grain */}
+          <div className="absolute inset-0 bg-stone-900/[0.03] mix-blend-multiply" />
+          {/* Sunlight Glow in Top Right */}
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,rgba(254,240,138,0.12)_0%,transparent_50%)]" />
+        </div>
+      );
+
+    // 22. road-asymmetric-editorial (goodluck-open-road)
+    case 'road-asymmetric-editorial':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          {/* Soft Sage-Grey Linen Paper Grain */}
+          <div className="absolute inset-0 bg-stone-900/[0.025] mix-blend-multiply" />
+        </div>
+      );
+
+    // 23. clover-botanical-scan (goodluck-clover-scan)
+    case 'clover-botanical-scan':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          {/* Warm Textured Ivory Rag Paper Grain */}
+          <div className="absolute inset-0 bg-stone-900/[0.015] mix-blend-multiply" />
+        </div>
+      );
+
+    // 24. vermillion-edge-band (goodluck-bold-vermillion)
+    case 'vermillion-edge-band':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          {/* Architectural Deep Forest-Olive Left Band (12% width) */}
+          <div className="absolute top-0 bottom-0 left-0 w-[12%] bg-[#2B3E2F]" />
+          {/* Oat-Linen Paper Texture for remaining body */}
+          <div className="absolute inset-0 bg-stone-900/[0.02] mix-blend-multiply" />
+        </div>
+      );
+
+    // =========================================================================
+    // BATCH 4 LAYOUTS: ASYMMETRIC BOUTIQUE PRINT (Zero random lines!)
+    // =========================================================================
+
+    // 25. asymmetric-right-strip (xmas-pine-candlelight)
+    case 'asymmetric-right-strip':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          {/* Deep Forest Pine Paper Grain */}
+          <div className="absolute inset-0 bg-stone-950/[0.04] mix-blend-multiply" />
+          {/* Subtle Warm Amber Vignette from Candlelight */}
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_50%,rgba(245,158,11,0.08)_0%,transparent_60%)]" />
+        </div>
+      );
+
+    // 26. numeral-header-photo (newyear-2027-coupe)
+    case 'numeral-header-photo':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          {/* Warm Ivory Cotton Stationery Grain */}
+          <div className="absolute inset-0 bg-stone-900/[0.02] mix-blend-multiply" />
+        </div>
+      );
+
+    // 27. negative-space-letterpress (xmas-burgundy-letterpress)
+    case 'negative-space-letterpress':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          {/* Deep Burgundy Cotton Paper Grain & Ambient Center Warmth */}
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_50%,rgba(245,215,160,0.06)_0%,transparent_70%)]" />
+        </div>
+      );
+
+    // 28. corner-inset-editorial (newyear-winter-corner)
+    case 'corner-inset-editorial':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          {/* Pale Stone-Linen Grain Texture */}
+          <div className="absolute inset-0 bg-stone-900/[0.025] mix-blend-multiply" />
+        </div>
+      );
+
+    // 29. top-right-quadrant-photo (diwali-marigold-terracotta)
+    case 'top-right-quadrant-photo':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          {/* Matte Terracotta Sand Grain */}
+          <div className="absolute inset-0 bg-stone-900/[0.03] mix-blend-multiply" />
+          {/* Subtle Warm Golden Glow in Top Right */}
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,rgba(254,240,138,0.1)_0%,transparent_50%)]" />
+        </div>
+      );
+
+    // 30. architectural-inset (eid-arch-shadow)
+    case 'architectural-inset':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          {/* Soft Muted Sage-Linen Paper Grain */}
+          <div className="absolute inset-0 bg-stone-900/[0.02] mix-blend-multiply" />
+        </div>
+      );
+
+    // 31. edge-bleed-left-strip (avurudu-sunlit-marigolds)
+    case 'edge-bleed-left-strip':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          {/* Warm Off-White Cotton Rag Grain */}
+          <div className="absolute inset-0 bg-amber-950/[0.015] mix-blend-multiply" />
+        </div>
+      );
+
+    // 32. swiss-editorial-type (diwali-saffron-type)
+    case 'swiss-editorial-type':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          {/* Rich Saffron-Ochre Subtle Texture */}
+          <div className="absolute inset-0 bg-amber-950/[0.04] mix-blend-multiply" />
+        </div>
+      );
+
+    // 33. botanical-scan-asymmetric (mothers-pressed-rose)
+    case 'botanical-scan-asymmetric':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          {/* Pristine Textured Ivory Watercolor Rag Grain */}
+          <div className="absolute inset-0 bg-stone-900/[0.015] mix-blend-multiply" />
+        </div>
+      );
+
+    // 34. quiet-corner-letterpress (mothers-poem-letterpress)
+    case 'quiet-corner-letterpress':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          {/* Pale Stone-Grey Letterpress Stock Grain */}
+          <div className="absolute inset-0 bg-stone-900/[0.025] mix-blend-multiply" />
+        </div>
+      );
+
+    // 35. top-left-mono-photo (fathers-coastal-monochrome)
+    case 'top-left-mono-photo':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          {/* Speckled Recycled Oat Cardstock Fiber Grain */}
+          <div className="absolute inset-0 bg-stone-900/[0.03] mix-blend-multiply" />
+          {/* Natural fiber speckles */}
+          <div className="absolute top-4 right-6 w-1 h-1 rounded-full bg-stone-500/20" />
+          <div className="absolute bottom-8 left-8 w-1 h-1 rounded-full bg-stone-500/20" />
+        </div>
+      );
+
+    // 36. architectural-edge-band (fathers-navy-architect)
+    case 'architectural-edge-band':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          {/* Architectural Slate-Blue Vertical Band on Left Edge (12% width) */}
+          <div className="absolute top-0 bottom-0 left-0 w-[12%] bg-[#3A4D5E]" />
+          {/* Oat-Linen Paper Texture for the remaining body */}
+          <div className="absolute inset-0 bg-stone-900/[0.02] mix-blend-multiply" />
         </div>
       );
 

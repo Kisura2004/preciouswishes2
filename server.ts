@@ -30,7 +30,8 @@ app.use((req, res, next) => {
 });
 
 // Serve static assets directly from public directory (images, graphics, icons, robots, sitemap)
-app.use(express.static(path.join(process.cwd(), "public")));
+// redirect: false prevents directory redirect loops (e.g. /templates -> /templates/) conflicting with client-side SPA routes
+app.use(express.static(path.join(process.cwd(), "public"), { redirect: false }));
 
 // Primary Domain & Protocol Redirect Middleware
 app.use((req, res, next) => {
@@ -1252,8 +1253,9 @@ async function run() {
     }
 
     // 2. Serve dist root static files (favicon.ico, preview-banner.png, ads.txt, etc.)
+    // redirect: false prevents directory redirect loops (e.g. /templates -> /templates/) conflicting with client-side SPA routes
     if (fs.existsSync(distPath)) {
-      app.use(express.static(distPath, { index: false }));
+      app.use(express.static(distPath, { index: false, redirect: false }));
     }
 
     // 3. Catch-all route for SPA navigation

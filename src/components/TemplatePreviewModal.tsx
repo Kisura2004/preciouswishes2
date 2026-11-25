@@ -117,6 +117,10 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
           <div className="w-full max-w-[275px] xs:max-w-[315px] sm:max-w-[370px] max-h-[440px] flex items-center justify-center">
             <CardTemplatePreview
               title={template.title}
+              templateId={template.id}
+              headline={template.headline}
+              message={template.defaultMessage}
+              image={template.image}
               design={template.design}
               fullPreview={true}
               showHoverOverlay={false}

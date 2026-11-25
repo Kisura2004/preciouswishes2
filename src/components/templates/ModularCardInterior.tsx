@@ -1,6 +1,10 @@
 import React from 'react';
 import { CardLayoutVariant } from '../../types';
-import { BATCH_1_TEMPLATES, Batch1Template } from '../../data/batch1Templates';
+import { BATCH_1_TEMPLATES } from '../../data/batch1Templates';
+import { BATCH_2_TEMPLATES } from '../../data/batch2Templates';
+import { BATCH_3_TEMPLATES } from '../../data/batch3Templates';
+import { BATCH_4_TEMPLATES } from '../../data/batch4Templates';
+const ALL_TEMPLATES = [...BATCH_1_TEMPLATES, ...BATCH_2_TEMPLATES, ...BATCH_3_TEMPLATES, ...BATCH_4_TEMPLATES];
 import { BlurUpImage } from '../BlurUpImage';
 
 export const MODULAR_LAYOUT_VARIANTS = new Set<string>([
@@ -15,7 +19,33 @@ export const MODULAR_LAYOUT_VARIANTS = new Set<string>([
   'bold-type-block',
   'circular-medallion',
   'magazine-cover',
-  'letterpress-crest'
+  'letterpress-crest',
+  // Batch 3 Layouts (Redesigned Asymmetric Boutique Print)
+  'tea-asymmetric-strip',
+  'fern-architectural-inset',
+  'chamomile-botanical-scan',
+  'healing-corner-letterpress',
+  'olive-botanical-scan',
+  'horizon-mono-editorial',
+  'candle-asymmetric-strip',
+  'solace-negative-letterpress',
+  'sunbeam-quadrant-editorial',
+  'road-asymmetric-editorial',
+  'clover-botanical-scan',
+  'vermillion-edge-band',
+  // Batch 4 Layouts (Asymmetric Boutique Print)
+  'asymmetric-right-strip',
+  'numeral-header-photo',
+  'negative-space-letterpress',
+  'corner-inset-editorial',
+  'top-right-quadrant-photo',
+  'architectural-inset',
+  'edge-bleed-left-strip',
+  'swiss-editorial-type',
+  'botanical-scan-asymmetric',
+  'quiet-corner-letterpress',
+  'top-left-mono-photo',
+  'architectural-edge-band'
 ]);
 
 export function isModularLayoutVariant(variant?: string): boolean {
@@ -30,6 +60,7 @@ export interface ModularCardInteriorProps {
   recipientName?: string;
   senderName?: string;
   image?: string;
+  backgroundColor?: string;
   isMini?: boolean;
   className?: string;
 }
@@ -42,38 +73,36 @@ export const ModularCardInterior: React.FC<ModularCardInteriorProps> = ({
   recipientName,
   senderName,
   image: propImage,
+  backgroundColor: propBg,
   isMini = false,
   className = '',
 }) => {
-  // Resolve template data if known
-  const template: Batch1Template | undefined = BATCH_1_TEMPLATES.find(
-    (t) => t.id === templateId || t.layoutVariant === layoutVariant
-  );
+  // Resolve template data if known - strictly prioritize templateId
+  const template = templateId
+    ? ALL_TEMPLATES.find((t) => t.id === templateId)
+    : ALL_TEMPLATES.find((t) => t.layoutVariant === layoutVariant);
 
   const activeLayout = layoutVariant || template?.layoutVariant || 'editorial-frame';
   const activeHeadline = propHeadline !== undefined ? propHeadline : (template?.headline || 'Warm Wishes');
   const activeMessage = propMessage !== undefined ? propMessage : (template?.defaultMessage || 'Thinking of you and wishing you all the best.');
   const activeImage = propImage || template?.image;
+  const activeBg = propBg || template?.design?.backgroundColor;
 
   // Render matching bespoke layout
   switch (activeLayout) {
     // -------------------------------------------------------------------------
+    // -------------------------------------------------------------------------
     // 1. editorial-frame (bday-candlelight)
     // -------------------------------------------------------------------------
-    case 'editorial-frame':
+    case 'editorial-frame': {
+      const bgColor = activeBg || '#FAF7F2';
       return (
-        <div className={`relative w-full h-full bg-[#FAF7F2] text-[#1C1917] flex flex-col justify-between overflow-hidden select-none ${isMini ? 'p-2.5' : 'p-5 sm:p-7'} ${className}`}>
+        <div style={{ backgroundColor: bgColor }} className={`relative w-full h-full text-[#1C1917] flex flex-col justify-between overflow-hidden select-none ${isMini ? 'p-3' : 'p-6 sm:p-7'} ${className}`}>
           {/* Subtle paper texture overlay */}
           <div className="absolute inset-0 bg-stone-900/[0.02] mix-blend-multiply pointer-events-none" />
 
-          {/* Top Folio Header */}
-          <div className="flex justify-between items-center text-[7px] sm:text-[9px] font-mono tracking-[0.2em] text-stone-500 uppercase z-10">
-            <span>ED. 2026 // CANDLELIGHT</span>
-            <span>№ 01</span>
-          </div>
-
-          {/* Centered Top Photo Box (52% height) */}
-          <div className="relative w-full my-auto z-10 flex flex-col space-y-3 sm:space-y-4">
+          {/* Centered Top Photo Box */}
+          <div className="relative w-full my-auto z-10 flex flex-col">
             <div className="w-full aspect-[4/3] rounded-sm overflow-hidden border border-stone-300/80 shadow-2xs bg-stone-200">
               {activeImage ? (
                 <BlurUpImage
@@ -87,89 +116,59 @@ export const ModularCardInterior: React.FC<ModularCardInteriorProps> = ({
               )}
             </div>
 
-            {/* Left-Aligned Charcoal Typography */}
-            <div className="text-left space-y-1 sm:space-y-1.5 px-0.5">
+            {/* Left-Aligned Crisp Typography with Ample Whitespace */}
+            <div className="text-left space-y-2 mt-4 px-1">
               <h2 className={`font-serif font-light text-stone-900 tracking-tight leading-tight ${isMini ? 'text-xs sm:text-sm' : 'text-xl sm:text-2xl md:text-3xl'}`}>
                 {activeHeadline}
               </h2>
-              <div className={`w-8 h-[1px] bg-stone-400/60 ${isMini ? 'hidden' : 'block'}`} />
-              <p className={`font-sans text-stone-700 leading-relaxed font-light ${isMini ? 'text-[8px] line-clamp-2' : 'text-xs sm:text-sm'}`}>
+              <p className={`font-sans text-stone-700 leading-relaxed font-light ${isMini ? 'text-[8px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
                 {activeMessage}
               </p>
             </div>
           </div>
-
-          {/* Bottom Folio */}
-          <div className="flex justify-between items-center text-[6px] sm:text-[8px] font-mono tracking-widest text-stone-400 uppercase z-10">
-            <span>PRECIOUS WISHES</span>
-            <span>ORIGINAL EDITION</span>
-          </div>
         </div>
       );
+    }
 
     // -------------------------------------------------------------------------
     // 2. swiss-grid-poster (bday-cake-mandatory)
     // -------------------------------------------------------------------------
-    case 'swiss-grid-poster':
+    case 'swiss-grid-poster': {
+      const isGrad = template?.id === 'grad-hats-off';
+      const bgColor = activeBg || (isGrad ? '#111827' : '#1E3A8A');
+      const textColor = isGrad ? '#F9FAFB' : '#FEF3C7';
+      const subTextColor = isGrad ? 'text-stone-300' : 'text-amber-100/90';
+      const borderColor = isGrad ? 'border-stone-700/60' : 'border-amber-100/25';
       return (
-        <div className={`relative w-full h-full bg-[#1E3A8A] text-[#FEF3C7] flex flex-col justify-between overflow-hidden select-none border border-amber-200/20 ${isMini ? 'p-2' : 'p-4 sm:p-6'} ${className}`}>
+        <div style={{ backgroundColor: bgColor }} className={`relative w-full h-full flex flex-col justify-center overflow-hidden select-none border ${borderColor} ${isMini ? 'p-3' : 'p-6 sm:p-7'} ${className}`}>
           {/* Swiss Grid Hairline Box */}
-          <div className="absolute inset-2 sm:inset-3 border border-amber-100/25 pointer-events-none" />
+          <div className={`absolute inset-2 sm:inset-3 border ${borderColor} pointer-events-none`} />
 
-          {/* Top Swiss Meta Bar */}
-          <div className="relative z-10 flex justify-between items-start border-b border-amber-100/25 pb-2">
-            <div className="flex flex-col text-left">
-              <span className={`font-mono font-bold uppercase tracking-widest text-amber-200 ${isMini ? 'text-[6px]' : 'text-[8px] sm:text-[9px]'}`}>
-                SYS.BDAY // NO. 02
-              </span>
-              <span className={`font-mono text-amber-300/70 tracking-tight ${isMini ? 'text-[5px]' : 'text-[7px]'}`}>
-                PROTOCOL: MANDATORY
-              </span>
-            </div>
-
-            {/* Line-Art Birthday Cake SVG Icon */}
-            <div className={`${isMini ? 'w-4 h-4' : 'w-7 h-7 sm:w-8 sm:h-8'} text-amber-200 shrink-0`}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" className="w-full h-full">
-                <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8" />
-                <path d="M4 16s2-1 4-1 4 1 4 1 2-1 4-1 4 1 4 1" />
-                <path d="M2 21h20" />
-                <path d="M12 7v4" />
-                <path d="M12 3a1 1 0 0 1 1 1c0 .5-.5 1-1 1s-1-.5-1-1a1 1 0 0 1 1-1z" fill="currentColor" />
-              </svg>
-            </div>
-          </div>
-
-          {/* Chunky Grotesque Asymmetric Headline */}
-          <div className="relative z-10 my-auto text-left py-2">
-            <h2 className={`font-sans font-black uppercase text-[#FEF3C7] tracking-tight leading-[0.92] ${isMini ? 'text-sm sm:text-base' : 'text-2xl sm:text-4xl md:text-5xl'}`}>
+          {/* Chunky Grotesque Left-Aligned Typography with Maximum Impact */}
+          <div className="relative z-10 text-left space-y-4 px-2">
+            <h2 style={{ color: textColor }} className={`font-sans font-black uppercase tracking-tight leading-[0.92] ${isMini ? 'text-lg sm:text-xl' : 'text-3xl sm:text-5xl md:text-6xl'}`}>
               {activeHeadline}
             </h2>
-          </div>
-
-          {/* Lower Grid Block */}
-          <div className="relative z-10 border-t border-amber-100/25 pt-2 text-left">
-            <p className={`font-sans font-medium text-amber-100/95 leading-snug ${isMini ? 'text-[8px] line-clamp-2' : 'text-xs sm:text-sm'}`}>
+            <p className={`font-sans font-medium ${subTextColor} leading-relaxed max-w-sm ${isMini ? 'text-[8px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
               {activeMessage}
             </p>
-            <div className="flex justify-between items-center mt-2 text-[6px] sm:text-[8px] font-mono text-amber-200/80">
-              <span>DESIGN: SWISS GRID</span>
-              <span>100% HEARTFELT</span>
-            </div>
           </div>
         </div>
       );
+    }
 
     // -------------------------------------------------------------------------
     // 3. polaroid-postcard (bday-golden-trip)
     // -------------------------------------------------------------------------
-    case 'polaroid-postcard':
+    case 'polaroid-postcard': {
+      const bgColor = activeBg || '#F5EFE6';
       return (
-        <div className={`relative w-full h-full bg-[#F3ECE1] text-[#292524] flex flex-col justify-between overflow-hidden select-none ${isMini ? 'p-2' : 'p-3.5 sm:p-5'} ${className}`}>
+        <div style={{ backgroundColor: bgColor }} className={`relative w-full h-full text-[#292524] flex flex-col justify-between overflow-hidden select-none ${isMini ? 'p-2.5' : 'p-5 sm:p-7'} ${className}`}>
           {/* Subtle Postcard Vignette */}
           <div className="absolute inset-0 bg-stone-950/[0.02] shadow-[inset_0_0_20px_rgba(120,53,15,0.05)] pointer-events-none" />
 
-          {/* Top Polaroid Container (Tilted -2deg) */}
-          <div className="relative z-10 w-[88%] mx-auto bg-white p-2 pb-3 sm:pb-4 rounded-xs shadow-md -rotate-2 transform border border-stone-200/80">
+          {/* Polaroid Container */}
+          <div className="relative z-10 w-[88%] mx-auto bg-white p-2 pb-3 sm:pb-4 rounded-xs shadow-md -rotate-2 transform border border-stone-200/80 my-auto">
             <div className="w-full aspect-[4/3] rounded-2xs overflow-hidden bg-stone-200">
               {activeImage ? (
                 <BlurUpImage
@@ -182,99 +181,59 @@ export const ModularCardInterior: React.FC<ModularCardInteriorProps> = ({
                 <div className="w-full h-full bg-stone-300" />
               )}
             </div>
-            <p className={`font-caveat font-bold text-stone-800 text-center mt-1 truncate ${isMini ? 'text-[8px]' : 'text-xs sm:text-sm'}`}>
+            <p className={`font-caveat font-bold text-stone-800 text-center mt-1.5 truncate ${isMini ? 'text-[8px]' : 'text-xs sm:text-sm'}`}>
               {activeHeadline}
             </p>
           </div>
 
-          {/* Dashed Horizontal Divider */}
-          <div className="relative z-10 w-full border-b border-dashed border-stone-400/60 my-1" />
-
-          {/* Bottom 2-Column Postcard Split */}
-          <div className="relative z-10 grid grid-cols-12 gap-2 text-left items-start">
-            {/* Left 60%: Handwritten Note */}
-            <div className="col-span-7 flex flex-col justify-start">
-              <p className={`font-caveat font-semibold text-stone-900 leading-tight ${isMini ? 'text-[8px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
-                {activeMessage}
-              </p>
-            </div>
-
-            {/* Right 40%: Stamp & Address Lines */}
-            <div className="col-span-5 flex flex-col space-y-1 border-l border-stone-300/60 pl-2">
-              <div className="flex justify-end">
-                <div className={`${isMini ? 'w-5 h-6 text-[4px]' : 'w-7 h-8 sm:w-8 sm:h-9 text-[6px]'} border border-dashed border-amber-900/40 bg-amber-50 p-0.5 flex flex-col items-center justify-center font-mono font-bold text-amber-950`}>
-                  <span>25¢</span>
-                  <span className="text-[4px]">POST</span>
-                </div>
-              </div>
-              <div className="border-b border-stone-400/50 pb-0.5 text-[6px] sm:text-[7px] font-mono text-stone-500">
-                TO: {recipientName || 'A Cherished Friend'}
-              </div>
-              <div className="border-b border-stone-400/50 pb-0.5 text-[6px] sm:text-[7px] font-mono text-stone-500">
-                FROM: {senderName || 'With Affection'}
-              </div>
-            </div>
+          {/* Note Area */}
+          <div className="relative z-10 text-left px-2 pb-1">
+            <p className={`font-caveat font-semibold text-stone-900 leading-snug ${isMini ? 'text-[8px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
+              {activeMessage}
+            </p>
           </div>
         </div>
       );
+    }
 
     // -------------------------------------------------------------------------
     // 4. monogram-foil (bday-milestone-foil)
     // -------------------------------------------------------------------------
-    case 'monogram-foil':
+    case 'monogram-foil': {
+      const isWedding = template?.id === 'wedding-emerald-vows';
+      const bgColor = activeBg || (isWedding ? '#0B1F1A' : '#18181B');
+      const foilBorder = isWedding ? 'border-[#E2C974]/80' : 'border-[#D4AF37]/80';
+      const foilGlow = isWedding ? 'shadow-[0_0_8px_rgba(226,201,116,0.2)]' : 'shadow-[0_0_8px_rgba(212,175,55,0.2)]';
       return (
-        <div className={`relative w-full h-full bg-[#0D1321] text-[#FDFCF7] flex flex-col justify-between overflow-hidden select-none ${isMini ? 'p-2.5' : 'p-5 sm:p-7'} ${className}`}>
+        <div style={{ backgroundColor: bgColor }} className={`relative w-full h-full text-[#FDFCF7] flex flex-col justify-center overflow-hidden select-none ${isMini ? 'p-3' : 'p-6 sm:p-7'} ${className}`}>
           {/* Double Gold Hairline Border Frame */}
-          <div className="absolute inset-2 sm:inset-3 border border-[#D4AF37]/80 rounded-md pointer-events-none shadow-[0_0_8px_rgba(212,175,55,0.2)]" />
-          <div className="absolute inset-3 sm:inset-4.5 border border-[#D4AF37]/40 rounded-xs pointer-events-none" />
+          <div className={`absolute inset-2 sm:inset-3 border ${foilBorder} rounded-md pointer-events-none ${foilGlow}`} />
+          <div className={`absolute inset-3 sm:inset-4.5 border ${foilBorder} opacity-40 rounded-xs pointer-events-none`} />
 
-          {/* Centered Top 8-Point Starburst SVG Crest */}
-          <div className="relative z-10 flex flex-col items-center text-center mt-2">
-            <div className={`${isMini ? 'w-5 h-5' : 'w-8 h-8 sm:w-10 sm:h-10'} text-[#D4AF37] mb-1`}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" className="w-full h-full">
-                <polygon points="12 2 14.5 9.5 22 12 14.5 14.5 12 22 9.5 14.5 2 12 9.5 9.5 12 2" />
-                <polygon points="12 5 13.8 10.2 19 12 13.8 13.8 12 19 10.2 13.8 5 12 10.2 10.2 12 5" fill="currentColor" fillOpacity="0.25" />
-              </svg>
-            </div>
-            <span className={`font-mono text-[#D4AF37] uppercase tracking-[0.25em] ${isMini ? 'text-[5px]' : 'text-[7px] sm:text-[8px]'}`}>
-              MILESTONE EDITION
-            </span>
-          </div>
-
-          {/* Centered Roman Serif Typography */}
-          <div className="relative z-10 my-auto text-center space-y-2 px-2 sm:px-4">
-            <h2 className={`font-cinzel tracking-[0.18em] uppercase text-[#FDFCF7] font-bold ${isMini ? 'text-xs sm:text-sm' : 'text-lg sm:text-2xl'}`}>
+          {/* Centered Roman Serif Typography with Generous Whitespace */}
+          <div className="relative z-10 text-center space-y-3 px-4">
+            <h2 className={`font-cinzel tracking-[0.16em] uppercase text-[#FDFCF7] font-bold ${isMini ? 'text-xs sm:text-sm' : 'text-lg sm:text-2xl md:text-3xl'}`}>
               {activeHeadline}
             </h2>
-            <div className="flex items-center justify-center gap-1.5 text-[#D4AF37]/70 text-xs">
-              <span className="w-4 h-[0.75px] bg-[#D4AF37]/60" />
-              <span>❖</span>
-              <span className="w-4 h-[0.75px] bg-[#D4AF37]/60" />
-            </div>
-            <p className={`font-serif italic text-[#F3E8D0] leading-relaxed font-light ${isMini ? 'text-[8px] line-clamp-2' : 'text-xs sm:text-sm'}`}>
+            <p className={`font-serif italic text-[#F3E8D0] leading-relaxed font-light max-w-xs mx-auto ${isMini ? 'text-[8px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
               {activeMessage}
             </p>
           </div>
-
-          {/* Bottom Foil Seal */}
-          <div className="relative z-10 flex justify-center items-center text-[6px] sm:text-[7px] font-mono tracking-[0.2em] text-[#D4AF37]/80 uppercase">
-            <span>✦ MMXIV • CELEBRATION ✦</span>
-          </div>
         </div>
       );
+    }
 
     // -------------------------------------------------------------------------
     // 5. arch-gallery (thanks-sunlit-meadow)
     // -------------------------------------------------------------------------
-    case 'arch-gallery':
+    case 'arch-gallery': {
+      const isWedding = template?.id === 'wedding-peony-arch';
+      const bgColor = activeBg || (isWedding ? '#F3F0EB' : '#FAF6F0');
+      const textColor = isWedding ? '#1C1917' : '#24331E';
+      const subTextColor = isWedding ? 'text-stone-600' : 'text-[#384632]';
       return (
-        <div className={`relative w-full h-full bg-[#EFECE6] text-[#24331E] flex flex-col justify-between overflow-hidden select-none ${isMini ? 'p-2.5' : 'p-4 sm:p-6'} ${className}`}>
-          {/* Top Label */}
-          <div className="relative z-10 text-center text-[7px] sm:text-[9px] font-mono tracking-[0.2em] text-[#3A4A33] uppercase">
-            <span>WITH DEEPEST GRATITUDE</span>
-          </div>
-
-          {/* Minimalist Roman Arch Photo Mask (Top 50%) */}
+        <div style={{ backgroundColor: bgColor }} className={`relative w-full h-full flex flex-col justify-between overflow-hidden select-none ${isMini ? 'p-3' : 'p-6 sm:p-7'} ${className}`}>
+          {/* Minimalist Roman Arch Photo Mask */}
           <div className="relative z-10 w-[72%] sm:w-[65%] mx-auto my-auto aspect-[3/4] rounded-t-full overflow-hidden border border-stone-300/80 shadow-xs bg-stone-200">
             {activeImage ? (
               <BlurUpImage
@@ -288,85 +247,70 @@ export const ModularCardInterior: React.FC<ModularCardInteriorProps> = ({
             )}
           </div>
 
-          {/* Centered Olive Serif Typography */}
-          <div className="relative z-10 text-center space-y-1 pb-1">
-            <h2 className={`font-serif font-medium text-[#24331E] ${isMini ? 'text-xs sm:text-sm' : 'text-lg sm:text-2xl'}`}>
+          {/* Centered Serif Typography */}
+          <div className="relative z-10 text-center space-y-2 mt-3 px-2">
+            <h2 style={{ color: textColor }} className={`font-serif font-medium ${isMini ? 'text-xs sm:text-sm' : 'text-xl sm:text-2xl'}`}>
               {activeHeadline}
             </h2>
-            <p className={`font-serif italic text-[#384632] leading-relaxed font-light ${isMini ? 'text-[8px] line-clamp-2' : 'text-xs sm:text-sm'}`}>
+            <p className={`font-serif italic ${subTextColor} leading-relaxed font-light max-w-xs mx-auto ${isMini ? 'text-[8px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
               {activeMessage}
             </p>
           </div>
         </div>
       );
+    }
 
     // -------------------------------------------------------------------------
     // 6. retro-ticket-stub (thanks-coffee-ticket)
     // -------------------------------------------------------------------------
-    case 'retro-ticket-stub':
+    case 'retro-ticket-stub': {
+      const isGrad = template?.id === 'grad-future-ticket';
+      const outerBg = activeBg || (isGrad ? '#14532D' : '#C2410C');
+      const innerBg = isGrad ? '#FDFCF7' : '#FFFBEB';
+      const badgeText = isGrad ? 'DIPLOMA TICKET' : 'COFFEE VOUCHER';
+      const badgeNum = isGrad ? '№ 2026' : '№ 88412';
+      const primaryTextColor = isGrad ? '#14532D' : '#7C2D12';
+      const secondaryTextColor = isGrad ? '#166534' : '#9A3412';
       return (
-        <div className={`relative w-full h-full bg-[#C2410C] text-[#7C2D12] flex flex-col justify-center items-center overflow-hidden select-none ${isMini ? 'p-1.5' : 'p-3.5 sm:p-5'} ${className}`}>
-          {/* Inset Cream Ticket Stub with Side Notches */}
-          <div className="relative w-full h-full bg-[#FFFBEB] rounded-xl shadow-lg border border-amber-900/20 flex flex-col justify-between p-3 sm:p-5 overflow-hidden text-left">
+        <div style={{ backgroundColor: outerBg }} className={`relative w-full h-full flex flex-col justify-center items-center overflow-hidden select-none ${isMini ? 'p-2' : 'p-4 sm:p-6'} ${className}`}>
+          {/* Inset Ticket Stub with Side Notches */}
+          <div style={{ backgroundColor: innerBg }} className="relative w-full h-full rounded-xl shadow-lg border border-stone-300/40 flex flex-col justify-between p-4 sm:p-6 overflow-hidden text-left">
             {/* Scalloped Notches on Left & Right */}
-            <div className="absolute top-1/2 -translate-y-1/2 -left-3 w-6 h-6 rounded-full bg-[#C2410C] shadow-[inset_-2px_0_4px_rgba(0,0,0,0.2)]" />
-            <div className="absolute top-1/2 -translate-y-1/2 -right-3 w-6 h-6 rounded-full bg-[#C2410C] shadow-[inset_2px_0_4px_rgba(0,0,0,0.2)]" />
+            <div style={{ backgroundColor: outerBg }} className="absolute top-1/2 -translate-y-1/2 -left-3 w-6 h-6 rounded-full shadow-[inset_-2px_0_4px_rgba(0,0,0,0.2)]" />
+            <div style={{ backgroundColor: outerBg }} className="absolute top-1/2 -translate-y-1/2 -right-3 w-6 h-6 rounded-full shadow-[inset_2px_0_4px_rgba(0,0,0,0.2)]" />
 
-            {/* Top Ticket Header: Espresso Cup & Voucher Metadata */}
-            <div className="flex justify-between items-start border-b-2 border-dashed border-[#C2410C]/30 pb-2">
-              <div className="flex items-center gap-1.5">
-                <div className={`${isMini ? 'w-4 h-4' : 'w-6 h-6 sm:w-7 sm:h-7'} text-[#C2410C]`}>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" className="w-full h-full">
-                    <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
-                    <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
-                    <line x1="6" y1="1" x2="6" y2="4" />
-                    <line x1="10" y1="1" x2="10" y2="4" />
-                    <line x1="14" y1="1" x2="14" y2="4" />
-                  </svg>
-                </div>
-                <span className={`font-mono font-bold uppercase tracking-wider text-[#C2410C] ${isMini ? 'text-[6px]' : 'text-[8px] sm:text-[9px]'}`}>
-                  OFFICIAL VOUCHER
-                </span>
-              </div>
-              <span className={`font-mono text-[#9A3412] font-semibold ${isMini ? 'text-[5px]' : 'text-[7px]'}`}>
-                NO. 001 • ADMIT ONE
+            {/* Top Ticket Header: Single Subtle Voucher Badge */}
+            <div className="flex justify-between items-center">
+              <span style={{ color: primaryTextColor }} className={`font-mono font-bold tracking-wider ${isMini ? 'text-[6px]' : 'text-[8px] sm:text-[9px]'}`}>
+                {badgeText}
+              </span>
+              <span style={{ color: secondaryTextColor }} className={`font-mono font-semibold ${isMini ? 'text-[6px]' : 'text-[8px]'}`}>
+                {badgeNum}
               </span>
             </div>
 
-            {/* Main Ticket Center: Bold Headline */}
-            <div className="my-auto py-1">
-              <h2 className={`font-sans font-black uppercase text-[#7C2D12] tracking-tight leading-none ${isMini ? 'text-xs sm:text-sm' : 'text-xl sm:text-2xl md:text-3xl'}`}>
+            {/* Main Ticket Center: Bold Headline and Message */}
+            <div className="my-auto py-2">
+              <h2 style={{ color: primaryTextColor }} className={`font-sans font-black uppercase tracking-tight leading-none ${isMini ? 'text-xs sm:text-sm' : 'text-xl sm:text-2xl md:text-3xl'}`}>
                 {activeHeadline}
               </h2>
-              <p className={`font-sans font-medium text-[#9A3412] leading-snug mt-1.5 ${isMini ? 'text-[7px] line-clamp-2' : 'text-xs sm:text-sm'}`}>
+              <p style={{ color: secondaryTextColor }} className={`font-sans font-medium leading-snug mt-2 ${isMini ? 'text-[7px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
                 {activeMessage}
               </p>
             </div>
 
-            {/* Bottom Ticket Bar: Barcode Lines */}
-            <div className="border-t-2 border-dashed border-[#C2410C]/30 pt-1.5 flex justify-between items-center text-[#7C2D12]">
-              <div className="flex gap-0.5 items-center h-3 sm:h-4 opacity-70">
-                <span className="w-[1.5px] h-full bg-[#7C2D12]" />
-                <span className="w-[3px] h-full bg-[#7C2D12]" />
-                <span className="w-[1px] h-full bg-[#7C2D12]" />
-                <span className="w-[2px] h-full bg-[#7C2D12]" />
-                <span className="w-[1.5px] h-full bg-[#7C2D12]" />
-                <span className="w-[3px] h-full bg-[#7C2D12]" />
-              </div>
-              <span className={`font-mono text-[6px] sm:text-[7px] uppercase tracking-widest text-[#C2410C] font-bold`}>
-                ★ REDEEMABLE ANYTIME ★
-              </span>
-            </div>
+            <div />
           </div>
         </div>
       );
+    }
 
     // -------------------------------------------------------------------------
     // 7. botanical-note (thanks-olive-branch)
     // -------------------------------------------------------------------------
     case 'botanical-note':
       return (
-        <div className={`relative w-full h-full bg-[#F2F5F1] text-[#162A1F] flex flex-col justify-between items-center overflow-hidden select-none ${isMini ? 'p-3' : 'p-5 sm:p-7'} ${className}`}>
+        <div className={`relative w-full h-full bg-[#F2F5F1] text-[#162A1F] flex flex-col justify-center items-center overflow-hidden select-none ${isMini ? 'p-3' : 'p-6 sm:p-7'} ${className}`}>
           {/* Subtle Sage Border */}
           <div className="absolute inset-2 sm:inset-3 border border-[#2E4F3E]/20 rounded-xl pointer-events-none" />
 
@@ -383,25 +327,14 @@ export const ModularCardInterior: React.FC<ModularCardInteriorProps> = ({
             </svg>
           </div>
 
-          {/* Top Label */}
-          <div className="relative z-10 text-[7px] sm:text-[8px] font-mono tracking-[0.25em] text-[#2E4F3E]/70 uppercase">
-            <span>PEACE & GRATITUDE</span>
-          </div>
-
-          {/* Centered Editorial Serif Copy */}
-          <div className="relative z-10 my-auto text-center space-y-2 px-3 sm:px-6">
-            <h2 className={`font-serif font-normal text-[#162A1F] tracking-wide ${isMini ? 'text-xs sm:text-sm' : 'text-xl sm:text-2xl'}`}>
+          {/* Centered Editorial Serif Copy with Calming Whitespace */}
+          <div className="relative z-10 text-center space-y-3 px-4 max-w-sm">
+            <h2 className={`font-serif font-normal text-[#162A1F] tracking-wide ${isMini ? 'text-xs sm:text-sm' : 'text-xl sm:text-3xl'}`}>
               {activeHeadline}
             </h2>
-            <div className="text-xs text-[#2E4F3E]/50">· ❦ ·</div>
             <p className={`font-serif italic text-[#274032] leading-relaxed font-light ${isMini ? 'text-[8px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
               {activeMessage}
             </p>
-          </div>
-
-          {/* Bottom Monogram */}
-          <div className="relative z-10 text-[6px] sm:text-[7px] font-mono tracking-widest text-[#2E4F3E]/60 uppercase">
-            <span>PRECIOUS WISHES BOTANICALS</span>
           </div>
         </div>
       );
@@ -413,7 +346,7 @@ export const ModularCardInterior: React.FC<ModularCardInteriorProps> = ({
       return (
         <div className={`relative w-full h-full bg-[#E7E5E4] text-[#1C1917] grid grid-cols-12 overflow-hidden select-none ${className}`}>
           {/* Left 48%: Edge-to-Edge Vertical Photograph */}
-          <div className="col-span-6 relative h-full bg-stone-300 overflow-hidden border-r border-stone-300">
+          <div className="col-span-6 relative h-full bg-stone-300 overflow-hidden">
             {activeImage ? (
               <BlurUpImage
                 src={activeImage}
@@ -426,15 +359,11 @@ export const ModularCardInterior: React.FC<ModularCardInteriorProps> = ({
             )}
           </div>
 
-          {/* Right 52%: Warm Stone Modern Sans Typography */}
-          <div className={`col-span-6 flex flex-col justify-center items-start text-left bg-[#E7E5E4] ${isMini ? 'p-2 space-y-1' : 'p-4 sm:p-6 space-y-2.5'}`}>
-            <span className={`font-mono uppercase tracking-widest text-stone-500 font-bold ${isMini ? 'text-[5px]' : 'text-[7px] sm:text-[8px]'}`}>
-              NOTE // GRATITUDE
-            </span>
+          {/* Right 52%: Clean Headline and Message with Generous Space */}
+          <div className={`col-span-6 flex flex-col justify-center items-start text-left bg-[#E7E5E4] ${isMini ? 'p-3 space-y-1.5' : 'p-6 sm:p-7 space-y-3'}`}>
             <h2 className={`font-sans font-bold text-stone-950 tracking-tight leading-tight ${isMini ? 'text-xs sm:text-sm' : 'text-xl sm:text-2xl md:text-3xl'}`}>
               {activeHeadline}
             </h2>
-            <div className={`w-8 h-[2px] bg-stone-900 ${isMini ? 'hidden' : 'block'}`} />
             <p className={`font-sans text-stone-700 leading-relaxed font-light ${isMini ? 'text-[7px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
               {activeMessage}
             </p>
@@ -445,51 +374,41 @@ export const ModularCardInterior: React.FC<ModularCardInteriorProps> = ({
     // -------------------------------------------------------------------------
     // 9. bold-type-block (congrats-you-did-it)
     // -------------------------------------------------------------------------
-    case 'bold-type-block':
+    case 'bold-type-block': {
+      const isAnniv = template?.id === 'anniv-still-you';
+      const bgColor = activeBg || (isAnniv ? '#5B1422' : '#064E3B');
+      const borderColor = isAnniv ? 'border-pink-200/25' : 'border-amber-200/30';
       return (
-        <div className={`relative w-full h-full bg-[#064E3B] text-[#FEFCE8] flex flex-col justify-between overflow-hidden select-none border border-amber-200/30 ${isMini ? 'p-2' : 'p-4 sm:p-6'} ${className}`}>
+        <div style={{ backgroundColor: bgColor }} className={`relative w-full h-full flex flex-col justify-center overflow-hidden select-none border ${borderColor} ${isMini ? 'p-3' : 'p-6 sm:p-7'} ${className}`}>
           {/* Cream Inset Hairline Border */}
           <div className="absolute inset-2 sm:inset-3 border border-[#FEFCE8]/30 pointer-events-none" />
 
-          {/* Top Label */}
-          <div className="relative z-10 flex justify-between items-center text-[6px] sm:text-[8px] font-mono uppercase tracking-widest text-amber-200/80">
-            <span>OFFICIAL CELEBRATION</span>
-            <span>✦ ✦ ✦</span>
-          </div>
-
-          {/* Upper 60%: Massive Stacked Display Typography */}
-          <div className="relative z-10 my-auto text-left py-1">
-            <h2 className={`font-sans font-black uppercase text-[#FEFCE8] tracking-tighter leading-[0.86] ${isMini ? 'text-2xl sm:text-3xl' : 'text-4xl sm:text-6xl md:text-7xl'}`}>
-              YOU<br />DID<br />IT!
+          {/* Massive Display Typography and Punchy Message */}
+          <div className="relative z-10 text-left space-y-4 px-2">
+            <h2 style={{ color: template?.id === 'anniv-still-you' ? '#FDF2F8' : '#FEFCE8' }} className={`font-sans font-black uppercase tracking-tighter leading-[0.88] whitespace-pre-line ${isMini ? 'text-2xl sm:text-3xl' : 'text-4xl sm:text-6xl md:text-7xl'}`}>
+              {activeHeadline}
             </h2>
-          </div>
-
-          {/* Lower 40%: Punchy Note */}
-          <div className="relative z-10 border-t border-[#FEFCE8]/30 pt-2 text-left">
-            <p className={`font-sans font-medium text-[#FEFCE8]/95 leading-snug ${isMini ? 'text-[8px] line-clamp-2' : 'text-xs sm:text-sm'}`}>
+            <p style={{ color: template?.id === 'anniv-still-you' ? '#FCE7F3' : '#FEFCE8' }} className={`font-sans font-medium leading-relaxed max-w-sm ${isMini ? 'text-[8px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
               {activeMessage}
             </p>
-            <div className="flex justify-between items-center mt-2 text-[6px] sm:text-[8px] font-mono text-amber-200/80">
-              <span>VICTORY CONFIRMED</span>
-              <span>100% EARNED</span>
-            </div>
           </div>
         </div>
       );
+    }
 
     // -------------------------------------------------------------------------
     // 10. circular-medallion (congrats-champagne-circle)
     // -------------------------------------------------------------------------
-    case 'circular-medallion':
+    case 'circular-medallion': {
+      const isCongrats = template?.id === 'congrats-champagne-circle';
+      const bgColor = activeBg || (isCongrats ? '#0F172A' : '#F6F1EA');
+      const textColor = isCongrats ? '#FDE68A' : '#78350F';
+      const subTextColor = isCongrats ? 'text-stone-300' : 'text-stone-700';
+      const ringBorder = isCongrats ? 'border-[#B45309]/50 ring-stone-900' : 'border-[#B45309]/30 ring-white';
       return (
-        <div className={`relative w-full h-full bg-[#FAF5EB] text-[#78350F] flex flex-col justify-between overflow-hidden select-none ${isMini ? 'p-2.5' : 'p-4 sm:p-6'} ${className}`}>
-          {/* Top Label */}
-          <div className="relative z-10 text-center text-[7px] sm:text-[8px] font-mono tracking-[0.25em] text-[#B45309] uppercase">
-            <span>CELEBRATION // TOAST</span>
-          </div>
-
+        <div style={{ backgroundColor: bgColor }} className={`relative w-full h-full flex flex-col justify-between overflow-hidden select-none ${isMini ? 'p-3' : 'p-6 sm:p-7'} ${className}`}>
           {/* Circular Medallion Photo Crop */}
-          <div className={`relative z-10 mx-auto my-auto aspect-square rounded-full overflow-hidden border-2 border-[#B45309]/30 ring-4 ring-white shadow-md bg-stone-200 ${isMini ? 'w-16 h-16' : 'w-28 h-28 sm:w-36 sm:h-36'}`}>
+          <div className={`relative z-10 mx-auto my-auto aspect-square rounded-full overflow-hidden border-2 ${ringBorder} ring-4 shadow-md bg-stone-200 ${isMini ? 'w-16 h-16' : 'w-28 h-28 sm:w-36 sm:h-36'}`}>
             {activeImage ? (
               <BlurUpImage
                 src={activeImage}
@@ -503,23 +422,24 @@ export const ModularCardInterior: React.FC<ModularCardInteriorProps> = ({
           </div>
 
           {/* Bottom Refined Roman Typography */}
-          <div className="relative z-10 text-center space-y-1 pb-1">
-            <h2 className={`font-cinzel font-bold text-[#78350F] tracking-wide ${isMini ? 'text-xs sm:text-sm' : 'text-lg sm:text-2xl'}`}>
+          <div className="relative z-10 text-center space-y-2 pb-2 px-2">
+            <h2 style={{ color: textColor }} className={`font-cinzel font-bold tracking-wide ${isMini ? 'text-xs sm:text-sm' : 'text-lg sm:text-2xl'}`}>
               {activeHeadline}
             </h2>
-            <p className={`font-serif italic text-stone-700 leading-relaxed font-light ${isMini ? 'text-[8px] line-clamp-2' : 'text-xs sm:text-sm'}`}>
+            <p className={`font-serif italic ${subTextColor} leading-relaxed font-light max-w-xs mx-auto ${isMini ? 'text-[8px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
               {activeMessage}
             </p>
           </div>
         </div>
       );
+    }
 
     // -------------------------------------------------------------------------
     // 11. magazine-cover (congrats-new-horizon)
     // -------------------------------------------------------------------------
     case 'magazine-cover':
       return (
-        <div className={`relative w-full h-full bg-[#0F172A] text-white flex flex-col justify-between overflow-hidden select-none ${isMini ? 'p-2.5' : 'p-4 sm:p-6'} ${className}`}>
+        <div className={`relative w-full h-full bg-[#0F172A] text-white flex flex-col justify-end overflow-hidden select-none ${isMini ? 'p-3' : 'p-6 sm:p-7'} ${className}`}>
           {/* Full-Bleed Photograph Background */}
           {activeImage && (
             <div className="absolute inset-0 z-0">
@@ -533,23 +453,14 @@ export const ModularCardInterior: React.FC<ModularCardInteriorProps> = ({
           )}
 
           {/* Guaranteed WCAG AAA Dark Bottom-to-Top Gradient Scrim */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/20 z-1 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent z-1 pointer-events-none" />
 
-          {/* Top Masthead */}
-          <div className="relative z-10 flex justify-between items-center text-[7px] sm:text-[9px] font-mono tracking-[0.25em] text-white/80 uppercase">
-            <span>PRECIOUS WISHES</span>
-            <span>SPECIAL EDITION // NEW CHAPTER</span>
-          </div>
-
-          {/* Bottom-Left Editorial Serif Headline + Message */}
-          <div className="relative z-10 text-left space-y-1.5 pb-1">
-            <span className={`inline-block px-1.5 py-0.5 rounded-full bg-white/20 backdrop-blur-xs font-mono uppercase tracking-wider text-white ${isMini ? 'text-[5px]' : 'text-[7px] sm:text-[8px]'}`}>
-              CONGRATULATIONS
-            </span>
-            <h2 className={`font-serif font-light text-white tracking-tight drop-shadow-md leading-tight ${isMini ? 'text-sm sm:text-base' : 'text-xl sm:text-2xl md:text-3xl'}`}>
+          {/* Bottom-Left Editorial Serif Headline + Message Sitting Cleanly on Scrim */}
+          <div className="relative z-10 text-left space-y-2 pb-2">
+            <h2 className={`font-serif font-light text-white tracking-tight drop-shadow-md leading-tight ${isMini ? 'text-sm sm:text-base' : 'text-xl sm:text-3xl md:text-4xl'}`}>
               {activeHeadline}
             </h2>
-            <p className={`font-sans text-stone-200/95 leading-relaxed font-light drop-shadow-sm ${isMini ? 'text-[8px] line-clamp-2' : 'text-xs sm:text-sm'}`}>
+            <p className={`font-sans text-stone-200/95 leading-relaxed font-light drop-shadow-sm max-w-sm ${isMini ? 'text-[8px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
               {activeMessage}
             </p>
           </div>
@@ -561,19 +472,14 @@ export const ModularCardInterior: React.FC<ModularCardInteriorProps> = ({
     // -------------------------------------------------------------------------
     case 'letterpress-crest':
       return (
-        <div className={`relative w-full h-full bg-[#FFFFFF] text-[#1C1917] flex flex-col justify-between items-center overflow-hidden select-none ${isMini ? 'p-2.5' : 'p-4 sm:p-6'} ${className}`}>
+        <div className={`relative w-full h-full bg-[#FFFFFF] text-[#1C1917] flex flex-col justify-center items-center overflow-hidden select-none ${isMini ? 'p-3' : 'p-6 sm:p-7'} ${className}`}>
           {/* Debossed Look Double Inner Border */}
           <div className="absolute inset-2 sm:inset-3 border border-stone-200 p-1 rounded-lg pointer-events-none" />
           <div className="absolute inset-3 sm:inset-4.5 border-2 border-stone-300/80 rounded-md pointer-events-none shadow-[inset_0_1px_3px_rgba(0,0,0,0.06)]" />
 
-          {/* Top Kicker */}
-          <div className="relative z-10 text-center text-[6px] sm:text-[8px] font-mono tracking-[0.25em] text-stone-500 uppercase mt-1">
-            <span>HONOR & DISTINCTION</span>
-          </div>
-
-          {/* Center Laurel Wreath Crest SVG */}
-          <div className="relative z-10 flex flex-col items-center text-center my-auto px-3 sm:px-6">
-            <div className={`${isMini ? 'w-8 h-8' : 'w-12 h-12 sm:w-16 sm:h-16'} text-amber-700/80 mb-1`}>
+          {/* Vertical Flex Column with Laurel Wreath Emblem and Text with Proper gap-3 */}
+          <div className="relative z-10 flex flex-col items-center text-center my-auto px-4 gap-3">
+            <div className={`${isMini ? 'w-8 h-8' : 'w-12 h-12 sm:w-16 sm:h-16'} text-amber-700/80 shrink-0`}>
               <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" className="w-full h-full">
                 <path d="M30 75 C 20 60, 20 35, 35 20 C 37 18, 40 22, 38 25 C 32 35, 30 55, 40 70 Z" />
                 <path d="M70 75 C 80 60, 80 35, 65 20 C 63 18, 60 22, 62 25 C 68 35, 70 55, 60 70 Z" />
@@ -588,18 +494,767 @@ export const ModularCardInterior: React.FC<ModularCardInteriorProps> = ({
               </svg>
             </div>
 
-            <h2 className={`font-serif font-semibold text-stone-900 tracking-tight ${isMini ? 'text-xs sm:text-sm' : 'text-lg sm:text-2xl'}`}>
+            <div className="space-y-2">
+              <h2 className={`font-serif font-semibold text-stone-900 tracking-tight leading-tight ${isMini ? 'text-xs sm:text-sm' : 'text-xl sm:text-3xl'}`}>
+                {activeHeadline}
+              </h2>
+              <p className={`font-serif text-stone-700 leading-relaxed font-light max-w-sm mx-auto ${isMini ? 'text-[7px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
+                {activeMessage}
+              </p>
+            </div>
+          </div>
+        </div>
+      );
+
+    // =========================================================================
+    // BATCH 3 NEW LAYOUTS (12 Unique Variants - Redesigned by Graphic Designer)
+    // =========================================================================
+
+    // -------------------------------------------------------------------------
+    // -------------------------------------------------------------------------
+    // 13. tea-asymmetric-strip (getwell-steeping-tea)
+    // -------------------------------------------------------------------------
+    case 'tea-asymmetric-strip':
+      return (
+        <div className={`relative w-full h-full bg-[#F8F4EC] text-[#1C1917] overflow-hidden select-none flex ${isMini ? 'p-2.5' : 'p-5 sm:p-7'} ${className}`}>
+          {/* Left Column: Calming Serif Typography */}
+          <div className="w-[50%] h-full flex flex-col justify-between z-10 pr-2">
+            <div className="space-y-1.5 sm:space-y-3 pt-1">
+              <h2 className={`font-serif font-normal text-stone-900 tracking-tight leading-tight whitespace-pre-line ${isMini ? 'text-xs sm:text-sm' : 'text-xl sm:text-3xl md:text-4xl'}`}>
+                {activeHeadline}
+              </h2>
+              <p className={`font-serif text-stone-700 leading-relaxed font-light whitespace-pre-line max-w-[200px] ${isMini ? 'text-[6px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
+                {activeMessage}
+              </p>
+            </div>
+            {recipientName && (
+              <span className={`font-serif italic text-stone-600 ${isMini ? 'text-[6px]' : 'text-xs'}`}>
+                Dearest {recipientName}
+              </span>
+            )}
+          </div>
+
+          {/* Right Column: Tall Vertical 35mm Photo Inset */}
+          <div className="w-[50%] h-full flex items-center justify-end z-10">
+            <div className="w-[90%] h-[92%] rounded-2xs overflow-hidden shadow-md bg-stone-900 border border-amber-950/20">
+              {activeImage ? (
+                <BlurUpImage
+                  src={activeImage}
+                  alt={activeHeadline}
+                  aspectRatio="h-full w-full"
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full bg-stone-800" />
+              )}
+            </div>
+          </div>
+        </div>
+      );
+
+    // -------------------------------------------------------------------------
+    // 14. fern-architectural-inset (getwell-sunlit-fern)
+    // -------------------------------------------------------------------------
+    case 'fern-architectural-inset':
+      return (
+        <div className={`relative w-full h-full bg-[#D6DDD3] text-[#1E251D] overflow-hidden select-none flex flex-col justify-between ${isMini ? 'p-2.5' : 'p-5 sm:p-7'} ${className}`}>
+          {/* Upper-Right Architectural Plant Photo Inset */}
+          <div className="relative z-10 w-full flex justify-end">
+            <div className="w-[46%] aspect-[3/4] rounded-2xs overflow-hidden shadow-sm bg-stone-800 border border-stone-600/30">
+              {activeImage ? (
+                <BlurUpImage
+                  src={activeImage}
+                  alt={activeHeadline}
+                  aspectRatio="h-full w-full"
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full bg-stone-700" />
+              )}
+            </div>
+          </div>
+
+          {/* Bottom-Left Calming Serif Typography */}
+          <div className="relative z-10 space-y-1 sm:space-y-2 max-w-[220px] pb-1">
+            <h2 className={`font-serif font-medium text-[#1E251D] tracking-tight leading-none ${isMini ? 'text-sm sm:text-lg' : 'text-2xl sm:text-5xl md:text-6xl'}`}>
               {activeHeadline}
             </h2>
-
-            <p className={`font-serif text-stone-700 leading-relaxed font-light mt-1.5 ${isMini ? 'text-[7px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
+            <p className={`font-serif text-[#2F3B2C] leading-relaxed font-light ${isMini ? 'text-[6px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
               {activeMessage}
             </p>
           </div>
+        </div>
+      );
 
-          {/* Bottom Tribute Seal */}
-          <div className="relative z-10 text-[6px] sm:text-[7px] font-mono tracking-[0.2em] text-stone-400 uppercase pb-1">
-            <span>✦ AN OFFICIAL TRIBUTE ✦</span>
+    // -------------------------------------------------------------------------
+    // 15. chamomile-botanical-scan (getwell-pressed-chamomile)
+    // -------------------------------------------------------------------------
+    case 'chamomile-botanical-scan':
+      return (
+        <div className={`relative w-full h-full bg-[#FBF9F4] text-[#1C1917] overflow-hidden select-none flex flex-col justify-between ${isMini ? 'p-2.5' : 'p-5 sm:p-7'} ${className}`}>
+          {/* Center-Right Archival Pressed Botanical Scan */}
+          <div className="absolute top-4 right-4 sm:top-8 sm:right-8 w-[50%] h-[68%] z-10 pointer-events-none flex items-center justify-center">
+            {activeImage ? (
+              <img
+                src={activeImage}
+                alt={activeHeadline}
+                className="w-full h-full object-contain filter drop-shadow-xs"
+              />
+            ) : null}
+          </div>
+
+          {/* Spacer */}
+          <div className="flex-1" />
+
+          {/* Bottom-Left Italic Understated Serif Typography */}
+          <div className="relative z-20 space-y-1 sm:space-y-1.5 max-w-[220px] pb-1">
+            <h2 className={`font-serif font-normal text-stone-900 tracking-tight leading-none italic ${isMini ? 'text-sm sm:text-lg' : 'text-2xl sm:text-4xl md:text-5xl'}`}>
+              {activeHeadline}
+            </h2>
+            <p className={`font-serif italic text-stone-600 leading-relaxed font-light ${isMini ? 'text-[6px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
+              {activeMessage}
+            </p>
+          </div>
+        </div>
+      );
+
+    // -------------------------------------------------------------------------
+    // 16. healing-corner-letterpress (getwell-quiet-letterpress)
+    // -------------------------------------------------------------------------
+    case 'healing-corner-letterpress':
+      return (
+        <div className={`relative w-full h-full bg-[#EBE6DE] text-[#262626] flex flex-col justify-end overflow-hidden select-none ${isMini ? 'p-3' : 'p-6 sm:p-9'} ${className}`}>
+          {/* 80% Negative Space Quiet Corner Typography */}
+          <div className="relative z-10 space-y-2 sm:space-y-3 pb-2 sm:pb-4 max-w-sm">
+            <h2 className={`font-serif font-normal tracking-wide text-stone-900 leading-tight italic ${isMini ? 'text-sm sm:text-base' : 'text-2xl sm:text-4xl'}`}>
+              {activeHeadline}
+            </h2>
+            <p className={`font-serif text-stone-600 leading-relaxed font-light ${isMini ? 'text-[6px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
+              {activeMessage}
+            </p>
+          </div>
+        </div>
+      );
+
+    // -------------------------------------------------------------------------
+    // 17. olive-botanical-scan (sympathy-pressed-olive)
+    // -------------------------------------------------------------------------
+    case 'olive-botanical-scan':
+      return (
+        <div className={`relative w-full h-full bg-[#FAF8F4] text-[#1C1917] overflow-hidden select-none flex flex-col justify-between ${isMini ? 'p-2.5' : 'p-5 sm:p-7'} ${className}`}>
+          {/* Center-Right Archival Pressed Olive Branch */}
+          <div className="absolute top-4 right-4 sm:top-8 sm:right-8 w-[50%] h-[68%] z-10 pointer-events-none flex items-center justify-center">
+            {activeImage ? (
+              <img
+                src={activeImage}
+                alt={activeHeadline}
+                className="w-full h-full object-contain filter drop-shadow-xs"
+              />
+            ) : null}
+          </div>
+
+          {/* Spacer */}
+          <div className="flex-1" />
+
+          {/* Bottom-Left Reverent Serif Typography */}
+          <div className="relative z-20 space-y-1 sm:space-y-1.5 max-w-[220px] pb-1">
+            <h2 className={`font-serif font-normal text-stone-900 tracking-tight leading-none ${isMini ? 'text-sm sm:text-lg' : 'text-xl sm:text-4xl'}`}>
+              {activeHeadline}
+            </h2>
+            <p className={`font-serif text-stone-600 leading-relaxed font-light ${isMini ? 'text-[6px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
+              {activeMessage}
+            </p>
+          </div>
+        </div>
+      );
+
+    // -------------------------------------------------------------------------
+    // 18. horizon-mono-editorial (sympathy-quiet-horizon)
+    // -------------------------------------------------------------------------
+    case 'horizon-mono-editorial':
+      return (
+        <div className={`relative w-full h-full bg-[#E0DAD0] text-[#1C1917] overflow-hidden select-none flex flex-col justify-between ${isMini ? 'p-2.5' : 'p-5 sm:p-7'} ${className}`}>
+          {/* Top-Left Monochrome Photo Inset */}
+          <div className="relative z-10 w-[46%] aspect-[3/4] rounded-2xs overflow-hidden shadow-sm bg-stone-900 border border-stone-500/20">
+            {activeImage ? (
+              <BlurUpImage
+                src={activeImage}
+                alt={activeHeadline}
+                aspectRatio="h-full w-full"
+                className="w-full h-full object-cover grayscale"
+              />
+            ) : (
+              <div className="w-full h-full bg-stone-700" />
+            )}
+          </div>
+
+          {/* Bottom-Right Typography */}
+          <div className="relative z-10 text-right space-y-1 sm:space-y-1.5 ml-auto max-w-[210px] pb-1">
+            <h2 className={`font-serif font-normal text-stone-900 tracking-tight leading-tight ${isMini ? 'text-xs sm:text-base' : 'text-xl sm:text-3xl'}`}>
+              {activeHeadline}
+            </h2>
+            <p className={`font-serif text-stone-700 leading-relaxed font-normal ${isMini ? 'text-[6px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
+              {activeMessage}
+            </p>
+          </div>
+        </div>
+      );
+
+    // -------------------------------------------------------------------------
+    // 19. candle-asymmetric-strip (sympathy-taper-candle)
+    // -------------------------------------------------------------------------
+    case 'candle-asymmetric-strip':
+      return (
+        <div className={`relative w-full h-full bg-[#22252A] text-[#FAF7F2] overflow-hidden select-none flex ${isMini ? 'p-2.5' : 'p-5 sm:p-7'} ${className}`}>
+          {/* Left Column: Warm Solace Cream Typography */}
+          <div className="w-[50%] h-full flex flex-col justify-between z-10 pr-2">
+            <div className="space-y-1.5 sm:space-y-3 pt-1">
+              <h2 className={`font-serif font-normal text-[#FAF7F2] tracking-tight leading-tight whitespace-pre-line ${isMini ? 'text-xs sm:text-sm' : 'text-xl sm:text-3xl md:text-4xl'}`}>
+                {activeHeadline}
+              </h2>
+              <p className={`font-serif text-stone-300 leading-relaxed font-light whitespace-pre-line max-w-[200px] ${isMini ? 'text-[6px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
+                {activeMessage}
+              </p>
+            </div>
+            {recipientName && (
+              <span className={`font-serif italic text-stone-400 ${isMini ? 'text-[6px]' : 'text-xs'}`}>
+                With love to {recipientName}
+              </span>
+            )}
+          </div>
+
+          {/* Right Column: Tall Candle Photo Inset */}
+          <div className="w-[50%] h-full flex items-center justify-end z-10">
+            <div className="w-[90%] h-[92%] rounded-2xs overflow-hidden shadow-md bg-stone-900 border border-stone-800">
+              {activeImage ? (
+                <BlurUpImage
+                  src={activeImage}
+                  alt={activeHeadline}
+                  aspectRatio="h-full w-full"
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full bg-stone-900" />
+              )}
+            </div>
+          </div>
+        </div>
+      );
+
+    // -------------------------------------------------------------------------
+    // 20. solace-negative-letterpress (sympathy-stone-letterpress)
+    // -------------------------------------------------------------------------
+    case 'solace-negative-letterpress':
+      return (
+        <div className={`relative w-full h-full bg-[#E4E0D8] text-[#1C1917] flex flex-col justify-end overflow-hidden select-none ${isMini ? 'p-3' : 'p-6 sm:p-9'} ${className}`}>
+          {/* 80% Negative Space Reverent Solace Typography */}
+          <div className="relative z-10 space-y-2 sm:space-y-3 pb-2 sm:pb-4 max-w-sm">
+            <h2 className={`font-serif font-normal tracking-wide text-stone-900 leading-tight ${isMini ? 'text-sm sm:text-base' : 'text-2xl sm:text-4xl'}`}>
+              {activeHeadline}
+            </h2>
+            <p className={`font-serif text-stone-700 leading-relaxed font-light ${isMini ? 'text-[6px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
+              {activeMessage}
+            </p>
+          </div>
+        </div>
+      );
+
+    // -------------------------------------------------------------------------
+    // 21. sunbeam-quadrant-editorial (goodluck-golden-sunbeam)
+    // -------------------------------------------------------------------------
+    case 'sunbeam-quadrant-editorial':
+      return (
+        <div className={`relative w-full h-full bg-[#D4A373] text-[#1C1917] overflow-hidden select-none flex flex-col justify-between ${isMini ? 'p-2.5' : 'p-5 sm:p-7'} ${className}`}>
+          {/* Top-Right Quadrant Photo Inset */}
+          <div className="relative z-10 w-full flex justify-end">
+            <div className="w-[48%] aspect-[3/4] rounded-2xs overflow-hidden shadow-sm bg-stone-900 border border-amber-950/20">
+              {activeImage ? (
+                <BlurUpImage
+                  src={activeImage}
+                  alt={activeHeadline}
+                  aspectRatio="h-full w-full"
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full bg-stone-800" />
+              )}
+            </div>
+          </div>
+
+          {/* Bottom-Left Bold Grotesque Type */}
+          <div className="relative z-10 space-y-1 sm:space-y-1.5 max-w-[210px] pb-1">
+            <h2 className={`font-sans font-extrabold text-stone-950 tracking-tight leading-tight ${isMini ? 'text-xs sm:text-base' : 'text-2xl sm:text-4xl md:text-5xl'}`}>
+              {activeHeadline}
+            </h2>
+            <p className={`font-sans text-stone-950/90 leading-relaxed font-medium ${isMini ? 'text-[6px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
+              {activeMessage}
+            </p>
+          </div>
+        </div>
+      );
+
+    // -------------------------------------------------------------------------
+    // 22. road-asymmetric-editorial (goodluck-open-road)
+    // -------------------------------------------------------------------------
+    case 'road-asymmetric-editorial':
+      return (
+        <div className={`relative w-full h-full bg-[#BAC0B3] text-[#1C1917] overflow-hidden select-none flex flex-col justify-between ${isMini ? 'p-2.5' : 'p-5 sm:p-7'} ${className}`}>
+          {/* Upper-Right Road Photo Inset */}
+          <div className="relative z-10 w-full flex justify-end">
+            <div className="w-[44%] aspect-[3/4] rounded-2xs overflow-hidden shadow-sm bg-stone-800 border border-stone-600/30">
+              {activeImage ? (
+                <BlurUpImage
+                  src={activeImage}
+                  alt={activeHeadline}
+                  aspectRatio="h-full w-full"
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full bg-stone-700" />
+              )}
+            </div>
+          </div>
+
+          {/* Bottom-Left Clean Modern Serif */}
+          <div className="relative z-10 space-y-1 sm:space-y-2 max-w-[220px] pb-1">
+            <h2 className={`font-serif font-medium text-[#1C1917] tracking-tight leading-none ${isMini ? 'text-sm sm:text-lg' : 'text-2xl sm:text-5xl md:text-6xl'}`}>
+              {activeHeadline}
+            </h2>
+            <p className={`font-serif text-[#292524] leading-relaxed font-light ${isMini ? 'text-[6px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
+              {activeMessage}
+            </p>
+          </div>
+        </div>
+      );
+
+    // -------------------------------------------------------------------------
+    // 23. clover-botanical-scan (goodluck-clover-scan)
+    // -------------------------------------------------------------------------
+    case 'clover-botanical-scan':
+      return (
+        <div className={`relative w-full h-full bg-[#F8F6F0] text-[#1C1917] overflow-hidden select-none flex flex-col justify-between ${isMini ? 'p-2.5' : 'p-5 sm:p-7'} ${className}`}>
+          {/* Center-Right Archival Pressed Clover Sprig */}
+          <div className="absolute top-4 right-4 sm:top-8 sm:right-8 w-[50%] h-[68%] z-10 pointer-events-none flex items-center justify-center">
+            {activeImage ? (
+              <img
+                src={activeImage}
+                alt={activeHeadline}
+                className="w-full h-full object-contain filter drop-shadow-xs"
+              />
+            ) : null}
+          </div>
+
+          {/* Spacer */}
+          <div className="flex-1" />
+
+          {/* Bottom-Left Editorial Headline */}
+          <div className="relative z-20 space-y-1 sm:space-y-1.5 max-w-[220px] pb-1">
+            <h2 className={`font-serif font-normal text-stone-900 tracking-tight leading-none ${isMini ? 'text-sm sm:text-lg' : 'text-xl sm:text-4xl'}`}>
+              {activeHeadline}
+            </h2>
+            <p className={`font-serif text-stone-600 leading-relaxed font-light ${isMini ? 'text-[6px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
+              {activeMessage}
+            </p>
+          </div>
+        </div>
+      );
+
+    // -------------------------------------------------------------------------
+    // 24. vermillion-edge-band (goodluck-bold-vermillion)
+    // -------------------------------------------------------------------------
+    case 'vermillion-edge-band':
+      return (
+        <div className={`relative w-full h-full bg-[#F5F3ED] text-[#1C1917] overflow-hidden select-none flex ${className}`}>
+          {/* Architectural Deep Forest-Olive Left Band (12% width) */}
+          <div className="w-[12%] h-full bg-[#2B3E2F]" />
+
+          {/* Content Area */}
+          <div className={`w-[88%] h-full flex flex-col justify-between ${isMini ? 'p-2.5' : 'p-5 sm:p-7'}`}>
+            <div className="space-y-2 sm:space-y-3 pt-2">
+              <h2 className={`font-serif font-bold text-stone-900 tracking-tight leading-snug ${isMini ? 'text-xs sm:text-base' : 'text-2xl sm:text-4xl'}`}>
+                {activeHeadline}
+              </h2>
+              <p className={`font-sans text-stone-700 leading-relaxed font-normal max-w-sm ${isMini ? 'text-[6px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
+                {activeMessage}
+              </p>
+            </div>
+            {recipientName && (
+              <span className={`font-serif italic text-stone-800 ${isMini ? 'text-[5px]' : 'text-xs'}`}>
+                To {recipientName}
+              </span>
+            )}
+          </div>
+        </div>
+      );
+    // -------------------------------------------------------------------------
+    // 25. asymmetric-right-strip (xmas-pine-candlelight)
+    // -------------------------------------------------------------------------
+    case 'asymmetric-right-strip':
+      return (
+        <div className={`relative w-full h-full bg-[#243B2E] text-[#FAF7F2] overflow-hidden select-none flex ${isMini ? 'p-2.5' : 'p-5 sm:p-7'} ${className}`}>
+          {/* Left Column: Refined Cream Serif Typography */}
+          <div className="w-[50%] h-full flex flex-col justify-between z-10 pr-2">
+            <div className="space-y-1.5 sm:space-y-3 pt-1">
+              <h2 className={`font-serif font-normal text-[#FAF7F2] tracking-tight leading-tight whitespace-pre-line ${isMini ? 'text-xs sm:text-sm' : 'text-xl sm:text-3xl md:text-4xl'}`}>
+                {activeHeadline}
+              </h2>
+              <p className={`font-serif text-stone-200/90 leading-relaxed font-light whitespace-pre-line max-w-[200px] ${isMini ? 'text-[6px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
+                {activeMessage}
+              </p>
+            </div>
+            {recipientName && (
+              <span className={`font-serif italic text-stone-300 ${isMini ? 'text-[6px]' : 'text-xs'}`}>
+                To {recipientName}
+              </span>
+            )}
+          </div>
+
+          {/* Right Column: Tall Vertical Asymmetric Photo Inset */}
+          <div className="w-[50%] h-full flex items-center justify-end z-10">
+            <div className="w-[90%] h-[92%] rounded-2xs overflow-hidden shadow-md bg-stone-900 border border-emerald-900/40">
+              {activeImage ? (
+                <BlurUpImage
+                  src={activeImage}
+                  alt={activeHeadline}
+                  aspectRatio="h-full w-full"
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full bg-emerald-950" />
+              )}
+            </div>
+          </div>
+        </div>
+      );
+
+    // -------------------------------------------------------------------------
+    // 26. numeral-header-photo (newyear-2027-coupe)
+    // -------------------------------------------------------------------------
+    case 'numeral-header-photo':
+      return (
+        <div className={`relative w-full h-full bg-[#F8F6F0] text-[#1C1917] flex flex-col overflow-hidden select-none ${isMini ? 'p-2' : 'p-4 sm:p-6'} ${className}`}>
+          {/* Top: Massive Year Numeral */}
+          <div className="relative z-10 pt-1">
+            <h1 className={`font-serif font-normal text-stone-900 tracking-tighter leading-none ${isMini ? 'text-3xl sm:text-4xl' : 'text-6xl sm:text-8xl md:text-9xl'}`}>
+              2027
+            </h1>
+            <p className={`font-serif text-stone-600 font-light tracking-wide pt-1 pb-2 sm:pb-3 ${isMini ? 'text-[5px] line-clamp-1' : 'text-[8px] sm:text-xs'}`}>
+              {activeHeadline} — {activeMessage}
+            </p>
+          </div>
+
+          {/* Main Photo Inset */}
+          <div className="relative z-10 flex-1 w-full flex items-center justify-center">
+            <div className="w-full h-full max-h-[82%] rounded-2xs overflow-hidden shadow-xs bg-stone-200 border border-stone-300/60">
+              {activeImage ? (
+                <BlurUpImage
+                  src={activeImage}
+                  alt={activeHeadline}
+                  aspectRatio="h-full w-full"
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full bg-stone-200" />
+              )}
+            </div>
+          </div>
+        </div>
+      );
+
+    // -------------------------------------------------------------------------
+    // 27. negative-space-letterpress (xmas-burgundy-letterpress)
+    // -------------------------------------------------------------------------
+    case 'negative-space-letterpress':
+      return (
+        <div className={`relative w-full h-full bg-[#3B141E] text-[#FDFBF7] flex flex-col justify-end overflow-hidden select-none ${isMini ? 'p-3' : 'p-6 sm:p-9'} ${className}`}>
+          {/* Center ambient warm radial aura */}
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(245,215,160,0.08)_0%,transparent_65%)] pointer-events-none" />
+
+          {/* Bottom-aligned 80% negative space typography */}
+          <div className="relative z-10 space-y-2 sm:space-y-3 pb-2 sm:pb-4 max-w-sm">
+            <h2 className={`font-serif font-normal italic tracking-wide text-amber-200/95 leading-tight ${isMini ? 'text-sm sm:text-base' : 'text-2xl sm:text-4xl md:text-5xl'}`}>
+              {activeHeadline}
+            </h2>
+            <p className={`font-serif text-stone-200/85 leading-relaxed font-light ${isMini ? 'text-[6px] line-clamp-2' : 'text-xs sm:text-sm'}`}>
+              {activeMessage}
+            </p>
+            {recipientName && (
+              <span className={`block font-serif italic text-amber-300/80 pt-1 ${isMini ? 'text-[5px]' : 'text-xs'}`}>
+                Dearest {recipientName}
+              </span>
+            )}
+          </div>
+        </div>
+      );
+
+    // -------------------------------------------------------------------------
+    // 28. corner-inset-editorial (newyear-winter-corner)
+    // -------------------------------------------------------------------------
+    case 'corner-inset-editorial':
+      return (
+        <div className={`relative w-full h-full bg-[#EFECE6] text-[#1A1A1A] flex flex-col justify-between overflow-hidden select-none ${isMini ? 'p-2.5' : 'p-5 sm:p-7'} ${className}`}>
+          {/* Top-Left Square Photo Inset */}
+          <div className="relative z-10 w-[52%] aspect-square rounded-2xs overflow-hidden shadow-xs bg-stone-300 border border-stone-300/70">
+            {activeImage ? (
+              <BlurUpImage
+                src={activeImage}
+                alt={activeHeadline}
+                aspectRatio="h-full w-full"
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="w-full h-full bg-stone-300" />
+            )}
+          </div>
+
+          {/* Bottom-Right Typography */}
+          <div className="relative z-10 text-right space-y-1 sm:space-y-2 ml-auto max-w-[220px]">
+            <h2 className={`font-serif font-semibold text-stone-900 tracking-tight leading-tight ${isMini ? 'text-xs sm:text-sm' : 'text-xl sm:text-3xl'}`}>
+              {activeHeadline}
+            </h2>
+            <p className={`font-sans text-stone-600 leading-relaxed font-normal ${isMini ? 'text-[6px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
+              {activeMessage}
+            </p>
+          </div>
+        </div>
+      );
+
+    // -------------------------------------------------------------------------
+    // 29. top-right-quadrant-photo (diwali-marigold-terracotta)
+    // -------------------------------------------------------------------------
+    case 'top-right-quadrant-photo':
+      return (
+        <div className={`relative w-full h-full bg-[#C87D53] text-[#1C1917] overflow-hidden select-none flex flex-col justify-between ${isMini ? 'p-2.5' : 'p-5 sm:p-7'} ${className}`}>
+          {/* Top-Right Quadrant Photo Inset */}
+          <div className="relative z-10 w-full flex justify-end">
+            <div className="w-[48%] aspect-[3/4] rounded-2xs overflow-hidden shadow-sm bg-stone-900 border border-amber-950/20">
+              {activeImage ? (
+                <BlurUpImage
+                  src={activeImage}
+                  alt={activeHeadline}
+                  aspectRatio="h-full w-full"
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full bg-stone-800" />
+              )}
+            </div>
+          </div>
+
+          {/* Bottom-Left Bold Contemporary Type */}
+          <div className="relative z-10 space-y-1 sm:space-y-1.5 max-w-[210px] pb-1">
+            <h2 className={`font-sans font-extrabold text-stone-950 tracking-tight leading-tight ${isMini ? 'text-xs sm:text-base' : 'text-2xl sm:text-4xl md:text-5xl'}`}>
+              {activeHeadline}
+            </h2>
+            <p className={`font-sans text-stone-950/90 leading-relaxed font-medium ${isMini ? 'text-[6px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
+              {activeMessage}
+            </p>
+          </div>
+        </div>
+      );
+
+    // -------------------------------------------------------------------------
+    // 30. architectural-inset (eid-arch-shadow)
+    // -------------------------------------------------------------------------
+    case 'architectural-inset':
+      return (
+        <div className={`relative w-full h-full bg-[#B5BAA3] text-[#222A20] overflow-hidden select-none flex flex-col justify-between ${isMini ? 'p-2.5' : 'p-5 sm:p-7'} ${className}`}>
+          {/* Upper-Right Architectural Photo Inset */}
+          <div className="relative z-10 w-full flex justify-end">
+            <div className="w-[46%] aspect-[3/4] rounded-2xs overflow-hidden shadow-sm bg-stone-800 border border-stone-600/30">
+              {activeImage ? (
+                <BlurUpImage
+                  src={activeImage}
+                  alt={activeHeadline}
+                  aspectRatio="h-full w-full"
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full bg-stone-700" />
+              )}
+            </div>
+          </div>
+
+          {/* Bottom-Left Elegant Serif Typography */}
+          <div className="relative z-10 space-y-1 sm:space-y-2 max-w-[220px] pb-1">
+            <h2 className={`font-serif font-medium text-[#222A20] tracking-tight leading-none ${isMini ? 'text-sm sm:text-lg' : 'text-2xl sm:text-5xl md:text-6xl'}`}>
+              {activeHeadline}
+            </h2>
+            <p className={`font-serif text-[#2F3B2C] leading-relaxed font-light ${isMini ? 'text-[6px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
+              {activeMessage}
+            </p>
+          </div>
+        </div>
+      );
+
+    // -------------------------------------------------------------------------
+    // 31. edge-bleed-left-strip (avurudu-sunlit-marigolds)
+    // -------------------------------------------------------------------------
+    case 'edge-bleed-left-strip':
+      return (
+        <div className={`relative w-full h-full bg-[#FAF7F0] text-[#26231E] overflow-hidden select-none flex ${className}`}>
+          {/* Full-Height Left Bleed Photo Strip */}
+          <div className="w-[38%] h-full relative overflow-hidden bg-amber-900">
+            {activeImage ? (
+              <BlurUpImage
+                src={activeImage}
+                alt={activeHeadline}
+                aspectRatio="h-full w-full"
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="w-full h-full bg-amber-800" />
+            )}
+          </div>
+
+          {/* Right Content Area */}
+          <div className={`w-[62%] h-full flex flex-col justify-center space-y-2 sm:space-y-3 z-10 ${isMini ? 'p-2' : 'p-4 sm:p-6'}`}>
+            <h2 className={`font-serif font-bold text-amber-900 tracking-tight leading-snug ${isMini ? 'text-[11px] sm:text-xs' : 'text-lg sm:text-2xl md:text-3xl'}`}>
+              {activeHeadline}
+            </h2>
+            <p className={`font-serif text-stone-700 leading-relaxed font-normal ${isMini ? 'text-[6px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
+              {activeMessage}
+            </p>
+            {recipientName && (
+              <span className={`font-serif italic text-amber-800/90 pt-1 ${isMini ? 'text-[5px]' : 'text-xs'}`}>
+                To {recipientName}
+              </span>
+            )}
+          </div>
+        </div>
+      );
+
+    // -------------------------------------------------------------------------
+    // 32. swiss-editorial-type (diwali-saffron-type)
+    // -------------------------------------------------------------------------
+    case 'swiss-editorial-type':
+      return (
+        <div className={`relative w-full h-full bg-[#D37B1E] text-white flex flex-col justify-between overflow-hidden select-none ${isMini ? 'p-2.5' : 'p-5 sm:p-7'} ${className}`}>
+          {/* Top Headline in Punchy Swiss Type */}
+          <div className="relative z-10 space-y-1 pt-1">
+            <h2 className={`font-sans font-black uppercase tracking-tighter text-white leading-none ${isMini ? 'text-lg sm:text-xl' : 'text-3xl sm:text-5xl md:text-6xl'}`}>
+              {activeHeadline}
+            </h2>
+          </div>
+
+          {/* Bottom Message in Crisp Clean Sans */}
+          <div className="relative z-10 space-y-1.5 pb-1 max-w-sm">
+            <p className={`font-sans font-normal text-white/95 leading-relaxed ${isMini ? 'text-[6px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
+              {activeMessage}
+            </p>
+            <div className={`text-white/70 font-mono tracking-widest uppercase pt-1 ${isMini ? 'text-[5px]' : 'text-[8px]'}`}>
+              DIWALI • FESTIVAL OF LIGHTS
+            </div>
+          </div>
+        </div>
+      );
+
+    // -------------------------------------------------------------------------
+    // 33. botanical-scan-asymmetric (mothers-pressed-rose)
+    // -------------------------------------------------------------------------
+    case 'botanical-scan-asymmetric':
+      return (
+        <div className={`relative w-full h-full bg-[#FBF9F5] text-[#2A2624] overflow-hidden select-none flex flex-col justify-between ${isMini ? 'p-2.5' : 'p-5 sm:p-7'} ${className}`}>
+          {/* Center-Right Flatbed Pressed Botanical Scan */}
+          <div className="absolute top-4 right-4 sm:top-8 sm:right-8 w-[50%] h-[68%] z-10 pointer-events-none flex items-center justify-center">
+            {activeImage ? (
+              <img
+                src={activeImage}
+                alt={activeHeadline}
+                className="w-full h-full object-contain filter drop-shadow-xs"
+              />
+            ) : null}
+          </div>
+
+          {/* Spacer to push typography to bottom-left */}
+          <div className="flex-1" />
+
+          {/* Bottom-Left Understated Serif Typography */}
+          <div className="relative z-20 space-y-1 sm:space-y-1.5 max-w-[220px] pb-1">
+            <h2 className={`font-serif font-normal text-stone-900 tracking-tight leading-none ${isMini ? 'text-sm sm:text-lg' : 'text-2xl sm:text-5xl md:text-6xl'}`}>
+              {activeHeadline}
+            </h2>
+            <p className={`font-serif italic text-stone-600 leading-relaxed font-light ${isMini ? 'text-[6px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
+              {activeMessage}
+            </p>
+          </div>
+        </div>
+      );
+
+    // -------------------------------------------------------------------------
+    // 34. quiet-corner-letterpress (mothers-poem-letterpress)
+    // -------------------------------------------------------------------------
+    case 'quiet-corner-letterpress':
+      return (
+        <div className={`relative w-full h-full bg-[#F2EFEB] text-[#262626] flex flex-col justify-end overflow-hidden select-none ${isMini ? 'p-3' : 'p-6 sm:p-9'} ${className}`}>
+          {/* 75% Negative Space Quiet Corner Typography */}
+          <div className="relative z-10 space-y-2 sm:space-y-3 pb-2 sm:pb-4 max-w-sm">
+            <h2 className={`font-serif font-normal tracking-wide text-stone-900 leading-tight ${isMini ? 'text-sm sm:text-base' : 'text-2xl sm:text-4xl'}`}>
+              {activeHeadline}
+            </h2>
+            <p className={`font-serif italic text-stone-600 leading-relaxed font-light ${isMini ? 'text-[6px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
+              {activeMessage}
+            </p>
+          </div>
+        </div>
+      );
+
+    // -------------------------------------------------------------------------
+    // 35. top-left-mono-photo (fathers-coastal-monochrome)
+    // -------------------------------------------------------------------------
+    case 'top-left-mono-photo':
+      return (
+        <div className={`relative w-full h-full bg-[#DED6C7] text-[#212121] overflow-hidden select-none flex flex-col justify-between ${isMini ? 'p-2.5' : 'p-5 sm:p-7'} ${className}`}>
+          {/* Top-Left Monochrome Photo Inset */}
+          <div className="relative z-10 w-[46%] aspect-[3/4] rounded-2xs overflow-hidden shadow-sm bg-stone-900 border border-stone-500/20">
+            {activeImage ? (
+              <BlurUpImage
+                src={activeImage}
+                alt={activeHeadline}
+                aspectRatio="h-full w-full"
+                className="w-full h-full object-cover grayscale"
+              />
+            ) : (
+              <div className="w-full h-full bg-stone-700" />
+            )}
+          </div>
+
+          {/* Bottom-Right Typography */}
+          <div className="relative z-10 text-right space-y-1 sm:space-y-1.5 ml-auto max-w-[210px] pb-1">
+            <h2 className={`font-sans font-bold text-stone-900 tracking-tight leading-tight ${isMini ? 'text-xs sm:text-base' : 'text-2xl sm:text-4xl'}`}>
+              {activeHeadline}
+            </h2>
+            <p className={`font-sans text-stone-700 leading-relaxed font-normal ${isMini ? 'text-[6px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
+              {activeMessage}
+            </p>
+          </div>
+        </div>
+      );
+
+    // -------------------------------------------------------------------------
+    // 36. architectural-edge-band (fathers-navy-architect)
+    // -------------------------------------------------------------------------
+    case 'architectural-edge-band':
+      return (
+        <div className={`relative w-full h-full bg-[#F5F3ED] text-[#1A202C] overflow-hidden select-none flex ${className}`}>
+          {/* Architectural Slate-Blue Left Edge Band (12% width) */}
+          <div className="w-[12%] h-full bg-[#3A4D5E]" />
+
+          {/* Content Area */}
+          <div className={`w-[88%] h-full flex flex-col justify-between ${isMini ? 'p-2.5' : 'p-5 sm:p-7'}`}>
+            <div className="space-y-2 sm:space-y-3 pt-2">
+              <h2 className={`font-serif font-bold text-slate-900 tracking-tight leading-snug ${isMini ? 'text-xs sm:text-base' : 'text-2xl sm:text-4xl'}`}>
+                {activeHeadline}
+              </h2>
+              <p className={`font-sans text-stone-700 leading-relaxed font-normal max-w-sm ${isMini ? 'text-[6px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
+                {activeMessage}
+              </p>
+            </div>
+            {recipientName && (
+              <span className={`font-serif italic text-slate-800 ${isMini ? 'text-[5px]' : 'text-xs'}`}>
+                To {recipientName}
+              </span>
+            )}
           </div>
         </div>
       );

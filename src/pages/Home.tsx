@@ -357,6 +357,10 @@ export default function Home() {
                       <div className="w-full overflow-hidden bg-stone-100 border-b border-stone-100">
                         <CardTemplatePreview
                           title={template.title}
+                          templateId={template.id}
+                          headline={template.headline}
+                          message={template.defaultMessage}
+                          image={template.image}
                           design={template.design}
                           fullPreview={true}
                           priority={false}
