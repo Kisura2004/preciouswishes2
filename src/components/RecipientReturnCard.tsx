@@ -84,7 +84,7 @@ export default function RecipientReturnCard({ senderName = 'Friend', defaultOcca
   const shareWhatsApp = () => {
     if (!generatedLink) return;
     const forName = recipientName.trim() || senderName;
-    const text = encodeURIComponent(`Hi ${forName}! I sent you a greeting card back! Open your card here: ${generatedLink}`);
+    const text = encodeURIComponent(`Hi ${forName}! I sent you a greeting card back on PreciousWishes! Open your card here: ${generatedLink}`);
     window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
   };
 

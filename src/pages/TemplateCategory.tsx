@@ -508,32 +508,13 @@ export default function TemplateCategory() {
         </div>
       </section>
 
-      {/* RELATED CATEGORIES & POPULAR WISHES DIRECTORY (INTERNAL LINKING) */}
+      {/* RELATED CATEGORIES DIRECTORY (MINIMALIST) */}
       <PopularWishesDirectory
         currentCategory={occId}
-        title={`Explore Related Categories & Occasion Cards`}
-        subtitle={`Looking for another celebration? Browse our curated collection of free digital cards with 3D unboxing envelopes and procedural audio.`}
-        limit={8}
+        title="Explore Related Occasions"
+        subtitle="Browse more digital cards with 3D folding envelopes and soothing acoustic soundtracks."
+        limit={4}
       />
-
-      {/* BOTTOM CALL TO ACTION */}
-      <section className="text-center py-8 border-t border-stone-200/70 space-y-4">
-        <h3 className="text-xl font-serif font-bold text-stone-950">
-          Ready to Craft Your Custom {occasionData.label} Card?
-        </h3>
-        <p className="text-xs text-stone-500 font-light max-w-md mx-auto leading-relaxed">
-          Open our visual, 100% free digital atelier and bring comforting words, customized photos, and delightful musical chimes to your recipient today.
-        </p>
-        <div className="pt-2">
-          <Link
-            to={`/create?occasion=${occId}`}
-            className="inline-flex items-center gap-2 rounded-full bg-stone-950 hover:bg-stone-900 text-white px-8 py-3.5 text-xs font-bold transition shadow-xs cursor-pointer active:scale-97"
-          >
-            <span>Launch {occasionData.label} Canvas</span>
-            <Send size={13} className="text-amber-400" />
-          </Link>
-        </div>
-      </section>
 
       {/* FULL TEMPLATE PREVIEW MODAL */}
       <TemplatePreviewModal

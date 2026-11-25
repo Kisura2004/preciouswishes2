@@ -299,8 +299,8 @@ export default function DeepawaliCard() {
     const sName = currentSender;
     const rName = currentRecipient;
     const msg = rName
-      ? `Shubh Deepawali ${rName}! ${sName} sent you an auspicious Deepawali greeting card with glowing diyas, rangoli, and festive chimes. Open your card here: ${url}`
-      : `Shubh Deepawali! ${sName} sent you an interactive festival greeting card with glowing diyas and rangoli. Open your card here: ${url}`;
+      ? `Shubh Deepawali ${rName}! ${sName} sent you an auspicious Deepawali greeting card on PreciousWishes. Open your card here: ${url}`
+      : `Shubh Deepawali! ${sName} sent you an interactive festival greeting card on PreciousWishes. Open your card here: ${url}`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank');
   };
 

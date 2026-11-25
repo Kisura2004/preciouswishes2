@@ -31,8 +31,8 @@ export async function exportCardAsImage(
   design: CardDesign,
   options: ExportOptions = {}
 ): Promise<CardExportResult> {
-  const ratioKey = (design.aspectRatio || 'landscape') as 'landscape' | 'portrait' | 'square';
-  const profile = RATIO_PROFILES[ratioKey] || RATIO_PROFILES.landscape;
+  const ratioKey = 'portrait' as const;
+  const profile = RATIO_PROFILES.portrait;
   const scaleMultiplier = options.scale || 2.0; // 2x crisp HD by default
   const isFoldMode = options.mode === 'fold';
   const isCoverOnly = options.mode === 'cover';
@@ -306,7 +306,38 @@ export async function exportCardAsImage(
       cardDiv.appendChild(patternDiv);
     }
 
-    // 3. Border styling
+    // 3. Border styling & layout accents
+    if (design.layoutVariant === 'ochre-split-harvest') {
+      const band = document.createElement('div');
+      band.style.position = 'absolute';
+      band.style.top = '0'; band.style.bottom = '0'; band.style.left = '0';
+      band.style.width = '48%'; band.style.background = '#D69A3A';
+      band.style.zIndex = '0';
+      cardDiv.appendChild(band);
+    } else if (design.layoutVariant === 'sienna-scallop-arch') {
+      const topPanel = document.createElement('div');
+      topPanel.style.position = 'absolute';
+      topPanel.style.top = '0'; topPanel.style.left = '0'; topPanel.style.right = '0';
+      topPanel.style.height = '58%'; topPanel.style.background = '#B85335';
+      topPanel.style.zIndex = '0';
+      cardDiv.appendChild(topPanel);
+    } else if (design.layoutVariant === 'architectural-edge-band' || design.layoutVariant === 'vermillion-edge-band') {
+      const band = document.createElement('div');
+      band.style.position = 'absolute';
+      band.style.top = '0'; band.style.bottom = '0'; band.style.left = '0';
+      band.style.width = '12%';
+      band.style.background = design.layoutVariant === 'vermillion-edge-band' ? '#2B3E2F' : '#3A4D5E';
+      band.style.zIndex = '0';
+      cardDiv.appendChild(band);
+    } else if (design.layoutVariant === 'plum-double-border' || design.layoutVariant === 'monogram-foil' || design.layoutVariant === 'luxury-foil') {
+      const f = document.createElement('div');
+      f.style.position = 'absolute';
+      f.style.inset = '16px';
+      f.style.border = design.layoutVariant === 'plum-double-border' ? '1px solid rgba(249,230,234,0.4)' : '1px solid rgba(245,158,11,0.4)';
+      f.style.pointerEvents = 'none'; f.style.zIndex = '1';
+      cardDiv.appendChild(f);
+    }
+
     if (design.borderStyle && design.borderStyle !== 'none') {
       const borderDiv = document.createElement('div');
       borderDiv.style.position = 'absolute';

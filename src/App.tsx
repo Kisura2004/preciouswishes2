@@ -23,7 +23,6 @@ const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const TermsOfService = lazy(() => import('./pages/TermsOfService'));
 const Blog = lazy(() => import('./pages/Blog'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
-const Gallery = lazy(() => import('./pages/Gallery'));
 const Admin = lazy(() => import('./pages/Admin'));
 const WishCard = lazy(() => import('./pages/WishCard'));
 const WishesLibrary = lazy(() => import('./pages/WishesLibrary'));
@@ -390,7 +389,7 @@ export default function App() {
               <Route path="/v/:shareId" element={<Create />} />
               <Route path="/templates" element={<Templates />} />
               <Route path="/templates/:category" element={<TemplateCategory />} />
-              <Route path="/gallery" element={<Gallery />} />
+              <Route path="/gallery" element={<Navigate to="/templates" replace />} />
               <Route path="/wish" element={<WishCard />} />
               <Route path="/w/:wishId" element={<UniversalWishLoader />} />
               <Route path="/w" element={<UniversalWishLoader />} />

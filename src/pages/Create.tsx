@@ -48,22 +48,21 @@ import {
   Sparkles
 } from 'lucide-react';
 import { ColorAndStyleStudio } from '../components/ColorAndStyleStudio';
-import { RatioIcon } from '../components/RatioIcon';
 import { HelpTooltip } from '../components/HelpTooltip';
 import { BirthdayCakePicker } from '../components/BirthdayCakePicker';
 import { OccasionIcon } from '../components/OccasionIcon';
 import { CardDesign, CardElement, CardOccasion, UserPhoto } from '../types';
-import { 
-  OCCASIONS_LIST, 
-  QUICK_BUILD_TEMPLATES, 
+import {
+  OCCASIONS_LIST,
+  QUICK_BUILD_TEMPLATES,
   TEMPLATE_STOCK_BACKGROUNDS,
-  FONTS_LIST, 
+  FONTS_LIST,
   TEXT_GRADIENTS,
   PRESET_BACKGROUND_IMAGES,
   STOCK_PHOTOS_GALLERY,
-  STICKERS_GALLERY, 
-  RATIO_PROFILES, 
-  BIRTHDAY_CAKES_LIST 
+  STICKERS_GALLERY,
+  RATIO_PROFILES,
+  BIRTHDAY_CAKES_LIST
 } from '../constants';
 import { useSiteConfig } from '../context/SiteConfigContext';
 import { MELODIES, globalSynth } from '../utils/audioSynth';
@@ -92,20 +91,6 @@ export default function Create() {
 
   // Preview Mode: 'flat' (Interactive Canvas Studio) or '3D' (Realistic Envelope Simulation)
   const [canvasOption, setCanvasOption] = useState<'flat' | '3D'>('flat');
-
-  // Initial Ratio Picker Dialog (active when starting fresh without template/custom params)
-  const [isRatioModalOpen, setIsRatioModalOpen] = useState<boolean>(() => {
-    try {
-      const urlParams = new URLSearchParams(window.location.search);
-      const hasTemplate = !!urlParams.get('template');
-      const hasOccasion = !!urlParams.get('occasion');
-      const hasCustomHandoff = !!sessionStorage.getItem('preciouswishes_custom_design');
-      const hasAlreadyChosen = sessionStorage.getItem('preciouswishes_ratio_chosen') === 'true';
-      return !hasTemplate && !hasOccasion && !hasCustomHandoff && !hasAlreadyChosen;
-    } catch {
-      return false;
-    }
-  });
 
   // Canvas Zoom Level (1 = 100%, 0.85 = 85%, 1.25 = 125%)
   const [zoomLevel, setZoomLevel] = useState<number>(1);
@@ -163,7 +148,7 @@ export default function Create() {
   const [downloadExportMode, setDownloadExportMode] = useState<'flat' | 'fold' | 'cover'>('fold');
   const [isExportingImage, setIsExportingImage] = useState<boolean>(false);
 
-  // Active Design State
+  // Active Design State (Canonical 5:7 Portrait Canvas)
   const [design, setDesignState] = useState<CardDesign>({
     occasion: 'birthday',
     backgroundColor: '#fffdfa',
@@ -175,12 +160,13 @@ export default function Create() {
         id: 'init_title',
         type: 'text',
         x: 50,
-        y: 20,
+        y: 16,
+        width: 400,
         rotation: 0,
         zIndex: 1,
         text: 'HAPPY BIRTHDAY',
         fontFamily: 'font-serif',
-        fontSize: 32,
+        fontSize: 36,
         color: '#1c1917',
         align: 'center',
         bold: true
@@ -189,14 +175,13 @@ export default function Create() {
         id: 'init_cake',
         type: 'image',
         x: 50,
-        y: 50,
-        width: 170,
-        height: 120,
+        y: 47,
+        width: 340,
+        height: 240,
         rotation: 0,
         zIndex: 2,
         src: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=80',
         name: 'Chocolate Ganache & Berry Cake',
-        aspectRatio: 'landscape',
         borderRadius: 12
       },
       {
@@ -204,11 +189,12 @@ export default function Create() {
         type: 'text',
         x: 50,
         y: 80,
+        width: 390,
         rotation: 0,
         zIndex: 3,
         text: 'Wishing you a joyful day filled with laughter, warm smiles, and endless happiness!',
         fontFamily: 'font-sans',
-        fontSize: 15,
+        fontSize: 17,
         color: '#44403c',
         align: 'center'
       }
@@ -267,20 +253,6 @@ export default function Create() {
     });
   };
 
-  const handleSelectRatioAndGoToCanvas = (ratioKey: 'portrait' | 'landscape' | 'square') => {
-    setDesign((prev) => {
-      const current = prev.aspectRatio || 'portrait';
-      const adapted = current === ratioKey ? prev.elements : adaptElementsForRatio(prev.elements, current, ratioKey);
-      return { ...prev, aspectRatio: ratioKey, elements: adapted };
-    });
-    try {
-      sessionStorage.setItem('preciouswishes_ratio_chosen', 'true');
-    } catch {}
-    setIsRatioModalOpen(false);
-    setCanvasOption('flat');
-    setSelectedElementId(null);
-  };
-
   const handleUndo = () => {
     if (historyPast.length === 0) return;
     const previous = historyPast[historyPast.length - 1];
@@ -332,7 +304,45 @@ export default function Create() {
     description: "Design customized digital greeting cards with interactive preview, typography, custom colors, photo assets, and high-resolution export.",
     keywords: "card editor, greeting card studio, custom ecard designer, birthday card maker",
     canonicalUrl: "https://preciouswishes.com/create",
-    noindex: isParameterized
+    noindex: isParameterized,
+    structuredData: isParameterized
+      ? undefined
+      : [
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://preciouswishes.com/" },
+            { "@type": "ListItem", "position": 2, "name": "Card Studio", "item": "https://preciouswishes.com/create" }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Product",
+          "name": "Card Studio Builder - Free Online E-Cards",
+          "description": "Create, customize, and deliver bespoke digital greeting cards with music and 3D animations.",
+          "image": "https://preciouswishes.com/preview-banner.png",
+          "brand": { "@type": "Brand", "name": "PreciousWishes" },
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "HowTo",
+          "name": "How to Create and Share a Personalized 3D Greeting Card",
+          "description": "Design a portrait greeting card with custom typography, photos, and soothing melodies, then share via a short link on WhatsApp or email.",
+          "totalTime": "PT1M",
+          "step": [
+            { "@type": "HowToStep", "position": 1, "name": "Pick an Editorial Template", "text": "Choose a portrait greeting card template or start from a blank 5:7 studio canvas." },
+            { "@type": "HowToStep", "position": 2, "name": "Personalize Text, Photos & Music", "text": "Customize messages, fonts, uploaded images, stickers, and soundtrack." },
+            { "@type": "HowToStep", "position": 3, "name": "Share Short 3D Card Link", "text": "Generate your short PreciousWishes link to send via WhatsApp or email." }
+          ]
+        }
+      ]
   });
 
   // Handle URL params and Gallery custom card handoff
@@ -343,6 +353,10 @@ export default function Create() {
         sessionStorage.removeItem('preciouswishes_custom_design');
         const customDesign = JSON.parse(galleryDesignStr);
         if (customDesign && typeof customDesign === 'object') {
+          if (customDesign.aspectRatio && customDesign.aspectRatio !== 'portrait' && Array.isArray(customDesign.elements)) {
+            customDesign.elements = adaptElementsForRatio(customDesign.elements, customDesign.aspectRatio, 'portrait');
+          }
+          customDesign.aspectRatio = 'portrait';
           setDesignState(customDesign);
           window.scrollTo({ top: 0, behavior: 'instant' });
           return;
@@ -359,7 +373,7 @@ export default function Create() {
       const match = QUICK_BUILD_TEMPLATES.find(t => t.id === templateId);
       if (match) {
         const loadedDesign = JSON.parse(JSON.stringify(match.design));
-        loadedDesign.aspectRatio = loadedDesign.aspectRatio || 'portrait';
+        loadedDesign.aspectRatio = 'portrait';
         setDesignState(loadedDesign);
         window.scrollTo({ top: 0, behavior: 'instant' });
         return;
@@ -370,7 +384,7 @@ export default function Create() {
       const templatesForOccasion = QUICK_BUILD_TEMPLATES.filter(t => t.occasion === occasionParam);
       if (templatesForOccasion.length > 0) {
         const loadedDesign = JSON.parse(JSON.stringify(templatesForOccasion[0].design));
-        loadedDesign.aspectRatio = loadedDesign.aspectRatio || 'portrait';
+        loadedDesign.aspectRatio = 'portrait';
         setDesignState(loadedDesign);
       } else {
         setDesignState(prev => ({ ...prev, occasion: occasionParam as CardOccasion, aspectRatio: 'portrait' }));
@@ -569,11 +583,14 @@ export default function Create() {
       shortId += chars.charAt(Math.floor(Math.random() * chars.length));
     }
 
-    const baseHost = window.location.origin.length <= 35 
-      ? window.location.origin 
-      : 'https://preciouswishes.com';
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://preciouswishes.com';
+    const baseHost =
+      origin.includes('localhost') || origin.includes('127.0.0.1')
+        ? origin
+        : 'https://preciouswishes.com';
 
     const cleanDesign = JSON.parse(JSON.stringify(design));
+    cleanDesign.aspectRatio = 'portrait';
 
     if (cleanDesign.backgroundImage && cleanDesign.backgroundImage.startsWith('data:image')) {
       cleanDesign.backgroundImage = await compressImageBase64(cleanDesign.backgroundImage, 500, 0.75);
@@ -593,8 +610,7 @@ export default function Create() {
       }
     }
 
-    const serialized = serializeCard(cleanDesign);
-    const shortUrl = `${baseHost}/c/${shortId}#c=${serialized}`;
+    let savedRemotely = false;
 
     try {
       await setDoc(doc(db, 'shared_cards', shortId), {
@@ -602,19 +618,27 @@ export default function Create() {
         design: cleanDesign,
         createdAt: new Date().toISOString()
       });
+      savedRemotely = true;
     } catch (fbErr) {
       console.warn('Firebase direct save warning:', fbErr);
     }
 
     try {
-      await fetch('/api/share', {
+      const res = await fetch('/api/share', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id: shortId, design: cleanDesign })
       });
+      if (res.ok) {
+        savedRemotely = true;
+      }
     } catch (apiErr) {
       console.warn('Express server share endpoint warning:', apiErr);
     }
+
+    const shortUrl = savedRemotely
+      ? `${baseHost}/c/${shortId}`
+      : `${baseHost}/c/${shortId}#card=${serializeCard(cleanDesign)}`;
 
     try {
       await navigator.clipboard.writeText(shortUrl);
@@ -662,13 +686,13 @@ export default function Create() {
 
   return (
     <div className="h-[100dvh] w-full max-w-full flex flex-col font-sans select-none overflow-hidden bg-stone-100 text-stone-900">
-      
+
       {/* 1. TOP HEADER WITH REAL-TIME ACTIONS */}
       <header className="bg-white border-b border-stone-200/90 px-2 sm:px-4 md:px-6 py-2 sm:py-2.5 flex items-center justify-between gap-1 sm:gap-3 shrink-0 z-30 shadow-xs w-full max-w-full">
-        
+
         {/* Left: Back & Card Occasion & Ratio */}
         <div className="flex items-center gap-1 sm:gap-2.5 shrink-0 min-w-0">
-          <button 
+          <button
             type="button"
             onClick={() => navigate('/')}
             className="flex items-center gap-1 text-xs font-semibold text-stone-600 hover:text-stone-900 py-1.5 px-1.5 sm:px-2 rounded-lg hover:bg-stone-100 transition cursor-pointer shrink-0"
@@ -688,27 +712,9 @@ export default function Create() {
             </h1>
           </div>
 
-          <div className="h-4 w-px bg-stone-200 hidden lg:block shrink-0" />
-
-          {/* Aspect Ratio Selector - visible on lg+ screens; on smaller screens ratio is accessible via inspector & canvas footer */}
-          <div className="hidden lg:flex items-center bg-stone-100 p-0.5 rounded-xl border border-stone-200 shrink-0" title="Select Card Aspect Ratio">
-            {(['portrait', 'landscape', 'square'] as const).map((ratioKey) => (
-              <button
-                key={ratioKey}
-                type="button"
-                onClick={() => handleSelectRatioAndGoToCanvas(ratioKey)}
-                className={`p-1 sm:px-2 sm:py-1 rounded-lg text-xs font-bold capitalize transition cursor-pointer flex items-center gap-1 ${
-                  (design.aspectRatio || 'portrait') === ratioKey
-                    ? 'bg-amber-400 text-stone-950 shadow-3xs'
-                    : 'text-stone-600 hover:text-stone-900'
-                }`}
-                title={`Aspect ratio: ${ratioKey} - Switch to ratio and preview canvas`}
-              >
-                <RatioIcon ratio={ratioKey} className="w-3.5 h-3.5 shrink-0" />
-                <span className="hidden xl:inline">{ratioKey}</span>
-              </button>
-            ))}
-          </div>
+          <span className="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full bg-stone-100 border border-stone-200 text-[10px] font-mono font-bold text-stone-600">
+            5:7 Portrait
+          </span>
         </div>
 
         {/* Center: View Switcher (Studio Canvas vs 3D Simulation) */}
@@ -717,11 +723,10 @@ export default function Create() {
             <button
               type="button"
               onClick={() => setCanvasOption('flat')}
-              className={`px-1.5 sm:px-3 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1 cursor-pointer ${
-                canvasOption === 'flat' 
-                  ? 'bg-stone-900 text-white shadow-xs' 
-                  : 'text-stone-600 hover:text-stone-900'
-              }`}
+              className={`px-1.5 sm:px-3 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1 cursor-pointer ${canvasOption === 'flat'
+                ? 'bg-stone-900 text-white shadow-xs'
+                : 'text-stone-600 hover:text-stone-900'
+                }`}
               title="Live Interactive Editing Canvas"
             >
               <Layers size={13} />
@@ -731,11 +736,10 @@ export default function Create() {
             <button
               type="button"
               onClick={() => setCanvasOption('3D')}
-              className={`px-1.5 sm:px-3 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1 cursor-pointer ${
-                canvasOption === '3D' 
-                  ? 'bg-stone-900 text-white shadow-xs' 
-                  : 'text-stone-600 hover:text-stone-900'
-              }`}
+              className={`px-1.5 sm:px-3 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1 cursor-pointer ${canvasOption === '3D'
+                ? 'bg-stone-900 text-white shadow-xs'
+                : 'text-stone-600 hover:text-stone-900'
+                }`}
               title="Interactive 3D Envelope Simulation"
             >
               <Eye size={13} />
@@ -753,11 +757,10 @@ export default function Create() {
               type="button"
               onClick={handleUndo}
               disabled={historyPast.length === 0}
-              className={`p-1 sm:p-1.5 rounded-lg text-xs font-bold transition ${
-                historyPast.length > 0 
-                  ? 'text-stone-800 hover:bg-white hover:shadow-3xs cursor-pointer' 
-                  : 'text-stone-300 cursor-not-allowed'
-              }`}
+              className={`p-1 sm:p-1.5 rounded-lg text-xs font-bold transition ${historyPast.length > 0
+                ? 'text-stone-800 hover:bg-white hover:shadow-3xs cursor-pointer'
+                : 'text-stone-300 cursor-not-allowed'
+                }`}
               title="Undo last edit (Cmd/Ctrl + Z)"
             >
               <Undo2 size={13} />
@@ -766,11 +769,10 @@ export default function Create() {
               type="button"
               onClick={handleRedo}
               disabled={historyFuture.length === 0}
-              className={`p-1 sm:p-1.5 rounded-lg text-xs font-bold transition ${
-                historyFuture.length > 0 
-                  ? 'text-stone-800 hover:bg-white hover:shadow-3xs cursor-pointer' 
-                  : 'text-stone-300 cursor-not-allowed'
-              }`}
+              className={`p-1 sm:p-1.5 rounded-lg text-xs font-bold transition ${historyFuture.length > 0
+                ? 'text-stone-800 hover:bg-white hover:shadow-3xs cursor-pointer'
+                : 'text-stone-300 cursor-not-allowed'
+                }`}
               title="Redo edit (Cmd/Ctrl + Y)"
             >
               <Redo2 size={13} />
@@ -813,11 +815,11 @@ export default function Create() {
 
       {/* 2. SPLIT WORKSPACE: PREVIEW CANVAS ON LEFT, RELEVANT SETTINGS ON RIGHT */}
       <div className="flex-1 flex flex-col lg:flex-row overflow-hidden relative">
-        
+
         {/* ======================================================== */}
         {/* INTERACTIVE PREVIEW & EDITING CANVAS STAGE (Top on mobile, Right on PC) */}
         {/* ======================================================== */}
-        <section 
+        <section
           aria-label="Live interactive card canvas preview"
           className="order-1 lg:order-2 flex-1 lg:h-full h-[47vh] sm:h-[49vh] min-h-[260px] max-h-[52vh] lg:max-h-none w-full min-w-0 bg-[#f3f1ec] relative flex flex-col overflow-hidden border-b lg:border-b-0 border-stone-200"
         >
@@ -905,9 +907,8 @@ export default function Create() {
                         const updated = design.elements.map(item => item.id === selectedElement.id ? { ...item, bold: !item.bold } : item);
                         setDesign({ ...design, elements: updated });
                       }}
-                      className={`p-1.5 rounded-lg text-xs font-bold transition ${
-                        selectedElement.bold ? 'bg-stone-900 text-white' : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
-                      }`}
+                      className={`p-1.5 rounded-lg text-xs font-bold transition ${selectedElement.bold ? 'bg-stone-900 text-white' : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
+                        }`}
                       title="Toggle Bold"
                     >
                       <Bold size={13} />
@@ -918,9 +919,8 @@ export default function Create() {
                         const updated = design.elements.map(item => item.id === selectedElement.id ? { ...item, italic: !item.italic } : item);
                         setDesign({ ...design, elements: updated });
                       }}
-                      className={`p-1.5 rounded-lg text-xs font-bold transition ${
-                        selectedElement.italic ? 'bg-stone-900 text-white' : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
-                      }`}
+                      className={`p-1.5 rounded-lg text-xs font-bold transition ${selectedElement.italic ? 'bg-stone-900 text-white' : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
+                        }`}
                       title="Toggle Italic"
                     >
                       <Italic size={13} />
@@ -936,9 +936,8 @@ export default function Create() {
                             const updated = design.elements.map(item => item.id === selectedElement.id ? { ...item, align } : item);
                             setDesign({ ...design, elements: updated });
                           }}
-                          className={`p-1 rounded text-xs transition ${
-                            (selectedElement.align || 'center') === align ? 'bg-white shadow-3xs text-stone-900 font-bold' : 'text-stone-500 hover:text-stone-800'
-                          }`}
+                          className={`p-1 rounded text-xs transition ${(selectedElement.align || 'center') === align ? 'bg-white shadow-3xs text-stone-900 font-bold' : 'text-stone-500 hover:text-stone-800'
+                            }`}
                           title={`Align ${align}`}
                         >
                           {align === 'left' && <AlignLeft size={13} />}
@@ -1107,26 +1106,6 @@ export default function Create() {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  {/* Aspect Ratio Selector Pills */}
-                  <div className="flex items-center bg-stone-100 p-0.5 rounded-xl border border-stone-200">
-                    {(['portrait', 'landscape', 'square'] as const).map((ratioKey) => (
-                      <button
-                        key={ratioKey}
-                        type="button"
-                        onClick={() => handleSelectRatioAndGoToCanvas(ratioKey)}
-                        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold capitalize transition cursor-pointer flex items-center gap-1 ${
-                          (design.aspectRatio || 'portrait') === ratioKey
-                            ? 'bg-amber-400 text-stone-950 shadow-3xs'
-                            : 'text-stone-600 hover:text-stone-900'
-                        }`}
-                        title={`Aspect ratio: ${ratioKey}`}
-                      >
-                        <RatioIcon ratio={ratioKey} className="w-3 h-3" />
-                        <span className="hidden sm:inline">{ratioKey}</span>
-                      </button>
-                    ))}
-                  </div>
-
                   {/* Camera Snap Shortcut */}
                   <button
                     type="button"
@@ -1165,9 +1144,9 @@ export default function Create() {
               />
             ) : (
               <div className="w-full h-full flex flex-col items-center justify-start sm:justify-center overflow-y-auto overflow-x-hidden p-1 sm:p-3">
-                <CardOpeningSimulation 
-                  design={design} 
-                  onUpdateDesign={setDesign} 
+                <CardOpeningSimulation
+                  design={design}
+                  onUpdateDesign={setDesign}
                   userZoom={zoomLevel}
                   onZoomChange={setZoomLevel}
                 />
@@ -1184,7 +1163,7 @@ export default function Create() {
                 <span className="hidden sm:inline font-normal text-stone-500"> • {RATIO_PROFILES[design.aspectRatio || 'portrait']?.name}</span>
               </span>
             </div>
-            
+
             {/* Download & Share Buttons below the canvas */}
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <button
@@ -1217,7 +1196,7 @@ export default function Create() {
         {/* ======================================================== */}
         {/* STUDIO CONTROLS & ASSETS (Left on PC, Bottom on mobile)  */}
         {/* ======================================================== */}
-        <aside 
+        <aside
           aria-label="Studio tools and inspector settings"
           className="order-2 lg:order-1 flex-1 lg:flex-none w-full lg:w-[390px] xl:w-[430px] lg:h-full bg-white border-r-0 lg:border-r border-stone-200/90 flex flex-col shadow-lg z-20 shrink-0 overflow-hidden"
         >
@@ -1241,11 +1220,10 @@ export default function Create() {
                     key={tab.id}
                     type="button"
                     onClick={() => setActivePanelTab(tab.id)}
-                    className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer ${
-                      isActive
-                        ? 'bg-stone-900 text-white shadow-xs'
-                        : 'bg-white border border-stone-200 text-stone-600 hover:text-stone-900 hover:bg-stone-100'
-                    }`}
+                    className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer ${isActive
+                      ? 'bg-stone-900 text-white shadow-xs'
+                      : 'bg-white border border-stone-200 text-stone-600 hover:text-stone-900 hover:bg-stone-100'
+                      }`}
                   >
                     <Icon size={14} className={isActive ? 'text-amber-400' : 'text-stone-400'} />
                     <span>{tab.label}</span>
@@ -1257,7 +1235,7 @@ export default function Create() {
 
           {/* PANEL SCROLLABLE CONTENT BODY */}
           <div className="flex-1 overflow-y-auto p-4 space-y-4">
-            
+
             {/* 1. INSPECTOR TAB (Adapts to selected element, or shows Card Canvas properties if none selected) */}
             {activePanelTab === 'inspector' && (
               <div className="space-y-4 text-left">
@@ -1348,9 +1326,8 @@ export default function Create() {
                                 const updated = design.elements.map(item => item.id === selectedElement.id ? { ...item, bold: !item.bold } : item);
                                 setDesign({ ...design, elements: updated });
                               }}
-                              className={`p-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                                selectedElement.bold ? 'bg-stone-900 text-white' : 'text-stone-700 hover:bg-stone-200'
-                              }`}
+                              className={`p-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${selectedElement.bold ? 'bg-stone-900 text-white' : 'text-stone-700 hover:bg-stone-200'
+                                }`}
                               title="Bold"
                             >
                               <Bold size={13} />
@@ -1362,9 +1339,8 @@ export default function Create() {
                                 const updated = design.elements.map(item => item.id === selectedElement.id ? { ...item, italic: !item.italic } : item);
                                 setDesign({ ...design, elements: updated });
                               }}
-                              className={`p-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                                selectedElement.italic ? 'bg-stone-900 text-white' : 'text-stone-700 hover:bg-stone-200'
-                              }`}
+                              className={`p-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${selectedElement.italic ? 'bg-stone-900 text-white' : 'text-stone-700 hover:bg-stone-200'
+                                }`}
                               title="Italic"
                             >
                               <Italic size={13} />
@@ -1380,9 +1356,8 @@ export default function Create() {
                                   const updated = design.elements.map(item => item.id === selectedElement.id ? { ...item, align } : item);
                                   setDesign({ ...design, elements: updated });
                                 }}
-                                className={`p-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                                  (selectedElement.align || 'center') === align ? 'bg-stone-900 text-white' : 'text-stone-600 hover:bg-stone-200'
-                                }`}
+                                className={`p-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${(selectedElement.align || 'center') === align ? 'bg-stone-900 text-white' : 'text-stone-600 hover:bg-stone-200'
+                                  }`}
                                 title={`Align ${align}`}
                               >
                                 {align === 'left' && <AlignLeft size={13} />}
@@ -1416,17 +1391,16 @@ export default function Create() {
                                 key={grad.name}
                                 type="button"
                                 onClick={() => {
-                                  const updated = design.elements.map(item => item.id === selectedElement.id ? { 
-                                    ...item, 
-                                    textGradient: grad.value === 'none' ? undefined : grad.value 
+                                  const updated = design.elements.map(item => item.id === selectedElement.id ? {
+                                    ...item,
+                                    textGradient: grad.value === 'none' ? undefined : grad.value
                                   } : item);
                                   setDesign({ ...design, elements: updated });
                                 }}
-                                className={`px-2 py-1 rounded-lg text-[10px] font-bold border transition cursor-pointer ${
-                                  (selectedElement.textGradient || 'none') === grad.value
-                                    ? 'border-amber-500 bg-amber-50 text-amber-900'
-                                    : 'border-stone-200 bg-white text-stone-600 hover:border-stone-300'
-                                }`}
+                                className={`px-2 py-1 rounded-lg text-[10px] font-bold border transition cursor-pointer ${(selectedElement.textGradient || 'none') === grad.value
+                                  ? 'border-amber-500 bg-amber-50 text-amber-900'
+                                  : 'border-stone-200 bg-white text-stone-600 hover:border-stone-300'
+                                  }`}
                               >
                                 {grad.name}
                               </button>
@@ -1649,28 +1623,10 @@ export default function Create() {
                       </div>
                     </div>
 
-                    {/* Aspect Ratio Selector */}
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between">
-                        <label className="text-[10px] font-bold text-stone-400 uppercase font-mono block">Card Aspect Ratio</label>
-                      </div>
-                      <div className="grid grid-cols-3 gap-2">
-                        {(['portrait', 'landscape', 'square'] as const).map(ratioKey => (
-                          <button
-                            key={ratioKey}
-                            type="button"
-                            onClick={() => handleSelectRatioAndGoToCanvas(ratioKey)}
-                            className={`p-3 rounded-xl border flex flex-col items-center gap-1.5 transition cursor-pointer ${
-                              (design.aspectRatio || 'portrait') === ratioKey
-                                ? 'bg-amber-100/70 border-amber-400 text-stone-950 font-bold shadow-3xs'
-                                : 'bg-white border-stone-200 text-stone-700 hover:bg-stone-50'
-                            }`}
-                          >
-                            <RatioIcon ratio={ratioKey} className="w-5 h-5 text-stone-800" />
-                            <span className="text-[11px] capitalize">{ratioKey}</span>
-                          </button>
-                        ))}
-                      </div>
+                    {/* Portrait Canvas Info */}
+                    <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-stone-50 border border-stone-200/80 text-[11px] text-stone-600">
+                      <span className="font-bold text-stone-800">Card Format</span>
+                      <span className="font-mono font-semibold text-amber-800 bg-amber-100/70 px-2 py-0.5 rounded-md">5:7 Portrait</span>
                     </div>
 
                     {/* Template Stock Backdrops & Paper Studio */}
@@ -1708,9 +1664,8 @@ export default function Create() {
                                   backgroundGradient: undefined
                                 }));
                               }}
-                              className={`group relative rounded-xl overflow-hidden border aspect-[4/3] cursor-pointer transition ${
-                                isActive ? 'ring-2 ring-amber-500 border-amber-500 shadow-sm' : 'border-stone-200 hover:border-amber-400'
-                              }`}
+                              className={`group relative rounded-xl overflow-hidden border aspect-[4/3] cursor-pointer transition ${isActive ? 'ring-2 ring-amber-500 border-amber-500 shadow-sm' : 'border-stone-200 hover:border-amber-400'
+                                }`}
                               title={`Apply "${bg.title}" backdrop`}
                             >
                               <BlurUpImage
@@ -1855,9 +1810,8 @@ export default function Create() {
                   <button
                     type="button"
                     onClick={() => setPhotosSubView('template_bgs')}
-                    className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap ${
-                      photosSubView === 'template_bgs' ? 'bg-stone-900 text-white shadow-3xs' : 'text-stone-600 hover:text-stone-900'
-                    }`}
+                    className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap ${photosSubView === 'template_bgs' ? 'bg-stone-900 text-white shadow-3xs' : 'text-stone-600 hover:text-stone-900'
+                      }`}
                   >
                     <LayoutTemplate size={12} className={photosSubView === 'template_bgs' ? 'text-amber-400' : 'text-amber-600'} />
                     <span>Template Backdrops</span>
@@ -1865,9 +1819,8 @@ export default function Create() {
                   <button
                     type="button"
                     onClick={() => setPhotosSubView('stock')}
-                    className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap ${
-                      photosSubView === 'stock' ? 'bg-stone-900 text-white shadow-3xs' : 'text-stone-600 hover:text-stone-900'
-                    }`}
+                    className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap ${photosSubView === 'stock' ? 'bg-stone-900 text-white shadow-3xs' : 'text-stone-600 hover:text-stone-900'
+                      }`}
                   >
                     <Search size={12} />
                     <span>Stock Photos</span>
@@ -1875,9 +1828,8 @@ export default function Create() {
                   <button
                     type="button"
                     onClick={() => setPhotosSubView('upload')}
-                    className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap ${
-                      photosSubView === 'upload' ? 'bg-stone-900 text-white shadow-3xs' : 'text-stone-600 hover:text-stone-900'
-                    }`}
+                    className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap ${photosSubView === 'upload' ? 'bg-stone-900 text-white shadow-3xs' : 'text-stone-600 hover:text-stone-900'
+                      }`}
                   >
                     <Upload size={12} />
                     <span>Uploads</span>
@@ -1885,9 +1837,8 @@ export default function Create() {
                   <button
                     type="button"
                     onClick={() => setPhotosSubView('cakes')}
-                    className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap ${
-                      photosSubView === 'cakes' ? 'bg-stone-900 text-white shadow-3xs' : 'text-stone-600 hover:text-stone-900'
-                    }`}
+                    className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap ${photosSubView === 'cakes' ? 'bg-stone-900 text-white shadow-3xs' : 'text-stone-600 hover:text-stone-900'
+                      }`}
                   >
                     <CakeIcon size={12} />
                     <span>Cakes</span>
@@ -1951,9 +1902,8 @@ export default function Create() {
                           key={cat.id}
                           type="button"
                           onClick={() => setTemplateBgOccasion(cat.id)}
-                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition cursor-pointer ${
-                            templateBgOccasion === cat.id ? 'bg-stone-900 text-white' : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
-                          }`}
+                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition cursor-pointer ${templateBgOccasion === cat.id ? 'bg-stone-900 text-white' : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                            }`}
                         >
                           {cat.label}
                         </button>
@@ -1995,11 +1945,10 @@ export default function Create() {
                                 backgroundGradient: undefined
                               }));
                             }}
-                            className={`group relative rounded-xl overflow-hidden border aspect-[4/3] bg-stone-100 cursor-pointer hover:shadow-md transition text-left ${
-                              isSelected
-                                ? 'ring-2 ring-amber-500 border-amber-500 shadow-md scale-[0.98]'
-                                : 'border-stone-200/90 hover:border-amber-400'
-                            }`}
+                            className={`group relative rounded-xl overflow-hidden border aspect-[4/3] bg-stone-100 cursor-pointer hover:shadow-md transition text-left ${isSelected
+                              ? 'ring-2 ring-amber-500 border-amber-500 shadow-md scale-[0.98]'
+                              : 'border-stone-200/90 hover:border-amber-400'
+                              }`}
                           >
                             <BlurUpImage
                               src={bg.thumb}
@@ -2050,9 +1999,8 @@ export default function Create() {
                           key={cat}
                           type="button"
                           onClick={() => setStockCategoryFilter(cat)}
-                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition cursor-pointer ${
-                            stockCategoryFilter === cat ? 'bg-stone-900 text-white' : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
-                          }`}
+                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition cursor-pointer ${stockCategoryFilter === cat ? 'bg-stone-900 text-white' : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                            }`}
                         >
                           {cat === 'all' ? 'All Photos' : cat}
                         </button>
@@ -2257,11 +2205,10 @@ export default function Create() {
                         key={cat.id}
                         type="button"
                         onClick={() => setStickerCategoryFilter(cat.id)}
-                        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition cursor-pointer flex items-center gap-1 ${
-                          isSelected
-                            ? 'bg-gradient-to-r from-amber-600 to-amber-700 text-white shadow-sm ring-1 ring-amber-400/50'
-                            : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
-                        }`}
+                        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition cursor-pointer flex items-center gap-1 ${isSelected
+                          ? 'bg-gradient-to-r from-amber-600 to-amber-700 text-white shadow-sm ring-1 ring-amber-400/50'
+                          : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                          }`}
                       >
                         {cat.label}
                       </button>
@@ -2363,11 +2310,10 @@ export default function Create() {
                     return (
                       <div
                         key={id}
-                        className={`p-3.5 rounded-2xl border transition flex items-center justify-between gap-3 ${
-                          isSelected
-                            ? 'bg-amber-50/80 border-amber-400 shadow-3xs'
-                            : 'bg-stone-50/70 border-stone-200/80 hover:bg-white'
-                        }`}
+                        className={`p-3.5 rounded-2xl border transition flex items-center justify-between gap-3 ${isSelected
+                          ? 'bg-amber-50/80 border-amber-400 shadow-3xs'
+                          : 'bg-stone-50/70 border-stone-200/80 hover:bg-white'
+                          }`}
                       >
                         <div className="space-y-1 flex-1 min-w-0">
                           <div className="flex items-center gap-2">
@@ -2406,9 +2352,8 @@ export default function Create() {
                                 setPreviewingTrackId(id);
                               }
                             }}
-                            className={`p-2 rounded-xl text-xs font-bold transition flex items-center justify-center cursor-pointer ${
-                              isPreviewing ? 'bg-amber-500 text-stone-950 shadow-3xs' : 'bg-stone-200 text-stone-700 hover:bg-stone-300'
-                            }`}
+                            className={`p-2 rounded-xl text-xs font-bold transition flex items-center justify-center cursor-pointer ${isPreviewing ? 'bg-amber-500 text-stone-950 shadow-3xs' : 'bg-stone-200 text-stone-700 hover:bg-stone-300'
+                              }`}
                             title={isPreviewing ? "Stop audio preview" : "Listen to melody"}
                           >
                             {isPreviewing ? <Square size={13} /> : <Play size={13} className="ml-0.5" />}
@@ -2417,11 +2362,10 @@ export default function Create() {
                           <button
                             type="button"
                             onClick={() => setDesign({ ...design, musicTrack: id })}
-                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-                              isSelected
-                                ? 'bg-stone-900 text-white'
-                                : 'bg-white border border-stone-200 hover:bg-stone-100 text-stone-700'
-                            }`}
+                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${isSelected
+                              ? 'bg-stone-900 text-white'
+                              : 'bg-white border border-stone-200 hover:bg-stone-100 text-stone-700'
+                              }`}
                           >
                             {isSelected ? 'Selected' : 'Use'}
                           </button>
@@ -2466,9 +2410,8 @@ export default function Create() {
                       key={occ}
                       type="button"
                       onClick={() => setTemplateOccasionFilter(occ)}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold capitalize whitespace-nowrap transition cursor-pointer ${
-                        templateOccasionFilter === occ ? 'bg-stone-900 text-white' : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
-                      }`}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold capitalize whitespace-nowrap transition cursor-pointer ${templateOccasionFilter === occ ? 'bg-stone-900 text-white' : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                        }`}
                     >
                       {occ === 'all' ? 'All Occasions' : occ}
                     </button>
@@ -2530,11 +2473,10 @@ export default function Create() {
                                   backgroundGradient: undefined
                                 }));
                               }}
-                              className={`flex-1 py-1.5 px-2 rounded-xl text-[10px] font-bold transition flex items-center justify-center gap-1 cursor-pointer border ${
-                                design.backgroundImage === tpl.design.backgroundImage
-                                  ? 'bg-amber-400 text-stone-950 border-amber-500 shadow-2xs'
-                                  : 'bg-stone-50 hover:bg-amber-50 text-stone-700 hover:text-amber-900 border-stone-200'
-                              }`}
+                              className={`flex-1 py-1.5 px-2 rounded-xl text-[10px] font-bold transition flex items-center justify-center gap-1 cursor-pointer border ${design.backgroundImage === tpl.design.backgroundImage
+                                ? 'bg-amber-400 text-stone-950 border-amber-500 shadow-2xs'
+                                : 'bg-stone-50 hover:bg-amber-50 text-stone-700 hover:text-amber-900 border-stone-200'
+                                }`}
                               title="Keep custom messages & stickers, only apply this template backdrop"
                             >
                               <LayoutTemplate size={10} />
@@ -2545,7 +2487,7 @@ export default function Create() {
                             type="button"
                             onClick={() => {
                               const copy = JSON.parse(JSON.stringify(tpl.design));
-                              copy.aspectRatio = copy.aspectRatio || 'portrait';
+                              copy.aspectRatio = 'portrait';
                               setDesign(copy, true);
                               setSelectedElementId(null);
                               setActivePanelTab('inspector');
@@ -2622,7 +2564,7 @@ export default function Create() {
                   try {
                     await navigator.clipboard.writeText(shareConfig.url);
                     setShareConfig({ ...shareConfig, copied: true });
-                  } catch {}
+                  } catch { }
                 }}
                 className="px-3 py-1.5 bg-stone-900 hover:bg-stone-800 text-white rounded-lg text-xs font-bold cursor-pointer transition shadow-3xs shrink-0 flex items-center gap-1 active:scale-95"
               >
@@ -2645,8 +2587,8 @@ export default function Create() {
                   onClick={async () => {
                     try {
                       await navigator.share({
-                        title: `${currentOccasionObj.label} Greeting Card`,
-                        text: `I made a personalized greeting card for you on PreciousWishes! Open it here:`,
+                        title: `PreciousWishes • ${currentOccasionObj.label} Card`,
+                        text: `✨ I made a personalized ${currentOccasionObj.label.toLowerCase()} card for you on PreciousWishes! Tap to unwrap your 3D envelope & music:`,
                         url: shareConfig.url
                       });
                     } catch {
@@ -2661,7 +2603,7 @@ export default function Create() {
                 </button>
               )}
               <a
-                href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`I made a personalized greeting card for you on PreciousWishes! Open it here: ${shareConfig.url}`)}`}
+                href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`✨ I sent you a personalized card on PreciousWishes!\nTap to open your 3D envelope & music: ${shareConfig.url}`)}`}
                 target="_blank"
                 rel="noreferrer"
                 className="flex-1 py-2 px-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer border border-emerald-200 active:scale-95 text-center"
@@ -2723,11 +2665,10 @@ export default function Create() {
                   type="button"
                   onClick={() => executeDownloadImage(item.id)}
                   disabled={isExportingImage}
-                  className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition cursor-pointer text-center ${
-                    downloadExportMode === item.id 
-                      ? 'bg-white text-stone-900 shadow-2xs border border-stone-200' 
-                      : 'text-stone-600 hover:text-stone-900'
-                  }`}
+                  className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition cursor-pointer text-center ${downloadExportMode === item.id
+                    ? 'bg-white text-stone-900 shadow-2xs border border-stone-200'
+                    : 'text-stone-600 hover:text-stone-900'
+                    }`}
                 >
                   {item.label}
                 </button>
@@ -2759,122 +2700,6 @@ export default function Create() {
                 <Download size={13} />
                 <span>Download PNG Again</span>
               </a>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* 4. Initial Aspect Ratio Picker Modal ("after selecting a ratio it should go straight to the edit/preview canvas") */}
-      {isRatioModalOpen && (
-        <div className="fixed inset-0 z-50 bg-stone-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-          <div className="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-stone-200/90 animate-in fade-in zoom-in-95 duration-200">
-            {/* Modal Header */}
-            <div className="p-5 sm:p-6 pb-4 border-b border-stone-100 flex items-start justify-between">
-              <div>
-                <span className="text-[11px] font-bold font-mono text-amber-600 uppercase tracking-widest block mb-1">
-                  Card Setup Studio
-                </span>
-                <h3 className="text-xl sm:text-2xl font-black text-stone-900 font-serif">
-                  Select Card Aspect Ratio
-                </h3>
-                <p className="text-xs sm:text-sm text-stone-500 mt-1">
-                  Choose your card format. After selecting a ratio, you'll go straight into the live interactive canvas.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => handleSelectRatioAndGoToCanvas(design.aspectRatio || 'portrait')}
-                className="p-1.5 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition cursor-pointer"
-                title="Continue straight to canvas"
-              >
-                <X size={20} />
-              </button>
-            </div>
-
-            {/* Ratio Cards Grid */}
-            <div className="p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-3.5">
-              {[
-                {
-                  id: 'portrait' as const,
-                  name: '5:7 Portrait',
-                  badge: 'Most Popular',
-                  desc: 'Classic tall greeting card. Ideal for Birthdays, Weddings & Anniversaries.',
-                  previewClass: 'w-14 h-20',
-                  dims: '1600 × 2240 px'
-                },
-                {
-                  id: 'landscape' as const,
-                  name: '4:3 Landscape',
-                  badge: 'Photo & Landscape',
-                  desc: 'Wide presentation card. Best for photo albums, scenery & panoramic messages.',
-                  previewClass: 'w-20 h-15',
-                  dims: '1600 × 1200 px'
-                },
-                {
-                  id: 'square' as const,
-                  name: '1:1 Square',
-                  badge: 'Modern & Social',
-                  desc: 'Contemporary square format. Perfect for Instagram sharing & keepsake notes.',
-                  previewClass: 'w-16 h-16',
-                  dims: '1600 × 1600 px'
-                }
-              ].map((item) => {
-                const isSelected = (design.aspectRatio || 'portrait') === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => handleSelectRatioAndGoToCanvas(item.id)}
-                    className={`relative p-3.5 sm:p-4 rounded-2xl border-2 text-left transition-all duration-150 flex flex-col justify-between cursor-pointer group hover:scale-[1.02] ${
-                      isSelected
-                        ? 'border-amber-400 bg-amber-50/70 shadow-md ring-2 ring-amber-400/30'
-                        : 'border-stone-200 bg-white hover:border-stone-400 hover:bg-stone-50/50'
-                    }`}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between mb-2 sm:mb-3">
-                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-stone-100 text-stone-700 group-hover:bg-amber-100 group-hover:text-amber-800 transition">
-                          {item.badge}
-                        </span>
-                        {isSelected && (
-                          <span className="w-5 h-5 rounded-full bg-amber-400 text-stone-950 flex items-center justify-center font-bold text-xs">
-                            ✓
-                          </span>
-                        )}
-                      </div>
-
-                      {/* Visual Aspect Ratio Representation */}
-                      <div className="h-20 sm:h-24 flex items-center justify-center my-1 bg-stone-100/70 rounded-xl border border-dashed border-stone-200 group-hover:bg-white group-hover:border-amber-300 transition">
-                        <div className={`${item.previewClass} bg-white rounded-lg shadow-sm border-2 border-stone-300 group-hover:border-amber-400 flex items-center justify-center transition`}>
-                          <RatioIcon ratio={item.id} className="w-5 h-5 text-stone-600 group-hover:text-amber-600" />
-                        </div>
-                      </div>
-
-                      <h4 className="text-sm font-extrabold text-stone-900 mt-2.5">{item.name}</h4>
-                      <p className="text-[11px] text-stone-500 mt-1 leading-snug">{item.desc}</p>
-                    </div>
-
-                    <div className="mt-3 pt-2 border-t border-stone-100 text-[10px] font-mono text-stone-400 font-semibold">
-                      {item.dims}
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Modal Footer */}
-            <div className="p-4 sm:px-6 bg-stone-50 border-t border-stone-100 flex items-center justify-between">
-              <span className="text-xs text-stone-500 hidden sm:inline">
-                You can change ratio anytime using the top bar.
-              </span>
-              <button
-                type="button"
-                onClick={() => handleSelectRatioAndGoToCanvas(design.aspectRatio || 'portrait')}
-                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-amber-400 hover:text-amber-300 text-xs font-black transition shadow-md active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer ml-auto"
-              >
-                <span>Go Straight to Canvas</span>
-                <span className="text-white">→</span>
-              </button>
             </div>
           </div>
         </div>

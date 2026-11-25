@@ -854,6 +854,8 @@ app.delete("/api/admin/elements/:id", verifyAdminToken, (req, res) => {
 });
 
 // API: Save shared card layout and get short sharing ID
+app.get("/gallery", (_req, res) => res.redirect(301, "/templates"));
+
 app.post("/api/share", (req, res) => {
   const { design, id: requestedId } = req.body;
   if (!design) {

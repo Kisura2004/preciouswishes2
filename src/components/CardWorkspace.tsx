@@ -37,8 +37,7 @@ import { CardLayoutDecoration } from './CardLayoutDecoration';
 import { FONTS_LIST, TEXT_GRADIENTS, RATIO_PROFILES } from '../constants';
 import EmojiImage from './EmojiImage';
 import ColorSpectrumPicker from './ColorSpectrumPicker';
-import { buildTextStyle, getTextElementWidths, adaptElementsForRatio } from '../utils';
-import { RatioIcon } from './RatioIcon';
+import { buildTextStyle, getTextElementWidths } from '../utils';
 import { CropImageModal } from './CropImageModal';
 import { HelpTooltip } from './HelpTooltip';
 
@@ -70,8 +69,8 @@ export default function CardWorkspace({
   const cardRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const gestureHistorySavedRef = useRef<boolean>(false);
-  const currentRatio = design.aspectRatio || 'portrait';
-  const profile = RATIO_PROFILES[currentRatio] || RATIO_PROFILES.portrait || RATIO_PROFILES.landscape;
+  const currentRatio = 'portrait' as const;
+  const profile = RATIO_PROFILES.portrait;
 
   // Zoom management (syncs with userZoom prop if provided or manages internal state)
   const [internalZoom, setInternalZoom] = useState<number>(userZoom ?? 1);
@@ -136,8 +135,8 @@ export default function CardWorkspace({
       const isMobile = window.innerWidth < 1024;
       const availW = (isMobile ? window.innerWidth : window.innerWidth - 420) - 24;
       const availH = (isMobile ? window.innerHeight * 0.42 : window.innerHeight * 0.78) - 24;
-      const edW = (RATIO_PROFILES[design.aspectRatio || 'portrait'] || RATIO_PROFILES.portrait).editorWidth;
-      const edH = (RATIO_PROFILES[design.aspectRatio || 'portrait'] || RATIO_PROFILES.portrait).editorHeight;
+      const edW = RATIO_PROFILES.portrait.editorWidth;
+      const edH = RATIO_PROFILES.portrait.editorHeight;
       return Math.max(0.18, Math.min(1.15, Math.min(availW / edW, availH / edH)));
     }
     return 0.5;
@@ -940,50 +939,7 @@ export default function CardWorkspace({
 
   return (
     <div className="w-full h-full flex flex-col items-center justify-center text-stone-800 relative min-h-0" onMouseUp={readOnly ? undefined : handleDragEnd}>
-      
-      {/* ASPECT RATIO SELECTOR BAR */}
-      {!readOnly && !hideToolbar && (
-        <div className="w-full bg-white border border-stone-200/90 p-2.5 rounded-2xl flex flex-wrap items-center justify-between gap-2 shadow-2xs select-none">
-          <div className="flex items-center gap-1.5 pl-1">
-            <Sliders size={14} className="text-amber-600" />
-            <span className="text-xs font-bold text-stone-800 tracking-wide">Card Aspect Ratio:</span>
-            <HelpTooltip
-              title="Card Shape & Ratio"
-              text="Pick Portrait (tall greeting card), Landscape (wide photo card), or Square (1:1). Your downloaded card will match this exact shape!"
-              position="top"
-            />
-          </div>
-          <div className="flex items-center gap-1.5 flex-wrap">
-            {(['landscape', 'portrait', 'square'] as const).map((ratioKey) => {
-              const rProfile = RATIO_PROFILES[ratioKey];
-              const isActive = currentRatio === ratioKey;
-              return (
-                <button
-                  key={ratioKey}
-                  type="button"
-                  onClick={() => {
-                    if (!onUpdateDesign) return;
-                    if (currentRatio === ratioKey) return;
-                    const adapted = adaptElementsForRatio(design.elements, currentRatio, ratioKey);
-                    onUpdateDesign({ ...design, aspectRatio: ratioKey, elements: adapted });
-                  }}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
-                    isActive
-                      ? 'bg-amber-400 text-stone-950 shadow-xs ring-2 ring-amber-500/40 scale-[1.02]'
-                      : 'bg-stone-50 hover:bg-stone-100 text-stone-700 border border-stone-200/80 shadow-3xs'
-                  }`}
-                  title={`Change card ratio to ${rProfile.name}`}
-                >
-                  <RatioIcon ratio={ratioKey} className="w-4 h-4" />
-                  <span className="capitalize">{ratioKey}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* DOCKED ACTIVE ELEMENT CONTROLS BAR (Always 100% visible & accessible across all aspect ratios) */}
+      {/* DOCKED ACTIVE ELEMENT CONTROLS BAR (Portrait 5:7 Canvas) */}
       {!readOnly && !hideToolbar && selectedElementId && (() => {
         const selEl = design.elements.find((e) => e.id === selectedElementId);
         if (!selEl) return null;

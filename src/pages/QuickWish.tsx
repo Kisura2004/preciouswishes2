@@ -299,7 +299,7 @@ export default function QuickWish() {
                           : 'border-stone-200 hover:border-stone-400 hover:shadow-xs'
                       }`}
                     >
-                      <div className="w-full aspect-[4/5] overflow-hidden bg-stone-100 relative">
+                      <div className="w-full aspect-[5/7] overflow-hidden bg-stone-100 relative">
                         <CardTemplatePreview
                           title={template.title}
                           design={template.design}

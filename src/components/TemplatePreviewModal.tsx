@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { QuickTemplate } from '../data/templatesCatalog';
 import { CardTemplatePreview } from './CardTemplatePreview';
@@ -19,6 +19,37 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
   actionLabel = 'Customize Card',
 }) => {
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [cardDims, setCardDims] = useState<{ width: number; height: number }>({
+    width: 300,
+    height: 420,
+  });
+
+  useLayoutEffect(() => {
+    if (!template) return;
+    const stageEl = stageRef.current;
+    if (!stageEl) return;
+
+    const updateSize = () => {
+      const cw = stageEl.clientWidth || stageEl.getBoundingClientRect().width;
+      const ch = stageEl.clientHeight || stageEl.getBoundingClientRect().height;
+      if (cw <= 0 || ch <= 0) return;
+      const availW = Math.max(160, cw - 16);
+      const availH = Math.max(224, ch - 16);
+      // Fit canonical 5:7 Portrait ratio cleanly inside modal stage without top cutoff or distortion
+      const fitW = Math.floor(Math.min(availW, (availH * 5) / 7, 360));
+      const fitH = Math.round((fitW * 7) / 5);
+      setCardDims({ width: fitW, height: fitH });
+    };
+
+    updateSize();
+
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(updateSize);
+      ro.observe(stageEl);
+      return () => ro.disconnect();
+    }
+  }, [template]);
 
   // Close on Escape key & manage body scroll lock
   useEffect(() => {
@@ -113,9 +144,18 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
           </button>
         </div>
 
-        {/* Modal Body: Full Fidelity Greeting Card Preview */}
-        <div className="w-full flex-1 min-h-0 flex items-center justify-center overflow-hidden rounded-xl sm:rounded-2xl bg-stone-50/90 border border-stone-200/80 p-1.5 sm:p-3">
-          <div className="w-full max-w-[275px] xs:max-w-[315px] sm:max-w-[370px] max-h-[440px] flex items-center justify-center">
+        {/* Modal Body: Full Fidelity Portrait Card Preview (Unclipped & Undistorted) */}
+        <div
+          ref={stageRef}
+          className="w-full flex-1 min-h-[220px] flex items-center justify-center overflow-hidden rounded-xl sm:rounded-2xl bg-stone-50/90 border border-stone-200/80 p-2 sm:p-3"
+        >
+          <div
+            style={{
+              width: `${cardDims.width}px`,
+              height: `${cardDims.height}px`,
+            }}
+            className="shrink-0 flex items-center justify-center"
+          >
             <CardTemplatePreview
               title={template.title}
               templateId={template.id}
@@ -123,6 +163,7 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
               message={template.defaultMessage}
               image={template.image}
               design={template.design}
+              aspectRatio="h-full w-full"
               fullPreview={true}
               showHoverOverlay={false}
               className="shadow-xl"

@@ -555,17 +555,17 @@ export function HalloweenWishCreator({
 
     if (mode === 'sender') {
       if (sName && rName) {
-        msgText = `Happy Halloween ${rName}! ${sName} sent you an interactive spooky greeting card with music and glowing animations! Open your card here: ${generatedUrl}`;
+        msgText = `Happy Halloween ${rName}! ${sName} sent you an interactive spooky greeting card on PreciousWishes! Open your card here: ${generatedUrl}`;
       } else if (sName) {
-        msgText = `Happy Halloween! ${sName} sent you an interactive spooky Halloween card with music and glowing pumpkins! Open your card here: ${generatedUrl}`;
+        msgText = `Happy Halloween! ${sName} sent you an interactive spooky Halloween card on PreciousWishes! Open your card here: ${generatedUrl}`;
       } else {
-        msgText = `Happy Halloween! I sent you an interactive spooky greeting card! Open your card here: ${generatedUrl}`;
+        msgText = `Happy Halloween! I sent you an interactive spooky greeting card on PreciousWishes! Open your card here: ${generatedUrl}`;
       }
     } else {
       if (rName) {
-        msgText = `Happy Halloween ${rName}! Here is a personalized spooky greeting card with glowing animations and music! Open your card here: ${generatedUrl}`;
+        msgText = `Happy Halloween ${rName}! Here is a personalized spooky greeting card on PreciousWishes! Open your card here: ${generatedUrl}`;
       } else {
-        msgText = `Happy Halloween! Here is a special spooky greeting card for you! Open your card here: ${generatedUrl}`;
+        msgText = `Happy Halloween! Here is a special spooky greeting card for you on PreciousWishes! Open your card here: ${generatedUrl}`;
       }
     }
 

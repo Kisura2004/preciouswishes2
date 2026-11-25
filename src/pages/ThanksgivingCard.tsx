@@ -19,6 +19,7 @@ import {
   BookOpen
 } from 'lucide-react';
 import { globalSynth } from '../utils/audioSynth';
+import { db, doc, setDoc, getDoc } from '../lib/firebase';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { useSiteConfig, getResolvedFestivalYear } from '../context/SiteConfigContext';
 import { ModularCardInterior } from '../components/templates/ModularCardInterior';
@@ -143,16 +144,51 @@ export default function ThanksgivingCard() {
   const [generatedLink, setGeneratedLink] = useState('');
   const [isCopied, setIsCopied] = useState(false);
   const [showShareModal, setShowShareModal] = useState(false);
+  const [loadedWish, setLoadedWish] = useState<{
+    senderName?: string;
+    recipientName?: string;
+    customMessage?: string;
+    themeId?: string;
+  } | null>(null);
 
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [envelopeOpened, setEnvelopeOpened] = useState(false);
 
+  useEffect(() => {
+    if (!wishIdFromUrl) return;
+    let cancelled = false;
+    getDoc(doc(db, 'interactive_wishes', wishIdFromUrl))
+      .then((snap) => {
+        if (!cancelled && snap.exists()) {
+          setLoadedWish(snap.data() as any);
+          return null;
+        }
+        return fetch(`/api/interactive-wishes/${encodeURIComponent(wishIdFromUrl)}`)
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data) => {
+            if (!cancelled && data) setLoadedWish(data);
+          });
+      })
+      .catch(() => {
+        fetch(`/api/interactive-wishes/${encodeURIComponent(wishIdFromUrl)}`)
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data) => {
+            if (!cancelled && data) setLoadedWish(data);
+          })
+          .catch(() => {});
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [wishIdFromUrl]);
+
+  const resolvedThemeId = loadedWish?.themeId || themeFromUrl || selectedThemeId;
   const activeTheme =
-    THANKSGIVING_THEMES.find((t) => t.id === (themeFromUrl || selectedThemeId)) ||
+    THANKSGIVING_THEMES.find((t) => t.id === resolvedThemeId) ||
     THANKSGIVING_THEMES[0];
-  const activeRecipient = recipientFromUrl || recipientName.trim() || 'Someone Special';
-  const activeSender = nameFromUrl || senderName.trim() || 'A Grateful Friend';
-  const activeMessage = msgFromUrl || customMessage;
+  const activeRecipient = loadedWish?.recipientName || recipientFromUrl || recipientName.trim() || 'Someone Special';
+  const activeSender = loadedWish?.senderName || nameFromUrl || senderName.trim() || 'A Grateful Friend';
+  const activeMessage = loadedWish?.customMessage || msgFromUrl || customMessage;
 
   const pageUrl = 'https://preciouswishes.com/thanksgiving';
 
@@ -253,11 +289,48 @@ export default function ThanksgivingCard() {
     }
   };
 
-  const handleGenerateLink = () => {
+  const handleGenerateLink = async () => {
     setIsGenerating(true);
     const cleanSender = senderName.trim() || 'A Grateful Friend';
     const cleanRecipient = recipientName.trim() || 'Someone Special';
     const cleanMsg = customMessage.trim() || activeTheme.defaultMessage;
+
+    const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    let wishId = '';
+    for (let i = 0; i < 6; i++) {
+      wishId += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+
+    const baseHost =
+      window.location.origin.includes('localhost') || window.location.origin.includes('127.0.0.1')
+        ? window.location.origin
+        : 'https://preciouswishes.com';
+
+    const wishPayload = {
+      id: wishId,
+      senderName: cleanSender,
+      recipientName: cleanRecipient,
+      customMessage: cleanMsg,
+      themeId: selectedThemeId,
+      theme: 'thanksgiving',
+      occasion: 'thanksgiving',
+      createdAt: new Date().toISOString(),
+    };
+
+    let persisted = false;
+    try {
+      await setDoc(doc(db, 'interactive_wishes', wishId), wishPayload);
+      persisted = true;
+    } catch {}
+
+    try {
+      const res = await fetch('/api/interactive-wishes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(wishPayload),
+      });
+      if (res.ok) persisted = true;
+    } catch {}
 
     const params = new URLSearchParams({
       from: cleanSender,
@@ -266,14 +339,17 @@ export default function ThanksgivingCard() {
       msg: cleanMsg,
     });
 
-    const fullUrl = `${window.location.origin}/thanksgiving?${params.toString()}`;
-    setGeneratedLink(fullUrl);
+    const shareUrl = persisted
+      ? `${baseHost}/thanksgiving/${wishId}`
+      : `${baseHost}/thanksgiving?${params.toString()}`;
+
+    setGeneratedLink(shareUrl);
     setIsGenerating(false);
     setShowShareModal(true);
 
     if (navigator.clipboard) {
       navigator.clipboard
-        .writeText(fullUrl)
+        .writeText(shareUrl)
         .then(() => {
           setIsCopied(true);
           setTimeout(() => setIsCopied(false), 3000);
@@ -743,15 +819,23 @@ export default function ThanksgivingCard() {
                 className="flex-1 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 {isCopied ? <Check size={14} /> : <Copy size={14} />}
-                <span>{isCopied ? 'Copied!' : 'Copy Share Link'}</span>
+                <span>{isCopied ? 'Copied!' : 'Copy Link'}</span>
               </button>
+              <a
+                href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`${activeSender} sent you a Thanksgiving card on PreciousWishes! Open your 3D envelope here: ${generatedLink}`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold"
+              >
+                WhatsApp
+              </a>
               <a
                 href={generatedLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold"
               >
-                Test Link
+                Test
               </a>
             </div>
           </div>

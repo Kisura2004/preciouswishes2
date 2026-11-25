@@ -45,7 +45,6 @@ export const CORE_KEYWORD_LANDING_PAGES = [
   '/sympathy-cards',
   '/thanksgiving-cards',
   '/templates',
-  '/gallery',
   '/wishes',
   '/blog'
 ];

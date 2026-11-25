@@ -514,6 +514,13 @@ export function getTextElementWidths(
   aspectRatio: 'portrait' | 'landscape' | 'square' = 'portrait',
   isSimulation = false
 ): { width: string; maxWidth: string } {
+  if (el.width && el.width > 0) {
+    return {
+      width: `${el.width}px`,
+      maxWidth: '94%',
+    };
+  }
+
   const isShort = (el.text || '').length <= 32;
   const isSplit = el.x !== undefined && (el.x > 62 || el.x < 38);
 
@@ -521,13 +528,6 @@ export function getTextElementWidths(
     return {
       width: 'max-content',
       maxWidth: isSplit ? (isSimulation ? '45%' : '48%') : '92%',
-    };
-  }
-
-  if (el.width && el.width > 0) {
-    return {
-      width: `${el.width}px`,
-      maxWidth: '92%',
     };
   }
 

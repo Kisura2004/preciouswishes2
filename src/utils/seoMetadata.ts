@@ -377,10 +377,6 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
     title: 'Apology Cards & Forgiveness Wishes',
     description: 'Send sincere apologies and heartfelt reconciliation messages with gentle typography and peaceful music. Express your genuine feelings and send a card now!'
   },
-  '/gallery': {
-    title: 'Greeting Card Showcase & Gallery',
-    description: 'Explore public greeting card designs, community wish creations, and inspirational digital stationery. Browse the gallery and customize your favorite card!'
-  },
   '/wish': {
     title: 'Interactive 3D Wish Card Creator',
     description: 'Experience our interactive 3D envelope unboxing with custom animated confetti, party horns, and sound effects. Create and share your interactive card now!'
@@ -599,9 +595,10 @@ export function getMetadataForPath(rawPath: string): ResolvedMetadata {
 
     const cleanSender = senderName.trim();
     const dynamicOgTitle = cleanSender
-      ? `You received a 3D musical card from ${cleanSender} ✉️`
-      : 'Someone sent you a 3D musical card ✉️';
-    const dynamicOgDesc = 'Tap to break the wax seal and open your animated greeting card.';
+      ? `${cleanSender} sent you a 3D card on PreciousWishes ✉️`
+      : 'Someone sent you a 3D Greeting Card | PreciousWishes ✉️';
+    const dynamicOgDesc =
+      'Tap to break the wax seal and open your interactive PreciousWishes greeting card & music.';
     const envelopeImage = `${BASE_APEX_URL}/og-envelope.png`;
 
     return {
@@ -930,6 +927,18 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
       }))
     });
 
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "Greeting Card Categories",
+      "itemListElement": Object.entries(CATEGORY_CONTENT).map(([slug, cat], idx) => ({
+        "@type": "ListItem",
+        "position": idx + 1,
+        "name": cat.title,
+        "url": `${BASE_APEX_URL}/templates/${slug}`
+      }))
+    });
+
     return schemas;
   }
 
@@ -968,7 +977,6 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
     '/quick-wish': 'Quick Wish Creator',
     '/send-wish': 'Quick Wish Creator',
     '/wish': 'Interactive 3D Card',
-    '/gallery': 'Showcase Gallery',
     '/blog': 'Greeting Card Blog',
     '/pricing': 'Free Pricing Guarantee',
     '/about': 'About Our Studio',
@@ -1008,7 +1016,7 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
   const pageName = pageNameMap[normPath] || 'Digital Cards';
   schemas.push(makeBreadcrumb([{ name: pageName, url: canonicalUrl }]));
 
-  // Product schema for builders and generators
+  // Product & HowTo schema for builders and generators
   if (normPath === '/create' || normPath === '/quick' || normPath.includes('generator') || normPath.includes('card') || normPath.includes('wish')) {
     schemas.push({
       "@context": "https://schema.org",
@@ -1024,6 +1032,36 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
         "availability": "https://schema.org/InStock"
       }
     });
+
+    if (normPath === '/create' || normPath === '/greeting-card-generator' || normPath === '/birthday-card-generator' || normPath === '/wish-generator') {
+      schemas.push({
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": "How to Create and Share a Personalized 3D Greeting Card",
+        "description": "Design a portrait greeting card with custom typography, photos, and soothing melodies, then share via a short link on WhatsApp or email.",
+        "totalTime": "PT1M",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Pick an Editorial Template",
+            "text": "Select a curated portrait greeting card template for birthday, Thanksgiving, anniversary, wedding, or thank-you milestones."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Personalize Text, Photos & Music",
+            "text": "Edit headlines, add your personal message, drop in custom photos or stickers, and pair an instrumental soundtrack."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Share Your Short 3D Card Link",
+            "text": "Generate a short PreciousWishes link and send it on WhatsApp, SMS, or email for an interactive 3D envelope unboxing experience."
+          }
+        ]
+      });
+    }
   }
 
   // FAQPage schema for pages with FAQs

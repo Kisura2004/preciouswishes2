@@ -553,8 +553,8 @@ export default function CardOpeningSimulation({
   const coverBgColor = design.coverColor || '#fb7185';
   const coverBgGradient = design.coverGradient || 'linear-gradient(to bottom right, #f43f5e, #fda4af)';
 
-  const currentRatio = design.aspectRatio || 'landscape';
-  const profile = RATIO_PROFILES[currentRatio] || RATIO_PROFILES.landscape;
+  const currentRatio = 'portrait' as const;
+  const profile = RATIO_PROFILES.portrait;
 
   const isMobile = containerDims.width < 640;
   // Dynamic breathing padding so 3D perspective and tilting never hit viewport edges
@@ -850,8 +850,8 @@ export default function CardOpeningSimulation({
                 {design.backgroundPattern === 'stripes' && <div className="pointer-events-none absolute inset-0 pattern-stripes opacity-40" />}
                 {design.backgroundPattern === 'stripes-white' && <div className="pointer-events-none absolute inset-0 pattern-stripes-white opacity-40" />}
 
-                {/* Structural Interior Layout Decoration (5 distinct variants + 12 modular layouts) */}
-                {isModular ? (
+                {/* Structural Interior Layout Decoration (Uses calibrated canvas elements when present) */}
+                {isModular && (!design.elements || design.elements.length === 0) ? (
                   <div className={`absolute inset-0 overflow-hidden transition-opacity duration-300 ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
                     <ModularCardInterior
                       templateId={(design as any).templateId || (design as any).id}
@@ -1791,8 +1791,8 @@ export default function CardOpeningSimulation({
             {design.backgroundPattern === 'crosshatch' && <div className="pointer-events-none absolute inset-0 pattern-crosshatch opacity-40" />}
             {design.backgroundPattern === 'mesh' && <div className="pointer-events-none absolute inset-0 pattern-mesh opacity-70" />}
 
-            {/* Structural Interior Layout Decoration (5 distinct variants + 12 modular layouts) */}
-            {isModular ? (
+            {/* Structural Interior Layout Decoration (Uses calibrated canvas elements when present) */}
+            {isModular && (!design.elements || design.elements.length === 0) ? (
               <div className="absolute inset-0 overflow-hidden">
                 <ModularCardInterior
                   templateId={(design as any).templateId || (design as any).id}

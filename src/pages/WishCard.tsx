@@ -495,8 +495,8 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
     const url = shareUrl || window.location.href;
     const name = activeWish?.senderName || 'Someone special';
     const text = isHalloween
-      ? encodeURIComponent(`${name} sent you an interactive spooky Halloween greeting card! Open your card here: ${url}`)
-      : encodeURIComponent(`${name} sent you an interactive holiday greeting card! Open your card here: ${url}`);
+      ? encodeURIComponent(`${name} sent you an interactive spooky Halloween greeting card on PreciousWishes! Open your card here: ${url}`)
+      : encodeURIComponent(`${name} sent you an interactive greeting card on PreciousWishes! Open your card here: ${url}`);
     window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
   };
 

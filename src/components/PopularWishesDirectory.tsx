@@ -159,9 +159,9 @@ interface PopularWishesDirectoryProps {
 export const PopularWishesDirectory: React.FC<PopularWishesDirectoryProps> = ({
   currentSlug,
   currentCategory,
-  title = 'Popular Greeting Card Occasions & Digital Wishes',
-  subtitle = 'Discover handcrafted digital greeting cards with interactive 3D envelope physics, procedural audio soundscapes, and instant shareable links. 100% free with zero paywalls.',
-  limit = 8,
+  title = 'Explore More Occasions',
+  subtitle = 'Discover handcrafted 3D greeting cards with soothing music and instant short links.',
+  limit = 4,
   className = ''
 }) => {
   // Filter out current category/slug if provided so links encourage internal exploration
@@ -169,94 +169,59 @@ export const PopularWishesDirectory: React.FC<PopularWishesDirectoryProps> = ({
     if (currentSlug && item.slug.toLowerCase() === currentSlug.toLowerCase()) return false;
     if (currentCategory && item.id.toLowerCase() === currentCategory.toLowerCase()) return false;
     return true;
-  }).slice(0, limit);
+  }).slice(0, Math.min(limit, 4));
 
   return (
-    <section 
-      aria-label="Related greeting card occasions and digital wishes" 
-      className={`rounded-3xl bg-white border border-stone-200/90 p-6 sm:p-10 shadow-xs space-y-8 my-8 font-sans ${className}`}
+    <section
+      aria-label="Related greeting card occasions and digital wishes"
+      className={`rounded-3xl bg-white border border-stone-200/90 p-6 sm:p-8 shadow-xs space-y-5 my-6 font-sans ${className}`}
     >
-      {/* SECTION HEADER */}
-      <div className="space-y-2 max-w-2xl">
-        <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900 tracking-tight leading-tight">
-          {title}
-        </h2>
-        <p className="text-xs sm:text-sm text-stone-550 font-light leading-relaxed">
-          {subtitle}
-        </p>
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div className="space-y-1 max-w-xl">
+          <h2 className="text-xl sm:text-2xl font-serif text-stone-900 tracking-tight leading-tight">
+            {title}
+          </h2>
+          <p className="text-xs text-stone-500 font-light leading-relaxed">
+            {subtitle}
+          </p>
+        </div>
+        <Link
+          to="/templates"
+          className="text-xs font-bold text-amber-800 hover:text-amber-950 inline-flex items-center gap-1 shrink-0"
+        >
+          <span>All Templates</span>
+          <ArrowRight size={12} />
+        </Link>
       </div>
 
-      {/* CRAWLABLE GRID WITH DESCRIPTIVE KEYWORD ANCHORS */}
-      <nav aria-label="Popular occasions navigation" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+      <nav aria-label="Popular occasions navigation" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         {items.map((item) => (
           <Link
             key={item.id}
             to={item.slug}
-            className="group relative bg-stone-50/70 hover:bg-white border border-stone-200/80 hover:border-amber-400 rounded-2xl p-5 flex flex-col justify-between transition-all duration-200 shadow-2xs hover:shadow-md cursor-pointer"
+            className="group bg-stone-50/70 hover:bg-white border border-stone-200/80 hover:border-amber-400 rounded-2xl p-4 flex flex-col justify-between transition-all duration-200 shadow-2xs hover:shadow-sm cursor-pointer gap-3"
           >
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-xl bg-white border border-stone-200/80 flex items-center justify-center shadow-3xs group-hover:scale-105 transition-transform">
-                  {item.icon}
-                </div>
-                {item.badge && (
-                  <span className="text-[9px] font-mono font-bold uppercase tracking-wider bg-amber-100/80 text-amber-900 px-2 py-0.5 rounded-full border border-amber-200/60">
-                    {item.badge}
-                  </span>
-                )}
+            <div className="flex items-start gap-3">
+              <div className="w-9 h-9 rounded-xl bg-white border border-stone-200/80 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                {item.icon}
               </div>
-
-              <div>
-                <span className="text-[10px] font-mono text-stone-600 uppercase tracking-widest block mb-0.5">
-                  {item.category}
-                </span>
-                <h3 className="text-sm font-serif font-bold text-stone-900 group-hover:text-amber-700 transition-colors leading-snug">
+              <div className="min-w-0">
+                <h3 className="text-xs font-serif font-bold text-stone-900 group-hover:text-amber-700 transition-colors leading-snug line-clamp-1">
                   {item.title}
                 </h3>
+                <p className="text-[11px] text-stone-500 font-light line-clamp-1 mt-0.5">
+                  {item.category}
+                </p>
               </div>
-
-              <p className="text-[11px] text-stone-550 font-light leading-relaxed line-clamp-3">
-                {item.description}
-              </p>
             </div>
 
-            <div className="pt-4 border-t border-stone-200/60 mt-4 flex items-center justify-between text-xs font-semibold text-amber-700 group-hover:text-amber-900">
-              <span className="underline decoration-amber-300 group-hover:decoration-amber-600 transition-colors">
-                {item.anchorText}
-              </span>
-              <ArrowRight size={13} className="transform group-hover:translate-x-1 transition-transform shrink-0 ml-1" />
+            <div className="flex items-center justify-between text-[11px] font-semibold text-amber-800 group-hover:text-amber-950 pt-2 border-t border-stone-200/50">
+              <span className="truncate">{item.anchorText}</span>
+              <ArrowRight size={12} className="transform group-hover:translate-x-0.5 transition-transform shrink-0 ml-1" />
             </div>
           </Link>
         ))}
       </nav>
-
-      {/* QUICK KEYWORD TOPIC CLOUD */}
-      <div className="pt-4 border-t border-stone-150 flex flex-wrap items-center gap-2 text-xs">
-        <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-stone-400 mr-1">
-          Explore Keyword Hubs:
-        </span>
-        <Link to="/birthday-card-generator" className="px-3 py-1 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 text-[11px] font-medium transition">
-          Birthday Card Generator
-        </Link>
-        <Link to="/congratulations-card-generator" className="px-3 py-1 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 text-[11px] font-medium transition">
-          Congratulations Card Generator
-        </Link>
-        <Link to="/cheerup-a-friend" className="px-3 py-1 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 text-[11px] font-medium transition">
-          Cheer Up a Friend Wishes
-        </Link>
-        <Link to="/wish-generator" className="px-3 py-1 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 text-[11px] font-medium transition">
-          Free Online Wish Maker
-        </Link>
-        <Link to="/wishes" className="px-3 py-1 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 text-[11px] font-medium transition">
-          Wishes Library &amp; Quotes
-        </Link>
-        <Link to="/templates" className="px-3 py-1 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 text-[11px] font-medium transition">
-          All Card Templates
-        </Link>
-        <Link to="/quick" className="px-3 py-1 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-bold transition">
-          5-Second Quick Wish
-        </Link>
-      </div>
     </section>
   );
 };

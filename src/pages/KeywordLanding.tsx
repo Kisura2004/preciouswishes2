@@ -1018,9 +1018,9 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
         {/* RELATED CATEGORIES & INTERNAL LINKING DIRECTORY */}
         <PopularWishesDirectory
           currentCategory={pageType}
-          title="Related Greeting Card Categories & Occasion Wishes"
-          subtitle="Explore additional celebratory occasions and instant sentiment generators with 3D folding envelopes and music."
-          limit={8}
+          title="Explore Related Occasions"
+          subtitle="Browse additional celebratory occasions and instant wish generators with 3D envelopes."
+          limit={4}
         />
 
       </main>

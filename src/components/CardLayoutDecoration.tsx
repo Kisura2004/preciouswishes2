@@ -508,7 +508,9 @@ export const CardLayoutDecoration: React.FC<CardLayoutDecorationProps> = ({
         </div>
       );
 
+    // -------------------------------------------------------------------------
     // 36. architectural-edge-band (fathers-navy-architect)
+    // -------------------------------------------------------------------------
     case 'architectural-edge-band':
       return (
         <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
@@ -516,6 +518,151 @@ export const CardLayoutDecoration: React.FC<CardLayoutDecorationProps> = ({
           <div className="absolute top-0 bottom-0 left-0 w-[12%] bg-[#3A4D5E]" />
           {/* Oat-Linen Paper Texture for the remaining body */}
           <div className="absolute inset-0 bg-stone-900/[0.02] mix-blend-multiply" />
+        </div>
+      );
+
+    // =========================================================================
+    // BATCH 5 LAYOUTS: THANKSGIVING & COZY PINTEREST EDITION
+    // =========================================================================
+
+    case 'thanksgiving-editorial-strip':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          <div className="absolute inset-0 bg-amber-950/[0.02] mix-blend-multiply" />
+          <div className="absolute inset-3 border border-[#D8CEBE]/70 rounded-xs" />
+        </div>
+      );
+
+    case 'thanksgiving-corner-inset':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_75%,rgba(217,119,6,0.12)_0%,transparent_60%)]" />
+          <div className="absolute inset-3.5 border border-amber-200/15 rounded-xs" />
+        </div>
+      );
+
+    case 'thanksgiving-botanical-scan':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          <div className="absolute inset-0 bg-stone-900/[0.018] mix-blend-multiply" />
+          <div className="absolute inset-3 border border-[#2D221A]/15 rounded-xs" />
+        </div>
+      );
+
+    case 'thanksgiving-negative-letterpress':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,rgba(252,247,239,0.08)_0%,transparent_70%)]" />
+          <div className="absolute inset-3.5 border border-[#FCF7EF]/25 rounded-xs" />
+          <div className="absolute inset-5 border border-[#FCF7EF]/15 rounded-xs" />
+        </div>
+      );
+
+    case 'cozy-polaroid-morning':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          <div className="absolute inset-0 bg-amber-950/[0.02] mix-blend-multiply" />
+          <div className="absolute inset-3 border border-[#D9CEBE]/80 rounded-xs" />
+          <div className="absolute bottom-6 right-6 w-2 h-2 rounded-full bg-[#2A211B]/20" />
+        </div>
+      );
+
+    case 'cozy-arch-hearth':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          <div className="absolute inset-0 bg-stone-900/[0.02] mix-blend-multiply" />
+          <div className="absolute inset-3 border border-[#232722]/15 rounded-sm" />
+        </div>
+      );
+
+    case 'cozy-editorial-recipe':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          <div className="absolute inset-0 bg-amber-950/[0.015] mix-blend-multiply" />
+          <div className="absolute top-6 left-7 right-7 h-px bg-[#2B2018]/15" />
+          <div className="absolute bottom-6 left-7 right-7 h-px bg-[#2B2018]/15" />
+        </div>
+      );
+
+    case 'cozy-warm-split':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          <div className="absolute top-0 bottom-0 left-0 w-[52%] bg-black/20" />
+          <div className="absolute inset-3 border border-amber-200/15 rounded-xs" />
+        </div>
+      );
+
+    // =========================================================================
+    // BATCH 6 LAYOUTS: UNIQUE RICH-COLOR EDITORIAL COLLECTION
+    // =========================================================================
+
+    case 'cobalt-duotone-frame':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,rgba(250,246,236,0.08)_0%,transparent_55%)]" />
+          <div className="absolute inset-3.5 border border-[#FAF6EC]/25 rounded-xs" />
+        </div>
+      );
+
+    case 'pistachio-matcha-card':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          <div className="absolute inset-0 bg-[#1F3022]/[0.02] mix-blend-multiply" />
+          <div className="absolute top-4 left-6 right-6 h-px bg-[#1F3022]/20" />
+        </div>
+      );
+
+    case 'plum-double-border':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(249,230,234,0.07)_0%,transparent_70%)]" />
+          <div className="absolute inset-3.5 border border-[#F9E6EA]/30 rounded-xs" />
+          <div className="absolute inset-5 border border-[#F9E6EA]/50 rounded-xs" />
+        </div>
+      );
+
+    case 'sienna-scallop-arch':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          {/* Top Terracotta Color Field */}
+          <div className="absolute top-0 left-0 right-0 h-[58%] bg-[#B85335]" />
+          {/* Delicate Arch Framing Outline */}
+          <div className="absolute top-[10%] left-1/2 -translate-x-1/2 w-[310px] h-[336px] rounded-t-full border-t-2 border-x-2 border-[#FAF4EB]/65" />
+        </div>
+      );
+
+    case 'periwinkle-diagonal-note':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.22)_0%,transparent_58%)]" />
+          <div className="absolute inset-3.5 border border-[#172542]/15 rounded-xs" />
+          {/* Minimalist Thin-Stroke Geometric Sunburst Accent Top-Right */}
+          <svg
+            className={`absolute top-6 right-6 text-[#172542]/70 ${isMini ? 'w-6 h-6' : 'w-11 h-11'}`}
+            viewBox="0 0 40 40"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.25"
+          >
+            <circle cx="20" cy="20" r="6" />
+            <line x1="20" y1="3" x2="20" y2="9" />
+            <line x1="20" y1="31" x2="20" y2="37" />
+            <line x1="3" y1="20" x2="9" y2="20" />
+            <line x1="31" y1="20" x2="37" y2="20" />
+            <line x1="8" y1="8" x2="12" y2="12" />
+            <line x1="28" y1="28" x2="32" y2="32" />
+            <line x1="32" y1="8" x2="28" y2="12" />
+            <line x1="12" y1="28" x2="8" y2="32" />
+          </svg>
+        </div>
+      );
+
+    case 'ochre-split-harvest':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          {/* Left Honey-Ochre Vertical Color Field */}
+          <div className="absolute top-0 bottom-0 left-0 w-[48%] bg-[#D69A3A]" />
+          <div className="absolute inset-3 border border-[#2B2012]/10 rounded-xs" />
         </div>
       );
 
