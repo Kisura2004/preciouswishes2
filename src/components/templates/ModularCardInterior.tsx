@@ -164,7 +164,7 @@ export const ModularCardInterior: React.FC<ModularCardInteriorProps> = ({
 
           {/* Chunky Grotesque Left-Aligned Typography with Maximum Impact */}
           <div className="relative z-10 text-left space-y-4 px-2">
-            <h2 style={{ color: textColor }} className={`font-sans font-black uppercase tracking-tight leading-[0.92] ${isMini ? 'text-lg sm:text-xl' : 'text-3xl sm:text-5xl md:text-6xl'}`}>
+            <h2 style={{ color: textColor }} className={`font-sans font-black uppercase tracking-tight leading-[0.94] break-words ${isMini ? 'text-base sm:text-lg' : 'text-2xl sm:text-3xl md:text-[2.15rem]'}`}>
               {activeHeadline}
             </h2>
             <p className={`font-sans font-medium ${subTextColor} leading-relaxed max-w-sm ${isMini ? 'text-[8px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
@@ -1336,6 +1336,11 @@ export const ModularCardInterior: React.FC<ModularCardInteriorProps> = ({
             <p className={`font-sans text-[#DECBB7] leading-relaxed font-light ${isMini ? 'text-[7px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
               {activeMessage}
             </p>
+            {recipientName && (
+              <span className={`block font-serif italic text-amber-200/85 pt-0.5 ${isMini ? 'text-[6px]' : 'text-xs'}`}>
+                For {recipientName}
+              </span>
+            )}
           </div>
 
           {/* Bottom-Right Cozy Square Photo Inset */}
@@ -1384,6 +1389,11 @@ export const ModularCardInterior: React.FC<ModularCardInteriorProps> = ({
             <p className={`font-serif italic text-[#5F5248] leading-relaxed font-light ${isMini ? 'text-[7px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
               {activeMessage}
             </p>
+            {recipientName && (
+              <span className={`block font-serif italic text-[#8A3B24] pt-0.5 ${isMini ? 'text-[6px]' : 'text-xs'}`}>
+                For {recipientName}
+              </span>
+            )}
           </div>
         </div>
       );

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { QuickTemplate } from '../constants';
+import { createPortal } from 'react-dom';
+import { QuickTemplate } from '../data/templatesCatalog';
 import { CardTemplatePreview } from './CardTemplatePreview';
 import { X, ArrowRight, Volume2, VolumeX } from 'lucide-react';
 import { globalSynth } from '../utils/audioSynth';
@@ -74,7 +75,7 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
 
   const hasMusic = Boolean(template.design?.musicTrack && template.design.musicTrack !== 'none');
 
-  return (
+  const modalMarkup = (
     <div
       role="dialog"
       aria-modal="true"
@@ -182,6 +183,8 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
       </div>
     </div>
   );
+
+  return typeof document !== 'undefined' ? createPortal(modalMarkup, document.body) : modalMarkup;
 };
 
 export default TemplatePreviewModal;

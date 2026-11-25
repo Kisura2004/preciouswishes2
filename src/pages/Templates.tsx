@@ -159,6 +159,7 @@ export default function Templates() {
                       setSelectedTag('all');
                       setSearchQuery('');
                     } else {
+                      setSelectedOccasionFilter('all');
                       setSelectedTag(tag);
                       setSearchQuery(tag);
                     }

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useNavigate } from 'react-router-dom';
 import { Eye, ArrowRight, Music, Tag, PlusCircle, Heart, Search, SlidersHorizontal, X } from 'lucide-react';
 import { db } from '../lib/firebase';
@@ -285,7 +286,7 @@ export default function Gallery() {
       )}
 
       {/* FULLSCREEN INTERACTIVE 3D PREVIEW MODAL */}
-      {selectedPreviewCard && (
+      {selectedPreviewCard && typeof document !== 'undefined' && createPortal(
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/80 p-4 backdrop-blur-md animate-fadeIn">
           <div className="w-full max-w-2xl bg-[#fffdfa] border border-stone-200 rounded-3xl p-6 sm:p-8 space-y-6 relative max-h-[92vh] overflow-y-auto shadow-2xl">
             <div className="flex justify-between items-center border-b border-stone-200/60 pb-4">
@@ -334,7 +335,8 @@ export default function Gallery() {
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
     </div>

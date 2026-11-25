@@ -138,13 +138,13 @@ export const CURATED_GALLERY_SHOWCASE: GalleryShowcaseCard[] = [
       coverColor: '#3D2B1F',
       coverGradient: 'linear-gradient(135deg, #3D2B1F, #6e2d13, #b45309)',
       coverTitle: 'Gather & Give Thanks',
-      coverSubtitle: 'May your hearth be cozy and your spirits bright',
+      coverSubtitle: 'May your hearth be warm and your table full',
       coverEmoji: 'none',
-      coverStampImage: BESPOKE_ASSETS_MAP.christmas_tree,
+      coverStampImage: BESPOKE_ASSETS_MAP.maple_leaf,
       elements: [
-        { id: 'ch1', type: 'text', x: 50, y: 24, rotation: 0, zIndex: 2, text: 'WARM HOLIDAY WISHES', fontFamily: 'font-cinzel', fontSize: 24, color: '#fef08a', align: 'center', bold: true, textShadowColor: '#b45309', textShadowBlur: 8 },
-        { id: 'ch2', type: 'text', x: 50, y: 46, rotation: 0, zIndex: 3, text: 'May Your Days Be Cozy & Bright', fontFamily: 'font-dancing', fontSize: 30, color: '#ffffff', align: 'center', textShadowColor: 'rgba(0,0,0,0.6)', textShadowBlur: 6 },
-        { id: 'ch3', type: 'text', x: 50, y: 72, rotation: 0, zIndex: 4, text: 'Warm drinks, hot cocoa, and restful moments with the ones you love most.', fontFamily: 'font-sans', fontSize: 14, color: '#fef3c7', align: 'center' }
+        { id: 'ch1', type: 'text', x: 50, y: 24, rotation: 0, zIndex: 2, text: 'WARM HARVEST WISHES', fontFamily: 'font-cinzel', fontSize: 24, color: '#fef08a', align: 'center', bold: true, textShadowColor: '#b45309', textShadowBlur: 8 },
+        { id: 'ch2', type: 'text', x: 50, y: 46, rotation: 0, zIndex: 3, text: 'Gather & Give Thanks', fontFamily: 'font-dancing', fontSize: 30, color: '#ffffff', align: 'center', textShadowColor: 'rgba(0,0,0,0.6)', textShadowBlur: 6 },
+        { id: 'ch3', type: 'text', x: 50, y: 72, rotation: 0, zIndex: 4, text: 'Warm cider, golden candlelight, and grateful moments with the ones you love most.', fontFamily: 'font-sans', fontSize: 14, color: '#fef3c7', align: 'center' }
       ]
     }
   },

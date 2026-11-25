@@ -54,9 +54,9 @@ export default function CookieConsentBanner() {
     <div
       role="region"
       aria-label="Privacy & Cookie Preferences"
-      className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-50 animate-slideUp"
+      className="fixed bottom-3 left-3 right-3 sm:left-auto sm:right-4 sm:max-w-sm z-50 animate-slideUp"
     >
-      <div className="bg-stone-900/95 backdrop-blur-md text-white border border-stone-700/80 rounded-2xl p-4 sm:p-5 shadow-2xl space-y-3">
+      <div className="bg-stone-900/95 backdrop-blur-md text-white border border-stone-700/80 rounded-2xl p-3.5 sm:p-4 shadow-2xl space-y-2">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2">
             <div className="p-1.5 rounded-lg bg-amber-400/20 text-amber-300">
