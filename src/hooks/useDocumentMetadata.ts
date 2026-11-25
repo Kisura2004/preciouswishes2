@@ -6,8 +6,7 @@ import {
   DEFAULT_OG_IMAGE,
   DEFAULT_KEYWORDS,
   SEO_BRAND_NAME,
-  getStructuredDataForPath
-} from '../utils/seoMetadata';
+} from '../utils/seoCore';
 
 interface MetadataProps {
   title: string;
@@ -113,17 +112,35 @@ export function useDocumentMetadata({
     setOrCreateLink('manifest', '/site.webmanifest');
 
     // 9. Structured Data (JSON-LD)
-    let scriptJsonLd = document.getElementById('json-ld-structured-data') as HTMLScriptElement | null;
-    const finalSchema = structuredData || getStructuredDataForPath(activePath);
-    const jsonLdString = JSON.stringify(finalSchema, null, 2);
-    if (scriptJsonLd) {
-      scriptJsonLd.textContent = jsonLdString;
+    const writeSchema = (schemaObj: any) => {
+      let scriptJsonLd = document.getElementById('json-ld-structured-data') as HTMLScriptElement | null;
+      const jsonLdString = JSON.stringify(schemaObj, null, 2);
+      if (scriptJsonLd) {
+        scriptJsonLd.textContent = jsonLdString;
+      } else {
+        scriptJsonLd = document.createElement('script');
+        scriptJsonLd.id = 'json-ld-structured-data';
+        scriptJsonLd.type = 'application/ld+json';
+        scriptJsonLd.textContent = jsonLdString;
+        document.head.appendChild(scriptJsonLd);
+      }
+    };
+
+    let cancelled = false;
+    if (structuredData) {
+      writeSchema(structuredData);
     } else {
-      scriptJsonLd = document.createElement('script');
-      scriptJsonLd.id = 'json-ld-structured-data';
-      scriptJsonLd.type = 'application/ld+json';
-      scriptJsonLd.textContent = jsonLdString;
-      document.head.appendChild(scriptJsonLd);
+      import('../utils/seoMetadata')
+        .then(({ getStructuredDataForPath }) => {
+          if (!cancelled) {
+            writeSchema(getStructuredDataForPath(activePath));
+          }
+        })
+        .catch(() => {});
     }
+
+    return () => {
+      cancelled = true;
+    };
   }, [title, description, keywords, canonicalUrl, structuredData, ogImage, ogType, noindex]);
 }

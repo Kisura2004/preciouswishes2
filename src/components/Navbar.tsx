@@ -12,7 +12,7 @@ export default function Navbar() {
 
   const navItems = [
     { label: 'Home', path: '/' },
-    { label: 'Christmas Wish', path: '/christmas', isFestive: true },
+    { label: 'Thanksgiving', path: '/thanksgiving', isFestive: true },
     { label: 'Quick Wish', path: '/quick', isQuick: true },
     { label: 'Create Card', path: '/create' },
     { label: 'Templates', path: '/templates' },
@@ -55,15 +55,15 @@ export default function Navbar() {
                   to={item.path}
                   className={`group relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold tracking-wide transition-all duration-300 cursor-pointer overflow-hidden border shadow-xs hover:shadow-md active:scale-95 ${
                     isActive(item.path)
-                      ? 'bg-gradient-to-r from-red-900 via-stone-900 to-emerald-900 text-amber-200 border-amber-400/80 ring-2 ring-red-400/40 scale-105'
-                      : 'bg-gradient-to-r from-red-950 via-stone-950 to-emerald-950 text-red-100 hover:text-white border-red-500/50 hover:border-red-400 hover:shadow-red-900/30'
+                      ? 'bg-gradient-to-r from-[#5c2312] via-[#2b1810] to-[#7c3718] text-amber-200 border-amber-400/80 ring-2 ring-amber-400/40 scale-105'
+                      : 'bg-gradient-to-r from-[#4a1c0e] via-[#26140c] to-[#6e2d13] text-amber-100 hover:text-white border-amber-500/50 hover:border-amber-400 hover:shadow-amber-900/30'
                   }`}
                 >
                   <span className="relative z-10 flex items-center gap-1.5">
-                    <span className="tracking-wide uppercase text-[10.5px] font-extrabold text-red-100 group-hover:text-amber-200 transition-colors">
+                    <span className="tracking-wide uppercase text-[10.5px] font-extrabold text-amber-100 group-hover:text-amber-200 transition-colors">
                       {item.label}
                     </span>
-                    <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+                    <span className="inline-block w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping" />
                   </span>
                   <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none" />
                 </Link>
@@ -134,10 +134,10 @@ export default function Navbar() {
                   key={item.path}
                   to={item.path}
                   onClick={() => setIsOpen(false)}
-                  className="flex items-center justify-between rounded-xl px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-amber-100 bg-gradient-to-r from-red-950 via-stone-950 to-emerald-950 border border-red-500/60 shadow-md hover:bg-stone-900"
+                  className="flex items-center justify-between rounded-xl px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-amber-100 bg-gradient-to-r from-[#4a1c0e] via-[#26140c] to-[#6e2d13] border border-amber-500/60 shadow-md hover:bg-stone-900"
                 >
-                  <span className="tracking-wider">Christmas Card Maker</span>
-                  <span className="px-2 py-0.5 rounded-full text-[9px] bg-red-600/80 text-white font-mono border border-red-300/40">SPECIAL EVENT</span>
+                  <span className="tracking-wider">Thanksgiving Card Maker</span>
+                  <span className="px-2 py-0.5 rounded-full text-[9px] bg-amber-600/80 text-white font-mono border border-amber-300/40">SPECIAL EDITION</span>
                 </Link>
               );
             }

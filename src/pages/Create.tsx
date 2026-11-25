@@ -1945,7 +1945,7 @@ export default function Create() {
                         { id: 'nature', label: 'Nature & Floral' },
                         { id: 'congratulations', label: 'Congratulations' },
                         { id: 'getwell', label: 'Healing & Solace' },
-                        { id: 'christmas', label: 'Holidays' }
+                        { id: 'thanksgiving', label: 'Thanksgiving & Cozy' }
                       ].map((cat) => (
                         <button
                           key={cat.id}
@@ -2458,7 +2458,7 @@ export default function Create() {
                     'graduation',
                     'getwell',
                     'sympathy',
-                    'christmas',
+                    'thanksgiving',
                     'halloween',
                     'deepawali'
                   ].map(occ => (

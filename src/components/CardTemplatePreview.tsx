@@ -1,10 +1,10 @@
 import React from 'react';
 import { CardDesign } from '../types';
-import { FONTS_LIST, QUICK_BUILD_TEMPLATES } from '../constants';
+import { FONTS_LIST, QUICK_BUILD_TEMPLATES } from '../data/templatesCatalog';
 import { BlurUpImage } from './BlurUpImage';
 import EmojiImage from './EmojiImage';
 import { ArrowRight, Eye } from 'lucide-react';
-import { CardLayoutDecoration } from './CardLayoutDecoration';
+const CardLayoutDecoration = React.lazy(() => import('./CardLayoutDecoration').then(m => ({ default: m.CardLayoutDecoration })));
 import { ModularCardInterior, isModularLayoutVariant } from './templates/ModularCardInterior';
 import { buildTextStyle, getTextElementWidths } from '../utils';
 
@@ -150,11 +150,13 @@ export const CardTemplatePreview: React.FC<CardTemplatePreviewProps> = ({
 
           {/* Structural Interior Layout Decoration */}
           {!onlyBackground && (
-            <CardLayoutDecoration 
-              layoutVariant={design?.layoutVariant} 
-              tone={design?.tone}
-              isMini={!fullPreview}
-            />
+            <React.Suspense fallback={null}>
+              <CardLayoutDecoration 
+                layoutVariant={design?.layoutVariant} 
+                tone={design?.tone}
+                isMini={!fullPreview}
+              />
+            </React.Suspense>
           )}
 
           {/* 4. Card Content: Full authentic greeting card design preview */}

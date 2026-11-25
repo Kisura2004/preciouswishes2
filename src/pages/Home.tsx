@@ -23,15 +23,11 @@ import {
 } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { CatHeartLogo } from '../components/CatHeartLogo';
-import { OCCASIONS_LIST, QUICK_BUILD_TEMPLATES, QuickTemplate } from '../constants';
+import { OCCASIONS_LIST, QUICK_BUILD_TEMPLATES, QuickTemplate } from '../data/templatesCatalog';
 const TemplatePreviewModal = React.lazy(() => import('../components/TemplatePreviewModal'));
 const StarryBackground3D = React.lazy(() => import('../components/three/StarryBackground3D'));
 import ScrollFade from '../components/common/ScrollFade';
 import Interactive3DTiltCard from '../components/common/Interactive3DTiltCard';
-import { JackOLanternSvg } from '../components/HalloweenAssets';
-import { GoldenBellClusterSvg } from '../components/ChristmasAssets';
-import { FlickeringDiyaSvg, SacredRangoliMandalaSvg } from '../components/DeepawaliAssets';
-import { useSiteConfig, getResolvedFestivalYear } from '../context/SiteConfigContext';
 import AdSenseBanner from '../components/AdSenseBanner';
 import { CardTemplatePreview } from '../components/CardTemplatePreview';
 
@@ -180,7 +176,7 @@ export default function Home() {
   useDocumentMetadata({
     title: "Digital Greeting Cards & Celebration Wishes",
     description: "Design meaningful digital greeting cards and celebration wishes with gentle ambient music, 3D envelope physics, and instant shareable links. Zero sign-up required.",
-    keywords: "digital greeting cards, celebration wishes, e-cards with music, send birthday wishes, online greetings, wedding wishes, holiday cards, diwali wishes, christmas cards, animated greeting cards",
+    keywords: "digital greeting cards, thanksgiving cards, cozy greeting cards, celebration wishes, e-cards with music, send birthday wishes, online greetings, wedding wishes, diwali wishes, animated greeting cards",
     structuredData: homeSchema
   });
 

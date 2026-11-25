@@ -13,7 +13,8 @@ import {
   TreePine,
   ShieldCheck,
   Star,
-  Compass
+  Compass,
+  Leaf
 } from 'lucide-react';
 
 interface OccasionIconProps {
@@ -36,6 +37,8 @@ export function OccasionIcon({ id, className = '', size = 18 }: OccasionIconProp
       return <HeartHandshake size={size} className={className} />;
     case 'christmas':
       return <TreePine size={size} className={className} />;
+    case 'thanksgiving':
+      return <Leaf size={size} className={className} />;
     case 'wedding':
       return <Gift size={size} className={className} />;
     case 'getwell':

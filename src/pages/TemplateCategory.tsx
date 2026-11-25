@@ -17,7 +17,7 @@ import {
   Search,
   X
 } from 'lucide-react';
-import { OCCASIONS_LIST, QUICK_BUILD_TEMPLATES } from '../constants';
+import { OCCASIONS_LIST, QUICK_BUILD_TEMPLATES } from '../data/templatesCatalog';
 import { CATEGORY_CONTENT, CategoryContent } from '../data/categoryContent';
 import { OccasionIcon } from '../components/OccasionIcon';
 import { HalloweenWishCreator } from '../components/HalloweenWishCreator';
@@ -41,7 +41,8 @@ export default function TemplateCategory() {
     birthday: 'birthday',
     'thank-you': 'thank-you',
     thankyou: 'thank-you',
-    thanksgiving: 'thank-you',
+    thanksgiving: 'thanksgiving',
+    'thanksgiving-card': 'thanksgiving',
     congratulations: 'congratulations',
     baby: 'congratulations',
     'new-baby': 'congratulations',

@@ -31,6 +31,7 @@ const EditorialPolicy = lazy(() => import('./pages/EditorialPolicy'));
 const CurationLog = lazy(() => import('./pages/CurationLog'));
 const KeywordLanding = lazy(() => import('./pages/KeywordLanding'));
 const DeepawaliCard = lazy(() => import('./pages/DeepawaliCard'));
+const ThanksgivingCard = lazy(() => import('./pages/ThanksgivingCard'));
 const ChristmasCard = lazy(() => import('./pages/ChristmasCard'));
 const UniversalWishLoader = lazy(() => import('./pages/UniversalWishLoader'));
 const QuickWish = lazy(() => import('./pages/QuickWish'));
@@ -41,7 +42,6 @@ import { useDocumentMetadata } from './hooks/useDocumentMetadata';
 
 // Core types & utilities
 import { CardDesign } from './types';
-import { deserializeCard } from './utils';
 const CardWorkspace = lazy(() => import('./components/CardWorkspace'));
 const CardOpeningSimulation = lazy(() => import('./components/CardOpeningSimulation'));
 const RecipientReturnCard = lazy(() => import('./components/RecipientReturnCard'));
@@ -262,7 +262,7 @@ export default function App() {
               }
             });
         })
-        .catch((err) => {
+        .catch(async (err) => {
           console.error("Failed to load shared card from server/firestore, attempting hash fallback:", err);
           
           // Attempt hash fallback if link contains embedded card payload fragment
@@ -271,6 +271,7 @@ export default function App() {
           const fallbackParam = currentHash || currentQuery || cardParam;
 
           if (fallbackParam) {
+            const { deserializeCard } = await import('./utils');
             const decoded = deserializeCard(fallbackParam);
             if (decoded) {
               setDesign(decoded);
@@ -292,22 +293,25 @@ export default function App() {
           setIsLoadingCard(false);
         });
     } else if (cardParam) {
-      const decoded = deserializeCard(cardParam);
-      if (decoded) {
-        setDesign(decoded);
-        setIsReceiverMode(true);
+      import('./utils').then(({ deserializeCard }) => {
+        const decoded = deserializeCard(cardParam!);
+        if (decoded) {
+          setDesign(decoded);
+          setIsReceiverMode(true);
 
-        if (viewParam === 'flat' || viewParam === '3D') {
-          setCanvasOption(viewParam as 'flat' | '3D');
+          if (viewParam === 'flat' || viewParam === '3D') {
+            setCanvasOption(viewParam as 'flat' | '3D');
+          }
+        } else {
+          setIsReceiverMode(true);
+          setCustomAlert({
+            title: "Invalid Card Link",
+            message: "The card link appears to be corrupted or incomplete."
+          });
         }
-      } else {
-        setIsReceiverMode(true);
-        setCustomAlert({
-          title: "Invalid Card Link",
-          message: "The card link appears to be corrupted or incomplete."
-        });
-      }
-      setIsLoadingCard(false);
+      }).finally(() => {
+        setIsLoadingCard(false);
+      });
     } else {
       setIsLoadingCard(false);
     }
@@ -396,7 +400,11 @@ export default function App() {
               <Route path="/view/:wishId" element={<UniversalWishLoader />} />
               <Route path="/open" element={<UniversalWishLoader />} />
               <Route path="/open/:wishId" element={<UniversalWishLoader />} />
-              {/* CHRISTMAS SPECIAL EVENT CARD MAKER */}
+              {/* THANKSGIVING SPECIAL EDITION CARD MAKER */}
+              <Route path="/thanksgiving" element={<ThanksgivingCard />} />
+              <Route path="/thanksgiving-card" element={<ThanksgivingCard />} />
+              <Route path="/thanksgiving/:wishId" element={<ThanksgivingCard />} />
+              {/* LEGACY CHRISTMAS ROUTES (Silent Compatibility for Existing Shared Links) */}
               <Route path="/christmas" element={<ChristmasCard />} />
               <Route path="/christmas-card" element={<ChristmasCard />} />
               <Route path="/christmas-wish" element={<ChristmasCard />} />

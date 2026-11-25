@@ -15,7 +15,8 @@ import {
   Send,
   Coffee,
   Trees,
-  ArrowRight
+  ArrowRight,
+  Leaf
 } from 'lucide-react';
 
 export interface DirectoryItem {
@@ -70,14 +71,14 @@ export const POPULAR_OCCASIONS_DIRECTORY: DirectoryItem[] = [
     icon: <Heart size={20} className="text-rose-500" />
   },
   {
-    id: 'christmas',
-    title: 'Christmas & Holiday Season Greetings',
-    category: 'Festivals',
-    slug: '/christmas-card',
-    anchorText: 'Share Christmas & Holiday Greetings',
-    description: 'Flickering warm fireplace aesthetics, snowy animations, golden bells, and cozy holiday carols delivered in one tap.',
-    icon: <Trees size={20} className="text-emerald-500" />,
-    badge: 'Seasonal'
+    id: 'thanksgiving',
+    title: 'Thanksgiving & Cozy Autumn Greetings',
+    category: 'Seasonal Special',
+    slug: '/thanksgiving',
+    anchorText: 'Send Thanksgiving & Gratitude Cards',
+    description: 'Heirloom linen tablescapes, spiced cider 35mm film art, pressed oak botanicals, and acoustic folk melodies in a 3D wax-seal envelope.',
+    icon: <Leaf size={20} className="text-amber-700" />,
+    badge: 'Thanksgiving Special'
   },
   {
     id: 'diwali',

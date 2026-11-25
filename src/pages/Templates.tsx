@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Gift, Search, ArrowRight, Filter, X } from 'lucide-react';
-import { OCCASIONS_LIST, QUICK_BUILD_TEMPLATES, TRENDING_TAGS } from '../constants';
+import { OCCASIONS_LIST, QUICK_BUILD_TEMPLATES, TRENDING_TAGS } from '../data/templatesCatalog';
 import { OccasionIcon } from '../components/OccasionIcon';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import ScrollFade from '../components/common/ScrollFade';

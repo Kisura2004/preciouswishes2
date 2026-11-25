@@ -281,7 +281,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfigF
     `<a href="/templates" style="color: #44403c; text-decoration: none;">Templates</a>`,
     ...(isDeepawali ? [`<a href="/deepawali-card" style="color: #f59e0b; font-weight: bold; text-decoration: none;">Deepawali</a>`] : []),
     ...(isHalloween ? [`<a href="/halloween-card" style="color: #ea580c; font-weight: bold; text-decoration: none;">Halloween</a>`] : []),
-    ...(isHoliday ? [`<a href="/wish" style="color: #16a34a; font-weight: bold; text-decoration: none;">Holiday Card</a>`] : []),
+    ...(isHoliday ? [`<a href="/thanksgiving" style="color: #b45309; font-weight: bold; text-decoration: none;">Thanksgiving</a>`] : []),
     `<a href="/templates/girlfriend" style="color: #e11d48; font-weight: bold; text-decoration: none;">Girlfriend's Day</a>`,
     `<a href="/templates/birthday" style="color: #44403c; text-decoration: none;">Birthday</a>`,
     `<a href="/templates/wedding" style="color: #44403c; text-decoration: none;">Wedding</a>`,
@@ -305,11 +305,11 @@ export function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfigF
   const footerQuickLinks = [
     ...(isDeepawali ? [`<li><a href="/deepawali-card" style="color: #f59e0b; font-weight: bold;">Deepawali & Diwali Cards</a></li>`] : []),
     ...(isHalloween ? [`<li><a href="/halloween-card" style="color: #ea580c; font-weight: bold;">Halloween Greeting Cards</a></li>`] : []),
-    ...(isHoliday ? [`<li><a href="/wish" style="color: #16a34a; font-weight: bold;">Holiday & Christmas Wishes</a></li>`] : []),
+    ...(isHoliday ? [`<li><a href="/thanksgiving" style="color: #b45309; font-weight: bold;">Thanksgiving & Gratitude Cards</a></li>`] : []),
     `<li><a href="/templates/girlfriend" style="color: #57534e;">National Girlfriend's Day Cards</a></li>`,
     `<li><a href="/templates/birthday" style="color: #57534e;">Birthday Wishes E-Cards</a></li>`,
     `<li><a href="/templates/wedding" style="color: #57534e;">Wedding & Anniversary Cards</a></li>`,
-    `<li><a href="/templates/christmas" style="color: #57534e;">Christmas & Holiday Cards</a></li>`,
+    `<li><a href="/templates/thanksgiving" style="color: #57534e;">Thanksgiving & Autumn Cards</a></li>`,
     `<li><a href="/templates/get-well" style="color: #57534e;">Get Well Soon Cards</a></li>`
   ].join("\n            ");
 
@@ -395,9 +395,9 @@ export function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfigF
               <a href="/templates/wedding" style="font-size: 12px; color: #0284c7; font-weight: bold; text-decoration: none;">Browse Wedding Cards →</a>
             </div>
             <div style="background: #fff; padding: 16px; border-radius: 12px; border: 1px solid #f5f5f4;">
-              <h3 style="font-size: 16px; color: #16a34a; margin-bottom: 6px;">🎄 Christmas & Holiday E-Cards</h3>
-              <p style="font-size: 13px; color: #78716c;">Spread festive holiday cheer with snowy backgrounds, festive wax seals, cozy soundscapes, and digital envelope unboxing.</p>
-              <a href="/templates/christmas" style="font-size: 12px; color: #16a34a; font-weight: bold; text-decoration: none;">Browse Christmas Cards →</a>
+              <h3 style="font-size: 16px; color: #b45309; margin-bottom: 6px;">🍂 Thanksgiving &amp; Cozy Autumn E-Cards</h3>
+              <p style="font-size: 13px; color: #78716c;">Share warm harvest gratitude, 35mm candlelit autumn photography, 3D wax-seal envelopes, and gentle acoustic folk melodies.</p>
+              <a href="/thanksgiving" style="font-size: 12px; color: #b45309; font-weight: bold; text-decoration: none;">Create Thanksgiving Cards →</a>
             </div>
           </div>
         </section>
@@ -1304,6 +1304,23 @@ export function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfigF
           <li><strong>October 2026 (v2.5.0):</strong> Autumn Harvest &amp; Gothic Keepsake collection with procedural minor-key chimes, 3D envelope unboxing, and photography audit.</li>
           <li><strong>October 2026 (v2.4.0):</strong> Standards compliance &amp; SEO quality release with universal routing aliases and expanded wishes library.</li>
         </ul>
+      </main>
+      ${footerHtml}
+    `;
+  }
+
+  // THANKSGIVING SPECIAL EDITION ROUTE
+  if (p === "/thanksgiving" || p === "/thanksgiving-card") {
+    return `
+      ${headerHtml}
+      <main style="max-width: 960px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
+        <h1 style="font-size: 36px; font-weight: 300; font-family: serif; margin-bottom: 14px;">Cozy Thanksgiving Card Maker &amp; Gratitude Wishes</h1>
+        <p style="font-size: 16px; color: #57534e; margin-bottom: 24px;">Create free, aesthetic Thanksgiving e-cards featuring 35mm autumn film photography, wax-sealed 3D envelopes, and gentle acoustic folk music. Personalize your gratitude message and share via WhatsApp, SMS, or email with zero sign-up.</p>
+        <section style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px; margin-bottom: 28px;">
+          <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 10px;">Why Send a Thanksgiving Gratitude Card?</h2>
+          <p style="font-size: 14px; color: #57534e;">Whether thanking dinner hosts, honoring parents, or reaching out to close friends across the miles, a dedicated gratitude keepsake turns brief holiday greetings into lasting warm memories.</p>
+          <p style="margin-top: 12px;"><a href="/blog/how-to-write-cozy-thanksgiving-cards-and-gratitude-notes" style="color: #b45309; font-weight: bold;">Read our Thanksgiving Card Writing Guide →</a></p>
+        </section>
       </main>
       ${footerHtml}
     `;

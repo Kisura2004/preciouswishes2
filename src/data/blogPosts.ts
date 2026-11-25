@@ -13,6 +13,69 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "how-to-write-cozy-thanksgiving-cards-and-gratitude-notes",
+    title: "Why Gratitude Notes Still Matter: How to Write a Cozy, Unforgettable Thanksgiving Card",
+    description: "Skip generic holiday texts this November. Discover warm, thoughtful Thanksgiving card wording for dinner hosts, parents, and friends miles away—plus how to turn gratitude into a cozy keepsake.",
+    author: "Kisura N. Wijeweera",
+    date: "November 25, 2026",
+    readTime: "6 min read",
+    category: "Thanksgiving & Gratitude",
+    content: `
+      <p class="lead">There is a particular quiet magic to late November. Daylight turns amber around four in the afternoon, kettles whistle a little more often, and for one Thursday on the calendar, the entire rhythm of life slows down enough for us to gather around a table—or pick up our phones to remind someone far away that we are thankful they exist.</p>
+
+      <p>Yet if we are honest, most Thanksgiving messages we send today get reduced to a rushed group-chat text sent between basting a roast and finding parking. A cozy, deliberate <a href="/thanksgiving" class="text-amber-700 font-semibold underline">Thanksgiving greeting card</a> does the exact opposite: it gives gratitude room to breathe.</p>
+
+      <h2>1. Why Specific Gratitude Hits Deeper Than "Happy Thanksgiving!"</h2>
+      <p>Saying "Happy Thanksgiving!" is polite, like waving to a neighbor across the street. Saying <em>"I am still thinking about how calmly you talked me through that awful week in March—thank you for being my anchor this year"</em> makes someone stop in the middle of their kitchen and smile with misted eyes.</p>
+      <p>Psychologists who study interpersonal gratitude have found that specificity is what turns a pleasantry into an emotional anchor. When you name an ordinary moment, a shared meal, or a quiet habit you admire, the recipient feels genuinely seen.</p>
+
+      <h2>2. What to Write in a Thanksgiving Card (By Relationship)</h2>
+
+      <h3>For Parents &amp; Family You Are Gathering With</h3>
+      <blockquote class="border-l-4 border-amber-600 pl-4 italic my-4 text-stone-700 bg-amber-50/70 p-4 rounded-r-2xl font-serif">
+        "No matter how busy or loud this year has felt, knowing I have a place at your table makes everything feel steady again. Thank you for the quiet ways you love and look out for me—not just today, but every week of the year."
+      </blockquote>
+
+      <h3>For the Thanksgiving Dinner Host</h3>
+      <blockquote class="border-l-4 border-stone-800 pl-4 italic my-4 text-stone-700 bg-stone-100 p-4 rounded-r-2xl font-serif">
+        "Thank you for opening your home, lighting the candles, and pouring so much thought into bringing everyone together. Hosting takes invisible hours of care, and every single detail made our evening feel warm and unhurried."
+      </blockquote>
+
+      <h3>For a Close Friend Living Miles Away</h3>
+      <blockquote class="border-l-4 border-orange-700 pl-4 italic my-4 text-stone-700 bg-orange-50/70 p-4 rounded-r-2xl font-serif">
+        "Even though time zones keep us from sharing cider on the same porch this November, you are right at the top of my gratitude list. Thank you for every honest voice note, every laugh, and for never letting distance make us strangers."
+      </blockquote>
+
+      <h3>For Coworkers, Mentors &amp; Clients</h3>
+      <blockquote class="border-l-4 border-emerald-700 pl-4 italic my-4 text-stone-700 bg-emerald-50/60 p-4 rounded-r-2xl font-serif">
+        "Wishing you a peaceful, restorative Thanksgiving surrounded by people you love. I am deeply grateful for your patience, generosity, and steady teamwork throughout this year."
+      </blockquote>
+
+      <h2>3. Pairing Cozy Autumn Aesthetics with Your Words</h2>
+      <p>Visual tone shapes how words land. Loud neon graphics fight against the warmth of autumn. This season on PreciousWishes, we crafted our <a href="/templates/thanksgiving" class="text-amber-700 font-semibold underline">Thanksgiving card collection</a> around warm oatmeal linen, 35mm heirloom candlelit photography, spiced apple cider tones, and pressed copper oak botanicals—paired with gentle acoustic folk guitar chimes inside a 3D wax-sealed envelope.</p>
+      <p>Whether you send a link to a friend across the ocean or tuck a private note into a family group thread after dessert, take three quiet minutes today to tell one person exactly why you are glad they walked beside you this year.</p>
+    `,
+    faqs: [
+      {
+        question: "When is the best time to send a Thanksgiving greeting card?",
+        answer: "Send gratitude notes on Thanksgiving morning before festivities ramp up, or within 48 hours after dinner if you are sending a thank-you card to your host."
+      },
+      {
+        question: "How can I make an online Thanksgiving card feel cozy and personal?",
+        answer: "Choose muted autumn paper tones or 35mm film photography instead of bright clipart, write two or three specific sentences referencing a real memory from this year, and pair it with soft acoustic music."
+      },
+      {
+        question: "Can I send a 3D Thanksgiving card for free without the recipient downloading an app?",
+        answer: "Yes! On PreciousWishes' Thanksgiving Card Atelier, you can personalize any card for free and generate a shareable link that opens directly inside any mobile browser."
+      }
+    ],
+    relatedSlugs: [
+      "the-evolution-of-keepsakes-from-paper-to-digital-ecards",
+      "the-art-of-modern-digital-greeting-cards",
+      "the-ultimate-greeting-card-etiquette-guide"
+    ]
+  },
+  {
     slug: "the-evolution-of-keepsakes-from-paper-to-digital-ecards",
     title: "Why We Still Keep Old Notes: Memory, Distance, and the Things We Hold Onto",
     description: "A personal look at why handwritten notes in shoe boxes and unexpected messages from miles away still hit us right in the chest—and how caring for each other never really changed.",

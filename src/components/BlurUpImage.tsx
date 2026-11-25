@@ -96,20 +96,9 @@ export const BlurUpImage: React.FC<BlurUpImageProps> = ({
       className={`relative overflow-hidden select-none ${aspectRatio} ${containerClassName}`}
       style={{ backgroundColor: placeholderColor }}
     >
-      {/* 1. Warm Paper Shimmer / Skeleton Placeholder (visible while loading) */}
+      {/* 1. Lightweight Warm Paper Shimmer Placeholder (zero inline SVG DOM bloat) */}
       {!isLoaded && !hasError && (
-        <div className="absolute inset-0 z-0 flex items-center justify-center bg-gradient-to-br from-stone-100 via-amber-50/50 to-stone-200/80 animate-pulse">
-          {/* Subtle warm paper texture lines */}
-          <svg className="w-full h-full opacity-20 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="blurup-pattern" width="20" height="20" patternUnits="userSpaceOnUse">
-                <path d="M 0 10 L 20 10 M 10 0 L 10 20" fill="none" stroke="#b45309" strokeWidth="0.5" strokeOpacity="0.3" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#blurup-pattern)" />
-          </svg>
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full animate-shimmer" />
-        </div>
+        <div className="absolute inset-0 z-0 bg-gradient-to-br from-stone-100 via-amber-50/40 to-stone-200/70" />
       )}
 
       {/* 2. Graceful Error Fallback */}

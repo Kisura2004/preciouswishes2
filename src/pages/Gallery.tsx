@@ -78,7 +78,7 @@ export default function Gallery() {
     { id: 'thankyou', label: 'Thank You & Gratitude' },
     { id: 'congratulations', label: 'Milestones & Cheers' },
     { id: 'wedding', label: 'Weddings & Vows' },
-    { id: 'christmas', label: 'Holidays & Winter' },
+    { id: 'thanksgiving', label: 'Thanksgiving & Cozy' },
   ];
 
   const normalizeOccasion = (occ?: string) => (occ || '').replace(/[-_]/g, '').toLowerCase();

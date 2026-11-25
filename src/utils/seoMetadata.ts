@@ -277,9 +277,21 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
     title: 'Congratulations Cards & Milestones',
     description: 'Celebrate graduations, career promotions, and major victories with animated digital greeting cards and fanfare. Send your free congratulations e-card now!'
   },
+  '/thanksgiving': {
+    title: 'Thanksgiving Card Maker: Cozy Autumn E-Cards',
+    description: 'Create warm, cozy Thanksgiving greeting cards with 35mm autumn film photography, 3D wax-seal unboxing envelopes, and acoustic music. Send yours free now!'
+  },
+  '/thanksgiving-card': {
+    title: 'Thanksgiving Card Maker: Cozy Autumn E-Cards',
+    description: 'Create warm, cozy Thanksgiving greeting cards with 35mm autumn film photography, 3D wax-seal unboxing envelopes, and acoustic music. Send yours free now!'
+  },
   '/thanksgiving-cards': {
     title: 'Thanksgiving Cards & Autumn Wishes',
     description: 'Share gratitude, harvest blessings, and autumn greetings with cozy watercolor cards and gentle ambient music. Create your personalized Thanksgiving card now!'
+  },
+  '/templates/thanksgiving': {
+    title: 'Thanksgiving Cards & Cozy Gratitude Templates',
+    description: 'Browse cozy Thanksgiving card templates with heirloom candlelight, spiced cider art, and heartfelt gratitude messages. Customize and send your free card now!'
   },
   '/templates/birthday': {
     title: 'Birthday Greeting Cards & 3D Wishes',
@@ -348,10 +360,6 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
   '/templates/congratulations': {
     title: 'Congratulations Cards & Milestones',
     description: 'Celebrate graduations, career promotions, and major victories with animated digital greeting cards and fanfare. Send your free congratulations e-card now!'
-  },
-  '/templates/thanksgiving': {
-    title: 'Thanksgiving Cards & Autumn Wishes',
-    description: 'Share gratitude, harvest blessings, and autumn greetings with cozy watercolor cards and gentle ambient music. Create your personalized Thanksgiving card now!'
   },
   '/templates/girlfriend': {
     title: 'Girlfriend\'s Day Cards & E-Cards',
@@ -576,7 +584,7 @@ export function getMetadataForPath(rawPath: string): ResolvedMetadata {
 
   // 5. Shared wish/card receiving routes (/w/:id, /c/:id, /v/:id, /card, /view, /open, etc. and query param cards)
   const isSharedCardRoute = /^\/(w|c|v|card|view|open)(\/|$)/.test(cleanPath) ||
-    /^\/(christmas|halloween|deepawali)\/[^/]+$/.test(cleanPath) ||
+    /^\/(christmas|thanksgiving|halloween|deepawali)\/[^/]+$/.test(cleanPath) ||
     rawPath.includes('?c=') || rawPath.includes('?card=') || rawPath.includes('?s=') || rawPath.includes('?sender=') || rawPath.includes('?wishId=');
 
   if (isSharedCardRoute) {
@@ -981,6 +989,9 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
     '/cheer-people': 'Cheer People Up',
     '/cheerup-a-friend': 'Cheer Up a Friend',
     '/good-luck-wishes': 'Good Luck Wishes',
+    '/thanksgiving': 'Thanksgiving Card Maker',
+    '/thanksgiving-card': 'Thanksgiving Card Maker',
+    '/thanksgiving-cards': 'Thanksgiving Cards',
     '/christmas-card': 'Christmas Cards',
     '/christmas-cards': 'Christmas Cards',
     '/halloween-card': 'Halloween Cards',

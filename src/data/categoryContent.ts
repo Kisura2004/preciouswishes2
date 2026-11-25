@@ -762,38 +762,70 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
 
   thanksgiving: {
     id: "thanksgiving",
-    title: "Thanksgiving Cards & Autumn Harvest Blessings",
-    tagline: "Gather hearts in gratitude, golden leaves, and comforting autumn celebrations",
-    metaTitle: "Free Thanksgiving Cards Online: Harvest Blessings E-Cards",
-    metaDescription: "Send warm Thanksgiving cards with cozy autumn hues, harvest pumpkin art, ambient music, and 20+ grateful messages for friends, family, and hosts.",
-    keywords: "thanksgiving cards, free thanksgiving ecard, harvest blessing card, gratitude ecards, thanksgiving message ideas",
+    title: "Thanksgiving Greeting Cards & Autumn Gratitude Wishes",
+    tagline: "Share cozy autumn warmth, table blessings, and heartfelt gratitude across every mile",
+    metaTitle: "Free Thanksgiving Cards Online: Cozy Autumn E-Cards & Wishes",
+    metaDescription: "Send cozy Pinterest-aesthetic Thanksgiving greeting cards with 3D wax-seal envelopes and autumn acoustic music. Share warm gratitude wishes online free!",
+    keywords: "thanksgiving cards, free thanksgiving ecards, thanksgiving greeting cards online, cozy thanksgiving wishes, autumn gratitude card maker",
     editorialIntro: [
-      "As crisp autumn winds sweep through golden canopies and dinner tables are laid with harvest feasts, Thanksgiving calls us to count our blessings and acknowledge the people who make life rich and meaningful.",
-      "Sending a digital Thanksgiving card is a wonderful way to express gratitude to dinner hosts, distant family members who cannot travel, and friends who walked beside you through the year.",
-      "Explore cozy autumn messages and harvest blessings below."
+      "Thanksgiving is the one holiday on the calendar devoted purely to slowing down, gathering around warm candlelight, and naming the people who carried us through the year. Long before crowded schedules or digital noise, the autumn harvest table was built on simple hospitality: breaking bread and saying thank you out loud.",
+      "When loved ones live across states, time zones, or oceans, a heartfelt digital Thanksgiving card bridges the empty chair at the table. Paired with grainy 35mm autumn photography, warm oatmeal linen textures, and gentle fingerstyle folk guitar, an intentional note arrives with warmth rather than clutter.",
+      "Whether you are thanking your dinner host, honoring parents, or reminding an old friend how grateful you are for their presence this year, browse our curated Thanksgiving wishes and cozy stationery templates below."
     ],
     etiquetteTips: [
       {
-        title: "Name What You Are Grateful For",
-        description: "Specify why their friendship or family bond enriched your year."
+        title: "Name Something Specific From This Year",
+        description: "Instead of a generic 'Happy Thanksgiving!', mention one concrete moment this past year when they showed up for you—a phone call, a shared dinner, or steady encouragement."
+      },
+      {
+        title: "Keep the Tone Warm & Unhurried",
+        description: "Thanksgiving pairs best with cozy, grounded language—warm cider, soft candlelight, good company, and slow mornings."
+      },
+      {
+        title: "Thank Your Host Within 48 Hours",
+        description: "If someone cooked or opened their home for Thanksgiving dinner, send a personalized gratitude note that evening or the next morning while memories of the table are fresh."
       }
     ],
     wishes: [
       {
-        id: "th_hf_1",
+        id: "tg_hf_1",
         tone: "heartfelt",
-        text: "Wishing you a harvest of boundless joy, healthy days, and a dinner table surrounded by the laughter of those you hold dearest. Happy Thanksgiving!"
+        text: "Wishing you slow hours, warm candlelight around the table, and a Thanksgiving filled with deep peace and quiet gratitude. So thankful to have you in my life."
       },
       {
-        id: "th_sh_1",
+        id: "tg_hf_2",
+        tone: "heartfelt",
+        text: "Even when miles keep us apart this November, you are right at the top of my gratitude list. Thank you for being a steady, kind anchor through every season."
+      },
+      {
+        id: "tg_po_1",
+        tone: "poetic",
+        text: "Autumn arrives to remind us that letting go and gathering close belong together. Wishing your home warm embers, soft company, and abundant peace this Thanksgiving."
+      },
+      {
+        id: "tg_pl_1",
+        tone: "playful",
+        text: "Happy Thanksgiving! May your turkey stay juicy, your mashed potatoes never run out, and your family dinner stay wonderfully cozy and peaceful!"
+      },
+      {
+        id: "tg_sh_1",
         tone: "short",
-        text: "Grateful for your warm presence in my life! Wishing you a peaceful, delicious Thanksgiving!"
+        text: "So deeply thankful for you today and always. Wishing you the coziest, warmest Thanksgiving!"
+      },
+      {
+        id: "tg_pr_1",
+        tone: "professional",
+        text: "Wishing you and your loved ones a restful, restorative Thanksgiving holiday. Deeply grateful for your collaboration and support throughout this year."
       }
     ],
     faqs: [
       {
-        question: "When should I send a Thanksgiving card to a host?",
-        answer: "Send a Thanksgiving card either on Thanksgiving morning to wish them a peaceful day, or the following morning to thank them for their hospitality."
+        question: "How do I send a free Thanksgiving card on PreciousWishes?",
+        answer: "Pick any Thanksgiving template above or open our Special Thanksgiving Card Atelier, enter your recipient's name and message, and copy the instant shareable link for WhatsApp, iMessage, or email."
+      },
+      {
+        question: "Are Thanksgiving cards completely free to customize and share?",
+        answer: "Yes! All cozy autumn templates, 3D wax-seal envelopes, and warm acoustic music tracks are 100% free with zero sign-up required."
       }
     ]
   },

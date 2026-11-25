@@ -197,6 +197,32 @@ export const MELODIES: Record<string, MelodyTrack> = {
     ],
     bassNotes: ['C2', 'G1', 'C2', 'G1', 'C2', 'G1', 'C2', 'C1']
   },
+  thanksgiving: {
+    title: 'Autumn Hearth Folk Waltz',
+    bpm: 84,
+    timeSignature: [4, 4],
+    orchestration: 'Warm Harvest Trio: Acoustic Guitar, Fingerstyle Harp & Upright Bass',
+    instruments: ['Warm Acoustic Guitar', 'Harvest Harp Arpeggios', 'Upright Bass', 'Soft Autumn Shaker'],
+    grooveStyle: 'folk',
+    notes: [
+      { note: 'D4', duration: 1.5 }, { note: 'F#4', duration: 0.5 }, { note: 'A4', duration: 1.0 }, { note: 'G4', duration: 1.0 },
+      { note: 'F#4', duration: 1.5 }, { note: 'E4', duration: 0.5 }, { note: 'D4', duration: 2.0 },
+      { note: 'B3', duration: 1.0 }, { note: 'D4', duration: 1.0 }, { note: 'G4', duration: 1.0 }, { note: 'F#4', duration: 1.0 },
+      { note: 'E4', duration: 2.0 }, { note: 'A4', duration: 2.0 },
+      { note: 'D5', duration: 1.5 }, { note: 'C#5', duration: 0.5 }, { note: 'B4', duration: 1.0 }, { note: 'A4', duration: 1.0 },
+      { note: 'G4', duration: 1.5 }, { note: 'F#4', duration: 0.5 }, { note: 'E4', duration: 2.0 },
+      { note: 'F#4', duration: 1.0 }, { note: 'A4', duration: 1.0 }, { note: 'E4', duration: 1.0 }, { note: 'F#4', duration: 1.0 },
+      { note: 'D4', duration: 3.0 },
+      { note: 'REST', duration: 1.0 }
+    ],
+    chords: [
+      ['D3', 'A3', 'D4', 'F#4'], ['B2', 'F#3', 'B3', 'D4'],
+      ['G2', 'D3', 'G3', 'B3'], ['A2', 'E3', 'A3', 'C#4'],
+      ['D3', 'A3', 'D4', 'F#4'], ['G2', 'D3', 'G3', 'B3'],
+      ['A2', 'E3', 'G3', 'C#4'], ['D3', 'A3', 'D4', 'F#4']
+    ],
+    bassNotes: ['D2', 'B1', 'G1', 'A1', 'D2', 'G1', 'A1', 'D2']
+  },
   christmas: {
     title: 'Jingle Bells Holiday Swing',
     bpm: 136,

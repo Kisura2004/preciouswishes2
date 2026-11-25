@@ -1,50 +1,15 @@
 import { CardDesign, CardOccasion, CardLayoutVariant, CardTone, CardParticleEffect } from './types';
 import { BESPOKE_STICKER_ASSETS, BESPOKE_ASSETS_MAP } from './data/bespokeStickers';
-import { BATCH_1_TEMPLATES } from './data/batch1Templates';
-import { BATCH_2_TEMPLATES } from './data/batch2Templates';
-import { BATCH_3_TEMPLATES } from './data/batch3Templates';
-import { BATCH_4_TEMPLATES } from './data/batch4Templates';
+import {
+  OCCASIONS_LIST,
+  TRENDING_TAGS,
+  FONTS_LIST,
+  QUICK_BUILD_TEMPLATES,
+  QuickTemplate
+} from './data/templatesCatalog';
 
-export const OCCASIONS_LIST = [
-  { id: 'birthday', label: 'Birthday', icon: 'birthday', description: 'Warm birthday wishes for loved ones' },
-  { id: 'thank-you', label: 'Thank You', icon: 'thankyou', description: 'Express heartfelt gratitude & appreciation' },
-  { id: 'congratulations', label: 'Congratulations', icon: 'congratulations', description: 'Cheer for big wins & milestones' },
-  { id: 'wedding', label: 'Wedding & Marriage', icon: 'wedding', description: 'Blessings for the happy couple' },
-  { id: 'anniversary', label: 'Anniversary & Love', icon: 'anniversary', description: 'Celebrate love and lasting milestones' },
-  { id: 'graduation', label: 'Graduation', icon: 'graduation', description: 'Honor academic success' },
-  { id: 'get-well', label: 'Get Well Soon', icon: 'getwell', description: 'Comforting wishes for a speedy recovery' },
-  { id: 'sympathy', label: 'Sympathy & Solace', icon: 'getwell', description: 'Comforting words of solace and remembrance' },
-  { id: 'good-luck', label: 'Good Luck', icon: 'goodluck', description: 'Best wishes for new journeys' },
-  { id: 'holidays-christmas', label: 'Christmas & New Year', icon: 'christmas', description: 'Festive blessings & seasonal joy' },
-  { id: 'festivals', label: 'Diwali, Eid & Festivals', icon: 'deepawali', description: 'Joyous cultural and festive greetings' },
-  { id: 'family-days', label: "Mother's & Father's Day", icon: 'mothersday', description: "Honor mothers, fathers, and family champions" },
-  { id: 'custom', label: 'Blank Canvas', icon: 'custom', description: 'Design completely from scratch' }
-] as const;
-
-export const TRENDING_TAGS = [
-  'Editorial Minimal',
-  'Botanical & Floral',
-  'Dark Gold Foil',
-  'Vintage Postcard',
-  'Bold Typography',
-  'Cozy & Warm',
-  'Diwali & Festivals',
-  'Christmas & New Year',
-  'Short & Funny',
-  'Heartfelt'
-] as const;
-
-export const FONTS_LIST = [
-  { id: 'font-serif', label: 'Classic Serif (Cormorant)', styleName: 'font-serif' },
-  { id: 'font-sans', label: 'Clean Sans (Jakarta)', styleName: 'font-sans' },
-  { id: 'font-cinzel', label: 'Roman Display (Cinzel)', styleName: 'font-cinzel' },
-  { id: 'font-vibes', label: 'Elegant Script (Great Vibes)', styleName: 'font-vibes' },
-  { id: 'font-dancing', label: 'Handwritten Script (Dancing)', styleName: 'font-dancing' },
-  { id: 'font-pacifico', label: 'Playful Retro (Pacifico)', styleName: 'font-pacifico' },
-  { id: 'font-josefin', label: 'Modern Geometric (Josefin)', styleName: 'font-josefin' },
-  { id: 'font-caveat', label: 'Casual Handwriting (Caveat)', styleName: 'font-caveat' },
-  { id: 'font-courier', label: 'Typewriter (Courier)', styleName: 'font-courier' }
-];
+export { OCCASIONS_LIST, TRENDING_TAGS, FONTS_LIST, QUICK_BUILD_TEMPLATES };
+export type { QuickTemplate };
 
 export interface RatioProfile {
   id: 'landscape' | 'portrait' | 'square';
@@ -672,27 +637,8 @@ export const STICKERS_GALLERY = BESPOKE_STICKER_ASSETS.map((asset) => ({
   tags: asset.tags
 }));
 
-export interface QuickTemplate {
-  id: string;
-  title: string;
-  occasion: string;
-  category?: string;
-  description: string;
-  tag: string;
-  tags?: string[];
-  keywords: string[];
-  layoutVariant?: CardLayoutVariant;
-  tone?: CardTone;
-  particleEffect?: CardParticleEffect;
-  headline?: string;
-  defaultMessage?: string;
-  image?: string;
-  design: CardDesign;
-}
-
-export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [...BATCH_1_TEMPLATES, ...BATCH_2_TEMPLATES, ...BATCH_3_TEMPLATES, ...BATCH_4_TEMPLATES] as unknown as QuickTemplate[];
-
 export const TEMPLATES_PRESETS: Record<string, CardDesign[]> = {
+  thanksgiving: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'thanksgiving' || t.category === 'thanksgiving').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
   birthday: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'birthday' || t.category === 'birthday').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
   'thank-you': QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'thank-you' || t.category === 'thank-you' || t.occasion === 'thankyou').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
   congratulations: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'congratulations' || t.category === 'congratulations').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),

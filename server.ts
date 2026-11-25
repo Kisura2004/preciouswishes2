@@ -31,7 +31,16 @@ app.use((req, res, next) => {
 
 // Serve static assets directly from public directory (images, graphics, icons, robots, sitemap)
 // redirect: false prevents directory redirect loops (e.g. /templates -> /templates/) conflicting with client-side SPA routes
-app.use(express.static(path.join(process.cwd(), "public"), { redirect: false }));
+app.use(express.static(path.join(process.cwd(), "public"), {
+  redirect: false,
+  setHeaders: (res, filePath) => {
+    if (/\.(webp|png|jpe?g|gif|svg|ico|woff2?|ttf|eot)$/i.test(filePath)) {
+      res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+    } else if (/site\.webmanifest$/i.test(filePath)) {
+      res.setHeader("Cache-Control", "public, max-age=86400");
+    }
+  }
+}));
 
 // Primary Domain & Protocol Redirect Middleware
 app.use((req, res, next) => {
@@ -52,7 +61,6 @@ app.use((req, res, next) => {
   // 3. Eliminate duplicate paths that cause GSC duplicate/alternative page flags & consolidate 12 canonical template categories
   const templateCategoryRedirects: Record<string, string> = {
     '/templates/thankyou': '/templates/thank-you',
-    '/templates/thanksgiving': '/templates/thank-you',
     '/templates/getwell': '/templates/get-well',
     '/templates/goodluck': '/templates/good-luck',
     '/templates/christmas': '/templates/holidays-christmas',

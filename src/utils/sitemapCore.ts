@@ -27,7 +27,6 @@ export const EXPANDABLE_TEMPLATE_CATEGORIES = [
   'birthday',
   'wedding',
   'anniversary',
-  'christmas',
   'halloween',
   'deepawali',
   'thanksgiving',
@@ -48,8 +47,9 @@ export const STATIC_SITE_ROUTES = [
   '/create',
   '/templates',
   '/gallery',
-  '/christmas-card',
-  '/christmas-cards',
+  '/thanksgiving',
+  '/thanksgiving-card',
+  '/thanksgiving-cards',
   '/halloween-card',
   '/halloween-cards',
   '/deepawali-card',
@@ -71,7 +71,6 @@ export const STATIC_SITE_ROUTES = [
   '/baby-cards',
   '/sympathy-cards',
   '/sympathy-wishes',
-  '/thanksgiving-cards',
   '/greeting-card-generator',
   '/birthday-card-generator',
   '/congratulations-card-generator',
@@ -115,6 +114,8 @@ export function getRouteMetadata(routePath: string): {
     routePath === '/deepawali-card' ||
     routePath === '/diwali-card' ||
     routePath === '/halloween-card' ||
+    routePath === '/thanksgiving' ||
+    routePath === '/thanksgiving-card' ||
     routePath === '/christmas-card' ||
     routePath === '/halloween' ||
     routePath === '/deepawali' ||
@@ -177,7 +178,7 @@ export function getRouteMetadata(routePath: string): {
 }
 
 // Static baseline release date for core routes (conforms to real content dates)
-export const STATIC_CONTENT_RELEASE_DATE = '2026-11-20';
+export const STATIC_CONTENT_RELEASE_DATE = '2026-11-25';
 
 function parsePostDateToIso(dateStr: string): string {
   try {

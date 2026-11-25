@@ -4,7 +4,8 @@ import { BATCH_1_TEMPLATES } from '../../data/batch1Templates';
 import { BATCH_2_TEMPLATES } from '../../data/batch2Templates';
 import { BATCH_3_TEMPLATES } from '../../data/batch3Templates';
 import { BATCH_4_TEMPLATES } from '../../data/batch4Templates';
-const ALL_TEMPLATES = [...BATCH_1_TEMPLATES, ...BATCH_2_TEMPLATES, ...BATCH_3_TEMPLATES, ...BATCH_4_TEMPLATES];
+import { BATCH_5_TEMPLATES } from '../../data/batch5Templates';
+const ALL_TEMPLATES = [...BATCH_5_TEMPLATES, ...BATCH_1_TEMPLATES, ...BATCH_2_TEMPLATES, ...BATCH_3_TEMPLATES, ...BATCH_4_TEMPLATES];
 import { BlurUpImage } from '../BlurUpImage';
 
 export const MODULAR_LAYOUT_VARIANTS = new Set<string>([
@@ -45,7 +46,16 @@ export const MODULAR_LAYOUT_VARIANTS = new Set<string>([
   'botanical-scan-asymmetric',
   'quiet-corner-letterpress',
   'top-left-mono-photo',
-  'architectural-edge-band'
+  'architectural-edge-band',
+  // Batch 5 Layouts (Thanksgiving & Cozy Pinterest Editorial)
+  'thanksgiving-editorial-strip',
+  'thanksgiving-corner-inset',
+  'thanksgiving-botanical-scan',
+  'thanksgiving-negative-letterpress',
+  'cozy-polaroid-morning',
+  'cozy-arch-hearth',
+  'cozy-editorial-recipe',
+  'cozy-warm-split'
 ]);
 
 export function isModularLayoutVariant(variant?: string): boolean {
@@ -1258,6 +1268,271 @@ export const ModularCardInterior: React.FC<ModularCardInteriorProps> = ({
           </div>
         </div>
       );
+
+    // =========================================================================
+    // BATCH 5: THANKSGIVING SPECIAL EDITION & COZY PINTEREST EDITORIAL LAYOUTS
+    // =========================================================================
+
+    // 37. thanksgiving-editorial-strip (thanksgiving-heirloom-table)
+    case 'thanksgiving-editorial-strip': {
+      const bgColor = activeBg || '#F3ECE1';
+      return (
+        <div style={{ backgroundColor: bgColor }} className={`relative w-full h-full text-[#2B1E16] flex overflow-hidden select-none ${isMini ? 'p-3' : 'p-5 sm:p-7'} ${className}`}>
+          {/* Left Typography Column */}
+          <div className="w-[46%] h-full flex flex-col justify-between pr-2 z-10">
+            <div className="pt-1 sm:pt-3">
+              <h2 className={`font-serif font-normal text-[#2B1E16] tracking-tight leading-[1.08] ${isMini ? 'text-xs sm:text-sm' : 'text-2xl sm:text-3xl'}`}>
+                {activeHeadline}
+              </h2>
+            </div>
+
+            <div className="pb-1 sm:pb-3 space-y-1.5">
+              <p className={`font-serif text-[#5C4738] leading-relaxed font-normal ${isMini ? 'text-[7px] line-clamp-4' : 'text-xs sm:text-sm'}`}>
+                {activeMessage}
+              </p>
+              {recipientName && (
+                <span className={`block font-serif italic text-[#8A3B24] pt-1 ${isMini ? 'text-[6px]' : 'text-xs'}`}>
+                  For {recipientName}
+                </span>
+              )}
+            </div>
+          </div>
+
+          {/* Right Vertical Photo Inset */}
+          <div className="w-[54%] h-full rounded-2xs overflow-hidden shadow-xs bg-stone-200 border border-[#D8CEBE]">
+            {activeImage ? (
+              <BlurUpImage
+                src={activeImage}
+                alt={activeHeadline}
+                aspectRatio="h-full w-full"
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="w-full h-full bg-[#E3D8C8]" />
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    // 38. thanksgiving-corner-inset (thanksgiving-amber-cider)
+    case 'thanksgiving-corner-inset': {
+      const bgColor = activeBg || '#291B13';
+      return (
+        <div style={{ backgroundColor: bgColor }} className={`relative w-full h-full text-[#FAF3E7] flex flex-col justify-between overflow-hidden select-none ${isMini ? 'p-3' : 'p-6 sm:p-7'} ${className}`}>
+          {/* Top-Left Warm Cream Editorial Copy */}
+          <div className="relative z-10 space-y-2 max-w-[260px]">
+            <h2 className={`font-serif font-normal text-[#FAF3E7] tracking-tight leading-[1.08] ${isMini ? 'text-sm sm:text-base' : 'text-2xl sm:text-4xl'}`}>
+              {activeHeadline}
+            </h2>
+            <p className={`font-sans text-[#DECBB7] leading-relaxed font-light ${isMini ? 'text-[7px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
+              {activeMessage}
+            </p>
+          </div>
+
+          {/* Bottom-Right Cozy Square Photo Inset */}
+          <div className="relative z-10 ml-auto w-[64%] aspect-square rounded-2xs overflow-hidden shadow-md bg-[#1B110C] border border-amber-200/15 mt-3">
+            {activeImage ? (
+              <BlurUpImage
+                src={activeImage}
+                alt={activeHeadline}
+                aspectRatio="h-full w-full"
+                placeholderColor="#1B110C"
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="w-full h-full bg-[#3B261A]" />
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    // 39. thanksgiving-botanical-scan (thanksgiving-dried-oak)
+    case 'thanksgiving-botanical-scan': {
+      const bgColor = activeBg || '#FAF6EE';
+      return (
+        <div style={{ backgroundColor: bgColor }} className={`relative w-full h-full text-[#2D221A] overflow-hidden select-none flex flex-col justify-between ${isMini ? 'p-3' : 'p-6 sm:p-7'} ${className}`}>
+          {/* Upper-Right Botanical Herbarium Scan */}
+          <div className="absolute top-3 right-3 sm:top-6 sm:right-6 w-[54%] h-[65%] z-10 pointer-events-none flex items-center justify-center">
+            {activeImage ? (
+              <img
+                src={activeImage}
+                alt={activeHeadline}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-contain mix-blend-multiply"
+              />
+            ) : null}
+          </div>
+
+          <div className="flex-1" />
+
+          {/* Bottom-Left Understated Serif Typography */}
+          <div className="relative z-20 space-y-1.5 max-w-[240px] pb-1">
+            <h2 className={`font-serif font-normal text-[#2D221A] tracking-tight leading-[1.06] ${isMini ? 'text-sm sm:text-lg' : 'text-2xl sm:text-4xl'}`}>
+              {activeHeadline}
+            </h2>
+            <p className={`font-serif italic text-[#5F5248] leading-relaxed font-light ${isMini ? 'text-[7px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
+              {activeMessage}
+            </p>
+          </div>
+        </div>
+      );
+    }
+
+    // 40. thanksgiving-negative-letterpress (thanksgiving-hearth-letterpress)
+    case 'thanksgiving-negative-letterpress': {
+      const bgColor = activeBg || '#8A3B24';
+      return (
+        <div style={{ backgroundColor: bgColor }} className={`relative w-full h-full text-[#FCF7EF] flex flex-col justify-end overflow-hidden select-none ${isMini ? 'p-4' : 'p-7 sm:p-9'} ${className}`}>
+          <div className="relative z-10 space-y-2.5 max-w-sm pb-2">
+            <h2 className={`font-serif italic font-normal text-[#FCF7EF] tracking-tight leading-tight ${isMini ? 'text-base sm:text-xl' : 'text-3xl sm:text-5xl'}`}>
+              {activeHeadline}
+            </h2>
+            <p className={`font-serif text-[#F3DEC9] leading-relaxed font-light ${isMini ? 'text-[7px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
+              {activeMessage}
+            </p>
+            {recipientName && (
+              <span className={`block font-serif italic text-[#FCECD7]/90 pt-1 ${isMini ? 'text-[6px]' : 'text-xs'}`}>
+                With gratitude, for {recipientName}
+              </span>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    // 41. cozy-polaroid-morning (cozy-morning-espresso)
+    case 'cozy-polaroid-morning': {
+      const bgColor = activeBg || '#F7F3EB';
+      return (
+        <div style={{ backgroundColor: bgColor }} className={`relative w-full h-full text-[#2A211B] flex flex-col justify-between overflow-hidden select-none ${isMini ? 'p-3' : 'p-6 sm:p-7'} ${className}`}>
+          {/* Crisp 4:3 Editorial Photo Inset */}
+          <div className="w-full aspect-[4/3] rounded-2xs overflow-hidden border border-[#DFD6C7] shadow-2xs bg-[#E8E0D2]">
+            {activeImage ? (
+              <BlurUpImage
+                src={activeImage}
+                alt={activeHeadline}
+                aspectRatio="h-full w-full"
+                placeholderColor="#E8E0D2"
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="w-full h-full bg-[#E8E0D2]" />
+            )}
+          </div>
+
+          {/* Warm Left-Aligned Morning Note */}
+          <div className="text-left space-y-1.5 pt-3 pb-1">
+            <h2 className={`font-serif font-normal text-[#2A211B] tracking-tight leading-tight ${isMini ? 'text-xs sm:text-sm' : 'text-xl sm:text-3xl'}`}>
+              {activeHeadline}
+            </h2>
+            <p className={`font-sans text-[#5C5046] leading-relaxed font-light ${isMini ? 'text-[7px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
+              {activeMessage}
+            </p>
+          </div>
+        </div>
+      );
+    }
+
+    // 42. cozy-arch-hearth (cozy-candle-rain-window)
+    case 'cozy-arch-hearth': {
+      const bgColor = activeBg || '#E9E5DB';
+      return (
+        <div style={{ backgroundColor: bgColor }} className={`relative w-full h-full text-[#232722] flex flex-col items-center justify-between overflow-hidden select-none ${isMini ? 'p-3' : 'p-6 sm:p-7'} ${className}`}>
+          {/* Top Architectural Arch Photo */}
+          <div className="w-[74%] aspect-[3/4] rounded-t-full rounded-b-sm overflow-hidden shadow-xs border border-stone-400/30 bg-[#D7D2C6]">
+            {activeImage ? (
+              <BlurUpImage
+                src={activeImage}
+                alt={activeHeadline}
+                aspectRatio="h-full w-full"
+                placeholderColor="#D7D2C6"
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="w-full h-full bg-[#D7D2C6]" />
+            )}
+          </div>
+
+          {/* Calm Centered Bottom Copy */}
+          <div className="text-center space-y-1.5 pt-3 max-w-xs">
+            <h2 className={`font-serif font-normal text-[#232722] tracking-tight leading-tight ${isMini ? 'text-xs sm:text-sm' : 'text-xl sm:text-2xl'}`}>
+              {activeHeadline}
+            </h2>
+            <p className={`font-sans text-[#4F544C] leading-relaxed font-light ${isMini ? 'text-[7px] line-clamp-2' : 'text-xs sm:text-sm'}`}>
+              {activeMessage}
+            </p>
+          </div>
+        </div>
+      );
+    }
+
+    // 43. cozy-editorial-recipe (cozy-bakery-birthday)
+    case 'cozy-editorial-recipe': {
+      const bgColor = activeBg || '#FAF4E8';
+      return (
+        <div style={{ backgroundColor: bgColor }} className={`relative w-full h-full text-[#2B2018] flex flex-col justify-between overflow-hidden select-none ${isMini ? 'p-3' : 'p-6 sm:p-7'} ${className}`}>
+          <div className="pt-1">
+            <h2 className={`font-serif italic font-normal text-[#2B2018] tracking-tight leading-none ${isMini ? 'text-sm sm:text-base' : 'text-2xl sm:text-4xl'}`}>
+              {activeHeadline}
+            </h2>
+          </div>
+
+          <div className="w-full aspect-[4/3] rounded-2xs overflow-hidden border border-[#E5DAC8] shadow-2xs my-2 bg-[#ECE2D0]">
+            {activeImage ? (
+              <BlurUpImage
+                src={activeImage}
+                alt={activeHeadline}
+                aspectRatio="h-full w-full"
+                placeholderColor="#ECE2D0"
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="w-full h-full bg-[#ECE2D0]" />
+            )}
+          </div>
+
+          <p className={`font-sans text-[#524438] leading-relaxed font-light pb-1 ${isMini ? 'text-[7px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
+            {activeMessage}
+          </p>
+        </div>
+      );
+    }
+
+    // 44. cozy-warm-split (cozy-vinyl-evening)
+    case 'cozy-warm-split': {
+      const bgColor = activeBg || '#231A16';
+      return (
+        <div style={{ backgroundColor: bgColor }} className={`relative w-full h-full text-[#FAF3E7] flex overflow-hidden select-none ${isMini ? 'p-3' : 'p-5 sm:p-7'} ${className}`}>
+          {/* Left Vertical Film Strip */}
+          <div className="w-[52%] h-full rounded-2xs overflow-hidden shadow-md bg-[#16100D] border border-amber-200/15">
+            {activeImage ? (
+              <BlurUpImage
+                src={activeImage}
+                alt={activeHeadline}
+                aspectRatio="h-full w-full"
+                placeholderColor="#16100D"
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="w-full h-full bg-[#16100D]" />
+            )}
+          </div>
+
+          {/* Right Cocoa-Walnut Editorial Column */}
+          <div className="w-[48%] h-full flex flex-col justify-center pl-3 sm:pl-4 space-y-2.5 z-10">
+            <h2 className={`font-serif font-normal text-[#FAF3E7] tracking-tight leading-[1.08] ${isMini ? 'text-xs sm:text-sm' : 'text-2xl sm:text-3xl'}`}>
+              {activeHeadline}
+            </h2>
+            <p className={`font-sans text-[#D8C7B6] leading-relaxed font-light ${isMini ? 'text-[7px] line-clamp-4' : 'text-xs sm:text-sm'}`}>
+              {activeMessage}
+            </p>
+          </div>
+        </div>
+      );
+    }
 
     default:
       return null;

@@ -16,7 +16,7 @@ export default function Footer() {
     { label: 'Wedding & Romance Keepsakes', path: '/templates/wedding', title: 'Romantic keepsake cards for weddings and vows' },
     { label: 'Anniversary Keepsake Cards', path: '/templates/anniversary', title: 'Honor wedding anniversaries and relationship milestones' },
     { label: 'Cheer Up a Friend & Sunshine Hugs', path: '/cheerup-a-friend', title: 'Send warm encouragement and virtual hugs across the miles' },
-    { label: 'Christmas & Holiday Season Cards', path: '/christmas-card', title: 'Festive Christmas greeting cards with golden bells and music' },
+    { label: 'Thanksgiving & Autumn Gratitude Cards', path: '/thanksgiving', title: 'Cozy Thanksgiving greeting cards with 3D envelopes and acoustic music' },
     { label: 'Deepawali & Diwali Festival Cards', path: '/diwali-card', title: 'Traditional Diwali greeting cards with flickering diyas' },
     { label: 'Thank You & Appreciation Notes', path: '/templates/thankyou', title: 'Heartfelt thank you cards for mentors, friends, and helpers' },
     { label: 'Get Well Soon & Healing Wishes', path: '/templates/getwell', title: 'Quiet restorative comfort and get well soon wishes' },

@@ -17,6 +17,7 @@ export type CardOccasion =
   | 'sympathy'
   | 'good-luck'
   | 'holidays-christmas'
+  | 'thanksgiving'
   | 'festivals'
   | 'family-days'
   | 'mothersday'
@@ -125,7 +126,16 @@ export type CardLayoutVariant =
   | 'botanical-scan-asymmetric'
   | 'quiet-corner-letterpress'
   | 'top-left-mono-photo'
-  | 'architectural-edge-band';
+  | 'architectural-edge-band'
+  // Batch 5 Layouts (Thanksgiving & Cozy Pinterest Editorial)
+  | 'thanksgiving-editorial-strip'
+  | 'thanksgiving-corner-inset'
+  | 'thanksgiving-botanical-scan'
+  | 'thanksgiving-negative-letterpress'
+  | 'cozy-polaroid-morning'
+  | 'cozy-arch-hearth'
+  | 'cozy-editorial-recipe'
+  | 'cozy-warm-split';
 
 export type CardTone = 'playful' | 'warm' | 'punchy' | 'formal';
 

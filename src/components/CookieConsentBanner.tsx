@@ -9,9 +9,25 @@ export default function CookieConsentBanner() {
     try {
       const consent = localStorage.getItem('preciouswishes_cookie_consent');
       if (!consent) {
-        // Small delay so it animates in smoothly
-        const timer = setTimeout(() => setVisible(true), 1200);
-        return () => clearTimeout(timer);
+        let shown = false;
+        const showBanner = () => {
+          if (shown) return;
+          shown = true;
+          setVisible(true);
+        };
+        // Defer past initial mobile LCP window or show immediately on first interaction
+        const timer = setTimeout(showBanner, 3800);
+        const onInteract = () => {
+          clearTimeout(timer);
+          showBanner();
+        };
+        window.addEventListener('scroll', onInteract, { once: true, passive: true });
+        window.addEventListener('pointerdown', onInteract, { once: true, passive: true });
+        return () => {
+          clearTimeout(timer);
+          window.removeEventListener('scroll', onInteract);
+          window.removeEventListener('pointerdown', onInteract);
+        };
       }
     } catch {
       // localStorage may fail in restricted iframes

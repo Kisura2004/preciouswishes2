@@ -1,0 +1,79 @@
+import { CardDesign } from '../types';
+import { BATCH_1_TEMPLATES } from './batch1Templates';
+import { BATCH_2_TEMPLATES } from './batch2Templates';
+import { BATCH_3_TEMPLATES } from './batch3Templates';
+import { BATCH_4_TEMPLATES } from './batch4Templates';
+import { BATCH_5_TEMPLATES } from './batch5Templates';
+
+export const OCCASIONS_LIST = [
+  { id: 'thanksgiving', label: 'Thanksgiving & Autumn', icon: 'thanksgiving', description: 'Warm harvest gratitude & cozy gatherings' },
+  { id: 'birthday', label: 'Birthday', icon: 'birthday', description: 'Warm birthday wishes for loved ones' },
+  { id: 'thank-you', label: 'Thank You', icon: 'thankyou', description: 'Express heartfelt gratitude & appreciation' },
+  { id: 'congratulations', label: 'Congratulations', icon: 'congratulations', description: 'Cheer for big wins & milestones' },
+  { id: 'wedding', label: 'Wedding & Marriage', icon: 'wedding', description: 'Blessings for the happy couple' },
+  { id: 'anniversary', label: 'Anniversary & Love', icon: 'anniversary', description: 'Celebrate love and lasting milestones' },
+  { id: 'graduation', label: 'Graduation', icon: 'graduation', description: 'Honor academic success' },
+  { id: 'get-well', label: 'Get Well Soon', icon: 'getwell', description: 'Comforting wishes for a speedy recovery' },
+  { id: 'sympathy', label: 'Sympathy & Solace', icon: 'getwell', description: 'Comforting words of solace and remembrance' },
+  { id: 'good-luck', label: 'Good Luck', icon: 'goodluck', description: 'Best wishes for new journeys' },
+  { id: 'festivals', label: 'Diwali, Eid & Festivals', icon: 'deepawali', description: 'Joyous cultural and festive greetings' },
+  { id: 'family-days', label: "Mother's & Father's Day", icon: 'mothersday', description: "Honor mothers, fathers, and family champions" },
+  { id: 'custom', label: 'Blank Canvas', icon: 'custom', description: 'Design completely from scratch' }
+] as const;
+
+export const TRENDING_TAGS = [
+  'Thanksgiving & Cozy',
+  'Cozy & Warm',
+  'Editorial Minimal',
+  'Botanical & Floral',
+  'Dark Gold Foil',
+  'Vintage Postcard',
+  'Bold Typography',
+  'Diwali & Festivals',
+  'Short & Funny',
+  'Heartfelt'
+] as const;
+
+export const FONTS_LIST = [
+  { id: 'font-serif', label: 'Classic Serif (Cormorant)', styleName: 'font-serif' },
+  { id: 'font-sans', label: 'Clean Sans (Jakarta)', styleName: 'font-sans' },
+  { id: 'font-cinzel', label: 'Roman Display (Cinzel)', styleName: 'font-cinzel' },
+  { id: 'font-vibes', label: 'Elegant Script (Great Vibes)', styleName: 'font-vibes' },
+  { id: 'font-dancing', label: 'Handwritten Script (Dancing)', styleName: 'font-dancing' },
+  { id: 'font-pacifico', label: 'Playful Retro (Pacifico)', styleName: 'font-pacifico' },
+  { id: 'font-josefin', label: 'Modern Geometric (Josefin)', styleName: 'font-josefin' },
+  { id: 'font-caveat', label: 'Casual Handwriting (Caveat)', styleName: 'font-caveat' },
+  { id: 'font-courier', label: 'Typewriter (Courier)', styleName: 'font-courier' }
+];
+
+export interface QuickTemplate {
+  id: string;
+  title: string;
+  category: string;
+  occasion: string;
+  description: string;
+  tag: string;
+  tags?: string[];
+  keywords: string[];
+  layoutVariant?: any;
+  tone?: any;
+  particleEffect?: any;
+  headline?: string;
+  defaultMessage?: string;
+  image?: string;
+  design: CardDesign;
+}
+
+// Curated active templates: showcase new Thanksgiving & Cozy Pinterest editions alongside batches 1-4
+// Note: 'holidays-christmas' seasonal cards are tucked away for now while Thanksgiving takes center stage.
+const NON_CHRISTMAS_BATCH_4 = BATCH_4_TEMPLATES.filter(
+  (t) => t.occasion !== 'holidays-christmas' && t.category !== 'holidays-christmas'
+);
+
+export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
+  ...BATCH_5_TEMPLATES,
+  ...BATCH_1_TEMPLATES,
+  ...BATCH_2_TEMPLATES,
+  ...BATCH_3_TEMPLATES,
+  ...NON_CHRISTMAS_BATCH_4,
+] as unknown as QuickTemplate[];

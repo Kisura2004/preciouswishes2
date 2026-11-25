@@ -42,11 +42,10 @@
     <meta property="twitter:image" content="https://preciouswishes.com/preview-banner.png" />
     <meta property="twitter:image:alt" content="Free Greeting Card & Wish Maker Online | PreciousWishes" />
 
-    <!-- Preconnect: Fonts & Unsplash (Maximum 3 preconnect hints for optimal DNS/TCP warmup) -->
+    <!-- Preconnect: Fonts (Optimal 2-origin DNS/TCP warmup) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Instrument+Serif:ital@0;1&family=Josefin+Sans:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
     <noscript>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Instrument+Serif:ital@0;1&family=Josefin+Sans:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
     </noscript>
@@ -164,11 +163,22 @@
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
 
-    <!-- Google AdSense & FundingChoices Consent Deferral for Mobile LCP Optimization (<2.5s) -->
+    <!-- Defer Studio Display Fonts & AdSense for Mobile LCP Optimization -->
     <script>
       (function() {
+        var fontsLoaded = false;
+        function loadStudioFonts() {
+          if (fontsLoaded) return;
+          fontsLoaded = true;
+          var f = document.createElement('link');
+          f.rel = 'stylesheet';
+          f.href = 'https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel:wght@600;700&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Instrument+Serif:ital@0;1&family=Josefin+Sans:wght@400;600&display=swap';
+          document.head.appendChild(f);
+        }
+
         var adsLoaded = false;
         function loadAdSense() {
+          loadStudioFonts();
           if (adsLoaded) return;
           adsLoaded = true;
           ['scroll', 'pointerdown', 'touchstart'].forEach(function(evt) {
@@ -184,10 +194,12 @@
         function scheduleAdSense() {
           if ('requestIdleCallback' in window) {
             window.requestIdleCallback(function() {
+              loadStudioFonts();
               setTimeout(loadAdSense, 1500);
             }, { timeout: 3500 });
           } else {
-            setTimeout(loadAdSense, 2000);
+            setTimeout(loadStudioFonts, 1200);
+            setTimeout(loadAdSense, 2200);
           }
         }
 

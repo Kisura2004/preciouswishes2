@@ -386,7 +386,10 @@ export default function CardOpeningSimulation({
     let candidates: string[] = ['⭐', '💫', '🪄'];
     
     if (effect === 'petals') {
-      candidates = ['🌸', '🌺', '🌹', '🪷', '🍃', '💮'];
+      const isAutumn = (design.occasion || '').toLowerCase() === 'thanksgiving';
+      candidates = isAutumn
+        ? ['🍂', '🍁', '🌾', '✨', '🕯️']
+        : ['🌸', '🌺', '🌹', '🪷', '🍃', '💮'];
     } else if (effect === 'sparks') {
       candidates = ['✨', '⚡', '💫', '🌟', '✦', '⭐'];
     } else if (effect === 'fireflies') {
@@ -407,6 +410,8 @@ export default function CardOpeningSimulation({
         candidates = ['🍀', '⭐', '🌟', '🪙', '🐞'];
       } else if (theme === 'getwell' || theme === 'thankyou') {
         candidates = ['🌸', '🌼', '💐', '💕', '🌿'];
+      } else if (theme === 'thanksgiving') {
+        candidates = ['🍂', '🍁', '🌾', '✨', '🕯️'];
       } else if (theme === 'graduation') {
         candidates = ['🎓', '⭐', '📜', '🌟', '🎉'];
       } else if (theme === 'apology') {
