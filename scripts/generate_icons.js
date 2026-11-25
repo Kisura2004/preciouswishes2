@@ -49,10 +49,12 @@ async function generateAllAssets() {
   console.log(' - Favicon source:', faviconSource);
   console.log(' - Logo source:', logoSource);
 
-  // 1. Favicon targets for Google Search, Mobile, and Desktop
+  // 1. Favicon targets for Google Search (48px multiples), Mobile, and Desktop
   const faviconTargets = [
     { name: 'favicon-16x16.png', size: 16 },
     { name: 'favicon-32x32.png', size: 32 },
+    { name: 'favicon-48x48.png', size: 48 },
+    { name: 'favicon-96x96.png', size: 96 },
     { name: 'apple-touch-icon.png', size: 180 },
     { name: 'android-chrome-192x192.png', size: 192 },
     { name: 'android-chrome-512x512.png', size: 512 },
@@ -147,6 +149,8 @@ async function generateAllAssets() {
     const syncFiles = [
       'favicon-16x16.png',
       'favicon-32x32.png',
+      'favicon-48x48.png',
+      'favicon-96x96.png',
       'apple-touch-icon.png',
       'android-chrome-192x192.png',
       'android-chrome-512x512.png',

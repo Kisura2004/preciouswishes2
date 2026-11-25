@@ -53,14 +53,13 @@
     <!-- Preload Critical Above-The-Fold Hero Logo for Instant First Paint (<2.5s Mobile LCP) -->
     <link rel="preload" as="image" href="/logo.webp" type="image/webp" fetchpriority="high" />
 
-    <!-- Favicon & Mobile Site Icons for Google Search, Bing, DuckDuckGo & iOS -->
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <!-- Favicon & Mobile Site Icons for Google Search, Bing, DuckDuckGo & iOS (48px multiples + SVG) -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
@@ -74,12 +73,12 @@
       {
         "@context": "https://schema.org",
         "@type": "Organization",
-        "name": "Precious Wishes",
-        "alternateName": ["PreciousWishes", "Precious Wishes Greeting Cards"],
+        "name": "PreciousWishes",
+        "alternateName": ["Precious Wishes", "PreciousWishes Greeting Cards"],
         "url": "https://preciouswishes.com",
-        "logo": "https://preciouswishes.com/logo.png",
+        "logo": "https://preciouswishes.com/favicon-96x96.png",
         "image": "https://preciouswishes.com/preview-banner.png",
-        "description": "Precious Wishes is the premier free online greeting card generator and digital wish maker with 3D folding envelopes, music, and instant shareable links.",
+        "description": "PreciousWishes is the premier free online greeting card generator and digital wish maker with 3D folding envelopes, music, and instant shareable links.",
         "sameAs": [
           "https://preciouswishes.com"
         ]
@@ -87,10 +86,11 @@
       {
         "@context": "https://schema.org",
         "@type": "WebSite",
-        "name": "Precious Wishes",
+        "name": "PreciousWishes",
+        "alternateName": ["Precious Wishes"],
         "url": "https://preciouswishes.com",
         "image": "https://preciouswishes.com/preview-banner.png",
-        "logo": "https://preciouswishes.com/logo.png",
+        "logo": "https://preciouswishes.com/favicon-96x96.png",
         "potentialAction": {
           "@type": "SearchAction",
           "target": {

@@ -678,20 +678,21 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
         "@context": "https://schema.org",
         "@type": "Organization",
         "name": SEO_BRAND_NAME,
-        "alternateName": ["PreciousWishes", "Precious Wishes Greeting Cards"],
+        "alternateName": ["Precious Wishes", "PreciousWishes Greeting Cards"],
         "url": BASE_APEX_URL,
-        "logo": `${BASE_APEX_URL}/logo.png`,
+        "logo": `${BASE_APEX_URL}/favicon-96x96.png`,
         "image": `${BASE_APEX_URL}/preview-banner.png`,
-        "description": "Precious Wishes is the premier free online greeting card generator and digital wish maker with 3D folding envelopes, music, and instant shareable links.",
+        "description": "PreciousWishes is the premier free online greeting card generator and digital wish maker with 3D folding envelopes, music, and instant shareable links.",
         "sameAs": [BASE_APEX_URL]
       },
       {
         "@context": "https://schema.org",
         "@type": "WebSite",
         "name": SEO_BRAND_NAME,
+        "alternateName": ["Precious Wishes"],
         "url": BASE_APEX_URL,
         "image": `${BASE_APEX_URL}/preview-banner.png`,
-        "logo": `${BASE_APEX_URL}/logo.png`,
+        "logo": `${BASE_APEX_URL}/favicon-96x96.png`,
         "potentialAction": {
           "@type": "SearchAction",
           "target": {

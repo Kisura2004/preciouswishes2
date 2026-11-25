@@ -5,7 +5,8 @@ import { BATCH_2_TEMPLATES } from '../../data/batch2Templates';
 import { BATCH_3_TEMPLATES } from '../../data/batch3Templates';
 import { BATCH_4_TEMPLATES } from '../../data/batch4Templates';
 import { BATCH_5_TEMPLATES } from '../../data/batch5Templates';
-const ALL_TEMPLATES = [...BATCH_5_TEMPLATES, ...BATCH_1_TEMPLATES, ...BATCH_2_TEMPLATES, ...BATCH_3_TEMPLATES, ...BATCH_4_TEMPLATES];
+import { BATCH_6_TEMPLATES } from '../../data/batch6Templates';
+const ALL_TEMPLATES = [...BATCH_5_TEMPLATES, ...BATCH_6_TEMPLATES, ...BATCH_1_TEMPLATES, ...BATCH_2_TEMPLATES, ...BATCH_3_TEMPLATES, ...BATCH_4_TEMPLATES];
 import { BlurUpImage } from '../BlurUpImage';
 
 export const MODULAR_LAYOUT_VARIANTS = new Set<string>([
@@ -55,7 +56,14 @@ export const MODULAR_LAYOUT_VARIANTS = new Set<string>([
   'cozy-polaroid-morning',
   'cozy-arch-hearth',
   'cozy-editorial-recipe',
-  'cozy-warm-split'
+  'cozy-warm-split',
+  // Batch 6 Layouts (Unique Rich-Color Editorial Collection)
+  'cobalt-duotone-frame',
+  'pistachio-matcha-card',
+  'plum-double-border',
+  'sienna-scallop-arch',
+  'periwinkle-diagonal-note',
+  'ochre-split-harvest'
 ]);
 
 export function isModularLayoutVariant(variant?: string): boolean {
@@ -1529,6 +1537,204 @@ export const ModularCardInterior: React.FC<ModularCardInteriorProps> = ({
             <p className={`font-sans text-[#D8C7B6] leading-relaxed font-light ${isMini ? 'text-[7px] line-clamp-4' : 'text-xs sm:text-sm'}`}>
               {activeMessage}
             </p>
+          </div>
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // BATCH 6: UNIQUE RICH-COLOR EDITORIAL COLLECTION
+    // =========================================================================
+
+    // 45. cobalt-duotone-frame (cobalt-editorial-gratitude)
+    case 'cobalt-duotone-frame': {
+      const bgColor = activeBg || '#1B3B82';
+      return (
+        <div style={{ backgroundColor: bgColor }} className={`relative w-full h-full text-[#FAF6EC] flex flex-col justify-between overflow-hidden select-none ${isMini ? 'p-3' : 'p-6 sm:p-7'} ${className}`}>
+          {/* Top-Right Framed Editorial Photo */}
+          <div className="ml-auto w-[62%] aspect-[3/4] rounded-2xs overflow-hidden shadow-md border border-[#FAF6EC]/35 bg-[#132A5E]">
+            {activeImage ? (
+              <BlurUpImage
+                src={activeImage}
+                alt={activeHeadline}
+                aspectRatio="h-full w-full"
+                placeholderColor="#132A5E"
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="w-full h-full bg-[#132A5E]" />
+            )}
+          </div>
+
+          {/* Bottom-Left Cream Ink Typography */}
+          <div className="text-left space-y-1.5 pt-3 max-w-[270px]">
+            <h2 className={`font-serif font-normal text-[#FAF6EC] tracking-tight leading-[1.06] ${isMini ? 'text-sm sm:text-base' : 'text-2xl sm:text-4xl'}`}>
+              {activeHeadline}
+            </h2>
+            <p className={`font-sans text-[#DCE4F7] leading-relaxed font-light ${isMini ? 'text-[7px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
+              {activeMessage}
+            </p>
+          </div>
+        </div>
+      );
+    }
+
+    // 46. pistachio-matcha-card (pistachio-botanical-birthday)
+    case 'pistachio-matcha-card': {
+      const bgColor = activeBg || '#DCE4CE';
+      return (
+        <div style={{ backgroundColor: bgColor }} className={`relative w-full h-full text-[#1F3022] flex flex-col justify-between overflow-hidden select-none ${className}`}>
+          {/* Top Generous Typography Header */}
+          <div className={`space-y-2 ${isMini ? 'p-3' : 'p-6 sm:p-7'}`}>
+            <h2 className={`font-serif font-normal text-[#1F3022] tracking-tight leading-[1.02] ${isMini ? 'text-sm sm:text-lg' : 'text-3xl sm:text-5xl'}`}>
+              {activeHeadline}
+            </h2>
+            <p className={`font-sans text-[#394D3C] leading-relaxed font-light max-w-xs ${isMini ? 'text-[7px] line-clamp-2' : 'text-xs sm:text-sm'}`}>
+              {activeMessage}
+            </p>
+          </div>
+
+          {/* Full-Bleed Bottom Editorial Photo */}
+          <div className="w-full h-[52%] overflow-hidden bg-[#C7D2B6] border-t border-[#1F3022]/15">
+            {activeImage ? (
+              <BlurUpImage
+                src={activeImage}
+                alt={activeHeadline}
+                aspectRatio="h-full w-full"
+                placeholderColor="#C7D2B6"
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="w-full h-full bg-[#C7D2B6]" />
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    // 47. plum-double-border (plum-velvet-anniversary, Zero Photo)
+    case 'plum-double-border': {
+      const bgColor = activeBg || '#3A1D2E';
+      return (
+        <div style={{ backgroundColor: bgColor }} className={`relative w-full h-full text-[#F9E6EA] flex flex-col items-center justify-center overflow-hidden select-none ${isMini ? 'p-3' : 'p-6 sm:p-8'} ${className}`}>
+          {/* Fine Double-Hairline Inner Frame */}
+          <div className="w-full h-full border border-[#F9E6EA]/30 p-1.5 flex items-center justify-center">
+            <div className={`w-full h-full border border-[#F9E6EA]/50 flex flex-col items-center justify-center text-center ${isMini ? 'p-2.5 space-y-2' : 'p-6 sm:p-8 space-y-4'}`}>
+              <h2 className={`font-serif italic font-normal text-[#F9E6EA] tracking-tight leading-tight ${isMini ? 'text-base sm:text-xl' : 'text-3xl sm:text-5xl'}`}>
+                {activeHeadline}
+              </h2>
+              <p className={`font-sans text-[#E7C5CE] leading-relaxed font-light max-w-xs ${isMini ? 'text-[7px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
+                {activeMessage}
+              </p>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // 48. sienna-scallop-arch (terracotta-arch-congrats)
+    case 'sienna-scallop-arch': {
+      const bgColor = activeBg || '#FAF4EB';
+      return (
+        <div style={{ backgroundColor: bgColor }} className={`relative w-full h-full text-[#2B1B15] flex flex-col justify-between overflow-hidden select-none ${className}`}>
+          {/* Top Terracotta Color Block Housing Centered Arch Photo */}
+          <div className={`w-full h-[60%] bg-[#B85335] flex items-end justify-center overflow-hidden ${isMini ? 'pt-3 px-4' : 'pt-6 px-8'}`}>
+            <div className="w-[74%] h-full rounded-t-full overflow-hidden border-t-2 border-x-2 border-[#FAF4EB]/80 shadow-md bg-[#8E3C24]">
+              {activeImage ? (
+                <BlurUpImage
+                  src={activeImage}
+                  alt={activeHeadline}
+                  aspectRatio="h-full w-full"
+                  placeholderColor="#8E3C24"
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full bg-[#8E3C24]" />
+              )}
+            </div>
+          </div>
+
+          {/* Warm Cream Bottom Typography */}
+          <div className={`h-[40%] flex flex-col items-center justify-center text-center ${isMini ? 'p-2.5 space-y-1' : 'p-5 sm:p-6 space-y-2'}`}>
+            <h2 className={`font-serif font-normal text-[#2B1B15] tracking-tight leading-tight ${isMini ? 'text-xs sm:text-sm' : 'text-2xl sm:text-3xl'}`}>
+              {activeHeadline}
+            </h2>
+            <p className={`font-sans text-[#5B4036] leading-relaxed font-light max-w-xs ${isMini ? 'text-[7px] line-clamp-2' : 'text-xs sm:text-sm'}`}>
+              {activeMessage}
+            </p>
+          </div>
+        </div>
+      );
+    }
+
+    // 49. periwinkle-diagonal-note (cornflower-sun-goodluck, Zero Photo)
+    case 'periwinkle-diagonal-note': {
+      const bgColor = activeBg || '#D9E2F2';
+      return (
+        <div style={{ backgroundColor: bgColor }} className={`relative w-full h-full text-[#172542] flex flex-col justify-between overflow-hidden select-none ${isMini ? 'p-3.5' : 'p-7 sm:p-9'} ${className}`}>
+          {/* Minimalist Thin-Stroke Geometric Sunburst Accent Top-Right */}
+          <div className="flex justify-end">
+            <svg
+              width={isMini ? 24 : 40}
+              height={isMini ? 24 : 40}
+              viewBox="0 0 40 40"
+              fill="none"
+              stroke="#172542"
+              strokeWidth="1.25"
+              className="opacity-70"
+            >
+              <circle cx="20" cy="20" r="6" />
+              <line x1="20" y1="3" x2="20" y2="9" />
+              <line x1="20" y1="31" x2="20" y2="37" />
+              <line x1="3" y1="20" x2="9" y2="20" />
+              <line x1="31" y1="20" x2="37" y2="20" />
+              <line x1="8" y1="8" x2="12" y2="12" />
+              <line x1="28" y1="28" x2="32" y2="32" />
+              <line x1="32" y1="8" x2="28" y2="12" />
+              <line x1="12" y1="28" x2="8" y2="32" />
+            </svg>
+          </div>
+
+          <div className="space-y-3 my-auto pb-2">
+            <h2 className={`font-serif font-normal text-[#172542] tracking-tight leading-[1.04] ${isMini ? 'text-base sm:text-xl' : 'text-3xl sm:text-5xl'}`}>
+              {activeHeadline}
+            </h2>
+            <p className={`font-sans text-[#304369] leading-relaxed font-light max-w-xs ${isMini ? 'text-[7px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
+              {activeMessage}
+            </p>
+          </div>
+        </div>
+      );
+    }
+
+    // 50. ochre-split-harvest (butter-ochre-thanksgiving)
+    case 'ochre-split-harvest': {
+      const bgColor = activeBg || '#FBF8F1';
+      return (
+        <div style={{ backgroundColor: bgColor }} className={`relative w-full h-full text-[#2B2012] flex overflow-hidden select-none ${className}`}>
+          {/* Left Honey-Ochre Vertical Color Field */}
+          <div className={`w-[48%] h-full bg-[#D69A3A] flex flex-col justify-between ${isMini ? 'p-2.5' : 'p-5 sm:p-6'}`}>
+            <h2 className={`font-serif font-normal text-[#1F160A] tracking-tight leading-[1.06] ${isMini ? 'text-xs sm:text-sm' : 'text-2xl sm:text-3xl'}`}>
+              {activeHeadline}
+            </h2>
+            <p className={`font-sans text-[#2B2012] leading-relaxed font-normal ${isMini ? 'text-[7px] line-clamp-4' : 'text-xs sm:text-sm'}`}>
+              {activeMessage}
+            </p>
+          </div>
+
+          {/* Right Vertical Sourdough Harvest Film Photo */}
+          <div className="w-[52%] h-full overflow-hidden bg-[#E5DAC8]">
+            {activeImage ? (
+              <BlurUpImage
+                src={activeImage}
+                alt={activeHeadline}
+                aspectRatio="h-full w-full"
+                placeholderColor="#E5DAC8"
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="w-full h-full bg-[#E5DAC8]" />
+            )}
           </div>
         </div>
       );

@@ -135,7 +135,14 @@ export type CardLayoutVariant =
   | 'cozy-polaroid-morning'
   | 'cozy-arch-hearth'
   | 'cozy-editorial-recipe'
-  | 'cozy-warm-split';
+  | 'cozy-warm-split'
+  // Batch 6 Layouts (Unique Rich-Color Editorial Collection)
+  | 'cobalt-duotone-frame'
+  | 'pistachio-matcha-card'
+  | 'plum-double-border'
+  | 'sienna-scallop-arch'
+  | 'periwinkle-diagonal-note'
+  | 'ochre-split-harvest';
 
 export type CardTone = 'playful' | 'warm' | 'punchy' | 'formal';
 

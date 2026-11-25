@@ -4,6 +4,7 @@ import { BATCH_2_TEMPLATES } from './batch2Templates';
 import { BATCH_3_TEMPLATES } from './batch3Templates';
 import { BATCH_4_TEMPLATES } from './batch4Templates';
 import { BATCH_5_TEMPLATES } from './batch5Templates';
+import { BATCH_6_TEMPLATES } from './batch6Templates';
 
 export const OCCASIONS_LIST = [
   { id: 'thanksgiving', label: 'Thanksgiving & Autumn', icon: 'thanksgiving', description: 'Warm harvest gratitude & cozy gatherings' },
@@ -72,6 +73,7 @@ const NON_CHRISTMAS_BATCH_4 = BATCH_4_TEMPLATES.filter(
 
 export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
   ...BATCH_5_TEMPLATES,
+  ...BATCH_6_TEMPLATES,
   ...BATCH_1_TEMPLATES,
   ...BATCH_2_TEMPLATES,
   ...BATCH_3_TEMPLATES,

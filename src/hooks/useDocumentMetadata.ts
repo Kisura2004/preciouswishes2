@@ -106,10 +106,16 @@ export function useDocumentMetadata({
     setOrCreateMeta('meta[property="twitter:image:alt"]', 'property', 'twitter:image:alt', finalTitle);
     setOrCreateMeta('meta[property="twitter:url"]', 'property', 'twitter:url', currentUrl);
 
-    // 8. Ensure Favicon, Apple Touch Icon & Web Manifest links in <head>
-    setOrCreateLink('icon', '/favicon.ico', { sizes: 'any' });
-    setOrCreateLink('apple-touch-icon', '/apple-touch-icon.png', { sizes: '180x180' });
-    setOrCreateLink('manifest', '/site.webmanifest');
+    // 8. Preserve unified Favicon, Apple Touch Icon & Web Manifest links in <head>
+    if (!document.querySelector('link[rel="icon"]')) {
+      setOrCreateLink('icon', '/favicon-48x48.png', { sizes: '48x48', type: 'image/png' });
+    }
+    if (!document.querySelector('link[rel="apple-touch-icon"]')) {
+      setOrCreateLink('apple-touch-icon', '/apple-touch-icon.png', { sizes: '180x180' });
+    }
+    if (!document.querySelector('link[rel="manifest"]')) {
+      setOrCreateLink('manifest', '/site.webmanifest');
+    }
 
     // 9. Structured Data (JSON-LD)
     const writeSchema = (schemaObj: any) => {
