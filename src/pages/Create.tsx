@@ -1,11 +1,10 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate, useSearchParams, useParams } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   Type,
   Image as ImageIcon,
   Download,
   ChevronLeft,
-  Sliders,
   Palette,
   Plus,
   Trash2,
@@ -28,52 +27,51 @@ import {
   Cake as CakeIcon,
   LayoutTemplate,
   Smile,
-  HelpCircle,
   ZoomIn,
   ZoomOut,
-  Maximize2,
   Layers,
   BringToFront,
   SendToBack,
   Copy,
   Crop,
   SlidersHorizontal,
-  PlusCircle,
-  RotateCw,
-  RefreshCw,
   Eye,
   Play,
   Square,
-  Volume2,
   Sparkles
 } from 'lucide-react';
 import { ColorAndStyleStudio } from '../components/ColorAndStyleStudio';
-import { HelpTooltip } from '../components/HelpTooltip';
 import { BirthdayCakePicker } from '../components/BirthdayCakePicker';
 import { OccasionIcon } from '../components/OccasionIcon';
-import { CardDesign, CardElement, CardOccasion, UserPhoto } from '../types';
+import { CardDesign, CardElement, CardOccasion, UserPhoto, FontPairingId } from '../types';
+import {
+  CURATED_THEMES,
+  CURATED_THEMES_LIST,
+  FONT_PAIRINGS_LIST,
+  CuratedThemeId,
+  applyCuratedThemeToDesign,
+  applyFontPairingToDesign,
+  ensureStudioFontsLoaded,
+} from '../data/curatedThemes';
 import {
   OCCASIONS_LIST,
   QUICK_BUILD_TEMPLATES,
   TEMPLATE_STOCK_BACKGROUNDS,
   FONTS_LIST,
   TEXT_GRADIENTS,
-  PRESET_BACKGROUND_IMAGES,
   STOCK_PHOTOS_GALLERY,
   STICKERS_GALLERY,
-  RATIO_PROFILES,
-  BIRTHDAY_CAKES_LIST
+  RATIO_PROFILES
 } from '../constants';
-import { useSiteConfig } from '../context/SiteConfigContext';
 import { MELODIES, globalSynth } from '../utils/audioSynth';
 import CardWorkspace from '../components/CardWorkspace';
 import CardOpeningSimulation from '../components/CardOpeningSimulation';
 import { CameraSnapModal } from '../components/CameraSnapModal';
 import { CropImageModal } from '../components/CropImageModal';
-import { compressImageBase64, getImageDimensions, adaptElementsForRatio, serializeCard, deserializeCard } from '../utils';
+import { compressImageBase64, getImageDimensions, adaptElementsForRatio } from '../utils';
+import { createShortCard } from '../lib/cardApi';
 import { exportCardAsImage, CardExportResult } from '../utils/cardExporter';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
-import { db, doc, setDoc, getDoc } from '../lib/firebase';
 import EmojiImage from '../components/EmojiImage';
 import { ASSET_CATEGORIES } from '../data/bespokeStickers';
 import { BlurUpImage } from '../components/BlurUpImage';
@@ -84,7 +82,6 @@ type StudioPanelTab = 'inspector' | 'text' | 'photos' | 'graphics' | 'style' | '
 export default function Create() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const { shareId } = useParams<{ shareId?: string }>();
 
   // Active Studio Settings Tab (Right Panel)
   const [activePanelTab, setActivePanelTab] = useState<StudioPanelTab>('inspector');
@@ -98,9 +95,8 @@ export default function Create() {
   // Selected element on canvas
   const [selectedElementId, setSelectedElementId] = useState<string | null>(null);
 
-  // Quick build filter & search (for Templates tab)
+  // Quick build filter (for Templates tab)
   const [templateOccasionFilter, setTemplateOccasionFilter] = useState<string>('all');
-  const [templateSearchQuery, setTemplateSearchQuery] = useState<string>('');
 
   // Stock Photos Search & Filter
   const [stockSearchQuery, setStockSearchQuery] = useState<string>('');
@@ -140,8 +136,13 @@ export default function Create() {
     }
   }, [userUploadedPhotos]);
 
+  useEffect(() => {
+    ensureStudioFontsLoaded();
+  }, []);
+
   // Sharing, Alert & Download States
-  const [shareConfig, setShareConfig] = useState<{ url: string; copied: boolean } | null>(null);
+  const [shareConfig, setShareConfig] = useState<{ url: string; ogImageUrl?: string; slug?: string; copied: boolean } | null>(null);
+  const [isGeneratingShare, setIsGeneratingShare] = useState<boolean>(false);
   const [customAlert, setCustomAlert] = useState<{ title?: string; message: string } | null>(null);
   const [downloadModalUrl, setDownloadModalUrl] = useState<string | null>(null);
   const [downloadMeta, setDownloadMeta] = useState<CardExportResult | null>(null);
@@ -151,8 +152,13 @@ export default function Create() {
   // Active Design State (Canonical 5:7 Portrait Canvas)
   const [design, setDesignState] = useState<CardDesign>({
     occasion: 'birthday',
-    backgroundColor: '#fffdfa',
-    backgroundGradient: 'linear-gradient(135deg, #fffdfa, #f5efe6)',
+    themeId: 'vintage-letterpress',
+    fontPairing: 'editorial-serif',
+    layoutVariant: 'editorial-frame',
+    particleEffect: 'petals',
+    backgroundColor: '#FAF4E8',
+    coverColor: '#F1E5D1',
+    coverGradient: CURATED_THEMES['vintage-letterpress'].coverGradient,
     aspectRatio: 'portrait',
     musicTrack: 'birthday',
     elements: [
@@ -167,7 +173,7 @@ export default function Create() {
         text: 'HAPPY BIRTHDAY',
         fontFamily: 'font-serif',
         fontSize: 36,
-        color: '#1c1917',
+        color: '#251812',
         align: 'center',
         bold: true
       },
@@ -195,7 +201,7 @@ export default function Create() {
         text: 'Wishing you a joyful day filled with laughter, warm smiles, and endless happiness!',
         fontFamily: 'font-sans',
         fontSize: 17,
-        color: '#44403c',
+        color: '#5C463B',
         align: 'center'
       }
     ]
@@ -395,17 +401,7 @@ export default function Create() {
 
   // Filter templates
   const filteredTemplates = QUICK_BUILD_TEMPLATES.filter((tpl) => {
-
-    const matchesOccasion = templateOccasionFilter === 'all' || tpl.occasion === templateOccasionFilter;
-    if (!templateSearchQuery.trim()) return matchesOccasion;
-
-    const rawQuery = templateSearchQuery.toLowerCase().trim();
-    const stopwords = ['a', 'an', 'the', 'for', 'to', 'my', 'our', 'is', 'and'];
-    const tokens = rawQuery.split(/\s+/).filter(w => !stopwords.includes(w));
-    const effectiveTokens = tokens.length > 0 ? tokens : [rawQuery];
-
-    const searchableText = `${tpl.title} ${tpl.tag} ${tpl.description} ${tpl.occasion} ${(tpl.keywords || []).join(' ')}`.toLowerCase();
-    return matchesOccasion && effectiveTokens.every(token => searchableText.includes(token));
+    return templateOccasionFilter === 'all' || tpl.occasion === templateOccasionFilter;
   });
 
   const handleAddNewText = (type: 'heading' | 'subheading' | 'body' = 'body') => {
@@ -577,74 +573,49 @@ export default function Create() {
   };
 
   const generateShareableLink = async () => {
-    let shortId = '';
-    const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-    for (let i = 0; i < 6; i++) {
-      shortId += chars.charAt(Math.floor(Math.random() * chars.length));
-    }
+    setIsGeneratingShare(true);
+    try {
+      const cleanDesign: CardDesign = JSON.parse(JSON.stringify(design));
+      cleanDesign.aspectRatio = 'portrait';
 
-    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://preciouswishes.com';
-    const baseHost =
-      origin.includes('localhost') || origin.includes('127.0.0.1')
-        ? origin
-        : 'https://preciouswishes.com';
-
-    const cleanDesign = JSON.parse(JSON.stringify(design));
-    cleanDesign.aspectRatio = 'portrait';
-
-    if (cleanDesign.backgroundImage && cleanDesign.backgroundImage.startsWith('data:image')) {
-      cleanDesign.backgroundImage = await compressImageBase64(cleanDesign.backgroundImage, 500, 0.75);
-    }
-    if (cleanDesign.coverImage && cleanDesign.coverImage.startsWith('data:image')) {
-      cleanDesign.coverImage = await compressImageBase64(cleanDesign.coverImage, 500, 0.75);
-    }
-    if (cleanDesign.coverStampImage && cleanDesign.coverStampImage.startsWith('data:image')) {
-      cleanDesign.coverStampImage = await compressImageBase64(cleanDesign.coverStampImage, 180, 0.85);
-    }
-    if (Array.isArray(cleanDesign.elements)) {
-      for (let i = 0; i < cleanDesign.elements.length; i++) {
-        const el = cleanDesign.elements[i];
-        if (el.type === 'image' && el.src && el.src.startsWith('data:image')) {
-          el.src = await compressImageBase64(el.src, 500, 0.75);
+      if (cleanDesign.backgroundImage && cleanDesign.backgroundImage.startsWith('data:image')) {
+        cleanDesign.backgroundImage = await compressImageBase64(cleanDesign.backgroundImage, 500, 0.75);
+      }
+      if (cleanDesign.coverImage && cleanDesign.coverImage.startsWith('data:image')) {
+        cleanDesign.coverImage = await compressImageBase64(cleanDesign.coverImage, 500, 0.75);
+      }
+      if (cleanDesign.coverStampImage && cleanDesign.coverStampImage.startsWith('data:image')) {
+        cleanDesign.coverStampImage = await compressImageBase64(cleanDesign.coverStampImage, 180, 0.85);
+      }
+      if (Array.isArray(cleanDesign.elements)) {
+        for (let i = 0; i < cleanDesign.elements.length; i++) {
+          const el = cleanDesign.elements[i];
+          if (el.type === 'image' && el.src && el.src.startsWith('data:image')) {
+            el.src = await compressImageBase64(el.src, 500, 0.75);
+          }
         }
       }
-    }
 
-    let savedRemotely = false;
-
-    try {
-      await setDoc(doc(db, 'shared_cards', shortId), {
-        id: shortId,
+      const result = await createShortCard({
+        cardType: 'studio',
+        recipientName: cleanDesign.recipientName,
+        senderName: cleanDesign.senderName,
+        title: cleanDesign.coverTitle,
+        occasion: cleanDesign.occasion,
+        themeId: cleanDesign.themeId || cleanDesign.layoutVariant,
+        fontPairing: cleanDesign.fontPairing,
+        mediaUrls: cleanDesign.mediaUrls,
         design: cleanDesign,
-        createdAt: new Date().toISOString()
       });
-      savedRemotely = true;
-    } catch (fbErr) {
-      console.warn('Firebase direct save warning:', fbErr);
-    }
 
-    try {
-      const res = await fetch('/api/share', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: shortId, design: cleanDesign })
-      });
-      if (res.ok) {
-        savedRemotely = true;
+      try {
+        await navigator.clipboard.writeText(result.url);
+        setShareConfig({ url: result.url, ogImageUrl: result.ogImageUrl, slug: result.slug, copied: true });
+      } catch {
+        setShareConfig({ url: result.url, ogImageUrl: result.ogImageUrl, slug: result.slug, copied: false });
       }
-    } catch (apiErr) {
-      console.warn('Express server share endpoint warning:', apiErr);
-    }
-
-    const shortUrl = savedRemotely
-      ? `${baseHost}/c/${shortId}`
-      : `${baseHost}/c/${shortId}#card=${serializeCard(cleanDesign)}`;
-
-    try {
-      await navigator.clipboard.writeText(shortUrl);
-      setShareConfig({ url: shortUrl, copied: true });
-    } catch {
-      setShareConfig({ url: shortUrl, copied: false });
+    } finally {
+      setIsGeneratingShare(false);
     }
   };
 
@@ -1143,7 +1114,7 @@ export default function Create() {
                 onZoomChange={setZoomLevel}
               />
             ) : (
-              <div className="w-full h-full flex flex-col items-center justify-start sm:justify-center overflow-y-auto overflow-x-hidden p-1 sm:p-3">
+              <div className="w-full h-full flex flex-col items-center justify-start overflow-y-auto overflow-x-hidden px-1 sm:px-3 pt-2 pb-4">
                 <CardOpeningSimulation
                   design={design}
                   onUpdateDesign={setDesign}
@@ -1598,17 +1569,40 @@ export default function Create() {
                         </span>
                       </div>
                       <p className="text-[11px] text-stone-600 leading-snug">
-                        Share a private interactive 3D web link with opening envelope melody, or download an HD PNG image to print or send.
+                        Add names for a personalized WhatsApp/iMessage preview card, or share a short 3D link immediately.
                       </p>
+                      <div className="grid grid-cols-2 gap-2">
+                        <div>
+                          <label className="block text-[10px] font-bold text-stone-600 mb-0.5">To (Recipient)</label>
+                          <input
+                            type="text"
+                            value={design.recipientName || ''}
+                            onChange={(e) => setDesign(prev => ({ ...prev, recipientName: e.target.value }), false)}
+                            placeholder="e.g. Elena"
+                            className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-amber-200/90 text-xs text-stone-900 focus:outline-none focus:border-amber-500"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[10px] font-bold text-stone-600 mb-0.5">From (Your Name)</label>
+                          <input
+                            type="text"
+                            value={design.senderName || ''}
+                            onChange={(e) => setDesign(prev => ({ ...prev, senderName: e.target.value }), false)}
+                            placeholder="e.g. Maya"
+                            className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-amber-200/90 text-xs text-stone-900 focus:outline-none focus:border-amber-500"
+                          />
+                        </div>
+                      </div>
                       <div className="grid grid-cols-2 gap-2 pt-1">
                         <button
                           type="button"
                           onClick={() => generateShareableLink()}
-                          className="py-2 px-3 rounded-xl bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 hover:from-amber-300 hover:to-amber-200 text-stone-950 text-xs font-black transition flex items-center justify-center gap-1.5 cursor-pointer shadow-3xs border border-amber-300 active:scale-95"
+                          disabled={isGeneratingShare}
+                          className="py-2 px-3 rounded-xl bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 hover:from-amber-300 hover:to-amber-200 text-stone-950 text-xs font-black transition flex items-center justify-center gap-1.5 cursor-pointer shadow-3xs border border-amber-300 active:scale-95 disabled:opacity-60"
                           title="Generate private web link to share your card"
                         >
                           <Send size={12} className="text-stone-950" />
-                          <span>Share Link</span>
+                          <span>{isGeneratingShare ? 'Creating...' : 'Share Link'}</span>
                         </button>
                         <button
                           type="button"
@@ -1627,6 +1621,92 @@ export default function Create() {
                     <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-stone-50 border border-stone-200/80 text-[11px] text-stone-600">
                       <span className="font-bold text-stone-800">Card Format</span>
                       <span className="font-mono font-semibold text-amber-800 bg-amber-100/70 px-2 py-0.5 rounded-md">5:7 Portrait</span>
+                    </div>
+
+                    {/* Quick Curated Stationery & Font Pairing Switcher */}
+                    <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200/90 space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-bold text-stone-900 flex items-center gap-1.5 font-serif">
+                          <Sparkles size={14} className="text-amber-600" />
+                          <span>Stationery &amp; Typography</span>
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setActivePanelTab('style')}
+                          className="text-[10px] font-bold text-amber-800 hover:underline cursor-pointer"
+                        >
+                          All themes →
+                        </button>
+                      </div>
+
+                      <div className="grid grid-cols-5 gap-1.5" role="group" aria-label="Curated Stationery Themes">
+                        {CURATED_THEMES_LIST.map((theme) => {
+                          const isSelected = (design.themeId || 'vintage-letterpress') === theme.id;
+                          return (
+                            <button
+                              key={theme.id}
+                              type="button"
+                              onClick={() => {
+                                ensureStudioFontsLoaded();
+                                setDesign(prev => applyCuratedThemeToDesign(prev, theme.id as CuratedThemeId));
+                              }}
+                              title={`${theme.name} — ${theme.tagline}`}
+                              className={`flex flex-col items-center gap-1 p-1.5 rounded-xl border transition cursor-pointer ${isSelected
+                                ? 'border-amber-600 bg-white ring-2 ring-amber-400/50 shadow-xs'
+                                : 'border-stone-200 bg-white/70 hover:border-stone-300'
+                                }`}
+                            >
+                              <span
+                                className="w-6 h-6 rounded-full border shadow-inner flex items-center justify-center"
+                                style={{
+                                  backgroundColor: theme.paperColor,
+                                  borderColor: theme.frameColor,
+                                }}
+                              >
+                                <span
+                                  className="w-2.5 h-2.5 rounded-full"
+                                  style={{ backgroundColor: theme.waxColor }}
+                                />
+                              </span>
+                              <span className="text-[9px] font-bold text-stone-700 leading-tight truncate w-full text-center">
+                                {theme.name.split(' ')[0]}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      <div className="space-y-1.5 pt-1 border-t border-stone-200/70">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500 block">
+                          Font Pairing
+                        </span>
+                        <div className="grid grid-cols-3 gap-1.5" role="group" aria-label="Typography Pairing">
+                          {FONT_PAIRINGS_LIST.map((fp) => {
+                            const activePairing = (design.fontPairing || 'editorial-serif') === fp.id;
+                            return (
+                              <button
+                                key={fp.id}
+                                type="button"
+                                onClick={() => {
+                                  ensureStudioFontsLoaded();
+                                  setDesign(prev => applyFontPairingToDesign(prev, fp.id as FontPairingId));
+                                }}
+                                className={`px-2 py-1.5 rounded-xl border text-center transition cursor-pointer ${activePairing
+                                  ? 'bg-stone-900 border-stone-900 text-white shadow-xs'
+                                  : 'bg-white border-stone-200 text-stone-700 hover:border-stone-400'
+                                  }`}
+                              >
+                                <span className={`block text-xs leading-tight ${fp.headlineFontClass}`}>
+                                  Aa
+                                </span>
+                                <span className="block text-[9px] font-medium opacity-85 truncate mt-0.5">
+                                  {fp.name.split(' ')[0]}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
                     </div>
 
                     {/* Template Stock Backdrops & Paper Studio */}
@@ -2549,6 +2629,20 @@ export default function Create() {
             <p className="text-xs text-stone-600 leading-relaxed">
               Anyone with this private link can view your greeting card with interactive folding envelope physics and music.
             </p>
+
+            {shareConfig.ogImageUrl && (
+              <div className="rounded-2xl overflow-hidden border border-stone-200 bg-stone-50 shadow-2xs">
+                <img
+                  src={shareConfig.ogImageUrl}
+                  alt="Social link preview card"
+                  className="w-full h-auto block object-cover aspect-[1200/630]"
+                />
+                <div className="px-3 py-1.5 bg-white border-t border-stone-100 flex items-center justify-between text-[10px] text-stone-500">
+                  <span className="font-semibold text-stone-700 truncate">WhatsApp / iMessage Link Preview</span>
+                  <span className="font-mono text-stone-400">preciouswishes.com</span>
+                </div>
+              </div>
+            )}
 
             <div className="flex items-center gap-2 bg-stone-50 p-2 rounded-xl border border-stone-200">
               <input

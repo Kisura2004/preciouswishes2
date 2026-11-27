@@ -1,7 +1,7 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { CatHeartLogo } from './components/CatHeartLogo';
-import { SiteConfigProvider, useSiteConfig, SiteFeatures } from './context/SiteConfigContext';
+import { SiteConfigProvider } from './context/SiteConfigContext';
 
 // Custom routing components
 import Navbar from './components/Navbar';
@@ -34,13 +34,15 @@ const ThanksgivingCard = lazy(() => import('./pages/ThanksgivingCard'));
 const ChristmasCard = lazy(() => import('./pages/ChristmasCard'));
 const UniversalWishLoader = lazy(() => import('./pages/UniversalWishLoader'));
 const QuickWish = lazy(() => import('./pages/QuickWish'));
+const QuickWishUnwrapExperience = lazy(() => import('./components/QuickWishUnwrapExperience'));
 const DynamicSitemap = lazy(() => import('./pages/DynamicSitemap'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 import { usePageTracker } from './hooks/usePageTracker';
 import { useDocumentMetadata } from './hooks/useDocumentMetadata';
+import { fetchCardBySlug, getPreloadedInitialCard } from './lib/cardApi';
 
 // Core types & utilities
-import { CardDesign } from './types';
+import { CardDesign, StoredCardRecord } from './types';
 const CardWorkspace = lazy(() => import('./components/CardWorkspace'));
 const CardOpeningSimulation = lazy(() => import('./components/CardOpeningSimulation'));
 const RecipientReturnCard = lazy(() => import('./components/RecipientReturnCard'));
@@ -69,23 +71,40 @@ function RecipientReceiverView({
   setDesign,
   canvasOption,
   customAlert,
-  setCustomAlert
+  setCustomAlert,
+  shareId
 }: {
   design: CardDesign;
   setDesign: React.Dispatch<React.SetStateAction<CardDesign>>;
   canvasOption: 'flat' | '3D';
   customAlert: { message: string; title?: string } | null;
   setCustomAlert: React.Dispatch<React.SetStateAction<{ message: string; title?: string } | null>>;
+  shareId?: string | null;
 }) {
-  const senderName = (((design as any)?.title || (design as any)?.senderName || '') as string).trim();
-  const receiverTitle = senderName && senderName !== 'Someone' && senderName !== 'Untitled Card'
-    ? `You received a 3D musical card from ${senderName} ✉️`
-    : `Someone sent you a 3D musical card ✉️`;
+  const recipientName = ((design?.recipientName || '') as string).trim();
+  const senderName = (((design as any)?.senderName || (design as any)?.title || '') as string).trim();
+  const receiverTitle = recipientName && senderName
+    ? `A special card for ${recipientName} from ${senderName}`
+    : recipientName
+      ? `A special card for ${recipientName}`
+      : senderName && senderName !== 'Someone' && senderName !== 'Untitled Card'
+        ? `You received a 3D musical card from ${senderName}`
+        : `A special card just for you`;
+
+  const ogParams = new URLSearchParams();
+  if (shareId) ogParams.set('slug', shareId);
+  if (recipientName) ogParams.set('r', recipientName);
+  if (senderName) ogParams.set('s', senderName);
+  if (design?.themeId || design?.layoutVariant) ogParams.set('theme', String(design.themeId || design.layoutVariant));
+  if (design?.occasion) ogParams.set('occ', String(design.occasion));
+  const dynamicOgImage = shareId || recipientName || senderName
+    ? `https://preciouswishes.com/api/og?${ogParams.toString()}`
+    : 'https://preciouswishes.com/og-envelope.png';
 
   useDocumentMetadata({
     title: receiverTitle,
-    description: 'Tap to break the wax seal and open your animated greeting card.',
-    ogImage: 'https://preciouswishes.com/og-envelope.png',
+    description: 'Tap to break the wax seal and open your animated greeting card with music.',
+    ogImage: dynamicOgImage,
     noindex: true
   });
 
@@ -123,7 +142,7 @@ function RecipientReceiverView({
 
           {/* Quick Return Wish Generator for the Recipient */}
           <RecipientReturnCard 
-            senderName={(design as any).title || (design as any).senderName || 'Your Friend'} 
+            senderName={(design as any).senderName || (design as any).title || 'Your Friend'} 
             defaultOccasion={design.occasion || 'general'} 
           />
         </Suspense>
@@ -169,20 +188,22 @@ function RecipientReceiverView({
 }
 
 export default function App() {
+  // Detect preloaded SSR card record synchronously on /c/:slug
+  const initialPreloadedCard = typeof window !== 'undefined' ? getPreloadedInitialCard() : null;
+  const initialPathSlug = typeof window !== 'undefined'
+    ? (() => {
+        const parts = window.location.pathname.split('/').filter(Boolean);
+        return (parts[0] === 'c' || parts[0] === 'v') && parts[1] ? parts[1] : null;
+      })()
+    : null;
+
   // Synchronous initial check to see if landing on a shared card URL
   const [isLoadingCard, setIsLoadingCard] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
+    if (initialPreloadedCard && initialPreloadedCard.slug === initialPathSlug) return false;
     const searchParams = new URLSearchParams(window.location.search);
-    let shareId = searchParams.get('c');
+    let shareId = searchParams.get('c') || initialPathSlug;
     let cardParam = searchParams.get('card');
-
-    if (!shareId) {
-      const pathname = window.location.pathname;
-      const pathParts = pathname.split('/').filter(Boolean);
-      if ((pathParts[0] === 'c' || pathParts[0] === 'v') && pathParts[1]) {
-        shareId = pathParts[1];
-      }
-    }
 
     if (!shareId && !cardParam && window.location.hash) {
       const hashContent = window.location.hash.substring(1);
@@ -195,18 +216,34 @@ export default function App() {
   });
 
   // Receiver Mode Detection (When landing on generated URL link)
-  const [isReceiverMode, setIsReceiverMode] = useState<boolean>(false);
-  const [canvasOption, setCanvasOption] = useState<'flat' | '3D'>('3D');
+  const [isReceiverMode, setIsReceiverMode] = useState<boolean>(() =>
+    Boolean(initialPreloadedCard && initialPreloadedCard.slug === initialPathSlug)
+  );
+  const [loadedCardRecord, setLoadedCardRecord] = useState<StoredCardRecord | null>(() =>
+    initialPreloadedCard && initialPreloadedCard.slug === initialPathSlug ? initialPreloadedCard : null
+  );
+  const [resolvedShareId, setResolvedShareId] = useState<string | null>(() => initialPathSlug);
+  const [canvasOption, setCanvasOption] = useState<'flat' | '3D'>(() => {
+    if (typeof window === 'undefined') return '3D';
+    const vp = new URLSearchParams(window.location.search).get('view');
+    return vp === 'flat' ? 'flat' : '3D';
+  });
   const [customAlert, setCustomAlert] = useState<{ message: string; title?: string } | null>(null);
   
-  const [design, setDesign] = useState<CardDesign>({
-    occasion: 'birthday',
-    backgroundColor: '#ffffff',
-    elements: []
-  });
+  const [design, setDesign] = useState<CardDesign>(() =>
+    initialPreloadedCard?.design || {
+      occasion: 'birthday',
+      backgroundColor: '#ffffff',
+      elements: []
+    }
+  );
 
   // Check on load if 'card' or 'c' query parameter or hash exists (e.g. for e-card recipient view)
   useEffect(() => {
+    if (initialPreloadedCard && initialPreloadedCard.slug === initialPathSlug) {
+      return;
+    }
+
     const searchParams = new URLSearchParams(window.location.search);
     let shareId = searchParams.get('c');
     let cardParam = searchParams.get('card');
@@ -231,39 +268,53 @@ export default function App() {
     }
 
     if (shareId) {
-      // 1. Try fetching from Firebase Firestore directly first via dynamic import
-      import('./lib/firebase')
-        .then(({ db, doc, getDoc }) => getDoc(doc(db, 'shared_cards', shareId)))
-        .then((docSnap) => {
-          if (docSnap.exists() && docSnap.data().design) {
-            setDesign(docSnap.data().design);
+      setResolvedShareId(shareId);
+      // 1. Try unified Postgres/server API first (which also falls back to Firestore on server)
+      fetchCardBySlug(shareId)
+        .then(async (cardRecord) => {
+          if (cardRecord) {
+            setLoadedCardRecord(cardRecord);
+            if (cardRecord.design) {
+              setDesign(cardRecord.design);
+            }
             setIsReceiverMode(true);
             if (viewParam === 'flat' || viewParam === '3D') {
               setCanvasOption(viewParam as 'flat' | '3D');
             }
             return;
           }
-          // 2. Fallback to express server endpoint
-          return fetch(`/api/share/${shareId}`)
-            .then((res) => {
-              if (!res.ok) throw new Error("Shared card not found");
-              return res.json();
-            })
-            .then((data) => {
-              if (data && data.design) {
-                setDesign(data.design);
-                setIsReceiverMode(true);
-                if (viewParam === 'flat' || viewParam === '3D') {
-                  setCanvasOption(viewParam as 'flat' | '3D');
-                }
-              } else {
-                throw new Error("Invalid card payload");
+
+          // 2. Client-side legacy Firestore fallback
+          try {
+            const { db, doc, getDoc } = await import('./lib/firebase');
+            const docSnap = await getDoc(doc(db, 'shared_cards', shareId!));
+            if (docSnap.exists() && docSnap.data().design) {
+              setDesign(docSnap.data().design);
+              setIsReceiverMode(true);
+              if (viewParam === 'flat' || viewParam === '3D') {
+                setCanvasOption(viewParam as 'flat' | '3D');
               }
-            });
+              return;
+            }
+          } catch {}
+
+          // 3. Fallback to legacy express share endpoint
+          const res = await fetch(`/api/share/${shareId}`);
+          if (!res.ok) throw new Error('Shared card not found');
+          const data = await res.json();
+          if (data && data.design) {
+            setDesign(data.design);
+            setIsReceiverMode(true);
+            if (viewParam === 'flat' || viewParam === '3D') {
+              setCanvasOption(viewParam as 'flat' | '3D');
+            }
+          } else {
+            throw new Error('Invalid card payload');
+          }
         })
         .catch(async (err) => {
-          console.error("Failed to load shared card from server/firestore, attempting hash fallback:", err);
-          
+          console.error('Failed to load shared card, attempting hash fallback:', err);
+
           // Attempt hash fallback if link contains embedded card payload fragment
           const currentHash = window.location.hash ? new URLSearchParams(window.location.hash.substring(1)).get('card') : null;
           const currentQuery = searchParams.get('card');
@@ -284,8 +335,8 @@ export default function App() {
 
           setIsReceiverMode(true);
           setCustomAlert({
-            title: "Greeting Card Not Found",
-            message: "We were unable to retrieve your customized card. The link might be expired or incomplete."
+            title: 'Greeting Card Not Found',
+            message: 'We were unable to retrieve your customized card. The link might be expired or incomplete.'
           });
         })
         .finally(() => {
@@ -352,6 +403,44 @@ export default function App() {
 
   // Recipient Receiver Mode Layout
   if (isReceiverMode) {
+    if (loadedCardRecord && loadedCardRecord.cardType !== 'studio') {
+      return (
+        <ErrorBoundary>
+          <SiteConfigProvider>
+            <BrowserRouter>
+              <Suspense fallback={<PageFallback />}>
+                {loadedCardRecord.cardType === 'quick_wish' ? (
+                  <QuickWishUnwrapExperience
+                    wish={{
+                      id: loadedCardRecord.slug,
+                      senderName: loadedCardRecord.senderName || loadedCardRecord.payload?.senderName || 'A Caring Friend',
+                      recipientName: loadedCardRecord.recipientName || loadedCardRecord.payload?.recipientName || '',
+                      quickWishType: loadedCardRecord.payload?.quickWishType || 'birthday_energetic',
+                      customMessage: loadedCardRecord.message || loadedCardRecord.payload?.customMessage || '',
+                      templateId: loadedCardRecord.payload?.templateId,
+                      templateTitle: loadedCardRecord.payload?.templateTitle || loadedCardRecord.title,
+                      templateBackgroundImage: loadedCardRecord.payload?.templateBackgroundImage,
+                    }}
+                  />
+                ) : loadedCardRecord.cardType === 'thanksgiving' ? (
+                  <ThanksgivingCard initialCard={loadedCardRecord} />
+                ) : loadedCardRecord.cardType === 'christmas' ? (
+                  <ChristmasCard initialCard={loadedCardRecord} />
+                ) : loadedCardRecord.cardType === 'deepawali' ? (
+                  <DeepawaliCard initialCard={loadedCardRecord} />
+                ) : (
+                  <WishCard
+                    defaultTheme={loadedCardRecord.cardType === 'halloween' ? 'halloween' : 'christmas'}
+                    initialCard={loadedCardRecord}
+                  />
+                )}
+              </Suspense>
+            </BrowserRouter>
+          </SiteConfigProvider>
+        </ErrorBoundary>
+      );
+    }
+
     return (
       <RecipientReceiverView
         design={design}
@@ -359,6 +448,7 @@ export default function App() {
         canvasOption={canvasOption}
         customAlert={customAlert}
         setCustomAlert={setCustomAlert}
+        shareId={resolvedShareId}
       />
     );
   }

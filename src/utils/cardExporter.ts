@@ -1,5 +1,5 @@
 import { CardDesign } from '../types';
-import { RATIO_PROFILES, FONTS_LIST } from '../constants';
+import { RATIO_PROFILES, getFontFamilyClass } from '../constants';
 import { safeHtml2Canvas, buildTextStyle, getEmojiSvgUrl } from '../utils';
 
 export interface CardExportResult {
@@ -14,11 +14,6 @@ export interface CardExportResult {
 export interface ExportOptions {
   scale?: number;
   mode?: 'flat' | 'fold' | 'cover';
-}
-
-function getFontFamilyClass(fontId: string): string {
-  const font = FONTS_LIST.find((f) => f.id === fontId);
-  return font ? font.styleName : 'font-sans';
 }
 
 /**

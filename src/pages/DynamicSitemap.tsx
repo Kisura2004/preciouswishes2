@@ -7,15 +7,11 @@ import {
   Download, 
   Search, 
   Filter, 
-  ExternalLink, 
   RefreshCw, 
-  Sparkles,
-  Layers,
   ArrowRight
 } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
-import { generateSitemapData, SitemapRouteEntry } from '../utils/sitemapCore';
-import { CatHeartLogo } from '../components/CatHeartLogo';
+import { generateSitemapData } from '../utils/sitemapCore';
 
 export default function DynamicSitemap() {
   const [copied, setCopied] = useState<boolean>(false);

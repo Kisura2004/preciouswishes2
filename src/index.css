@@ -50,6 +50,38 @@ button, a, [role="button"], input, select, textarea {
   background-size: 24px 24px;
 }
 
+/* Tactile Cotton Paper Grain & Linen Textures (Zero Network Overhead) */
+.paper-grain-light {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.paper-grain-dark {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 0.96  0 0 0 0 0.88  0 0 0 0.065 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.paper-linen-weave {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(35, 51, 41, 0.025) 0px, rgba(35, 51, 41, 0.025) 1px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(90deg, rgba(35, 51, 41, 0.022) 0px, rgba(35, 51, 41, 0.022) 1px, transparent 1px, transparent 4px),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-size: auto, auto, 180px 180px;
+}
+
+@keyframes waxPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.38), 0 10px 22px rgba(0, 0, 0, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 0 9px rgba(212, 175, 55, 0), 0 12px 26px rgba(0, 0, 0, 0.32);
+  }
+}
+
+.animate-wax-pulse {
+  animation: waxPulse 2.6s ease-in-out infinite;
+}
+
 /* Background Pattern Classes */
 .pattern-dots {
   background-image: radial-gradient(rgba(0, 0, 0, 0.15) 1.5px, transparent 1.5px);

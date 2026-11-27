@@ -2,19 +2,11 @@ import React, { useRef, useState, useEffect } from 'react';
 import { 
   Trash2, 
   Type, 
-  Smile, 
-  Image as ImageIcon,
   Copy,
-  Layers,
   RotateCw,
   Maximize2,
-  ArrowUp,
-  ArrowDown,
-  ArrowLeft,
-  ArrowRight,
   BringToFront,
   SendToBack,
-  Palette,
   Bold,
   Italic,
   AlignLeft,
@@ -34,7 +26,8 @@ import {
 } from 'lucide-react';
 import { CardDesign, CardElement } from '../types';
 import { CardLayoutDecoration } from './CardLayoutDecoration';
-import { FONTS_LIST, TEXT_GRADIENTS, RATIO_PROFILES } from '../constants';
+import { FONTS_LIST, TEXT_GRADIENTS, RATIO_PROFILES, getFontFamilyClass } from '../constants';
+import { resolveCardTheme, ensureStudioFontsLoaded } from '../data/curatedThemes';
 import EmojiImage from './EmojiImage';
 import ColorSpectrumPicker from './ColorSpectrumPicker';
 import { buildTextStyle, getTextElementWidths } from '../utils';
@@ -129,6 +122,11 @@ export default function CardWorkspace({
   useEffect(() => {
     setPanOffset({ x: 0, y: 0 });
   }, [design.aspectRatio]);
+
+  // Ensure curated serif/handwritten web fonts are loaded immediately inside studio
+  useEffect(() => {
+    ensureStudioFontsLoaded();
+  }, []);
 
   const [scale, setScale] = useState<number>(() => {
     if (typeof window !== 'undefined') {
@@ -518,12 +516,9 @@ export default function CardWorkspace({
       
       const {
         mode,
-        handle,
         elementId,
         centerX,
         centerY,
-        initialClientX,
-        initialClientY,
         initialDist,
         initialAngle,
         initialWidth,
@@ -916,27 +911,6 @@ export default function CardWorkspace({
     onUpdateDesign({ ...design, elements: updatedElements });
   };
 
-  const moveElementByDir = (id: string, dir: 'left' | 'right' | 'up' | 'down') => {
-    if (!onUpdateDesign) return;
-    const step = 2;
-    const updatedElements = design.elements.map((el) => {
-      if (el.id !== id) return el;
-      let newX = el.x;
-      let newY = el.y;
-      if (dir === 'left') newX = Math.max(0, el.x - step);
-      if (dir === 'right') newX = Math.min(100, el.x + step);
-      if (dir === 'up') newY = Math.max(0, el.y - step);
-      if (dir === 'down') newY = Math.min(100, el.y + step);
-      return { ...el, x: newX, y: newY };
-    });
-    onUpdateDesign({ ...design, elements: updatedElements });
-  };
-
-  const getFontFamilyClass = (fontId: string) => {
-    const font = FONTS_LIST.find((f) => f.id === fontId);
-    return font ? font.styleName : 'font-sans';
-  };
-
   return (
     <div className="w-full h-full flex flex-col items-center justify-center text-stone-800 relative min-h-0" onMouseUp={readOnly ? undefined : handleDragEnd}>
       {/* DOCKED ACTIVE ELEMENT CONTROLS BAR (Portrait 5:7 Canvas) */}
@@ -1092,7 +1066,11 @@ export default function CardWorkspace({
             <div 
               ref={cardRef}
               id="preciouswishes-print-card"
-              className="absolute left-0 top-0 overflow-visible rounded-2xl shadow-2xl border-[12px] border-white select-none touch-none transition-shadow ring-1 ring-black/5"
+              className={`absolute left-0 top-0 overflow-visible rounded-2xl shadow-2xl border-[12px] select-none touch-none transition-shadow ring-1 ${
+                design.themeId === 'midnight-gold'
+                  ? 'border-[#1C1E28] ring-amber-400/25'
+                  : 'border-white ring-black/5'
+              }`}
               style={{
                 width: `${profile.editorWidth}px`,
                 height: `${profile.editorHeight}px`,
@@ -1160,6 +1138,8 @@ export default function CardWorkspace({
               {design.backgroundPattern === 'mesh' && (
                 <div className="pointer-events-none absolute inset-0 pattern-mesh opacity-70 z-0" />
               )}
+              {/* Tactile Paper Grain / Linen Weave Overlay */}
+              <div className={`pointer-events-none absolute inset-0 z-0 ${resolveCardTheme(design).paperGrainClass}`} />
             </div>
 
             {/* Structural Interior Layout Decoration */}

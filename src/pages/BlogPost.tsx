@@ -1,14 +1,12 @@
 import React, { useState } from 'react';
-import { useParams, Link, useNavigate, Navigate } from 'react-router-dom';
-import { Calendar, Clock, ArrowLeft, ArrowRight, User, HelpCircle, ChevronDown, ChevronUp, ShieldCheck, Award, BookOpen } from 'lucide-react';
+import { useParams, Link, Navigate } from 'react-router-dom';
+import { Calendar, Clock, ArrowLeft, ArrowRight, User, HelpCircle, ChevronDown, ChevronUp, ShieldCheck } from 'lucide-react';
 import { BLOG_POSTS } from '../data/blogPosts';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
-import { useSiteConfig } from '../context/SiteConfigContext';
 import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
 
 export default function BlogPost() {
   const { slug } = useParams();
-  const navigate = useNavigate();
   const [activeFaqIdx, setActiveFaqIdx] = useState<number | null>(null);
 
   const post = BLOG_POSTS.find(p => p.slug === slug);

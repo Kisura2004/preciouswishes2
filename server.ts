@@ -1,15 +1,16 @@
 import express from "express";
 import path from "path";
 import dotenv from "dotenv";
-import { GoogleGenAI, Type } from "@google/genai";
 import { createServer as createViteServer } from "vite";
 import { generateSitemap, writeSitemapToFile } from "./src/utils/sitemapGenerator";
 import { generateRobotsTxt, writeRobotsToFile, CORE_KEYWORD_LANDING_PAGES } from "./src/utils/robotsGenerator";
 import { renderHtmlWithSeo } from "./src/utils/seoRenderer";
 import { db, doc, onSnapshot } from "./src/lib/firebase";
-import { CATEGORY_CONTENT } from "./src/data/categoryContent";
-import { BLOG_POSTS } from "./src/data/blogPosts";
+import { saveCardToDb, getCardBySlug, incrementCardViews } from "./src/lib/server/cardDb";
+import { renderOgImagePng, ogInputFromCard } from "./src/lib/server/ogRenderer";
+import { buildBaseOrigin, injectCardSeoHtml } from "./src/lib/server/cardMetadata";
 
+dotenv.config({ path: ".env.local" });
 dotenv.config();
 
 const app = express();
@@ -37,7 +38,7 @@ app.use(express.static(path.join(process.cwd(), "public"), {
     if (/\.(webp|png|jpe?g|gif|svg|ico|woff2?|ttf|eot)$/i.test(filePath)) {
       res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
     } else if (/site\.webmanifest$/i.test(filePath)) {
-      res.setHeader("Cache-Control", "public, max-age=86400");
+      res.setHeader("Cache-Control", "public, max-age=2592000");
     }
   }
 }));
@@ -234,11 +235,7 @@ try {
   console.warn("Failed to load initial shares from file, starting with fresh memory cache:", err);
 }
 
-// Helpers to read/write shares
-function readShares(): Record<string, any> {
-  return { ...sharesCache };
-}
-
+// Persist shares cache to disk
 function writeShares(shares: Record<string, any>) {
   Object.assign(sharesCache, shares);
   try {
@@ -856,35 +853,127 @@ app.delete("/api/admin/elements/:id", verifyAdminToken, (req, res) => {
 // API: Save shared card layout and get short sharing ID
 app.get("/gallery", (_req, res) => res.redirect(301, "/templates"));
 
-app.post("/api/share", (req, res) => {
-  const { design, id: requestedId } = req.body;
+// UNIFIED SHORT-LINK CARD API (Postgres / Supabase primary + /tmp fallback)
+app.post("/api/cards", async (req, res) => {
+  try {
+    const body = req.body || {};
+    if (!body.design && !body.payload && !body.message && !body.senderName && !body.recipientName) {
+      return res.status(400).json({ error: "Card design or message payload is required." });
+    }
+
+    const result = await saveCardToDb({
+      slug: body.slug || body.id,
+      cardType: body.cardType,
+      recipientName: body.recipientName,
+      senderName: body.senderName,
+      title: body.title,
+      message: body.message,
+      occasion: body.occasion,
+      themeId: body.themeId,
+      fontPairing: body.fontPairing,
+      mediaUrls: body.mediaUrls,
+      design: body.design,
+      payload: body.payload,
+    });
+
+    // Mirror locally in /tmp cache for resilient local dev fallback
+    if (result.card.design) {
+      writeShares({ [result.slug]: result.card.design });
+    } else if (result.card.payload) {
+      wishesCache[result.slug] = result.card.payload;
+      try {
+        fs.writeFileSync(WISHES_FILE, JSON.stringify(wishesCache, null, 2), "utf8");
+      } catch {}
+    }
+
+    return res.json({
+      slug: result.slug,
+      id: result.slug,
+      persistedToDb: result.persistedToDb,
+      card: result.card,
+    });
+  } catch (err: any) {
+    console.error("[/api/cards] Save error:", err);
+    return res.status(500).json({ error: err?.message || "Failed to save card." });
+  }
+});
+
+app.get("/api/cards/:slug", async (req, res) => {
+  try {
+    const { slug } = req.params;
+    const card = await getCardBySlug(slug, { ...sharesCache, ...wishesCache });
+    if (!card) {
+      return res.status(404).json({ error: "Card not found." });
+    }
+    incrementCardViews(slug).catch(() => {});
+    res.setHeader("Cache-Control", "no-store");
+    return res.json({ card });
+  } catch (err: any) {
+    return res.status(500).json({ error: err?.message || "Failed to retrieve card." });
+  }
+});
+
+// DYNAMIC OPEN GRAPH PREVIEW IMAGE GENERATOR (/api/og)
+app.get("/api/og", async (req, res) => {
+  try {
+    const slug = typeof req.query.slug === "string" ? req.query.slug.trim() : "";
+    const r = typeof req.query.r === "string" ? req.query.r : "";
+    const s = typeof req.query.s === "string" ? req.query.s : "";
+    const theme = typeof req.query.theme === "string" ? req.query.theme : "";
+    const occ = typeof req.query.occ === "string" ? req.query.occ : "";
+
+    let renderInput: any = {
+      recipientName: r,
+      senderName: s,
+      themeId: theme,
+      occasion: occ,
+    };
+
+    if (slug) {
+      const card = await getCardBySlug(slug, { ...sharesCache, ...wishesCache });
+      if (card) {
+        const fromCard = ogInputFromCard(card);
+        renderInput = {
+          recipientName: fromCard.recipientName || r,
+          senderName: fromCard.senderName || s,
+          themeId: fromCard.themeId || theme,
+          occasion: fromCard.occasion || occ,
+          cardType: fromCard.cardType,
+          message: fromCard.message,
+        };
+      }
+    }
+
+    const png = await renderOgImagePng(renderInput);
+    res.setHeader("Content-Type", "image/png");
+    res.setHeader("Cache-Control", "public, max-age=3600, s-maxage=86400");
+    return res.status(200).send(png);
+  } catch (err: any) {
+    console.error("[/api/og] Render error:", err);
+    return res.status(500).json({ error: "Failed to render OG image." });
+  }
+});
+
+app.post("/api/share", async (req, res) => {
+  const { design, id: requestedId, recipientName, senderName, title, message, themeId } = req.body || {};
   if (!design) {
     return res.status(400).json({ error: "Card design data is required." });
   }
 
-  const shares = readShares();
+  const result = await saveCardToDb({
+    slug: typeof requestedId === "string" ? requestedId.trim() : undefined,
+    cardType: "studio",
+    recipientName,
+    senderName,
+    title,
+    message,
+    occasion: design.occasion,
+    themeId: themeId || design.themeId || design.layoutVariant,
+    design,
+  });
 
-  let shortId = typeof requestedId === 'string' && requestedId.trim().length >= 4 ? requestedId.trim() : "";
-
-  if (!shortId) {
-    // Generate unique 6-character code
-    const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-    for (let i = 0; i < 6; i++) {
-      shortId += chars.charAt(Math.floor(Math.random() * chars.length));
-    }
-    // Guarantee uniqueness
-    while (shares[shortId]) {
-      shortId = "";
-      for (let i = 0; i < 6; i++) {
-        shortId += chars.charAt(Math.floor(Math.random() * chars.length));
-      }
-    }
-  }
-
-  shares[shortId] = design;
-  writeShares(shares);
-
-  return res.json({ id: shortId });
+  writeShares({ [result.slug]: result.card.design || design });
+  return res.json({ id: result.slug, slug: result.slug, card: result.card });
 });
 
 // Interactive Wishes Storage (Fixed Wishes with Sender Names)
@@ -901,7 +990,7 @@ try {
 }
 
 // API: Save Interactive Wish
-app.post("/api/interactive-wishes", (req, res) => {
+app.post("/api/interactive-wishes", async (req, res) => {
   const { id, senderName, theme, recipientName, customMessage, quickWishType, occasion } = req.body;
   if (!id || !senderName) {
     return res.status(400).json({ error: "Missing wish id or sender name." });
@@ -926,13 +1015,27 @@ app.post("/api/interactive-wishes", (req, res) => {
     console.error("Non-fatal: Failed to persist interactive wish to disk:", err);
   }
 
+  await saveCardToDb({
+    slug: id,
+    recipientName: wishRecord.recipientName,
+    senderName: wishRecord.senderName,
+    message: wishRecord.customMessage,
+    occasion: wishRecord.occasion,
+    themeId: req.body.themeId || req.body.templateId || wishRecord.quickWishType || wishRecord.theme,
+    payload: wishRecord,
+  }).catch(() => {});
+
   return res.json(wishRecord);
 });
 
 // API: Retrieve Interactive Wish
-app.get("/api/interactive-wishes/:id", (req, res) => {
+app.get("/api/interactive-wishes/:id", async (req, res) => {
   const { id } = req.params;
-  const wish = wishesCache[id];
+  let wish = wishesCache[id];
+  if (!wish) {
+    const card = await getCardBySlug(id);
+    if (card?.payload) wish = card.payload;
+  }
   if (!wish) {
     return res.status(404).json({ error: "Wish not found." });
   }
@@ -940,16 +1043,15 @@ app.get("/api/interactive-wishes/:id", (req, res) => {
 });
 
 // API: Retrieve shared card layout by short ID
-app.get("/api/share/:id", (req, res) => {
+app.get("/api/share/:id", async (req, res) => {
   const { id } = req.params;
-  const shares = readShares();
-  const design = shares[id];
+  const card = await getCardBySlug(id, sharesCache);
 
-  if (!design) {
+  if (!card || (!card.design && !card.payload)) {
     return res.status(404).json({ error: "Shared card layout not found." });
   }
 
-  return res.json({ design });
+  return res.json({ design: card.design || card.payload, card });
 });
 
 // DYNAMIC SITEMAP.XML ROUTE (Optimized search engine crawling & real-time route scanning)
@@ -1055,128 +1157,6 @@ app.post("/api/admin/generate-sitemap", verifyAdminToken, async (req, res) => {
   }
 });
 
-// Initialize Gemini API Client
-let ai: GoogleGenAI | null = null;
-const apiKey = process.env.GEMINI_API_KEY;
-
-if (apiKey) {
-  try {
-    ai = new GoogleGenAI({
-      apiKey: apiKey,
-      httpOptions: {
-        headers: {
-          'User-Agent': 'aistudio-build',
-        }
-      }
-    });
-    console.log("Gemini API Client initialized successfully.");
-  } catch (err) {
-    console.error("Failed to initialize Gemini API Client:", err);
-  }
-} else {
-  console.log("No GEMINI_API_KEY environment variable found. Falling back to local offline wish assistant.");
-}
-
-// API: Generate AI Wish (Secure, server-side Proxy)
-app.post("/api/generate-wish", async (req, res) => {
-  const { occasion, recipient, senderName, vibe, extraDetails } = req.body;
-
-  if (!occasion || !recipient) {
-    return res.status(400).json({ error: "Occasion and recipient are required parameters." });
-  }
-
-  // Pre-configured offline templates in case Gemini is not available
-  const offlineTemplates: Record<string, Record<string, string[]>> = {
-    birthday: {
-      warm: [
-        `Dear ${recipient}, Wishing you a day filled with laughter, love, and endless joy. Happy Birthday! - ${senderName || "Warmly"}`,
-        `Happy Birthday ${recipient}! May this next year of life be even more beautiful and rewarding than the last.`
-      ],
-      funny: [
-        `Happy Birthday, ${recipient}! Statistics show that people who have more birthdays live the longest. So hang in there! - ${senderName || "Your friend"}`,
-        `Dear ${recipient}, another year older, but definitely not wiser! Have an amazing birthday bash!`
-      ],
-      poetic: [
-        `To ${recipient}, as the sun rounds another year of your light, may your skies be soft, your path be bright, and your heart be ever-renewed. Happy Birthday.`,
-      ],
-      cute: [
-        `Happy Birthday to my favorite person, ${recipient}! Sending you the biggest hugs and wishes! 🎂🎈`
-      ],
-      professional: [
-        `Dear ${recipient}, Wishing you a wonderful birthday and a prosperous year ahead. Best regards, ${senderName || "Sincerely"}`
-      ]
-    },
-    wedding: {
-      warm: [`Congratulations ${recipient}! Wishing you both a lifetime of love, laughter, and beautiful memories.`],
-      poetic: [`May your love grow deeper with each passing season. Warmest congratulations on your wedding!`],
-      funny: [`Congrats ${recipient}! Thanks for inviting us to eat free cake while celebrating your love!`],
-      cute: [`So happy to celebrate your love story! Congratulations! 💕`],
-      professional: [`Warmest congratulations to you both on your marriage. Wishing you all the best in your journey together.`]
-    }
-  };
-
-  // Safe fallback retriever
-  const getOfflineWishes = (occ: string, vb: string) => {
-    const defaultOccasion = offlineTemplates[occ] || offlineTemplates.birthday;
-    return defaultOccasion[vb] || defaultOccasion.warm || [`Wishing you the very best on this special day!`];
-  };
-
-  if (!ai) {
-    return res.json({
-      wishes: getOfflineWishes(occasion, vibe || "warm"),
-      info: "Offline wish database loaded."
-    });
-  }
-
-  try {
-    const prompt = `Write 3 distinct greeting card wish alternative messages.
-Occasion: ${occasion}
-Recipient: ${recipient}
-Sender: ${senderName || "Anonymous"}
-Desired Vibe: ${vibe || "warm, deep and affectionate"}
-Specific Context/Details to include: ${extraDetails || "None provided"}
-
-Requirements:
-- Keep them compact, ready to fit on a printable greeting card (approx 20-60 words each).
-- Make them sound beautiful, natural, and emotionally evocative corresponding to the requested vibe.
-- List distinct choices. Output exclusively in a JSON format matching the schema requested. Do not include markdown wraps or anything else than legal JSON.`;
-
-    const response = await ai.models.generateContent({
-      model: "gemini-3.5-flash",
-      contents: prompt,
-      config: {
-        responseMimeType: "application/json",
-        responseSchema: {
-          type: Type.OBJECT,
-          properties: {
-            wishes: {
-              type: Type.ARRAY,
-              items: { type: Type.STRING },
-              description: "Array of exactly 3 different greeting card wish options"
-            }
-          },
-          required: ["wishes"]
-        }
-      }
-    });
-
-    const jsonText = response.text || "";
-    const result = JSON.parse(jsonText.trim());
-    return res.json({
-      wishes: result.wishes,
-      info: "AI content generated securely server-side."
-    });
-  } catch (err: any) {
-    console.error("Gemini invocation failed:", err);
-    return res.json({
-      wishes: getOfflineWishes(occasion, vibe || "warm"),
-      info: `Fallback wishes activated (AI service encountered an issue: ${err.message})`
-    });
-  }
-});
-
-
-
 // SERVE FAVICON & LOGO ENDPOINTS FOR SEARCH ENGINE CRAWLERS (Google, Bing, DuckDuckGo)
 app.get(["/favicon.ico", "/favicon.svg", "/favicon.png", "/apple-touch-icon.png", "/android-chrome-192x192.png", "/android-chrome-512x512.png", "/favicon-32x32.png", "/favicon-16x16.png", "/logo.png", "/logo.svg", "/preview-banner.png"], (req, res) => {
   const reqFile = req.path.replace(/^\//, "");
@@ -1230,6 +1210,17 @@ async function run() {
         const indexPath = path.join(process.cwd(), "index.html");
         let template = fs.readFileSync(indexPath, "utf8");
         template = await vite.transformIndexHtml(req.originalUrl, template);
+        const cardMatch = /^\/(?:c|v)\/([A-Za-z0-9_-]{4,32})\/?$/.exec(cleanPath);
+        if (cardMatch) {
+          const slug = cardMatch[1];
+          const card = await getCardBySlug(slug, { ...sharesCache, ...wishesCache });
+          const origin = buildBaseOrigin(
+            (req.headers["x-forwarded-host"] as string) || req.headers.host,
+            req.headers["x-forwarded-proto"] as string | undefined
+          );
+          const html = injectCardSeoHtml(template, slug, card, origin);
+          return res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(html);
+        }
         const html = renderHtmlWithSeo(cleanPath, template, req.headers.host, siteConfig);
         res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(html);
       } catch (e: any) {
@@ -1265,11 +1256,21 @@ async function run() {
     // 2. Serve dist root static files (favicon.ico, preview-banner.png, ads.txt, etc.)
     // redirect: false prevents directory redirect loops (e.g. /templates -> /templates/) conflicting with client-side SPA routes
     if (fs.existsSync(distPath)) {
-      app.use(express.static(distPath, { index: false, redirect: false }));
+      app.use(express.static(distPath, {
+        index: false,
+        redirect: false,
+        setHeaders: (res, filePath) => {
+          if (/\.(webp|png|jpe?g|gif|svg|ico|woff2?|ttf|eot)$/i.test(filePath)) {
+            res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+          } else if (/site\.webmanifest$/i.test(filePath)) {
+            res.setHeader("Cache-Control", "public, max-age=2592000");
+          }
+        },
+      }));
     }
 
     // 3. Catch-all route for SPA navigation
-    app.get("*", (req, res, next) => {
+    app.get("*", async (req, res, next) => {
       if (req.originalUrl.startsWith("/api")) return next();
 
       const cleanPath = (req.originalUrl || req.url || "/").split("?")[0];
@@ -1282,6 +1283,17 @@ async function run() {
       const indexPath = path.join(distPath, "index.html");
       if (fs.existsSync(indexPath)) {
         const template = fs.readFileSync(indexPath, "utf8");
+        const cardMatch = /^\/(?:c|v)\/([A-Za-z0-9_-]{4,32})\/?$/.exec(cleanPath);
+        if (cardMatch) {
+          const slug = cardMatch[1];
+          const card = await getCardBySlug(slug, { ...sharesCache, ...wishesCache });
+          const origin = buildBaseOrigin(
+            (req.headers["x-forwarded-host"] as string) || req.headers.host,
+            req.headers["x-forwarded-proto"] as string | undefined
+          );
+          const html = injectCardSeoHtml(template, slug, card, origin);
+          return res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(html);
+        }
         const html = renderHtmlWithSeo(cleanPath, template, req.headers.host, siteConfig);
         return res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(html);
       }

@@ -11,9 +11,7 @@ import {
   Palette,
   Flower2,
   TreePine,
-  ShieldCheck,
   Star,
-  Compass,
   Leaf
 } from 'lucide-react';
 

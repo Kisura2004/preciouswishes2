@@ -1,10 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { useParams, Link, useNavigate, Navigate } from 'react-router-dom';
 import { 
-  Star, 
-  Calendar, 
-  Heart, 
-  FileText, 
   ArrowLeft, 
   Copy, 
   Check, 
@@ -24,7 +20,6 @@ import { HalloweenWishCreator } from '../components/HalloweenWishCreator';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { CardTemplatePreview } from '../components/CardTemplatePreview';
 import { TemplatePreviewModal } from '../components/TemplatePreviewModal';
-import { useSiteConfig } from '../context/SiteConfigContext';
 import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
 
 export default function TemplateCategory() {

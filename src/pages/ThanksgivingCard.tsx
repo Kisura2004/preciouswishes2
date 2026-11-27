@@ -19,7 +19,9 @@ import {
   BookOpen
 } from 'lucide-react';
 import { globalSynth } from '../utils/audioSynth';
-import { db, doc, setDoc, getDoc } from '../lib/firebase';
+import { db, doc, getDoc } from '../lib/firebase';
+import { createShortCard, fetchCardBySlug } from '../lib/cardApi';
+import type { StoredCardRecord } from '../types';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { useSiteConfig, getResolvedFestivalYear } from '../context/SiteConfigContext';
 import { ModularCardInterior } from '../components/templates/ModularCardInterior';
@@ -118,7 +120,7 @@ const MESSAGE_PRESETS = [
 
 type StudioTab = 'names' | 'artwork' | 'message';
 
-export default function ThanksgivingCard() {
+export default function ThanksgivingCard({ initialCard }: { initialCard?: StoredCardRecord } = {}) {
   const [searchParams] = useSearchParams();
   const { siteConfig } = useSiteConfig();
   const festivalYear = getResolvedFestivalYear(siteConfig.features?.festivalYear);
@@ -130,7 +132,7 @@ export default function ThanksgivingCard() {
   const msgFromUrl = searchParams.get('msg');
   const themeFromUrl = searchParams.get('theme');
 
-  const isReceiverMode = Boolean((nameFromUrl && recipientFromUrl) || wishIdFromUrl);
+  const isReceiverMode = Boolean(initialCard || (nameFromUrl && recipientFromUrl) || wishIdFromUrl);
 
   const [canvasMode, setCanvasMode] = useState<'flat' | '3D'>(() => (isReceiverMode ? '3D' : 'flat'));
   const [activeTab, setActiveTab] = useState<StudioTab>('names');
@@ -149,25 +151,39 @@ export default function ThanksgivingCard() {
     recipientName?: string;
     customMessage?: string;
     themeId?: string;
-  } | null>(null);
+  } | null>(() =>
+    initialCard
+      ? {
+          senderName: initialCard.senderName || initialCard.payload?.senderName,
+          recipientName: initialCard.recipientName || initialCard.payload?.recipientName,
+          customMessage: initialCard.message || initialCard.payload?.customMessage,
+          themeId: initialCard.themeId || initialCard.payload?.themeId,
+        }
+      : null
+  );
 
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [envelopeOpened, setEnvelopeOpened] = useState(false);
 
   useEffect(() => {
-    if (!wishIdFromUrl) return;
+    if (!wishIdFromUrl || initialCard) return;
     let cancelled = false;
-    getDoc(doc(db, 'interactive_wishes', wishIdFromUrl))
-      .then((snap) => {
-        if (!cancelled && snap.exists()) {
-          setLoadedWish(snap.data() as any);
+    fetchCardBySlug(wishIdFromUrl)
+      .then((card) => {
+        if (!cancelled && card) {
+          setLoadedWish({
+            senderName: card.senderName || card.payload?.senderName,
+            recipientName: card.recipientName || card.payload?.recipientName,
+            customMessage: card.message || card.payload?.customMessage,
+            themeId: card.themeId || card.payload?.themeId,
+          });
           return null;
         }
-        return fetch(`/api/interactive-wishes/${encodeURIComponent(wishIdFromUrl)}`)
-          .then((r) => (r.ok ? r.json() : null))
-          .then((data) => {
-            if (!cancelled && data) setLoadedWish(data);
-          });
+        return getDoc(doc(db, 'interactive_wishes', wishIdFromUrl)).then((snap) => {
+          if (!cancelled && snap.exists()) {
+            setLoadedWish(snap.data() as any);
+          }
+        });
       })
       .catch(() => {
         fetch(`/api/interactive-wishes/${encodeURIComponent(wishIdFromUrl)}`)
@@ -180,7 +196,7 @@ export default function ThanksgivingCard() {
     return () => {
       cancelled = true;
     };
-  }, [wishIdFromUrl]);
+  }, [wishIdFromUrl, initialCard]);
 
   const resolvedThemeId = loadedWish?.themeId || themeFromUrl || selectedThemeId;
   const activeTheme =
@@ -242,17 +258,21 @@ export default function ThanksgivingCard() {
 
   useDocumentMetadata({
     title: isReceiverMode
-      ? activeSender && activeSender !== 'A Grateful Friend'
-        ? `A Thanksgiving Gratitude Card from ${activeSender}`
-        : `You Received a Thanksgiving Gratitude Card`
+      ? activeRecipient && activeRecipient !== 'Someone Special'
+        ? `A special card for ${activeRecipient}${activeSender && activeSender !== 'A Grateful Friend' ? ` from ${activeSender}` : ''}`
+        : activeSender && activeSender !== 'A Grateful Friend'
+          ? `A Thanksgiving Gratitude Card from ${activeSender}`
+          : `You Received a Thanksgiving Gratitude Card`
       : `Thanksgiving Card Maker: Cozy Gratitude E-Cards (${festivalYear})`,
     description: isReceiverMode
       ? 'Tap to open your personalized Thanksgiving greeting card with warm autumn music and heartfelt gratitude.'
       : `Create warm, aesthetic Thanksgiving greeting cards with 35mm autumn photography, 3D wax-seal unboxing envelopes, and acoustic music. Send your free Thanksgiving card now!`,
     keywords:
       'thanksgiving card maker, free thanksgiving ecards, thanksgiving greeting cards online, cozy thanksgiving wishes, grateful card generator, send thanksgiving wishes',
-    canonicalUrl: pageUrl,
-    ogImage: 'https://preciouswishes.com/templates/batch-5/thanksgiving-heirloom-table.webp',
+    canonicalUrl: initialCard ? `https://preciouswishes.com/c/${initialCard.slug}` : pageUrl,
+    ogImage: initialCard
+      ? `https://preciouswishes.com/api/og?slug=${encodeURIComponent(initialCard.slug)}&r=${encodeURIComponent(activeRecipient)}&s=${encodeURIComponent(activeSender)}&occ=thanksgiving`
+      : 'https://preciouswishes.com/templates/batch-5/thanksgiving-heirloom-table.webp',
     noindex: isReceiverMode,
     structuredData: isReceiverMode ? undefined : structuredData,
   });
@@ -295,19 +315,7 @@ export default function ThanksgivingCard() {
     const cleanRecipient = recipientName.trim() || 'Someone Special';
     const cleanMsg = customMessage.trim() || activeTheme.defaultMessage;
 
-    const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-    let wishId = '';
-    for (let i = 0; i < 6; i++) {
-      wishId += chars.charAt(Math.floor(Math.random() * chars.length));
-    }
-
-    const baseHost =
-      window.location.origin.includes('localhost') || window.location.origin.includes('127.0.0.1')
-        ? window.location.origin
-        : 'https://preciouswishes.com';
-
     const wishPayload = {
-      id: wishId,
       senderName: cleanSender,
       recipientName: cleanRecipient,
       customMessage: cleanMsg,
@@ -317,20 +325,16 @@ export default function ThanksgivingCard() {
       createdAt: new Date().toISOString(),
     };
 
-    let persisted = false;
-    try {
-      await setDoc(doc(db, 'interactive_wishes', wishId), wishPayload);
-      persisted = true;
-    } catch {}
-
-    try {
-      const res = await fetch('/api/interactive-wishes', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(wishPayload),
-      });
-      if (res.ok) persisted = true;
-    } catch {}
+    const result = await createShortCard({
+      cardType: 'thanksgiving',
+      recipientName: cleanRecipient,
+      senderName: cleanSender,
+      title: activeTheme.headline,
+      message: cleanMsg,
+      occasion: 'thanksgiving',
+      themeId: selectedThemeId,
+      payload: wishPayload,
+    });
 
     const params = new URLSearchParams({
       from: cleanSender,
@@ -339,9 +343,14 @@ export default function ThanksgivingCard() {
       msg: cleanMsg,
     });
 
-    const shareUrl = persisted
-      ? `${baseHost}/thanksgiving/${wishId}`
-      : `${baseHost}/thanksgiving?${params.toString()}`;
+    const baseOrigin =
+      window.location.origin.includes('localhost') || window.location.origin.includes('127.0.0.1')
+        ? window.location.origin
+        : 'https://preciouswishes.com';
+
+    const shareUrl = result.savedRemotely
+      ? result.url
+      : `${baseOrigin}/thanksgiving?${params.toString()}`;
 
     setGeneratedLink(shareUrl);
     setIsGenerating(false);

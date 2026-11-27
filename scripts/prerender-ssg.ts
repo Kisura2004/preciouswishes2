@@ -73,6 +73,8 @@ async function prerenderSSG() {
   const filesToCopy = [
     'sitemap.xml',
     'robots.txt',
+    'llms.txt',
+    'llms-full.txt',
     'ads.txt',
     'site.webmanifest',
     'favicon.ico',

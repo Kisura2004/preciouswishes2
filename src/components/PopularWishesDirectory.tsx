@@ -7,14 +7,11 @@ import {
   Sun, 
   PartyPopper, 
   Award, 
-  Smile, 
   Flame, 
   Feather, 
   Compass, 
   BookOpen, 
-  Send,
   Coffee,
-  Trees,
   ArrowRight,
   Leaf
 } from 'lucide-react';

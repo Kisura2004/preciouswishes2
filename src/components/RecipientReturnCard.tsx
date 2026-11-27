@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
-import { Send, Copy, Check, MessageCircle, Heart, Gift, ArrowRight } from 'lucide-react';
-import { db, doc, setDoc } from '../lib/firebase';
+import { Check, Heart, ArrowRight } from 'lucide-react';
+import { createShortCard } from '../lib/cardApi';
 import { globalSynth } from '../utils/audioSynth';
 import { CatHeartLogo } from './CatHeartLogo';
-import { JackOLanternSvg } from './HalloweenAssets';
 
 interface RecipientReturnCardProps {
   senderName?: string;
@@ -35,10 +34,9 @@ export default function RecipientReturnCard({ senderName = 'Friend', defaultOcca
     const forName = recipientName.trim() || senderName;
 
     setIsGenerating(true);
-    const returnId = 'ret_' + Math.random().toString(36).substring(2, 9);
 
     const payload = {
-      id: returnId,
+      id: 'pending',
       senderName: myName,
       recipientName: forName,
       customMessage: returnMessage,
@@ -47,30 +45,23 @@ export default function RecipientReturnCard({ senderName = 'Friend', defaultOcca
       createdAt: new Date().toISOString()
     };
 
-    try {
-      await setDoc(doc(db, 'interactive_wishes', returnId), payload);
-    } catch (e) {
-      console.warn('Firestore fallback on return card:', e);
-    }
+    const cardType = selectedTheme === 'halloween' ? 'halloween' : 'christmas';
+    const result = await createShortCard({
+      cardType,
+      recipientName: forName,
+      senderName: myName,
+      message: returnMessage,
+      occasion: selectedTheme,
+      themeId: selectedTheme,
+      payload,
+    });
 
-    try {
-      await fetch('/api/interactive-wishes', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-    } catch (e) {
-      console.warn('Backend fallback on return card:', e);
-    }
-
-    // Generate clean short link similar to normal /c/:id links
-    const link = `${window.location.origin}/w/${returnId}`;
-    setGeneratedLink(link);
+    setGeneratedLink(result.url);
     setIsGenerating(false);
 
     try {
       globalSynth.playMelody(selectedTheme === 'halloween' ? 'halloween' : 'christmas', 'celeste');
-    } catch {}
+    } catch { }
   };
 
   const copyLink = () => {
@@ -90,7 +81,7 @@ export default function RecipientReturnCard({ senderName = 'Friend', defaultOcca
 
   return (
     <div className="w-full max-w-xl mx-auto mt-8 border border-stone-200/80 bg-white/95 rounded-3xl p-6 shadow-md text-stone-900 font-sans">
-      
+
       {!isOpen ? (
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div className="flex items-center gap-3">
@@ -178,11 +169,10 @@ export default function RecipientReturnCard({ senderName = 'Friend', defaultOcca
                   key={t.id}
                   type="button"
                   onClick={() => setSelectedTheme(t.id as any)}
-                  className={`py-1.5 px-2 rounded-xl text-[11px] font-bold border transition ${
-                    selectedTheme === t.id
-                      ? 'bg-amber-100 border-amber-400 text-amber-950'
-                      : 'bg-stone-50 border-stone-200 text-stone-600 hover:bg-stone-100'
-                  }`}
+                  className={`py-1.5 px-2 rounded-xl text-[11px] font-bold border transition ${selectedTheme === t.id
+                    ? 'bg-amber-100 border-amber-400 text-amber-950'
+                    : 'bg-stone-50 border-stone-200 text-stone-600 hover:bg-stone-100'
+                    }`}
                 >
                   {t.label}
                 </button>
@@ -201,11 +191,10 @@ export default function RecipientReturnCard({ senderName = 'Friend', defaultOcca
                   key={i}
                   type="button"
                   onClick={() => setReturnMessage(msg)}
-                  className={`w-full text-left text-xs p-2 rounded-xl border transition ${
-                    returnMessage === msg
-                      ? 'bg-amber-50 border-amber-400 text-stone-900 font-medium'
-                      : 'bg-stone-50/70 border-stone-150 text-stone-600 hover:bg-stone-50'
-                  }`}
+                  className={`w-full text-left text-xs p-2 rounded-xl border transition ${returnMessage === msg
+                    ? 'bg-amber-50 border-amber-400 text-stone-900 font-medium'
+                    : 'bg-stone-50/70 border-stone-150 text-stone-600 hover:bg-stone-50'
+                    }`}
                 >
                   "{msg}"
                 </button>

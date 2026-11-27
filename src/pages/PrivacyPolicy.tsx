@@ -1,5 +1,5 @@
 import React from 'react';
-import { Shield, Lock, Eye, Globe, CheckCircle, FileText, ExternalLink } from 'lucide-react';
+import { Shield, Lock, Globe, FileText, ExternalLink } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 
 export default function PrivacyPolicy() {

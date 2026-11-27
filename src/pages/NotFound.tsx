@@ -4,19 +4,16 @@ import {
   Home, 
   Search, 
   Sparkles, 
-  Gift, 
   PartyPopper, 
   Award, 
   Sun, 
   Heart, 
   Flame, 
-  Trees, 
   Feather, 
   BookOpen, 
   ArrowRight,
   Compass,
   HelpCircle,
-  Mail,
   Leaf
 } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';

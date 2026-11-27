@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Mail, ShieldCheck } from 'lucide-react';
+import { Menu, X, Mail } from 'lucide-react';
 import { CatHeartLogo } from './CatHeartLogo';
 import { useSiteConfig } from '../context/SiteConfigContext';
 

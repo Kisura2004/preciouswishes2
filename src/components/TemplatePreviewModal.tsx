@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { QuickTemplate } from '../data/templatesCatalog';
 import { CardTemplatePreview } from './CardTemplatePreview';
@@ -25,30 +25,38 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
     height: 420,
   });
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     if (!template) return;
     const stageEl = stageRef.current;
     if (!stageEl) return;
 
-    const updateSize = () => {
-      const cw = stageEl.clientWidth || stageEl.getBoundingClientRect().width;
-      const ch = stageEl.clientHeight || stageEl.getBoundingClientRect().height;
+    const applyStageDimensions = (cw: number, ch: number) => {
       if (cw <= 0 || ch <= 0) return;
       const availW = Math.max(160, cw - 16);
       const availH = Math.max(224, ch - 16);
       // Fit canonical 5:7 Portrait ratio cleanly inside modal stage without top cutoff or distortion
       const fitW = Math.floor(Math.min(availW, (availH * 5) / 7, 360));
       const fitH = Math.round((fitW * 7) / 5);
-      setCardDims({ width: fitW, height: fitH });
+      setCardDims((prev) =>
+        prev.width === fitW && prev.height === fitH ? prev : { width: fitW, height: fitH }
+      );
     };
 
-    updateSize();
-
     if (typeof ResizeObserver !== 'undefined') {
-      const ro = new ResizeObserver(updateSize);
+      const ro = new ResizeObserver((entries) => {
+        const entry = entries[0];
+        if (entry) {
+          applyStageDimensions(entry.contentRect.width, entry.contentRect.height);
+        }
+      });
       ro.observe(stageEl);
       return () => ro.disconnect();
     }
+
+    const rafId = window.requestAnimationFrame(() => {
+      applyStageDimensions(stageEl.clientWidth, stageEl.clientHeight);
+    });
+    return () => window.cancelAnimationFrame(rafId);
   }, [template]);
 
   // Close on Escape key & manage body scroll lock
@@ -165,6 +173,7 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
               design={template.design}
               aspectRatio="h-full w-full"
               fullPreview={true}
+              fullResolution={true}
               showHoverOverlay={false}
               className="shadow-xl"
             />

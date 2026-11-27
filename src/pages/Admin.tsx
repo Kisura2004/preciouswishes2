@@ -24,18 +24,11 @@ import {
   Settings,
   Globe,
   Upload,
-  Music,
   Type,
-  Layers,
   Check,
   X,
-  RotateCcw,
-  Copy,
   Heart,
   Search,
-  Filter,
-  ToggleLeft,
-  ToggleRight,
   ExternalLink,
   BarChart3,
   TrendingUp,
@@ -49,13 +42,11 @@ import {
 } from 'lucide-react';
 import { useSiteConfig } from '../context/SiteConfigContext';
 import { ColorAndStyleStudio } from '../components/ColorAndStyleStudio';
-import { CatHeartLogo } from '../components/CatHeartLogo';
-import { OCCASIONS_LIST, PRESET_GRADIENTS, STICKERS_GALLERY, RATIO_PROFILES, FONTS_LIST } from '../constants';
-import { db, doc, getDoc, setDoc, deleteDoc, collection, getDocs, onSnapshot } from '../lib/firebase';
-import { compressImageBase64, compressFaviconBase64 } from '../utils';
+import { OCCASIONS_LIST, STICKERS_GALLERY, FONTS_LIST } from '../constants';
+import { db, doc, setDoc, deleteDoc, collection, getDocs, onSnapshot } from '../lib/firebase';
+import { compressImageBase64 } from '../utils';
 import CardWorkspace from '../components/CardWorkspace';
 import CardOpeningSimulation from '../components/CardOpeningSimulation';
-import { RatioIcon } from '../components/RatioIcon';
 import { CardDesign, CardElement } from '../types';
 
 const AUDIO_TRACKS = [
@@ -79,7 +70,7 @@ export interface AdminAccount {
 }
 
 export default function Admin() {
-  const { siteConfig, refreshSiteConfig, updateFavicon, updateFeatures } = useSiteConfig();
+  const { siteConfig, refreshSiteConfig } = useSiteConfig();
 
   // Auth State (Clean login without public credential disclosures)
   const [token, setToken] = useState<string>(() => localStorage.getItem('preciouswishes_admin_token') || '');
@@ -104,12 +95,8 @@ export default function Admin() {
   const [sitemapLoading, setSitemapLoading] = useState<boolean>(false);
   const [sitemapMessage, setSitemapMessage] = useState<string>('');
 
-  // Feature Toggle State
-  const [featureToggleLoading, setFeatureToggleLoading] = useState<boolean>(false);
-  const [featureToggleMsg, setFeatureToggleMsg] = useState<string>('');
-
   // Gallery Cards Live State
-  const [galleryCards, setGalleryCards] = useState<any[]>([]);
+  const galleryCards: any[] = [];
   const [galleryFilter, setGalleryFilter] = useState<string>('all');
   const [gallerySearch, setGallerySearch] = useState<string>('');
   const [publishToGallery, setPublishToGallery] = useState<boolean>(true);
@@ -802,43 +789,6 @@ export default function Admin() {
     }
 
     fetchAdmins(token);
-  };
-
-  // --- DIRECT FILE UPLOAD HELPERS ---
-  const handleDirectBgUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    const reader = new FileReader();
-    reader.onload = async (evt) => {
-      if (evt.target?.result) {
-        try {
-          const compressed = await compressImageBase64(evt.target.result as string, 800);
-          setCanvasDesign(prev => ({ ...prev, backgroundImage: compressed }));
-        } catch (_) {
-          setCanvasDesign(prev => ({ ...prev, backgroundImage: evt.target?.result as string }));
-        }
-      }
-    };
-    reader.readAsDataURL(file);
-  };
-
-  const handleDirectStickerUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    const reader = new FileReader();
-    reader.onload = async (evt) => {
-      if (evt.target?.result) {
-        try {
-          const compressed = await compressImageBase64(evt.target.result as string, 350);
-          handleAdminAddSticker(compressed, true);
-        } catch (err) {
-          console.error('Compress sticker error:', err);
-        }
-      }
-    };
-    reader.readAsDataURL(file);
   };
 
   const handleElementImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {

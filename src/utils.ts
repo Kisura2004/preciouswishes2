@@ -135,7 +135,6 @@ export function compressImageBase64(dataUrl: string, maxDimension: number = 1600
       ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(img, 0, 0, width, height);
       
-      const outputType = isPng ? 'image/png' : 'image/jpeg';
       const compressed = isPng ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', quality);
       resolve(compressed);
     };
@@ -167,54 +166,6 @@ export function getImageDimensions(src: string): Promise<{ width: number; height
       resolve({ width: 150, height: 110, aspectRatio: 1.36 });
     };
     img.src = src;
-  });
-}
-
-/**
- * Optimizes base64 favicon images while preserving PNG alpha transparency.
- */
-export function compressFaviconBase64(dataUrl: string, maxDimension: number = 128): Promise<string> {
-  return new Promise((resolve) => {
-    if (!dataUrl || !dataUrl.startsWith('data:image')) {
-      resolve(dataUrl);
-      return;
-    }
-    
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = () => {
-      const canvas = document.createElement('canvas');
-      let width = img.width;
-      let height = img.height;
-      
-      if (width > maxDimension || height > maxDimension) {
-        if (width > height) {
-          height = Math.round((height * maxDimension) / width);
-          width = maxDimension;
-        } else {
-          width = Math.round((width * maxDimension) / height);
-          height = maxDimension;
-        }
-      }
-      
-      canvas.width = width;
-      canvas.height = height;
-      
-      const ctx = canvas.getContext('2d');
-      if (!ctx) {
-        resolve(dataUrl);
-        return;
-      }
-      
-      ctx.drawImage(img, 0, 0, width, height);
-      // Export as PNG to preserve transparent background
-      const compressed = canvas.toDataURL('image/png');
-      resolve(compressed);
-    };
-    img.onerror = () => {
-      resolve(dataUrl);
-    };
-    img.src = dataUrl;
   });
 }
 

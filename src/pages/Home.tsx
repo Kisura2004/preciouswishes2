@@ -6,20 +6,7 @@ import {
   X,
   Filter,
   ChevronDown,
-  ChevronUp,
-  Shield,
-  Heart,
-  Music,
-  HelpCircle,
-  Send,
-  CheckCircle,
-  Mail,
-  Gift,
-  BookOpen,
-  Award,
-  Check,
-  Flame,
-  Star
+  BookOpen
 } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { CatHeartLogo } from '../components/CatHeartLogo';

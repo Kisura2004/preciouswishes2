@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
 import { doc, getDoc } from 'firebase/firestore';
 import { db } from '../lib/firebase';
+import { fetchCardBySlug } from '../lib/cardApi';
 import WishCard from './WishCard';
 import DeepawaliCard from './DeepawaliCard';
 import QuickWishUnwrapExperience, { QuickWishData, QUICK_WISH_THEMES_CONFIG } from '../components/QuickWishUnwrapExperience';
@@ -87,7 +88,40 @@ export default function UniversalWishLoader() {
     let isMounted = true;
 
     async function checkWishType() {
-      // 1. Try Firestore first
+      // 0. Try unified Postgres card API first
+      try {
+        const card = await fetchCardBySlug(wishId!);
+        if (card && isMounted) {
+          const data = card.payload || {};
+          if (card.cardType === 'deepawali' || data?.theme === 'deepawali') {
+            setTargetType('deepawali');
+            setIsLoading(false);
+            return;
+          }
+          if (card.cardType === 'quick_wish' || data?.quickWishType || card.occasion === 'birthday') {
+            const resolvedTid = data.templateId || tidParam;
+            const matched = resolvedTid ? QUICK_BUILD_TEMPLATES.find(t => t.id === resolvedTid) : null;
+            setQuickWishData({
+              id: card.slug,
+              senderName: card.senderName || data.senderName || sParam || 'A Caring Friend',
+              recipientName: card.recipientName || data.recipientName || toParam || '',
+              quickWishType: data.quickWishType || (tParam as any) || 'birthday_energetic',
+              customMessage: card.message || data.customMessage || mParam || '',
+              templateId: resolvedTid,
+              templateTitle: data.templateTitle || matched?.title,
+              templateBackgroundImage: data.templateBackgroundImage || matched?.design?.backgroundImage
+            });
+            setTargetType('quick');
+            setIsLoading(false);
+            return;
+          }
+          setTargetType('wish');
+          setIsLoading(false);
+          return;
+        }
+      } catch {}
+
+      // 1. Try Firestore fallback
       try {
         const docRef = doc(db, 'interactive_wishes', wishId!);
         const snap = await getDoc(docRef);

@@ -154,16 +154,16 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
     description: 'Browse curated digital greeting card templates for birthdays, weddings, anniversaries, and holidays with music. Choose your template and send wishes now!'
   },
   '/quick': {
-    title: 'Fast Daily Wish Creator & E-Cards',
-    description: 'Send quick daily wishes and cheerful greetings with celebratory confetti, party horns, and 3D gift unboxing. Create and share your instant wish now!'
+    title: 'Send a Quick Wish Online Free',
+    description: 'Want to send a quick wish? Pick a celebratory vibe, add a note, and share an instant 3D gift-box link on WhatsApp or SMS—100% free, no sign-up required!'
   },
   '/quick-wish': {
-    title: 'Fast Daily Wish Creator & E-Cards',
-    description: 'Send quick daily wishes and cheerful greetings with celebratory confetti, party horns, and 3D gift unboxing. Create and share your instant wish now!'
+    title: 'Send a Quick Wish Online Free',
+    description: 'Want to send a quick wish? Pick a celebratory vibe, add a note, and share an instant 3D gift-box link on WhatsApp or SMS—100% free, no sign-up required!'
   },
   '/send-wish': {
-    title: 'Fast Daily Wish Creator & E-Cards',
-    description: 'Send quick daily wishes and cheerful greetings with celebratory confetti, party horns, and 3D gift unboxing. Create and share your instant wish now!'
+    title: 'Send a Quick Wish Online Free',
+    description: 'Want to send a quick wish? Pick a celebratory vibe, add a note, and share an instant 3D gift-box link on WhatsApp or SMS—100% free, no sign-up required!'
   },
   '/greeting-card-generator': {
     title: 'Free Greeting Card Generator Online',
@@ -640,16 +640,20 @@ export function getMetadataForPath(rawPath: string): ResolvedMetadata {
  */
 const COMMON_FAQS = [
   {
+    q: "What is the fastest way to send a free quick wish online without signing up?",
+    a: "Open PreciousWishes.com/quick, pick a celebratory vibe (birthday confetti, cheer up, good luck, daily sunshine, or super proud), personalize your short note, and copy an instant 3D gift-box link in seconds with zero registration."
+  },
+  {
     q: "Is Precious Wishes completely free to use?",
-    a: "Yes! Precious Wishes is 100% free forever. You can create, customize, 3D animate, and share unlimited greeting cards with zero subscriptions or paywalls."
+    a: "Yes! Precious Wishes is 100% free forever. You can create, customize, 3D animate, and share unlimited greeting cards and quick wishes with zero subscriptions or paywalls."
   },
   {
     q: "How do recipients open their 3D greeting cards?",
-    a: "Cards open instantly in any mobile or desktop web browser via a short shareable link with interactive 3D folding animations, music, and confetti without installing any app."
+    a: "Cards open instantly in any mobile or desktop web browser via a short shareable link with interactive 3D envelope unboxing, wax seals, music, and confetti without installing any app."
   },
   {
-    q: "Is personal card data or message text stored on your servers?",
-    a: "No. Precious Wishes is built on a privacy-first architecture where custom text, names, and designs are securely stored directly in encrypted URL parameters."
+    q: "Do I need an account or login to create or open a wish card?",
+    a: "No account or sign-up is ever required. Short share links save only the card design you choose to send, while legacy URL-encoded links also continue working with zero personal tracking."
   },
   {
     q: "Can I add background music and songs to my cards?",
@@ -1033,7 +1037,7 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
       }
     });
 
-    if (normPath === '/create' || normPath === '/greeting-card-generator' || normPath === '/birthday-card-generator' || normPath === '/wish-generator') {
+    if (normPath === '/create' || normPath === '/quick' || normPath === '/quick-wish' || normPath === '/send-wish' || normPath === '/greeting-card-generator' || normPath === '/birthday-card-generator' || normPath === '/wish-generator') {
       schemas.push({
         "@context": "https://schema.org",
         "@type": "HowTo",

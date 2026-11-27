@@ -1,14 +1,11 @@
-import React, { useLayoutEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { CardDesign } from '../types';
 import { FONTS_LIST, QUICK_BUILD_TEMPLATES } from '../data/templatesCatalog';
 import { BlurUpImage } from './BlurUpImage';
 import EmojiImage from './EmojiImage';
 import { Eye } from 'lucide-react';
 import { buildTextStyle, getTextElementWidths } from '../utils';
-
-const CardLayoutDecoration = React.lazy(() =>
-  import('./CardLayoutDecoration').then((m) => ({ default: m.CardLayoutDecoration }))
-);
+import { CardLayoutDecoration } from './CardLayoutDecoration';
 
 export interface CardTemplatePreviewProps {
   title?: string;
@@ -28,6 +25,7 @@ export interface CardTemplatePreviewProps {
   showTitleOverlay?: boolean;
   fullPreview?: boolean;
   onlyBackground?: boolean;
+  fullResolution?: boolean;
 }
 
 const PORTRAIT_BASE_WIDTH = 500;
@@ -36,6 +34,14 @@ const PORTRAIT_BASE_HEIGHT = 700;
 function getFontFamilyClass(fontId: string): string {
   const font = FONTS_LIST.find((f) => f.id === fontId);
   return font ? font.styleName : 'font-sans';
+}
+
+function resolvePreviewAssetUrl(url: string | undefined, fullResolution: boolean): string | undefined {
+  if (!url || fullResolution) return url;
+  return url.replace(
+    /^(\/templates\/)(batch-\d+\/.+?)\.(webp|png|jpe?g)$/i,
+    '$1thumbs/$2.webp'
+  );
 }
 
 /**
@@ -62,28 +68,34 @@ export const CardTemplatePreview: React.FC<CardTemplatePreviewProps> = ({
   showTitleOverlay = false,
   fullPreview = true,
   onlyBackground = false,
+  fullResolution = false,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState<number>(0.56);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
 
-    const updateScale = () => {
-      const w = el.clientWidth || el.getBoundingClientRect().width;
-      if (w > 0) {
-        setScale(w / PORTRAIT_BASE_WIDTH);
-      }
-    };
-
-    updateScale();
-
+    // Read ResizeObserver contentRect so Chromium never triggers synchronous forced reflows on mount
     if (typeof ResizeObserver !== 'undefined') {
-      const ro = new ResizeObserver(updateScale);
+      const ro = new ResizeObserver((entries) => {
+        const entry = entries[0];
+        const w = entry?.contentRect.width || 0;
+        if (w > 0) {
+          const nextScale = w / PORTRAIT_BASE_WIDTH;
+          setScale((prev) => (Math.abs(prev - nextScale) > 0.002 ? nextScale : prev));
+        }
+      });
       ro.observe(el);
       return () => ro.disconnect();
     }
+
+    const rafId = window.requestAnimationFrame(() => {
+      const w = el.clientWidth;
+      if (w > 0) setScale(w / PORTRAIT_BASE_WIDTH);
+    });
+    return () => window.cancelAnimationFrame(rafId);
   }, []);
 
   const matchedTemplate = QUICK_BUILD_TEMPLATES.find(
@@ -91,7 +103,7 @@ export const CardTemplatePreview: React.FC<CardTemplatePreviewProps> = ({
   );
 
   const resolvedDesign = design || matchedTemplate?.design;
-  const activeBgImage = resolvedDesign?.backgroundImage || backgroundImage;
+  const activeBgImage = resolvePreviewAssetUrl(resolvedDesign?.backgroundImage || backgroundImage, fullResolution);
   const activeBgColor = resolvedDesign?.backgroundColor || backgroundColor;
   const activeBgGradient = resolvedDesign?.backgroundGradient || backgroundGradient;
   const elements = resolvedDesign?.elements || [];
@@ -112,8 +124,8 @@ export const CardTemplatePreview: React.FC<CardTemplatePreviewProps> = ({
               <BlurUpImage
                 src={activeBgImage}
                 alt={title ? `${title} Greeting Card Template Design` : 'PreciousWishes Greeting Card Template Preview'}
-                width={400}
-                height={560}
+                width={380}
+                height={532}
                 aspectRatio="h-full w-full"
                 priority={priority}
                 placeholderColor={activeBgColor || '#f5f0e8'}
@@ -142,22 +154,37 @@ export const CardTemplatePreview: React.FC<CardTemplatePreviewProps> = ({
           }}
           className="absolute top-0 left-0 overflow-hidden pointer-events-none"
         >
-          {/* Background Image Layer */}
+          {/* Background Image Layer (lazy <img> unless tiled so below-the-fold cards defer network loads) */}
           {activeBgImage && (
-            <div
-              className="pointer-events-none absolute inset-0 z-0"
-              style={{
-                backgroundImage: `url('${activeBgImage}')`,
-                backgroundSize:
-                  resolvedDesign?.backgroundImageFit === 'tile'
-                    ? 'auto'
-                    : resolvedDesign?.backgroundImageFit || 'cover',
-                backgroundRepeat: resolvedDesign?.backgroundImageFit === 'tile' ? 'repeat' : 'no-repeat',
-                backgroundPosition: 'center',
-                opacity: (resolvedDesign?.backgroundImageOpacity ?? 100) / 100,
-                filter: `blur(${resolvedDesign?.backgroundImageBlur || 0}px) brightness(${resolvedDesign?.backgroundImageBrightness ?? 100}%) contrast(${resolvedDesign?.backgroundImageContrast ?? 100}%)`,
-              }}
-            />
+            resolvedDesign?.backgroundImageFit === 'tile' ? (
+              <div
+                className="pointer-events-none absolute inset-0 z-0"
+                style={{
+                  backgroundImage: `url('${activeBgImage}')`,
+                  backgroundSize: 'auto',
+                  backgroundRepeat: 'repeat',
+                  backgroundPosition: 'center',
+                  opacity: (resolvedDesign?.backgroundImageOpacity ?? 100) / 100,
+                  filter: `blur(${resolvedDesign?.backgroundImageBlur || 0}px) brightness(${resolvedDesign?.backgroundImageBrightness ?? 100}%) contrast(${resolvedDesign?.backgroundImageContrast ?? 100}%)`,
+                }}
+              />
+            ) : (
+              <img
+                src={activeBgImage}
+                alt=""
+                aria-hidden="true"
+                loading={priority ? 'eager' : 'lazy'}
+                decoding="async"
+                fetchPriority={priority ? 'high' : 'low'}
+                className="pointer-events-none absolute inset-0 w-full h-full z-0"
+                style={{
+                  objectFit: resolvedDesign?.backgroundImageFit === 'contain' ? 'contain' : 'cover',
+                  objectPosition: 'center',
+                  opacity: (resolvedDesign?.backgroundImageOpacity ?? 100) / 100,
+                  filter: `blur(${resolvedDesign?.backgroundImageBlur || 0}px) brightness(${resolvedDesign?.backgroundImageBrightness ?? 100}%) contrast(${resolvedDesign?.backgroundImageContrast ?? 100}%)`,
+                }}
+              />
+            )
           )}
 
           {/* Pattern Overlays */}
@@ -199,13 +226,11 @@ export const CardTemplatePreview: React.FC<CardTemplatePreviewProps> = ({
           )}
 
           {/* Structural Stationery Layout Framing */}
-          <React.Suspense fallback={null}>
-            <CardLayoutDecoration
-              layoutVariant={resolvedDesign?.layoutVariant}
-              tone={resolvedDesign?.tone}
-              isMini={!fullPreview}
-            />
-          </React.Suspense>
+          <CardLayoutDecoration
+            layoutVariant={resolvedDesign?.layoutVariant}
+            tone={resolvedDesign?.tone}
+            isMini={!fullPreview}
+          />
 
           {/* Elements rendered at exact 500x700 Studio & Shared Coordinates */}
           {elements.length > 0 ? (
@@ -261,7 +286,7 @@ export const CardTemplatePreview: React.FC<CardTemplatePreviewProps> = ({
                       className="overflow-hidden border border-stone-200/40 shadow-sm"
                     >
                       <BlurUpImage
-                        src={el.src}
+                        src={resolvePreviewAssetUrl(el.src, fullResolution) || ''}
                         alt={title ? `${title} Greeting Card Image` : 'Card element'}
                         aspectRatio="h-full w-full"
                         priority={priority}
@@ -277,7 +302,7 @@ export const CardTemplatePreview: React.FC<CardTemplatePreviewProps> = ({
               {(image || matchedTemplate?.image) && (
                 <div className="w-[340px] h-[250px] rounded-xl overflow-hidden shadow-md border border-stone-200/60">
                   <BlurUpImage
-                    src={image || matchedTemplate?.image}
+                    src={resolvePreviewAssetUrl(image || matchedTemplate?.image, fullResolution) || ''}
                     alt={title || 'Card preview'}
                     aspectRatio="h-full w-full"
                     priority={priority}

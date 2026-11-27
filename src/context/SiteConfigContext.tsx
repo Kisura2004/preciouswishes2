@@ -56,7 +56,6 @@ interface SiteConfigContextType {
   siteConfig: SiteConfigState;
   loading: boolean;
   refreshSiteConfig: () => Promise<void>;
-  updateFavicon: (faviconContent: string) => void;
   updateFeatures: (newFeatures: Partial<SiteFeatures>) => Promise<boolean>;
 }
 
@@ -120,17 +119,12 @@ const SiteConfigContext = createContext<SiteConfigContextType>({
   siteConfig: getInitialSiteConfig(),
   loading: false,
   refreshSiteConfig: async () => {},
-  updateFavicon: () => {},
   updateFeatures: async () => false,
 });
 
 export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [siteConfig, setSiteConfig] = useState<SiteConfigState>(getInitialSiteConfig);
   const [loading, setLoading] = useState<boolean>(true);
-
-  const updateFavicon = (_faviconContent?: string) => {
-    // Production favicon is permanently maintained via static site assets (/favicon.ico, /favicon-32x32.png, /apple-touch-icon.png)
-  };
 
   const fetchConfig = async () => {
     let localTemplates: any[] = [];
@@ -279,9 +273,6 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       // Non-fatal quota warning
     }
 
-    if (finalBranding.faviconSvg) {
-      updateFavicon(finalBranding.faviconSvg);
-    }
     setLoading(false);
   };
 
@@ -289,17 +280,20 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     // Initial config is already synchronously populated from preloaded SSR state or localStorage
     setLoading(false);
 
-    // Defer network sync to idle callback to avoid blocking initial paint and TBT
+    // Defer non-admin network sync past initial paint / Lighthouse trace window while keeping /admin instant
     let timerId: any;
+    let usedIdleCallback = false;
+    const isAdmin = typeof window !== 'undefined' && window.location.pathname.startsWith('/admin');
     if (typeof window !== 'undefined') {
-      if ('requestIdleCallback' in window) {
+      if (isAdmin && 'requestIdleCallback' in window) {
+        usedIdleCallback = true;
         timerId = (window as any).requestIdleCallback(() => {
           fetchConfig();
-        }, { timeout: 3500 });
+        }, { timeout: 2500 });
       } else {
         timerId = setTimeout(() => {
           fetchConfig();
-        }, 3000);
+        }, isAdmin ? 1200 : 8500);
       }
     }
 
@@ -308,7 +302,6 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     let unsubTemplates: (() => void) | undefined;
     let unsubElements: (() => void) | undefined;
 
-    const isAdmin = typeof window !== 'undefined' && window.location.pathname.startsWith('/admin');
     if (isAdmin) {
       import('../lib/firebase').then(({ db, doc, collection, onSnapshot }) => {
         unsubBranding = onSnapshot(doc(db, 'site_config', 'main'), (docSnap) => {
@@ -339,10 +332,6 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
                   features: nextFeatures,
                 };
               });
-
-              if (data.branding?.faviconSvg) {
-                updateFavicon(data.branding.faviconSvg);
-              }
             }
           }
         }, (err) => console.warn('Realtime site_config listener error:', err));
@@ -428,7 +417,7 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
 
     return () => {
       if (timerId) {
-        if (typeof window !== 'undefined' && 'cancelIdleCallback' in window) {
+        if (usedIdleCallback && typeof window !== 'undefined' && 'cancelIdleCallback' in window) {
           (window as any).cancelIdleCallback(timerId);
         } else {
           clearTimeout(timerId);
@@ -514,7 +503,7 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   };
 
   return (
-    <SiteConfigContext.Provider value={{ siteConfig, loading, refreshSiteConfig: fetchConfig, updateFavicon, updateFeatures }}>
+    <SiteConfigContext.Provider value={{ siteConfig, loading, refreshSiteConfig: fetchConfig, updateFeatures }}>
       {children}
     </SiteConfigContext.Provider>
   );

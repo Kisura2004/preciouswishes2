@@ -12,7 +12,7 @@ import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { QUICK_BUILD_TEMPLATES, QuickTemplate } from '../constants';
 import { CardTemplatePreview } from '../components/CardTemplatePreview';
 import { TemplatePreviewModal } from '../components/TemplatePreviewModal';
-import { db, doc, setDoc } from '../lib/firebase';
+import { createShortCard } from '../lib/cardApi';
 import { globalSynth } from '../utils/audioSynth';
 import { QUICK_WISH_THEMES_CONFIG, QuickWishData } from '../components/QuickWishUnwrapExperience';
 import QuickWishUnwrapExperience from '../components/QuickWishUnwrapExperience';
@@ -41,9 +41,9 @@ export default function QuickWish() {
 
   // SEO Document Metadata
   useDocumentMetadata({
-    title: 'Free Daily Wishes Platform: Wish Friends & Cheer People Up',
-    description: 'Send energetic birthday wishes, good luck confetti with horns, and daily cheer-up cards in moments. Pick a vibe, select a template, and get an instant shareable 3D gift box link. 100% free with no sign-up.',
-    keywords: 'wish friends, cheer people, cheerup a friend, free daily wishes, free wish platform, preciouswishes.com, birthday wish generator, good luck wish, online gift box unboxing, send wishes online'
+    title: 'Send a Quick Wish Online Free',
+    description: 'Want to send a quick wish? Pick a celebratory vibe, add a note, and share an instant 3D gift-box link on WhatsApp or SMS—100% free, no sign-up required!',
+    keywords: 'send a quick wish, quick wish online, wish friends, cheer people, cheerup a friend, free daily wishes, preciouswishes.com, birthday wish generator, good luck wish, online gift box unboxing'
   });
 
   const selectedConfig = QUICK_WISH_THEMES_CONFIG[selectedType];
@@ -83,47 +83,38 @@ export default function QuickWish() {
     if (e) e.preventDefault();
 
     setIsGenerating(true);
-    const wishId = 'qw_' + Math.random().toString(36).substring(2, 9);
     const finalSender = senderName.trim() || 'A Caring Friend';
     const finalRecipient = recipientName.trim();
-
     const tplBg = selectedTemplate?.design?.backgroundImage || '';
+    const finalMsg = customMessage.trim() || selectedConfig.defaultMessage;
 
     const payload: QuickWishData = {
-      id: wishId,
+      id: 'pending',
       senderName: finalSender,
       recipientName: finalRecipient,
       quickWishType: selectedType,
-      customMessage: customMessage.trim() || selectedConfig.defaultMessage,
+      customMessage: finalMsg,
       templateId: selectedTemplate?.id,
       templateTitle: selectedTemplate?.title,
       templateBackgroundImage: tplBg,
       createdAt: new Date().toISOString()
     };
 
-    // 1. Try Firebase Firestore
-    try {
-      await setDoc(doc(db, 'interactive_wishes', wishId), payload);
-    } catch (err) {
-      console.warn('Firestore fallback on quick wish:', err);
-    }
+    const result = await createShortCard({
+      cardType: 'quick_wish',
+      recipientName: finalRecipient,
+      senderName: finalSender,
+      title: selectedTemplate?.title || selectedConfig.title,
+      message: finalMsg,
+      occasion: selectedTemplate?.occasion || 'birthday',
+      themeId: selectedType,
+      payload: payload as any,
+    });
 
-    // 2. Try Server persistence
-    try {
-      await fetch('/api/interactive-wishes', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-    } catch (err) {
-      console.warn('Backend fallback on quick wish:', err);
-    }
-
-    // 3. Clean short URL with template parameters
-    const fullUrl = `${window.location.origin}/w/${wishId}?tid=${encodeURIComponent(selectedTemplate?.id || '')}&t=${selectedType}&s=${encodeURIComponent(finalSender)}&to=${encodeURIComponent(finalRecipient)}`;
+    const fullUrl = result.url;
     setGeneratedLink(fullUrl);
 
-    // 4. Copy instantly to clipboard
+    // Copy instantly to clipboard
     try {
       await navigator.clipboard.writeText(fullUrl);
       setIsCopied(true);
@@ -134,7 +125,7 @@ export default function QuickWish() {
 
     setIsGenerating(false);
 
-    // 5. Open preview modal immediately
+    // Open preview modal immediately
     setShowPreviewModal(true);
 
     // Audio cue
@@ -175,10 +166,10 @@ export default function QuickWish() {
       <section className="pt-8 pb-5 px-4 sm:px-6 text-center">
         <div className="max-w-2xl mx-auto space-y-2">
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-serif font-black text-stone-900 tracking-tight">
-            Send an Interactive Wish
+            Send a Quick Wish Online
           </h1>
           <p className="text-xs sm:text-sm text-stone-500 font-light max-w-lg mx-auto leading-relaxed">
-            Pick a vibe, select a template, and send an instant 3D gift box with music and confetti.
+            Pick a celebration vibe, choose a design, and share an instant 3D gift-box wish with music and confetti—no sign-up needed.
           </p>
         </div>
       </section>

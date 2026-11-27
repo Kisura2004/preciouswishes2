@@ -10,19 +10,11 @@ import {
   Copy,
   Check,
   MessageCircle,
-  Volume2,
   ShieldCheck,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
-  Star,
-  ExternalLink,
-  Sparkles,
-  Palette,
-  Share2,
-  BookOpen,
-  Smile,
-  Compass
+  Star
 } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { QUICK_BUILD_TEMPLATES } from '../constants';

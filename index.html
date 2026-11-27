@@ -42,13 +42,21 @@
     <meta property="twitter:image" content="https://preciouswishes.com/preview-banner.png" />
     <meta property="twitter:image:alt" content="Free Greeting Card & Wish Maker Online | PreciousWishes" />
 
-    <!-- Preconnect: Fonts (Optimal 2-origin DNS/TCP warmup) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-    <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Instrument+Serif:ital@0;1&family=Josefin+Sans:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-    </noscript>
+    <!-- AI Search / LLM Discovery Manifest -->
+    <link rel="alternate" type="text/plain" title="AI & LLM Discovery Guide" href="https://preciouswishes.com/llms.txt" />
+
+    <!-- Critical Base Shell CSS so FCP renders styled paper canvas before full CSS finishes -->
+    <style>
+      @layer base {
+        html, body {
+          margin: 0;
+          background-color: #faf8f5;
+          color: #1c1917;
+          font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+          -webkit-font-smoothing: antialiased;
+        }
+      }
+    </style>
 
     <!-- Preload Critical Above-The-Fold Hero Logo for Instant First Paint (<2.5s Mobile LCP) -->
     <link rel="preload" as="image" href="/logo.webp" type="image/webp" fetchpriority="high" />
@@ -103,15 +111,33 @@
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        "name": "Precious Wishes Free Greeting Card Generator & Wish Sender",
-        "alternateName": ["Free E-Card Generator", "Free Wish Sender", "Free E-Wish Maker"],
+        "name": "PreciousWishes Free Quick Wish Sender & 3D Greeting Card Maker",
+        "alternateName": ["PreciousWishes Quick Wish", "Free E-Card Generator", "Instant Online Wish Maker"],
         "url": "https://preciouswishes.com",
         "image": "https://preciouswishes.com/preview-banner.png",
         "logo": "https://preciouswishes.com/logo.png",
-        "description": "Design and send personalized digital greeting cards with 3D envelope physics, procedural audio, confetti, and instant shareable links.",
+        "description": "Send a quick wish or personalized 3D folding greeting card online free with zero sign-up. Includes celebration vibes, party confetti, soothing music, wax-sealed envelopes, and instant WhatsApp or iMessage short links.",
         "applicationCategory": "DesignApplication",
+        "applicationSubCategory": "Online Quick Wish Sender & Digital Stationery",
         "operatingSystem": "All",
+        "isAccessibleForFree": true,
         "browserRequirements": "Requires JavaScript. Requires HTML5.",
+        "featureList": [
+          "Instant Quick Wish creator with zero account sign-up",
+          "5 celebration vibes including Birthday confetti with party horns, Cheer Up, Good Luck, Daily Sunshine, and Super Proud",
+          "Tactile 3D folding envelopes with interactive wax seal unboxing",
+          "Curated themes: Vintage Letterpress, Midnight Gold, Botanical Linen, Playful Pop",
+          "Procedural multi-instrument background music and custom audio tracks",
+          "Short shareable links (/c/slug) with rich WhatsApp and iMessage previews"
+        ],
+        "potentialAction": {
+          "@type": "CreateAction",
+          "name": "Send a Quick Wish Online",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://preciouswishes.com/quick"
+          }
+        },
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -132,10 +158,18 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "What is the fastest way to send a free quick wish online without signing up?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open PreciousWishes.com/quick, pick a celebration vibe (birthday confetti, cheer up, good luck, daily sunshine, or super proud), customize your short message, and copy an instant 3D gift-box link in seconds with zero registration."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Is Precious Wishes completely free to use?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes! Precious Wishes is 100% free forever. You can create, customize, 3D animate, and share unlimited greeting cards with zero subscriptions or paywalls."
+              "text": "Yes! Precious Wishes is 100% free forever. You can create, customize, 3D animate, and share unlimited greeting cards and quick wishes with zero subscriptions or paywalls."
             }
           },
           {
@@ -143,15 +177,15 @@
             "name": "How do recipients open their 3D greeting cards?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cards open instantly in any mobile or desktop web browser via a short shareable link with interactive 3D folding animations, music, and confetti without installing any app."
+              "text": "Cards open instantly in any mobile or desktop web browser via a short shareable link with interactive 3D envelope unboxing, wax seals, music, and confetti without installing any app."
             }
           },
           {
             "@type": "Question",
-            "name": "Is personal card data or message text stored on your servers?",
+            "name": "Do I need an account or login to create or open a wish card?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Precious Wishes is built on a privacy-first architecture where custom text, names, and designs are securely stored directly in encrypted URL parameters."
+              "text": "No account or sign-up is ever required. Short share links save only the card content you choose to send, while legacy URL-encoded links also continue working with zero personal tracking."
             }
           }
         ]
@@ -163,25 +197,14 @@
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
 
-    <!-- Defer Studio Display Fonts & AdSense for Mobile LCP Optimization -->
+    <!-- Defer AdSense until user interaction or extended idle window so mobile LCP & cache audits stay clean -->
     <script>
       (function() {
-        var fontsLoaded = false;
-        function loadStudioFonts() {
-          if (fontsLoaded) return;
-          fontsLoaded = true;
-          var f = document.createElement('link');
-          f.rel = 'stylesheet';
-          f.href = 'https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel:wght@600;700&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Instrument+Serif:ital@0;1&family=Josefin+Sans:wght@400;600&display=swap';
-          document.head.appendChild(f);
-        }
-
         var adsLoaded = false;
         function loadAdSense() {
-          loadStudioFonts();
           if (adsLoaded) return;
           adsLoaded = true;
-          ['scroll', 'pointerdown', 'touchstart'].forEach(function(evt) {
+          ['scroll', 'pointerdown', 'touchstart', 'keydown'].forEach(function(evt) {
             window.removeEventListener(evt, loadAdSense);
           });
           var s = document.createElement('script');
@@ -192,15 +215,7 @@
         }
 
         function scheduleAdSense() {
-          if ('requestIdleCallback' in window) {
-            window.requestIdleCallback(function() {
-              loadStudioFonts();
-              setTimeout(loadAdSense, 1500);
-            }, { timeout: 3500 });
-          } else {
-            setTimeout(loadStudioFonts, 1200);
-            setTimeout(loadAdSense, 2200);
-          }
+          setTimeout(loadAdSense, 9000);
         }
 
         if (document.readyState === 'complete') {
@@ -209,7 +224,7 @@
           window.addEventListener('load', scheduleAdSense, { once: true });
         }
 
-        ['scroll', 'pointerdown', 'touchstart'].forEach(function(evt) {
+        ['scroll', 'pointerdown', 'touchstart', 'keydown'].forEach(function(evt) {
           window.addEventListener(evt, loadAdSense, { once: true, passive: true });
         });
       })();

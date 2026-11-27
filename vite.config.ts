@@ -1,12 +1,48 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import {defineConfig} from 'vite';
+import { defineConfig, type Plugin } from 'vite';
+
+/**
+ * Converts Vite's extracted stylesheet link into a non-render-blocking preload + stylesheet swap
+ * so FCP and LCP are never blocked by the full Tailwind bundle.
+ */
+function nonBlockingCssPlugin(): Plugin {
+  return {
+    name: 'non-blocking-css',
+    enforce: 'post',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html) {
+        const extractedLinks: string[] = [];
+        const cssLinkRegex =
+          /<link\b(?=[^>]*\brel=["']stylesheet["'])(?=[^>]*\bhref=["']([^"']*\/assets\/[^"']+\.css)["'])[^>]*>\s*/gi;
+
+        const withoutCssLinks = html.replace(cssLinkRegex, (tag, href: string) => {
+          const crossAttr = /\bcrossorigin\b/i.test(tag) ? ' crossorigin' : '';
+          extractedLinks.push(
+            `<link rel="preload" as="style"${crossAttr} href="${href}" onload="this.onload=null;this.rel='stylesheet'">\n` +
+            `    <noscript><link rel="stylesheet"${crossAttr} href="${href}"></noscript>`
+          );
+          return '';
+        });
+
+        if (extractedLinks.length === 0) return html;
+
+        const preloadAnchor = /(<link[^>]+href="\/logo\.webp"[^>]*>\s*)/i;
+        if (preloadAnchor.test(withoutCssLinks)) {
+          return withoutCssLinks.replace(preloadAnchor, `$1    ${extractedLinks.join('\n    ')}\n`);
+        }
+        return withoutCssLinks.replace('</head>', `    ${extractedLinks.join('\n    ')}\n  </head>`);
+      },
+    },
+  };
+}
 
 export default defineConfig(() => {
   return {
     base: '/',
-    plugins: [react(), tailwindcss()],
+    plugins: [react(), tailwindcss(), nonBlockingCssPlugin()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

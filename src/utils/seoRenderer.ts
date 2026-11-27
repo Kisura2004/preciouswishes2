@@ -1,6 +1,6 @@
 import { CATEGORY_CONTENT } from "../data/categoryContent";
 import { BLOG_POSTS } from "../data/blogPosts";
-import { getMetadataForPath, ROUTE_METADATA, formatSeoTitle, formatSeoDescription, getStructuredDataForPath } from "./seoMetadata";
+import { getMetadataForPath, ROUTE_METADATA, getStructuredDataForPath } from "./seoMetadata";
 
 export interface SiteConfigFeatures {
   interactiveWishCardEnabled?: boolean;
@@ -187,6 +187,26 @@ export const KEYWORD_CONFIGS_SERVER: Record<string, KeywordServerConfig> = {
       { q: "Can the recipient make their own wish card after opening mine?", a: "Yes! When your recipient opens their card, they can immediately click 'Make Your Own Wish' to send a return wish back to you." }
     ]
   },
+  "quick": {
+    badge: "Instant Quick Wish Sender • Zero Sign-Up",
+    h1: "Send a Quick Wish Online Free",
+    subtitle: "Want to send a quick wish in 10 seconds? Pick a celebratory vibe, add a short note, and get an instant 3D gift-box link for WhatsApp, iMessage, or SMS—100% free with no account needed.",
+    lead: "PreciousWishes Quick Wish is built for spontaneous kindness. Celebrate birthdays with party horns, send good-luck confetti, or brighten a friend's afternoon with a 3D unwrapping gift box they can open right in their mobile browser.",
+    wishes: [
+      "Sending you a quick wish full of positive energy, sunshine, and smiles today!",
+      "Quick reminder that you are doing amazingly well and someone is cheering you on today!",
+      "Wishing you the happiest day ahead—unwrap this little burst of confetti just for you!",
+      "Good luck today! Sending bright energy, confidence, and victory confetti your way."
+    ],
+    etiquette: [
+      { title: "One-Screen Instant Flow", desc: "Names are completely optional—pick a vibe, personalize your wish, and copy a clean link immediately without logging in." },
+      { title: "Built for Messaging Apps", desc: "Links open smoothly on iOS, Android, and desktop directly from WhatsApp, iMessage, SMS, Telegram, or Slack." }
+    ],
+    faqs: [
+      { q: "How do I send a quick wish online on PreciousWishes?", a: "Go to PreciousWishes.com/quick, pick a vibe (Birthday, Cheer Up, Good Luck, Daily Sunshine, or Super Proud), customize your message, and copy your instant 3D wish link." },
+      { q: "Is PreciousWishes Quick Wish free and without sign-up?", a: "Yes! It is 100% free with unlimited wishes and zero registration required for senders or recipients." }
+    ]
+  },
   "wish-friends": {
     badge: "Friendship Appreciation Keepsakes",
     h1: "Wish Friends with Instant 3D Celebration Cards",
@@ -358,6 +378,10 @@ export function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfigF
 
         <!-- TOP KEYWORD LANDING SHORTCUTS -->
         <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 40px;">
+          <a href="/quick" style="display: block; padding: 20px; background: #fff; border: 1px solid #f59e0b; border-radius: 16px; text-decoration: none; color: inherit;">
+            <h2 style="font-size: 17px; font-weight: bold; color: #b45309; margin-bottom: 6px;">🎁 Send a Quick Wish (10 Seconds)</h2>
+            <p style="font-size: 13px; color: #78716c;">Send an instant 3D gift-box wish with party confetti, horns, and music—no sign-up needed.</p>
+          </a>
           <a href="/greeting-card-generator" style="display: block; padding: 20px; background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; text-decoration: none; color: inherit;">
             <h2 style="font-size: 17px; font-weight: bold; color: #d97706; margin-bottom: 6px;">💌 Greeting Card Generator</h2>
             <p style="font-size: 13px; color: #78716c;">Universal digital card maker with custom Google fonts, stickers, and shareable links.</p>
@@ -431,25 +455,6 @@ export function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfigF
       { q: "How long do generated Halloween card links stay active?", a: "Our links are permanently accessible. The card styling and message parameters are cleanly preserved so your friends can revisit and treasure their Halloween wish today, tomorrow, or years into the future." },
       { q: "Are our personal names and greetings kept private?", a: "Yes. We do not sell your personal data or index private personal recipient names in search engines. The sharing parameters are encoded directly for the recipient without intrusive ad trackers." }
     ];
-
-    const halloweenFaqLd = {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": halloweenFaqs.map(item => ({
-        "@type": "Question",
-        "name": item.q,
-        "acceptedAnswer": { "@type": "Answer", "text": item.a }
-      }))
-    };
-
-    const halloweenBreadcrumbLd = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://preciouswishes.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Halloween Greeting Cards", "item": "https://preciouswishes.com/halloween-card" }
-      ]
-    };
 
     return `
       ${headerHtml}
@@ -599,52 +604,13 @@ export function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfigF
     `;
   }
 
-  // 1c. KEYWORD LANDING PAGES (ALL 8 HIGH-INTENT SEARCH ENGINES)
-  const kwKey = p === "/wish" ? "wish-generator" : p.replace(/^\//, "");
+  // 1c. KEYWORD LANDING PAGES (ALL HIGH-INTENT SEARCH ENGINES)
+  const rawKwKey = p.replace(/^\//, "");
+  const kwKey = rawKwKey === "wish" ? "wish-generator"
+    : (rawKwKey === "quick-wish" || rawKwKey === "send-wish") ? "quick"
+    : rawKwKey;
   if (KEYWORD_CONFIGS_SERVER[kwKey]) {
     const kw = KEYWORD_CONFIGS_SERVER[kwKey];
-    const canonicalKwUrl = `https://preciouswishes.com/${kwKey}`;
-
-    const landingWebLd = {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": `PreciousWishes - ${kw.h1}`,
-      "description": kw.subtitle,
-      "url": canonicalKwUrl,
-      "applicationCategory": "DesignApplication",
-      "operatingSystem": "All",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "1480",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
-    };
-
-    const landingBreadcrumbLd = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://preciouswishes.com/" },
-        { "@type": "ListItem", "position": 2, "name": kw.badge, "item": canonicalKwUrl }
-      ]
-    };
-
-    const landingFaqLd = {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": kw.faqs.map(item => ({
-        "@type": "Question",
-        "name": item.q,
-        "acceptedAnswer": { "@type": "Answer", "text": item.a }
-      }))
-    };
 
     return `
       ${headerHtml}
@@ -839,42 +805,8 @@ export function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfigF
       const isPostDeepawali = currentPost?.category?.toLowerCase().includes("deepawali") || currentPost?.slug.includes("deepawali");
       
       if (currentPost && (!isPostHalloween || isHalloween) && (!isPostDeepawali || isDeepawali)) {
-        const blogPostingLd = {
-          "@context": "https://schema.org",
-          "@type": "BlogPosting",
-          "headline": currentPost.title,
-          "author": { "@type": "Person", "name": currentPost.author.split(",")[0].trim() },
-          "datePublished": "2026-08-01",
-          "dateModified": "2026-11-09",
-          "publisher": { "@type": "Organization", "name": "PreciousWishes", "url": "https://preciouswishes.com" },
-          "mainEntityOfPage": `https://preciouswishes.com/blog/${currentPost.slug}`
-        };
-
-        const faqLd = currentPost.faqs && currentPost.faqs.length > 0 ? {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          "mainEntity": currentPost.faqs.map(f => ({
-            "@type": "Question",
-            "name": f.question,
-            "acceptedAnswer": { "@type": "Answer", "text": f.answer }
-          }))
-        } : null;
-
-        const breadcrumbLd = {
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://preciouswishes.com/" },
-            { "@type": "ListItem", "position": 2, "name": "Editorial Blog", "item": "https://preciouswishes.com/blog" },
-            { "@type": "ListItem", "position": 3, "name": currentPost.title, "item": `https://preciouswishes.com/blog/${currentPost.slug}` }
-          ]
-        };
-
         return `
           ${headerHtml}
-          
-          ${faqLd ? `` : ''}
-          
 
           <main style="max-width: 860px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
             <div style="font-size: 11px; font-weight: bold; color: #ea580c; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;">
@@ -961,48 +893,9 @@ export function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfigF
   const matchedCat = normalizeCategoryPath(p);
   if (matchedCat && CATEGORY_CONTENT[matchedCat]) {
     const catData = CATEGORY_CONTENT[matchedCat];
-    const canonicalCatUrl = `https://preciouswishes.com/templates/${catData.id}`;
-
-    const catFaqLd = {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": catData.faqs.map(f => ({
-        "@type": "Question",
-        "name": f.question,
-        "acceptedAnswer": { "@type": "Answer", "text": f.answer }
-      }))
-    };
-
-    const catBreadcrumbLd = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://preciouswishes.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Templates", "item": "https://preciouswishes.com/templates" },
-        { "@type": "ListItem", "position": 3, "name": catData.title, "item": canonicalCatUrl }
-      ]
-    };
-
-    const catWebPageLd = {
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      "name": catData.title,
-      "description": catData.metaDescription,
-      "url": canonicalCatUrl,
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "1480",
-        "bestRating": "5",
-        "worstRating": "1"
-      }
-    };
 
     return `
       ${headerHtml}
-      
-      
-      
 
       <main style="max-width: 1400px; margin: 0 auto; padding: 40px 24px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
         
@@ -1144,29 +1037,8 @@ export function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfigF
       { cat: "AdSense & Policy", q: "Can I use PreciousWishes for corporate or event invitations?", a: "Yes! PreciousWishes is free for personal, non-profit, corporate, and event use. You can design event announcements, thank you cards, and party invitations effortlessly." }
     ];
 
-    const faqLd = {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": faqList.map(item => ({
-        "@type": "Question",
-        "name": item.q,
-        "acceptedAnswer": { "@type": "Answer", "text": item.a }
-      }))
-    };
-
-    const breadcrumbLd = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://preciouswishes.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Support FAQ", "item": "https://preciouswishes.com/faq" }
-      ]
-    };
-
     return `
       ${headerHtml}
-      
-      
 
       <main style="max-width: 800px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
         <h1 style="font-size: 36px; font-weight: 300; text-align: center; font-family: serif; margin-bottom: 16px;">Support & Frequently Asked Questions</h1>

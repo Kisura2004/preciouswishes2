@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Heart, ShieldCheck, Music, ArrowRight, BookOpen, Code2, Globe, Mail, Github, Linkedin, Twitter, Sparkles, Terminal } from 'lucide-react';
+import { Heart, ShieldCheck, Music, ArrowRight, BookOpen, Code2, Globe, Mail, Github, Linkedin, Twitter } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { CatHeartLogo } from '../components/CatHeartLogo';
 import { PopularWishesDirectory } from '../components/PopularWishesDirectory';

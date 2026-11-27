@@ -1,11 +1,14 @@
 # ==============================================================================
 # PreciousWishes robots.txt Directives
-# Dynamic Search Engine Crawling & Indexation Configuration
+# Dynamic Search Engine & AI Search Crawling Configuration
 # ==============================================================================
 
 # Googlebot Directives: Full access to public pages, CSS, JS, and assets
 User-agent: Googlebot
 Allow: /
+Allow: /quick
+Allow: /llms.txt
+Allow: /llms-full.txt
 Allow: /*.js
 Allow: /*.css
 Allow: /assets/
@@ -34,6 +37,9 @@ Disallow: /*?from=*
 # Universal Crawler Directives: Allow all crawlers
 User-agent: *
 Allow: /
+Allow: /api/og
+Allow: /llms.txt
+Allow: /llms-full.txt
 Disallow: /api/
 Disallow: /admin
 Disallow: /admin/*
@@ -56,6 +62,128 @@ Disallow: /create?*
 Disallow: /*?template=*
 Disallow: /*?from=*
 
+# AI Search & Answer-Engine Crawlers (ChatGPT Search, Perplexity, Claude, Gemini, Bing)
+User-agent: OAI-SearchBot
+Allow: /
+Allow: /quick
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+Disallow: /admin
+Disallow: /c/
+Disallow: /v/
+Disallow: /w/
+
+User-agent: ChatGPT-User
+Allow: /
+Allow: /quick
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+Disallow: /admin
+Disallow: /c/
+Disallow: /v/
+Disallow: /w/
+
+User-agent: GPTBot
+Allow: /
+Allow: /quick
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+Disallow: /admin
+Disallow: /c/
+Disallow: /v/
+Disallow: /w/
+
+User-agent: PerplexityBot
+Allow: /
+Allow: /quick
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+Disallow: /admin
+Disallow: /c/
+Disallow: /v/
+Disallow: /w/
+
+User-agent: ClaudeBot
+Allow: /
+Allow: /quick
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+Disallow: /admin
+Disallow: /c/
+Disallow: /v/
+Disallow: /w/
+
+User-agent: Anthropic-ai
+Allow: /
+Allow: /quick
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+Disallow: /admin
+Disallow: /c/
+Disallow: /v/
+Disallow: /w/
+
+User-agent: Google-Extended
+Allow: /
+Allow: /quick
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+Disallow: /admin
+Disallow: /c/
+Disallow: /v/
+Disallow: /w/
+
+User-agent: Applebot-Extended
+Allow: /
+Allow: /quick
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+Disallow: /admin
+Disallow: /c/
+Disallow: /v/
+Disallow: /w/
+
+User-agent: Bingbot
+Allow: /
+Allow: /quick
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+Disallow: /admin
+Disallow: /c/
+Disallow: /v/
+Disallow: /w/
+
+# Social Link Preview Crawlers (WhatsApp, iMessage, Facebook, X, Slack, Discord)
+User-agent: WhatsApp
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: Slackbot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: Discordbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
 # Google AdSense Crawler Directives
 User-agent: Mediapartners-Google
 Allow: /
@@ -64,6 +192,6 @@ Allow: /
 User-agent: Google-Display-Ads-Bot
 Allow: /
 
-# Host and Sitemap Definitions
+# Host, AI Guides & Sitemap Definitions
 Host: https://preciouswishes.com
 Sitemap: https://preciouswishes.com/sitemap.xml

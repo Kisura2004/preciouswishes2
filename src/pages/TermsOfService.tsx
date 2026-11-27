@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, FileCheck, AlertTriangle, Scale, ExternalLink } from 'lucide-react';
+import { ShieldCheck, FileCheck, Scale } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 
 export default function TermsOfService() {

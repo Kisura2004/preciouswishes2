@@ -4,24 +4,17 @@ import {
   JackOLanternSvg, 
   FloatingGhostSvg, 
   WitchHatSvg, 
-  SpiderWebSvg, 
   CuteBlackCatSvg,
-  SmilingSkeletonSvg,
   GothicHauntedManorSvg,
-  FlyingBatSvg,
   AnimatedBatSvg,
   IntricateCornerCobweb,
   FlickeringJackOLanternSvg,
   ArticulatedSkeletonSvg,
   WitchCauldronSvg,
   BatSwarmLayer,
-  FullMoonSilhouetteSvg,
   DetailedBlackHauntedHouseSvg
 } from './HalloweenAssets';
-import { Spooky3DBackground } from './Spooky3DBackground';
-import { ScreenBatFlyby } from './ScreenBatFlyby';
-import { HauntedHouseBackgroundSurround } from './HauntedHouseBackgroundSurround';
-import { db, doc, setDoc } from '../lib/firebase';
+import { createShortCard } from '../lib/cardApi';
 import { globalSynth } from '../utils/audioSynth';
 
 export type WishMode = 'sender' | 'recipient';
@@ -474,14 +467,13 @@ export function HalloweenWishCreator({
     e.preventDefault();
 
     setIsGenerating(true);
-    const wishId = 'hwish_' + Math.random().toString(36).substring(2, 9);
-    
+
     const finalSender = senderName.trim() || (mode === 'sender' ? 'A Spooky Friend' : '');
     const finalRecipient = recipientName.trim() || (mode === 'recipient' ? 'Friend' : '');
     const finalMessage = customMessage.trim() || selectedTheme.defaultMessage;
 
     const payload = {
-      id: wishId,
+      id: 'pending',
       mode,
       senderName: finalSender,
       recipientName: finalRecipient,
@@ -495,35 +487,19 @@ export function HalloweenWishCreator({
       createdAt: new Date().toISOString()
     };
 
-    // 1. Try Firebase Firestore
-    try {
-      await setDoc(doc(db, 'interactive_wishes', wishId), payload);
-    } catch (err) {
-      console.warn('Firestore wish write fallback:', err);
-    }
+    const result = await createShortCard({
+      cardType: 'halloween',
+      recipientName: finalRecipient,
+      senderName: finalSender,
+      title: selectedTheme.name,
+      message: finalMessage,
+      occasion: 'halloween',
+      themeId: selectedThemeId,
+      payload,
+    });
 
-    // 2. Persist to Express backend
-    try {
-      await fetch('/api/interactive-wishes', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-    } catch (err) {
-      console.warn('Server wish write fallback:', err);
-    }
-
-    // Direct URL parameters so recipient instantly sees the exact customized message
-    const params = new URLSearchParams();
-    params.set('id', wishId);
-    params.set('mode', mode);
-    params.set('htheme', selectedThemeId);
-    if (finalMessage) params.set('msg', finalMessage);
-    if (finalSender) params.set('from', finalSender);
-    if (finalRecipient) params.set('to', finalRecipient);
-
-    // Generate clean short link similar to normal /c/:id links
-    const shareUrl = `${window.location.origin}/w/${wishId}`;
+    const shareUrl = result.url;
+    const wishId = result.slug;
     setGeneratedUrl(shareUrl);
     setIsGenerating(false);
 

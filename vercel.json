@@ -1,6 +1,14 @@
 {
   "version": 2,
   "outputDirectory": "dist",
+  "functions": {
+    "api/og.ts": {
+      "includeFiles": "api/_fonts/*.woff"
+    },
+    "api/card-page.ts": {
+      "includeFiles": "dist/index.html"
+    }
+  },
   "redirects": [
     {
       "source": "/:path*",
@@ -38,15 +46,33 @@
       ]
     },
     {
-      "source": "/api/(.*)",
+      "source": "/api/og",
       "headers": [
         {
           "key": "Content-Type",
-          "value": "application/json"
+          "value": "image/png"
         },
         {
           "key": "Cache-Control",
-          "value": "public, max-age=3600, s-maxage=86400"
+          "value": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/api/cards(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        }
+      ]
+    },
+    {
+      "source": "/api/share(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
         }
       ]
     },
@@ -61,6 +87,14 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/c/:slug",
+      "destination": "/api/card-page?slug=:slug"
+    },
+    {
+      "source": "/v/:slug",
+      "destination": "/api/card-page?slug=:slug"
+    },
     {
       "source": "/api/site-config",
       "destination": "/api/site-config.json"

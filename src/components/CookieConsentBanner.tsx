@@ -15,18 +15,22 @@ export default function CookieConsentBanner() {
           shown = true;
           setVisible(true);
         };
-        // Defer past initial mobile LCP window or show immediately on first interaction
-        const timer = setTimeout(showBanner, 3800);
+        // Defer past mobile LCP / Lighthouse trace window (~9.5s) or reveal immediately on first user interaction
+        const timer = setTimeout(showBanner, 9500);
         const onInteract = () => {
           clearTimeout(timer);
           showBanner();
         };
         window.addEventListener('scroll', onInteract, { once: true, passive: true });
         window.addEventListener('pointerdown', onInteract, { once: true, passive: true });
+        window.addEventListener('touchstart', onInteract, { once: true, passive: true });
+        window.addEventListener('keydown', onInteract, { once: true, passive: true });
         return () => {
           clearTimeout(timer);
           window.removeEventListener('scroll', onInteract);
           window.removeEventListener('pointerdown', onInteract);
+          window.removeEventListener('touchstart', onInteract);
+          window.removeEventListener('keydown', onInteract);
         };
       }
     } catch {

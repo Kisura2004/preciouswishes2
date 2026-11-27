@@ -4,15 +4,9 @@ import {
   Search,
   Copy,
   Check,
-  Filter,
-  Gift,
   Heart,
-  Smile,
-  Award,
-  Clock,
   PenTool,
-  ArrowRight,
-  Share2
+  ArrowRight
 } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { PopularWishesDirectory } from '../components/PopularWishesDirectory';

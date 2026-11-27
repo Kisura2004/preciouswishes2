@@ -1,24 +1,15 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useRef, useMemo } from 'react';
 import { 
-  Gift, 
   Volume2, 
   VolumeX, 
-  RotateCcw, 
   Send, 
-  Heart, 
   PartyPopper, 
   Copy, 
-  Check, 
-  ArrowRight,
-  Sun,
-  Flame,
-  Star,
-  Smile,
-  Music
+  Check
 } from 'lucide-react';
 import { globalSynth } from '../utils/audioSynth';
 import { CatHeartLogo } from './CatHeartLogo';
-import { db, doc, setDoc } from '../lib/firebase';
+import { createShortCard } from '../lib/cardApi';
 import { QUICK_BUILD_TEMPLATES } from '../constants';
 import { CardTemplatePreview } from './CardTemplatePreview';
 
@@ -34,7 +25,7 @@ export interface QuickWishData {
   createdAt?: string;
 }
 
-export function FlowingVectorIllustration({ vibe }: { vibe: QuickWishData['quickWishType'] }) {
+function FlowingVectorIllustration({ vibe }: { vibe: QuickWishData['quickWishType'] }) {
   switch (vibe) {
     case 'birthday_energetic':
       return (
@@ -433,10 +424,9 @@ export default function QuickWishUnwrapExperience({ wish }: QuickWishUnwrapProps
     const forName = returnRecipientName.trim() || wish.senderName || 'Friend';
 
     setIsGeneratingReturn(true);
-    const returnId = 'qw_' + Math.random().toString(36).substring(2, 9);
 
     const payload: QuickWishData = {
-      id: returnId,
+      id: 'pending',
       senderName: myName,
       recipientName: forName,
       quickWishType: returnType,
@@ -444,27 +434,17 @@ export default function QuickWishUnwrapExperience({ wish }: QuickWishUnwrapProps
       createdAt: new Date().toISOString()
     };
 
-    // Save to Firestore
-    try {
-      await setDoc(doc(db, 'interactive_wishes', returnId), payload);
-    } catch (e) {
-      console.warn('Firestore fallback on quick return wish:', e);
-    }
+    const result = await createShortCard({
+      cardType: 'quick_wish',
+      recipientName: forName,
+      senderName: myName,
+      message: returnMessage,
+      occasion: 'birthday',
+      themeId: returnType,
+      payload: payload as any,
+    });
 
-    // Save to Express server cache
-    try {
-      await fetch('/api/interactive-wishes', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-    } catch (e) {
-      console.warn('Server fallback on quick return wish:', e);
-    }
-
-    // Build clean short URL for sharing
-    const link = `${window.location.origin}/w/${returnId}`;
-    setGeneratedReturnLink(link);
+    setGeneratedReturnLink(result.url);
     setIsGeneratingReturn(false);
 
     // Audio feedback

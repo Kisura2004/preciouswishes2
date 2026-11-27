@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Gift, Search, ArrowRight, Filter, X } from 'lucide-react';
+import { Search, ArrowRight, Filter, X } from 'lucide-react';
 import { OCCASIONS_LIST, QUICK_BUILD_TEMPLATES, TRENDING_TAGS } from '../data/templatesCatalog';
 import { OccasionIcon } from '../components/OccasionIcon';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
@@ -8,7 +8,6 @@ import ScrollFade from '../components/common/ScrollFade';
 import Interactive3DTiltCard from '../components/common/Interactive3DTiltCard';
 import { CardTemplatePreview } from '../components/CardTemplatePreview';
 import { TemplatePreviewModal } from '../components/TemplatePreviewModal';
-import { useSiteConfig } from '../context/SiteConfigContext';
 
 export default function Templates() {
   const navigate = useNavigate();

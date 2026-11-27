@@ -1,36 +1,28 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams, useParams, Link } from 'react-router-dom';
-import { 
-  Send, 
-  Copy, 
-  Check, 
-  Volume2, 
-  VolumeX, 
+import {
+  Send,
+  Copy,
+  Check,
+  Volume2,
+  VolumeX,
   RotateCcw,
-  Sparkles,
   Share2,
   Gift,
   CheckCircle2,
   QrCode,
   X,
-  Eye,
-  SlidersHorizontal,
   Type,
   Palette,
   MessageSquare,
-  ArrowRight,
   ChevronLeft
 } from 'lucide-react';
-import { CatHeartLogo } from '../components/CatHeartLogo';
+import { createShortCard, fetchCardBySlug } from '../lib/cardApi';
+import type { StoredCardRecord } from '../types';
 import { globalSynth } from '../utils/audioSynth';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { useSiteConfig, getResolvedFestivalYear } from '../context/SiteConfigContext';
-import { 
-  SnowfallAnimationLayer,
-  GoldenBellClusterSvg,
-  ChristmasHollySvg
-} from '../components/ChristmasAssets';
-import AdSenseBanner from '../components/AdSenseBanner';
+import { SnowfallAnimationLayer } from '../components/ChristmasAssets';
 
 export interface ChristmasThemeOption {
   id: string;
@@ -126,7 +118,7 @@ const MESSAGE_PRESETS = [
 
 type StudioTab = 'names' | 'artwork' | 'message';
 
-export default function ChristmasCard() {
+export default function ChristmasCard({ initialCard }: { initialCard?: StoredCardRecord } = {}) {
   const [searchParams] = useSearchParams();
   const { siteConfig } = useSiteConfig();
   const festivalYear = getResolvedFestivalYear(siteConfig.features?.festivalYear);
@@ -138,8 +130,24 @@ export default function ChristmasCard() {
   const msgFromUrl = searchParams.get('msg');
   const themeFromUrl = searchParams.get('theme');
 
-  // Receiver Mode Detection: If landing on URL with sender & recipient, start directly in unbox mode
-  const isReceiverMode = Boolean((nameFromUrl && recipientFromUrl) || wishIdFromUrl);
+  const [loadedWish, setLoadedWish] = useState<{
+    senderName?: string;
+    recipientName?: string;
+    customMessage?: string;
+    themeId?: string;
+  } | null>(() =>
+    initialCard
+      ? {
+        senderName: initialCard.senderName || initialCard.payload?.senderName,
+        recipientName: initialCard.recipientName || initialCard.payload?.recipientName,
+        customMessage: initialCard.message || initialCard.payload?.customMessage,
+        themeId: initialCard.themeId || initialCard.payload?.themeId,
+      }
+      : null
+  );
+
+  // Receiver Mode Detection: If landing on URL with sender & recipient or short card ID, start directly in unbox mode
+  const isReceiverMode = Boolean(initialCard || (nameFromUrl && recipientFromUrl) || wishIdFromUrl);
 
   // Editor Canvas Mode: 'flat' (live card canvas) or '3D' (envelope unboxing simulation)
   const [canvasMode, setCanvasMode] = useState<'flat' | '3D'>(() => isReceiverMode ? '3D' : 'flat');
@@ -163,23 +171,41 @@ export default function ChristmasCard() {
   const [envelopeOpened, setEnvelopeOpened] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
 
-  const activeTheme = CHRISTMAS_THEMES.find(t => t.id === (themeFromUrl || selectedThemeId)) || CHRISTMAS_THEMES[0];
-  const activeRecipient = recipientFromUrl || recipientName.trim() || 'Someone Special';
-  const activeSender = nameFromUrl || senderName.trim() || 'A Dear Friend';
-  const activeMessage = msgFromUrl || customMessage;
+  useEffect(() => {
+    if (!wishIdFromUrl || initialCard) return;
+    fetchCardBySlug(wishIdFromUrl).then((card) => {
+      if (card) {
+        setLoadedWish({
+          senderName: card.senderName || card.payload?.senderName,
+          recipientName: card.recipientName || card.payload?.recipientName,
+          customMessage: card.message || card.payload?.customMessage,
+          themeId: card.themeId || card.payload?.themeId,
+        });
+      }
+    }).catch(() => { });
+  }, [wishIdFromUrl, initialCard]);
+
+  const activeTheme = CHRISTMAS_THEMES.find(t => t.id === (loadedWish?.themeId || themeFromUrl || selectedThemeId)) || CHRISTMAS_THEMES[0];
+  const activeRecipient = loadedWish?.recipientName || recipientFromUrl || recipientName.trim() || 'Someone Special';
+  const activeSender = loadedWish?.senderName || nameFromUrl || senderName.trim() || 'A Dear Friend';
+  const activeMessage = loadedWish?.customMessage || msgFromUrl || customMessage;
 
   // SEO Metadata
   useDocumentMetadata({
-    title: isReceiverMode 
-      ? (activeSender && activeSender !== 'A Dear Friend'
-          ? `You received a 3D musical card from ${activeSender} ✉️`
-          : `Someone sent you a 3D musical card ✉️`)
+    title: isReceiverMode
+      ? (activeRecipient && activeRecipient !== 'Someone Special'
+        ? `A special card for ${activeRecipient}${activeSender && activeSender !== 'A Dear Friend' ? ` from ${activeSender}` : ''}`
+        : activeSender && activeSender !== 'A Dear Friend'
+          ? `You received a 3D musical card from ${activeSender}`
+          : `A special card just for you`)
       : `Christmas Card Maker Online: Quick Heartfelt 3D Holiday Wishes (${festivalYear})`,
     description: isReceiverMode
       ? 'Tap to break the wax seal and open your animated greeting card.'
       : `Create handcrafted Christmas cards with Santa, reindeer, evergreen pines, and jingle bells. Features gentle snowfall, 3D envelope unboxing, and instant private shareable links. 100% free with zero sign-up.`,
     keywords: 'christmas card maker, free christmas wishes, merry christmas ecard, send christmas card online, santa claus wish, reindeer greeting card, holiday 3d envelope with music, free xmas card generator',
-    ogImage: 'https://preciouswishes.com/og-envelope.png',
+    ogImage: initialCard
+      ? `https://preciouswishes.com/api/og?slug=${encodeURIComponent(initialCard.slug)}&r=${encodeURIComponent(activeRecipient)}&s=${encodeURIComponent(activeSender)}&occ=christmas`
+      : 'https://preciouswishes.com/og-envelope.png',
     noindex: isReceiverMode
   });
 
@@ -197,7 +223,7 @@ export default function ChristmasCard() {
       try {
         globalSynth.playCheerChime();
         globalSynth.playMelody('christmas', 'chime');
-      } catch {}
+      } catch { }
     }
   };
 
@@ -213,16 +239,34 @@ export default function ChristmasCard() {
     } else {
       try {
         globalSynth.playMelody('christmas', 'chime');
-      } catch {}
+      } catch { }
       setSoundEnabled(true);
     }
   };
 
-  const handleGenerateLink = () => {
+  const handleGenerateLink = async () => {
     setIsGenerating(true);
     const cleanSender = senderName.trim() || 'A Dear Friend';
     const cleanRecipient = recipientName.trim() || 'Someone Special';
     const cleanMsg = customMessage.trim() || activeTheme.defaultMessage;
+
+    const result = await createShortCard({
+      cardType: 'christmas',
+      recipientName: cleanRecipient,
+      senderName: cleanSender,
+      title: activeTheme.name,
+      message: cleanMsg,
+      occasion: 'christmas',
+      themeId: selectedThemeId,
+      payload: {
+        senderName: cleanSender,
+        recipientName: cleanRecipient,
+        customMessage: cleanMsg,
+        themeId: selectedThemeId,
+        theme: 'christmas',
+        occasion: 'christmas',
+      },
+    });
 
     const params = new URLSearchParams({
       from: cleanSender,
@@ -231,7 +275,9 @@ export default function ChristmasCard() {
       msg: cleanMsg
     });
 
-    const fullUrl = `${window.location.origin}/christmas?${params.toString()}`;
+    const fullUrl = result.savedRemotely
+      ? result.url
+      : `${window.location.origin}/christmas?${params.toString()}`;
     setGeneratedLink(fullUrl);
     setIsGenerating(false);
     setShowShareModal(true);
@@ -240,7 +286,7 @@ export default function ChristmasCard() {
       navigator.clipboard.writeText(fullUrl).then(() => {
         setIsCopied(true);
         setTimeout(() => setIsCopied(false), 3000);
-      }).catch(() => {});
+      }).catch(() => { });
     }
   };
 
@@ -249,7 +295,7 @@ export default function ChristmasCard() {
     navigator.clipboard.writeText(generatedLink).then(() => {
       setIsCopied(true);
       setTimeout(() => setIsCopied(false), 3000);
-    }).catch(() => {});
+    }).catch(() => { });
   };
 
   const handleApplyPreset = (preset: typeof MESSAGE_PRESETS[0]) => {
@@ -258,7 +304,7 @@ export default function ChristmasCard() {
 
   return (
     <div className="min-h-[calc(100vh-4rem)] flex flex-col bg-[#070b12] text-stone-100 font-sans select-none overflow-hidden relative">
-      
+
       {/* Snowfall Animation Canvas Layer */}
       <SnowfallAnimationLayer intensity="medium" className="fixed inset-0 pointer-events-none z-10" />
 
@@ -271,8 +317,8 @@ export default function ChristmasCard() {
       <header className="px-4 py-2.5 bg-stone-900/90 backdrop-blur-md border-b border-stone-800 flex items-center justify-between text-xs z-30 shrink-0 gap-3">
         {/* Left: Studio Identity & Back Link */}
         <div className="flex items-center gap-3">
-          <Link 
-            to="/" 
+          <Link
+            to="/"
             className="flex items-center gap-1.5 text-stone-400 hover:text-white transition group py-1"
             title="Return to Home"
           >
@@ -298,11 +344,10 @@ export default function ChristmasCard() {
               setCanvasMode('flat');
               if (envelopeOpened) setEnvelopeOpened(false);
             }}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-              canvasMode === 'flat'
-                ? 'bg-amber-400 text-stone-950 shadow-xs'
-                : 'text-stone-400 hover:text-white'
-            }`}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${canvasMode === 'flat'
+              ? 'bg-amber-400 text-stone-950 shadow-xs'
+              : 'text-stone-400 hover:text-white'
+              }`}
           >
             <Palette size={13} />
             <span>Live Canvas</span>
@@ -310,11 +355,10 @@ export default function ChristmasCard() {
           <button
             type="button"
             onClick={() => setCanvasMode('3D')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-              canvasMode === '3D'
-                ? 'bg-amber-400 text-stone-950 shadow-xs'
-                : 'text-stone-400 hover:text-white'
-            }`}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${canvasMode === '3D'
+              ? 'bg-amber-400 text-stone-950 shadow-xs'
+              : 'text-stone-400 hover:text-white'
+              }`}
           >
             <Gift size={13} />
             <span>3D Envelope</span>
@@ -326,11 +370,10 @@ export default function ChristmasCard() {
           <button
             type="button"
             onClick={toggleSound}
-            className={`p-2 rounded-xl border transition cursor-pointer shadow-xs ${
-              soundEnabled
-                ? 'bg-stone-800 border-amber-500/30 text-amber-300 hover:text-white'
-                : 'bg-stone-950 border-stone-800 text-stone-500 hover:text-stone-300'
-            }`}
+            className={`p-2 rounded-xl border transition cursor-pointer shadow-xs ${soundEnabled
+              ? 'bg-stone-800 border-amber-500/30 text-amber-300 hover:text-white'
+              : 'bg-stone-950 border-stone-800 text-stone-500 hover:text-stone-300'
+              }`}
             title={soundEnabled ? 'Mute Holiday Audio' : 'Unmute Holiday Audio'}
             aria-label="Toggle Sound"
           >
@@ -355,20 +398,20 @@ export default function ChristmasCard() {
       {/* 2. MAIN WORKSPACE BODY (CANVAS CENTER, CONTROLS SIDEBAR)  */}
       {/* ======================================================== */}
       <div className="flex-1 flex flex-col lg:flex-row min-h-0 relative z-20 overflow-hidden">
-        
+
         {/* ---------------------------------------------------- */}
         {/* A. CANVAS STAGE (HERO CENTER)                        */}
         {/* ---------------------------------------------------- */}
         <main className="flex-1 flex items-center justify-center p-4 sm:p-6 md:p-8 overflow-y-auto relative">
-          
+
           {canvasMode === 'flat' ? (
             /* FLAT LIVE CANVAS: Interactive Master Card Display */
-            <div 
-              ref={cardRef} 
+            <div
+              ref={cardRef}
               className="w-full max-w-md my-auto animate-fadeIn"
             >
               <div className={`relative w-full rounded-3xl bg-gradient-to-b ${activeTheme.cardBg} border-2 ${activeTheme.borderColor} p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.8)] space-y-5 text-center overflow-hidden transition-all duration-500`}>
-                
+
                 {/* Aura Glow */}
                 <div className={`absolute -top-24 left-1/2 -translate-x-1/2 w-64 h-64 bg-gradient-to-b ${activeTheme.glowGradient} rounded-full blur-3xl opacity-35 pointer-events-none`} />
 
@@ -434,7 +477,7 @@ export default function ChristmasCard() {
                     </p>
                   </div>
 
-                  <div 
+                  <div
                     onClick={handleOpenEnvelope}
                     className="group relative w-full aspect-[4/3] rounded-3xl bg-gradient-to-br from-red-900 via-rose-950 to-stone-950 border-2 border-amber-400/60 shadow-[0_20px_50px_rgba(220,38,38,0.3)] hover:shadow-[0_25px_60px_rgba(251,191,36,0.4)] transition-all duration-500 cursor-pointer flex flex-col items-center justify-center p-6 overflow-hidden transform hover:-translate-y-1"
                   >
@@ -454,12 +497,12 @@ export default function ChristmasCard() {
                     {/* Wax Seal Button */}
                     <div className="relative z-10 group-hover:scale-110 transition-transform duration-300 flex flex-col items-center gap-2">
                       <div className="h-16 w-16 rounded-full bg-gradient-to-br from-amber-300 via-amber-500 to-amber-700 shadow-[0_0_24px_rgba(251,191,36,0.8)] border-2 border-yellow-200 flex items-center justify-center text-stone-950 p-2.5 overflow-hidden">
-                        <img 
-                          src="/assets/christmas/golden_bells.png" 
-                          alt="Wax Seal Bells" 
-                          width={44} 
-                          height={44} 
-                          className="w-11 h-11 object-contain drop-shadow-sm select-none" 
+                        <img
+                          src="/assets/christmas/golden_bells.png"
+                          alt="Wax Seal Bells"
+                          width={44}
+                          height={44}
+                          className="w-11 h-11 object-contain drop-shadow-sm select-none"
                         />
                       </div>
                       <span className="text-[11px] font-mono uppercase tracking-widest text-amber-300 font-bold animate-pulse">
@@ -472,7 +515,7 @@ export default function ChristmasCard() {
                 /* Revealed Card inside 3D simulation */
                 <div className="space-y-4 animate-fadeIn">
                   <div className={`relative w-full rounded-3xl bg-gradient-to-b ${activeTheme.cardBg} border-2 ${activeTheme.borderColor} p-6 sm:p-8 shadow-[0_25px_60px_rgba(0,0,0,0.8)] space-y-5 text-center overflow-hidden`}>
-                    
+
                     <div className={`absolute -top-24 left-1/2 -translate-x-1/2 w-64 h-64 bg-gradient-to-b ${activeTheme.glowGradient} rounded-full blur-3xl opacity-35 pointer-events-none`} />
 
                     <div className="relative z-10 space-y-1 border-b border-white/10 pb-3">
@@ -545,7 +588,7 @@ export default function ChristmasCard() {
         {/* B. STUDIO CONTROLS SIDEBAR (DEDICATED TOOLS PANEL)   */}
         {/* ---------------------------------------------------- */}
         {!isReceiverMode && (
-          <aside 
+          <aside
             aria-label="Studio customization tools"
             className="w-full lg:w-[380px] xl:w-[420px] bg-stone-900/95 backdrop-blur-md border-t lg:border-t-0 lg:border-l border-stone-800 flex flex-col shrink-0 z-30"
           >
@@ -565,11 +608,10 @@ export default function ChristmasCard() {
                       key={tab.id}
                       type="button"
                       onClick={() => setActiveTab(tab.id)}
-                      className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
-                        isActive
-                          ? 'bg-amber-400 text-stone-950 shadow-xs'
-                          : 'bg-stone-900 border border-stone-800 text-stone-400 hover:text-white hover:bg-stone-850'
-                      }`}
+                      className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${isActive
+                        ? 'bg-amber-400 text-stone-950 shadow-xs'
+                        : 'bg-stone-900 border border-stone-800 text-stone-400 hover:text-white hover:bg-stone-850'
+                        }`}
                     >
                       <Icon size={13} />
                       <span>{tab.label}</span>
@@ -581,7 +623,7 @@ export default function ChristmasCard() {
 
             {/* Tab Body */}
             <div className="flex-1 overflow-y-auto p-4 space-y-4 max-h-[420px] lg:max-h-none">
-              
+
               {/* TAB 1: NAMES (RECIPIENT & SENDER) */}
               {activeTab === 'names' && (
                 <div className="space-y-4 animate-fadeIn">
@@ -637,11 +679,10 @@ export default function ChristmasCard() {
                             setSelectedThemeId(theme.id);
                             setCustomMessage(theme.defaultMessage);
                           }}
-                          className={`w-full p-3 rounded-2xl border text-left transition-all duration-300 cursor-pointer flex items-center gap-3.5 ${
-                            isSelected
-                              ? 'bg-red-950/60 border-amber-400 shadow-md ring-1 ring-amber-400/40'
-                              : 'bg-stone-950/70 border-stone-800 hover:border-stone-700 hover:bg-stone-950'
-                          }`}
+                          className={`w-full p-3 rounded-2xl border text-left transition-all duration-300 cursor-pointer flex items-center gap-3.5 ${isSelected
+                            ? 'bg-red-950/60 border-amber-400 shadow-md ring-1 ring-amber-400/40'
+                            : 'bg-stone-950/70 border-stone-800 hover:border-stone-700 hover:bg-stone-950'
+                            }`}
                         >
                           <div className="w-12 h-12 rounded-xl bg-black/50 border border-white/10 flex items-center justify-center shrink-0 p-1">
                             <img

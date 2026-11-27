@@ -13,23 +13,6 @@ export function Skeleton({ className = '' }: SkeletonProps) {
   );
 }
 
-export function TemplateCardSkeleton() {
-  return (
-    <div className="border border-stone-200 rounded-2xl bg-white p-5 flex flex-col justify-between h-[280px]">
-      <div className="space-y-3">
-        <div className="flex justify-between items-center">
-          <Skeleton className="h-4 w-20 rounded-md" />
-          <Skeleton className="h-3 w-16 rounded-md" />
-        </div>
-        <Skeleton className="h-32 w-full rounded-xl" />
-        <Skeleton className="h-3 w-3/4" />
-        <Skeleton className="h-3 w-1/2" />
-      </div>
-      <Skeleton className="h-9 w-full rounded-xl mt-4" />
-    </div>
-  );
-}
-
 export function BlogCardSkeleton() {
   return (
     <div className="border border-stone-200 rounded-3xl bg-white p-6.5 flex flex-col justify-between h-[320px]">

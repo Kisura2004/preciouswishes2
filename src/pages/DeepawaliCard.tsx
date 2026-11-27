@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useSearchParams, useParams, Link } from 'react-router-dom';
 import { 
   Send, 
@@ -9,11 +9,7 @@ import {
   MessageCircle, 
   RotateCcw,
   Sparkles,
-  Share2,
-  Calendar,
-  Flame,
-  Award,
-  BookOpen
+  Flame
 } from 'lucide-react';
 import { CatHeartLogo } from '../components/CatHeartLogo';
 import { globalSynth } from '../utils/audioSynth';
@@ -25,7 +21,9 @@ import {
   SparklerFireworksLayer, 
   MarigoldGarlandSvg 
 } from '../components/DeepawaliAssets';
-import { db, doc, getDoc, setDoc } from '../lib/firebase';
+import { db, doc, getDoc } from '../lib/firebase';
+import { createShortCard, fetchCardBySlug } from '../lib/cardApi';
+import type { StoredCardRecord } from '../types';
 import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
 
 export interface DeepawaliThemeOption {
@@ -128,7 +126,7 @@ const DEEPAWALI_THEMES: DeepawaliThemeOption[] = [
   }
 ];
 
-export default function DeepawaliCard() {
+export default function DeepawaliCard({ initialCard }: { initialCard?: StoredCardRecord } = {}) {
   const [searchParams] = useSearchParams();
   const { siteConfig } = useSiteConfig();
   const festivalYear = getResolvedFestivalYear(siteConfig.features?.festivalYear);
@@ -140,16 +138,33 @@ export default function DeepawaliCard() {
   const msgFromUrl = searchParams.get('msg');
   const themeFromUrl = searchParams.get('dtheme');
 
-  const [senderName, setSenderName] = useState<string>('');
-  const [recipientName, setRecipientName] = useState<string>('');
-  const [selectedThemeId, setSelectedThemeId] = useState<string>(themeFromUrl || DEEPAWALI_THEMES[0].id);
-  const [customMessage, setCustomMessage] = useState<string>(msgFromUrl ? decodeURIComponent(msgFromUrl) : DEEPAWALI_THEMES[0].defaultMessage);
+  const [senderName, setSenderName] = useState<string>(
+    () => initialCard?.senderName || initialCard?.payload?.senderName || ''
+  );
+  const [recipientName, setRecipientName] = useState<string>(
+    () => initialCard?.recipientName || initialCard?.payload?.recipientName || ''
+  );
+  const [selectedThemeId, setSelectedThemeId] = useState<string>(
+    () => initialCard?.themeId || initialCard?.payload?.deepawaliThemeId || themeFromUrl || DEEPAWALI_THEMES[0].id
+  );
+  const [customMessage, setCustomMessage] = useState<string>(
+    () => initialCard?.message || initialCard?.payload?.customMessage || (msgFromUrl ? decodeURIComponent(msgFromUrl) : DEEPAWALI_THEMES[0].defaultMessage)
+  );
 
   useEffect(() => {
-    if (!wishIdFromUrl) return;
+    if (!wishIdFromUrl || initialCard) return;
 
     let isMounted = true;
     async function loadWishData() {
+      const card = await fetchCardBySlug(wishIdFromUrl!);
+      if (card && isMounted) {
+        if (card.senderName || card.payload?.senderName) setSenderName(card.senderName || card.payload?.senderName);
+        if (card.recipientName || card.payload?.recipientName) setRecipientName(card.recipientName || card.payload?.recipientName);
+        if (card.message || card.payload?.customMessage) setCustomMessage(card.message || card.payload?.customMessage);
+        if (card.themeId || card.payload?.deepawaliThemeId) setSelectedThemeId(card.themeId || card.payload?.deepawaliThemeId);
+        return;
+      }
+
       try {
         const snap = await getDoc(doc(db, 'interactive_wishes', wishIdFromUrl!));
         if (snap.exists() && isMounted) {
@@ -195,7 +210,7 @@ export default function DeepawaliCard() {
 
   const currentSender = nameFromUrl ? decodeURIComponent(nameFromUrl) : (senderName.trim() || 'Someone special');
   const currentRecipient = recipientFromUrl ? decodeURIComponent(recipientFromUrl) : recipientName.trim();
-  const hasSpecificReceivedWish = Boolean(wishIdFromUrl || nameFromUrl);
+  const hasSpecificReceivedWish = Boolean(initialCard || wishIdFromUrl || nameFromUrl);
 
   // SEO Schema
   const currentPath = typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') : '/diwali';
@@ -216,16 +231,20 @@ export default function DeepawaliCard() {
 
   useDocumentMetadata({
     title: hasSpecificReceivedWish
-      ? (currentSender && currentSender !== 'A Caring Friend'
-          ? `You received a 3D musical card from ${currentSender} ✉️`
-          : `Someone sent you a 3D musical card ✉️`)
+      ? (currentRecipient
+          ? `A special card for ${currentRecipient}${currentSender && currentSender !== 'Someone special' ? ` from ${currentSender}` : ''}`
+          : currentSender && currentSender !== 'A Caring Friend'
+            ? `You received a 3D musical card from ${currentSender}`
+            : `A special card just for you`)
       : `Free Deepawali (Diwali) Cards & Wishes ${festivalYear}`,
     description: hasSpecificReceivedWish
       ? 'Tap to break the wax seal and open your animated greeting card.'
       : `Send beautiful Deepawali greeting cards online. Choose luminous diya themes, customize personal blessings, and share via WhatsApp.`,
     keywords: `diwali cards, deepawali greeting cards, shubh deepawali wishes ${festivalYear}, diwali greetings online, send diwali card whatsapp, rangoli ecard`,
-    canonicalUrl,
-    ogImage: 'https://preciouswishes.com/og-envelope.png',
+    canonicalUrl: initialCard ? `https://preciouswishes.com/c/${initialCard.slug}` : canonicalUrl,
+    ogImage: initialCard
+      ? `https://preciouswishes.com/api/og?slug=${encodeURIComponent(initialCard.slug)}&r=${encodeURIComponent(currentRecipient)}&s=${encodeURIComponent(currentSender)}&occ=deepawali`
+      : 'https://preciouswishes.com/og-envelope.png',
     noindex: hasSpecificReceivedWish,
     structuredData: diwaliSchema
   });
@@ -251,9 +270,7 @@ export default function DeepawaliCard() {
     const cleanSender = senderName.trim();
     if (!cleanSender && !recipientName.trim()) return;
 
-    const wishId = 'diwali_' + Date.now().toString(36) + Math.random().toString(36).substring(2, 6);
     const payload = {
-      id: wishId,
       senderName: cleanSender,
       recipientName: recipientName.trim(),
       customMessage: customMessage.trim() || activeTheme.defaultMessage,
@@ -263,20 +280,18 @@ export default function DeepawaliCard() {
       createdAt: new Date().toISOString()
     };
 
-    try {
-      await setDoc(doc(db, 'interactive_wishes', wishId), payload);
-    } catch {}
+    const result = await createShortCard({
+      cardType: 'deepawali',
+      recipientName: recipientName.trim(),
+      senderName: cleanSender,
+      title: activeTheme.name,
+      message: payload.customMessage,
+      occasion: 'deepawali',
+      themeId: selectedThemeId,
+      payload,
+    });
 
-    const params = new URLSearchParams();
-    params.set('id', wishId);
-    params.set('dtheme', selectedThemeId);
-    if (cleanSender) params.set('from', cleanSender);
-    if (recipientName.trim()) params.set('to', recipientName.trim());
-    if (customMessage.trim()) params.set('msg', customMessage.trim());
-
-    // Generate clean short link similar to normal /c/:id links
-    const shortUrl = `${window.location.origin}/w/${wishId}`;
-    setShareUrl(shortUrl);
+    setShareUrl(result.url);
     setJustGenerated(true);
     setIsOpened(true);
 

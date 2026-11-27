@@ -16,14 +16,15 @@ export default function Interactive3DTiltCard({
   onClick
 }: Interactive3DTiltCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
+  const rectRef = useRef<DOMRect | null>(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [glare, setGlare] = useState({ x: 50, y: 50, opacity: 0 });
   const [isHovered, setIsHovered] = useState(false);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!isHovered || !cardRef.current) return;
-    if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(hover: none)').matches) return;
-    const rect = cardRef.current.getBoundingClientRect();
+    if (!isHovered) return;
+    const rect = rectRef.current;
+    if (!rect || rect.width <= 0 || rect.height <= 0) return;
     const width = rect.width;
     const height = rect.height;
 
@@ -51,10 +52,12 @@ export default function Interactive3DTiltCard({
 
   const handleMouseEnter = () => {
     if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(hover: none)').matches) return;
+    rectRef.current = cardRef.current?.getBoundingClientRect() || null;
     setIsHovered(true);
   };
 
   const handleMouseLeave = () => {
+    rectRef.current = null;
     setIsHovered(false);
     setTilt({ x: 0, y: 0 });
     setGlare(prev => ({ ...prev, opacity: 0 }));

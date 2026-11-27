@@ -18,8 +18,16 @@ import {
   Sparkles,
   Upload
 } from 'lucide-react';
-import { CardDesign, UserPhoto, CardLayoutVariant, CardTone, CardParticleEffect } from '../types';
-import { TEMPLATE_STOCK_BACKGROUNDS, TemplateStockBackground } from '../constants';
+import { CardDesign, UserPhoto, CardLayoutVariant, CardTone, CardParticleEffect, FontPairingId } from '../types';
+import { TEMPLATE_STOCK_BACKGROUNDS } from '../constants';
+import {
+  CURATED_THEMES_LIST,
+  CuratedThemeId,
+  FONT_PAIRINGS_LIST,
+  applyCuratedThemeToDesign,
+  applyFontPairingToDesign,
+  ensureStudioFontsLoaded,
+} from '../data/curatedThemes';
 import ColorSpectrumPicker from './ColorSpectrumPicker';
 import { BlurUpImage } from './BlurUpImage';
 
@@ -31,7 +39,7 @@ export interface ColorAndStyleStudioProps {
   onUploadCustomImage?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   onCustomImageUpload?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   userPhotos?: UserPhoto[];
-  defaultTab?: 'templates' | 'layouts' | 'solid' | 'gradients' | 'patterns' | 'art';
+  defaultTab?: 'themes' | 'templates' | 'layouts' | 'solid' | 'gradients' | 'patterns' | 'art';
 }
 
 // Preset Gradients
@@ -138,9 +146,9 @@ export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
   onUploadCustomImage,
   onCustomImageUpload,
   userPhotos = [],
-  defaultTab = 'templates'
+  defaultTab = 'themes'
 }) => {
-  const [activeTab, setActiveTab] = useState<'templates' | 'layouts' | 'solid' | 'gradients' | 'patterns' | 'art'>(defaultTab);
+  const [activeTab, setActiveTab] = useState<'themes' | 'templates' | 'layouts' | 'solid' | 'gradients' | 'patterns' | 'art'>(defaultTab);
 
   // Template backgrounds filter & search states
   const [bgCategoryFilter, setBgCategoryFilter] = useState<string>('all');
@@ -355,6 +363,20 @@ export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
       <div className="flex bg-stone-100 p-1 rounded-2xl border border-stone-200/80 gap-1 text-xs font-bold text-stone-600 overflow-x-auto no-scrollbar whitespace-nowrap min-w-0 w-full max-w-full">
         <button
           type="button"
+          onClick={() => {
+            ensureStudioFontsLoaded();
+            setActiveTab('themes');
+          }}
+          className={`shrink-0 sm:flex-1 py-1.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer ${
+            activeTab === 'themes' ? 'bg-stone-900 text-white shadow-3xs font-extrabold' : 'hover:text-stone-900'
+          }`}
+          title="Select a curated stationery theme and typography pairing"
+        >
+          <Sparkles size={13} className={activeTab === 'themes' ? 'text-amber-400' : 'text-amber-600'} />
+          <span>Themes</span>
+        </button>
+        <button
+          type="button"
           onClick={() => setActiveTab('templates')}
           className={`shrink-0 sm:flex-1 py-1.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer ${
             activeTab === 'templates' ? 'bg-stone-900 text-white shadow-3xs font-extrabold' : 'hover:text-stone-900'
@@ -362,7 +384,7 @@ export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
           title="Browse and select any template stock background"
         >
           <LayoutTemplate size={13} className={activeTab === 'templates' ? 'text-amber-400' : 'text-amber-600'} />
-          <span>Template Stock</span>
+          <span>Backdrops</span>
         </button>
         <button
           type="button"
@@ -373,7 +395,7 @@ export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
           title="Select distinct card interior layout style"
         >
           <Sparkles size={13} className={activeTab === 'layouts' ? 'text-amber-200' : 'text-amber-600'} />
-          <span>Layout Style</span>
+          <span>Layout</span>
         </button>
         <button
           type="button"
@@ -416,6 +438,147 @@ export const ColorAndStyleStudio: React.FC<ColorAndStyleStudioProps> = ({
           <span>Uploads & Art</span>
         </button>
       </div>
+
+      {/* TAB 0: CURATED ART DIRECTION THEMES & TYPOGRAPHY PAIRINGS */}
+      {activeTab === 'themes' && (
+        <div className="space-y-4 animate-fadeIn">
+          <div className="space-y-2">
+            <div className="flex items-center justify-between border-b border-stone-200/80 pb-2">
+              <div>
+                <span className="text-[10px] uppercase tracking-wider font-extrabold text-stone-700 font-mono block">
+                  Curated Stationery Editions
+                </span>
+                <p className="text-[11px] text-stone-500 mt-0.5">
+                  Cohesive paper textures, envelope wax seals, and ink palettes.
+                </p>
+              </div>
+              <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">
+                5 Themes
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 gap-2">
+              {CURATED_THEMES_LIST.map((theme) => {
+                const isSelected = design.themeId === theme.id;
+                return (
+                  <button
+                    key={theme.id}
+                    type="button"
+                    onClick={() => {
+                      ensureStudioFontsLoaded();
+                      if (onUpdateDesign) {
+                        onUpdateDesign((prev: CardDesign) => applyCuratedThemeToDesign(prev, theme.id as CuratedThemeId));
+                      } else {
+                        applyDesignUpdate(applyCuratedThemeToDesign(design, theme.id as CuratedThemeId));
+                      }
+                    }}
+                    className={`group p-3 rounded-2xl border text-left transition flex items-center gap-3 cursor-pointer ${
+                      isSelected
+                        ? 'border-amber-500 ring-2 ring-amber-400/35 bg-amber-50/40 shadow-sm'
+                        : 'border-stone-200 hover:border-stone-400 bg-white hover:bg-stone-50/70'
+                    }`}
+                  >
+                    {/* Miniature Paper & Wax Seal Preview Swatch */}
+                    <div
+                      className={`w-12 h-14 rounded-xl shrink-0 border relative overflow-hidden flex items-center justify-center shadow-xs ${theme.paperGrainClass}`}
+                      style={{
+                        backgroundColor: theme.paperColor,
+                        borderColor: theme.frameColor,
+                      }}
+                    >
+                      <div
+                        className="w-6 h-6 rounded-full flex items-center justify-center text-[9px] font-serif font-bold shadow-sm border"
+                        style={{
+                          backgroundColor: theme.waxColor,
+                          borderColor: theme.waxRimColor,
+                          color: theme.waxTextColor,
+                        }}
+                      >
+                        PW
+                      </div>
+                    </div>
+
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-bold font-serif text-stone-950 truncate">
+                          {theme.name}
+                        </span>
+                        {isSelected && (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-stone-900 text-white text-[9px] font-mono font-bold shrink-0">
+                            <Check size={9} className="text-amber-400" />
+                            <span>Active</span>
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-[11px] font-medium text-stone-600 truncate mt-0.5">
+                        {theme.tagline}
+                      </p>
+                      <div className="flex items-center gap-1.5 mt-1.5">
+                        {theme.previewSwatches.map((hex, i) => (
+                          <span
+                            key={i}
+                            className="w-3.5 h-3.5 rounded-full border border-black/15 shadow-2xs"
+                            style={{ backgroundColor: hex }}
+                            title={hex}
+                          />
+                        ))}
+                        <span className="text-[9px] font-mono text-stone-400 ml-1">
+                          {theme.defaultFontPairing === 'editorial-serif'
+                            ? 'Serif Pairing'
+                            : theme.defaultFontPairing === 'handwritten'
+                              ? 'Script Pairing'
+                              : 'Modern Sans'}
+                        </span>
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Font Pairing Toggle Bar */}
+          <div className="pt-2 border-t border-stone-200/80 space-y-2">
+            <span className="text-[10px] uppercase tracking-wider font-extrabold text-stone-700 font-mono block">
+              Typography Pairing
+            </span>
+            <div className="grid grid-cols-3 gap-2">
+              {FONT_PAIRINGS_LIST.map((pairing) => {
+                const isSelected = (design.fontPairing || 'editorial-serif') === pairing.id;
+                return (
+                  <button
+                    key={pairing.id}
+                    type="button"
+                    onClick={() => {
+                      ensureStudioFontsLoaded();
+                      if (onUpdateDesign) {
+                        onUpdateDesign((prev: CardDesign) => applyFontPairingToDesign(prev, pairing.id as FontPairingId));
+                      } else {
+                        applyDesignUpdate(applyFontPairingToDesign(design, pairing.id as FontPairingId));
+                      }
+                    }}
+                    className={`p-2.5 rounded-xl border text-center transition cursor-pointer flex flex-col items-center gap-1 ${
+                      isSelected
+                        ? 'border-stone-900 bg-stone-900 text-white shadow-xs'
+                        : 'border-stone-200 bg-white text-stone-800 hover:border-stone-400 hover:bg-stone-50'
+                    }`}
+                  >
+                    <span className={`text-base leading-none ${pairing.headlineFontClass}`}>
+                      Aa
+                    </span>
+                    <span className="text-[10px] font-bold leading-tight truncate w-full">
+                      {pairing.name}
+                    </span>
+                    <span className={`text-[9px] leading-tight truncate w-full ${isSelected ? 'text-stone-300' : 'text-stone-400'}`}>
+                      {pairing.subtitle.split('+')[0].trim()}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* TAB 1: TEMPLATE STOCK BACKGROUNDS GALLERY */}
       {activeTab === 'templates' && (

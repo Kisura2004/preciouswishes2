@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, CheckCircle, ShieldCheck, RefreshCw, Award, Heart, Mail } from 'lucide-react';
+import { RefreshCw, Award } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 
 export default function EditorialPolicy() {

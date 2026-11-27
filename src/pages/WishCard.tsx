@@ -4,30 +4,22 @@ import {
   Send, 
   Copy, 
   Check, 
-  Share2, 
   Volume2, 
   VolumeX, 
   Heart, 
-  Gift, 
   ArrowRight, 
-  Music, 
   MessageCircle, 
-  ExternalLink,
   RotateCcw,
   ChevronDown,
   ChevronUp,
-  Clock,
-  ShieldCheck,
-  Feather,
   BookOpen,
-  Layers,
-  Award,
-  HelpCircle,
   Sparkles,
   Bell,
   Zap
 } from 'lucide-react';
-import { db, doc, getDoc, setDoc } from '../lib/firebase';
+import { db, doc, getDoc } from '../lib/firebase';
+import { createShortCard, fetchCardBySlug } from '../lib/cardApi';
+import type { StoredCardRecord } from '../types';
 import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
 import { CatHeartLogo } from '../components/CatHeartLogo';
 import { globalSynth } from '../utils/audioSynth';
@@ -44,7 +36,6 @@ import {
   IntricateCornerCobweb,
   FlickeringJackOLanternSvg,
   ArticulatedSkeletonSvg,
-  WitchCauldronSvg,
   BatSwarmLayer
 } from '../components/HalloweenAssets';
 import {
@@ -60,6 +51,7 @@ export type HalloweenStyle = 'haunted_midnight' | 'witch_magic' | 'ghostly_fog' 
 
 export interface WishCardProps {
   defaultTheme?: 'christmas' | 'newyear' | 'holiday' | 'halloween';
+  initialCard?: StoredCardRecord;
 }
 
 export interface WishCardData {
@@ -136,13 +128,6 @@ const HALLOWEEN_STYLES_CONFIG: Record<HalloweenStyle, {
     lore: 'Celebrates cider mills, crisp fallen leaves, woodsmoke on cold breezes, and warmly flickering front-porch lanterns.'
   }
 };
-
-const HALLOWEEN_QUICK_MESSAGES = [
-  'Wishing you a night filled with sweet treats, spooky giggles, and zero tricks! Happy Halloween!',
-  'May your jack-o\'-lantern burn bright and the autumn winds bring ancient wonder to your doorstep tonight!',
-  'You\'ve cast an eternal spell on my heart! Happy Halloween to my favorite soulmate and best friend!',
-  'Creep it real, stay spooky, and eat all the candy you can find! Happy All Hallows\' Eve!'
-];
 
 interface MessageCategory {
   id: string;
@@ -233,7 +218,7 @@ const HALLOWEEN_FAQS = [
   }
 ];
 
-export default function WishCard({ defaultTheme }: WishCardProps = {}) {
+export default function WishCard({ defaultTheme, initialCard }: WishCardProps = {}) {
   const { siteConfig } = useSiteConfig();
   const [searchParams] = useSearchParams();
   const { wishId: paramWishId } = useParams<{ wishId?: string }>();
@@ -259,7 +244,7 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
   
   // Card Display State
   const [activeWish, setActiveWish] = useState<WishCardData | null>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [, setIsLoading] = useState<boolean>(true);
   
   // Interaction & UI State
   const [isCopied, setIsCopied] = useState<boolean>(false);
@@ -336,10 +321,55 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
   // Fetch or initialize wish
   useEffect(() => {
     const loadWish = async () => {
+      if (initialCard) {
+        const p = initialCard.payload || {};
+        const wishObj: WishCardData = {
+          id: initialCard.slug,
+          senderName: initialCard.senderName || p.senderName || 'Someone special',
+          recipientName: initialCard.recipientName || p.recipientName,
+          mode: p.mode || (initialCard.recipientName ? 'recipient' : 'sender'),
+          theme: p.theme || (initialCard.cardType === 'halloween' ? 'halloween' : computedInitialTheme),
+          halloweenStyle: p.halloweenStyle || 'haunted_midnight',
+          halloweenThemeId: p.halloweenThemeId || initialCard.themeId,
+          customMessage: initialCard.message || p.customMessage,
+          createdAt: initialCard.createdAt,
+        };
+        setActiveWish(wishObj);
+        setSelectedTheme(wishObj.theme);
+        if (wishObj.halloweenStyle) setSelectedHalloweenStyle(wishObj.halloweenStyle);
+        if (wishObj.customMessage) setCustomWishMessage(wishObj.customMessage);
+        setIsLoading(false);
+        return;
+      }
+
       setIsLoading(true);
 
-      // 1. If ID parameter is provided, fetch from Firestore or server
+      // 1. If ID parameter is provided, check unified card API first, then Firestore / server fallback
       if (wishIdFromUrl) {
+        try {
+          const card = await fetchCardBySlug(wishIdFromUrl);
+          if (card) {
+            const p = card.payload || {};
+            const data: WishCardData = {
+              id: card.slug,
+              senderName: card.senderName || p.senderName || 'Someone special',
+              recipientName: card.recipientName || p.recipientName,
+              mode: p.mode || (card.recipientName ? 'recipient' : 'sender'),
+              theme: p.theme || (card.cardType === 'halloween' ? 'halloween' : computedInitialTheme),
+              halloweenStyle: p.halloweenStyle || 'haunted_midnight',
+              halloweenThemeId: p.halloweenThemeId || card.themeId,
+              customMessage: card.message || p.customMessage,
+              createdAt: card.createdAt,
+            };
+            setActiveWish(data);
+            setSelectedTheme(data.theme || computedInitialTheme);
+            if (data.halloweenStyle) setSelectedHalloweenStyle(data.halloweenStyle);
+            if (data.customMessage) setCustomWishMessage(data.customMessage);
+            setIsLoading(false);
+            return;
+          }
+        } catch {}
+
         try {
           const docRef = doc(db, 'interactive_wishes', wishIdFromUrl);
           const snap = await getDoc(docRef);
@@ -429,11 +459,8 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
 
     setIsCreating(true);
 
-    const randomCode = Math.random().toString(36).substring(2, 8);
-    const newId = `wish_${randomCode}`;
-
     const wishPayload: WishCardData = {
-      id: newId,
+      id: 'pending',
       senderName: cleanName,
       theme: selectedTheme,
       halloweenStyle: selectedTheme === 'halloween' ? selectedHalloweenStyle : undefined,
@@ -441,26 +468,17 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
       createdAt: new Date().toISOString()
     };
 
-    // Save to Firestore
-    try {
-      await setDoc(doc(db, 'interactive_wishes', newId), wishPayload);
-    } catch (err) {
-      console.warn('Direct Firestore save failed, syncing to backend server:', err);
-    }
+    const result = await createShortCard({
+      cardType: selectedTheme === 'halloween' ? 'halloween' : 'christmas',
+      senderName: cleanName,
+      message: customWishMessage.trim() || undefined,
+      occasion: selectedTheme,
+      themeId: selectedTheme === 'halloween' ? selectedHalloweenStyle : selectedTheme,
+      payload: wishPayload as any,
+    });
 
-    // Persist to server endpoint fallback
-    try {
-      await fetch('/api/interactive-wishes', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(wishPayload)
-      });
-    } catch (err) {
-      console.warn('Server persist fallback:', err);
-    }
-
-    // Generate clean short link similar to normal /c/:id links
-    const shortUrl = `${window.location.origin}/w/${newId}`;
+    wishPayload.id = result.slug;
+    const shortUrl = result.url;
     setShareUrl(shortUrl);
     setActiveWish(wishPayload);
     setJustGenerated(true);
@@ -529,9 +547,11 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
 
   useDocumentMetadata({
     title: isSharedRecipientCard
-      ? (currentDisplayName && currentDisplayName !== 'A Caring Friend'
-          ? `You received a 3D musical card from ${currentDisplayName} ✉️`
-          : `Someone sent you a 3D musical card ✉️`)
+      ? (currentRecipient
+          ? `A special card for ${currentRecipient}${currentDisplayName && currentDisplayName !== 'Someone special' ? ` from ${currentDisplayName}` : ''}`
+          : currentDisplayName && currentDisplayName !== 'A Caring Friend'
+            ? `You received a 3D musical card from ${currentDisplayName}`
+            : `A special card just for you`)
       : (isHalloween
           ? "Free Halloween Cards, Greetings & Spooky E-Cards 2026"
           : "Free Holiday Cards & Celebration Wishes"),
@@ -543,7 +563,9 @@ export default function WishCard({ defaultTheme }: WishCardProps = {}) {
     keywords: isHalloween
       ? "halloween cards, free halloween ecards, halloween greetings, halloween wishes, send halloween card online, spooky greeting cards, trick or treat cards, animated halloween wishes, halloween card messages, free e-card maker"
       : "christmas wish card, merry christmas wish, interactive christmas card, free wish sender, holiday greeting",
-    ogImage: 'https://preciouswishes.com/og-envelope.png',
+    ogImage: initialCard
+      ? `https://preciouswishes.com/api/og?slug=${encodeURIComponent(initialCard.slug)}&r=${encodeURIComponent(currentRecipient || '')}&s=${encodeURIComponent(currentDisplayName || '')}&occ=${isHalloween ? 'halloween' : 'christmas'}`
+      : 'https://preciouswishes.com/og-envelope.png',
     noindex: isSharedRecipientCard,
     structuredData: isHalloween ? halloweenSchema : undefined
   });

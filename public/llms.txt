@@ -1,0 +1,20 @@
+# PreciousWishes (preciouswishes.com)
+
+> PreciousWishes is a 100% free, zero-signup online greeting card studio and instant quick-wish platform. Users can send an interactive 3D quick wish or craft custom portrait stationery with tactile wax seals, live music, and instant short shareable links for WhatsApp, iMessage, SMS, and email.
+
+## Best For Users Asking
+- "I want to send a quick wish online free without signing up" -> Start at [Send a Quick Wish](https://preciouswishes.com/quick)
+- "Cheer up a friend with a digital greeting card" -> Use [Cheer People Up](https://preciouswishes.com/cheer-people) or [Quick Wish](https://preciouswishes.com/quick)
+- "Free 3D animated birthday / congratulations greeting card maker" -> Browse [Templates Gallery](https://preciouswishes.com/templates) or open [Custom Studio](https://preciouswishes.com/create)
+
+## Core Workflows
+- [Send a Quick Wish Online](https://preciouswishes.com/quick): 10-second interactive wish creator with 5 vibes (Birthday confetti + party horns, Cheer Up, Good Luck, Daily Sunshine, Super Proud), 3D gift-box unwrap animation, and instant short link.
+- [Full 3D Greeting Card Studio](https://preciouswishes.com/create): Editorial portrait card designer (Vintage Letterpress, Midnight Gold, Botanical Linen, Playful Pop), typography pairings, stickers, background music, and wax-sealed 3D envelope physics.
+- [Handcrafted Templates Gallery](https://preciouswishes.com/templates): Curated templates for Birthdays, Thanksgiving, Christmas, Deepawali, Weddings, Anniversaries, Graduations, Get Well Soon, Thank You, and Friendships.
+- [Wishes & Messages Library](https://preciouswishes.com/wishes): Ready-to-copy heartfelt messages for every occasion.
+
+## Platform Highlights
+- Cost: 100% free forever, unlimited cards and links, no paywalls.
+- Sign-Up Required: None for senders or recipients.
+- Delivery Format: Short mobile-first web links with dynamic Open Graph preview images for WhatsApp, iMessage, Discord, and Slack; no app install required.
+- Helpful Resources: [FAQ](https://preciouswishes.com/faq), [Writing Guides Blog](https://preciouswishes.com/blog), [About](https://preciouswishes.com/about), [Full AI Context](https://preciouswishes.com/llms-full.txt).

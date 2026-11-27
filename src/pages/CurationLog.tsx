@@ -3,18 +3,11 @@ import { Link } from 'react-router-dom';
 import { 
   History, 
   Calendar, 
-  Sparkles, 
   ShieldCheck, 
-  Layers, 
-  ArrowRight, 
-  CheckCircle, 
   Filter,
-  FileCode,
-  Heart,
-  Palette
+  Heart
 } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
-import { CatHeartLogo } from '../components/CatHeartLogo';
 
 interface CurationEntry {
   version: string;

@@ -148,12 +148,47 @@ export type CardTone = 'playful' | 'warm' | 'punchy' | 'formal';
 
 export type CardParticleEffect = 'confetti' | 'petals' | 'sparks' | 'fireflies' | 'none';
 
+export type StoredCardType =
+  | 'studio'
+  | 'quick_wish'
+  | 'thanksgiving'
+  | 'halloween'
+  | 'deepawali'
+  | 'christmas'
+  | 'holiday';
+
+export type FontPairingId = 'editorial-serif' | 'modern-sans' | 'handwritten';
+
+export interface StoredCardRecord {
+  slug: string;
+  cardType: StoredCardType;
+  recipientName: string;
+  senderName: string;
+  title: string;
+  message: string;
+  occasion: string;
+  themeId: string;
+  fontPairing?: string;
+  mediaUrls?: string[];
+  design?: CardDesign | null;
+  payload?: Record<string, any> | null;
+  views?: number;
+  createdAt?: string;
+}
+
 export interface CardDesign {
   occasion: CardOccasion;
   aspectRatio?: 'landscape' | 'portrait' | 'square';
   layoutVariant?: CardLayoutVariant;
   tone?: CardTone;
   particleEffect?: CardParticleEffect;
+  recipientName?: string;
+  senderName?: string;
+  title?: string;
+  themeId?: string;
+  fontPairing?: FontPairingId | string;
+  mediaUrls?: string[];
+  voiceNoteUrl?: string;
   backgroundColor: string;
   backgroundGradient?: string;
   backgroundPattern?: string; // e.g., 'none', 'dots', 'stripes', 'stars', 'hearts'

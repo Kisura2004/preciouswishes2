@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Check, Star, ShieldCheck, Heart, HelpCircle, ArrowRight, Zap, Gift } from 'lucide-react';
+import { Check, ShieldCheck, Heart, ArrowRight, Gift } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
 

@@ -6,8 +6,6 @@ import {
   RotateCw, 
   RotateCcw, 
   FlipHorizontal, 
-  ZoomIn, 
-  ZoomOut, 
   Maximize2, 
   Square, 
   Circle, 
@@ -41,7 +39,6 @@ export function CropImageModal({ isOpen, onClose, imageSrc, onApplyCrop }: CropI
   });
 
   const [imgNaturalSize, setImgNaturalSize] = useState<{ width: number; height: number }>({ width: 800, height: 600 });
-  const [containerSize, setContainerSize] = useState<{ width: number; height: number }>({ width: 400, height: 300 });
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const dragRef = useRef<{

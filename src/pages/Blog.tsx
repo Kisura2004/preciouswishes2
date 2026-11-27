@@ -1,10 +1,9 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { BookOpen, Calendar, Clock, ArrowRight } from 'lucide-react';
 import { BLOG_POSTS } from '../data/blogPosts';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { BlogCardSkeleton } from '../components/common/Skeleton';
-import { useSiteConfig } from '../context/SiteConfigContext';
 import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
 
 export default function Blog() {

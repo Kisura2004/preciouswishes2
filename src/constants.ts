@@ -1,5 +1,4 @@
-import { CardDesign, CardOccasion, CardLayoutVariant, CardTone, CardParticleEffect } from './types';
-import { BESPOKE_STICKER_ASSETS, BESPOKE_ASSETS_MAP } from './data/bespokeStickers';
+import { BESPOKE_STICKER_ASSETS } from './data/bespokeStickers';
 import {
   OCCASIONS_LIST,
   TRENDING_TAGS,
@@ -10,6 +9,11 @@ import {
 
 export { OCCASIONS_LIST, TRENDING_TAGS, FONTS_LIST, QUICK_BUILD_TEMPLATES };
 export type { QuickTemplate };
+
+export function getFontFamilyClass(fontId?: string): string {
+  const font = FONTS_LIST.find((f) => f.id === fontId);
+  return font ? font.styleName : 'font-sans';
+}
 
 export interface RatioProfile {
   id: 'landscape' | 'portrait' | 'square';
@@ -636,31 +640,6 @@ export const STICKERS_GALLERY = BESPOKE_STICKER_ASSETS.map((asset) => ({
   label: asset.label,
   tags: asset.tags
 }));
-
-export const TEMPLATES_PRESETS: Record<string, CardDesign[]> = {
-  thanksgiving: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'thanksgiving' || t.category === 'thanksgiving').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
-  birthday: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'birthday' || t.category === 'birthday').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
-  'thank-you': QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'thank-you' || t.category === 'thank-you' || t.occasion === 'thankyou').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
-  congratulations: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'congratulations' || t.category === 'congratulations').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
-  wedding: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'wedding' || t.category === 'wedding').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
-  anniversary: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'anniversary' || t.category === 'anniversary').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
-  graduation: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'graduation' || t.category === 'graduation').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
-  'get-well': QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'get-well' || t.category === 'get-well' || t.occasion === 'getwell').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
-  sympathy: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'sympathy' || t.category === 'sympathy').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
-  'good-luck': QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'good-luck' || t.category === 'good-luck' || t.occasion === 'goodluck').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
-  'holidays-christmas': QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'holidays-christmas' || t.category === 'holidays-christmas' || t.occasion === 'christmas').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
-  festivals: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'festivals' || t.category === 'festivals' || t.occasion === 'deepawali').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
-  'family-days': QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'family-days' || t.category === 'family-days' || t.occasion === 'mothersday').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
-  // Legacy aliases
-  thankyou: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'thank-you' || t.category === 'thank-you' || t.occasion === 'thankyou').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
-  getwell: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'get-well' || t.category === 'get-well' || t.occasion === 'getwell').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
-  goodluck: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'good-luck' || t.category === 'good-luck' || t.occasion === 'goodluck').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
-  christmas: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'holidays-christmas' || t.category === 'holidays-christmas' || t.occasion === 'christmas').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
-  deepawali: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'festivals' || t.category === 'festivals' || t.occasion === 'deepawali').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
-  mothersday: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'family-days' || t.category === 'family-days' || t.occasion === 'mothersday').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
-  halloween: [],
-  apology: QUICK_BUILD_TEMPLATES.filter(t => t.occasion === 'sympathy' || t.category === 'sympathy').map(t => ({ ...t.design, aspectRatio: t.design.aspectRatio || 'portrait' })),
-};
 
 export interface TemplateStockBackground {
   id: string;

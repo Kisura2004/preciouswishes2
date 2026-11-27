@@ -84,15 +84,41 @@ export const DISALLOWED_ROUTES = [
  */
 export function generateRobotsTxt(options: RobotsOptions = {}): string {
   const baseUrl = (options.baseUrl || 'https://preciouswishes.com').replace(/\/+$/, '');
+  const aiPrivateDisallows = ['/api/', '/admin', '/c/', '/v/', '/w/']
+    .map((r) => `Disallow: ${r}`)
+    .join('\n');
+  const aiSearchBots = [
+    'OAI-SearchBot',
+    'ChatGPT-User',
+    'GPTBot',
+    'PerplexityBot',
+    'ClaudeBot',
+    'Anthropic-ai',
+    'Google-Extended',
+    'Applebot-Extended',
+    'Bingbot',
+  ]
+    .map(
+      (bot) => `User-agent: ${bot}
+Allow: /
+Allow: /quick
+Allow: /llms.txt
+Allow: /llms-full.txt
+${aiPrivateDisallows}`
+    )
+    .join('\n\n');
 
   return `# ==============================================================================
 # PreciousWishes robots.txt Directives
-# Dynamic Search Engine Crawling & Indexation Configuration
+# Dynamic Search Engine & AI Search Crawling Configuration
 # ==============================================================================
 
 # Googlebot Directives: Full access to public pages, CSS, JS, and assets
 User-agent: Googlebot
 Allow: /
+Allow: /quick
+Allow: /llms.txt
+Allow: /llms-full.txt
 Allow: /*.js
 Allow: /*.css
 Allow: /assets/
@@ -101,7 +127,35 @@ ${DISALLOWED_ROUTES.map((r) => `Disallow: ${r}`).join('\n')}
 # Universal Crawler Directives: Allow all crawlers
 User-agent: *
 Allow: /
+Allow: /api/og
+Allow: /llms.txt
+Allow: /llms-full.txt
 ${DISALLOWED_ROUTES.map((r) => `Disallow: ${r}`).join('\n')}
+
+# AI Search & Answer-Engine Crawlers (ChatGPT Search, Perplexity, Claude, Gemini, Bing)
+${aiSearchBots}
+
+# Social Link Preview Crawlers (WhatsApp, iMessage, Facebook, X, Slack, Discord)
+User-agent: WhatsApp
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: Slackbot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: Discordbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
 
 # Google AdSense Crawler Directives
 User-agent: Mediapartners-Google
@@ -111,7 +165,7 @@ Allow: /
 User-agent: Google-Display-Ads-Bot
 Allow: /
 
-# Host and Sitemap Definitions
+# Host, AI Guides & Sitemap Definitions
 Host: ${baseUrl}
 Sitemap: ${baseUrl}/sitemap.xml
 `;
