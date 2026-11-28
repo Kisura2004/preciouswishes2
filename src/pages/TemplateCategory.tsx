@@ -21,6 +21,7 @@ import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { CardTemplatePreview } from '../components/CardTemplatePreview';
 import { TemplatePreviewModal } from '../components/TemplatePreviewModal';
 import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
+import AdSenseBanner from '../components/AdSenseBanner';
 
 export default function TemplateCategory() {
   const { category } = useParams();
@@ -36,8 +37,6 @@ export default function TemplateCategory() {
     birthday: 'birthday',
     'thank-you': 'thank-you',
     thankyou: 'thank-you',
-    thanksgiving: 'thanksgiving',
-    'thanksgiving-card': 'thanksgiving',
     congratulations: 'congratulations',
     baby: 'congratulations',
     'new-baby': 'congratulations',
@@ -90,7 +89,9 @@ export default function TemplateCategory() {
   };
 
   const rawPath = typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') : '';
-  const canonicalUrl = rawPath ? `https://preciouswishes.com${rawPath}` : `https://preciouswishes.com/templates/${occId}`;
+  const canonicalPath = `/templates/${occId}`;
+  const canonicalUrl = `https://preciouswishes.com${canonicalPath}`;
+  const isAliasRoute = Boolean(rawPath && rawPath !== canonicalPath);
 
   // Structured Schema.org data for Google Search Indexing
   const structuredData = [
@@ -129,6 +130,7 @@ export default function TemplateCategory() {
     description: content.metaDescription,
     keywords: content.keywords,
     canonicalUrl,
+    noindex: isAliasRoute,
     structuredData
   });
 
@@ -502,6 +504,8 @@ export default function TemplateCategory() {
           })}
         </div>
       </section>
+
+      <AdSenseBanner format="horizontal" />
 
       {/* RELATED CATEGORIES DIRECTORY (MINIMALIST) */}
       <PopularWishesDirectory

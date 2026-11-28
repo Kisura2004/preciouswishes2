@@ -16,7 +16,6 @@ import { createShortCard } from '../lib/cardApi';
 import { globalSynth } from '../utils/audioSynth';
 import { QUICK_WISH_THEMES_CONFIG, QuickWishData } from '../components/QuickWishUnwrapExperience';
 import QuickWishUnwrapExperience from '../components/QuickWishUnwrapExperience';
-import AdSenseBanner from '../components/AdSenseBanner';
 
 const VIBE_OCCASIONS: Record<QuickWishData['quickWishType'], string[]> = {
   birthday_energetic: ['birthday'],
@@ -551,11 +550,6 @@ export default function QuickWish() {
               </p>
             </div>
           </div>
-        </div>
-
-        {/* Compliant AdSense Banner */}
-        <div className="pt-4">
-          <AdSenseBanner format="auto" />
         </div>
 
       </section>

@@ -106,7 +106,6 @@ const OCCASION_LABELS: Record<string, string> = {
   thankyou: 'Thank You Card',
   congratulations: 'Congratulations',
   graduation: 'Graduation Keepsake',
-  thanksgiving: 'Thanksgiving Gratitude',
   halloween: 'Halloween Greeting',
   deepawali: 'Deepawali Blessing',
   christmas: 'Holiday Greeting',
@@ -185,9 +184,6 @@ export function resolveOgTheme(
       pillText: '#FDE68A',
       isDark: true,
     };
-  }
-  if (type === 'thanksgiving' || occ === 'thanksgiving') {
-    return THEME_PALETTES['vintage-letterpress'];
   }
   if (occ === 'wedding' || occ === 'anniversary' || occ === 'sympathy' || occ === 'thank-you' || occ === 'thankyou') {
     return THEME_PALETTES['vintage-letterpress'];

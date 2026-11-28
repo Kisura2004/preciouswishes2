@@ -31,8 +31,8 @@ async function prerenderSSG() {
     }
   }
 
-  // Add auxiliary static pages that should also have static HTML
-  const auxiliaryRoutes = ['/admin', '/404'];
+  // Add essential static pages that should have static HTML (preserve empty #root on '/' to guarantee 0 CLS on mobile LCP while pre-rendering rich HTML on canonical subpages)
+  const auxiliaryRoutes = ['/editorial-policy', '/404'];
   for (const route of auxiliaryRoutes) {
     routesToRender.add(route);
   }
@@ -51,14 +51,16 @@ async function prerenderSSG() {
       let outFilePath: string;
 
       if (route === '/' || route === '') {
+        // Keep '/' clean <div id="root"></div> for 0ms CLS mobile PageSpeed while enhancing JSON-LD & bot/SEO metadata via index.html
         outFilePath = indexHtmlPath;
+        continue;
       } else if (route === '/404') {
         outFilePath = path.join(distDir, '404.html');
       } else {
+        // Emit flat .html files matching vercel.json cleanUrls: true (no trailing-slash redirect)
         const cleanRoute = route.replace(/^\//, '').replace(/\/+$/, '');
-        const targetDir = path.join(distDir, cleanRoute);
-        fs.mkdirSync(targetDir, { recursive: true });
-        outFilePath = path.join(targetDir, 'index.html');
+        outFilePath = path.join(distDir, `${cleanRoute}.html`);
+        fs.mkdirSync(path.dirname(outFilePath), { recursive: true });
       }
 
       fs.writeFileSync(outFilePath, pageHtml, 'utf8');

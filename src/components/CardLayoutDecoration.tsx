@@ -522,41 +522,8 @@ export const CardLayoutDecoration: React.FC<CardLayoutDecorationProps> = ({
       );
 
     // =========================================================================
-    // BATCH 5 LAYOUTS: THANKSGIVING & COZY PINTEREST EDITION
+    // BATCH 5 LAYOUTS: COZY PINTEREST EDITION
     // =========================================================================
-
-    case 'thanksgiving-editorial-strip':
-      return (
-        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
-          <div className="absolute inset-0 bg-amber-950/[0.02] mix-blend-multiply" />
-          <div className="absolute inset-3 border border-[#D8CEBE]/70 rounded-xs" />
-        </div>
-      );
-
-    case 'thanksgiving-corner-inset':
-      return (
-        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_75%,rgba(217,119,6,0.12)_0%,transparent_60%)]" />
-          <div className="absolute inset-3.5 border border-amber-200/15 rounded-xs" />
-        </div>
-      );
-
-    case 'thanksgiving-botanical-scan':
-      return (
-        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
-          <div className="absolute inset-0 bg-stone-900/[0.018] mix-blend-multiply" />
-          <div className="absolute inset-3 border border-[#2D221A]/15 rounded-xs" />
-        </div>
-      );
-
-    case 'thanksgiving-negative-letterpress':
-      return (
-        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,rgba(252,247,239,0.08)_0%,transparent_70%)]" />
-          <div className="absolute inset-3.5 border border-[#FCF7EF]/25 rounded-xs" />
-          <div className="absolute inset-5 border border-[#FCF7EF]/15 rounded-xs" />
-        </div>
-      );
 
     case 'cozy-polaroid-morning':
       return (

@@ -106,11 +106,11 @@ export default function Home() {
           "priceCurrency": "USD"
         },
         "featureList": [
-          "Custom Typography & Curated Google Fonts",
+          "Custom Typography & Curated Fonts",
           "Ambient Procedural Soundscapes",
           "3D Envelope Unboxing Animations",
-          "Instant Shareable Private Links",
-          "Zero Personal Data Stored",
+          "Instant Short Shareable Links",
+          "Zero Account Sign-Up Required",
           "No Hidden Fees or Subscriptions"
         ],
         "potentialAction": {
@@ -128,7 +128,7 @@ export default function Home() {
             "name": "What is PreciousWishes?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "PreciousWishes is an ad-balanced digital greeting platform combining physical-style 3D folding card physics, curated typography, and soothing musical soundscapes without forced app installs or user logins."
+              "text": "PreciousWishes is a free digital greeting card studio and quick-wish platform combining tactile 3D folding envelopes, curated stationery typography, and soothing acoustic soundscapes without forced app installs or user accounts."
             }
           },
           {
@@ -136,15 +136,15 @@ export default function Home() {
             "name": "Do recipients need an app or account to open cards?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Recipients simply tap the private share link to watch the 3D envelope open with falling particles and gentle ambient audio directly inside their native mobile or desktop browser."
+              "text": "No. Recipients tap your short shareable link to watch the 3D wax-seal envelope open with animated particles and gentle background music directly in any phone or desktop browser."
             }
           },
           {
             "@type": "Question",
-            "name": "Is personal recipient data stored on servers?",
+            "name": "How does PreciousWishes protect card privacy?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. PreciousWishes operates on a client-side architecture where card customizations are encoded directly in the URL parameters. Your private messages remain strictly between you and your recipient."
+              "text": "No account registration or email signup is ever needed. Short links (/c/slug) save only the card design you choose to send and are excluded from search engines via noindex and robots.txt, while legacy URL links continue working seamlessly."
             }
           }
         ]
@@ -154,8 +154,8 @@ export default function Home() {
 
   useDocumentMetadata({
     title: "Digital Greeting Cards & Celebration Wishes",
-    description: "Design meaningful digital greeting cards and celebration wishes with gentle ambient music, 3D envelope physics, and instant shareable links. Zero sign-up required.",
-    keywords: "digital greeting cards, thanksgiving cards, cozy greeting cards, celebration wishes, e-cards with music, send birthday wishes, online greetings, wedding wishes, diwali wishes, animated greeting cards",
+    description: "Design meaningful digital greeting cards and celebration wishes with gentle ambient music, 3D envelope physics, and instant short shareable links. Zero sign-up required.",
+    keywords: "digital greeting cards, christmas cards, holiday cards, celebration wishes, e-cards with music, send birthday wishes, online greetings, wedding wishes, diwali wishes, animated greeting cards",
     structuredData: homeSchema
   });
 
@@ -476,31 +476,108 @@ export default function Home() {
         </div>
       </section>
 
-      {/* MINIMALIST EDITORIAL BOTTOM SECTION (Thanksgiving-style Clean Footer Lead-In) */}
-      <section className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 pt-2 space-y-6">
-        <div className="bg-white border border-stone-200 rounded-3xl p-6 sm:p-10 space-y-4 shadow-xs">
-          <div className="flex items-center gap-2 text-amber-800 text-xs font-mono font-bold uppercase tracking-widest">
-            <BookOpen size={14} />
-            <span>PreciousWishes Digital Stationery</span>
+      {/* EDITORIAL CRAFT, ETIQUETTE GUIDE & FAQS SECTION */}
+      <section className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 pt-2 space-y-8">
+        <div className="bg-white border border-stone-200 rounded-3xl p-6 sm:p-10 space-y-8 shadow-xs">
+          <div className="space-y-3 max-w-3xl">
+            <div className="flex items-center gap-2 text-amber-800 text-xs font-mono font-bold uppercase tracking-widest">
+              <BookOpen size={14} />
+              <span>PreciousWishes Digital Stationery &amp; Etiquette Guide</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-serif text-stone-950">
+              How Thoughtful Words &amp; Tactile 3D Stationery Turn Brief Texts Into Keepsakes
+            </h2>
+            <p className="text-xs sm:text-sm text-stone-600 font-light leading-relaxed">
+              Most messages today disappear inside fast-moving group chats within minutes. PreciousWishes pairs 500&times;700 portrait editorial stationery&mdash;Vintage Letterpress, Botanical Linen, Midnight Gold, and festive Winter editions&mdash;with interactive 3D wax-seal envelopes and gentle instrumental melodies. Every card opens cleanly inside a recipient&apos;s phone browser via a short /c/ link, keeping sentiment focused without paywalls or logins.
+            </p>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-serif text-stone-950">
-            Personal, Private &amp; Free Greeting Cards
-          </h2>
-          <p className="text-xs sm:text-sm text-stone-600 font-light leading-relaxed max-w-3xl">
-            PreciousWishes pairs portrait 35mm photography, wax-sealed 3D envelopes, and gentle acoustic soundscapes into short shareable links you can send on WhatsApp or email in seconds—with zero accounts or message storage.
-          </p>
-          <div className="flex flex-wrap gap-4 pt-1 text-xs font-bold">
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <article className="p-5 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-2">
+              <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-amber-800">Birthdays</span>
+              <h3 className="text-base font-serif font-bold text-stone-900">Go Beyond &ldquo;HBD&rdquo;</h3>
+              <p className="text-xs text-stone-600 font-light leading-relaxed">
+                Name one trait you admire or a small adventure from the past year. Pairing a portrait cake card with celebratory music makes milestone birthdays unforgettable.
+              </p>
+              <Link to="/templates/birthday" className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-800 hover:underline pt-1">
+                <span>Birthday Card Guides</span>
+                <ArrowRight size={11} />
+              </Link>
+            </article>
+
+            <article className="p-5 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-2">
+              <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-red-700">Holidays &amp; Christmas</span>
+              <h3 className="text-base font-serif font-bold text-stone-900">Seasonal Peace &amp; Snowfall</h3>
+              <p className="text-xs text-stone-600 font-light leading-relaxed">
+                Bridge long distances across time zones during winter holidays with our interactive Christmas Card Studio featuring snowfall, pine candlelight, and chimes.
+              </p>
+              <Link to="/christmas" className="inline-flex items-center gap-1 text-[11px] font-bold text-red-700 hover:underline pt-1">
+                <span>Christmas Card Studio</span>
+                <ArrowRight size={11} />
+              </Link>
+            </article>
+
+            <article className="p-5 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-2">
+              <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-emerald-800">Thank You &amp; Kindness</span>
+              <h3 className="text-base font-serif font-bold text-stone-900">Specific Gratitude Lasts</h3>
+              <p className="text-xs text-stone-600 font-light leading-relaxed">
+                Sending a prompt thank-you note after dinner, mentorship, or help during a busy week signals genuine respect and care.
+              </p>
+              <Link to="/templates/thank-you" className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 hover:underline pt-1">
+                <span>Thank You Templates</span>
+                <ArrowRight size={11} />
+              </Link>
+            </article>
+
+            <article className="p-5 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-2">
+              <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-indigo-700">10-Second Wishes</span>
+              <h3 className="text-base font-serif font-bold text-stone-900">Encourage Friends Instantly</h3>
+              <p className="text-xs text-stone-600 font-light leading-relaxed">
+                Celebrating good news, wishing luck before an interview, or cheering up a tired friend takes ten seconds in Quick Wish with zero login.
+              </p>
+              <Link to="/quick" className="inline-flex items-center gap-1 text-[11px] font-bold text-indigo-700 hover:underline pt-1">
+                <span>Open Quick Wish</span>
+                <ArrowRight size={11} />
+              </Link>
+            </article>
+          </div>
+
+          <div className="border-t border-stone-100 pt-6 grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="space-y-1.5">
+              <h3 className="text-sm font-serif font-bold text-stone-900">What is PreciousWishes?</h3>
+              <p className="text-xs text-stone-600 font-light leading-relaxed">
+                An independent, 100% free online greeting card atelier combining editorial stationery design, 3D wax-seal envelope unboxing, and browser Web Audio soundscapes without paywalls.
+              </p>
+            </div>
+            <div className="space-y-1.5">
+              <h3 className="text-sm font-serif font-bold text-stone-900">Do recipients need an app or account?</h3>
+              <p className="text-xs text-stone-600 font-light leading-relaxed">
+                Never. Recipients tap your short /c/ share link from WhatsApp, iMessage, SMS, or email and watch the animated envelope open directly in Safari or Chrome.
+              </p>
+            </div>
+            <div className="space-y-1.5">
+              <h3 className="text-sm font-serif font-bold text-stone-900">How is card privacy handled?</h3>
+              <p className="text-xs text-stone-600 font-light leading-relaxed">
+                No user accounts or email addresses are required. Short card links are excluded from public search indexing (noindex), keeping personal greetings private between sender and recipient.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-4 pt-1 text-xs font-bold border-t border-stone-100">
             <Link to="/templates" className="text-amber-800 hover:text-amber-950 underline">
               Browse Card Templates &rarr;
             </Link>
+            <Link to="/wishes" className="text-stone-700 hover:text-stone-950 underline">
+              200+ Wishes Library &rarr;
+            </Link>
             <Link to="/blog" className="text-stone-700 hover:text-stone-950 underline">
-              Writing Guides &rarr;
+              Writing Guides &amp; Articles &rarr;
             </Link>
             <Link to="/faq" className="text-stone-700 hover:text-stone-950 underline">
               FAQ &rarr;
             </Link>
             <Link to="/about" className="text-stone-700 hover:text-stone-950 underline">
-              About Us &rarr;
+              About &amp; Editorial Story &rarr;
             </Link>
           </div>
         </div>

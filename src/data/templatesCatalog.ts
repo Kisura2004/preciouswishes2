@@ -7,7 +7,7 @@ import { BATCH_5_TEMPLATES } from './batch5Templates';
 import { BATCH_6_TEMPLATES } from './batch6Templates';
 
 export const OCCASIONS_LIST = [
-  { id: 'thanksgiving', label: 'Thanksgiving & Autumn', icon: 'thanksgiving', description: 'Warm harvest gratitude & cozy gatherings' },
+  { id: 'holidays-christmas', label: 'Christmas & Holiday', icon: 'christmas', description: 'Festive pine, gold foil & winter holiday warmth' },
   { id: 'birthday', label: 'Birthday', icon: 'birthday', description: 'Warm birthday wishes for loved ones' },
   { id: 'thank-you', label: 'Thank You', icon: 'thankyou', description: 'Express heartfelt gratitude & appreciation' },
   { id: 'congratulations', label: 'Congratulations', icon: 'congratulations', description: 'Cheer for big wins & milestones' },
@@ -23,7 +23,7 @@ export const OCCASIONS_LIST = [
 ] as const;
 
 export const TRENDING_TAGS = [
-  'Thanksgiving & Cozy',
+  'Christmas & New Year',
   'Cozy & Warm',
   'Editorial Minimal',
   'Botanical & Floral',
@@ -65,17 +65,20 @@ export interface QuickTemplate {
   design: CardDesign;
 }
 
-// Curated active templates: showcase new Thanksgiving & Cozy Pinterest editions alongside batches 1-4
-// Note: 'holidays-christmas' seasonal cards are tucked away for now while Thanksgiving takes center stage.
-const NON_CHRISTMAS_BATCH_4 = BATCH_4_TEMPLATES.filter(
+// Curated active templates: highlight Christmas & Holiday alongside Cozy Pinterest and core collections
+const CHRISTMAS_BATCH_4 = BATCH_4_TEMPLATES.filter(
+  (t) => t.occasion === 'holidays-christmas' || t.category === 'holidays-christmas'
+);
+const OTHER_BATCH_4 = BATCH_4_TEMPLATES.filter(
   (t) => t.occasion !== 'holidays-christmas' && t.category !== 'holidays-christmas'
 );
 
 export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
+  ...CHRISTMAS_BATCH_4,
   ...BATCH_5_TEMPLATES,
   ...BATCH_6_TEMPLATES,
   ...BATCH_1_TEMPLATES,
   ...BATCH_2_TEMPLATES,
   ...BATCH_3_TEMPLATES,
-  ...NON_CHRISTMAS_BATCH_4,
+  ...OTHER_BATCH_4,
 ] as unknown as QuickTemplate[];

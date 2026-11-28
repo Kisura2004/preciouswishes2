@@ -1,6 +1,7 @@
 import { CATEGORY_CONTENT } from "../data/categoryContent";
 import { BLOG_POSTS } from "../data/blogPosts";
 import { getMetadataForPath, ROUTE_METADATA, getStructuredDataForPath } from "./seoMetadata";
+import { extractAndAnchorHeadings, isChristmasArticle } from "./articleUtils";
 
 export interface SiteConfigFeatures {
   interactiveWishCardEnabled?: boolean;
@@ -72,8 +73,6 @@ export function normalizeCategoryPath(pathStr: string): string | null {
     'graduation': 'graduation',
     'graduations': 'graduation',
     'graduation-cards': 'graduation',
-    'thanksgiving': 'thanksgiving',
-    'thanksgiving-cards': 'thanksgiving',
     'girlfriend': 'girlfriend',
     'girlfriends-day': 'girlfriend',
     'girlfriend-day': 'girlfriend',
@@ -301,20 +300,19 @@ export function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfigF
     `<a href="/templates" style="color: #44403c; text-decoration: none;">Templates</a>`,
     ...(isDeepawali ? [`<a href="/deepawali-card" style="color: #f59e0b; font-weight: bold; text-decoration: none;">Deepawali</a>`] : []),
     ...(isHalloween ? [`<a href="/halloween-card" style="color: #ea580c; font-weight: bold; text-decoration: none;">Halloween</a>`] : []),
-    ...(isHoliday ? [`<a href="/thanksgiving" style="color: #b45309; font-weight: bold; text-decoration: none;">Thanksgiving</a>`] : []),
-    `<a href="/templates/girlfriend" style="color: #e11d48; font-weight: bold; text-decoration: none;">Girlfriend's Day</a>`,
+    ...(isHoliday ? [`<a href="/christmas" style="color: #b91c1c; font-weight: bold; text-decoration: none;">Christmas</a>`] : []),
+    `<a href="/quick" style="color: #92400e; font-weight: bold; text-decoration: none;">Quick Wish</a>`,
     `<a href="/templates/birthday" style="color: #44403c; text-decoration: none;">Birthday</a>`,
     `<a href="/templates/wedding" style="color: #44403c; text-decoration: none;">Wedding</a>`,
-    `<a href="/pricing" style="color: #44403c; text-decoration: none;">Pricing</a>`,
     `<a href="/about" style="color: #44403c; text-decoration: none;">About</a>`,
     `<a href="/blog" style="color: #44403c; text-decoration: none;">Blog</a>`,
     `<a href="/faq" style="color: #44403c; text-decoration: none;">FAQ</a>`,
     `<a href="/contact" style="color: #44403c; text-decoration: none;">Contact</a>`
   ].join("\n        ");
 
-  // Helper header and footer for pre-rendered pages
+  // Helper header and footer for pre-rendered pages matching Navbar height
   const headerHtml = `
-    <header style="border-bottom: 1px solid #e7e5e4; padding: 16px 24px; background: #fafaf9; display: flex; justify-content: space-between; align-items: center; font-family: sans-serif;">
+    <header style="height: 64px; border-bottom: 1px solid #e7e5e4; padding: 0 24px; background: #fafaf9; display: flex; justify-content: space-between; align-items: center; font-family: sans-serif;">
       <a href="/" style="font-size: 20px; font-weight: bold; color: #1c1917; text-decoration: none;">PreciousWishes</a>
       <nav style="display: flex; gap: 16px; font-size: 13px; flex-wrap: wrap;">
         ${headerNavLinks}
@@ -325,11 +323,11 @@ export function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfigF
   const footerQuickLinks = [
     ...(isDeepawali ? [`<li><a href="/deepawali-card" style="color: #f59e0b; font-weight: bold;">Deepawali & Diwali Cards</a></li>`] : []),
     ...(isHalloween ? [`<li><a href="/halloween-card" style="color: #ea580c; font-weight: bold;">Halloween Greeting Cards</a></li>`] : []),
-    ...(isHoliday ? [`<li><a href="/thanksgiving" style="color: #b45309; font-weight: bold;">Thanksgiving & Gratitude Cards</a></li>`] : []),
-    `<li><a href="/templates/girlfriend" style="color: #57534e;">National Girlfriend's Day Cards</a></li>`,
+    ...(isHoliday ? [`<li><a href="/christmas" style="color: #b91c1c; font-weight: bold;">Christmas &amp; Holiday Cards</a></li>`] : []),
+    `<li><a href="/quick" style="color: #92400e; font-weight: bold;">Send a Quick Wish</a></li>`,
     `<li><a href="/templates/birthday" style="color: #57534e;">Birthday Wishes E-Cards</a></li>`,
     `<li><a href="/templates/wedding" style="color: #57534e;">Wedding & Anniversary Cards</a></li>`,
-    `<li><a href="/templates/thanksgiving" style="color: #57534e;">Thanksgiving & Autumn Cards</a></li>`,
+    `<li><a href="/templates/thank-you" style="color: #57534e;">Thank You & Gratitude Cards</a></li>`,
     `<li><a href="/templates/get-well" style="color: #57534e;">Get Well Soon Cards</a></li>`
   ].join("\n            ");
 
@@ -419,9 +417,9 @@ export function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfigF
               <a href="/templates/wedding" style="font-size: 12px; color: #0284c7; font-weight: bold; text-decoration: none;">Browse Wedding Cards →</a>
             </div>
             <div style="background: #fff; padding: 16px; border-radius: 12px; border: 1px solid #f5f5f4;">
-              <h3 style="font-size: 16px; color: #b45309; margin-bottom: 6px;">🍂 Thanksgiving &amp; Cozy Autumn E-Cards</h3>
-              <p style="font-size: 13px; color: #78716c;">Share warm harvest gratitude, 35mm candlelit autumn photography, 3D wax-seal envelopes, and gentle acoustic folk melodies.</p>
-              <a href="/thanksgiving" style="font-size: 12px; color: #b45309; font-weight: bold; text-decoration: none;">Create Thanksgiving Cards →</a>
+              <h3 style="font-size: 16px; color: #b91c1c; margin-bottom: 6px;">🎄 Christmas &amp; Holiday E-Cards</h3>
+              <p style="font-size: 13px; color: #78716c;">Send animated Christmas wishes with falling snow, Santa and evergreen pine art, 3D envelopes, and short shareable links.</p>
+              <a href="/christmas" style="font-size: 12px; color: #b91c1c; font-weight: bold; text-decoration: none;">Create Christmas Cards →</a>
             </div>
           </div>
         </section>
@@ -805,22 +803,54 @@ export function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfigF
       const isPostDeepawali = currentPost?.category?.toLowerCase().includes("deepawali") || currentPost?.slug.includes("deepawali");
       
       if (currentPost && (!isPostHalloween || isHalloween) && (!isPostDeepawali || isDeepawali)) {
+        const { htmlWithAnchors, headings } = extractAndAnchorHeadings(currentPost.content);
+        const isHolidayGuide = isChristmasArticle(currentPost);
         return `
           ${headerHtml}
 
-          <main style="max-width: 860px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
-            <div style="font-size: 11px; font-weight: bold; color: #ea580c; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;">
+          <style>
+            .ssr-article h2 { font-family: Georgia, serif; font-size: 24px; color: #1c1917; margin: 32px 0 12px; border-bottom: 1px solid #e7e5e4; padding-bottom: 8px; }
+            .ssr-article h3 { font-family: Georgia, serif; font-size: 19px; color: #292524; margin: 22px 0 8px; }
+            .ssr-article p { margin: 0 0 16px; color: #44403c; line-height: 1.8; }
+            .ssr-article p.lead { font-size: 17px; color: #292524; }
+            .ssr-article ul, .ssr-article ol { padding-left: 22px; margin: 12px 0 18px; }
+            .ssr-article li { margin-bottom: 8px; line-height: 1.75; }
+            .ssr-article a { color: #9a3412; font-weight: 600; text-decoration: underline; }
+            .ssr-article blockquote { border-left: 4px solid #d97706; background: #fffbeb; padding: 14px 18px; margin: 18px 0; border-radius: 0 12px 12px 0; font-style: italic; }
+            .ssr-article .editorial-callout, .ssr-article .editorial-callout-warm { background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 16px; padding: 18px 20px; margin: 20px 0; }
+            .ssr-article .editorial-callout-warm { background: #fffbeb; border-color: #fde68a; }
+            .ssr-article .editorial-callout-title { font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.08em; color: #9a3412; margin-bottom: 8px; }
+            .ssr-article .wish-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 18px 0; }
+            .ssr-article .wish-card { background: #fff; border: 1px solid #e7e5e4; border-radius: 12px; padding: 14px 16px; }
+            .ssr-article .wish-card-label { font-size: 11px; font-weight: bold; text-transform: uppercase; color: #b45309; margin-bottom: 6px; }
+            .ssr-article table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14px; }
+            .ssr-article th, .ssr-article td { border: 1px solid #e7e5e4; padding: 10px 12px; text-align: left; }
+            .ssr-article th { background: #f5f5f4; font-weight: 600; }
+          </style>
+
+          <main style="max-width: 820px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
+            <div style="font-size: 11px; font-weight: bold; color: ${isHolidayGuide ? '#b91c1c' : '#b45309'}; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;">
               ${currentPost.category}
             </div>
             <h1 style="font-size: 36px; font-weight: 300; font-family: serif; margin-bottom: 12px; line-height: 1.25;">
               ${currentPost.title}
             </h1>
-            <div style="font-size: 13px; color: #78716c; margin-bottom: 28px; border-bottom: 1px solid #e7e5e4; padding-bottom: 16px;">
+            <p style="font-size: 15px; color: #57534e; margin-bottom: 14px;">${currentPost.description}</p>
+            <div style="font-size: 13px; color: #78716c; margin-bottom: 24px; border-bottom: 1px solid #e7e5e4; padding-bottom: 16px;">
               By <strong>${currentPost.author}</strong> • ${currentPost.date} • ${currentPost.readTime}
             </div>
 
-            <article style="font-size: 15px; color: #374151; line-height: 1.8;">
-              ${currentPost.content}
+            ${headings.length >= 2 ? `
+              <nav aria-label="In this guide" style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 14px; padding: 18px 20px; margin-bottom: 28px;">
+                <div style="font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.08em; color: #78716c; margin-bottom: 8px;">In This Guide</div>
+                <ol style="margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.7;">
+                  ${headings.map(h => `<li><a href="#${h.id}" style="color: #44403c; text-decoration: none; font-weight: 600;">${h.text}</a></li>`).join('')}
+                </ol>
+              </nav>
+            ` : ''}
+
+            <article class="ssr-article" style="font-size: 15px; color: #374151; line-height: 1.8;">
+              ${htmlWithAnchors}
             </article>
 
             <!-- AUTHOR BIO BOX -->
@@ -842,7 +872,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfigF
             ` : ''}
 
             <div style="margin-top: 36px; text-align: center;">
-              <a href="/create" style="display: inline-block; background: #1c1917; color: #fff; padding: 14px 32px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 15px;">Create a Free 3D E-Card Now →</a>
+              <a href="${isHolidayGuide ? '/christmas' : '/create'}" style="display: inline-block; background: #1c1917; color: #fff; padding: 14px 32px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 15px;">${isHolidayGuide ? 'Open Free Christmas Card Studio →' : 'Create a Free 3D E-Card Now →'}</a>
             </div>
           </main>
           ${footerHtml}
@@ -1181,17 +1211,21 @@ export function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfigF
     `;
   }
 
-  // THANKSGIVING SPECIAL EDITION ROUTE
-  if (p === "/thanksgiving" || p === "/thanksgiving-card") {
+  // CHRISTMAS SPECIAL EDITION ROUTE
+  if (p === "/christmas" || p === "/christmas-card" || p === "/christmas-wish" || p === "/xmas") {
     return `
       ${headerHtml}
       <main style="max-width: 960px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
-        <h1 style="font-size: 36px; font-weight: 300; font-family: serif; margin-bottom: 14px;">Cozy Thanksgiving Card Maker &amp; Gratitude Wishes</h1>
-        <p style="font-size: 16px; color: #57534e; margin-bottom: 24px;">Create free, aesthetic Thanksgiving e-cards featuring 35mm autumn film photography, wax-sealed 3D envelopes, and gentle acoustic folk music. Personalize your gratitude message and share via WhatsApp, SMS, or email with zero sign-up.</p>
+        <h1 style="font-size: 36px; font-weight: 300; font-family: serif; margin-bottom: 14px;">Christmas Card Maker &amp; 3D Holiday Wishes</h1>
+        <p style="font-size: 16px; color: #57534e; margin-bottom: 24px;">Create free animated Christmas greeting cards with Santa, Rudolph, Evergreen Pines, and Jingle Bells themes, gentle snowfall physics, soothing holiday chimes, and short /c/ links you can share via WhatsApp, SMS, or email with zero sign-up.</p>
         <section style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px; margin-bottom: 28px;">
-          <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 10px;">Why Send a Thanksgiving Gratitude Card?</h2>
-          <p style="font-size: 14px; color: #57534e;">Whether thanking dinner hosts, honoring parents, or reaching out to close friends across the miles, a dedicated gratitude keepsake turns brief holiday greetings into lasting warm memories.</p>
-          <p style="margin-top: 12px;"><a href="/blog/how-to-write-cozy-thanksgiving-cards-and-gratitude-notes" style="color: #b45309; font-weight: bold;">Read our Thanksgiving Card Writing Guide →</a></p>
+          <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 10px;">How to Send a Heartfelt Holiday Card Across the Miles</h2>
+          <p style="font-size: 14px; color: #57534e;">Recall a concrete shared memory from the year, choose a matching holiday artwork mood, and copy your instant 3D gift envelope link that opens directly inside any mobile or desktop browser.</p>
+          <p style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 16px;">
+            <a href="/blog/christmas-card-wishes-what-to-write-by-recipient" style="color: #b91c1c; font-weight: bold;">What to Write in a Christmas Card (65+ Wishes) →</a>
+            <a href="/blog/how-to-make-send-digital-christmas-card-short-link" style="color: #44403c; font-weight: bold;">How to Send a 3D Short-Link Card →</a>
+            <a href="/blog/the-evolution-of-christmas-cards-and-holiday-gifting" style="color: #44403c; font-weight: bold;">History of Christmas Cards →</a>
+          </p>
         </section>
       </main>
       ${footerHtml}
@@ -1389,6 +1423,15 @@ export function renderHtmlWithSeo(reqPath: string, rawHtml: string, hostHeader?:
   })};</script>`;
   if (html.includes("</head>")) {
     html = html.replace("</head>", `${preloadedConfigScript}\n  </head>`);
+  }
+
+  // Respect canonical & noindex flags resolved per-route so crawlers never see self-referential doorway pages
+  if (meta.noindex) {
+    if (html.includes('name="robots"')) {
+      html = html.replace(/<meta name="robots" content=".*?" \/>/s, `<meta name="robots" content="noindex, follow" />`);
+    } else {
+      html = html.replace('</head>', `\n    <meta name="robots" content="noindex, follow" />\n  </head>`);
+    }
   }
 
   // Pre-render HTML body into <div id="root">

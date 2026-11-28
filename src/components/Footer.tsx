@@ -10,7 +10,7 @@ export default function Footer() {
 
   const exploreLinks = [
     { label: 'Templates Gallery', path: '/templates' },
-    { label: 'Thanksgiving Cards', path: '/thanksgiving' },
+    { label: 'Christmas Cards', path: '/christmas' },
     { label: 'Quick Wish Maker', path: '/quick' },
     { label: 'Card Design Studio', path: '/create' },
     { label: 'Wishes Library', path: '/wishes' },
@@ -27,6 +27,7 @@ export default function Footer() {
   const companyLinks = [
     { label: 'About', path: '/about' },
     { label: 'Blog & Guides', path: '/blog' },
+    { label: 'Editorial Policy', path: '/editorial-policy' },
     { label: 'FAQ', path: '/faq' },
     { label: 'Contact', path: '/contact' },
     { label: 'Privacy Policy', path: '/privacy-policy' },

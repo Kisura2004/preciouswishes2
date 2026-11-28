@@ -15,7 +15,9 @@ import {
   Type,
   Palette,
   MessageSquare,
-  ChevronLeft
+  ChevronLeft,
+  BookOpen,
+  ArrowRight
 } from 'lucide-react';
 import { createShortCard, fetchCardBySlug } from '../lib/cardApi';
 import type { StoredCardRecord } from '../types';
@@ -23,6 +25,8 @@ import { globalSynth } from '../utils/audioSynth';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { useSiteConfig, getResolvedFestivalYear } from '../context/SiteConfigContext';
 import { SnowfallAnimationLayer } from '../components/ChristmasAssets';
+import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
+import AdSenseBanner from '../components/AdSenseBanner';
 
 export interface ChristmasThemeOption {
   id: string;
@@ -206,6 +210,7 @@ export default function ChristmasCard({ initialCard }: { initialCard?: StoredCar
     ogImage: initialCard
       ? `https://preciouswishes.com/api/og?slug=${encodeURIComponent(initialCard.slug)}&r=${encodeURIComponent(activeRecipient)}&s=${encodeURIComponent(activeSender)}&occ=christmas`
       : 'https://preciouswishes.com/og-envelope.png',
+    canonicalUrl: isReceiverMode ? undefined : 'https://preciouswishes.com/christmas',
     noindex: isReceiverMode
   });
 
@@ -268,16 +273,7 @@ export default function ChristmasCard({ initialCard }: { initialCard?: StoredCar
       },
     });
 
-    const params = new URLSearchParams({
-      from: cleanSender,
-      to: cleanRecipient,
-      theme: selectedThemeId,
-      msg: cleanMsg
-    });
-
-    const fullUrl = result.savedRemotely
-      ? result.url
-      : `${window.location.origin}/christmas?${params.toString()}`;
+    const fullUrl = result.url;
     setGeneratedLink(fullUrl);
     setIsGenerating(false);
     setShowShareModal(true);
@@ -288,6 +284,23 @@ export default function ChristmasCard({ initialCard }: { initialCard?: StoredCar
         setTimeout(() => setIsCopied(false), 3000);
       }).catch(() => { });
     }
+  };
+
+  const handleNativeShare = async () => {
+    if (!generatedLink) return;
+    if (typeof navigator !== 'undefined' && navigator.share) {
+      try {
+        await navigator.share({
+          title: `Christmas Wish for ${activeRecipient}`,
+          text: `${activeSender} sent you a personalized 3D Christmas card on PreciousWishes!`,
+          url: generatedLink,
+        });
+        return;
+      } catch {
+        // Fallback cleanly to clipboard copy
+      }
+    }
+    handleCopyLink();
   };
 
   const handleCopyLink = () => {
@@ -498,7 +511,7 @@ export default function ChristmasCard({ initialCard }: { initialCard?: StoredCar
                     <div className="relative z-10 group-hover:scale-110 transition-transform duration-300 flex flex-col items-center gap-2">
                       <div className="h-16 w-16 rounded-full bg-gradient-to-br from-amber-300 via-amber-500 to-amber-700 shadow-[0_0_24px_rgba(251,191,36,0.8)] border-2 border-yellow-200 flex items-center justify-center text-stone-950 p-2.5 overflow-hidden">
                         <img
-                          src="/assets/christmas/golden_bells.png"
+                          src="/assets/christmas/golden_bells.webp"
                           alt="Wax Seal Bells"
                           width={44}
                           height={44}
@@ -786,6 +799,83 @@ export default function ChristmasCard({ initialCard }: { initialCard?: StoredCar
       </footer>
 
       {/* ======================================================== */}
+      {/* 4. EDITORIAL HOLIDAY GUIDE & INTERNAL DIRECTORY          */}
+      {/* ======================================================== */}
+      {!isReceiverMode && (
+        <section className="relative z-20 bg-[#faf8f5] text-stone-900 border-t border-stone-200 py-14 px-4 sm:px-6 lg:px-10 select-text">
+          <div className="max-w-5xl mx-auto space-y-10">
+            <div className="bg-white border border-stone-200 rounded-3xl p-6 sm:p-10 space-y-5 shadow-xs">
+              <div className="flex items-center gap-2 text-red-700 text-xs font-mono font-bold uppercase tracking-widest">
+                <BookOpen size={14} />
+                <span>Holiday Correspondence Guide</span>
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-serif text-stone-950 font-normal leading-tight">
+                Crafting Meaningful Christmas Cards &amp; 3D Winter Keepsakes
+              </h1>
+              <p className="text-sm text-stone-600 font-light leading-relaxed">
+                Ever since Sir Henry Cole commissioned the first printed Christmas card in London in 1843, sending seasonal greetings has served as an annual pause to reconnect with family, old friends, mentors, and neighbors separated by distance. Unlike hurried two-word group texts lost inside notification streams, an intentional digital holiday card with snowfall, sleigh bells, and a tactile 3D envelope creates a quiet moment of warmth when opened.
+              </p>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-1.5">
+                  <h2 className="text-sm font-serif font-bold text-stone-900">1. Recall a Shared Moment</h2>
+                  <p className="text-xs text-stone-600 font-light leading-relaxed">
+                    Mention one concrete memory from the past twelve months—a summer visit, a helpful phone call, or how much their kindness steadied your year.
+                  </p>
+                </div>
+                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-1.5">
+                  <h2 className="text-sm font-serif font-bold text-stone-900">2. Match Visual &amp; Musical Mood</h2>
+                  <p className="text-xs text-stone-600 font-light leading-relaxed">
+                    Pick Santa&apos;s Cheer for joyful family wishes, Rudolph &amp; Golden Light for long-distance encouragement, or Evergreen Pines for classic peaceful blessings.
+                  </p>
+                </div>
+                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-1.5">
+                  <h2 className="text-sm font-serif font-bold text-stone-900">3. Short Links Open Anywhere</h2>
+                  <p className="text-xs text-stone-600 font-light leading-relaxed">
+                    Click Share Wish to copy a concise `/c/` link that displays a rich preview in WhatsApp, iMessage, SMS, and email with zero app downloads or sign-ups.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-4 pt-2 text-xs font-bold">
+                <Link
+                  to="/blog/christmas-card-wishes-what-to-write-by-recipient"
+                  className="inline-flex items-center gap-1.5 text-red-700 hover:text-red-900 underline"
+                >
+                  <span>What to Write in a Christmas Card (65+ Wishes)</span>
+                  <ArrowRight size={12} />
+                </Link>
+                <Link
+                  to="/blog/how-to-make-send-digital-christmas-card-short-link"
+                  className="inline-flex items-center gap-1.5 text-stone-700 hover:text-stone-950 underline"
+                >
+                  <span>How to Share a 3D Card Over WhatsApp &amp; QR</span>
+                  <ArrowRight size={12} />
+                </Link>
+                <Link
+                  to="/blog/the-evolution-of-christmas-cards-and-holiday-gifting"
+                  className="inline-flex items-center gap-1.5 text-stone-700 hover:text-stone-950 underline"
+                >
+                  <span>Read the History of Christmas Cards</span>
+                  <ArrowRight size={12} />
+                </Link>
+                <Link
+                  to="/templates/holidays-christmas"
+                  className="inline-flex items-center gap-1.5 text-stone-700 hover:text-stone-950 underline"
+                >
+                  <span>Explore Holiday Portrait Templates &amp; Wishes</span>
+                  <ArrowRight size={12} />
+                </Link>
+              </div>
+            </div>
+
+            <AdSenseBanner format="horizontal" />
+            <PopularWishesDirectory currentSlug="/christmas" limit={6} />
+          </div>
+        </section>
+      )}
+
+      {/* ======================================================== */}
       {/* 4. SHARE LINK MODAL                                      */}
       {/* ======================================================== */}
       {showShareModal && (
@@ -825,7 +915,17 @@ export default function ChristmasCard({ initialCard }: { initialCard?: StoredCar
               </button>
             </div>
 
-            <div className="flex items-center gap-2 pt-1">
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              {typeof navigator !== 'undefined' && 'share' in navigator && (
+                <button
+                  type="button"
+                  onClick={handleNativeShare}
+                  className="px-4 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Share2 size={13} />
+                  <span>Share</span>
+                </button>
+              )}
               <a
                 href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`Merry Christmas ${activeRecipient}! I made a special interactive holiday card for you with falling snow and 3D envelope: ${generatedLink}`)}`}
                 target="_blank"
@@ -833,7 +933,7 @@ export default function ChristmasCard({ initialCard }: { initialCard?: StoredCar
                 className="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold text-center transition flex items-center justify-center gap-1.5 shadow-sm"
               >
                 <Share2 size={13} />
-                <span>Share via WhatsApp</span>
+                <span>WhatsApp</span>
               </a>
               <button
                 type="button"

@@ -1,6 +1,8 @@
 {
   "version": 2,
   "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
   "functions": {
     "api/og.ts": {
       "includeFiles": "api/_fonts/*.woff"
@@ -19,6 +21,26 @@
         }
       ],
       "destination": "https://preciouswishes.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/thanksgiving",
+      "destination": "/templates/thank-you",
+      "permanent": true
+    },
+    {
+      "source": "/thanksgiving-card",
+      "destination": "/templates/thank-you",
+      "permanent": true
+    },
+    {
+      "source": "/thanksgiving-cards",
+      "destination": "/templates/thank-you",
+      "permanent": true
+    },
+    {
+      "source": "/templates/thanksgiving",
+      "destination": "/templates/thank-you",
       "permanent": true
     }
   ],

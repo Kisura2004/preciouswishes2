@@ -27,7 +27,6 @@ Disallow: /open
 Disallow: /open/*
 Disallow: /*/:wishId
 Disallow: /christmas/:wishId
-Disallow: /thanksgiving/:wishId
 Disallow: /deepawali/:wishId
 Disallow: /halloween/:wishId
 Disallow: /create?*
@@ -55,7 +54,6 @@ Disallow: /open
 Disallow: /open/*
 Disallow: /*/:wishId
 Disallow: /christmas/:wishId
-Disallow: /thanksgiving/:wishId
 Disallow: /deepawali/:wishId
 Disallow: /halloween/:wishId
 Disallow: /create?*

@@ -30,7 +30,6 @@ const EditorialPolicy = lazy(() => import('./pages/EditorialPolicy'));
 const CurationLog = lazy(() => import('./pages/CurationLog'));
 const KeywordLanding = lazy(() => import('./pages/KeywordLanding'));
 const DeepawaliCard = lazy(() => import('./pages/DeepawaliCard'));
-const ThanksgivingCard = lazy(() => import('./pages/ThanksgivingCard'));
 const ChristmasCard = lazy(() => import('./pages/ChristmasCard'));
 const UniversalWishLoader = lazy(() => import('./pages/UniversalWishLoader'));
 const QuickWish = lazy(() => import('./pages/QuickWish'));
@@ -422,8 +421,6 @@ export default function App() {
                       templateBackgroundImage: loadedCardRecord.payload?.templateBackgroundImage,
                     }}
                   />
-                ) : loadedCardRecord.cardType === 'thanksgiving' ? (
-                  <ThanksgivingCard initialCard={loadedCardRecord} />
                 ) : loadedCardRecord.cardType === 'christmas' ? (
                   <ChristmasCard initialCard={loadedCardRecord} />
                 ) : loadedCardRecord.cardType === 'deepawali' ? (
@@ -489,11 +486,7 @@ export default function App() {
               <Route path="/view/:wishId" element={<UniversalWishLoader />} />
               <Route path="/open" element={<UniversalWishLoader />} />
               <Route path="/open/:wishId" element={<UniversalWishLoader />} />
-              {/* THANKSGIVING SPECIAL EDITION CARD MAKER */}
-              <Route path="/thanksgiving" element={<ThanksgivingCard />} />
-              <Route path="/thanksgiving-card" element={<ThanksgivingCard />} />
-              <Route path="/thanksgiving/:wishId" element={<ThanksgivingCard />} />
-              {/* LEGACY CHRISTMAS ROUTES (Silent Compatibility for Existing Shared Links) */}
+              {/* CHRISTMAS SPECIAL EDITION CARD MAKER */}
               <Route path="/christmas" element={<ChristmasCard />} />
               <Route path="/christmas-card" element={<ChristmasCard />} />
               <Route path="/christmas-wish" element={<ChristmasCard />} />
@@ -529,7 +522,9 @@ export default function App() {
               <Route path="/baby-cards" element={<TemplateCategory />} />
               <Route path="/sympathy-cards" element={<TemplateCategory />} />
               <Route path="/sympathy-wishes" element={<TemplateCategory />} />
-              <Route path="/thanksgiving-cards" element={<TemplateCategory />} />
+              <Route path="/thanksgiving/*" element={<Navigate to="/templates/thank-you" replace />} />
+              <Route path="/thanksgiving-card" element={<Navigate to="/templates/thank-you" replace />} />
+              <Route path="/thanksgiving-cards" element={<Navigate to="/templates/thank-you" replace />} />
               
               {/* INSTANT 5-SECOND QUICK WISH GENERATOR */}
               <Route path="/quick" element={<QuickWish />} />

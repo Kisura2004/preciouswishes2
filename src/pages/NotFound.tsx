@@ -14,7 +14,7 @@ import {
   ArrowRight,
   Compass,
   HelpCircle,
-  Leaf
+  Gift
 } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { CatHeartLogo } from '../components/CatHeartLogo';
@@ -64,10 +64,10 @@ export default function NotFound() {
       icon: <Heart size={20} className="text-rose-500" />
     },
     {
-      title: 'Thanksgiving & Autumn Cards',
-      slug: '/thanksgiving',
-      description: 'Cozy 35mm autumn photography, gratitude notes, and acoustic folk melodies.',
-      icon: <Leaf size={20} className="text-amber-700" />
+      title: 'Christmas & Holiday Cards',
+      slug: '/christmas',
+      description: 'Festive Santa, reindeer, pine candlelight artwork, falling snow, and cozy holiday chimes.',
+      icon: <Gift size={20} className="text-red-600" />
     },
     {
       title: 'Deepawali & Diwali Wishes',

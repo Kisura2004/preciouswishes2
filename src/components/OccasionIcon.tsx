@@ -11,8 +11,7 @@ import {
   Palette,
   Flower2,
   TreePine,
-  Star,
-  Leaf
+  Star
 } from 'lucide-react';
 
 interface OccasionIconProps {
@@ -34,9 +33,8 @@ export function OccasionIcon({ id, className = '', size = 18 }: OccasionIconProp
     case 'thankyou':
       return <HeartHandshake size={size} className={className} />;
     case 'christmas':
+    case 'holidays-christmas':
       return <TreePine size={size} className={className} />;
-    case 'thanksgiving':
-      return <Leaf size={size} className={className} />;
     case 'wedding':
       return <Gift size={size} className={className} />;
     case 'getwell':

@@ -1,10 +1,12 @@
 import { CATEGORY_CONTENT } from '../data/categoryContent';
 import { BLOG_POSTS } from '../data/blogPosts';
+import { parseHumanDateToIso } from './articleUtils';
 
 export interface RouteMetadata {
   title: string;
   description: string;
   keywords?: string;
+  canonicalPath?: string;
   ogType?: 'website' | 'article';
   ogImage?: string;
   noindex?: boolean;
@@ -159,11 +161,15 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
   },
   '/quick-wish': {
     title: 'Send a Quick Wish Online Free',
-    description: 'Want to send a quick wish? Pick a celebratory vibe, add a note, and share an instant 3D gift-box link on WhatsApp or SMS—100% free, no sign-up required!'
+    description: 'Want to send a quick wish? Pick a celebratory vibe, add a note, and share an instant 3D gift-box link on WhatsApp or SMS—100% free, no sign-up required!',
+    canonicalPath: '/quick',
+    noindex: true
   },
   '/send-wish': {
     title: 'Send a Quick Wish Online Free',
-    description: 'Want to send a quick wish? Pick a celebratory vibe, add a note, and share an instant 3D gift-box link on WhatsApp or SMS—100% free, no sign-up required!'
+    description: 'Want to send a quick wish? Pick a celebratory vibe, add a note, and share an instant 3D gift-box link on WhatsApp or SMS—100% free, no sign-up required!',
+    canonicalPath: '/quick',
+    noindex: true
   },
   '/greeting-card-generator': {
     title: 'Free Greeting Card Generator Online',
@@ -191,19 +197,29 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
   },
   '/cheerup-a-friend': {
     title: 'Cheer Up a Friend with Comfort Wishes',
-    description: 'Send comforting sunshine wishes, virtual hugs, and peaceful acoustic melodies across the miles. Create your heartfelt cheer-up greeting card today!'
+    description: 'Send comforting sunshine wishes, virtual hugs, and peaceful acoustic melodies across the miles. Create your heartfelt cheer-up greeting card today!',
+    canonicalPath: '/cheer-people',
+    noindex: true
   },
   '/good-luck-wishes': {
     title: 'Good Luck Wishes & Victory E-Cards',
     description: 'Send victory horns, golden confetti, and inspiring good luck wishes for exams, new jobs, and big milestones. Design and send your good luck card now!'
   },
+  '/christmas': {
+    title: 'Christmas Cards & Holiday Wishes Maker',
+    description: 'Send handcrafted Christmas cards with falling snow, Santa and pine artwork, cozy carols, 3D envelopes, and short share links. 100% free, no sign-up!'
+  },
   '/christmas-card': {
     title: 'Christmas Cards & Holiday Greetings',
-    description: 'Send festive Christmas greeting cards with falling snow, cozy ambient music, wax seals, and instant short links. Create your free holiday e-card today!'
+    description: 'Send festive Christmas greeting cards with falling snow, cozy ambient music, wax seals, and instant short links. Create your free holiday e-card today!',
+    canonicalPath: '/christmas',
+    noindex: true
   },
   '/christmas-cards': {
     title: 'Christmas Cards & Holiday Greetings',
-    description: 'Send festive Christmas greeting cards with falling snow, cozy ambient music, wax seals, and instant short links. Create your free holiday e-card today!'
+    description: 'Send festive Christmas greeting cards with falling snow, cozy ambient music, wax seals, and instant short links. Create your free holiday e-card today!',
+    canonicalPath: '/templates/holidays-christmas',
+    noindex: true
   },
   '/halloween-card': {
     title: 'Halloween Cards & Spooky Greetings',
@@ -211,11 +227,15 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
   },
   '/halloween-cards': {
     title: 'Halloween Cards & Spooky Greetings',
-    description: 'Create animated Halloween greeting cards and spooky wishes with eerie soundscapes, glowing pumpkins, and confetti. Design your free Halloween card now!'
+    description: 'Create animated Halloween greeting cards and spooky wishes with eerie soundscapes, glowing pumpkins, and confetti. Design your free Halloween card now!',
+    canonicalPath: '/halloween-card',
+    noindex: true
   },
   '/halloween': {
     title: 'Halloween Cards & Spooky Greetings',
-    description: 'Create animated Halloween greeting cards and spooky wishes with eerie soundscapes, glowing pumpkins, and confetti. Design your free Halloween card now!'
+    description: 'Create animated Halloween greeting cards and spooky wishes with eerie soundscapes, glowing pumpkins, and confetti. Design your free Halloween card now!',
+    canonicalPath: '/halloween-card',
+    noindex: true
   },
   '/deepawali-card': {
     title: 'Diwali & Deepawali Greeting Cards',
@@ -223,75 +243,87 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
   },
   '/deepawali': {
     title: 'Diwali & Deepawali Greeting Cards',
-    description: 'Send luminous Diwali greeting cards with glowing diyas, rangoli patterns, and festive soundscapes. Celebrate the festival of lights and send wishes now!'
+    description: 'Send luminous Diwali greeting cards with glowing diyas, rangoli patterns, and festive soundscapes. Celebrate the festival of lights and send wishes now!',
+    canonicalPath: '/deepawali-card',
+    noindex: true
   },
   '/diwali-card': {
     title: 'Diwali & Deepawali Greeting Cards',
-    description: 'Send luminous Diwali greeting cards with glowing diyas, rangoli patterns, and festive soundscapes. Celebrate the festival of lights and send wishes now!'
+    description: 'Send luminous Diwali greeting cards with glowing diyas, rangoli patterns, and festive soundscapes. Celebrate the festival of lights and send wishes now!',
+    canonicalPath: '/deepawali-card',
+    noindex: true
   },
   '/diwali-cards': {
     title: 'Diwali & Deepawali Greeting Cards',
-    description: 'Send luminous Diwali greeting cards with glowing diyas, rangoli patterns, and festive soundscapes. Celebrate the festival of lights and send wishes now!'
+    description: 'Send luminous Diwali greeting cards with glowing diyas, rangoli patterns, and festive soundscapes. Celebrate the festival of lights and send wishes now!',
+    canonicalPath: '/deepawali-card',
+    noindex: true
   },
   '/diwali': {
     title: 'Diwali & Deepawali Greeting Cards',
-    description: 'Send luminous Diwali greeting cards with glowing diyas, rangoli patterns, and festive soundscapes. Celebrate the festival of lights and send wishes now!'
+    description: 'Send luminous Diwali greeting cards with glowing diyas, rangoli patterns, and festive soundscapes. Celebrate the festival of lights and send wishes now!',
+    canonicalPath: '/deepawali-card',
+    noindex: true
   },
   '/birthday-cards': {
     title: 'Birthday Greeting Cards & 3D Wishes',
-    description: 'Create personalized birthday greeting cards with 3D envelope unboxing, cheerful melody chimes, and cake stamps. Customize and send your birthday card now!'
+    description: 'Create personalized birthday greeting cards with 3D envelope unboxing, cheerful melody chimes, and cake stamps. Customize and send your birthday card now!',
+    canonicalPath: '/templates/birthday',
+    noindex: true
   },
   '/wedding-cards': {
     title: 'Wedding Greeting Cards & Wishes',
-    description: 'Celebrate marriage and romantic devotion with elegant digital wedding greeting cards, custom fonts, and music. Design your free wedding wishes card today!'
+    description: 'Celebrate marriage and romantic devotion with elegant digital wedding greeting cards, custom fonts, and music. Design your free wedding wishes card today!',
+    canonicalPath: '/templates/wedding',
+    noindex: true
   },
   '/anniversary-cards': {
     title: 'Anniversary Cards & Romantic Wishes',
-    description: 'Honor love and milestone anniversaries with romantic digital greeting cards, ambient melodies, and custom fonts. Create and send your anniversary card now!'
+    description: 'Honor love and milestone anniversaries with romantic digital greeting cards, ambient melodies, and custom fonts. Create and send your anniversary card now!',
+    canonicalPath: '/templates/anniversary',
+    noindex: true
   },
   '/mothers-day-cards': {
     title: 'Mother\'s Day Cards & Warm Wishes',
-    description: 'Express heartfelt gratitude to Mom with floral digital Mother\'s Day cards, acoustic chimes, and loving messages. Customize and send your card today!'
+    description: 'Express heartfelt gratitude to Mom with floral digital Mother\'s Day cards, acoustic chimes, and loving messages. Customize and send your card today!',
+    canonicalPath: '/templates/family-days',
+    noindex: true
   },
   '/mothersday': {
     title: 'Mother\'s Day Cards & Warm Wishes',
-    description: 'Express heartfelt gratitude to Mom with floral digital Mother\'s Day cards, acoustic chimes, and loving messages. Customize and send your card today!'
+    description: 'Express heartfelt gratitude to Mom with floral digital Mother\'s Day cards, acoustic chimes, and loving messages. Customize and send your card today!',
+    canonicalPath: '/templates/family-days',
+    noindex: true
   },
   '/baby-cards': {
     title: 'New Baby Shower & Newborn E-Cards',
-    description: 'Celebrate newborn blessings and baby showers with gentle pastel digital greeting cards and lullaby soundscapes. Create your free baby congratulations card now!'
+    description: 'Celebrate newborn blessings and baby showers with gentle pastel digital greeting cards and lullaby soundscapes. Create your free baby congratulations card now!',
+    canonicalPath: '/templates/congratulations',
+    noindex: true
   },
   '/sympathy-cards': {
     title: 'Sympathy Cards & Condolence Wishes',
-    description: 'Send comforting sympathy greeting cards and heartfelt condolences with serene nature art and peaceful piano melodies. Share your sincere comfort note today!'
+    description: 'Send comforting sympathy greeting cards and heartfelt condolences with serene nature art and peaceful piano melodies. Share your sincere comfort note today!',
+    canonicalPath: '/templates/sympathy',
+    noindex: true
   },
   '/thank-you-cards': {
     title: 'Thank You Cards & Gratitude Wishes',
-    description: 'Express heartfelt appreciation with custom digital thank you cards, elegant typography, and acoustic harmonies. Create and send your thank you card today!'
+    description: 'Express heartfelt appreciation with custom digital thank you cards, elegant typography, and acoustic harmonies. Create and send your thank you card today!',
+    canonicalPath: '/templates/thank-you',
+    noindex: true
   },
   '/get-well-cards': {
     title: 'Get Well Soon Cards & Healing Wishes',
-    description: 'Send warm get well soon greeting cards, restorative wishes, and soothing ambient melodies across the miles. Design your thoughtful get well card today!'
+    description: 'Send warm get well soon greeting cards, restorative wishes, and soothing ambient melodies across the miles. Design your thoughtful get well card today!',
+    canonicalPath: '/templates/get-well',
+    noindex: true
   },
   '/congratulations-cards': {
     title: 'Congratulations Cards & Milestones',
-    description: 'Celebrate graduations, career promotions, and major victories with animated digital greeting cards and fanfare. Send your free congratulations e-card now!'
-  },
-  '/thanksgiving': {
-    title: 'Thanksgiving Card Maker: Cozy Autumn E-Cards',
-    description: 'Create warm, cozy Thanksgiving greeting cards with 35mm autumn film photography, 3D wax-seal unboxing envelopes, and acoustic music. Send yours free now!'
-  },
-  '/thanksgiving-card': {
-    title: 'Thanksgiving Card Maker: Cozy Autumn E-Cards',
-    description: 'Create warm, cozy Thanksgiving greeting cards with 35mm autumn film photography, 3D wax-seal unboxing envelopes, and acoustic music. Send yours free now!'
-  },
-  '/thanksgiving-cards': {
-    title: 'Thanksgiving Cards & Autumn Wishes',
-    description: 'Share gratitude, harvest blessings, and autumn greetings with cozy watercolor cards and gentle ambient music. Create your personalized Thanksgiving card now!'
-  },
-  '/templates/thanksgiving': {
-    title: 'Thanksgiving Cards & Cozy Gratitude Templates',
-    description: 'Browse cozy Thanksgiving card templates with heirloom candlelight, spiced cider art, and heartfelt gratitude messages. Customize and send your free card now!'
+    description: 'Celebrate graduations, career promotions, and major victories with animated digital greeting cards and fanfare. Send your free congratulations e-card now!',
+    canonicalPath: '/templates/congratulations',
+    noindex: true
   },
   '/templates/birthday': {
     title: 'Birthday Greeting Cards & 3D Wishes',
@@ -478,7 +510,6 @@ export function normalizeCategoryPath(pathStr: string): string | null {
     'new-baby': 'baby',
     'baby-cards': 'baby',
     'sympathy-cards': 'sympathy',
-    'thanksgiving-cards': 'thanksgiving',
     'halloween-cards': 'halloween',
     'halloween-card': 'halloween',
     'deepawali-card': 'deepawali',
@@ -495,16 +526,19 @@ export function normalizeCategoryPath(pathStr: string): string | null {
  */
 export function getMetadataForPath(rawPath: string): ResolvedMetadata {
   const cleanPath = (rawPath || '/').split('?')[0].replace(/\/+$/, '') || '/';
-  const canonicalUrl = `${BASE_APEX_URL}${cleanPath === '/' ? '/' : cleanPath}`;
+  const defaultCanonicalUrl = `${BASE_APEX_URL}${cleanPath === '/' ? '/' : cleanPath}`;
 
   // 1. Direct hit in master directory
   if (ROUTE_METADATA[cleanPath]) {
     const entry = ROUTE_METADATA[cleanPath];
+    const resolvedCanonical = entry.canonicalPath
+      ? `${BASE_APEX_URL}${entry.canonicalPath}`
+      : defaultCanonicalUrl;
     return {
       title: formatSeoTitle(entry.title),
       description: formatSeoDescription(entry.description),
       keywords: entry.keywords || DEFAULT_KEYWORDS,
-      canonicalUrl,
+      canonicalUrl: resolvedCanonical,
       ogType: entry.ogType || 'website',
       ogImage: entry.ogImage || DEFAULT_OG_IMAGE,
       ogImageWidth: 1200,
@@ -521,11 +555,24 @@ export function getMetadataForPath(rawPath: string): ResolvedMetadata {
   const catKey = normalizeCategoryPath(cleanPath);
   if (catKey && CATEGORY_CONTENT[catKey]) {
     const cat = CATEGORY_CONTENT[catKey];
+    const canonicalCatMap: Record<string, string> = {
+      thankyou: 'thank-you',
+      getwell: 'get-well',
+      goodluck: 'good-luck',
+      christmas: 'holidays-christmas',
+      deepawali: 'festivals',
+      mothersday: 'family-days',
+      baby: 'congratulations',
+      girlfriend: 'anniversary',
+      apology: 'sympathy',
+    };
+    const canonicalOcc = canonicalCatMap[catKey] || catKey;
+    const isAlias = cleanPath !== `/templates/${canonicalOcc}`;
     return {
       title: formatSeoTitle(cat.metaTitle),
       description: formatSeoDescription(cat.metaDescription),
       keywords: cat.keywords || DEFAULT_KEYWORDS,
-      canonicalUrl,
+      canonicalUrl: `${BASE_APEX_URL}/templates/${canonicalOcc}`,
       ogType: 'website',
       ogImage: DEFAULT_OG_IMAGE,
       ogImageWidth: 1200,
@@ -533,11 +580,13 @@ export function getMetadataForPath(rawPath: string): ResolvedMetadata {
       ogImageType: 'image/png',
       ogImageAlt: `${cat.title} - Precious Wishes`,
       siteName: SEO_BRAND_NAME,
-      twitterCard: 'summary_large_image'
+      twitterCard: 'summary_large_image',
+      noindex: isAlias
     };
   }
 
   // 3. Blog post routes (/blog/:slug)
+  const canonicalUrl = defaultCanonicalUrl;
   if (cleanPath.startsWith('/blog/')) {
     const slug = cleanPath.replace('/blog/', '');
     const post = BLOG_POSTS.find(b => b.slug === slug);
@@ -545,7 +594,7 @@ export function getMetadataForPath(rawPath: string): ResolvedMetadata {
       return {
         title: formatSeoTitle(post.title),
         description: formatSeoDescription(post.description),
-        keywords: DEFAULT_KEYWORDS,
+        keywords: post.keywords || DEFAULT_KEYWORDS,
         canonicalUrl,
         ogType: 'article',
         ogImage: DEFAULT_OG_IMAGE,
@@ -580,7 +629,7 @@ export function getMetadataForPath(rawPath: string): ResolvedMetadata {
 
   // 5. Shared wish/card receiving routes (/w/:id, /c/:id, /v/:id, /card, /view, /open, etc. and query param cards)
   const isSharedCardRoute = /^\/(w|c|v|card|view|open)(\/|$)/.test(cleanPath) ||
-    /^\/(christmas|thanksgiving|halloween|deepawali)\/[^/]+$/.test(cleanPath) ||
+    /^\/(christmas|halloween|deepawali)\/[^/]+$/.test(cleanPath) ||
     rawPath.includes('?c=') || rawPath.includes('?card=') || rawPath.includes('?s=') || rawPath.includes('?sender=') || rawPath.includes('?wishId=');
 
   if (isSharedCardRoute) {
@@ -844,14 +893,17 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
         { name: post.title, url: canonicalUrl }
       ]));
 
+      const isoPublished = parseHumanDateToIso(post.date, "2026-11-28");
       schemas.push({
         "@context": "https://schema.org",
         "@type": "BlogPosting",
         "headline": post.title,
         "description": post.description,
         "image": `${BASE_APEX_URL}/preview-banner.png`,
-        "datePublished": "2026-01-01",
-        "dateModified": "2026-11-18",
+        "datePublished": isoPublished,
+        "dateModified": isoPublished,
+        "inLanguage": "en-US",
+        ...(post.keywords ? { "keywords": post.keywords } : {}),
         "author": {
           "@type": "Person",
           "name": (post as any).author || "Kisura N. Wijeweera",
@@ -1002,9 +1054,7 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
     '/cheer-people': 'Cheer People Up',
     '/cheerup-a-friend': 'Cheer Up a Friend',
     '/good-luck-wishes': 'Good Luck Wishes',
-    '/thanksgiving': 'Thanksgiving Card Maker',
-    '/thanksgiving-card': 'Thanksgiving Card Maker',
-    '/thanksgiving-cards': 'Thanksgiving Cards',
+    '/christmas': 'Christmas Cards',
     '/christmas-card': 'Christmas Cards',
     '/christmas-cards': 'Christmas Cards',
     '/halloween-card': 'Halloween Cards',
@@ -1049,7 +1099,7 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
             "@type": "HowToStep",
             "position": 1,
             "name": "Pick an Editorial Template",
-            "text": "Select a curated portrait greeting card template for birthday, Thanksgiving, anniversary, wedding, or thank-you milestones."
+            "text": "Select a curated portrait greeting card template for birthday, Christmas, anniversary, wedding, or thank-you milestones."
           },
           {
             "@type": "HowToStep",

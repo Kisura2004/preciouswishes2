@@ -17,7 +17,6 @@ export type CardOccasion =
   | 'sympathy'
   | 'good-luck'
   | 'holidays-christmas'
-  | 'thanksgiving'
   | 'festivals'
   | 'family-days'
   | 'mothersday'
@@ -127,11 +126,7 @@ export type CardLayoutVariant =
   | 'quiet-corner-letterpress'
   | 'top-left-mono-photo'
   | 'architectural-edge-band'
-  // Batch 5 Layouts (Thanksgiving & Cozy Pinterest Editorial)
-  | 'thanksgiving-editorial-strip'
-  | 'thanksgiving-corner-inset'
-  | 'thanksgiving-botanical-scan'
-  | 'thanksgiving-negative-letterpress'
+  // Batch 5 Layouts (Cozy Pinterest Editorial)
   | 'cozy-polaroid-morning'
   | 'cozy-arch-hearth'
   | 'cozy-editorial-recipe'
@@ -151,7 +146,6 @@ export type CardParticleEffect = 'confetti' | 'petals' | 'sparks' | 'fireflies' 
 export type StoredCardType =
   | 'studio'
   | 'quick_wish'
-  | 'thanksgiving'
   | 'halloween'
   | 'deepawali'
   | 'christmas'

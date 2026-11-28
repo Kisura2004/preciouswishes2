@@ -1,12 +1,15 @@
-import React, { useState } from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
-import { Calendar, Clock, ArrowLeft, ArrowRight, User, HelpCircle, ChevronDown, ChevronUp, ShieldCheck } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { useParams, Link, Navigate, useNavigate } from 'react-router-dom';
+import { Calendar, Clock, ArrowLeft, ArrowRight, User, HelpCircle, ChevronDown, ChevronUp, ShieldCheck, ListOrdered, Sparkles } from 'lucide-react';
 import { BLOG_POSTS } from '../data/blogPosts';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
+import AdSenseBanner from '../components/AdSenseBanner';
+import { extractAndAnchorHeadings, isChristmasArticle, parseHumanDateToIso } from '../utils/articleUtils';
 
 export default function BlogPost() {
   const { slug } = useParams();
+  const navigate = useNavigate();
   const [activeFaqIdx, setActiveFaqIdx] = useState<number | null>(null);
 
   const post = BLOG_POSTS.find(p => p.slug === slug);
@@ -15,22 +18,46 @@ export default function BlogPost() {
     return <Navigate to="/blog" replace />;
   }
 
+  const isoDate = parseHumanDateToIso(post.date);
+  const { htmlWithAnchors, headings } = useMemo(() => extractAndAnchorHeadings(post.content), [post.content]);
+  const isHolidayGuide = isChristmasArticle(post);
+
+  // Intercept internal href="/..." links inside dangerouslySetInnerHTML for smooth SPA navigation
+  const handleArticleLinkClick = (e: React.MouseEvent<HTMLElement>) => {
+    const anchor = (e.target as HTMLElement | null)?.closest('a');
+    if (!anchor) return;
+    const href = anchor.getAttribute('href');
+    if (href && href.startsWith('/') && !href.startsWith('//')) {
+      e.preventDefault();
+      navigate(href);
+    }
+  };
+
   // Create complete structured schema (BlogPosting, FAQPage, BreadcrumbList) for Google Search indexing
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": post.title,
     "description": post.description,
+    "image": "https://preciouswishes.com/preview-banner.png",
     "url": `https://preciouswishes.com/blog/${post.slug}`,
-    "datePublished": post.date,
+    "datePublished": isoDate,
+    "dateModified": isoDate,
+    "inLanguage": "en-US",
+    ...(post.keywords ? { "keywords": post.keywords } : {}),
     "author": {
       "@type": "Person",
-      "name": post.author
+      "name": post.author,
+      "url": "https://preciouswishes.com/about"
     },
     "publisher": {
       "@type": "Organization",
       "name": "PreciousWishes",
-      "url": "https://preciouswishes.com"
+      "url": "https://preciouswishes.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://preciouswishes.com/logo.png"
+      }
     },
     "mainEntityOfPage": {
       "@type": "WebPage",
@@ -81,7 +108,7 @@ export default function BlogPost() {
   useDocumentMetadata({
     title: post.title,
     description: post.description,
-    keywords: `${post.category.toLowerCase()}, ${post.title.toLowerCase()}, ecard blog, digital cards, wish messages, preciouswishes guide`,
+    keywords: post.keywords || `${post.category.toLowerCase()}, ${post.title.toLowerCase()}, ecard blog, digital cards, wish messages, preciouswishes guide`,
     canonicalUrl: `https://preciouswishes.com/blog/${post.slug}`,
     ogType: "article",
     structuredData
@@ -90,7 +117,7 @@ export default function BlogPost() {
   const relatedPosts = BLOG_POSTS.filter(p => post.relatedSlugs.includes(p.slug));
 
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 font-sans animate-fadeIn">
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 font-sans animate-fadeIn">
       
       {/* BACK LINK */}
       <div className="flex justify-start">
@@ -104,8 +131,8 @@ export default function BlogPost() {
       </div>
 
       {/* ARTICLE HEADER */}
-      <header className="space-y-6 text-left border-b border-stone-150 pb-8">
-        <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-amber-700">
+      <header className="space-y-5 text-left border-b border-stone-200 pb-8">
+        <p className={`text-[10px] font-mono font-bold uppercase tracking-widest ${isHolidayGuide ? 'text-red-700' : 'text-amber-700'}`}>
           {post.category} Collection
         </p>
         
@@ -113,7 +140,11 @@ export default function BlogPost() {
           {post.title}
         </h1>
 
-        <div className="flex flex-wrap items-center gap-4 text-xs text-stone-500 font-light pt-2">
+        <p className="text-sm text-stone-600 font-light leading-relaxed">
+          {post.description}
+        </p>
+
+        <div className="flex flex-wrap items-center gap-4 text-xs text-stone-500 font-light pt-1">
           <div className="flex items-center gap-1.5">
             <User size={13} className="text-stone-400" />
             <span>{post.author}</span>
@@ -131,11 +162,78 @@ export default function BlogPost() {
         </div>
       </header>
 
+      {/* SCANNABLE TABLE OF CONTENTS */}
+      {headings.length >= 2 && (
+        <nav
+          aria-label="In this guide"
+          className="rounded-2xl bg-stone-50 border border-stone-200/90 p-5 space-y-2.5"
+        >
+          <div className="flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-widest text-stone-500">
+            <ListOrdered size={13} className="text-amber-700" />
+            <span>In This Guide</span>
+          </div>
+          <ol className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-xs text-stone-700 list-decimal pl-4">
+            {headings.map((h) => (
+              <li key={h.id}>
+                <a
+                  href={`#${h.id}`}
+                  className="hover:text-amber-800 hover:underline underline-offset-2 font-medium transition"
+                >
+                  {h.text}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+
       {/* RICH TEXT BODY CONTENT */}
       <article 
-        className="prose prose-stone max-w-none text-stone-750 font-sans font-light leading-relaxed text-sm space-y-6"
-        dangerouslySetInnerHTML={{ __html: post.content }}
+        onClick={handleArticleLinkClick}
+        className="editorial-article max-w-none"
+        dangerouslySetInnerHTML={{ __html: htmlWithAnchors }}
       />
+
+      {/* CONTEXTUAL STUDIO CTA CARD */}
+      <section className={`rounded-3xl p-6 sm:p-8 border flex flex-col sm:flex-row sm:items-center justify-between gap-5 ${
+        isHolidayGuide
+          ? 'bg-gradient-to-br from-red-950 via-stone-950 to-emerald-950 text-white border-red-900/60'
+          : 'bg-stone-950 text-white border-stone-800'
+      }`}>
+        <div className="space-y-1.5 max-w-lg">
+          <div className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-widest text-amber-300">
+            <Sparkles size={12} />
+            <span>{isHolidayGuide ? 'Free Christmas Card Studio' : 'Zero-Signup 3D Cards'}</span>
+          </div>
+          <h3 className="text-lg sm:text-xl font-serif font-normal text-white">
+            {isHolidayGuide
+              ? 'Send a Snowy 3D Christmas Card in 60 Seconds'
+              : 'Turn These Words Into an Interactive 3D Keepsake'}
+          </h3>
+          <p className="text-xs text-stone-300 font-light leading-relaxed">
+            {isHolidayGuide
+              ? 'Pick Santa, Rudolph, or Evergreen Pines, customize your heartfelt wish, and share a crisp /c/ short link over WhatsApp, iMessage, or SMS.'
+              : 'Craft an interactive greeting card with tactile wax seals, gentle music, and instant short links—100% free with zero sign-up.'}
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2.5 shrink-0">
+          <Link
+            to={isHolidayGuide ? '/christmas' : '/create'}
+            className="inline-flex items-center gap-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-stone-950 px-5 py-2.5 text-xs font-bold transition shadow-md"
+          >
+            <span>{isHolidayGuide ? 'Open Christmas Studio' : 'Open Card Studio'}</span>
+            <ArrowRight size={13} />
+          </Link>
+          <Link
+            to={isHolidayGuide ? '/templates/holidays-christmas' : '/quick'}
+            className="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white px-4 py-2.5 text-xs font-semibold transition border border-white/15"
+          >
+            <span>{isHolidayGuide ? 'Holiday Templates' : '10-Second Quick Wish'}</span>
+          </Link>
+        </div>
+      </section>
+
+      <AdSenseBanner format="horizontal" />
 
       {/* EDITORIAL AUTHORSHIP & E-E-A-T INTEGRITY CARD */}
       <section className="p-6 sm:p-7 rounded-3xl bg-amber-50/70 border border-amber-200/80 space-y-4">
@@ -176,7 +274,7 @@ export default function BlogPost() {
 
       {/* FAQS SECTION IN INDIVIDUAL POST */}
       {post.faqs.length > 0 && (
-        <section className="border-t border-stone-200 pt-12 space-y-6">
+        <section className="border-t border-stone-200 pt-10 space-y-6">
           <div className="space-y-1">
             <HelpCircle size={20} className="text-stone-400" />
             <h2 className="text-sm font-bold text-stone-950 uppercase tracking-wider font-mono">
@@ -191,11 +289,12 @@ export default function BlogPost() {
               return (
                 <div 
                   key={idx} 
-                  className="border border-stone-150 rounded-2xl bg-white hover:border-stone-200/85 transition overflow-hidden"
+                  className="border border-stone-200 rounded-2xl bg-white hover:border-stone-300 transition overflow-hidden"
                 >
                   <button
+                    type="button"
                     onClick={() => setActiveFaqIdx(isOpen ? null : idx)}
-                    className="w-full px-5 py-4 flex items-center justify-between text-left font-sans gap-4"
+                    className="w-full px-5 py-4 flex items-center justify-between text-left font-sans gap-4 cursor-pointer"
                   >
                     <h4 className="text-xs sm:text-sm font-bold text-stone-950">{faq.question}</h4>
                     <div className="text-stone-400 shrink-0">
@@ -204,8 +303,8 @@ export default function BlogPost() {
                   </button>
 
                   {isOpen && (
-                    <div className="px-5 pb-5 pt-1 border-t border-stone-50 animate-fadeIn">
-                      <p className="text-xs text-stone-605 leading-relaxed font-light">{faq.answer}</p>
+                    <div className="px-5 pb-5 pt-1 border-t border-stone-100 animate-fadeIn">
+                      <p className="text-xs text-stone-600 leading-relaxed font-light">{faq.answer}</p>
                     </div>
                   )}
                 </div>
@@ -217,7 +316,7 @@ export default function BlogPost() {
 
       {/* RELATED POSTS SECTION */}
       {relatedPosts.length > 0 && (
-        <section className="border-t border-stone-200 pt-12 space-y-6">
+        <section className="border-t border-stone-200 pt-10 space-y-6">
           <h2 className="text-sm font-bold text-stone-950 uppercase tracking-wider font-mono">
             Related Insights
           </h2>
@@ -227,7 +326,7 @@ export default function BlogPost() {
               <Link 
                 key={rel.slug} 
                 to={`/blog/${rel.slug}`}
-                className="group p-5 border border-stone-150 hover:border-stone-250 bg-white rounded-2xl transition flex flex-col justify-between h-40"
+                className="group p-5 border border-stone-200 hover:border-stone-300 bg-white rounded-2xl transition flex flex-col justify-between min-h-[145px]"
               >
                 <div className="space-y-1.5">
                   <span className="text-[9px] font-mono font-bold text-stone-600 uppercase tracking-widest">{rel.category}</span>
@@ -235,7 +334,7 @@ export default function BlogPost() {
                     {rel.title}
                   </h4>
                 </div>
-                <span className="text-[11px] font-bold text-stone-950 group-hover:translate-x-1 transition-all inline-flex items-center gap-1 pt-2">
+                <span className="text-[11px] font-bold text-stone-950 group-hover:translate-x-1 transition-all inline-flex items-center gap-1 pt-3">
                   <span>Read Article</span>
                   <ArrowRight size={11} />
                 </span>

@@ -221,7 +221,7 @@ export function resolveCardTheme(design?: CardDesign | null): CuratedThemeConfig
   if (variant.includes('bold') || variant.includes('swiss') || variant.includes('cobalt')) {
     return CURATED_THEMES['playful-pop'];
   }
-  if (variant.includes('sienna') || variant.includes('terracotta') || design?.occasion === 'thanksgiving') {
+  if (variant.includes('sienna') || variant.includes('terracotta') || design?.occasion === 'thank-you') {
     return CURATED_THEMES['terracotta-atelier'];
   }
   return CURATED_THEMES['vintage-letterpress'];

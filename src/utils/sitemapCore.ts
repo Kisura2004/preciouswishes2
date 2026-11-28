@@ -22,64 +22,39 @@ export interface SitemapResult {
   timestamp: string;
 }
 
-// Known canonical template categories to expand for /templates/:category
+// Known canonical template categories to expand for /templates/:category (no alias duplicates)
 export const EXPANDABLE_TEMPLATE_CATEGORIES = [
+  'holidays-christmas',
   'birthday',
+  'thank-you',
+  'congratulations',
   'wedding',
   'anniversary',
-  'halloween',
-  'deepawali',
-  'thanksgiving',
-  'mothersday',
-  'baby',
-  'sympathy',
-  'getwell',
-  'thankyou',
-  'congratulations',
   'graduation',
-  'goodluck',
-  'girlfriend'
+  'get-well',
+  'sympathy',
+  'good-luck',
+  'festivals',
+  'family-days'
 ];
 
-// Baseline indexable routes in PreciousWishes (Clean core canonical pages only)
+// Baseline canonical indexable routes in PreciousWishes (high-value editorial & unique pages only)
 export const STATIC_SITE_ROUTES = [
   '/',
-  '/create',
   '/templates',
-  '/thanksgiving',
-  '/thanksgiving-card',
-  '/thanksgiving-cards',
+  '/christmas',
   '/halloween-card',
-  '/halloween-cards',
   '/deepawali-card',
-  '/diwali-card',
-  '/birthday-cards',
-  '/birthday-wishes',
-  '/wedding-cards',
-  '/wedding-wishes',
-  '/anniversary-cards',
-  '/anniversary-wishes',
-  '/thank-you-cards',
-  '/thank-you-wishes',
-  '/get-well-cards',
-  '/get-well-wishes',
-  '/congratulations-cards',
-  '/congratulations-wishes',
-  '/mothers-day-cards',
-  '/mothersday',
-  '/baby-cards',
-  '/sympathy-cards',
-  '/sympathy-wishes',
+  '/quick',
   '/greeting-card-generator',
   '/birthday-card-generator',
   '/congratulations-card-generator',
   '/wish-generator',
-  '/quick',
   '/wish-friends',
   '/cheer-people',
-  '/cheerup-a-friend',
   '/good-luck-wishes',
   '/wishes',
+  '/editorial-policy',
   '/about',
   '/contact',
   '/faq',
@@ -111,14 +86,9 @@ export function getRouteMetadata(routePath: string): {
     routePath === '/cheerup-a-friend' ||
     routePath === '/good-luck-wishes' ||
     routePath === '/deepawali-card' ||
-    routePath === '/diwali-card' ||
     routePath === '/halloween-card' ||
-    routePath === '/thanksgiving' ||
-    routePath === '/thanksgiving-card' ||
-    routePath === '/christmas-card' ||
-    routePath === '/halloween' ||
-    routePath === '/deepawali' ||
-    routePath === '/diwali'
+    routePath === '/christmas' ||
+    routePath === '/christmas-card'
   ) {
     return { priority: 0.98, changefreq: 'daily', category: 'e-card-generators' };
   }
@@ -177,7 +147,7 @@ export function getRouteMetadata(routePath: string): {
 }
 
 // Static baseline release date for core routes (conforms to real content dates)
-export const STATIC_CONTENT_RELEASE_DATE = '2026-11-25';
+export const STATIC_CONTENT_RELEASE_DATE = '2026-11-28';
 
 function parsePostDateToIso(dateStr: string): string {
   try {
@@ -212,24 +182,39 @@ export function buildIndexableRoutes(
 
   const expandedRoutes: string[] = [];
 
-  // Exclude private / dynamic user state routes, thin, and redirect pages from search index
+  // Exclude private routes, tool canvases, removed seasonal pages, and duplicate synonym aliases
   const excludedPatterns = [
-    /^\*$/,                  // 404 wildcard
-    /^\/admin(\/.*)?$/,      // Admin panel (blocked in robots.txt)
-    /^\/c(\/.*)?$/,          // Private user recipient cards
-    /^\/v(\/.*)?$/,          // Private recipient cards
-    /^\/w(\/.*)?$/,          // Dynamic user shared wish cards
-    /^\/card(\/.*)?$/,       // Dynamic user shared cards
-    /^\/view(\/.*)?$/,       // Dynamic user shared views
-    /^\/open(\/.*)?$/,       // Dynamic user shared open
-    /:wishId/,               // Parameterized wish loader
-    /^\/w$/,                 // Bare wish loader prefix
-    /^\/google/,             // Google verification files
-    /^\/curation/,           // Internal curation changelog
-    /^\/editorial-policy/,   // Thin policy page
-    /^\/pricing/,            // Guarantee page
-    /^\/privacy$/,           // Redirect alias
-    /^\/terms$/              // Redirect alias
+    /^\*$/,                       // 404 wildcard
+    /^\/admin(\/.*)?$/,           // Admin panel
+    /^\/c(\/.*)?$/,               // Private recipient short links
+    /^\/v(\/.*)?$/,               // Private recipient short links
+    /^\/w(\/.*)?$/,               // Dynamic wish loader
+    /^\/card(\/.*)?$/,            // Dynamic shared cards
+    /^\/view(\/.*)?$/,            // Dynamic shared views
+    /^\/open(\/.*)?$/,            // Dynamic shared views
+    /:wishId/,                    // Parameterized routes
+    /^\/w$/,
+    /^\/wish$/,                   // Tool alias
+    /^\/create$/,                 // Blank canvas app tool (non-editorial)
+    /^\/gallery$/,                // Redirect alias
+    /^\/quick-wish$/,             // Synonym of /quick
+    /^\/send-wish$/,              // Synonym of /quick
+    /^\/cheerup-a-friend$/,       // Synonym of /cheer-people
+    /^\/xmas$/,                   // Synonym of /christmas
+    /^\/christmas-(card|cards|wish)$/,
+    /^\/diwali(-cards?)?$/,       // Synonym of /deepawali-card
+    /^\/deepawali$/,              // Synonym of /deepawali-card
+    /^\/halloween(-cards)?$/,     // Synonym of /halloween-card
+    /^\/thanksgiving/,            // Removed Thanksgiving special
+    /^\/.+-cards$/,               // Canonicalized to /templates/:category
+    /^\/.+-wishes$/,              // Canonicalized to /templates/:category
+    /^\/mothersday$/,             // Canonicalized to /templates/family-days
+    /^\/google/,
+    /^\/sitemap\.xml$/,
+    /^\/curation(-log)?$/,
+    /^\/pricing/,                 // Thin guarantee page
+    /^\/privacy$/,
+    /^\/terms$/
   ];
 
   // Combine provided routes and static routes

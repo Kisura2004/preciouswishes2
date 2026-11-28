@@ -197,12 +197,25 @@
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
 
-    <!-- Defer AdSense until user interaction or extended idle window so mobile LCP & cache audits stay clean -->
+    <!-- Defer AdSense until user interaction or extended idle window, and never initialize on private/tool/noindex views -->
     <script>
       (function() {
         var adsLoaded = false;
+        function isAdEligibleRoute() {
+          try {
+            var p = window.location.pathname.toLowerCase();
+            var s = window.location.search || '';
+            if (document.querySelector('meta[name="robots"][content*="noindex"]')) return false;
+            if (/^\/(c|v|w|card|view|open|create|admin|quick|quick-wish|send-wish)(\/|$)/i.test(p)) return false;
+            if (/^\/(christmas|halloween|deepawali)\/[^/]+/i.test(p)) return false;
+            if (/[?&](c|card|wishId|s|sender)=/i.test(s)) return false;
+            return true;
+          } catch (e) {
+            return true;
+          }
+        }
         function loadAdSense() {
-          if (adsLoaded) return;
+          if (adsLoaded || !isAdEligibleRoute()) return;
           adsLoaded = true;
           ['scroll', 'pointerdown', 'touchstart', 'keydown'].forEach(function(evt) {
             window.removeEventListener(evt, loadAdSense);

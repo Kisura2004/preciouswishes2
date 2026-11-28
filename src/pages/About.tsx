@@ -24,7 +24,7 @@ export default function About() {
       "@context": "https://schema.org",
       "@type": "AboutPage",
       "name": "About PreciousWishes | Story, Architecture & Mission",
-      "description": `Learn about PreciousWishes, created by independent software developer ${CREATOR_NAME}. Discover our privacy-first URL-encoded greeting card architecture, 3D envelope physics, and procedural Web Audio synthesis.`,
+      "description": `Learn about PreciousWishes, created by independent software developer ${CREATOR_NAME}. Discover our zero-signup digital greeting card studio, 3D wax-seal envelope physics, short shareable links, and procedural Web Audio synthesis.`,
       "url": "https://preciouswishes.com/about"
     },
     {
@@ -68,8 +68,8 @@ export default function About() {
   const architecturePillars = [
     {
       icon: <ShieldCheck size={20} className="text-emerald-700" />,
-      title: "Stateless Privacy by Design",
-      desc: "Zero database storing of your private cards or recipient names. Content is serialized and compressed directly into URL hash fragments, keeping heartfelt messages strictly between you and your recipient."
+      title: "Zero-Signup Privacy Architecture",
+      desc: "Zero user accounts, emails, or personal tracking profiles required. Private cards share via non-indexed short links (/c/) or stateless URL hashes, keeping messages strictly between sender and recipient."
     },
     {
       icon: <Code2 size={20} className="text-amber-600" />,

@@ -170,13 +170,11 @@ export function normalizeIncomingCard(input: SaveCardInput): Omit<StoredCardReco
       ? 'deepawali'
       : payload?.quickWishType
         ? 'quick_wish'
-        : payload?.theme === 'thanksgiving'
-          ? 'thanksgiving'
-          : payload?.theme === 'halloween'
-            ? 'halloween'
-            : payload?.theme === 'christmas'
-              ? 'christmas'
-              : 'studio');
+        : payload?.theme === 'halloween'
+          ? 'halloween'
+          : payload?.theme === 'christmas'
+            ? 'christmas'
+            : 'studio');
 
   const recipientName = cleanStr(
     input.recipientName || payload?.recipientName || designSummary.recipientName,
@@ -407,18 +405,16 @@ async function fetchFromLegacyFirestore(slug: string): Promise<StoredCardRecord 
       const wishSnap = await firebaseMod.getDoc(firebaseMod.doc(firebaseMod.db, 'interactive_wishes', slug));
       if (wishSnap.exists()) {
         const data = wishSnap.data() as any;
-        const cardType: StoredCardType =
+          const cardType: StoredCardType =
           data.theme === 'deepawali'
             ? 'deepawali'
-            : data.theme === 'thanksgiving'
-              ? 'thanksgiving'
-              : data.theme === 'halloween'
-                ? 'halloween'
-                : data.theme === 'christmas'
-                  ? 'christmas'
-                  : data.quickWishType || slug.startsWith('qw_')
-                    ? 'quick_wish'
-                    : 'holiday';
+            : data.theme === 'halloween'
+              ? 'halloween'
+              : data.theme === 'christmas'
+                ? 'christmas'
+                : data.quickWishType || slug.startsWith('qw_')
+                  ? 'quick_wish'
+                  : 'holiday';
         return {
           slug,
           cardType,

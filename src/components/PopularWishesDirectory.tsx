@@ -13,7 +13,7 @@ import {
   BookOpen, 
   Coffee,
   ArrowRight,
-  Leaf
+  TreePine
 } from 'lucide-react';
 
 export interface DirectoryItem {
@@ -68,14 +68,14 @@ export const POPULAR_OCCASIONS_DIRECTORY: DirectoryItem[] = [
     icon: <Heart size={20} className="text-rose-500" />
   },
   {
-    id: 'thanksgiving',
-    title: 'Thanksgiving & Cozy Autumn Greetings',
+    id: 'christmas',
+    title: 'Christmas & Festive Holiday Cards',
     category: 'Seasonal Special',
-    slug: '/thanksgiving',
-    anchorText: 'Send Thanksgiving & Gratitude Cards',
-    description: 'Heirloom linen tablescapes, spiced cider 35mm film art, pressed oak botanicals, and acoustic folk melodies in a 3D wax-seal envelope.',
-    icon: <Leaf size={20} className="text-amber-700" />,
-    badge: 'Thanksgiving Special'
+    slug: '/christmas',
+    anchorText: 'Send Animated Christmas Cards',
+    description: 'Snowy 3D holiday envelopes, pine candlelight artwork, golden bells, and warm holiday melodies sent with short share links.',
+    icon: <TreePine size={20} className="text-emerald-700" />,
+    badge: 'Christmas Special'
   },
   {
     id: 'diwali',

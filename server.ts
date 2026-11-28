@@ -62,6 +62,10 @@ app.use((req, res, next) => {
   // 3. Eliminate duplicate paths that cause GSC duplicate/alternative page flags & consolidate 12 canonical template categories
   const templateCategoryRedirects: Record<string, string> = {
     '/templates/thankyou': '/templates/thank-you',
+    '/templates/thanksgiving': '/templates/thank-you',
+    '/thanksgiving': '/templates/thank-you',
+    '/thanksgiving-card': '/templates/thank-you',
+    '/thanksgiving-cards': '/templates/thank-you',
     '/templates/getwell': '/templates/get-well',
     '/templates/goodluck': '/templates/good-luck',
     '/templates/christmas': '/templates/holidays-christmas',

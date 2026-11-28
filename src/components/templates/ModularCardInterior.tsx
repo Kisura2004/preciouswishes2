@@ -48,11 +48,7 @@ export const MODULAR_LAYOUT_VARIANTS = new Set<string>([
   'quiet-corner-letterpress',
   'top-left-mono-photo',
   'architectural-edge-band',
-  // Batch 5 Layouts (Thanksgiving & Cozy Pinterest Editorial)
-  'thanksgiving-editorial-strip',
-  'thanksgiving-corner-inset',
-  'thanksgiving-botanical-scan',
-  'thanksgiving-negative-letterpress',
+  // Batch 5 Layouts (Cozy Pinterest Editorial)
   'cozy-polaroid-morning',
   'cozy-arch-hearth',
   'cozy-editorial-recipe',
@@ -1278,148 +1274,8 @@ export const ModularCardInterior: React.FC<ModularCardInteriorProps> = ({
       );
 
     // =========================================================================
-    // BATCH 5: THANKSGIVING SPECIAL EDITION & COZY PINTEREST EDITORIAL LAYOUTS
+    // BATCH 5: COZY PINTEREST EDITORIAL LAYOUTS
     // =========================================================================
-
-    // 37. thanksgiving-editorial-strip (thanksgiving-heirloom-table)
-    case 'thanksgiving-editorial-strip': {
-      const bgColor = activeBg || '#F3ECE1';
-      return (
-        <div style={{ backgroundColor: bgColor }} className={`relative w-full h-full text-[#2B1E16] flex overflow-hidden select-none ${isMini ? 'p-3' : 'p-5 sm:p-7'} ${className}`}>
-          {/* Left Typography Column */}
-          <div className="w-[46%] h-full flex flex-col justify-between pr-2 z-10">
-            <div className="pt-1 sm:pt-3">
-              <h2 className={`font-serif font-normal text-[#2B1E16] tracking-tight leading-[1.08] ${isMini ? 'text-xs sm:text-sm' : 'text-2xl sm:text-3xl'}`}>
-                {activeHeadline}
-              </h2>
-            </div>
-
-            <div className="pb-1 sm:pb-3 space-y-1.5">
-              <p className={`font-serif text-[#5C4738] leading-relaxed font-normal ${isMini ? 'text-[7px] line-clamp-4' : 'text-xs sm:text-sm'}`}>
-                {activeMessage}
-              </p>
-              {recipientName && (
-                <span className={`block font-serif italic text-[#8A3B24] pt-1 ${isMini ? 'text-[6px]' : 'text-xs'}`}>
-                  For {recipientName}
-                </span>
-              )}
-            </div>
-          </div>
-
-          {/* Right Vertical Photo Inset */}
-          <div className="w-[54%] h-full rounded-2xs overflow-hidden shadow-xs bg-stone-200 border border-[#D8CEBE]">
-            {activeImage ? (
-              <BlurUpImage
-                src={activeImage}
-                alt={activeHeadline}
-                aspectRatio="h-full w-full"
-                className="w-full h-full object-cover"
-              />
-            ) : (
-              <div className="w-full h-full bg-[#E3D8C8]" />
-            )}
-          </div>
-        </div>
-      );
-    }
-
-    // 38. thanksgiving-corner-inset (thanksgiving-amber-cider)
-    case 'thanksgiving-corner-inset': {
-      const bgColor = activeBg || '#291B13';
-      return (
-        <div style={{ backgroundColor: bgColor }} className={`relative w-full h-full text-[#FAF3E7] flex flex-col justify-between overflow-hidden select-none ${isMini ? 'p-3' : 'p-6 sm:p-7'} ${className}`}>
-          {/* Top-Left Warm Cream Editorial Copy */}
-          <div className="relative z-10 space-y-2 max-w-[260px]">
-            <h2 className={`font-serif font-normal text-[#FAF3E7] tracking-tight leading-[1.08] ${isMini ? 'text-sm sm:text-base' : 'text-2xl sm:text-4xl'}`}>
-              {activeHeadline}
-            </h2>
-            <p className={`font-sans text-[#DECBB7] leading-relaxed font-light ${isMini ? 'text-[7px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
-              {activeMessage}
-            </p>
-            {recipientName && (
-              <span className={`block font-serif italic text-amber-200/85 pt-0.5 ${isMini ? 'text-[6px]' : 'text-xs'}`}>
-                For {recipientName}
-              </span>
-            )}
-          </div>
-
-          {/* Bottom-Right Cozy Square Photo Inset */}
-          <div className="relative z-10 ml-auto w-[64%] aspect-square rounded-2xs overflow-hidden shadow-md bg-[#1B110C] border border-amber-200/15 mt-3">
-            {activeImage ? (
-              <BlurUpImage
-                src={activeImage}
-                alt={activeHeadline}
-                aspectRatio="h-full w-full"
-                placeholderColor="#1B110C"
-                className="w-full h-full object-cover"
-              />
-            ) : (
-              <div className="w-full h-full bg-[#3B261A]" />
-            )}
-          </div>
-        </div>
-      );
-    }
-
-    // 39. thanksgiving-botanical-scan (thanksgiving-dried-oak)
-    case 'thanksgiving-botanical-scan': {
-      const bgColor = activeBg || '#FAF6EE';
-      return (
-        <div style={{ backgroundColor: bgColor }} className={`relative w-full h-full text-[#2D221A] overflow-hidden select-none flex flex-col justify-between ${isMini ? 'p-3' : 'p-6 sm:p-7'} ${className}`}>
-          {/* Upper-Right Botanical Herbarium Scan */}
-          <div className="absolute top-3 right-3 sm:top-6 sm:right-6 w-[54%] h-[65%] z-10 pointer-events-none flex items-center justify-center">
-            {activeImage ? (
-              <img
-                src={activeImage}
-                alt={activeHeadline}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-contain mix-blend-multiply"
-              />
-            ) : null}
-          </div>
-
-          <div className="flex-1" />
-
-          {/* Bottom-Left Understated Serif Typography */}
-          <div className="relative z-20 space-y-1.5 max-w-[240px] pb-1">
-            <h2 className={`font-serif font-normal text-[#2D221A] tracking-tight leading-[1.06] ${isMini ? 'text-sm sm:text-lg' : 'text-2xl sm:text-4xl'}`}>
-              {activeHeadline}
-            </h2>
-            <p className={`font-serif italic text-[#5F5248] leading-relaxed font-light ${isMini ? 'text-[7px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
-              {activeMessage}
-            </p>
-            {recipientName && (
-              <span className={`block font-serif italic text-[#8A3B24] pt-0.5 ${isMini ? 'text-[6px]' : 'text-xs'}`}>
-                For {recipientName}
-              </span>
-            )}
-          </div>
-        </div>
-      );
-    }
-
-    // 40. thanksgiving-negative-letterpress (thanksgiving-hearth-letterpress)
-    case 'thanksgiving-negative-letterpress': {
-      const bgColor = activeBg || '#8A3B24';
-      return (
-        <div style={{ backgroundColor: bgColor }} className={`relative w-full h-full text-[#FCF7EF] flex flex-col justify-end overflow-hidden select-none ${isMini ? 'p-4' : 'p-7 sm:p-9'} ${className}`}>
-          <div className="relative z-10 space-y-2.5 max-w-sm pb-2">
-            <h2 className={`font-serif italic font-normal text-[#FCF7EF] tracking-tight leading-tight ${isMini ? 'text-base sm:text-xl' : 'text-3xl sm:text-5xl'}`}>
-              {activeHeadline}
-            </h2>
-            <p className={`font-serif text-[#F3DEC9] leading-relaxed font-light ${isMini ? 'text-[7px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
-              {activeMessage}
-            </p>
-            {recipientName && (
-              <span className={`block font-serif italic text-[#FCECD7]/90 pt-1 ${isMini ? 'text-[6px]' : 'text-xs'}`}>
-                With gratitude, for {recipientName}
-              </span>
-            )}
-          </div>
-        </div>
-      );
-    }
 
     // 41. cozy-polaroid-morning (cozy-morning-espresso)
     case 'cozy-polaroid-morning': {
