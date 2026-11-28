@@ -1,5 +1,5 @@
-import { getCardBySlug } from '../src/lib/server/cardDb';
-import { renderOgImagePng, ogInputFromCard } from '../src/lib/server/ogRenderer';
+import { getCardBySlug } from '../../src/lib/server/cardDb';
+import { renderOgImagePng, ogInputFromCard } from '../../src/lib/server/ogRenderer';
 
 export default async function handler(req: any, res: any) {
   try {

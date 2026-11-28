@@ -1,0 +1,508 @@
+var __create = Object.create;
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __getProtoOf = Object.getPrototypeOf;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
+};
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+  // If the importer is in node compatibility mode or this is not an ESM
+  // file that has been converted to a CommonJS file using a Babel-
+  // compatible transform (i.e. "__esModule" has not been set), then set
+  // "default" to the CommonJS "module.exports" for node compatibility.
+  isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
+  mod
+));
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+// api/_src/card-page.ts
+var card_page_exports = {};
+__export(card_page_exports, {
+  default: () => handler
+});
+module.exports = __toCommonJS(card_page_exports);
+var import_fs2 = __toESM(require("fs"));
+var import_path2 = __toESM(require("path"));
+
+// src/lib/server/cardDb.ts
+var import_fs = __toESM(require("fs"), 1);
+var import_path = __toESM(require("path"), 1);
+var import_supabase_js = require("@supabase/supabase-js");
+var envLoaded = false;
+function ensureEnvLoaded() {
+  if (envLoaded) return;
+  envLoaded = true;
+  if (process.env.VERCEL) return;
+  try {
+    const cwd = process.cwd();
+    for (const fileName of [".env.local", ".env"]) {
+      const fullPath = import_path.default.join(cwd, fileName);
+      if (!import_fs.default.existsSync(fullPath)) continue;
+      const lines = import_fs.default.readFileSync(fullPath, "utf8").split(/\r?\n/);
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line || line.startsWith("#")) continue;
+        const eqIdx = line.indexOf("=");
+        if (eqIdx <= 0) continue;
+        const key = line.slice(0, eqIdx).trim();
+        let val = line.slice(eqIdx + 1).trim();
+        if (val.startsWith('"') && val.endsWith('"') || val.startsWith("'") && val.endsWith("'")) {
+          val = val.slice(1, -1);
+        }
+        if (process.env[key] === void 0) {
+          process.env[key] = val;
+        }
+      }
+    }
+  } catch {
+  }
+}
+var cachedSupabase = null;
+var memoryCardsCache = /* @__PURE__ */ new Map();
+function getSupabaseAdmin() {
+  ensureEnvLoaded();
+  if (cachedSupabase) return cachedSupabase;
+  const supabaseUrl = process.env.VITE_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_ANON_KEY;
+  if (!supabaseUrl || !serviceKey) return null;
+  cachedSupabase = (0, import_supabase_js.createClient)(supabaseUrl, serviceKey, {
+    auth: { persistSession: false, autoRefreshToken: false }
+  });
+  return cachedSupabase;
+}
+function isValidSlug(raw) {
+  return typeof raw === "string" && /^[A-Za-z0-9_-]{4,32}$/.test(raw.trim());
+}
+function cleanStr(val, maxLen = 200) {
+  if (typeof val !== "string") return "";
+  return val.trim().slice(0, maxLen);
+}
+function inferDesignSummary(design) {
+  if (!design) {
+    return {
+      recipientName: "",
+      senderName: "",
+      title: "",
+      message: "",
+      occasion: "birthday",
+      themeId: "",
+      fontPairing: "",
+      mediaUrls: []
+    };
+  }
+  const elements = Array.isArray(design.elements) ? design.elements : [];
+  const textEls = elements.filter((e) => e.type === "text" && e.text);
+  const headlineEl = elements.find(
+    (e) => e.id?.endsWith("-hl") || e.id?.includes("headline") || e.id === "init_title" || e.type === "text" && (e.fontSize || 0) >= 22
+  ) || textEls[0];
+  const messageEl = elements.find(
+    (e) => (e.id?.endsWith("-msg") || e.id?.includes("message") || e.id === "init_msg") && e.id !== headlineEl?.id
+  ) || textEls.find((e) => e.id !== headlineEl?.id) || textEls[1];
+  const mediaUrls = [];
+  if (typeof design.backgroundImage === "string" && /^https?:\/\//i.test(design.backgroundImage)) {
+    mediaUrls.push(design.backgroundImage);
+  }
+  if (typeof design.coverImage === "string" && /^https?:\/\//i.test(design.coverImage)) {
+    mediaUrls.push(design.coverImage);
+  }
+  for (const el of elements) {
+    if (el.type === "image" && typeof el.src === "string" && /^https?:\/\//i.test(el.src)) {
+      if (!mediaUrls.includes(el.src)) mediaUrls.push(el.src);
+    }
+  }
+  if (Array.isArray(design.mediaUrls)) {
+    for (const u of design.mediaUrls) {
+      if (typeof u === "string" && u.trim() && !mediaUrls.includes(u.trim())) {
+        mediaUrls.push(u.trim());
+      }
+    }
+  }
+  return {
+    recipientName: cleanStr(design.recipientName, 80),
+    senderName: cleanStr(design.senderName || design.title, 80),
+    title: cleanStr(design.coverTitle || headlineEl?.text, 120),
+    message: cleanStr(messageEl?.text, 600),
+    occasion: cleanStr(design.occasion || "birthday", 48) || "birthday",
+    themeId: cleanStr(design.themeId || design.layoutVariant || "", 64),
+    fontPairing: cleanStr(design.fontPairing || "", 48),
+    mediaUrls: mediaUrls.slice(0, 12)
+  };
+}
+function normalizeIncomingCard(input) {
+  const design = input.design || null;
+  const designSummary = inferDesignSummary(design);
+  const payload = input.payload || null;
+  const cardType = input.cardType || (payload?.theme === "deepawali" ? "deepawali" : payload?.quickWishType ? "quick_wish" : payload?.theme === "halloween" ? "halloween" : payload?.theme === "christmas" ? "christmas" : "studio");
+  const recipientName = cleanStr(
+    input.recipientName || payload?.recipientName || designSummary.recipientName,
+    80
+  );
+  const senderName = cleanStr(
+    input.senderName || payload?.senderName || designSummary.senderName,
+    80
+  );
+  const defaultOccasion = cardType === "christmas" ? "christmas" : cardType === "halloween" ? "halloween" : cardType === "deepawali" ? "deepawali" : "birthday";
+  const occasion = cleanStr(input.occasion || payload?.occasion || (design ? designSummary.occasion : "") || defaultOccasion, 48) || defaultOccasion;
+  const themeId = cleanStr(
+    input.themeId || payload?.themeId || payload?.deepawaliThemeId || payload?.halloweenThemeId || payload?.halloweenStyle || payload?.quickWishType || payload?.templateId || designSummary.themeId,
+    64
+  );
+  const title = cleanStr(
+    input.title || payload?.templateTitle || designSummary.title,
+    120
+  );
+  const message = cleanStr(
+    input.message || payload?.customMessage || designSummary.message,
+    800
+  );
+  const fontPairing = cleanStr(
+    input.fontPairing || payload?.fontPairing || designSummary.fontPairing,
+    48
+  );
+  const mediaUrls = Array.isArray(input.mediaUrls) ? input.mediaUrls.filter((u) => typeof u === "string" && u.trim()).slice(0, 12) : designSummary.mediaUrls;
+  const enrichedDesign = design ? {
+    ...design,
+    aspectRatio: "portrait",
+    ...recipientName ? { recipientName } : {},
+    ...senderName ? { senderName } : {},
+    ...themeId ? { themeId } : {},
+    ...fontPairing ? { fontPairing } : {},
+    ...mediaUrls.length > 0 ? { mediaUrls } : {}
+  } : null;
+  const requestedCandidate = cleanStr(input.slug || input.id || "", 32);
+  return {
+    requestedSlug: isValidSlug(requestedCandidate) ? requestedCandidate : void 0,
+    cardType,
+    recipientName,
+    senderName,
+    title,
+    message,
+    occasion,
+    themeId,
+    fontPairing,
+    mediaUrls,
+    design: enrichedDesign,
+    payload
+  };
+}
+function rowToRecord(row) {
+  return {
+    slug: row.slug,
+    cardType: row.card_type || "studio",
+    recipientName: row.recipient_name || "",
+    senderName: row.sender_name || "",
+    title: row.title || "",
+    message: row.message || "",
+    occasion: row.occasion || "birthday",
+    themeId: row.theme_id || "",
+    fontPairing: row.font_pairing || "",
+    mediaUrls: Array.isArray(row.media_urls) ? row.media_urls : [],
+    design: row.design || null,
+    payload: row.payload || null,
+    views: typeof row.views === "number" ? row.views : 0,
+    createdAt: row.created_at || (/* @__PURE__ */ new Date()).toISOString()
+  };
+}
+var LEGACY_FIRESTORE_BASE = "https://firestore.googleapis.com/v1/projects/ai-studio-applet-webapp-25985/databases/ai-studio-preciouswishes-0e845a06-c331-4128-a02a-91829b9f9a5c/documents";
+function decodeFirestoreValue(val) {
+  if (!val || typeof val !== "object") return void 0;
+  if ("stringValue" in val) return val.stringValue;
+  if ("integerValue" in val) return Number(val.integerValue);
+  if ("doubleValue" in val) return Number(val.doubleValue);
+  if ("booleanValue" in val) return Boolean(val.booleanValue);
+  if ("nullValue" in val) return null;
+  if ("arrayValue" in val) {
+    return Array.isArray(val.arrayValue?.values) ? val.arrayValue.values.map(decodeFirestoreValue) : [];
+  }
+  if ("mapValue" in val) {
+    const out = {};
+    const fields = val.mapValue?.fields || {};
+    for (const [k, v] of Object.entries(fields)) {
+      out[k] = decodeFirestoreValue(v);
+    }
+    return out;
+  }
+  return void 0;
+}
+async function fetchFirestoreDocRest(collectionName, slug) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 2e3);
+  try {
+    const res = await fetch(`${LEGACY_FIRESTORE_BASE}/${collectionName}/${encodeURIComponent(slug)}`, {
+      signal: controller.signal
+    });
+    if (!res.ok) return null;
+    const json = await res.json();
+    if (!json?.fields) return null;
+    const decoded = {};
+    for (const [k, v] of Object.entries(json.fields)) {
+      decoded[k] = decodeFirestoreValue(v);
+    }
+    return decoded;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+async function fetchFromLegacyFirestore(slug) {
+  try {
+    const sharedData = await fetchFirestoreDocRest("shared_cards", slug);
+    if (sharedData?.design) {
+      const summary = inferDesignSummary(sharedData.design);
+      return {
+        slug,
+        cardType: "studio",
+        recipientName: sharedData.recipient || summary.recipientName,
+        senderName: sharedData.sender || summary.senderName,
+        title: sharedData.title || summary.title,
+        message: sharedData.message || summary.message,
+        occasion: sharedData.occasion || summary.occasion,
+        themeId: summary.themeId,
+        fontPairing: summary.fontPairing,
+        mediaUrls: summary.mediaUrls,
+        design: sharedData.design,
+        payload: null,
+        createdAt: sharedData.createdAt || (/* @__PURE__ */ new Date()).toISOString()
+      };
+    }
+    const wishData = await fetchFirestoreDocRest("interactive_wishes", slug);
+    if (wishData) {
+      const cardType = wishData.theme === "deepawali" ? "deepawali" : wishData.theme === "halloween" ? "halloween" : wishData.theme === "christmas" ? "christmas" : wishData.quickWishType || slug.startsWith("qw_") ? "quick_wish" : "holiday";
+      return {
+        slug,
+        cardType,
+        recipientName: cleanStr(wishData.recipientName, 80),
+        senderName: cleanStr(wishData.senderName, 80),
+        title: cleanStr(wishData.templateTitle, 120),
+        message: cleanStr(wishData.customMessage, 800),
+        occasion: cleanStr(wishData.occasion || wishData.theme || "birthday", 48),
+        themeId: cleanStr(
+          wishData.themeId || wishData.deepawaliThemeId || wishData.halloweenThemeId || wishData.quickWishType || "",
+          64
+        ),
+        design: null,
+        payload: wishData,
+        createdAt: wishData.createdAt || (/* @__PURE__ */ new Date()).toISOString()
+      };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+async function getCardBySlug(slug, extraFallbackMap) {
+  if (!isValidSlug(slug)) return null;
+  const cleanSlug = slug.trim();
+  const supabase = getSupabaseAdmin();
+  if (supabase) {
+    try {
+      const { data, error } = await supabase.from("cards").select("*").eq("slug", cleanSlug).maybeSingle();
+      if (!error && data) {
+        const record = rowToRecord(data);
+        memoryCardsCache.set(cleanSlug, record);
+        return record;
+      }
+    } catch (err) {
+      console.warn("[cardDb] Supabase lookup warning:", err);
+    }
+  }
+  const mem = memoryCardsCache.get(cleanSlug);
+  if (mem) return mem;
+  if (extraFallbackMap && extraFallbackMap[cleanSlug]) {
+    const raw = extraFallbackMap[cleanSlug];
+    if (raw?.design || raw?.elements) {
+      const designObj = raw.design || raw;
+      const summary = inferDesignSummary(designObj);
+      return {
+        slug: cleanSlug,
+        cardType: "studio",
+        recipientName: summary.recipientName,
+        senderName: summary.senderName,
+        title: summary.title,
+        message: summary.message,
+        occasion: summary.occasion,
+        themeId: summary.themeId,
+        fontPairing: summary.fontPairing,
+        mediaUrls: summary.mediaUrls,
+        design: designObj,
+        payload: null
+      };
+    }
+    if (raw?.senderName) {
+      const normalized = normalizeIncomingCard({ slug: cleanSlug, payload: raw });
+      return { slug: cleanSlug, ...normalized };
+    }
+  }
+  const firestoreCard = await fetchFromLegacyFirestore(cleanSlug);
+  if (firestoreCard) {
+    memoryCardsCache.set(cleanSlug, firestoreCard);
+    return firestoreCard;
+  }
+  return null;
+}
+
+// src/lib/server/cardMetadata.ts
+function escapeHtmlAttr(str) {
+  return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function buildBaseOrigin(hostHeader, protoHeader) {
+  const rawHost = (hostHeader || "preciouswishes.com").trim();
+  const isLocal = rawHost.includes("localhost") || rawHost.includes("127.0.0.1");
+  if (isLocal) {
+    return `http://${rawHost}`;
+  }
+  const cleanHost = rawHost.toLowerCase() === "www.preciouswishes.com" ? "preciouswishes.com" : rawHost;
+  const proto = protoHeader || "https";
+  return `${proto}://${cleanHost}`;
+}
+function buildCardOgMetadata(slug, card, origin) {
+  const recipient = (card?.recipientName || "").trim();
+  const sender = (card?.senderName || "").trim();
+  const occasion = (card?.occasion || "").trim();
+  let title = "A special card just for you | PreciousWishes";
+  if (recipient && sender) {
+    title = `A special card for ${recipient} from ${sender} | PreciousWishes`;
+  } else if (recipient) {
+    title = `A special card for ${recipient} | PreciousWishes`;
+  } else if (sender) {
+    title = `${sender} sent you a special card | PreciousWishes`;
+  }
+  const occasionNoun = occasion && occasion !== "general" && occasion !== "custom" ? occasion.replace(/-/g, " ") : "greeting";
+  const description = recipient ? `Tap to break the wax seal and open this personalized ${occasionNoun} card crafted for ${recipient}${sender ? ` by ${sender}` : ""}.` : "Tap to break the wax seal, open your animated greeting card, and read the message waiting inside.";
+  const ogParams = new URLSearchParams();
+  ogParams.set("slug", slug);
+  if (recipient) ogParams.set("r", recipient);
+  if (sender) ogParams.set("s", sender);
+  if (card?.themeId) ogParams.set("theme", card.themeId);
+  if (occasion) ogParams.set("occ", occasion);
+  return {
+    title,
+    description,
+    ogImage: `${origin}/api/og?${ogParams.toString()}`,
+    canonicalUrl: `${origin}/c/${encodeURIComponent(slug)}`
+  };
+}
+function replaceOrInsertMeta(html, attrName, attrVal, content) {
+  const safeContent = escapeHtmlAttr(content);
+  const pattern = new RegExp(`<meta\\s+${attrName}="${attrVal}"[^>]*>`, "i");
+  const tag = `<meta ${attrName}="${attrVal}" content="${safeContent}" />`;
+  if (pattern.test(html)) {
+    return html.replace(pattern, tag);
+  }
+  return html.replace("</head>", `    ${tag}
+  </head>`);
+}
+function injectCardSeoHtml(rawHtml, slug, card, origin) {
+  const meta = buildCardOgMetadata(slug, card, origin);
+  let html = rawHtml;
+  if (!html.includes('<base href="')) {
+    html = html.replace("<head>", '<head>\n    <base href="/" />');
+  }
+  const safeTitle = escapeHtmlAttr(meta.title);
+  if (/<title>.*?<\/title>/is.test(html)) {
+    html = html.replace(/<title>.*?<\/title>/is, `<title>${safeTitle}</title>`);
+  } else {
+    html = html.replace("</head>", `    <title>${safeTitle}</title>
+  </head>`);
+  }
+  html = replaceOrInsertMeta(html, "name", "description", meta.description);
+  html = replaceOrInsertMeta(html, "name", "robots", "noindex, nofollow");
+  if (/<link rel="canonical"[^>]*>/i.test(html)) {
+    html = html.replace(/<link rel="canonical"[^>]*>/i, `<link rel="canonical" href="${escapeHtmlAttr(meta.canonicalUrl)}" />`);
+  } else {
+    html = html.replace("</head>", `    <link rel="canonical" href="${escapeHtmlAttr(meta.canonicalUrl)}" />
+  </head>`);
+  }
+  html = replaceOrInsertMeta(html, "property", "og:site_name", "PreciousWishes");
+  html = replaceOrInsertMeta(html, "property", "og:type", "website");
+  html = replaceOrInsertMeta(html, "property", "og:url", meta.canonicalUrl);
+  html = replaceOrInsertMeta(html, "property", "og:title", meta.title);
+  html = replaceOrInsertMeta(html, "property", "og:description", meta.description);
+  html = replaceOrInsertMeta(html, "property", "og:image", meta.ogImage);
+  html = replaceOrInsertMeta(html, "property", "og:image:secure_url", meta.ogImage);
+  html = replaceOrInsertMeta(html, "property", "og:image:width", "1200");
+  html = replaceOrInsertMeta(html, "property", "og:image:height", "630");
+  html = replaceOrInsertMeta(html, "property", "og:image:type", "image/png");
+  html = replaceOrInsertMeta(html, "property", "og:image:alt", meta.title);
+  html = replaceOrInsertMeta(html, "property", "twitter:card", "summary_large_image");
+  html = replaceOrInsertMeta(html, "property", "twitter:url", meta.canonicalUrl);
+  html = replaceOrInsertMeta(html, "property", "twitter:title", meta.title);
+  html = replaceOrInsertMeta(html, "property", "twitter:description", meta.description);
+  html = replaceOrInsertMeta(html, "property", "twitter:image", meta.ogImage);
+  html = replaceOrInsertMeta(html, "property", "twitter:image:alt", meta.title);
+  if (card) {
+    const safeJson = JSON.stringify(card).replace(/</g, "\\u003c");
+    const preloadScript = `
+    <script id="__PW_INITIAL_CARD__">window.__INITIAL_CARD__ = ${safeJson};</script>`;
+    if (html.includes('id="__PW_INITIAL_CARD__"')) {
+      html = html.replace(/<script id="__PW_INITIAL_CARD__"[^>]*>.*?<\/script>/is, preloadScript);
+    } else {
+      html = html.replace("</head>", `${preloadScript}
+  </head>`);
+    }
+  }
+  return html;
+}
+
+// api/_src/card-page.ts
+var cachedTemplateHtml = null;
+async function getIndexHtmlTemplate(origin) {
+  if (cachedTemplateHtml) return cachedTemplateHtml;
+  const candidates = [
+    import_path2.default.join(process.cwd(), "dist", "index.html"),
+    import_path2.default.join(process.cwd(), "index.html")
+  ];
+  for (const candidate of candidates) {
+    try {
+      if (import_fs2.default.existsSync(candidate)) {
+        const content = import_fs2.default.readFileSync(candidate, "utf8");
+        if (content.includes('<div id="root">')) {
+          cachedTemplateHtml = content;
+          return content;
+        }
+      }
+    } catch {
+    }
+  }
+  const res = await fetch(`${origin}/index.html`);
+  if (!res.ok) {
+    throw new Error(`Unable to fetch base index.html template (${res.status})`);
+  }
+  const fetched = await res.text();
+  cachedTemplateHtml = fetched;
+  return fetched;
+}
+async function handler(req, res) {
+  try {
+    const slug = String(req.query?.slug || "").trim();
+    const origin = buildBaseOrigin(
+      req.headers?.["x-forwarded-host"] || req.headers?.host,
+      req.headers?.["x-forwarded-proto"]
+    );
+    const [templateHtml, card] = await Promise.all([
+      getIndexHtmlTemplate(origin),
+      slug ? getCardBySlug(slug) : Promise.resolve(null)
+    ]);
+    const finalHtml = injectCardSeoHtml(templateHtml, slug, card, origin);
+    res.setHeader("Content-Type", "text/html; charset=utf-8");
+    res.setHeader("Cache-Control", "no-cache, s-maxage=60, stale-while-revalidate=300");
+    return res.status(200).send(finalHtml);
+  } catch (err) {
+    console.error("[api/card-page] Error rendering card metadata:", err);
+    res.setHeader("Content-Type", "text/html; charset=utf-8");
+    return res.status(200).send('<!doctype html><html><head><meta http-equiv="refresh" content="0;url=/"></head><body></body></html>');
+  }
+}
+if(module.exports&&typeof module.exports.default==='function'){const _d=module.exports.default;Object.assign(_d,module.exports);module.exports=_d;}

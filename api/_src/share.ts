@@ -1,4 +1,4 @@
-import { saveCardToDb } from '../src/lib/server/cardDb';
+import { saveCardToDb } from '../../src/lib/server/cardDb';
 
 export default async function handler(req: any, res: any) {
   res.setHeader('Content-Type', 'application/json');

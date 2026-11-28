@@ -596,6 +596,24 @@ export default function Create() {
         }
       }
 
+      // Keep total JSON comfortably under Vercel's 4.5MB request limit when multiple custom photos exist
+      if (JSON.stringify(cleanDesign).length > 2_400_000) {
+        if (cleanDesign.backgroundImage?.startsWith('data:image')) {
+          cleanDesign.backgroundImage = await compressImageBase64(cleanDesign.backgroundImage, 360, 0.62);
+        }
+        if (cleanDesign.coverImage?.startsWith('data:image')) {
+          cleanDesign.coverImage = await compressImageBase64(cleanDesign.coverImage, 360, 0.62);
+        }
+        if (Array.isArray(cleanDesign.elements)) {
+          for (let i = 0; i < cleanDesign.elements.length; i++) {
+            const el = cleanDesign.elements[i];
+            if (el.type === 'image' && el.src?.startsWith('data:image')) {
+              el.src = await compressImageBase64(el.src, 360, 0.62);
+            }
+          }
+        }
+      }
+
       const result = await createShortCard({
         cardType: 'studio',
         recipientName: cleanDesign.recipientName,
@@ -607,6 +625,14 @@ export default function Create() {
         mediaUrls: cleanDesign.mediaUrls,
         design: cleanDesign,
       });
+
+      if (!result.savedRemotely) {
+        setCustomAlert({
+          title: 'Could Not Save Share Link',
+          message: 'We could not reach the card storage server to create your short link. Please check your internet connection and tap Share Link again.',
+        });
+        return;
+      }
 
       try {
         await navigator.clipboard.writeText(result.url);

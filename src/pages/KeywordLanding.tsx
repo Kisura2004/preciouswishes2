@@ -22,6 +22,7 @@ import { trackCustomEvent } from '../hooks/usePageTracker';
 import { CardTemplatePreview } from '../components/CardTemplatePreview';
 import { TemplatePreviewModal } from '../components/TemplatePreviewModal';
 import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
+import { createShortCard } from '../lib/cardApi';
 
 export type KeywordPageType =
   | 'greeting-card-generator'
@@ -600,36 +601,36 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
     if (!senderName.trim()) return;
 
     setIsGenerating(true);
-    const randomId = Math.random().toString(36).substring(2, 8);
-    const wishId = `kw_${randomId}`;
     const cleanSender = senderName.trim();
     const cleanRecipient = recipientName.trim() || 'My Friend';
+    const wishType = config.type === 'birthday-card-generator' ? 'birthday_energetic' : (config.type === 'good-luck-wishes' ? 'good_luck' : 'cheer_up');
 
     const payload = {
-      id: wishId,
+      id: 'pending',
       senderName: cleanSender,
       recipientName: cleanRecipient,
-      quickWishType: config.type === 'birthday-card-generator' ? 'birthday_energetic' : (config.type === 'good-luck-wishes' ? 'good_luck' : 'cheer_up'),
+      quickWishType: wishType,
       customMessage: selectedWishMessage,
       createdAt: new Date().toISOString()
     };
 
-    // Persist to Express server cache
-    try {
-      fetch('/api/interactive-wishes', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      }).catch(() => { });
-    } catch { }
+    const result = await createShortCard({
+      cardType: 'quick_wish',
+      recipientName: cleanRecipient,
+      senderName: cleanSender,
+      title: config.badge,
+      message: selectedWishMessage,
+      occasion: config.occasionFilter === 'all' ? 'birthday' : config.occasionFilter,
+      themeId: wishType,
+      payload,
+    });
 
-    const link = `${window.location.origin}/w/${wishId}`;
-
+    const link = result.url;
     setGeneratedLink(link);
     setIsGenerating(false);
 
     // Track analytics event
-    trackCustomEvent('card_created', { path: `/${config.type}`, cardId: wishId });
+    trackCustomEvent('card_created', { path: `/${config.type}`, cardId: result.slug });
   };
 
   const handleCopyLink = () => {

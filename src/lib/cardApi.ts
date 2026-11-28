@@ -1,5 +1,4 @@
 import type { CardDesign, StoredCardRecord, StoredCardType } from '../types';
-import { serializeCard } from '../utils';
 
 export interface CreateShortCardInput {
   cardType: StoredCardType;
@@ -31,57 +30,108 @@ export function getCanonicalBaseHost(): string {
     : 'https://preciouswishes.com';
 }
 
+function stripHeavyInlineDataUrls(design: CardDesign): CardDesign {
+  const copy: CardDesign = JSON.parse(JSON.stringify(design));
+  if (copy.backgroundImage?.startsWith('data:image')) delete copy.backgroundImage;
+  if (copy.coverImage?.startsWith('data:image')) delete copy.coverImage;
+  if (copy.coverStampImage?.startsWith('data:image')) delete copy.coverStampImage;
+  if (Array.isArray(copy.elements)) {
+    copy.elements = copy.elements.filter((el) => !(el.type === 'image' && el.src?.startsWith('data:image')));
+  }
+  return copy;
+}
+
+function buildShortResult(
+  baseHost: string,
+  slug: string,
+  input: CreateShortCardInput,
+  savedRemotely: boolean,
+  card?: StoredCardRecord
+): CreateShortCardResult {
+  const ogParams = new URLSearchParams({ slug });
+  if (input.recipientName) ogParams.set('r', input.recipientName);
+  if (input.senderName) ogParams.set('s', input.senderName);
+  if (input.themeId) ogParams.set('theme', input.themeId);
+  if (input.occasion) ogParams.set('occ', input.occasion);
+
+  return {
+    slug,
+    url: `${baseHost}/c/${slug}`,
+    ogImageUrl: `${baseHost}/api/og?${ogParams.toString()}`,
+    savedRemotely,
+    ...(card ? { card } : {}),
+  };
+}
+
 export async function createShortCard(input: CreateShortCardInput): Promise<CreateShortCardResult> {
   const baseHost = getCanonicalBaseHost();
 
   try {
-    const res = await fetch('/api/cards', {
+    let res = await fetch('/api/cards', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(input),
     });
 
+    // If uploaded photo data exceeds Vercel 4.5MB payload limit, retry once with compact inline images stripped
+    if (res.status === 413 && input.design) {
+      const compactInput: CreateShortCardInput = {
+        ...input,
+        design: stripHeavyInlineDataUrls(input.design),
+      };
+      res = await fetch('/api/cards', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(compactInput),
+      });
+    }
+
     if (res.ok) {
       const data = await res.json();
       if (data?.slug) {
-        const slug = String(data.slug);
-        const ogParams = new URLSearchParams({ slug });
-        if (input.recipientName) ogParams.set('r', input.recipientName);
-        if (input.senderName) ogParams.set('s', input.senderName);
-        if (input.themeId) ogParams.set('theme', input.themeId);
-        if (input.occasion) ogParams.set('occ', input.occasion);
-
-        return {
-          slug,
-          url: `${baseHost}/c/${slug}`,
-          ogImageUrl: `${baseHost}/api/og?${ogParams.toString()}`,
-          savedRemotely: true,
-          card: data.card,
-        };
+        return buildShortResult(baseHost, String(data.slug), input, true, data.card);
       }
     }
   } catch (err) {
-    console.warn('[cardApi] Primary /api/cards save fallback:', err);
+    console.warn('[cardApi] Primary /api/cards save warning:', err);
   }
 
-  // Fallback legacy /api/share or URL hash encoding if DB endpoint unreachable
+  // Secondary backend attempt via legacy /api/share if design is present
+  if (input.design) {
+    try {
+      const shareRes = await fetch('/api/share', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          design: input.design,
+          recipientName: input.recipientName,
+          senderName: input.senderName,
+          title: input.title,
+          message: input.message,
+          themeId: input.themeId,
+        }),
+      });
+      if (shareRes.ok) {
+        const shareData = await shareRes.json();
+        const slug = String(shareData?.slug || shareData?.id || '');
+        if (slug) {
+          return buildShortResult(baseHost, slug, input, true, shareData.card);
+        }
+      }
+    } catch (err) {
+      console.warn('[cardApi] Secondary /api/share fallback warning:', err);
+    }
+  }
+
+  // Never generate bloated multi-KB #card= links when backend storage fails;
+  // keep the URL short and signal savedRemotely: false so the UI can warn cleanly.
   const fallbackChars = '23456789abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ';
   let localSlug = '';
   for (let i = 0; i < 7; i++) {
     localSlug += fallbackChars.charAt(Math.floor(Math.random() * fallbackChars.length));
   }
 
-  let fallbackUrl = `${baseHost}/c/${localSlug}`;
-  if (input.design) {
-    fallbackUrl = `${baseHost}/c/${localSlug}#card=${serializeCard(input.design)}`;
-  }
-
-  return {
-    slug: localSlug,
-    url: fallbackUrl,
-    ogImageUrl: `${baseHost}/api/og?slug=${encodeURIComponent(localSlug)}`,
-    savedRemotely: false,
-  };
+  return buildShortResult(baseHost, localSlug, input, false);
 }
 
 export function getPreloadedInitialCard(slug?: string): StoredCardRecord | null {

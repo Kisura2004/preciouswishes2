@@ -168,6 +168,7 @@ export default function ChristmasCard({ initialCard }: { initialCard?: StoredCar
   const [generatedLink, setGeneratedLink] = useState('');
   const [isCopied, setIsCopied] = useState(false);
   const [showShareModal, setShowShareModal] = useState(false);
+  const [shareSaveWarning, setShareSaveWarning] = useState(false);
   const [showQrModal, setShowQrModal] = useState(false);
 
   // Audio & Animation states
@@ -275,10 +276,11 @@ export default function ChristmasCard({ initialCard }: { initialCard?: StoredCar
 
     const fullUrl = result.url;
     setGeneratedLink(fullUrl);
+    setShareSaveWarning(!result.savedRemotely);
     setIsGenerating(false);
     setShowShareModal(true);
 
-    if (navigator.clipboard) {
+    if (result.savedRemotely && navigator.clipboard) {
       navigator.clipboard.writeText(fullUrl).then(() => {
         setIsCopied(true);
         setTimeout(() => setIsCopied(false), 3000);
@@ -897,6 +899,20 @@ export default function ChristmasCard({ initialCard }: { initialCard?: StoredCar
             <p className="text-xs text-stone-300 font-light text-left">
               Send this private link to <strong className="text-amber-300 font-bold">{activeRecipient}</strong>. When they tap it, they will watch your 3D envelope unbox with falling snow!
             </p>
+
+            {shareSaveWarning && (
+              <div className="rounded-xl bg-red-950/70 border border-red-500/50 p-3 text-left text-[11px] text-red-200 space-y-1">
+                <p className="font-bold text-red-100">Connection interrupted while saving short link.</p>
+                <p>Please check your connection and tap Retry below so your recipient can open this card smoothly.</p>
+                <button
+                  type="button"
+                  onClick={handleGenerateLink}
+                  className="mt-1 px-3 py-1 rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold text-[11px] cursor-pointer"
+                >
+                  Retry Save
+                </button>
+              </div>
+            )}
 
             <div className="flex items-center gap-2">
               <input

@@ -1,4 +1,4 @@
-import { saveCardToDb, normalizeIncomingCard } from '../src/lib/server/cardDb';
+import { saveCardToDb, normalizeIncomingCard } from '../../src/lib/server/cardDb';
 
 export default async function handler(req: any, res: any) {
   res.setHeader('Content-Type', 'application/json');

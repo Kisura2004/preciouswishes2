@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
-import { getCardBySlug } from '../src/lib/server/cardDb';
-import { buildBaseOrigin, injectCardSeoHtml } from '../src/lib/server/cardMetadata';
+import { getCardBySlug } from '../../src/lib/server/cardDb';
+import { buildBaseOrigin, injectCardSeoHtml } from '../../src/lib/server/cardMetadata';
 
 let cachedTemplateHtml: string | null = null;
 

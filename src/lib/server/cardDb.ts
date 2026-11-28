@@ -1,11 +1,10 @@
 import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
-import dotenv from 'dotenv';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import type { CardDesign, StoredCardRecord, StoredCardType } from '../../types';
 
-// Load local env files when running outside Vite/Vercel injected runtime
+// Load local env files when running outside Vite/Vercel injected runtime (zero external deps)
 let envLoaded = false;
 function ensureEnvLoaded() {
   if (envLoaded) return;
@@ -13,12 +12,27 @@ function ensureEnvLoaded() {
   if (process.env.VERCEL) return;
   try {
     const cwd = process.cwd();
-    const envLocal = path.join(cwd, '.env.local');
-    const envDefault = path.join(cwd, '.env');
-    if (fs.existsSync(envLocal)) dotenv.config({ path: envLocal });
-    if (fs.existsSync(envDefault)) dotenv.config({ path: envDefault });
+    for (const fileName of ['.env.local', '.env']) {
+      const fullPath = path.join(cwd, fileName);
+      if (!fs.existsSync(fullPath)) continue;
+      const lines = fs.readFileSync(fullPath, 'utf8').split(/\r?\n/);
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line || line.startsWith('#')) continue;
+        const eqIdx = line.indexOf('=');
+        if (eqIdx <= 0) continue;
+        const key = line.slice(0, eqIdx).trim();
+        let val = line.slice(eqIdx + 1).trim();
+        if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+          val = val.slice(1, -1);
+        }
+        if (process.env[key] === undefined) {
+          process.env[key] = val;
+        }
+      }
+    }
   } catch {
-    // Ignore dotenv initialization errors in constrained environments
+    // Ignore local env loading errors in constrained environments
   }
 }
 
@@ -184,9 +198,17 @@ export function normalizeIncomingCard(input: SaveCardInput): Omit<StoredCardReco
     input.senderName || payload?.senderName || designSummary.senderName,
     80
   );
+  const defaultOccasion =
+    cardType === 'christmas'
+      ? 'christmas'
+      : cardType === 'halloween'
+        ? 'halloween'
+        : cardType === 'deepawali'
+          ? 'deepawali'
+          : 'birthday';
   const occasion =
-    cleanStr(input.occasion || payload?.occasion || designSummary.occasion || 'birthday', 48) ||
-    'birthday';
+    cleanStr(input.occasion || payload?.occasion || (design ? designSummary.occasion : '') || defaultOccasion, 48) ||
+    defaultOccasion;
   const themeId = cleanStr(
     input.themeId ||
       payload?.themeId ||
@@ -373,66 +395,104 @@ export async function saveCardToDb(input: SaveCardInput): Promise<{ slug: string
   return { slug: fallbackSlug, card: fallbackRecord, persistedToDb: false };
 }
 
+const LEGACY_FIRESTORE_BASE =
+  'https://firestore.googleapis.com/v1/projects/ai-studio-applet-webapp-25985/databases/ai-studio-preciouswishes-0e845a06-c331-4128-a02a-91829b9f9a5c/documents';
+
+function decodeFirestoreValue(val: any): any {
+  if (!val || typeof val !== 'object') return undefined;
+  if ('stringValue' in val) return val.stringValue;
+  if ('integerValue' in val) return Number(val.integerValue);
+  if ('doubleValue' in val) return Number(val.doubleValue);
+  if ('booleanValue' in val) return Boolean(val.booleanValue);
+  if ('nullValue' in val) return null;
+  if ('arrayValue' in val) {
+    return Array.isArray(val.arrayValue?.values) ? val.arrayValue.values.map(decodeFirestoreValue) : [];
+  }
+  if ('mapValue' in val) {
+    const out: Record<string, any> = {};
+    const fields = val.mapValue?.fields || {};
+    for (const [k, v] of Object.entries(fields)) {
+      out[k] = decodeFirestoreValue(v);
+    }
+    return out;
+  }
+  return undefined;
+}
+
+async function fetchFirestoreDocRest(collectionName: string, slug: string): Promise<Record<string, any> | null> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 2000);
+  try {
+    const res = await fetch(`${LEGACY_FIRESTORE_BASE}/${collectionName}/${encodeURIComponent(slug)}`, {
+      signal: controller.signal,
+    });
+    if (!res.ok) return null;
+    const json = (await res.json()) as { fields?: Record<string, any> };
+    if (!json?.fields) return null;
+    const decoded: Record<string, any> = {};
+    for (const [k, v] of Object.entries(json.fields)) {
+      decoded[k] = decodeFirestoreValue(v);
+    }
+    return decoded;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function fetchFromLegacyFirestore(slug: string): Promise<StoredCardRecord | null> {
   try {
-    const firebaseMod = await import('../firebase');
-    const timeout = new Promise<null>((resolve) => setTimeout(() => resolve(null), 2200));
+    const sharedData = await fetchFirestoreDocRest('shared_cards', slug);
+    if (sharedData?.design) {
+      const summary = inferDesignSummary(sharedData.design);
+      return {
+        slug,
+        cardType: 'studio',
+        recipientName: sharedData.recipient || summary.recipientName,
+        senderName: sharedData.sender || summary.senderName,
+        title: sharedData.title || summary.title,
+        message: sharedData.message || summary.message,
+        occasion: sharedData.occasion || summary.occasion,
+        themeId: summary.themeId,
+        fontPairing: summary.fontPairing,
+        mediaUrls: summary.mediaUrls,
+        design: sharedData.design,
+        payload: null,
+        createdAt: sharedData.createdAt || new Date().toISOString(),
+      };
+    }
 
-    const lookup = (async (): Promise<StoredCardRecord | null> => {
-      const sharedSnap = await firebaseMod.getDoc(firebaseMod.doc(firebaseMod.db, 'shared_cards', slug));
-      if (sharedSnap.exists()) {
-        const data = sharedSnap.data() as any;
-        if (data?.design) {
-          const summary = inferDesignSummary(data.design);
-          return {
-            slug,
-            cardType: 'studio',
-            recipientName: data.recipient || summary.recipientName,
-            senderName: data.sender || summary.senderName,
-            title: data.title || summary.title,
-            message: data.message || summary.message,
-            occasion: data.occasion || summary.occasion,
-            themeId: summary.themeId,
-            fontPairing: summary.fontPairing,
-            mediaUrls: summary.mediaUrls,
-            design: data.design,
-            payload: null,
-            createdAt: data.createdAt || new Date().toISOString(),
-          };
-        }
-      }
-
-      const wishSnap = await firebaseMod.getDoc(firebaseMod.doc(firebaseMod.db, 'interactive_wishes', slug));
-      if (wishSnap.exists()) {
-        const data = wishSnap.data() as any;
-          const cardType: StoredCardType =
-          data.theme === 'deepawali'
-            ? 'deepawali'
-            : data.theme === 'halloween'
-              ? 'halloween'
-              : data.theme === 'christmas'
-                ? 'christmas'
-                : data.quickWishType || slug.startsWith('qw_')
-                  ? 'quick_wish'
-                  : 'holiday';
-        return {
-          slug,
-          cardType,
-          recipientName: cleanStr(data.recipientName, 80),
-          senderName: cleanStr(data.senderName, 80),
-          title: cleanStr(data.templateTitle, 120),
-          message: cleanStr(data.customMessage, 800),
-          occasion: cleanStr(data.occasion || data.theme || 'birthday', 48),
-          themeId: cleanStr(data.themeId || data.deepawaliThemeId || data.halloweenThemeId || data.quickWishType || '', 64),
-          design: null,
-          payload: data,
-          createdAt: data.createdAt || new Date().toISOString(),
-        };
-      }
-      return null;
-    })();
-
-    return await Promise.race([lookup, timeout]);
+    const wishData = await fetchFirestoreDocRest('interactive_wishes', slug);
+    if (wishData) {
+      const cardType: StoredCardType =
+        wishData.theme === 'deepawali'
+          ? 'deepawali'
+          : wishData.theme === 'halloween'
+            ? 'halloween'
+            : wishData.theme === 'christmas'
+              ? 'christmas'
+              : wishData.quickWishType || slug.startsWith('qw_')
+                ? 'quick_wish'
+                : 'holiday';
+      return {
+        slug,
+        cardType,
+        recipientName: cleanStr(wishData.recipientName, 80),
+        senderName: cleanStr(wishData.senderName, 80),
+        title: cleanStr(wishData.templateTitle, 120),
+        message: cleanStr(wishData.customMessage, 800),
+        occasion: cleanStr(wishData.occasion || wishData.theme || 'birthday', 48),
+        themeId: cleanStr(
+          wishData.themeId || wishData.deepawaliThemeId || wishData.halloweenThemeId || wishData.quickWishType || '',
+          64
+        ),
+        design: null,
+        payload: wishData,
+        createdAt: wishData.createdAt || new Date().toISOString(),
+      };
+    }
+    return null;
   } catch {
     return null;
   }

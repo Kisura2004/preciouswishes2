@@ -109,6 +109,7 @@ const OCCASION_LABELS: Record<string, string> = {
   halloween: 'Halloween Greeting',
   deepawali: 'Deepawali Blessing',
   christmas: 'Holiday Greeting',
+  'holidays-christmas': 'Holiday Greeting',
   'get-well': 'Thinking of You',
   getwell: 'Thinking of You',
   'good-luck': 'Good Luck Wish',
@@ -126,22 +127,6 @@ export function resolveOgTheme(
   const key = (themeId || '').toLowerCase();
   const occ = (occasion || '').toLowerCase();
   const type = (cardType || '').toLowerCase();
-
-  if (key.includes('midnight') || key.includes('gold') || key.includes('foil') || key === 'luxury-foil' || key === 'monogram-foil') {
-    return THEME_PALETTES['midnight-gold'];
-  }
-  if (key.includes('botanical') || key.includes('fern') || key.includes('olive') || key.includes('clover') || key.includes('chamomile') || key.includes('matcha') || key.includes('pistachio')) {
-    return THEME_PALETTES['botanical-linen'];
-  }
-  if (key.includes('pop') || key.includes('ticket') || key.includes('swiss') || key.includes('cobalt') || key === 'birthday_energetic' || key === 'good_luck') {
-    return THEME_PALETTES['playful-pop'];
-  }
-  if (key.includes('terracotta') || key.includes('sienna') || key.includes('clay')) {
-    return THEME_PALETTES['terracotta-atelier'];
-  }
-  if (key.includes('vintage') || key.includes('letterpress') || key.includes('postcard') || key.includes('polaroid') || key.includes('heirloom')) {
-    return THEME_PALETTES['vintage-letterpress'];
-  }
 
   if (type === 'halloween' || occ === 'halloween') {
     return {
@@ -169,7 +154,7 @@ export function resolveOgTheme(
       pillText: '#FDE68A',
     };
   }
-  if (type === 'christmas' || occ === 'christmas') {
+  if (type === 'christmas' || occ === 'christmas' || occ === 'holidays-christmas') {
     return {
       ...THEME_PALETTES['vintage-letterpress'],
       outerBg: '#0E241C',
@@ -184,6 +169,21 @@ export function resolveOgTheme(
       pillText: '#FDE68A',
       isDark: true,
     };
+  }
+  if (key.includes('midnight') || key.includes('gold') || key.includes('foil') || key === 'luxury-foil' || key === 'monogram-foil') {
+    return THEME_PALETTES['midnight-gold'];
+  }
+  if (key.includes('botanical') || key.includes('fern') || key.includes('olive') || key.includes('clover') || key.includes('chamomile') || key.includes('matcha') || key.includes('pistachio')) {
+    return THEME_PALETTES['botanical-linen'];
+  }
+  if (key.includes('pop') || key.includes('ticket') || key.includes('swiss') || key.includes('cobalt') || key === 'birthday_energetic' || key === 'good_luck') {
+    return THEME_PALETTES['playful-pop'];
+  }
+  if (key.includes('terracotta') || key.includes('sienna') || key.includes('clay')) {
+    return THEME_PALETTES['terracotta-atelier'];
+  }
+  if (key.includes('vintage') || key.includes('letterpress') || key.includes('postcard') || key.includes('polaroid') || key.includes('heirloom')) {
+    return THEME_PALETTES['vintage-letterpress'];
   }
   if (occ === 'wedding' || occ === 'anniversary' || occ === 'sympathy' || occ === 'thank-you' || occ === 'thankyou') {
     return THEME_PALETTES['vintage-letterpress'];
@@ -521,7 +521,14 @@ export async function renderOgImagePng(input: OgRenderInput): Promise<Buffer> {
     },
   };
 
-  const svg = await satori(tree, {
+  const satoriFn: typeof satori =
+    typeof satori === 'function'
+      ? satori
+      : typeof (satori as any)?.default === 'function'
+        ? (satori as any).default
+        : (satori as any)?.default?.default;
+
+  const svg = await satoriFn(tree, {
     width: 1200,
     height: 630,
     fonts: [

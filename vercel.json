@@ -4,10 +4,10 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "functions": {
-    "api/og.ts": {
+    "api/og.js": {
       "includeFiles": "api/_fonts/*.woff"
     },
-    "api/card-page.ts": {
+    "api/card-page.js": {
       "includeFiles": "dist/index.html"
     }
   },
