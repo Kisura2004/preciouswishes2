@@ -19,15 +19,11 @@ export interface CustomElement {
 
 export interface SiteFeatures {
   interactiveWishCardEnabled: boolean;
-  halloweenWishCardEnabled: boolean;
-  deepawaliWishCardEnabled: boolean;
   festivalYear?: string;
 }
 
 export const DEFAULT_FEATURES: SiteFeatures = {
   interactiveWishCardEnabled: true,
-  halloweenWishCardEnabled: true,
-  deepawaliWishCardEnabled: true,
   festivalYear: 'auto',
 };
 

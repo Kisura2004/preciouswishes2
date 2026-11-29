@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { 
-  Copy, 
-  Check, 
+import {
+  Copy,
+  Check,
   ArrowRight,
   CheckCircle2,
   QrCode,
@@ -30,7 +30,7 @@ export default function QuickWish() {
   const [recipientName, setRecipientName] = useState('');
   const [selectedType, setSelectedType] = useState<QuickWishData['quickWishType']>('birthday_energetic');
   const [customMessage, setCustomMessage] = useState(QUICK_WISH_THEMES_CONFIG.birthday_energetic.defaultMessage);
-  
+
   const [isGenerating, setIsGenerating] = useState(false);
   const [generatedLink, setGeneratedLink] = useState('');
   const [isCopied, setIsCopied] = useState(false);
@@ -75,7 +75,7 @@ export default function QuickWish() {
       } else {
         globalSynth.playCheerChime();
       }
-    } catch {}
+    } catch { }
   };
 
   const handleGenerateAndCopyPreview = async (e?: React.FormEvent) => {
@@ -134,7 +134,7 @@ export default function QuickWish() {
       } else {
         globalSynth.playCheerChime();
       }
-    } catch {}
+    } catch { }
   };
 
   const handleCopyLink = () => {
@@ -160,7 +160,7 @@ export default function QuickWish() {
 
   return (
     <div className="min-h-screen bg-[#faf9f6] text-stone-900 font-sans selection:bg-amber-100 pb-16">
-      
+
       {/* MINIMAL HERO SECTION */}
       <section className="pt-8 pb-5 px-4 sm:px-6 text-center">
         <div className="max-w-2xl mx-auto space-y-2">
@@ -176,9 +176,9 @@ export default function QuickWish() {
       {/* CREATOR WIZARD - Strictly ordered: 1. Names -> 2. Vibes -> 3. Select Template -> 4. Message & Preview/Copy */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 mt-2">
         <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-stone-200/80 space-y-7">
-          
+
           <form onSubmit={handleGenerateAndCopyPreview} className="space-y-7">
-            
+
             {/* Step 1: Names (Both Optional) */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
@@ -238,11 +238,10 @@ export default function QuickWish() {
                       key={typeKey}
                       type="button"
                       onClick={() => handleTypeSelect(typeKey)}
-                      className={`p-3.5 rounded-2xl border text-left transition cursor-pointer flex flex-col justify-between gap-1.5 relative ${
-                        isSelected 
-                          ? 'border-stone-900 bg-stone-50 ring-2 ring-stone-900/10 shadow-xs' 
-                          : 'border-stone-200 hover:border-stone-300 bg-white'
-                      }`}
+                      className={`p-3.5 rounded-2xl border text-left transition cursor-pointer flex flex-col justify-between gap-1.5 relative ${isSelected
+                        ? 'border-stone-900 bg-stone-50 ring-2 ring-stone-900/10 shadow-xs'
+                        : 'border-stone-200 hover:border-stone-300 bg-white'
+                        }`}
                     >
                       <div className="flex items-center justify-between gap-2">
                         <h4 className="text-xs font-bold text-stone-950 font-serif">
@@ -270,7 +269,7 @@ export default function QuickWish() {
                   <span className="w-5 h-5 rounded-md bg-stone-900 text-white flex items-center justify-center text-[10px] font-bold">3</span>
                   <span>Select Template</span>
                 </span>
-                <span className="text-[11px] text-stone-400 font-light">Click card to select · Click Preview to view design</span>
+                <span className="text-[11px] text-stone-400 font-light">Click a card to select it · Click Preview to inspect full screen</span>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4">
@@ -281,20 +280,21 @@ export default function QuickWish() {
                       key={template.id}
                       onClick={() => {
                         setSelectedTemplateId(template.id);
-                        setPreviewModalTemplate(template);
                       }}
-                      className={`group relative rounded-2xl border overflow-hidden cursor-pointer transition-all duration-200 text-left flex flex-col justify-between bg-white ${
-                        isSelected 
-                          ? 'border-amber-600 ring-2 ring-amber-500/25 shadow-md -translate-y-0.5' 
-                          : 'border-stone-200 hover:border-stone-400 hover:shadow-xs'
-                      }`}
+                      className={`group relative rounded-2xl border overflow-hidden cursor-pointer transition-all duration-200 text-left flex flex-col justify-between bg-white ${isSelected
+                        ? 'border-amber-600 ring-2 ring-amber-500/25 shadow-md -translate-y-0.5'
+                        : 'border-stone-200 hover:border-stone-400 hover:shadow-xs'
+                        }`}
                     >
                       <div className="w-full aspect-[5/7] overflow-hidden bg-stone-100 relative">
                         <CardTemplatePreview
                           title={template.title}
+                          templateId={template.id}
+                          headline={template.headline}
+                          message={template.defaultMessage}
+                          image={template.image}
                           design={template.design}
-                          onlyBackground={true}
-                          priority={false}
+                          priority={true}
                           showHoverOverlay={false}
                           className="rounded-none border-0 shadow-none pointer-events-none"
                         />
@@ -304,21 +304,21 @@ export default function QuickWish() {
                             <span>Active</span>
                           </div>
                         )}
-                        {/* Hover Quick Preview Overlay */}
-                        <div className="absolute inset-0 bg-stone-950/25 backdrop-blur-[1px] opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-2 z-10 pointer-events-none">
+                        {/* Hover Select Indicator */}
+                        <div className="absolute inset-0 bg-stone-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-2 z-10 pointer-events-none">
                           <span className="px-3 py-1.5 rounded-xl bg-white text-stone-950 text-[11px] font-bold shadow-md flex items-center gap-1.5">
-                            <Eye size={12} className="text-amber-600" />
-                            <span>Click to Preview</span>
+                            <Check size={12} className="text-amber-600" />
+                            <span>{isSelected ? 'Selected' : 'Select Design'}</span>
                           </span>
                         </div>
                       </div>
 
-                      <div className="p-2.5 space-y-1 bg-white border-t border-stone-100">
+                      <div className="p-2.5 space-y-1.5 bg-white border-t border-stone-100">
                         <p className="text-xs font-bold text-stone-900 line-clamp-2 min-h-[32px] font-serif leading-snug">
                           {template.title}
                         </p>
-                        <div className="flex items-center justify-between gap-1 pt-0.5">
-                          <span className="text-[10px] font-mono text-amber-800 bg-amber-50/90 border border-amber-200/50 px-1.5 py-0.5 rounded capitalize truncate">
+                        <div className="flex items-center justify-between gap-1.5 pt-0.5">
+                          <span className="text-[10px] font-mono text-amber-800 bg-amber-50/90 border border-amber-200/50 px-1.5 py-0.5 rounded capitalize truncate min-w-0">
                             {template.tag || template.occasion}
                           </span>
                           <button
@@ -328,7 +328,7 @@ export default function QuickWish() {
                               setSelectedTemplateId(template.id);
                               setPreviewModalTemplate(template);
                             }}
-                            className="text-[11px] text-stone-500 hover:text-stone-900 font-semibold px-1.5 py-0.5 hover:bg-stone-100 rounded flex items-center gap-1 cursor-pointer transition"
+                            className="text-[11px] text-stone-600 hover:text-stone-950 font-semibold px-1.5 py-0.5 hover:bg-stone-100 rounded flex items-center gap-1 cursor-pointer transition shrink-0"
                             title="Preview full card"
                           >
                             <Eye size={11} />
@@ -401,7 +401,7 @@ export default function QuickWish() {
           {/* Generated Shareable Output Box */}
           {generatedLink && (
             <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-4 animate-fadeIn">
-              
+
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 text-emerald-800 text-xs font-bold">
                   <CheckCircle2 size={16} className="text-emerald-600" />
@@ -474,7 +474,7 @@ export default function QuickWish() {
 
       {/* EDITORIAL GUIDE & SEO ARTICLE FOR GOOGLE RANKING */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 pt-16 space-y-12">
-        
+
         {/* Anti-AI Slop, High Value Editorial Section */}
         <div className="space-y-6">
           <div className="border-b border-stone-200 pb-4">
@@ -620,9 +620,9 @@ export default function QuickWish() {
             </div>
 
             <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200 flex justify-center">
-              <img 
-                src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(generatedLink)}`} 
-                alt="QR Code to scan and unwrap greeting wish" 
+              <img
+                src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(generatedLink)}`}
+                alt="QR Code to scan and unwrap greeting wish"
                 width={176}
                 height={176}
                 loading="lazy"

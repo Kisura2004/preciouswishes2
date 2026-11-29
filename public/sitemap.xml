@@ -37,19 +37,7 @@
     <priority>0.98</priority>
   </url>
   <url>
-    <loc>https://preciouswishes.com/deepawali-card</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.98</priority>
-  </url>
-  <url>
     <loc>https://preciouswishes.com/greeting-card-generator</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.98</priority>
-  </url>
-  <url>
-    <loc>https://preciouswishes.com/halloween-card</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.98</priority>
@@ -83,6 +71,12 @@
     <lastmod>2026-06-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://preciouswishes.com/create</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.92</priority>
   </url>
   <url>
     <loc>https://preciouswishes.com/templates</loc>
@@ -122,12 +116,6 @@
   </url>
   <url>
     <loc>https://preciouswishes.com/templates/family-days</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://preciouswishes.com/templates/festivals</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
@@ -181,12 +169,6 @@
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://preciouswishes.com/blog/autumn-thanksgiving-wishes-gratitude-guide</loc>
-    <lastmod>2026-09-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.88</priority>
-  </url>
-  <url>
     <loc>https://preciouswishes.com/blog/choosing-ambient-soundscapes-for-greetings</loc>
     <lastmod>2026-05-11</lastmod>
     <changefreq>weekly</changefreq>
@@ -223,26 +205,8 @@
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://preciouswishes.com/blog/deepawali-diwali-wishes-guide-lights-prosperity-joy</loc>
-    <lastmod>2026-09-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.88</priority>
-  </url>
-  <url>
     <loc>https://preciouswishes.com/blog/digital-wedding-wishes-anniversary-etiquette</loc>
     <lastmod>2026-07-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.88</priority>
-  </url>
-  <url>
-    <loc>https://preciouswishes.com/blog/festival-wishes-around-the-world-traditions-and-etiquette</loc>
-    <lastmod>2026-09-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.88</priority>
-  </url>
-  <url>
-    <loc>https://preciouswishes.com/blog/halloween-wishes-greetings-messages-guide</loc>
-    <lastmod>2026-09-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
@@ -255,12 +219,6 @@
   <url>
     <loc>https://preciouswishes.com/blog/how-to-send-digital-greeting-card-instantly</loc>
     <lastmod>2026-09-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.88</priority>
-  </url>
-  <url>
-    <loc>https://preciouswishes.com/blog/how-to-write-cozy-thanksgiving-cards-and-gratitude-notes</loc>
-    <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
@@ -295,12 +253,6 @@
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://preciouswishes.com/blog/the-clay-diya-on-the-threshold-diwali-memories-across-distance</loc>
-    <lastmod>2026-10-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.88</priority>
-  </url>
-  <url>
     <loc>https://preciouswishes.com/blog/the-environmental-cost-of-paper-cards-vs-zero-waste-ecards</loc>
     <lastmod>2026-10-17</lastmod>
     <changefreq>weekly</changefreq>
@@ -329,12 +281,6 @@
     <lastmod>2026-10-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
-  </url>
-  <url>
-    <loc>https://preciouswishes.com/sitemap</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
   </url>
   <url>
     <loc>https://preciouswishes.com/about</loc>

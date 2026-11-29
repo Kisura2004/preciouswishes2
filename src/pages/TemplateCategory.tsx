@@ -16,7 +16,6 @@ import {
 import { OCCASIONS_LIST, QUICK_BUILD_TEMPLATES } from '../data/templatesCatalog';
 import { CATEGORY_CONTENT, CategoryContent } from '../data/categoryContent';
 import { OccasionIcon } from '../components/OccasionIcon';
-import { HalloweenWishCreator } from '../components/HalloweenWishCreator';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { CardTemplatePreview } from '../components/CardTemplatePreview';
 import { TemplatePreviewModal } from '../components/TemplatePreviewModal';
@@ -56,10 +55,6 @@ export default function TemplateCategory() {
     christmas: 'holidays-christmas',
     holiday: 'holidays-christmas',
     holidays: 'holidays-christmas',
-    festivals: 'festivals',
-    diwali: 'festivals',
-    deepawali: 'festivals',
-    eid: 'festivals',
     'family-days': 'family-days',
     mothersday: 'family-days',
     'mothers-day': 'family-days',
@@ -203,13 +198,14 @@ export default function TemplateCategory() {
             {content.tagline}
           </p>
           <div className="pt-2 flex flex-wrap gap-3 justify-center md:justify-start">
-            <Link
-              to={`/create?occasion=${occId}`}
+            <button
+              type="button"
+              onClick={() => navigate(`/create?occasion=${occId}`)}
               className="py-2.5 px-6 rounded-xl bg-stone-950 hover:bg-stone-900 text-white font-bold text-xs transition shadow-3xs flex items-center gap-1.5 cursor-pointer"
             >
               <span>Launch {occasionData.label} Canvas</span>
               <Send size={12} className="text-amber-400" />
-            </Link>
+            </button>
             <a
               href="#wishes-library"
               className="py-2.5 px-5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 font-bold text-xs transition border border-stone-200/80 cursor-pointer"
@@ -236,13 +232,6 @@ export default function TemplateCategory() {
           ))}
         </div>
       </section>
-
-      {/* BESPOKE HALLOWEEN THEME WISH CREATOR (FOR HALLOWEEN ROUTE) */}
-      {occId === 'halloween' && (
-        <section className="space-y-4">
-          <HalloweenWishCreator />
-        </section>
-      )}
 
       {/* MATCHING TEMPLATES SHOWCASE */}
       {(() => {

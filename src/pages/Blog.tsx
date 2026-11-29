@@ -9,12 +9,12 @@ import { isChristmasArticle, parseHumanDateToIso } from '../utils/articleUtils';
 type BlogFilterKey = 'all' | 'christmas' | 'birthdays' | 'etiquette' | 'guides';
 
 const BLOG_FILTERS: { key: BlogFilterKey; label: string; matches: (p: BlogPost) => boolean }[] = [
-  { key: 'all', label: 'All Guides', matches: () => true },
+  { key: 'all', label: 'All Articles', matches: () => true },
   { key: 'christmas', label: 'Christmas & Holidays', matches: (p) => isChristmasArticle(p) },
   {
     key: 'birthdays',
     label: 'Birthdays & Celebrations',
-    matches: (p) => /birthday|celebration|wedding|anniversary|girlfriend|diwali|halloween/i.test(`${p.category} ${p.slug}`),
+    matches: (p) => /birthday|celebration|wedding|anniversary|girlfriend/i.test(`${p.category} ${p.slug}`),
   },
   {
     key: 'etiquette',
@@ -87,7 +87,7 @@ export default function Blog() {
       <div className="text-center space-y-3 max-w-2xl mx-auto">
         <div className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3 py-1 text-[9px] font-mono font-bold uppercase tracking-widest text-stone-600 border border-stone-200/60">
           <BookOpen size={10} className="text-amber-700" />
-          <span>Editorial Guides &amp; Holiday Etiquette</span>
+          <span>PreciousWishes Blog &amp; Holiday Stories</span>
         </div>
         <h1 className="text-4xl sm:text-5xl font-extralight tracking-tight text-stone-900 leading-tight font-sans">
           The PreciousWishes <span className="font-serif italic font-light text-stone-950">Blog</span>

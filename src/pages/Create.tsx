@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   Type,
   Image as ImageIcon,
   Download,
   ChevronLeft,
+  ChevronRight,
   Palette,
   Plus,
   Trash2,
@@ -60,8 +61,7 @@ import {
   FONTS_LIST,
   TEXT_GRADIENTS,
   STOCK_PHOTOS_GALLERY,
-  STICKERS_GALLERY,
-  RATIO_PROFILES
+  STICKERS_GALLERY
 } from '../constants';
 import { MELODIES, globalSynth } from '../utils/audioSynth';
 import CardWorkspace from '../components/CardWorkspace';
@@ -85,6 +85,40 @@ export default function Create() {
 
   // Active Studio Settings Tab (Right Panel)
   const [activePanelTab, setActivePanelTab] = useState<StudioPanelTab>('inspector');
+  const studioTabsRef = useRef<HTMLDivElement>(null);
+  const panelBodyRef = useRef<HTMLDivElement>(null);
+  const [canScrollTabsLeft, setCanScrollTabsLeft] = useState(false);
+  const [canScrollTabsRight, setCanScrollTabsRight] = useState(false);
+
+  const updateStudioTabsScrollState = useCallback(() => {
+    const el = studioTabsRef.current;
+    if (!el) return;
+    setCanScrollTabsLeft(el.scrollLeft > 4);
+    setCanScrollTabsRight(el.scrollWidth - el.clientWidth - el.scrollLeft > 4);
+  }, []);
+
+  useEffect(() => {
+    const el = studioTabsRef.current;
+    if (!el) return;
+    const rafId = window.requestAnimationFrame(updateStudioTabsScrollState);
+    if (typeof ResizeObserver === 'undefined') {
+      return () => window.cancelAnimationFrame(rafId);
+    }
+    const ro = new ResizeObserver(() => {
+      window.requestAnimationFrame(updateStudioTabsScrollState);
+    });
+    ro.observe(el);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      ro.disconnect();
+    };
+  }, [updateStudioTabsScrollState]);
+
+  const scrollStudioTabs = (delta: number) => {
+    const el = studioTabsRef.current;
+    if (!el) return;
+    el.scrollBy({ left: delta, behavior: 'smooth' });
+  };
 
   // Preview Mode: 'flat' (Interactive Canvas Studio) or '3D' (Realistic Envelope Simulation)
   const [canvasOption, setCanvasOption] = useState<'flat' | '3D'>('flat');
@@ -324,11 +358,14 @@ export default function Create() {
         },
         {
           "@context": "https://schema.org",
-          "@type": "Product",
+          "@type": "SoftwareApplication",
           "name": "Card Studio Builder - Free Online E-Cards",
           "description": "Create, customize, and deliver bespoke digital greeting cards with music and 3D animations.",
           "image": "https://preciouswishes.com/preview-banner.png",
-          "brand": { "@type": "Brand", "name": "PreciousWishes" },
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "Web Browser",
+          "isAccessibleForFree": true,
+          "provider": { "@type": "Organization", "name": "PreciousWishes", "url": "https://preciouswishes.com" },
           "offers": {
             "@type": "Offer",
             "price": "0",
@@ -701,46 +738,42 @@ export default function Create() {
 
           <div className="h-4 w-px bg-stone-200 hidden sm:block shrink-0" />
 
-          {/* Occasion Selector Pill with OccasionIcon */}
-          <div className="flex items-center gap-1 shrink-0" title={`Card Occasion: ${currentOccasionObj.label}`}>
-            <h1 className="text-xs font-bold text-stone-900 flex items-center gap-1 font-serif m-0">
-              <OccasionIcon id={design.occasion || 'birthday'} size={14} className="text-amber-600 shrink-0" />
-              <span>{currentOccasionObj.label} Card Studio</span>
+          {/* Occasion Title */}
+          <div className="flex items-center gap-1.5 shrink-0" title={`Card Occasion: ${currentOccasionObj.label}`}>
+            <h1 className="text-xs sm:text-sm font-bold text-stone-900 flex items-center gap-1.5 font-serif m-0">
+              <OccasionIcon id={design.occasion || 'birthday'} size={15} className="text-amber-600 shrink-0" />
+              <span>{currentOccasionObj.label} Card</span>
             </h1>
           </div>
-
-          <span className="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full bg-stone-100 border border-stone-200 text-[10px] font-mono font-bold text-stone-600">
-            5:7 Portrait
-          </span>
         </div>
 
-        {/* Center: View Switcher (Studio Canvas vs 3D Simulation) */}
+        {/* Center: View Switcher (Edit Card vs Preview 3D) */}
         <div className="flex items-center gap-1 sm:gap-2 shrink-0">
           <div className="flex items-center bg-stone-100 p-0.5 rounded-xl border border-stone-200 shrink-0">
             <button
               type="button"
               onClick={() => setCanvasOption('flat')}
-              className={`px-1.5 sm:px-3 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1 cursor-pointer ${canvasOption === 'flat'
+              className={`px-2 sm:px-3 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1 cursor-pointer ${canvasOption === 'flat'
                 ? 'bg-stone-900 text-white shadow-xs'
                 : 'text-stone-600 hover:text-stone-900'
                 }`}
-              title="Live Interactive Editing Canvas"
+              title="Edit card layout and text"
             >
               <Layers size={13} />
-              <span className="hidden sm:inline">Studio Canvas</span>
-              <span className="sm:hidden text-[10px] xs:text-[11px]">Canvas</span>
+              <span className="hidden sm:inline">Edit Card</span>
+              <span className="sm:hidden text-[10px] xs:text-[11px]">Edit</span>
             </button>
             <button
               type="button"
               onClick={() => setCanvasOption('3D')}
-              className={`px-1.5 sm:px-3 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1 cursor-pointer ${canvasOption === '3D'
+              className={`px-2 sm:px-3 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1 cursor-pointer ${canvasOption === '3D'
                 ? 'bg-stone-900 text-white shadow-xs'
                 : 'text-stone-600 hover:text-stone-900'
                 }`}
-              title="Interactive 3D Envelope Simulation"
+              title="Preview 3D folding envelope opening"
             >
               <Eye size={13} />
-              <span className="hidden sm:inline">3D Simulation</span>
+              <span className="hidden sm:inline">Preview 3D</span>
               <span className="sm:hidden text-[10px] xs:text-[11px]">3D</span>
             </button>
           </div>
@@ -806,6 +839,18 @@ export default function Create() {
               <ZoomIn size={13} />
             </button>
           </div>
+
+          <button
+            type="button"
+            onClick={generateShareableLink}
+            disabled={isGeneratingShare}
+            className="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-xs shadow-xs transition cursor-pointer flex items-center gap-1.5 shrink-0 disabled:opacity-60"
+            title="Create a short shareable link for this card"
+          >
+            <Send size={12} className="shrink-0" />
+            <span className="hidden sm:inline">{isGeneratingShare ? 'Creating...' : 'Share Card'}</span>
+            <span className="sm:hidden">{isGeneratingShare ? '...' : 'Share'}</span>
+          </button>
         </div>
 
       </header>
@@ -1129,6 +1174,8 @@ export default function Create() {
                   setSelectedElementId(id);
                   if (id) {
                     setActivePanelTab('inspector');
+                    studioTabsRef.current?.scrollTo({ left: 0, behavior: 'smooth' });
+                    panelBodyRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
                   }
                 }}
                 onRequestCakesTab={() => {
@@ -1156,8 +1203,8 @@ export default function Create() {
             <div className="flex items-center gap-1.5 shrink-0 truncate">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
               <span className="truncate font-semibold text-stone-700 text-xs">
-                {canvasOption === 'flat' ? 'Live Canvas' : '3D Simulation'}
-                <span className="hidden sm:inline font-normal text-stone-500"> • {RATIO_PROFILES[design.aspectRatio || 'portrait']?.name}</span>
+                {canvasOption === 'flat' ? 'Editing Card' : '3D Envelope Preview'}
+                <span className="hidden sm:inline font-normal text-stone-500"> · Ready to share anytime</span>
               </span>
             </div>
 
@@ -1179,12 +1226,13 @@ export default function Create() {
               <button
                 type="button"
                 onClick={() => generateShareableLink()}
+                disabled={isGeneratingShare}
                 aria-label="Share card with a private web link"
-                className="px-3 sm:px-4 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 hover:from-amber-300 hover:to-amber-200 text-stone-950 text-xs font-black tracking-wide transition flex items-center gap-1 sm:gap-1.5 cursor-pointer shadow-sm hover:shadow-md border border-amber-300/80 active:scale-95 shrink-0"
+                className="px-3 sm:px-4 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 hover:from-amber-300 hover:to-amber-200 text-stone-950 text-xs font-black tracking-wide transition flex items-center gap-1 sm:gap-1.5 cursor-pointer shadow-sm hover:shadow-md border border-amber-300/80 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed shrink-0"
                 title="Generate private web link to share your card"
               >
                 <Send size={12} className="text-stone-950 shrink-0" />
-                <span>Share Link</span>
+                <span>{isGeneratingShare ? 'Creating...' : 'Share Link'}</span>
               </button>
             </div>
           </div>
@@ -1197,41 +1245,100 @@ export default function Create() {
           aria-label="Studio tools and inspector settings"
           className="order-2 lg:order-1 flex-1 lg:flex-none w-full lg:w-[390px] xl:w-[430px] lg:h-full bg-white border-r-0 lg:border-r border-stone-200/90 flex flex-col shadow-lg z-20 shrink-0 overflow-hidden"
         >
-          {/* TOP STUDIO NAVIGATION TABS (High-quality Lucide icons) */}
-          <div className="px-3 pt-2.5 sm:pt-3 border-b border-stone-200/90 bg-stone-50/70 shrink-0">
-            <div className="flex gap-1 overflow-x-auto scrollbar-none pb-2.5">
-              {[
-                { id: 'inspector' as StudioPanelTab, label: 'Inspector', icon: SlidersHorizontal },
-                { id: 'text' as StudioPanelTab, label: 'Text', icon: Type },
-                { id: 'photos' as StudioPanelTab, label: 'Photos', icon: ImageIcon },
-                { id: 'graphics' as StudioPanelTab, label: 'Graphics', icon: Smile },
-                { id: 'style' as StudioPanelTab, label: 'Paper & Color', icon: Palette },
-                { id: 'audio' as StudioPanelTab, label: 'Soundtrack', icon: Music },
-                { id: 'templates' as StudioPanelTab, label: 'Templates', icon: LayoutTemplate },
-              ].map((tab) => {
-                const isActive = activePanelTab === tab.id;
-                const Icon = tab.icon;
+          {/* TOP STUDIO NAVIGATION TABS (High-quality Lucide icons with non-overlapping scroll arrows) */}
+          <div className="px-2.5 sm:px-3 pt-2.5 sm:pt-3 pb-2.5 border-b border-stone-200/90 bg-stone-50/70 shrink-0">
+            <div className="flex items-center gap-1.5">
+              {canScrollTabsLeft && (
+                <button
+                  type="button"
+                  onClick={() => scrollStudioTabs(-180)}
+                  aria-label="Scroll left to earlier options"
+                  title="Earlier options"
+                  className="h-8 w-7 rounded-xl bg-white border border-stone-200 shadow-xs hover:border-stone-400 hover:bg-stone-100 text-stone-700 flex items-center justify-center transition cursor-pointer shrink-0"
+                >
+                  <ChevronLeft size={14} />
+                </button>
+              )}
 
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setActivePanelTab(tab.id)}
-                    className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer ${isActive
-                      ? 'bg-stone-900 text-white shadow-xs'
-                      : 'bg-white border border-stone-200 text-stone-600 hover:text-stone-900 hover:bg-stone-100'
-                      }`}
-                  >
-                    <Icon size={14} className={isActive ? 'text-amber-400' : 'text-stone-400'} />
-                    <span>{tab.label}</span>
-                  </button>
-                );
-              })}
+              <div className="relative flex-1 min-w-0">
+                <div
+                  ref={studioTabsRef}
+                  onScroll={updateStudioTabsScrollState}
+                  onWheel={(e) => {
+                    const el = e.currentTarget;
+                    if (el.scrollWidth > el.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+                      el.scrollLeft += e.deltaY;
+                    }
+                  }}
+                  className="flex gap-1.5 overflow-x-auto scrollbar-none scroll-smooth"
+                >
+                  {[
+                    {
+                      id: 'inspector' as StudioPanelTab,
+                      label: selectedElement
+                        ? selectedElement.type === 'text'
+                          ? 'Edit Text'
+                          : selectedElement.type === 'image'
+                          ? 'Edit Photo'
+                          : 'Edit Sticker'
+                        : 'Card & Names',
+                      icon: SlidersHorizontal,
+                    },
+                    { id: 'templates' as StudioPanelTab, label: 'Templates', icon: LayoutTemplate },
+                    { id: 'text' as StudioPanelTab, label: 'Text', icon: Type },
+                    { id: 'photos' as StudioPanelTab, label: 'Photos', icon: ImageIcon },
+                    { id: 'graphics' as StudioPanelTab, label: 'Stickers', icon: Smile },
+                    { id: 'style' as StudioPanelTab, label: 'Colors & Paper', icon: Palette },
+                    { id: 'audio' as StudioPanelTab, label: 'Music', icon: Music },
+                  ].map((tab) => {
+                    const isActive = activePanelTab === tab.id;
+                    const Icon = tab.icon;
+
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={(e) => {
+                          setActivePanelTab(tab.id);
+                          e.currentTarget.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                        }}
+                        className={`flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap shrink-0 cursor-pointer ${isActive
+                          ? 'bg-stone-900 text-white shadow-xs'
+                          : 'bg-white border border-stone-200 text-stone-600 hover:text-stone-900 hover:bg-stone-100'
+                          }`}
+                      >
+                        <Icon size={14} className={isActive ? 'text-amber-400' : 'text-stone-400'} />
+                        <span>{tab.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {canScrollTabsLeft && (
+                  <div className="pointer-events-none absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-stone-50/90 to-transparent" />
+                )}
+                {canScrollTabsRight && (
+                  <div className="pointer-events-none absolute inset-y-0 right-0 w-5 bg-gradient-to-l from-stone-50/95 to-transparent" />
+                )}
+              </div>
+
+              {canScrollTabsRight && (
+                <button
+                  type="button"
+                  onClick={() => scrollStudioTabs(180)}
+                  aria-label="More studio options: Stickers, Colors & Paper, Music"
+                  title="More options: Stickers, Colors & Paper, Music"
+                  className="h-8 px-2 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300/90 shadow-xs text-stone-900 text-[11px] font-bold flex items-center gap-0.5 transition cursor-pointer shrink-0"
+                >
+                  <span>More</span>
+                  <ChevronRight size={13} />
+                </button>
+              )}
             </div>
           </div>
 
           {/* PANEL SCROLLABLE CONTENT BODY */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-4">
+          <div ref={panelBodyRef} className="flex-1 overflow-y-auto p-4 space-y-4">
 
             {/* 1. INSPECTOR TAB (Adapts to selected element, or shows Card Canvas properties if none selected) */}
             {activePanelTab === 'inspector' && (
@@ -1400,8 +1507,112 @@ export default function Create() {
                                   }`}
                               >
                                 {grad.name}
-                              </button>
-                            ))}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+
+                        {/* Text Effects: Outline, Drop Shadow & Glow */}
+                        <div className="space-y-2.5 p-3 bg-stone-50 rounded-2xl border border-stone-200/80">
+                          <label className="text-[10px] font-bold text-stone-500 uppercase font-mono block">Text Effects</label>
+
+                          <div className="space-y-1">
+                            <div className="flex items-center justify-between text-[11px] font-semibold text-stone-700">
+                              <span>Outline / Stroke</span>
+                              <div className="flex items-center gap-1.5">
+                                <span className="font-mono text-[10px] text-stone-500">{selectedElement.textBorderWidth || 0}px</span>
+                                <input
+                                  type="color"
+                                  value={selectedElement.textBorderColor || '#000000'}
+                                  onChange={(e) => {
+                                    const updated = design.elements.map(item => item.id === selectedElement.id ? { ...item, textBorderColor: e.target.value } : item);
+                                    setDesign({ ...design, elements: updated });
+                                  }}
+                                  className="h-5 w-5 rounded border border-stone-300 bg-white cursor-pointer p-0"
+                                  title="Outline Color"
+                                />
+                              </div>
+                            </div>
+                            <input
+                              type="range"
+                              min={0}
+                              max={12}
+                              value={selectedElement.textBorderWidth || 0}
+                              onChange={(e) => {
+                                const val = Number(e.target.value);
+                                const updated = design.elements.map(item => item.id === selectedElement.id ? { ...item, textBorderWidth: val, textBorderColor: item.textBorderColor || '#000000' } : item);
+                                setDesign({ ...design, elements: updated });
+                              }}
+                              className="w-full accent-amber-500 cursor-pointer"
+                            />
+                          </div>
+
+                          <div className="space-y-1">
+                            <div className="flex items-center justify-between text-[11px] font-semibold text-stone-700">
+                              <span>Drop Shadow</span>
+                              <div className="flex items-center gap-1.5">
+                                <span className="font-mono text-[10px] text-stone-500">{selectedElement.textShadowBlur || 0}px</span>
+                                <input
+                                  type="color"
+                                  value={selectedElement.textShadowColor && selectedElement.textShadowColor.startsWith('#') ? selectedElement.textShadowColor : '#000000'}
+                                  onChange={(e) => {
+                                    const updated = design.elements.map(item => item.id === selectedElement.id ? { ...item, textShadowColor: e.target.value } : item);
+                                    setDesign({ ...design, elements: updated });
+                                  }}
+                                  className="h-5 w-5 rounded border border-stone-300 bg-white cursor-pointer p-0"
+                                  title="Shadow Color"
+                                />
+                              </div>
+                            </div>
+                            <input
+                              type="range"
+                              min={0}
+                              max={30}
+                              value={selectedElement.textShadowBlur || 0}
+                              onChange={(e) => {
+                                const val = Number(e.target.value);
+                                const updated = design.elements.map(item => item.id === selectedElement.id ? {
+                                  ...item,
+                                  textShadowBlur: val,
+                                  textShadowColor: item.textShadowColor || '#000000',
+                                  textShadowOffsetX: 2,
+                                  textShadowOffsetY: 2,
+                                } : item);
+                                setDesign({ ...design, elements: updated });
+                              }}
+                              className="w-full accent-amber-500 cursor-pointer"
+                            />
+                          </div>
+
+                          <div className="space-y-1">
+                            <div className="flex items-center justify-between text-[11px] font-semibold text-stone-700">
+                              <span>Glow Effect</span>
+                              <div className="flex items-center gap-1.5">
+                                <span className="font-mono text-[10px] text-stone-500">{selectedElement.textGlowRadius || 0}px</span>
+                                <input
+                                  type="color"
+                                  value={selectedElement.textGlowColor || '#f59e0b'}
+                                  onChange={(e) => {
+                                    const updated = design.elements.map(item => item.id === selectedElement.id ? { ...item, textGlowColor: e.target.value } : item);
+                                    setDesign({ ...design, elements: updated });
+                                  }}
+                                  className="h-5 w-5 rounded border border-stone-300 bg-white cursor-pointer p-0"
+                                  title="Glow Color"
+                                />
+                              </div>
+                            </div>
+                            <input
+                              type="range"
+                              min={0}
+                              max={35}
+                              value={selectedElement.textGlowRadius || 0}
+                              onChange={(e) => {
+                                const val = Number(e.target.value);
+                                const updated = design.elements.map(item => item.id === selectedElement.id ? { ...item, textGlowRadius: val, textGlowColor: item.textGlowColor || '#f59e0b' } : item);
+                                setDesign({ ...design, elements: updated });
+                              }}
+                              className="w-full accent-amber-500 cursor-pointer"
+                            />
                           </div>
                         </div>
                       </div>
@@ -1451,14 +1662,26 @@ export default function Create() {
                         </div>
 
                         {/* Actions */}
-                        <div className="grid grid-cols-2 gap-2">
+                        <div className="grid grid-cols-3 gap-2">
                           <button
                             type="button"
                             onClick={() => setCroppingImageEl(selectedElement)}
-                            className="py-2.5 px-3 bg-stone-900 hover:bg-stone-800 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer shadow-3xs"
+                            className="py-2.5 px-2 bg-stone-900 hover:bg-stone-800 text-white rounded-xl text-[11px] font-bold flex items-center justify-center gap-1 transition cursor-pointer shadow-3xs"
                           >
-                            <Crop size={14} />
-                            <span>Crop Photo</span>
+                            <Crop size={13} />
+                            <span>Crop</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setActivePanelTab('photos');
+                              setPhotosSubView('upload');
+                            }}
+                            className="py-2.5 px-2 bg-stone-100 hover:bg-stone-200 text-stone-800 border border-stone-200 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1 transition cursor-pointer shadow-3xs"
+                          >
+                            <Upload size={13} />
+                            <span>Replace</span>
                           </button>
 
                           <button
@@ -1467,10 +1690,10 @@ export default function Create() {
                               setActivePanelTab('photos');
                               setPhotosSubView('cakes');
                             }}
-                            className="py-2.5 px-3 bg-amber-400 hover:bg-amber-300 text-stone-950 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer shadow-3xs"
+                            className="py-2.5 px-2 bg-amber-400 hover:bg-amber-300 text-stone-950 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1 transition cursor-pointer shadow-3xs"
                           >
-                            <CakeIcon size={14} />
-                            <span>Pick Cake</span>
+                            <CakeIcon size={13} />
+                            <span>Cakes</span>
                           </button>
                         </div>
                       </div>
@@ -1572,81 +1795,72 @@ export default function Create() {
                     </div>
                   </div>
                 ) : (
-                  /* Canvas / Paper Global Properties (When nothing selected) */
+                  /* Friendly Card Setup (When nothing selected on canvas) */
                   <div className="space-y-4">
                     <div className="border-b border-stone-200 pb-2.5">
-                      <h4 className="text-xs font-bold text-stone-900 uppercase font-mono tracking-wider">
-                        Card Canvas Settings
+                      <h4 className="text-sm font-bold text-stone-900 font-serif">
+                        Personalize Your Card
                       </h4>
-                      <p className="text-[11px] text-stone-500 font-normal mt-0.5">
-                        Select background paper color, presets, card aspect ratio, or music. Click any item on the card to edit its properties.
+                      <p className="text-[11px] text-stone-500 font-normal mt-0.5 leading-relaxed">
+                        Add names and update your greeting below, or tap any text or photo on the card to adjust it.
                       </p>
                     </div>
 
-                    {/* Share & Download Card Quick Actions */}
-                    <div className="p-3.5 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 shadow-2xs space-y-2.5">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-amber-950 flex items-center gap-1.5 font-serif">
-                          <Send size={13} className="text-amber-600" />
-                          <span>Share & Export Card</span>
-                        </span>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-amber-200/80 text-amber-950 font-bold">
-                          Ready
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-stone-600 leading-snug">
-                        Add names for a personalized WhatsApp/iMessage preview card, or share a short 3D link immediately.
-                      </p>
+                    {/* Step 1: Names & Direct Greeting Message */}
+                    <div className="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/90 space-y-3">
                       <div className="grid grid-cols-2 gap-2">
                         <div>
-                          <label className="block text-[10px] font-bold text-stone-600 mb-0.5">To (Recipient)</label>
+                          <label className="block text-[10px] font-bold text-stone-700 mb-0.5">To (Recipient)</label>
                           <input
                             type="text"
                             value={design.recipientName || ''}
                             onChange={(e) => setDesign(prev => ({ ...prev, recipientName: e.target.value }), false)}
                             placeholder="e.g. Elena"
-                            className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-amber-200/90 text-xs text-stone-900 focus:outline-none focus:border-amber-500"
+                            className="w-full px-2.5 py-2 rounded-lg bg-white border border-amber-200/90 text-xs text-stone-900 focus:outline-none focus:border-amber-500"
                           />
                         </div>
                         <div>
-                          <label className="block text-[10px] font-bold text-stone-600 mb-0.5">From (Your Name)</label>
+                          <label className="block text-[10px] font-bold text-stone-700 mb-0.5">From (Your Name)</label>
                           <input
                             type="text"
                             value={design.senderName || ''}
                             onChange={(e) => setDesign(prev => ({ ...prev, senderName: e.target.value }), false)}
                             placeholder="e.g. Maya"
-                            className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-amber-200/90 text-xs text-stone-900 focus:outline-none focus:border-amber-500"
+                            className="w-full px-2.5 py-2 rounded-lg bg-white border border-amber-200/90 text-xs text-stone-900 focus:outline-none focus:border-amber-500"
                           />
                         </div>
                       </div>
-                      <div className="grid grid-cols-2 gap-2 pt-1">
-                        <button
-                          type="button"
-                          onClick={() => generateShareableLink()}
-                          disabled={isGeneratingShare}
-                          className="py-2 px-3 rounded-xl bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 hover:from-amber-300 hover:to-amber-200 text-stone-950 text-xs font-black transition flex items-center justify-center gap-1.5 cursor-pointer shadow-3xs border border-amber-300 active:scale-95 disabled:opacity-60"
-                          title="Generate private web link to share your card"
-                        >
-                          <Send size={12} className="text-stone-950" />
-                          <span>{isGeneratingShare ? 'Creating...' : 'Share Link'}</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => executeDownloadImage()}
-                          disabled={isExportingImage}
-                          className="py-2 px-3 rounded-xl bg-white hover:bg-stone-50 text-stone-900 border border-stone-200 text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer shadow-3xs active:scale-95 disabled:opacity-50"
-                          title="Save card design as PNG image"
-                        >
-                          <Download size={12} className={isExportingImage ? 'animate-bounce text-amber-500' : 'text-stone-700'} />
-                          <span>{isExportingImage ? 'Exporting...' : 'Download'}</span>
-                        </button>
-                      </div>
-                    </div>
 
-                    {/* Portrait Canvas Info */}
-                    <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-stone-50 border border-stone-200/80 text-[11px] text-stone-600">
-                      <span className="font-bold text-stone-800">Card Format</span>
-                      <span className="font-mono font-semibold text-amber-800 bg-amber-100/70 px-2 py-0.5 rounded-md">5:7 Portrait</span>
+                      {(() => {
+                        const msgEl =
+                          design.elements.find(
+                            (e) =>
+                              e.type === 'text' &&
+                              (e.id?.endsWith('-msg') || e.id?.includes('message') || e.id === 'init_msg')
+                          ) ||
+                          design.elements.filter((e) => e.type === 'text')[1] ||
+                          design.elements.find((e) => e.type === 'text');
+                        if (!msgEl) return null;
+                        return (
+                          <div>
+                            <label className="block text-[10px] font-bold text-stone-700 mb-0.5">
+                              Card Message
+                            </label>
+                            <textarea
+                              rows={3}
+                              value={msgEl.text || ''}
+                              onChange={(e) => {
+                                const updated = design.elements.map((item) =>
+                                  item.id === msgEl.id ? { ...item, text: e.target.value } : item
+                                );
+                                setDesign({ ...design, elements: updated }, false);
+                              }}
+                              placeholder="Write your heartfelt message..."
+                              className="w-full px-2.5 py-2 rounded-lg bg-white border border-amber-200/90 text-xs text-stone-900 focus:outline-none focus:border-amber-500 leading-relaxed"
+                            />
+                          </div>
+                        );
+                      })()}
                     </div>
 
                     {/* Quick Curated Stationery & Font Pairing Switcher */}
@@ -2508,9 +2722,7 @@ export default function Create() {
                     'graduation',
                     'getwell',
                     'sympathy',
-                    'holidays-christmas',
-                    'halloween',
-                    'deepawali'
+                    'holidays-christmas'
                   ].map(occ => (
                     <button
                       key={occ}

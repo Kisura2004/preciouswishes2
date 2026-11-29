@@ -10,7 +10,7 @@
         },
         "features": {
           "type": "map",
-          "description": "Active module toggles: interactiveWishCardEnabled, halloweenWishCardEnabled, deepawaliWishCardEnabled, festivalYear"
+          "description": "Active module toggles: interactiveWishCardEnabled, festivalYear"
         },
         "updatedAt": {
           "type": "string",

@@ -19,14 +19,14 @@ export default function Footer() {
   const occasionLinks = [
     { label: 'Birthday Cards', path: '/templates/birthday' },
     { label: 'Congratulations', path: '/templates/congratulations' },
-    { label: 'Thank You Notes', path: '/templates/thankyou' },
+    { label: 'Thank You Notes', path: '/templates/thank-you' },
     { label: 'Wedding & Anniversary', path: '/templates/wedding' },
-    { label: 'Get Well Soon', path: '/templates/getwell' },
+    { label: 'Get Well Soon', path: '/templates/get-well' },
   ];
 
   const companyLinks = [
     { label: 'About', path: '/about' },
-    { label: 'Blog & Guides', path: '/blog' },
+    { label: 'Blog', path: '/blog' },
     { label: 'Editorial Policy', path: '/editorial-policy' },
     { label: 'FAQ', path: '/faq' },
     { label: 'Contact', path: '/contact' },

@@ -229,33 +229,6 @@ export const MELODIES: Record<string, MelodyTrack> = {
       'C2', 'E2', 'G2', 'C3'
     ]
   },
-  halloween: {
-    title: 'Spooky Haunted Eve (Gothic Chamber)',
-    bpm: 104,
-    timeSignature: [4, 4],
-    orchestration: 'Gothic Chamber Trio: Contrabass Ostinato, Spooky Harpsichord & Cathedral Organ',
-    instruments: ['Cathedral Pipe Organ / Theremin', 'Spooky Harpsichord', 'Pizzicato Contrabass', 'Muted Clockwork Percussion'],
-    grooveStyle: 'gothic',
-    notes: [
-      { note: 'D4', duration: 1.0 }, { note: 'F4', duration: 1.0 }, { note: 'A4', duration: 1.0 }, { note: 'G#4', duration: 1.5 },
-      { note: 'E4', duration: 0.5 }, { note: 'F4', duration: 2.0 },
-      { note: 'D4', duration: 1.0 }, { note: 'F4', duration: 1.0 }, { note: 'G#4', duration: 1.0 }, { note: 'A4', duration: 1.5 },
-      { note: 'D5', duration: 0.5 }, { note: 'C#5', duration: 2.0 },
-      { note: 'D5', duration: 1.0 }, { note: 'A#4', duration: 1.0 }, { note: 'A4', duration: 1.0 }, { note: 'F4', duration: 1.0 },
-      { note: 'D#4', duration: 1.5 }, { note: 'D4', duration: 2.5 },
-      { note: 'REST', duration: 1.0 }
-    ],
-    chords: [
-      ['D2', 'A2', 'D3', 'F3'],
-      ['G2', 'D3', 'G3', 'Bb3'],
-      ['A2', 'E3', 'G3', 'C#4'],
-      ['D2', 'A2', 'D3', 'F3'],
-      ['Bb1', 'F2', 'Bb2', 'D3'],
-      ['A1', 'E2', 'A2', 'C#3'],
-      ['D1', 'A1', 'D2', 'F2']
-    ],
-    bassNotes: ['D1', 'F1', 'Ab1', 'A1', 'G1', 'Bb1', 'C#2', 'D2', 'Bb1', 'A1', 'D1']
-  },
   getwell: {
     title: 'Gymnopédie No. 1 (Therapeutic)',
     bpm: 64,
@@ -357,46 +330,6 @@ export const MELODIES: Record<string, MelodyTrack> = {
       ['D3', 'F#3', 'A3'], ['G2', 'D3', 'G3', 'B3']
     ],
     bassNotes: ['G1', 'D2', 'D2', 'G1', 'G1', 'C2', 'D2', 'G1']
-  },
-  deepawali: {
-    title: 'Sacred Diwali Raag of Lights',
-    bpm: 96,
-    timeSignature: [4, 4],
-    orchestration: 'Indian Classical Trio: Plucked Sitar, Resonant Tanpura & Classical Tabla',
-    instruments: ['Plucked Sitar with Meend', 'Harmonium & Chikari Strums', 'Resonant Tanpura Drone', 'Classical Tabla / Mridangam'],
-    grooveStyle: 'indian',
-    notes: [
-      { note: 'C4', duration: 1.5 }, { note: 'D4', duration: 0.5 }, { note: 'E4', duration: 1.0 }, { note: 'G4', duration: 1.0 },
-      { note: 'A4', duration: 2.0 }, { note: 'C5', duration: 2.0 }, { note: 'D5', duration: 2.0 },
-      { note: 'C5', duration: 1.5 }, { note: 'A4', duration: 0.5 }, { note: 'G4', duration: 2.0 },
-      { note: 'E4', duration: 1.5 }, { note: 'D4', duration: 0.5 }, { note: 'C4', duration: 3.0 },
-      { note: 'REST', duration: 1.0 }
-    ],
-    chords: [
-      ['C3', 'G3', 'C4', 'E4'], ['C3', 'E3', 'G3', 'A3'],
-      ['C3', 'G3', 'C4', 'D4'], ['C3', 'G3', 'C4', 'E4']
-    ],
-    bassNotes: ['C2', 'G1', 'C2', 'C1']
-  },
-  diwali: {
-    title: 'Auspicious Diwali Diyas',
-    bpm: 96,
-    timeSignature: [4, 4],
-    orchestration: 'Indian Classical Trio: Plucked Sitar, Resonant Tanpura & Golden Temple Chimes',
-    instruments: ['Plucked Sitar with Meend', 'Harmonium & Chikari Strums', 'Resonant Tanpura Drone', 'Classical Tabla / Mridangam'],
-    grooveStyle: 'indian',
-    notes: [
-      { note: 'C4', duration: 1.5 }, { note: 'D4', duration: 0.5 }, { note: 'E4', duration: 1.0 }, { note: 'G4', duration: 1.0 },
-      { note: 'A4', duration: 2.0 }, { note: 'C5', duration: 2.0 }, { note: 'D5', duration: 2.0 },
-      { note: 'C5', duration: 1.5 }, { note: 'A4', duration: 0.5 }, { note: 'G4', duration: 2.0 },
-      { note: 'E4', duration: 1.5 }, { note: 'D4', duration: 0.5 }, { note: 'C4', duration: 3.0 },
-      { note: 'REST', duration: 1.0 }
-    ],
-    chords: [
-      ['C3', 'G3', 'C4', 'E4'], ['C3', 'E3', 'G3', 'A3'],
-      ['C3', 'G3', 'C4', 'D4'], ['C3', 'G3', 'C4', 'E4']
-    ],
-    bassNotes: ['C2', 'G1', 'C2', 'C1']
   },
   lofi: {
     title: 'Lofi Chill Lullaby',
@@ -1736,33 +1669,6 @@ export class MelodicSynthesizer {
 
     // In ensemble mode with specific traditional occasions, enhance lead with native acoustic modeling
     const occ = (this.currentOccasion || '').toLowerCase();
-    if (this.ensembleMode && (occ.includes('diwali') || occ.includes('deepawali'))) {
-      // Indian Classical Sitar Solo with Meend Pitch-Bend and Jawari Buzz
-      const sitarOsc = this.ctx.createOscillator();
-      const sitarGain = this.ctx.createGain();
-      const jawariFilter = this.ctx.createBiquadFilter();
-
-      sitarOsc.type = 'triangle';
-      // Meend ornament: glide up from 25 cents flat to pitch
-      sitarOsc.frequency.setValueAtTime(freq * 0.985, startTime);
-      sitarOsc.frequency.exponentialRampToValueAtTime(freq, startTime + 0.065);
-
-      jawariFilter.type = 'bandpass';
-      jawariFilter.frequency.setValueAtTime(freq * 2.14, startTime);
-      jawariFilter.Q.setValueAtTime(3.2, startTime);
-
-      sitarGain.gain.setValueAtTime(0, startTime);
-      sitarGain.gain.linearRampToValueAtTime(0.38, startTime + 0.006);
-      sitarGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 1.3);
-
-      sitarOsc.connect(jawariFilter);
-      jawariFilter.connect(sitarGain);
-      sitarGain.connect(target);
-
-      sitarOsc.start(startTime);
-      sitarOsc.stop(startTime + duration * 1.4);
-      return;
-    }
 
     if (this.ensembleMode && (occ.includes('congratulations') || occ.includes('graduation'))) {
       // Triumphant Orchestral Brass Fanfare Solo

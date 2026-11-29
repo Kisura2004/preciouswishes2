@@ -5,8 +5,6 @@ import { extractAndAnchorHeadings, isChristmasArticle } from "./articleUtils";
 
 export interface SiteConfigFeatures {
   interactiveWishCardEnabled?: boolean;
-  halloweenWishCardEnabled?: boolean;
-  deepawaliWishCardEnabled?: boolean;
   festivalYear?: string;
 }
 
@@ -29,7 +27,7 @@ export function normalizeCategoryPath(pathStr: string): string | null {
   const clean = pathStr.replace(/^\//, '').replace(/\/+$/, '').toLowerCase();
   const catFromTemplates = clean.startsWith('templates/') ? clean.replace('templates/', '') : clean;
   const directKey = catFromTemplates.replace(/-cards$/, '');
-  
+
   if (CATEGORY_CONTENT[directKey]) return directKey;
 
   const aliasMap: Record<string, string> = {
@@ -290,23 +288,18 @@ export const KEYWORD_CONFIGS_SERVER: Record<string, KeywordServerConfig> = {
   }
 };
 
-export function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfigFeatures): string {
+export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfigFeatures): string {
   const p = cleanPath.toLowerCase();
-  const isHalloween = true;
-  const isDeepawali = true;
-  const isHoliday = true;
 
   const headerNavLinks = [
     `<a href="/templates" style="color: #44403c; text-decoration: none;">Templates</a>`,
-    ...(isDeepawali ? [`<a href="/deepawali-card" style="color: #f59e0b; font-weight: bold; text-decoration: none;">Deepawali</a>`] : []),
-    ...(isHalloween ? [`<a href="/halloween-card" style="color: #ea580c; font-weight: bold; text-decoration: none;">Halloween</a>`] : []),
-    ...(isHoliday ? [`<a href="/christmas" style="color: #b91c1c; font-weight: bold; text-decoration: none;">Christmas</a>`] : []),
+    `<a href="/christmas" style="color: #b91c1c; font-weight: bold; text-decoration: none;">Christmas</a>`,
     `<a href="/quick" style="color: #92400e; font-weight: bold; text-decoration: none;">Quick Wish</a>`,
     `<a href="/templates/birthday" style="color: #44403c; text-decoration: none;">Birthday</a>`,
     `<a href="/templates/wedding" style="color: #44403c; text-decoration: none;">Wedding</a>`,
-    `<a href="/about" style="color: #44403c; text-decoration: none;">About</a>`,
-    `<a href="/blog" style="color: #44403c; text-decoration: none;">Blog</a>`,
+    `<a href="/wishes" style="color: #44403c; text-decoration: none;">Wishes</a>`,
     `<a href="/faq" style="color: #44403c; text-decoration: none;">FAQ</a>`,
+    `<a href="/about" style="color: #44403c; text-decoration: none;">About</a>`,
     `<a href="/contact" style="color: #44403c; text-decoration: none;">Contact</a>`
   ].join("\n        ");
 
@@ -321,9 +314,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfigF
   `;
 
   const footerQuickLinks = [
-    ...(isDeepawali ? [`<li><a href="/deepawali-card" style="color: #f59e0b; font-weight: bold;">Deepawali & Diwali Cards</a></li>`] : []),
-    ...(isHalloween ? [`<li><a href="/halloween-card" style="color: #ea580c; font-weight: bold;">Halloween Greeting Cards</a></li>`] : []),
-    ...(isHoliday ? [`<li><a href="/christmas" style="color: #b91c1c; font-weight: bold;">Christmas &amp; Holiday Cards</a></li>`] : []),
+    `<li><a href="/christmas" style="color: #b91c1c; font-weight: bold;">Christmas &amp; Holiday Cards</a></li>`,
     `<li><a href="/quick" style="color: #92400e; font-weight: bold;">Send a Quick Wish</a></li>`,
     `<li><a href="/templates/birthday" style="color: #57534e;">Birthday Wishes E-Cards</a></li>`,
     `<li><a href="/templates/wedding" style="color: #57534e;">Wedding & Anniversary Cards</a></li>`,
@@ -402,9 +393,9 @@ export function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfigF
           <h2 style="font-size: 20px; font-weight: bold; margin-bottom: 12px; font-family: serif;">Popular Greeting Card Categories</h2>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px;">
             <div style="background: #fff; padding: 16px; border-radius: 12px; border: 1px solid #f5f5f4;">
-              <h3 style="font-size: 16px; color: #e11d48; margin-bottom: 6px;">💖 National Girlfriend's Day Cards</h3>
-              <p style="font-size: 13px; color: #78716c;">Celebrate August 1st National Girlfriend's Day with Canva aesthetic layouts, Studio Ghibli sunset watercolor art, Y2K retro pop, and romantic music.</p>
-              <a href="/templates/girlfriend" style="font-size: 12px; color: #e11d48; font-weight: bold; text-decoration: none;">Browse Girlfriend Cards →</a>
+              <h3 style="font-size: 16px; color: #e11d48; margin-bottom: 6px;">💖 Anniversary &amp; Love Cards</h3>
+              <p style="font-size: 13px; color: #78716c;">Celebrate anniversaries and romantic milestones with floral watercolor art, rose-gold seals, and timeless love notes.</p>
+              <a href="/templates/anniversary" style="font-size: 12px; color: #e11d48; font-weight: bold; text-decoration: none;">Browse Anniversary Cards →</a>
             </div>
             <div style="background: #fff; padding: 16px; border-radius: 12px; border: 1px solid #f5f5f4;">
               <h3 style="font-size: 16px; color: #d97706; margin-bottom: 6px;">🎂 Birthday Wishes E-Cards</h3>
@@ -441,172 +432,11 @@ export function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfigF
     `;
   }
 
-  // 1b. HALLOWEEN CARD PAGE
-  if (p === "/halloween-card" || p === "/halloween") {
-    const halloweenFaqs = [
-      { q: "How do I create and send a Halloween wish card?", a: "Choose your card greeting format (Your Name as sender or addressed to a Recipient), enter your name, pick one of our 6 atmospheric themes (Midnight Pumpkin & Cat, Friendly Witch Ghost, Gothic Manor & Moon, Witch's Familiar, Autumn Skeleton Woods, or Cobweb Midnight Glow), and click 'Send Wish'. You will receive an instant private link to share via WhatsApp, iMessage, SMS, or social media." },
-      { q: "Can I choose between sending with my name or dedicating it to someone?", a: "Yes! Use the Card Greeting Format switch: Choose 'Your Name (Sender)' so cards say '[Your Name] wishes you a Happy Halloween!', or choose 'Recipient's Name' so cards say 'Wishing you a Happy Halloween, [Name]!' You can also optionally add both names." },
-      { q: "Can the person who receives my card create one too?", a: "Yes! Directly underneath the card presentation, any recipient can enter their name, select a theme, and immediately send their own card back to friends in seconds without installing any apps." },
-      { q: "Are Halloween e-cards on PreciousWishes completely free?", a: "Yes, 100% free with unlimited card generation, interactive animations, and zero app downloads or account registrations required." },
-      { q: "What music plays with the Halloween card?", a: "We feature an atmospheric procedural minor-key gothic chime soundscape synthesized via the Web Audio API that evokes cozy haunted autumn nights." },
-      { q: "Can I send Halloween cards on WhatsApp and iMessage?", a: "Yes! We provide dedicated 1-tap WhatsApp sharing and 1-tap link copying formatted with OpenGraph preview cards so the recipient sees a rich, beautiful card invitation." },
-      { q: "How long do generated Halloween card links stay active?", a: "Our links are permanently accessible. The card styling and message parameters are cleanly preserved so your friends can revisit and treasure their Halloween wish today, tomorrow, or years into the future." },
-      { q: "Are our personal names and greetings kept private?", a: "Yes. We do not sell your personal data or index private personal recipient names in search engines. The sharing parameters are encoded directly for the recipient without intrusive ad trackers." }
-    ];
-
-    return `
-      ${headerHtml}
-      
-      
-      <main style="max-width: 1400px; margin: 0 auto; padding: 40px 24px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
-        
-        <div style="text-align: center; margin-bottom: 24px;">
-          <span style="display: inline-block; background: #fff7ed; color: #ea580c; border: 1px solid #ffedd5; font-size: 11px; font-weight: bold; padding: 6px 18px; border-radius: 99px; text-transform: uppercase; letter-spacing: 0.08em;">Halloween Greetings & Digital Wishes 2026</span>
-        </div>
-        
-        <h1 style="font-size: 42px; font-weight: 300; font-family: serif; text-align: center; margin-bottom: 16px; color: #1c1917; line-height: 1.2;">
-          Send a Halloween Wish Card & Spooky Greetings
-        </h1>
-        
-        <p style="font-size: 17px; color: #57534e; text-align: center; max-width: 800px; margin: 0 auto 40px;">
-          Send personalized animated Halloween greeting cards and spooky wishes in seconds. Choose from 6 curated themes with atmospheric gothic soundscapes, black cats, fluttering bats, smiling skeletons, glowing jack-o'-lanterns, and an interactive 3D unboxing envelope.
-        </p>
-
-        <!-- 6 THEMES SHOWCASE -->
-        <section style="background: #18181b; color: #fafafa; border-radius: 24px; padding: 36px; margin-bottom: 40px; border: 1px solid #27272a;">
-          <h2 style="font-size: 24px; font-weight: bold; margin-bottom: 8px; color: #fb923c; font-family: serif;">6 Curated Halloween Visual Themes</h2>
-          <p style="font-size: 14px; color: #a1a1aa; margin-bottom: 24px;">Each theme features bespoke color harmonies, vector illustrations, and procedural synthesizer chords engineered for autumn ambiance.</p>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
-            <div style="background: #27272a; padding: 20px; border-radius: 16px; border: 1px solid #3f3f46;">
-              <h3 style="font-size: 17px; color: #f97316; margin-bottom: 6px;">1. Midnight Pumpkin & Cat</h3>
-              <p style="font-size: 13px; color: #a1a1aa; line-height: 1.6;">Warm candlelit jack-o'-lantern with a sweet black cat silhouette and cozy autumn harvest wishes.</p>
-            </div>
-            <div style="background: #27272a; padding: 20px; border-radius: 16px; border: 1px solid #3f3f46;">
-              <h3 style="font-size: 17px; color: #c084fc; margin-bottom: 6px;">2. Friendly Witch Ghost</h3>
-              <p style="font-size: 13px; color: #a1a1aa; line-height: 1.6;">Playful floating phantoms wearing witch hats with sweet candy banter for friends and coworkers.</p>
-            </div>
-            <div style="background: #27272a; padding: 20px; border-radius: 16px; border: 1px solid #3f3f46;">
-              <h3 style="font-size: 17px; color: #a855f7; margin-bottom: 6px;">3. Gothic Manor & Moon</h3>
-              <p style="font-size: 13px; color: #a1a1aa; line-height: 1.6;">Harvest full moon illuminating a mysterious haunted manor with fluttered bats against midnight skies.</p>
-            </div>
-            <div style="background: #27272a; padding: 20px; border-radius: 16px; border: 1px solid #3f3f46;">
-              <h3 style="font-size: 17px; color: #f472b6; margin-bottom: 6px;">4. Witch's Familiar</h3>
-              <p style="font-size: 13px; color: #a1a1aa; line-height: 1.6;">Spellbound black cat with violet velvet tones, ancient spellbook magic, and romantic spooky affection.</p>
-            </div>
-            <div style="background: #27272a; padding: 20px; border-radius: 16px; border: 1px solid #3f3f46;">
-              <h3 style="font-size: 17px; color: #f59e0b; margin-bottom: 6px;">5. Autumn Skeleton Woods</h3>
-              <p style="font-size: 13px; color: #a1a1aa; line-height: 1.6;">Cute smiling skeleton with pumpkins, fallen autumn leaves, and lighthearted humorous monster puns.</p>
-            </div>
-            <div style="background: #27272a; padding: 20px; border-radius: 16px; border: 1px solid #3f3f46;">
-              <h3 style="font-size: 17px; color: #ea580c; margin-bottom: 6px;">6. Cobweb Midnight Glow</h3>
-              <p style="font-size: 13px; color: #a1a1aa; line-height: 1.6;">Delicate gothic spiderwebs with a brightly glowing carved pumpkin centerpiece and starry night aura.</p>
-            </div>
-          </div>
-        </section>
-
-        <!-- CURATED WISHES & MESSAGES DIRECTORY -->
-        <section style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 24px; padding: 36px; margin-bottom: 40px;">
-          <h2 style="font-size: 24px; font-weight: bold; font-family: serif; color: #1c1917; margin-bottom: 12px;">Curated Halloween Card Wishes & Messages</h2>
-          <p style="font-size: 14px; color: #57534e; margin-bottom: 24px;">Explore our curated collection of ready-to-use Halloween wishes, spooky greetings, and sweet rhymes:</p>
-          
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
-            <div style="background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 20px;">
-              <h3 style="font-size: 16px; font-weight: bold; color: #ea580c; margin-bottom: 8px;">Spooky & Gothic Lore</h3>
-              <p style="font-size: 13px; color: #44403c; font-style: italic; line-height: 1.6;">"When witches go riding and black cats are seen, the moon laughs and whispers, 'tis near Halloween! Wishing you an enchanting night filled with thrilling chills and sweet autumn wonders!"</p>
-            </div>
-            <div style="background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 20px;">
-              <h3 style="font-size: 16px; font-weight: bold; color: #d97706; margin-bottom: 8px;">Witty & Funny Puns</h3>
-              <p style="font-size: 13px; color: #44403c; font-style: italic; line-height: 1.6;">"Creep it real, stay spooky, and remember: calories from Halloween candy don't count after sunset! Have a fang-tastic, bootiful, and spooktacular All Hallows' Eve!"</p>
-            </div>
-            <div style="background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 20px;">
-              <h3 style="font-size: 16px; font-weight: bold; color: #9333ea; margin-bottom: 8px;">Cute & Romantic Soulmates</h3>
-              <p style="font-size: 13px; color: #44403c; font-style: italic; line-height: 1.6;">"You've cast an eternal spell on my heart, and I never want the magic to end. Happy Halloween to my favorite ghoul, my soulmate, and my forever adventure partner!"</p>
-            </div>
-            <div style="background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 20px;">
-              <h3 style="font-size: 16px; font-weight: bold; color: #0284c7; margin-bottom: 8px;">Kids & Family Traditions</h3>
-              <p style="font-size: 13px; color: #44403c; font-style: italic; line-height: 1.6;">"May your jack-o'-lantern burn bright and guide bags of delicious candy straight to your doorstep tonight! Wishing your whole family a festive, safe, and happy trick-or-treat evening!"</p>
-            </div>
-          </div>
-        </section>
-
-        <!-- DIGITAL VS PAPER COMPARISON MATRIX -->
-        <section style="background: #fff; border: 1px solid #e7e5e4; border-radius: 24px; padding: 36px; margin-bottom: 40px;">
-          <h2 style="font-size: 24px; font-weight: bold; font-family: serif; color: #1c1917; margin-bottom: 12px;">Why Choose Digital Halloween Cards Over Paper?</h2>
-          <p style="font-size: 14px; color: #57534e; margin-bottom: 24px;">Comparing the environmental, financial, and interactive advantages of modern digital e-cards:</p>
-          <table style="width: 100%; border-collapse: collapse; font-size: 14px; text-align: left;">
-            <thead>
-              <tr style="border-bottom: 2px solid #e7e5e4;">
-                <th style="padding: 12px 16px; color: #1c1917;">Feature</th>
-                <th style="padding: 12px 16px; color: #ea580c; font-weight: bold;">PreciousWishes Digital Card</th>
-                <th style="padding: 12px 16px; color: #78716c;">Traditional Paper Card</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr style="border-bottom: 1px solid #f5f5f4;">
-                <td style="padding: 12px 16px; font-weight: bold;">Delivery Speed</td>
-                <td style="padding: 12px 16px; color: #16a34a; font-weight: bold;">Instant (Under 1 Second via Link)</td>
-                <td style="padding: 12px 16px; color: #78716c;">3 to 7 business days mail transit</td>
-              </tr>
-              <tr style="border-bottom: 1px solid #f5f5f4;">
-                <td style="padding: 12px 16px; font-weight: bold;">Environmental Cost</td>
-                <td style="padding: 12px 16px; color: #16a34a; font-weight: bold;">Zero paper waste • 100% Carbon-neutral</td>
-                <td style="padding: 12px 16px; color: #78716c;">Deforestation • ~140g CO2 per paper envelope</td>
-              </tr>
-              <tr style="border-bottom: 1px solid #f5f5f4;">
-                <td style="padding: 12px 16px; font-weight: bold;">Sound & Music</td>
-                <td style="padding: 12px 16px; color: #d97706; font-weight: bold;">Live synthesized gothic bell chimes</td>
-                <td style="padding: 12px 16px; color: #78716c;">Completely silent</td>
-              </tr>
-              <tr style="border-bottom: 1px solid #f5f5f4;">
-                <td style="padding: 12px 16px; font-weight: bold;">Cost</td>
-                <td style="padding: 12px 16px; color: #16a34a; font-weight: bold;">100% Free Forever</td>
-                <td style="padding: 12px 16px; color: #78716c;">$5.00 – $8.50 + postage stamps</td>
-              </tr>
-              <tr>
-                <td style="padding: 12px 16px; font-weight: bold;">Recipient Interactivity</td>
-                <td style="padding: 12px 16px; color: #9333ea; font-weight: bold;">Virtual wax seal unboxing & 1-tap forward creation</td>
-                <td style="padding: 12px 16px; color: #78716c;">Static folded paper; quickly discarded</td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
-
-        <!-- FOLKLORE & CULTURAL HERITAGE -->
-        <section style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 24px; padding: 36px; margin-bottom: 40px;">
-          <h2 style="font-size: 24px; font-weight: bold; font-family: serif; color: #1c1917; margin-bottom: 12px;">The Folklore of Halloween Greetings: Celtic Roots to Modern E-Cards</h2>
-          <div style="font-size: 14px; color: #44403c; line-height: 1.8;">
-            <p style="margin-bottom: 16px;">Halloween's greeting customs originate from the ancient Celtic festival of Samhain. At summer's end, communities marked the transition into winter by gathering around bonfires and carving scary expressions into hollowed rutabagas and turnips to illuminate dark pathways and ward off wandering spirits.</p>
-            <p style="margin-bottom: 16px;">During the late Victorian and Edwardian periods (1890–1915), seasonal postal greetings blossomed into an international phenomenon. Illustrated postcards showcasing witches, black cats, and glowing harvest moons conveyed affection and good luck across towns and continents.</p>
-            <p>Today, PreciousWishes translates this rich folklore into high-fidelity web experiences. Featuring procedural Web Audio synthesizer chimes, responsive vector art, and 3D wax-sealed envelopes, our free Halloween cards honor two centuries of autumn correspondence in a modern, sustainable format.</p>
-          </div>
-        </section>
-
-        <!-- EXPANDED FAQ SECTION -->
-        <section style="background: #fff; border: 1px solid #e7e5e4; border-radius: 24px; padding: 36px; margin-bottom: 40px;">
-          <h2 style="font-size: 24px; font-weight: bold; font-family: serif; color: #1c1917; margin-bottom: 20px;">Frequently Asked Questions</h2>
-          <div style="display: flex; flex-direction: column; gap: 16px;">
-            ${halloweenFaqs.map(faq => `
-              <div style="border-bottom: 1px solid #f5f5f4; padding-bottom: 16px;">
-                <h3 style="font-size: 16px; font-weight: bold; color: #1c1917; margin-bottom: 6px;">${faq.q}</h3>
-                <p style="font-size: 14px; color: #57534e; margin: 0; line-height: 1.6;">${faq.a}</p>
-              </div>
-            `).join('')}
-          </div>
-        </section>
-
-        <div style="text-align: center; margin-bottom: 40px;">
-          <a href="/halloween-card" style="display: inline-block; background: #ea580c; color: #fff; padding: 16px 36px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 16px; box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);">Create a Free Spooky Halloween Card Now →</a>
-        </div>
-      </main>
-      ${footerHtml}
-    `;
-  }
-
   // 1c. KEYWORD LANDING PAGES (ALL HIGH-INTENT SEARCH ENGINES)
   const rawKwKey = p.replace(/^\//, "");
   const kwKey = rawKwKey === "wish" ? "wish-generator"
     : (rawKwKey === "quick-wish" || rawKwKey === "send-wish") ? "quick"
-    : rawKwKey;
+      : rawKwKey;
   if (KEYWORD_CONFIGS_SERVER[kwKey]) {
     const kw = KEYWORD_CONFIGS_SERVER[kwKey];
 
@@ -798,11 +628,8 @@ export function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfigF
 
     if (slug) {
       const currentPost = BLOG_POSTS.find(b => b.slug === slug);
-      // Check feature flag: if halloween or deepawali post and feature is off, fall back
-      const isPostHalloween = currentPost?.category === "Halloween Season" || currentPost?.slug.includes("halloween");
-      const isPostDeepawali = currentPost?.category?.toLowerCase().includes("deepawali") || currentPost?.slug.includes("deepawali");
-      
-      if (currentPost && (!isPostHalloween || isHalloween) && (!isPostDeepawali || isDeepawali)) {
+
+      if (currentPost) {
         const { htmlWithAnchors, headings } = extractAndAnchorHeadings(currentPost.content);
         const isHolidayGuide = isChristmasArticle(currentPost);
         return `
@@ -881,13 +708,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfigF
     }
 
     // BLOG DIRECTORY
-    const activePosts = BLOG_POSTS.filter(post => {
-      const isPostHalloween = post.category === "Halloween Season" || post.slug.includes("halloween");
-      const isPostDeepawali = post.category?.toLowerCase().includes("deepawali") || post.slug.includes("deepawali");
-      if (isPostHalloween && !isHalloween) return false;
-      if (isPostDeepawali && !isDeepawali) return false;
-      return true;
-    });
+    const activePosts = BLOG_POSTS;
 
     return `
       ${headerHtml}
@@ -1010,7 +831,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfigF
         </section>
 
         <div style="text-align: center; margin-bottom: 40px;">
-          <a href="/create?occasion=${catData.id}" style="display: inline-block; background: #1c1917; color: #fff; padding: 16px 36px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 16px;">Customize ${catData.title} in 3D Studio →</a>
+          <a href="/create" style="display: inline-block; background: #1c1917; color: #fff; padding: 16px 36px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 16px;">Customize ${catData.title} in 3D Studio →</a>
         </div>
       </main>
       ${footerHtml}
@@ -1019,29 +840,49 @@ export function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfigF
 
   // TEMPLATES MASTER DIRECTORY
   if (p === "/templates") {
+    const canonicalCatMap: Record<string, string> = {
+      thankyou: 'thank-you',
+      getwell: 'get-well',
+      goodluck: 'good-luck',
+      christmas: 'holidays-christmas',
+      mothersday: 'family-days',
+      baby: 'congratulations',
+      girlfriend: 'anniversary',
+      apology: 'sympathy',
+    };
+    const seenSlugs = new Set<string>();
+    const canonicalCats = Object.values(CATEGORY_CONTENT).filter((cat) => {
+      const slug = canonicalCatMap[cat.id] || cat.id;
+      if (seenSlugs.has(slug)) return false;
+      seenSlugs.add(slug);
+      return true;
+    });
     return `
       ${headerHtml}
       <main style="max-width: 1400px; margin: 0 auto; padding: 40px 24px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
         <div style="text-align: center; margin-bottom: 36px;">
           <span style="font-size: 11px; font-family: monospace; font-weight: bold; text-transform: uppercase; color: #ea580c; background: #fff7ed; padding: 4px 14px; border-radius: 99px; border: 1px solid #ffedd5;">Complete Collection</span>
           <h1 style="font-size: 40px; font-weight: 300; font-family: serif; margin-top: 10px; margin-bottom: 12px;">Digital Greeting Card Templates &amp; Wishes</h1>
-          <p style="font-size: 16px; color: #57534e; max-width: 760px; margin: 0 auto;">Browse handcrafted 3D folding digital greeting card templates across all 15 life milestone categories. 100% free with ambient music, wax seals, and instant short links.</p>
+          <p style="font-size: 16px; color: #57534e; max-width: 760px; margin: 0 auto;">Browse handcrafted 3D folding digital greeting card templates across all 12 curated categories. 100% free with ambient music, wax seals, and instant short links.</p>
         </div>
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
-          ${Object.values(CATEGORY_CONTENT).map(cat => `
+          ${canonicalCats.map(cat => {
+      const slug = canonicalCatMap[cat.id] || cat.id;
+      return `
             <div style="border: 1px solid #e7e5e4; border-radius: 20px; padding: 24px; background: #fff; display: flex; flex-direction: column; justify-content: space-between;">
               <div>
-                <span style="font-size: 10px; font-weight: bold; color: #ea580c; text-transform: uppercase; background: #fff7ed; padding: 3px 8px; border-radius: 6px;">${cat.id}</span>
+                <span style="font-size: 10px; font-weight: bold; color: #ea580c; text-transform: uppercase; background: #fff7ed; padding: 3px 8px; border-radius: 6px;">${slug}</span>
                 <h2 style="font-size: 19px; font-weight: bold; font-family: serif; margin: 12px 0 8px 0; color: #1c1917;">${cat.title}</h2>
                 <p style="font-size: 13px; color: #6b7280; line-height: 1.6; margin-bottom: 16px;">${cat.tagline}</p>
               </div>
               <div style="display: flex; gap: 8px;">
-                <a href="/templates/${cat.id}" style="display: inline-block; padding: 8px 16px; background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 10px; color: #1c1917; text-decoration: none; font-size: 12px; font-weight: bold;">Explore Wishes →</a>
-                <a href="/create?occasion=${cat.id}" style="display: inline-block; padding: 8px 16px; background: #1c1917; border-radius: 10px; color: #fff; text-decoration: none; font-size: 12px; font-weight: bold;">Customize →</a>
+                <a href="/templates/${slug}" style="display: inline-block; padding: 8px 16px; background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 10px; color: #1c1917; text-decoration: none; font-size: 12px; font-weight: bold;">Explore Wishes →</a>
+                <a href="/create" style="display: inline-block; padding: 8px 16px; background: #1c1917; border-radius: 10px; color: #fff; text-decoration: none; font-size: 12px; font-weight: bold;">Customize →</a>
               </div>
             </div>
-          `).join('')}
+          `;
+    }).join('')}
         </div>
       </main>
       ${footerHtml}
@@ -1201,9 +1042,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfigF
 
         <h2 style="font-size: 18px; font-weight: bold; margin-top: 20px;">Public Curation Log (Active Maintenance)</h2>
         <ul style="padding-left: 20px; line-height: 1.9;">
-          <li><strong>November 2026 (v2.7.0):</strong> Deep precision canvas zoom, realistic acoustic multi-instrument synthesis with procedural convolution reverb, standardized short /w/:id links, and comprehensive category content expansion across 15 occasions.</li>
-          <li><strong>November 2026 (v2.6.0):</strong> Deepawali Festival collection with terracotta oil diya art and dynamic isomorphic sitemap.xml architecture indexing 83+ comprehensive routes.</li>
-          <li><strong>October 2026 (v2.5.0):</strong> Autumn Harvest &amp; Gothic Keepsake collection with procedural minor-key chimes, 3D envelope unboxing, and photography audit.</li>
+          <li><strong>November 2026 (v2.7.0):</strong> Deep precision canvas zoom, realistic acoustic multi-instrument synthesis with procedural convolution reverb, standardized short /w/:id links, and comprehensive category content expansion across occasions.</li>
           <li><strong>October 2026 (v2.4.0):</strong> Standards compliance &amp; SEO quality release with universal routing aliases and expanded wishes library.</li>
         </ul>
       </main>
@@ -1225,6 +1064,65 @@ export function getPreRenderedBodyHtml(cleanPath: string, features?: SiteConfigF
             <a href="/blog/christmas-card-wishes-what-to-write-by-recipient" style="color: #b91c1c; font-weight: bold;">What to Write in a Christmas Card (65+ Wishes) →</a>
             <a href="/blog/how-to-make-send-digital-christmas-card-short-link" style="color: #44403c; font-weight: bold;">How to Send a 3D Short-Link Card →</a>
             <a href="/blog/the-evolution-of-christmas-cards-and-holiday-gifting" style="color: #44403c; font-weight: bold;">History of Christmas Cards →</a>
+          </p>
+        </section>
+      </main>
+      ${footerHtml}
+    `;
+  }
+
+  // WISHES LIBRARY ROUTE
+  if (p === "/wishes") {
+    return `
+      ${headerHtml}
+      <main style="max-width: 960px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
+        <h1 style="font-size: 36px; font-weight: 300; font-family: serif; margin-bottom: 14px;">Greeting Card Wishes &amp; Messages Library (200+ Examples)</h1>
+        <p style="font-size: 16px; color: #57534e; margin-bottom: 24px;">Browse thoughtfully written greeting card messages for birthdays, anniversaries, weddings, Christmas, graduations, sympathy notes, and everyday encouragement. Copy any wish verbatim or open it inside a customizable 3D card.</p>
+        <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 28px;">
+          <article style="background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 20px;">
+            <h2 style="font-size: 18px; font-weight: bold; font-family: serif; margin-bottom: 8px;">Warm Birthday Wishes</h2>
+            <p style="font-size: 14px; color: #57534e;">"Wishing you a year filled with calm mornings, memorable adventures, and people who appreciate every ounce of kindness you bring into their lives. Happy Birthday!"</p>
+            <a href="/templates/birthday" style="font-size: 12px; color: #b45309; font-weight: bold;">Browse Birthday Cards →</a>
+          </article>
+          <article style="background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 20px;">
+            <h2 style="font-size: 18px; font-weight: bold; font-family: serif; margin-bottom: 8px;">Thank You &amp; Gratitude</h2>
+            <p style="font-size: 14px; color: #57534e;">"Your patience and generosity made a lasting difference this week. Thank you for always showing up with warmth, grace, and practical wisdom."</p>
+            <a href="/templates/thank-you" style="font-size: 12px; color: #b45309; font-weight: bold;">Browse Thank You Cards →</a>
+          </article>
+          <article style="background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 20px;">
+            <h2 style="font-size: 18px; font-weight: bold; font-family: serif; margin-bottom: 8px;">Christmas &amp; Holiday Warmth</h2>
+            <p style="font-size: 14px; color: #57534e;">"Wishing your home quiet peace, bright candlelight, and joyful gatherings this Christmas season and all throughout the coming year."</p>
+            <a href="/christmas" style="font-size: 12px; color: #b91c1c; font-weight: bold;">Open Christmas Studio →</a>
+          </article>
+          <article style="background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 20px;">
+            <h2 style="font-size: 18px; font-weight: bold; font-family: serif; margin-bottom: 8px;">Encouragement &amp; Comfort</h2>
+            <p style="font-size: 14px; color: #57534e;">"Take every hour at your own gentle pace. You are never walking through a heavy season alone—sending strength, patience, and sincere care across the distance."</p>
+            <a href="/templates/get-well" style="font-size: 12px; color: #047857; font-weight: bold;">Browse Get Well Cards →</a>
+          </article>
+        </section>
+      </main>
+      ${footerHtml}
+    `;
+  }
+
+  // CUSTOM 3D CARD DESIGN STUDIO ROUTE
+  if (p === "/create") {
+    return `
+      ${headerHtml}
+      <main style="max-width: 960px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
+        <h1 style="font-size: 36px; font-weight: 300; font-family: serif; margin-bottom: 14px;">Interactive 3D Greeting Card Design Studio</h1>
+        <p style="font-size: 16px; color: #57534e; margin-bottom: 24px;">Design bespoke 5:7 portrait stationery free with zero sign-up. Personalize recipient names, curated typography pairings, photos, stickers, wax-sealed 3D envelope physics, and background melodies, then generate a short shareable link.</p>
+        <section style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px; margin-bottom: 28px;">
+          <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 10px;">Everything Included in the Free Studio</h2>
+          <ul style="padding-left: 20px; line-height: 1.9; font-size: 14px; color: #57534e;">
+            <li>Ready-made curated templates across birthdays, holidays, weddings, graduations, and thank-you notes.</li>
+            <li>Direct text editing with Google font pairings, gradient text presets, outline strokes, shadows, and glows.</li>
+            <li>Custom photo uploads with interactive cropping plus handpicked photography backgrounds and stickers.</li>
+            <li>Interactive 3D wax-seal unboxing preview and Web Audio ambient melodies delivered via short /c/ links.</li>
+          </ul>
+          <p style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 16px;">
+            <a href="/templates" style="color: #b45309; font-weight: bold;">Browse Card Templates →</a>
+            <a href="/quick" style="color: #44403c; font-weight: bold;">Need a 10-Second Card? Open Quick Wish →</a>
           </p>
         </section>
       </main>
@@ -1312,6 +1210,13 @@ export function renderHtmlWithSeo(reqPath: string, rawHtml: string, hostHeader?:
     html = html.replace(/<meta property="og:site_name" content=".*?" \/>/s, `<meta property="og:site_name" content="${meta.siteName}" />`);
   } else {
     html = html.replace("</head>", `\n    <meta property="og:site_name" content="${meta.siteName}" />\n  </head>`);
+  }
+
+  if (!html.includes('property="og:locale"')) {
+    html = html.replace("</head>", `\n    <meta property="og:locale" content="en_US" />\n  </head>`);
+  }
+  if (!html.includes('href="https://preciouswishes.com/llms.txt"')) {
+    html = html.replace("</head>", `\n    <link rel="alternate" type="text/plain" title="AI & LLM Discovery Guide" href="https://preciouswishes.com/llms.txt" />\n  </head>`);
   }
 
   if (html.includes('property="og:type"')) {
@@ -1404,7 +1309,7 @@ export function renderHtmlWithSeo(reqPath: string, rawHtml: string, hostHeader?:
     html = html.replace("</head>", `\n    ${faviconHtml}\n  </head>`);
   }
 
-    // Inject Complete, Valid JSON-LD Structured Data for this specific route into <head>
+  // Inject Complete, Valid JSON-LD Structured Data for this specific route into <head>
   const structuredData = getStructuredDataForPath(cleanPath || "/");
   const jsonLdScript = `\n    <script id="json-ld-structured-data" type="application/ld+json">${JSON.stringify(structuredData, null, 2)}</script>`;
 
@@ -1416,7 +1321,7 @@ export function renderHtmlWithSeo(reqPath: string, rawHtml: string, hostHeader?:
     html = html.replace("</head>", `${jsonLdScript}\n  </head>`);
   }
 
-// Preload site config
+  // Preload site config
   const preloadedConfigScript = `\n    <script id="__PW_CONFIG__">window.__PRELOADED_SITE_CONFIG__ = ${JSON.stringify({
     branding: config?.branding,
     features: config?.features

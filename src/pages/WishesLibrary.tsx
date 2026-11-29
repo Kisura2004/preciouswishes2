@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import {
   Search,
   Copy,
@@ -311,58 +311,6 @@ const WISHES_DATABASE: WishQuote[] = [
     message: 'May the tender memories of your loved one bring you comfort and steady peace during this profound loss. Please know that our thoughts are with you and your family.'
   },
 
-  // --- DEEPAWALI & DIWALI ---
-  {
-    id: 'diwali_1',
-    occasion: 'deepawali',
-    occasionLabel: 'Deepawali & Diwali',
-    tone: 'heartfelt',
-    title: 'Auspicious Diya Light & Prosperity',
-    message: 'May the radiant warmth of sacred diyas illuminate your home with good health, enduring joy, and sustainable prosperity. Wishing you and your family a blessed and luminous Shubh Deepawali!'
-  },
-  {
-    id: 'diwali_2',
-    occasion: 'deepawali',
-    occasionLabel: 'Deepawali & Diwali',
-    tone: 'formal',
-    title: 'Professional Diwali Greetings & Goodwill',
-    message: 'On this auspicious Festival of Lights, we extend our heartfelt gratitude for your collaboration and partnership. May the year ahead bring shared prosperity, wisdom, and triumphant success.'
-  },
-  {
-    id: 'diwali_3',
-    occasion: 'deepawali',
-    occasionLabel: 'Deepawali & Diwali',
-    tone: 'short',
-    title: 'Joy, Sweets & Sparklers',
-    message: 'Wishing you a joyful Deepawali filled with delightful sweets, radiant laughter, and treasured family memories. Happy Diwali!'
-  },
-  {
-    id: 'diwali_4',
-    occasion: 'deepawali',
-    occasionLabel: 'Deepawali & Diwali',
-    tone: 'heartfelt',
-    title: 'Divine Blessings of Lakshmi & Ganesha',
-    message: 'May Goddess Lakshmi grace your threshold with abundant peace and wealth, and may Lord Ganesha gently remove all obstacles from your path. Happy Diwali to all your loved ones.'
-  },
-
-  // --- HALLOWEEN & SEASONAL ---
-  {
-    id: 'hal_1',
-    occasion: 'halloween',
-    occasionLabel: 'Halloween',
-    tone: 'humorous',
-    title: 'Spooky & Fang-tastic Wishes',
-    message: 'Wishing you a night of eerie delights, sweet treats, and spine-tingling fun! May your jack-o-lantern shine bright and your candy bag be bottomless! Happy Halloween!'
-  },
-  {
-    id: 'hal_2',
-    occasion: 'halloween',
-    occasionLabel: 'Halloween',
-    tone: 'heartfelt',
-    title: 'Autumn Magic & Moonlit Warmth',
-    message: 'As crisp October winds blow and the moon casts silver shadows, sending you warm wishes for a season filled with amber beauty, cozy moments, and sweet magic. Happy All Hallows’ Eve!'
-  },
-
   // --- CHRISTMAS & HOLIDAYS ---
   {
     id: 'xmas_1',
@@ -490,14 +438,12 @@ export default function WishesLibrary() {
         <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs">
           {[
             { id: 'all', label: 'All Occasions' },
-            { id: 'deepawali', label: 'Deepawali & Diwali' },
             { id: 'birthday', label: 'Birthdays' },
             { id: 'congratulations', label: 'Congratulations' },
             { id: 'wedding', label: 'Weddings & Anniversaries' },
             { id: 'thankyou', label: 'Thank You' },
             { id: 'getwell', label: 'Get Well Soon' },
             { id: 'sympathy', label: 'Sympathy' },
-            { id: 'halloween', label: 'Halloween' },
             { id: 'christmas', label: 'Christmas' }
           ].map((cat) => (
             <button
@@ -687,13 +633,14 @@ export default function WishesLibrary() {
             </div>
 
             <div className="pt-2">
-              <Link
-                to={`/create?msg=${encodeURIComponent(analyzerText)}`}
+              <button
+                type="button"
+                onClick={() => navigate(`/create?msg=${encodeURIComponent(analyzerText)}`)}
                 className="w-full py-2.5 rounded-xl bg-stone-900 hover:bg-stone-850 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
               >
                 <span>Format in Card Studio</span>
                 <ArrowRight size={12} />
-              </Link>
+              </button>
             </div>
           </div>
         </div>

@@ -8,7 +8,6 @@ import {
   Award, 
   Sun, 
   Heart, 
-  Flame, 
   Feather, 
   BookOpen, 
   ArrowRight,
@@ -70,14 +69,8 @@ export default function NotFound() {
       icon: <Gift size={20} className="text-red-600" />
     },
     {
-      title: 'Deepawali & Diwali Wishes',
-      slug: '/diwali-card',
-      description: 'Flickering terracotta diyas, sacred rangolis, and festive sitar.',
-      icon: <Flame size={20} className="text-amber-600" />
-    },
-    {
       title: 'Thank You & Appreciation',
-      slug: '/templates/thankyou',
+      slug: '/templates/thank-you',
       description: 'Express sincere gratitude to mentors, friends, and helpers.',
       icon: <Feather size={20} className="text-teal-500" />
     },
@@ -145,7 +138,7 @@ export default function NotFound() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search cards (e.g. birthday, wedding, diwali)..."
+              placeholder="Search cards (e.g. birthday, wedding, christmas)..."
               className="w-full pl-9 pr-3 py-2 text-xs text-stone-800 placeholder-stone-400 bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:bg-white focus:border-stone-900 transition"
             />
           </div>

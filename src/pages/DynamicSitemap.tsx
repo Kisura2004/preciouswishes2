@@ -32,7 +32,8 @@ export default function DynamicSitemap() {
   useDocumentMetadata({
     title: "Dynamic XML Sitemap & Search Engine Index",
     description: "Complete dynamic XML sitemap indexing all interactive e-card routes, festival wishes, card templates, and editorial blog posts for Google Search and web crawlers.",
-    keywords: "sitemap.xml, dynamic sitemap, e-card routes, blog sitemap, google index, preciouswishes sitemap"
+    keywords: "sitemap.xml, dynamic sitemap, e-card routes, blog sitemap, google index, preciouswishes sitemap",
+    noindex: true
   });
 
   // Extract unique categories
@@ -201,7 +202,7 @@ export default function DynamicSitemap() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Filter routes (e.g. /deepawali, /blog, /templates, diwali)..."
+                  placeholder="Filter routes (e.g. /christmas, /blog, /templates, birthday)..."
                   className="w-full pl-9 pr-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-1 focus:ring-stone-400 focus:bg-white transition"
                 />
               </div>

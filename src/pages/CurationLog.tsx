@@ -36,36 +36,6 @@ const CURATION_ENTRIES: CurationEntry[] = [
     auditedBy: "Kisura N. Wijeweera (Lead Developer & Designer)"
   },
   {
-    version: "v2.6.0",
-    date: "November 2026",
-    title: "Deepawali Festival Collection & Dynamic Sitemap 0.9 Architecture",
-    category: "seasonal",
-    summary: "Curated dedicated Festival of Lights stationery collection featuring authentic terracotta oil diyas, intricate sacred rangoli patterns, and ambient Indian classical sitar synthesis. Rolled out real-time dynamic sitemap crawling for high-intent search indexing.",
-    highlights: [
-      "Designed 3 new culturally authentic Deepawali card templates: Sacred Lotus Rangoli, Royal Diya Sparklers, and Golden Amavasya Blessings.",
-      "Published original literary essay: 'The Clay Diya on the Threshold: Memory, Distance, and the Quiet Geometry of Light'.",
-      "Engineered dynamic isomorphic sitemap.xml generator indexing 83+ comprehensive routes and categories.",
-      "Verified Authorized Digital Sellers (ads.txt) endpoint complying with IAB Tech Lab standards.",
-      "Conducted site-wide copy and typography audit ensuring 100% clean typography without informal emoji clutter in editorial sections."
-    ],
-    auditedBy: "Kisura N. Wijeweera (Lead Developer & Designer)"
-  },
-  {
-    version: "v2.5.0",
-    date: "October 2026",
-    title: "Autumn Harvest & Gothic Keepsake Collection",
-    category: "seasonal",
-    summary: "Released the interactive Halloween and Autumn Harvest card suite with procedural harpsichord audio synthesis, 3D envelope unboxing, and strict photography context alignment.",
-    highlights: [
-      "Audited all template cover imagery; replaced mismatched stock photos with hand-carved candlelit hearth jack-o'-lantern photography.",
-      "Crafted 6 atmospheric autumn themes including Witching Midnight, Haunted Hearth, and Golden Harvest.",
-      "Added procedural gothic soundscape synthesis with interactive recipient sound controls (Lucide audio icons).",
-      "Enhanced mobile touch gestures for responsive envelope opening on iOS Safari and Android Chrome.",
-      "Created 100+ original Halloween greeting quotes categorized by relationship and tone."
-    ],
-    auditedBy: "Kisura N. Wijeweera (Lead Developer & Designer)"
-  },
-  {
     version: "v2.4.0",
     date: "September 2026",
     title: "High-DPI Print-Ready Exporter & Studio Image Cropping",
@@ -134,7 +104,8 @@ export default function CurationLog() {
     title: "Curation & Structural Maintenance Log",
     description: "Explore the ongoing curation, monthly stationery updates, quality assurance audits, and structural maintenance records of PreciousWishes.",
     keywords: "curation log, website changelog, structural maintenance, stationery updates, quality audits, preciouswishes history",
-    canonicalUrl: "https://preciouswishes.com/curation",
+    canonicalUrl: "https://preciouswishes.com/editorial-policy",
+    noindex: true,
     structuredData
   });
 

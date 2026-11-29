@@ -34,17 +34,15 @@ export const EXPANDABLE_TEMPLATE_CATEGORIES = [
   'get-well',
   'sympathy',
   'good-luck',
-  'festivals',
   'family-days'
 ];
 
 // Baseline canonical indexable routes in PreciousWishes (high-value editorial & unique pages only)
 export const STATIC_SITE_ROUTES = [
   '/',
+  '/create',
   '/templates',
   '/christmas',
-  '/halloween-card',
-  '/deepawali-card',
   '/quick',
   '/greeting-card-generator',
   '/birthday-card-generator',
@@ -85,8 +83,6 @@ export function getRouteMetadata(routePath: string): {
     routePath === '/cheer-people' ||
     routePath === '/cheerup-a-friend' ||
     routePath === '/good-luck-wishes' ||
-    routePath === '/deepawali-card' ||
-    routePath === '/halloween-card' ||
     routePath === '/christmas' ||
     routePath === '/christmas-card'
   ) {
@@ -95,8 +91,8 @@ export function getRouteMetadata(routePath: string): {
 
   // Top occasion card type index pages
   if (
-    routePath.endsWith('-cards') || 
-    routePath === '/birthday-cards' || 
+    routePath.endsWith('-cards') ||
+    routePath === '/birthday-cards' ||
     routePath === '/mothersday'
   ) {
     return { priority: 0.95, changefreq: 'daily', category: 'card-category-landing' };
@@ -195,26 +191,22 @@ export function buildIndexableRoutes(
     /:wishId/,                    // Parameterized routes
     /^\/w$/,
     /^\/wish$/,                   // Tool alias
-    /^\/create$/,                 // Blank canvas app tool (non-editorial)
     /^\/gallery$/,                // Redirect alias
     /^\/quick-wish$/,             // Synonym of /quick
     /^\/send-wish$/,              // Synonym of /quick
     /^\/cheerup-a-friend$/,       // Synonym of /cheer-people
     /^\/xmas$/,                   // Synonym of /christmas
     /^\/christmas-(card|cards|wish)$/,
-    /^\/diwali(-cards?)?$/,       // Synonym of /deepawali-card
-    /^\/deepawali$/,              // Synonym of /deepawali-card
-    /^\/halloween(-cards)?$/,     // Synonym of /halloween-card
-    /^\/thanksgiving/,            // Removed Thanksgiving special
     /^\/.+-cards$/,               // Canonicalized to /templates/:category
     /^\/.+-wishes$/,              // Canonicalized to /templates/:category
     /^\/mothersday$/,             // Canonicalized to /templates/family-days
     /^\/google/,
-    /^\/sitemap\.xml$/,
+    /^\/sitemap(\.xml)?$/,
     /^\/curation(-log)?$/,
     /^\/pricing/,                 // Thin guarantee page
     /^\/privacy$/,
-    /^\/terms$/
+    /^\/terms$/,
+    /^\/404$/
   ];
 
   // Combine provided routes and static routes
@@ -270,7 +262,7 @@ export function buildIndexableRoutes(
     }
   }
 
-  // Always ensure all current blog posts exist
+  // Always ensure all current non-retired blog posts exist
   if (Array.isArray(BLOG_POSTS)) {
     for (const post of BLOG_POSTS) {
       if (post.slug) {

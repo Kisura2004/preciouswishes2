@@ -98,8 +98,14 @@ export default function Home() {
         "name": "PreciousWishes - Digital Greeting Cards & Celebration Wishes",
         "description": "Design custom digital greeting cards, celebratory wishes, and seasonal greetings with gentle music, 3D envelope unboxing, and instant shareable links.",
         "url": window.location.origin,
-        "applicationCategory": "GreetingCards",
-        "operatingSystem": "All",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web Browser",
+        "isAccessibleForFree": true,
+        "provider": {
+          "@type": "Organization",
+          "name": "PreciousWishes",
+          "url": window.location.origin
+        },
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -155,7 +161,7 @@ export default function Home() {
   useDocumentMetadata({
     title: "Digital Greeting Cards & Celebration Wishes",
     description: "Design meaningful digital greeting cards and celebration wishes with gentle ambient music, 3D envelope physics, and instant short shareable links. Zero sign-up required.",
-    keywords: "digital greeting cards, christmas cards, holiday cards, celebration wishes, e-cards with music, send birthday wishes, online greetings, wedding wishes, diwali wishes, animated greeting cards",
+    keywords: "digital greeting cards, christmas cards, holiday cards, celebration wishes, e-cards with music, send birthday wishes, online greetings, wedding wishes, animated greeting cards",
     structuredData: homeSchema
   });
 
@@ -165,7 +171,7 @@ export default function Home() {
       {/* HERO SECTION WITH 3D STARRY NIGHT BACKGROUND */}
       <section className="relative w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 text-center my-4">
         
-        <div className="relative rounded-3xl overflow-hidden border border-amber-500/20 shadow-2xl py-20 sm:py-28 lg:py-36 px-6 sm:px-12 flex flex-col justify-center items-center min-h-[580px] sm:min-h-[660px] lg:min-h-[740px] bg-stone-950">
+        <div className="relative rounded-3xl overflow-hidden border border-amber-500/20 shadow-2xl py-16 sm:py-24 lg:py-28 px-6 sm:px-12 flex flex-col justify-center items-center min-h-[540px] sm:min-h-[600px] lg:min-h-[640px] bg-stone-950">
           {/* Cosmic Background Layer: Three.js on desktop, pure CSS on mobile to eliminate CPU freeze */}
           {!isMobileViewport ? (
             <React.Suspense fallback={<div className="absolute inset-0 bg-stone-950" />}>
@@ -183,78 +189,120 @@ export default function Home() {
           )}
 
           {/* Foreground Interactive Content Layer */}
-          <div className="relative z-10 space-y-8 max-w-4xl mx-auto my-auto">
+          <div className="relative z-10 space-y-7 max-w-4xl mx-auto my-auto">
             {/* MINIMALIST LOGO DISPLAY */}
             <div className="flex flex-col items-center justify-center">
               <div className="relative group p-2">
                 <div className="absolute -inset-1 bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-200 rounded-full blur-xl opacity-40 group-hover:opacity-70 transition duration-500"></div>
-                <CatHeartLogo size={104} priority={true} className="relative transform hover:scale-105 transition duration-300" />
+                <CatHeartLogo size={96} priority={true} className="relative transform hover:scale-105 transition duration-300" />
               </div>
             </div>
 
-            <div className="space-y-4 max-w-2xl mx-auto pt-1">
+            <div className="space-y-3.5 max-w-2xl mx-auto">
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif text-white leading-tight tracking-tight font-normal drop-shadow-md">
                 Handcrafted Digital Greeting Cards
               </h1>
               
               <p className="text-sm sm:text-base text-stone-300 font-light max-w-xl mx-auto leading-relaxed">
-                Compose heartfelt greetings with 3D folding envelopes and soothing melodies, sent instantly with zero sign-up.
+                Pick a template or send a 10-second gift box with 3D envelope physics, gentle music, and a short share link—free with zero sign-up.
               </p>
             </div>
             
-            {/* Primary Action Buttons */}
-            <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3.5 max-w-2xl mx-auto flex-wrap">
-              <Link
-                to="/quick"
-                className="group relative w-full sm:w-auto inline-flex items-center justify-center rounded-full p-[1.5px] transition-all duration-300 active:scale-97 cursor-pointer shadow-xl hover:shadow-amber-500/20 overflow-hidden bg-gradient-to-r from-amber-400 via-amber-200 to-amber-500 hover:scale-105"
-              >
-                <div className="w-full h-full px-8 py-3.5 rounded-full bg-stone-950 transition-colors duration-300 group-hover:bg-stone-900 flex items-center justify-center">
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-amber-100 group-hover:text-white">
-                    Quick Wish
-                  </span>
-                </div>
-                <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none" />
-              </Link>
-              <Link
-                to="/templates"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-amber-400 hover:bg-amber-300 text-stone-950 px-8 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer shadow-lg hover:shadow-amber-400/20"
-              >
-                <span>Quick Build</span>
-              </Link>
-              <Link
-                to="/create?mode=customize"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white/10 hover:bg-white/20 text-white backdrop-blur-md px-8 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer border border-white/20 shadow-md"
-              >
-                <span>Customize Studio</span>
-              </Link>
+            {/* Clear Two-Path Hero Actions + Quick Holiday Shortcut */}
+            <div className="pt-2 space-y-4">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 max-w-xl mx-auto">
+                <Link
+                  to="/create"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-amber-400 hover:bg-amber-300 text-stone-950 px-8 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer shadow-lg hover:shadow-amber-400/25"
+                >
+                  <span>Design a Card</span>
+                  <ArrowRight size={14} />
+                </Link>
+                <Link
+                  to="/quick"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white/10 hover:bg-white/20 text-white backdrop-blur-md px-8 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer border border-white/25 shadow-md"
+                >
+                  <span>Send a 10s Quick Wish</span>
+                </Link>
+              </div>
+              <div className="pt-2 flex justify-center">
+                <a
+                  href="#chooser-ways"
+                  aria-label="Scroll down to explore card options and templates"
+                  title="Explore options below"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/5 hover:bg-white/15 text-amber-300 hover:text-amber-200 transition cursor-pointer animate-bounce"
+                >
+                  <ChevronDown size={20} />
+                </a>
+              </div>
             </div>
           </div>
         </div>
 
       </section>
 
+      {/* SIMPLE 3-WAY CHOOSER SO NEW VISITORS IMMEDIATELY UNDERSTAND THEIR OPTIONS */}
+      <section id="chooser-ways" className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 scroll-mt-20">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <a
+            href="#quick-build"
+            className="group p-5 rounded-2xl bg-white border border-stone-200 hover:border-amber-400 shadow-2xs hover:shadow-sm transition flex items-start justify-between gap-4"
+          >
+            <div className="space-y-1">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-800">1. Ready-Made</span>
+              <h2 className="text-base font-serif font-bold text-stone-900 group-hover:text-amber-800 transition">Start From a Template</h2>
+              <p className="text-xs text-stone-500 font-light leading-relaxed">Choose an occasion card below, change names &amp; notes, and share.</p>
+            </div>
+            <ArrowRight size={16} className="text-stone-400 group-hover:text-amber-700 mt-1 shrink-0" />
+          </a>
+          <Link
+            to="/quick"
+            className="group p-5 rounded-2xl bg-white border border-stone-200 hover:border-amber-400 shadow-2xs hover:shadow-sm transition flex items-start justify-between gap-4"
+          >
+            <div className="space-y-1">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-800">2. Fastest (10s)</span>
+              <h2 className="text-base font-serif font-bold text-stone-900 group-hover:text-amber-800 transition">10-Second Quick Wish</h2>
+              <p className="text-xs text-stone-500 font-light leading-relaxed">No canvas editor—pick a vibe, type a note, and share a 3D gift box.</p>
+            </div>
+            <ArrowRight size={16} className="text-stone-400 group-hover:text-amber-700 mt-1 shrink-0" />
+          </Link>
+          <Link
+            to="/christmas"
+            className="group p-5 rounded-2xl bg-gradient-to-br from-red-950 via-stone-950 to-emerald-950 border border-red-800/60 hover:border-amber-400 shadow-xs transition flex items-start justify-between gap-4 text-white"
+          >
+            <div className="space-y-1">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-300">3. Seasonal Special</span>
+              <h2 className="text-base font-serif font-bold text-white">Christmas Card Studio</h2>
+              <p className="text-xs text-stone-300 font-light leading-relaxed">Snowfall, Santa &amp; pine cards with a 3D golden-bell envelope.</p>
+            </div>
+            <ArrowRight size={16} className="text-amber-300 mt-1 shrink-0" />
+          </Link>
+        </div>
+      </section>
+
       {/* QUICK BUILD & SEARCH TEMPLATES SECTION */}
-      <section id="quick-build" className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 space-y-6 pt-2">
+      <section id="quick-build" className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 space-y-6">
         
         <div className="border border-stone-200/80 bg-white/90 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
           
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-stone-100 pb-5">
             <div>
               <h2 className="text-2xl sm:text-3xl font-serif text-stone-900">
-                Select a Card Template
+                Choose a Card Template
               </h2>
               <p className="text-xs text-stone-500 font-light mt-1">
-                Search by keyword (e.g. dog theme birthday, best friend, grandma) or filter by occasion.
+                Search by occasion or style, preview how it looks, and click Use Template to edit text and music.
               </p>
             </div>
 
-            <Link
-              to="/create?mode=customize"
-              className="text-xs font-bold text-stone-700 hover:text-stone-950 inline-flex items-center gap-1 transition shrink-0"
+            <button
+              type="button"
+              onClick={() => navigate('/create?mode=customize')}
+              className="text-xs font-bold text-stone-700 hover:text-stone-950 inline-flex items-center gap-1 transition shrink-0 cursor-pointer"
             >
               <span>Or start with a blank card</span>
               <ArrowRight size={13} />
-            </Link>
+            </button>
           </div>
 
           {/* SEARCH BAR & FILTERS */}
@@ -272,7 +320,7 @@ export default function Home() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search templates (e.g. dog theme birthday, best friend, grandma, romantic)..."
+                placeholder="Search templates by occasion or mood (e.g. birthday, christmas, wedding, thank you)..."
                 className="w-full pl-10 pr-10 py-3 bg-stone-50 border border-stone-200 rounded-2xl text-xs text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-1 focus:ring-stone-400 focus:bg-white transition"
               />
               {searchQuery && (
@@ -287,7 +335,7 @@ export default function Home() {
             </div>
 
             {/* Occasion filter tabs */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+            <div className="flex items-center gap-2 flex-wrap pb-1">
               <span className="text-xs font-bold text-stone-400 pr-2 shrink-0 flex items-center gap-1">
                 <Filter size={12} />
                 <span>Occasion:</span>
@@ -324,7 +372,7 @@ export default function Home() {
           {/* Templates Grid with Interactive 3D Card Physics & Scroll Fade - 4 Columns */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8 pt-2">
             {displayedTemplates.map((template, index) => (
-              <ScrollFade key={template.id} delayMs={(index % 4) * 60}>
+              <ScrollFade key={template.id} delayMs={index < 4 ? 0 : (index % 4) * 60} immediate={index < 4}>
                 <Interactive3DTiltCard className="h-full">
                   <div className="flex flex-col justify-between group relative h-full bg-white rounded-2xl border border-stone-200/90 overflow-hidden hover:border-amber-400 hover:shadow-xl transition duration-300">
                     <div className="space-y-4">
@@ -546,19 +594,19 @@ export default function Home() {
             <div className="space-y-1.5">
               <h3 className="text-sm font-serif font-bold text-stone-900">What is PreciousWishes?</h3>
               <p className="text-xs text-stone-600 font-light leading-relaxed">
-                An independent, 100% free online greeting card atelier combining editorial stationery design, 3D wax-seal envelope unboxing, and browser Web Audio soundscapes without paywalls.
+                An independent, 100% free online greeting card studio combining editorial stationery design, 3D wax-seal envelope unboxing, and Web Audio soundscapes without paywalls or sign-ups.
               </p>
             </div>
             <div className="space-y-1.5">
-              <h3 className="text-sm font-serif font-bold text-stone-900">Do recipients need an app or account?</h3>
+              <h3 className="text-sm font-serif font-bold text-stone-900">How fast can I send a quick wish?</h3>
               <p className="text-xs text-stone-600 font-light leading-relaxed">
-                Never. Recipients tap your short /c/ share link from WhatsApp, iMessage, SMS, or email and watch the animated envelope open directly in Safari or Chrome.
+                Under 10 seconds in <Link to="/quick" className="font-semibold text-amber-800 hover:underline">Quick Wish</Link>. Recipients tap your short /c/ link in WhatsApp, iMessage, SMS, or email with zero app downloads or accounts.
               </p>
             </div>
             <div className="space-y-1.5">
               <h3 className="text-sm font-serif font-bold text-stone-900">How is card privacy handled?</h3>
               <p className="text-xs text-stone-600 font-light leading-relaxed">
-                No user accounts or email addresses are required. Short card links are excluded from public search indexing (noindex), keeping personal greetings private between sender and recipient.
+                No user accounts or email addresses are required. Personal short links use strict noindex tags so private wishes stay between you and your recipient.
               </p>
             </div>
           </div>
@@ -571,7 +619,7 @@ export default function Home() {
               200+ Wishes Library &rarr;
             </Link>
             <Link to="/blog" className="text-stone-700 hover:text-stone-950 underline">
-              Writing Guides &amp; Articles &rarr;
+              Read the PreciousWishes Blog &rarr;
             </Link>
             <Link to="/faq" className="text-stone-700 hover:text-stone-950 underline">
               FAQ &rarr;

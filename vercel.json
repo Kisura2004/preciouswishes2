@@ -24,23 +24,228 @@
       "permanent": true
     },
     {
-      "source": "/thanksgiving",
+      "source": "/templates/thankyou",
       "destination": "/templates/thank-you",
       "permanent": true
     },
     {
-      "source": "/thanksgiving-card",
+      "source": "/templates/getwell",
+      "destination": "/templates/get-well",
+      "permanent": true
+    },
+    {
+      "source": "/templates/goodluck",
+      "destination": "/templates/good-luck",
+      "permanent": true
+    },
+    {
+      "source": "/templates/christmas",
+      "destination": "/templates/holidays-christmas",
+      "permanent": true
+    },
+    {
+      "source": "/templates/holiday",
+      "destination": "/templates/holidays-christmas",
+      "permanent": true
+    },
+    {
+      "source": "/templates/holidays",
+      "destination": "/templates/holidays-christmas",
+      "permanent": true
+    },
+    {
+      "source": "/christmas-cards",
+      "destination": "/templates/holidays-christmas",
+      "permanent": true
+    },
+    {
+      "source": "/christmas-card",
+      "destination": "/christmas",
+      "permanent": true
+    },
+    {
+      "source": "/christmas-wish",
+      "destination": "/christmas",
+      "permanent": true
+    },
+    {
+      "source": "/xmas",
+      "destination": "/christmas",
+      "permanent": true
+    },
+    {
+      "source": "/templates/mothersday",
+      "destination": "/templates/family-days",
+      "permanent": true
+    },
+    {
+      "source": "/templates/mothers-day",
+      "destination": "/templates/family-days",
+      "permanent": true
+    },
+    {
+      "source": "/templates/mother-day",
+      "destination": "/templates/family-days",
+      "permanent": true
+    },
+    {
+      "source": "/templates/fathersday",
+      "destination": "/templates/family-days",
+      "permanent": true
+    },
+    {
+      "source": "/templates/fathers-day",
+      "destination": "/templates/family-days",
+      "permanent": true
+    },
+    {
+      "source": "/templates/father-day",
+      "destination": "/templates/family-days",
+      "permanent": true
+    },
+    {
+      "source": "/mothersday",
+      "destination": "/templates/family-days",
+      "permanent": true
+    },
+    {
+      "source": "/mothers-day-cards",
+      "destination": "/templates/family-days",
+      "permanent": true
+    },
+    {
+      "source": "/templates/girlfriend",
+      "destination": "/templates/anniversary",
+      "permanent": true
+    },
+    {
+      "source": "/templates/girlfriend-day",
+      "destination": "/templates/anniversary",
+      "permanent": true
+    },
+    {
+      "source": "/templates/girlfriends-day",
+      "destination": "/templates/anniversary",
+      "permanent": true
+    },
+    {
+      "source": "/templates/baby",
+      "destination": "/templates/congratulations",
+      "permanent": true
+    },
+    {
+      "source": "/templates/new-baby",
+      "destination": "/templates/congratulations",
+      "permanent": true
+    },
+    {
+      "source": "/baby-cards",
+      "destination": "/templates/congratulations",
+      "permanent": true
+    },
+    {
+      "source": "/templates/apology",
+      "destination": "/templates/sympathy",
+      "permanent": true
+    },
+    {
+      "source": "/birthday-cards",
+      "destination": "/templates/birthday",
+      "permanent": true
+    },
+    {
+      "source": "/birthday-wishes",
+      "destination": "/templates/birthday",
+      "permanent": true
+    },
+    {
+      "source": "/wedding-cards",
+      "destination": "/templates/wedding",
+      "permanent": true
+    },
+    {
+      "source": "/wedding-wishes",
+      "destination": "/templates/wedding",
+      "permanent": true
+    },
+    {
+      "source": "/anniversary-cards",
+      "destination": "/templates/anniversary",
+      "permanent": true
+    },
+    {
+      "source": "/anniversary-wishes",
+      "destination": "/templates/anniversary",
+      "permanent": true
+    },
+    {
+      "source": "/thank-you-cards",
       "destination": "/templates/thank-you",
       "permanent": true
     },
     {
-      "source": "/thanksgiving-cards",
+      "source": "/thank-you-wishes",
       "destination": "/templates/thank-you",
       "permanent": true
     },
     {
-      "source": "/templates/thanksgiving",
-      "destination": "/templates/thank-you",
+      "source": "/get-well-cards",
+      "destination": "/templates/get-well",
+      "permanent": true
+    },
+    {
+      "source": "/get-well-wishes",
+      "destination": "/templates/get-well",
+      "permanent": true
+    },
+    {
+      "source": "/congratulations-cards",
+      "destination": "/templates/congratulations",
+      "permanent": true
+    },
+    {
+      "source": "/congratulations-wishes",
+      "destination": "/templates/congratulations",
+      "permanent": true
+    },
+    {
+      "source": "/sympathy-cards",
+      "destination": "/templates/sympathy",
+      "permanent": true
+    },
+    {
+      "source": "/sympathy-wishes",
+      "destination": "/templates/sympathy",
+      "permanent": true
+    },
+    {
+      "source": "/quick-wish",
+      "destination": "/quick",
+      "permanent": true
+    },
+    {
+      "source": "/send-wish",
+      "destination": "/quick",
+      "permanent": true
+    },
+    {
+      "source": "/cheerup-a-friend",
+      "destination": "/cheer-people",
+      "permanent": true
+    },
+    {
+      "source": "/gallery",
+      "destination": "/templates",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms-of-service",
       "permanent": true
     }
   ],

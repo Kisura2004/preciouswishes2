@@ -4,7 +4,6 @@ import { doc, getDoc } from 'firebase/firestore';
 import { db } from '../lib/firebase';
 import { fetchCardBySlug } from '../lib/cardApi';
 import WishCard from './WishCard';
-import DeepawaliCard from './DeepawaliCard';
 import QuickWishUnwrapExperience, { QuickWishData, QUICK_WISH_THEMES_CONFIG } from '../components/QuickWishUnwrapExperience';
 import { QUICK_BUILD_TEMPLATES } from '../constants';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
@@ -58,17 +57,13 @@ export default function UniversalWishLoader() {
     return null;
   });
 
-  const [targetType, setTargetType] = useState<'deepawali' | 'quick' | 'wish' | null>(() => {
+  const [targetType, setTargetType] = useState<'quick' | 'wish' | null>(() => {
     if (quickWishData) return 'quick';
     if (!wishId) return 'wish';
-    if (wishId.startsWith('diwali_') || wishId.startsWith('diya_')) {
-      return 'deepawali';
-    }
     if (wishId.startsWith('qw_') || wishId.startsWith('kw_')) {
       return 'quick';
     }
     const themeParam = searchParams.get('theme') || searchParams.get('dtheme');
-    if (themeParam === 'deepawali') return 'deepawali';
     if (themeParam === 'quick' || themeParam === 'birthday' || themeParam === 'cheerup') return 'quick';
     return null;
   });
@@ -93,11 +88,6 @@ export default function UniversalWishLoader() {
         const card = await fetchCardBySlug(wishId!);
         if (card && isMounted) {
           const data = card.payload || {};
-          if (card.cardType === 'deepawali' || data?.theme === 'deepawali') {
-            setTargetType('deepawali');
-            setIsLoading(false);
-            return;
-          }
           if (card.cardType === 'quick_wish' || data?.quickWishType || card.occasion === 'birthday') {
             const resolvedTid = data.templateId || tidParam;
             const matched = resolvedTid ? QUICK_BUILD_TEMPLATES.find(t => t.id === resolvedTid) : null;
@@ -128,9 +118,7 @@ export default function UniversalWishLoader() {
         if (snap.exists()) {
           const data = snap.data();
           if (isMounted) {
-            if (data?.theme === 'deepawali') {
-              setTargetType('deepawali');
-            } else if (data?.quickWishType || data?.id?.startsWith('qw_') || data?.occasion === 'birthday') {
+            if (data?.quickWishType || data?.id?.startsWith('qw_') || data?.occasion === 'birthday') {
               const resolvedTid = data.templateId || tidParam;
               const matched = resolvedTid ? QUICK_BUILD_TEMPLATES.find(t => t.id === resolvedTid) : null;
               setQuickWishData({
@@ -161,9 +149,7 @@ export default function UniversalWishLoader() {
         if (res.ok) {
           const data = await res.json();
           if (isMounted) {
-            if (data?.theme === 'deepawali') {
-              setTargetType('deepawali');
-            } else if (data?.quickWishType || data?.id?.startsWith('qw_') || data?.occasion === 'birthday') {
+            if (data?.quickWishType || data?.id?.startsWith('qw_') || data?.occasion === 'birthday') {
               const resolvedTid = data.templateId || tidParam;
               const matched = resolvedTid ? QUICK_BUILD_TEMPLATES.find(t => t.id === resolvedTid) : null;
               setQuickWishData({
@@ -230,10 +216,6 @@ export default function UniversalWishLoader() {
         </div>
       </div>
     );
-  }
-
-  if (targetType === 'deepawali') {
-    return <DeepawaliCard />;
   }
 
   if (targetType === 'quick' && quickWishData) {

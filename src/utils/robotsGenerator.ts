@@ -35,7 +35,6 @@ export const CORE_KEYWORD_LANDING_PAGES = [
   '/templates/get-well',
   '/templates/sympathy',
   '/templates/good-luck',
-  '/templates/festivals',
   '/templates/family-days',
   '/templates',
   '/wishes',
@@ -61,8 +60,6 @@ export const DISALLOWED_ROUTES = [
   '/open/*',
   '/*/:wishId',
   '/christmas/:wishId',
-  '/deepawali/:wishId',
-  '/halloween/:wishId',
   '/create?*',
   '/*?template=*',
   '/*?from=*'

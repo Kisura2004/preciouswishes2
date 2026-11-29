@@ -7,7 +7,6 @@ import {
   Sun, 
   PartyPopper, 
   Award, 
-  Flame, 
   Feather, 
   Compass, 
   BookOpen, 
@@ -52,7 +51,7 @@ export const POPULAR_OCCASIONS_DIRECTORY: DirectoryItem[] = [
     id: 'cheerup',
     title: 'Cheer Up a Friend & Virtual Sunshine Hugs',
     category: 'Encouragement',
-    slug: '/cheerup-a-friend',
+    slug: '/cheer-people',
     anchorText: 'Cheer Up a Friend with Comforting Wishes',
     description: 'Deliver comforting sunshine vibes, peaceful acoustic chimes, and virtual hugs across the miles when loved ones need it most.',
     icon: <Sun size={20} className="text-amber-400" />,
@@ -78,20 +77,10 @@ export const POPULAR_OCCASIONS_DIRECTORY: DirectoryItem[] = [
     badge: 'Christmas Special'
   },
   {
-    id: 'diwali',
-    title: 'Deepawali & Diwali Festival of Lights',
-    category: 'Festivals',
-    slug: '/diwali-card',
-    anchorText: 'Send Deepawali & Diwali Cards with Diyas',
-    description: 'Flickering terracotta diyas, sacred rangoli mandalas, and sitar soundscapes spreading peace, prosperity, and joy.',
-    icon: <Flame size={20} className="text-amber-600" />,
-    badge: 'Festive'
-  },
-  {
     id: 'thankyou',
     title: 'Thank You & Appreciation Notes',
     category: 'Gratitude',
-    slug: '/templates/thankyou',
+    slug: '/templates/thank-you',
     anchorText: 'Craft Thank You & Appreciation E-Cards',
     description: 'Express heartfelt thanks and sincere appreciation to mentors, colleagues, teachers, and compassionate friends.',
     icon: <Feather size={20} className="text-teal-500" />
@@ -100,7 +89,7 @@ export const POPULAR_OCCASIONS_DIRECTORY: DirectoryItem[] = [
     id: 'getwell',
     title: 'Get Well Soon & Restorative Healing Notes',
     category: 'Comfort',
-    slug: '/templates/getwell',
+    slug: '/templates/get-well',
     anchorText: 'Send Get Well Soon & Restorative Wishes',
     description: 'Quiet restorative strength, gentle botanical watercolor art, and thoughtful healing wishes for loved ones recovering.',
     icon: <Coffee size={20} className="text-emerald-600" />

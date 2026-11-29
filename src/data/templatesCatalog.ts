@@ -17,7 +17,6 @@ export const OCCASIONS_LIST = [
   { id: 'get-well', label: 'Get Well Soon', icon: 'getwell', description: 'Comforting wishes for a speedy recovery' },
   { id: 'sympathy', label: 'Sympathy & Solace', icon: 'getwell', description: 'Comforting words of solace and remembrance' },
   { id: 'good-luck', label: 'Good Luck', icon: 'goodluck', description: 'Best wishes for new journeys' },
-  { id: 'festivals', label: 'Diwali, Eid & Festivals', icon: 'deepawali', description: 'Joyous cultural and festive greetings' },
   { id: 'family-days', label: "Mother's & Father's Day", icon: 'mothersday', description: "Honor mothers, fathers, and family champions" },
   { id: 'custom', label: 'Blank Canvas', icon: 'custom', description: 'Design completely from scratch' }
 ] as const;
@@ -30,7 +29,6 @@ export const TRENDING_TAGS = [
   'Dark Gold Foil',
   'Vintage Postcard',
   'Bold Typography',
-  'Diwali & Festivals',
   'Short & Funny',
   'Heartfelt'
 ] as const;

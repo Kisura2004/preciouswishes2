@@ -12,7 +12,7 @@
 - [Send a Quick Wish Online](https://preciouswishes.com/quick): 10-second interactive wish creator with 5 vibes (Birthday confetti + party horns, Cheer Up, Good Luck, Daily Sunshine, Super Proud), 3D gift-box unwrap animation, and instant short `/c/` link.
 - [Christmas Card Studio](https://preciouswishes.com/christmas): Festive snow-falling studio with Santa, Rudolph, Evergreen Pines, and Golden Bells artwork, live canvas & 3D envelope preview, holiday chimes, and short `/c/` link sharing.
 - [Full 3D Greeting Card Studio](https://preciouswishes.com/create): Editorial portrait card designer (Vintage Letterpress, Midnight Gold, Botanical Linen, Playful Pop), typography pairings, stickers, background music, and wax-sealed 3D envelope physics.
-- [Handcrafted Templates Gallery](https://preciouswishes.com/templates): Curated templates for Christmas & Holidays, Birthdays, Deepawali, Weddings, Anniversaries, Graduations, Get Well Soon, Thank You, and Friendships.
+- [Handcrafted Templates Gallery](https://preciouswishes.com/templates): Curated templates for Christmas & Holidays, Birthdays, Weddings, Anniversaries, Graduations, Get Well Soon, Thank You, and Friendships.
 - [Wishes & Messages Library](https://preciouswishes.com/wishes): Ready-to-copy heartfelt messages for every occasion.
 
 ## Platform Highlights

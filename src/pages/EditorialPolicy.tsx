@@ -72,7 +72,7 @@ export default function EditorialPolicy() {
           <div className="p-4 rounded-2xl bg-white border border-amber-200/60 space-y-1.5">
             <h4 className="font-bold text-stone-900">Seasonal Holiday Refreshes</h4>
             <p className="text-stone-600 font-light text-[11px] leading-relaxed">
-              30 days prior to global celebrations (Halloween, Christmas, New Year, Mother&apos;s Day, Valentine&apos;s Day), our team designs fresh seasonal templates, curated wish messages, and ambient music tracks.
+              30 days prior to global celebrations (Christmas, New Year, Mother&apos;s Day, Valentine&apos;s Day), our team designs fresh seasonal templates, curated wish messages, and ambient music tracks.
             </p>
           </div>
           <div className="p-4 rounded-2xl bg-white border border-amber-200/60 space-y-1.5">
@@ -163,16 +163,6 @@ export default function EditorialPolicy() {
             </div>
             <p className="text-stone-700 font-light leading-relaxed text-[11px]">
               <strong>Wishes Library &amp; Sentiment Analyzer:</strong> Added 40+ verified milestone messages across career promotions, academic honors, and wedding anniversaries. Integrated real-time readability and tone analysis directly inside the inspirational message library.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-2xl bg-white border border-stone-200/80 shadow-2xs space-y-1">
-            <div className="flex items-center justify-between text-[11px] font-mono text-stone-500">
-              <span className="font-bold text-stone-900">October 12, 2026 • Seasonal Holiday Launch</span>
-              <span className="bg-stone-100 text-stone-700 px-2 py-0.5 rounded-md">Seasonal</span>
-            </div>
-            <p className="text-stone-700 font-light leading-relaxed text-[11px]">
-              <strong>Halloween 3D Unboxing Suite:</strong> Released 4 curated autumn stationery themes (Haunted Midnight, Witch&apos;s Potion, Phantom Fog, Pumpkin Harvest) featuring custom procedural minor-key chime soundscapes and responsive 3D candlelit envelopes.
             </p>
           </div>
 

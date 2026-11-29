@@ -29,7 +29,6 @@ const WishesLibrary = lazy(() => import('./pages/WishesLibrary'));
 const EditorialPolicy = lazy(() => import('./pages/EditorialPolicy'));
 const CurationLog = lazy(() => import('./pages/CurationLog'));
 const KeywordLanding = lazy(() => import('./pages/KeywordLanding'));
-const DeepawaliCard = lazy(() => import('./pages/DeepawaliCard'));
 const ChristmasCard = lazy(() => import('./pages/ChristmasCard'));
 const UniversalWishLoader = lazy(() => import('./pages/UniversalWishLoader'));
 const QuickWish = lazy(() => import('./pages/QuickWish'));
@@ -423,11 +422,9 @@ export default function App() {
                   />
                 ) : loadedCardRecord.cardType === 'christmas' ? (
                   <ChristmasCard initialCard={loadedCardRecord} />
-                ) : loadedCardRecord.cardType === 'deepawali' ? (
-                  <DeepawaliCard initialCard={loadedCardRecord} />
                 ) : (
                   <WishCard
-                    defaultTheme={loadedCardRecord.cardType === 'halloween' ? 'halloween' : 'christmas'}
+                    defaultTheme="christmas"
                     initialCard={loadedCardRecord}
                   />
                 )}
@@ -492,16 +489,6 @@ export default function App() {
               <Route path="/christmas-wish" element={<ChristmasCard />} />
               <Route path="/xmas" element={<ChristmasCard />} />
               <Route path="/christmas/:wishId" element={<ChristmasCard />} />
-              <Route path="/halloween-card" element={<WishCard defaultTheme="halloween" />} />
-              <Route path="/halloween-cards" element={<WishCard defaultTheme="halloween" />} />
-              <Route path="/halloween" element={<WishCard defaultTheme="halloween" />} />
-              <Route path="/halloween/:wishId" element={<UniversalWishLoader />} />
-              <Route path="/deepawali-card" element={<DeepawaliCard />} />
-              <Route path="/deepawali/:wishId" element={<UniversalWishLoader />} />
-              <Route path="/diwali-card" element={<DeepawaliCard />} />
-              <Route path="/diwali-cards" element={<DeepawaliCard />} />
-              <Route path="/deepawali" element={<DeepawaliCard />} />
-              <Route path="/diwali" element={<DeepawaliCard />} />
 
               {/* DEDICATED CARD TYPE SEO ROUTES (GOOGLE INDEXED) */}
               <Route path="/birthday-cards" element={<TemplateCategory />} />
@@ -522,9 +509,6 @@ export default function App() {
               <Route path="/baby-cards" element={<TemplateCategory />} />
               <Route path="/sympathy-cards" element={<TemplateCategory />} />
               <Route path="/sympathy-wishes" element={<TemplateCategory />} />
-              <Route path="/thanksgiving/*" element={<Navigate to="/templates/thank-you" replace />} />
-              <Route path="/thanksgiving-card" element={<Navigate to="/templates/thank-you" replace />} />
-              <Route path="/thanksgiving-cards" element={<Navigate to="/templates/thank-you" replace />} />
               
               {/* INSTANT 5-SECOND QUICK WISH GENERATOR */}
               <Route path="/quick" element={<QuickWish />} />

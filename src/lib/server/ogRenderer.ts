@@ -106,8 +106,6 @@ const OCCASION_LABELS: Record<string, string> = {
   thankyou: 'Thank You Card',
   congratulations: 'Congratulations',
   graduation: 'Graduation Keepsake',
-  halloween: 'Halloween Greeting',
-  deepawali: 'Deepawali Blessing',
   christmas: 'Holiday Greeting',
   'holidays-christmas': 'Holiday Greeting',
   'get-well': 'Thinking of You',
@@ -115,7 +113,6 @@ const OCCASION_LABELS: Record<string, string> = {
   'good-luck': 'Good Luck Wish',
   goodluck: 'Good Luck Wish',
   sympathy: 'With Warm Sympathy',
-  festivals: 'Festival Greeting',
   'family-days': 'Family Keepsake',
 };
 
@@ -128,32 +125,6 @@ export function resolveOgTheme(
   const occ = (occasion || '').toLowerCase();
   const type = (cardType || '').toLowerCase();
 
-  if (type === 'halloween' || occ === 'halloween') {
-    return {
-      ...THEME_PALETTES['midnight-gold'],
-      outerBg: '#160B1E',
-      cardBg: '#22112D',
-      cardBorder: '#EA580C',
-      accentColor: '#FB923C',
-      sealColor: '#EA580C',
-      sealTextColor: '#FFF7ED',
-      pillBg: '#361942',
-      pillText: '#FDBA74',
-    };
-  }
-  if (type === 'deepawali' || occ === 'deepawali') {
-    return {
-      ...THEME_PALETTES['midnight-gold'],
-      outerBg: '#1A0A04',
-      cardBg: '#2A1106',
-      cardBorder: '#F59E0B',
-      accentColor: '#FBBF24',
-      sealColor: '#D97706',
-      sealTextColor: '#FFFBEB',
-      pillBg: '#3D1908',
-      pillText: '#FDE68A',
-    };
-  }
   if (type === 'christmas' || occ === 'christmas' || occ === 'holidays-christmas') {
     return {
       ...THEME_PALETTES['vintage-letterpress'],

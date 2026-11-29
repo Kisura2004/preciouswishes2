@@ -13,6 +13,7 @@ export default function Templates() {
   const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTag, setSelectedTag] = useState('all');
+  const [showStyleTags, setShowStyleTags] = useState(false);
   const [selectedOccasionFilter, setSelectedOccasionFilter] = useState('all');
   const [previewTemplate, setPreviewTemplate] = useState<(typeof QUICK_BUILD_TEMPLATES)[0] | null>(null);
 
@@ -117,41 +118,64 @@ export default function Templates() {
             </p>
           </div>
 
-          <Link
-            to="/create?mode=customize"
-            className="text-xs font-bold text-stone-700 hover:text-stone-950 inline-flex items-center gap-1 transition shrink-0"
-          >
-            <span>Or start with a blank card</span>
-            <ArrowRight size={13} />
-          </Link>
+          <div className="flex flex-wrap items-center gap-4 text-xs shrink-0">
+            <Link
+              to="/quick"
+              className="font-bold text-amber-800 hover:text-amber-950 inline-flex items-center gap-1 transition"
+            >
+              <span>In a hurry? 10s Quick Wish</span>
+              <ArrowRight size={13} />
+            </Link>
+            <button
+              type="button"
+              onClick={() => navigate('/create?mode=customize')}
+              className="font-bold text-stone-700 hover:text-stone-950 inline-flex items-center gap-1 transition cursor-pointer"
+            >
+              <span>Start from a blank card</span>
+              <ArrowRight size={13} />
+            </button>
+          </div>
         </div>
 
         {/* SEARCH BAR & FILTERS */}
-        <div className="space-y-4">
-          <div className="relative max-w-2xl w-full">
-            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400">
-              <Search size={16} />
+        <div className="space-y-3.5">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 max-w-3xl">
+            <div className="relative flex-1">
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400">
+                <Search size={16} />
+              </div>
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search occasions or styles (e.g. birthday, christmas, minimal, floral)..."
+                className="w-full pl-10 pr-10 py-3 bg-stone-50 border border-stone-200 rounded-2xl text-xs text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-1 focus:ring-stone-400 focus:bg-white transition"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-stone-400 hover:text-stone-800 cursor-pointer"
+                >
+                  <X size={15} />
+                </button>
+              )}
             </div>
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by keywords (e.g. ghibli, watercolor, sunflower, sakura, dog, coffee, wedding)..."
-              className="w-full pl-10 pr-10 py-3 bg-stone-50 border border-stone-200 rounded-2xl text-xs text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-1 focus:ring-stone-400 focus:bg-white transition"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                className="absolute inset-y-0 right-0 pr-3 flex items-center text-stone-400 hover:text-stone-800"
-              >
-                <X size={15} />
-              </button>
-            )}
+
+            <button
+              type="button"
+              onClick={() => setShowStyleTags((prev) => !prev)}
+              className={`px-4 py-3 rounded-2xl border text-xs font-bold transition cursor-pointer shrink-0 ${showStyleTags || selectedTag !== 'all'
+                ? 'bg-amber-50 border-amber-300 text-amber-950'
+                : 'bg-white border-stone-200 text-stone-700 hover:bg-stone-50'
+                }`}
+            >
+              {showStyleTags ? 'Hide Style Tags' : `Filter by Style${selectedTag !== 'all' ? `: ${selectedTag}` : ''}`}
+            </button>
           </div>
 
           {/* Occasion filter tabs */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+          <div className="flex items-center gap-2 flex-wrap pb-1">
             <span className="text-xs font-bold text-stone-400 pr-2 shrink-0 flex items-center gap-1">
               <Filter size={12} />
               <span>Occasion:</span>
@@ -182,35 +206,37 @@ export default function Templates() {
             ))}
           </div>
 
-          {/* Quick search tag shortcuts */}
-          <div className="flex items-center gap-1.5 flex-wrap pt-1">
-            <span className="text-[10px] font-bold text-stone-400 uppercase tracking-wider font-mono mr-1">Trending Tags:</span>
-            {TRENDING_TAGS.map((tag) => {
-              const isActive = selectedTag.toLowerCase() === tag.toLowerCase() || searchQuery.toLowerCase() === tag.toLowerCase();
-              return (
-                <button
-                  key={tag}
-                  type="button"
-                  onClick={() => {
-                    if (selectedTag.toLowerCase() === tag.toLowerCase()) {
-                      setSelectedTag('all');
-                      setSearchQuery('');
-                    } else {
-                      setSelectedOccasionFilter('all');
-                      setSelectedTag(tag);
-                      setSearchQuery(tag);
-                    }
-                  }}
-                  className={`text-[11px] px-2.5 py-1 rounded-lg border transition cursor-pointer ${isActive
-                    ? 'bg-amber-100 border-amber-400 text-amber-950 font-bold'
-                    : 'bg-stone-50 hover:bg-stone-100 border-stone-200 text-stone-600'
-                    }`}
-                >
-                  {tag}
-                </button>
-              );
-            })}
-          </div>
+          {/* Optional style tags drawer (collapsed by default to keep page calm) */}
+          {showStyleTags && (
+            <div className="flex items-center gap-1.5 flex-wrap pt-1 animate-fadeIn">
+              <span className="text-[10px] font-bold text-stone-500 uppercase tracking-wider font-mono mr-1">Styles:</span>
+              {TRENDING_TAGS.map((tag) => {
+                const isActive = selectedTag.toLowerCase() === tag.toLowerCase() || searchQuery.toLowerCase() === tag.toLowerCase();
+                return (
+                  <button
+                    key={tag}
+                    type="button"
+                    onClick={() => {
+                      if (selectedTag.toLowerCase() === tag.toLowerCase()) {
+                        setSelectedTag('all');
+                        setSearchQuery('');
+                      } else {
+                        setSelectedOccasionFilter('all');
+                        setSelectedTag(tag);
+                        setSearchQuery(tag);
+                      }
+                    }}
+                    className={`text-[11px] px-2.5 py-1 rounded-lg border transition cursor-pointer ${isActive
+                      ? 'bg-amber-100 border-amber-400 text-amber-950 font-bold'
+                      : 'bg-stone-50 hover:bg-stone-100 border-stone-200 text-stone-600'
+                      }`}
+                  >
+                    {tag}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         {/* TEMPLATES GRID - 4 Columns for larger cards */}
@@ -228,7 +254,7 @@ export default function Templates() {
             </div>
           ) : (
             filteredTemplates.map((template, index) => (
-              <ScrollFade key={template.id} delayMs={(index % 4) * 60}>
+              <ScrollFade key={template.id} delayMs={index < 8 ? 0 : (index % 4) * 60} immediate={index < 8}>
                 <Interactive3DTiltCard className="h-full">
                   <div className="flex flex-col justify-between group relative h-full bg-white rounded-2xl border border-stone-200/90 overflow-hidden hover:border-amber-400 hover:shadow-xl transition duration-300">
                     <div className="space-y-4">
@@ -265,13 +291,14 @@ export default function Templates() {
                     </div>
 
                     <div className="p-5 pt-3 flex items-center gap-2">
-                      <Link
-                        to={`/create?template=${template.id}`}
+                      <button
+                        type="button"
+                        onClick={() => navigate(`/create?template=${template.id}`)}
                         className="flex-1 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 py-2.5 px-3 text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
                       >
                         <span>Use Template</span>
                         <ArrowRight size={12} />
-                      </Link>
+                      </button>
                       <button
                         type="button"
                         onClick={() => setPreviewTemplate(template)}
@@ -311,12 +338,8 @@ export default function Templates() {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
           {OCCASIONS_LIST.map((occ) => {
             const isCustom = occ.id === 'custom';
-            return (
-              <Link
-                key={occ.id}
-                to={isCustom ? `/create?occasion=custom` : `/templates/${occ.id}`}
-                className="group bg-stone-50/70 hover:bg-white border border-stone-200/80 hover:border-amber-400 rounded-2xl p-3.5 flex items-center justify-between gap-2 transition"
-              >
+            const inner = (
+              <>
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div className="h-8 w-8 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center shrink-0">
                     <OccasionIcon
@@ -330,6 +353,24 @@ export default function Templates() {
                   </span>
                 </div>
                 <ArrowRight size={12} className="text-stone-400 group-hover:text-amber-700 shrink-0" />
+              </>
+            );
+            return isCustom ? (
+              <button
+                key={occ.id}
+                type="button"
+                onClick={() => navigate('/create?occasion=custom')}
+                className="group bg-stone-50/70 hover:bg-white border border-stone-200/80 hover:border-amber-400 rounded-2xl p-3.5 flex items-center justify-between gap-2 transition cursor-pointer text-left"
+              >
+                {inner}
+              </button>
+            ) : (
+              <Link
+                key={occ.id}
+                to={`/templates/${occ.id}`}
+                className="group bg-stone-50/70 hover:bg-white border border-stone-200/80 hover:border-amber-400 rounded-2xl p-3.5 flex items-center justify-between gap-2 transition"
+              >
+                {inner}
               </Link>
             );
           })}

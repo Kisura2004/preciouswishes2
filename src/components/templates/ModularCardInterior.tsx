@@ -40,10 +40,6 @@ export const MODULAR_LAYOUT_VARIANTS = new Set<string>([
   'numeral-header-photo',
   'negative-space-letterpress',
   'corner-inset-editorial',
-  'top-right-quadrant-photo',
-  'architectural-inset',
-  'edge-bleed-left-strip',
-  'swiss-editorial-type',
   'botanical-scan-asymmetric',
   'quiet-corner-letterpress',
   'top-left-mono-photo',
@@ -1034,136 +1030,6 @@ export const ModularCardInterior: React.FC<ModularCardInteriorProps> = ({
       );
 
     // -------------------------------------------------------------------------
-    // 29. top-right-quadrant-photo (diwali-marigold-terracotta)
-    // -------------------------------------------------------------------------
-    case 'top-right-quadrant-photo':
-      return (
-        <div className={`relative w-full h-full bg-[#C87D53] text-[#1C1917] overflow-hidden select-none flex flex-col justify-between ${isMini ? 'p-2.5' : 'p-5 sm:p-7'} ${className}`}>
-          {/* Top-Right Quadrant Photo Inset */}
-          <div className="relative z-10 w-full flex justify-end">
-            <div className="w-[48%] aspect-[3/4] rounded-2xs overflow-hidden shadow-sm bg-stone-900 border border-amber-950/20">
-              {activeImage ? (
-                <BlurUpImage
-                  src={activeImage}
-                  alt={activeHeadline}
-                  aspectRatio="h-full w-full"
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <div className="w-full h-full bg-stone-800" />
-              )}
-            </div>
-          </div>
-
-          {/* Bottom-Left Bold Contemporary Type */}
-          <div className="relative z-10 space-y-1 sm:space-y-1.5 max-w-[210px] pb-1">
-            <h2 className={`font-sans font-extrabold text-stone-950 tracking-tight leading-tight ${isMini ? 'text-xs sm:text-base' : 'text-2xl sm:text-4xl md:text-5xl'}`}>
-              {activeHeadline}
-            </h2>
-            <p className={`font-sans text-stone-950/90 leading-relaxed font-medium ${isMini ? 'text-[6px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
-              {activeMessage}
-            </p>
-          </div>
-        </div>
-      );
-
-    // -------------------------------------------------------------------------
-    // 30. architectural-inset (eid-arch-shadow)
-    // -------------------------------------------------------------------------
-    case 'architectural-inset':
-      return (
-        <div className={`relative w-full h-full bg-[#B5BAA3] text-[#222A20] overflow-hidden select-none flex flex-col justify-between ${isMini ? 'p-2.5' : 'p-5 sm:p-7'} ${className}`}>
-          {/* Upper-Right Architectural Photo Inset */}
-          <div className="relative z-10 w-full flex justify-end">
-            <div className="w-[46%] aspect-[3/4] rounded-2xs overflow-hidden shadow-sm bg-stone-800 border border-stone-600/30">
-              {activeImage ? (
-                <BlurUpImage
-                  src={activeImage}
-                  alt={activeHeadline}
-                  aspectRatio="h-full w-full"
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <div className="w-full h-full bg-stone-700" />
-              )}
-            </div>
-          </div>
-
-          {/* Bottom-Left Elegant Serif Typography */}
-          <div className="relative z-10 space-y-1 sm:space-y-2 max-w-[220px] pb-1">
-            <h2 className={`font-serif font-medium text-[#222A20] tracking-tight leading-none ${isMini ? 'text-sm sm:text-lg' : 'text-2xl sm:text-5xl md:text-6xl'}`}>
-              {activeHeadline}
-            </h2>
-            <p className={`font-serif text-[#2F3B2C] leading-relaxed font-light ${isMini ? 'text-[6px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
-              {activeMessage}
-            </p>
-          </div>
-        </div>
-      );
-
-    // -------------------------------------------------------------------------
-    // 31. edge-bleed-left-strip (avurudu-sunlit-marigolds)
-    // -------------------------------------------------------------------------
-    case 'edge-bleed-left-strip':
-      return (
-        <div className={`relative w-full h-full bg-[#FAF7F0] text-[#26231E] overflow-hidden select-none flex ${className}`}>
-          {/* Full-Height Left Bleed Photo Strip */}
-          <div className="w-[38%] h-full relative overflow-hidden bg-amber-900">
-            {activeImage ? (
-              <BlurUpImage
-                src={activeImage}
-                alt={activeHeadline}
-                aspectRatio="h-full w-full"
-                className="w-full h-full object-cover"
-              />
-            ) : (
-              <div className="w-full h-full bg-amber-800" />
-            )}
-          </div>
-
-          {/* Right Content Area */}
-          <div className={`w-[62%] h-full flex flex-col justify-center space-y-2 sm:space-y-3 z-10 ${isMini ? 'p-2' : 'p-4 sm:p-6'}`}>
-            <h2 className={`font-serif font-bold text-amber-900 tracking-tight leading-snug ${isMini ? 'text-[11px] sm:text-xs' : 'text-lg sm:text-2xl md:text-3xl'}`}>
-              {activeHeadline}
-            </h2>
-            <p className={`font-serif text-stone-700 leading-relaxed font-normal ${isMini ? 'text-[6px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
-              {activeMessage}
-            </p>
-            {recipientName && (
-              <span className={`font-serif italic text-amber-800/90 pt-1 ${isMini ? 'text-[5px]' : 'text-xs'}`}>
-                To {recipientName}
-              </span>
-            )}
-          </div>
-        </div>
-      );
-
-    // -------------------------------------------------------------------------
-    // 32. swiss-editorial-type (diwali-saffron-type)
-    // -------------------------------------------------------------------------
-    case 'swiss-editorial-type':
-      return (
-        <div className={`relative w-full h-full bg-[#D37B1E] text-white flex flex-col justify-between overflow-hidden select-none ${isMini ? 'p-2.5' : 'p-5 sm:p-7'} ${className}`}>
-          {/* Top Headline in Punchy Swiss Type */}
-          <div className="relative z-10 space-y-1 pt-1">
-            <h2 className={`font-sans font-black uppercase tracking-tighter text-white leading-none ${isMini ? 'text-lg sm:text-xl' : 'text-3xl sm:text-5xl md:text-6xl'}`}>
-              {activeHeadline}
-            </h2>
-          </div>
-
-          {/* Bottom Message in Crisp Clean Sans */}
-          <div className="relative z-10 space-y-1.5 pb-1 max-w-sm">
-            <p className={`font-sans font-normal text-white/95 leading-relaxed ${isMini ? 'text-[6px] line-clamp-3' : 'text-xs sm:text-sm'}`}>
-              {activeMessage}
-            </p>
-            <div className={`text-white/70 font-mono tracking-widest uppercase pt-1 ${isMini ? 'text-[5px]' : 'text-[8px]'}`}>
-              DIWALI • FESTIVAL OF LIGHTS
-            </div>
-          </div>
-        </div>
-      );
-
-    // -------------------------------------------------------------------------
     // 33. botanical-scan-asymmetric (mothers-pressed-rose)
     // -------------------------------------------------------------------------
     case 'botanical-scan-asymmetric':
@@ -1573,7 +1439,7 @@ export const ModularCardInterior: React.FC<ModularCardInteriorProps> = ({
       );
     }
 
-    // 50. ochre-split-harvest (butter-ochre-thanksgiving)
+    // 50. ochre-split-harvest (ochre-harvest-thankyou)
     case 'ochre-split-harvest': {
       const bgColor = activeBg || '#FBF8F1';
       return (

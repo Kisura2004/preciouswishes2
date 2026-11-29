@@ -5,6 +5,7 @@ interface ScrollFadeProps {
   className?: string;
   delayMs?: number;
   once?: boolean;
+  immediate?: boolean;
   key?: React.Key;
 }
 
@@ -23,12 +24,17 @@ export default function ScrollFade({
   children,
   className = '',
   delayMs = 0,
-  once = true
+  once = true,
+  immediate = false
 }: ScrollFadeProps) {
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(immediate);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (immediate) {
+      setIsVisible(true);
+      return;
+    }
     const el = ref.current;
     if (!el) return;
 

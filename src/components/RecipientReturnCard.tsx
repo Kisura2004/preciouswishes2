@@ -21,9 +21,7 @@ export default function RecipientReturnCard({ senderName = 'Friend', defaultOcca
   const [recipientName, setRecipientName] = useState(senderName);
   const [mySenderName, setMySenderName] = useState('');
   const [returnMessage, setReturnMessage] = useState(QUICK_RETURN_MESSAGES[0]);
-  const [selectedTheme, setSelectedTheme] = useState<'halloween' | 'birthday' | 'thankyou' | 'holiday'>(
-    defaultOccasion === 'halloween' ? 'halloween' : 'thankyou'
-  );
+  const [selectedTheme, setSelectedTheme] = useState<'birthday' | 'thankyou' | 'holiday'>('thankyou');
   const [isGenerating, setIsGenerating] = useState(false);
   const [generatedLink, setGeneratedLink] = useState('');
   const [isCopied, setIsCopied] = useState(false);
@@ -40,12 +38,12 @@ export default function RecipientReturnCard({ senderName = 'Friend', defaultOcca
       senderName: myName,
       recipientName: forName,
       customMessage: returnMessage,
-      theme: selectedTheme === 'halloween' ? 'halloween' : 'christmas',
+      theme: 'christmas',
       occasion: selectedTheme,
       createdAt: new Date().toISOString()
     };
 
-    const cardType = selectedTheme === 'halloween' ? 'halloween' : 'christmas';
+    const cardType = 'christmas';
     const result = await createShortCard({
       cardType,
       recipientName: forName,
@@ -60,7 +58,7 @@ export default function RecipientReturnCard({ senderName = 'Friend', defaultOcca
     setIsGenerating(false);
 
     try {
-      globalSynth.playMelody(selectedTheme === 'halloween' ? 'halloween' : 'christmas', 'celeste');
+      globalSynth.playMelody('christmas', 'celeste');
     } catch { }
   };
 
@@ -158,9 +156,8 @@ export default function RecipientReturnCard({ senderName = 'Friend', defaultOcca
             <label className="text-[11px] font-bold text-stone-700 block mb-1">
               Choose Card Theme
             </label>
-            <div className="grid grid-cols-4 gap-2">
+            <div className="grid grid-cols-3 gap-2">
               {[
-                { id: 'halloween', label: 'Halloween' },
                 { id: 'thankyou', label: 'Thank You' },
                 { id: 'birthday', label: 'Birthday' },
                 { id: 'holiday', label: 'Holiday' }

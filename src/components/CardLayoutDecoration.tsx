@@ -440,44 +440,6 @@ export const CardLayoutDecoration: React.FC<CardLayoutDecorationProps> = ({
         </div>
       );
 
-    // 29. top-right-quadrant-photo (diwali-marigold-terracotta)
-    case 'top-right-quadrant-photo':
-      return (
-        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
-          {/* Matte Terracotta Sand Grain */}
-          <div className="absolute inset-0 bg-stone-900/[0.03] mix-blend-multiply" />
-          {/* Subtle Warm Golden Glow in Top Right */}
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,rgba(254,240,138,0.1)_0%,transparent_50%)]" />
-        </div>
-      );
-
-    // 30. architectural-inset (eid-arch-shadow)
-    case 'architectural-inset':
-      return (
-        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
-          {/* Soft Muted Sage-Linen Paper Grain */}
-          <div className="absolute inset-0 bg-stone-900/[0.02] mix-blend-multiply" />
-        </div>
-      );
-
-    // 31. edge-bleed-left-strip (avurudu-sunlit-marigolds)
-    case 'edge-bleed-left-strip':
-      return (
-        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
-          {/* Warm Off-White Cotton Rag Grain */}
-          <div className="absolute inset-0 bg-amber-950/[0.015] mix-blend-multiply" />
-        </div>
-      );
-
-    // 32. swiss-editorial-type (diwali-saffron-type)
-    case 'swiss-editorial-type':
-      return (
-        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
-          {/* Rich Saffron-Ochre Subtle Texture */}
-          <div className="absolute inset-0 bg-amber-950/[0.04] mix-blend-multiply" />
-        </div>
-      );
-
     // 33. botanical-scan-asymmetric (mothers-pressed-rose)
     case 'botanical-scan-asymmetric':
       return (

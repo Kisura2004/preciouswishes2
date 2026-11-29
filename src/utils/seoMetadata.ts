@@ -221,50 +221,6 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
     canonicalPath: '/templates/holidays-christmas',
     noindex: true
   },
-  '/halloween-card': {
-    title: 'Halloween Cards & Spooky Greetings',
-    description: 'Create animated Halloween greeting cards and spooky wishes with eerie soundscapes, glowing pumpkins, and confetti. Design your free Halloween card now!'
-  },
-  '/halloween-cards': {
-    title: 'Halloween Cards & Spooky Greetings',
-    description: 'Create animated Halloween greeting cards and spooky wishes with eerie soundscapes, glowing pumpkins, and confetti. Design your free Halloween card now!',
-    canonicalPath: '/halloween-card',
-    noindex: true
-  },
-  '/halloween': {
-    title: 'Halloween Cards & Spooky Greetings',
-    description: 'Create animated Halloween greeting cards and spooky wishes with eerie soundscapes, glowing pumpkins, and confetti. Design your free Halloween card now!',
-    canonicalPath: '/halloween-card',
-    noindex: true
-  },
-  '/deepawali-card': {
-    title: 'Diwali & Deepawali Greeting Cards',
-    description: 'Send luminous Diwali greeting cards with glowing diyas, rangoli patterns, and festive soundscapes. Celebrate the festival of lights and send wishes now!'
-  },
-  '/deepawali': {
-    title: 'Diwali & Deepawali Greeting Cards',
-    description: 'Send luminous Diwali greeting cards with glowing diyas, rangoli patterns, and festive soundscapes. Celebrate the festival of lights and send wishes now!',
-    canonicalPath: '/deepawali-card',
-    noindex: true
-  },
-  '/diwali-card': {
-    title: 'Diwali & Deepawali Greeting Cards',
-    description: 'Send luminous Diwali greeting cards with glowing diyas, rangoli patterns, and festive soundscapes. Celebrate the festival of lights and send wishes now!',
-    canonicalPath: '/deepawali-card',
-    noindex: true
-  },
-  '/diwali-cards': {
-    title: 'Diwali & Deepawali Greeting Cards',
-    description: 'Send luminous Diwali greeting cards with glowing diyas, rangoli patterns, and festive soundscapes. Celebrate the festival of lights and send wishes now!',
-    canonicalPath: '/deepawali-card',
-    noindex: true
-  },
-  '/diwali': {
-    title: 'Diwali & Deepawali Greeting Cards',
-    description: 'Send luminous Diwali greeting cards with glowing diyas, rangoli patterns, and festive soundscapes. Celebrate the festival of lights and send wishes now!',
-    canonicalPath: '/deepawali-card',
-    noindex: true
-  },
   '/birthday-cards': {
     title: 'Birthday Greeting Cards & 3D Wishes',
     description: 'Create personalized birthday greeting cards with 3D envelope unboxing, cheerful melody chimes, and cake stamps. Customize and send your birthday card now!',
@@ -341,18 +297,6 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
     title: 'Christmas Cards & Holiday Greetings',
     description: 'Send festive Christmas greeting cards with falling snow, cozy ambient music, wax seals, and instant short links. Create your free holiday e-card today!'
   },
-  '/templates/halloween': {
-    title: 'Halloween Cards & Spooky Greetings',
-    description: 'Create animated Halloween greeting cards and spooky wishes with eerie soundscapes, glowing pumpkins, and confetti. Design your free Halloween card now!'
-  },
-  '/templates/deepawali': {
-    title: 'Diwali & Deepawali Greeting Cards',
-    description: 'Send luminous Diwali greeting cards with glowing diyas, rangoli patterns, and festive soundscapes. Celebrate the festival of lights and send wishes now!'
-  },
-  '/templates/diwali': {
-    title: 'Diwali & Deepawali Greeting Cards',
-    description: 'Send luminous Diwali greeting cards with glowing diyas, rangoli patterns, and festive soundscapes. Celebrate the festival of lights and send wishes now!'
-  },
   '/templates/mothers-day': {
     title: 'Mother\'s Day Cards & Warm Wishes',
     description: 'Express heartfelt gratitude to Mom with floral digital Mother\'s Day cards, acoustic chimes, and loving messages. Customize and send your card today!'
@@ -419,7 +363,8 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
   },
   '/pricing': {
     title: 'Free E-Card Generator Pricing Plan',
-    description: 'Precious Wishes is 100% free with unlimited digital cards, 3D envelope animations, music, and zero subscriptions. Start creating your free custom card today!'
+    description: 'Precious Wishes is 100% free with unlimited digital cards, 3D envelope animations, music, and zero subscriptions. Start creating your free custom card today!',
+    noindex: true
   },
   '/about': {
     title: 'About Our Free Digital Card Studio',
@@ -435,7 +380,9 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
   },
   '/privacy': {
     title: 'Privacy Policy & Data Protection',
-    description: 'Review how Precious Wishes protects user privacy with zero data tracking, encrypted URL parameters, and safe sharing. Read our privacy policy and learn more!'
+    description: 'Review how Precious Wishes protects user privacy with zero data tracking, encrypted URL parameters, and safe sharing. Read our privacy policy and learn more!',
+    canonicalPath: '/privacy-policy',
+    noindex: true
   },
   '/privacy-policy': {
     title: 'Privacy Policy & Data Protection',
@@ -443,7 +390,9 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
   },
   '/terms': {
     title: 'Terms of Service & Usage Policy',
-    description: 'Read our terms and conditions for creating, sharing, and personalizing free digital greeting cards on Precious Wishes. Review our terms of service today!'
+    description: 'Read our terms and conditions for creating, sharing, and personalizing free digital greeting cards on Precious Wishes. Review our terms of service today!',
+    canonicalPath: '/terms-of-service',
+    noindex: true
   },
   '/terms-of-service': {
     title: 'Terms of Service & Usage Policy',
@@ -451,23 +400,33 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
   },
   '/curation': {
     title: 'Editorial Policy & Content Standards',
-    description: 'Discover our editorial guidelines, fact-checking principles, and content curation standards for digital stationery. Learn about our editorial policies today!'
+    description: 'Discover our editorial guidelines, fact-checking principles, and content curation standards for digital stationery. Learn about our editorial policies today!',
+    canonicalPath: '/editorial-policy',
+    noindex: true
   },
   '/curation-log': {
     title: 'Editorial Policy & Content Standards',
-    description: 'Discover our editorial guidelines, fact-checking principles, and content curation standards for digital stationery. Learn about our editorial policies today!'
+    description: 'Discover our editorial guidelines, fact-checking principles, and content curation standards for digital stationery. Learn about our editorial policies today!',
+    canonicalPath: '/editorial-policy',
+    noindex: true
   },
   '/editorial-policy': {
     title: 'Editorial Policy & Content Standards',
     description: 'Discover our editorial guidelines, fact-checking principles, and content curation standards for digital stationery. Learn about our editorial policies today!'
   },
   '/blog': {
-    title: 'Greeting Card Guides & Wish Ideas',
-    description: 'Explore expert guides on writing touching birthday wishes, choosing ambient soundscapes, and digital card etiquette. Read our latest articles and learn more!'
+    title: 'PreciousWishes Blog: Wishes & Stories',
+    description: 'Read stories, seasonal writing inspiration, birthday messages, and digital card etiquette on the Precious Wishes blog. Explore our latest articles and read more!'
   },
   '/sitemap': {
     title: 'HTML Site Directory & Page Index',
-    description: 'Navigate all pages, greeting card categories, template galleries, and blog articles across Precious Wishes. Explore our comprehensive site directory now!'
+    description: 'Navigate all pages, greeting card categories, template galleries, and blog articles across Precious Wishes. Explore our comprehensive site directory now!',
+    noindex: true
+  },
+  '/404': {
+    title: 'Page Not Found (404)',
+    description: 'The requested page could not be found on Precious Wishes. Browse free digital greeting cards, holiday templates, and quick wishes starting from our homepage!',
+    noindex: true
   },
   '/admin': {
     title: 'Admin Control Center & Management',
@@ -509,13 +468,7 @@ export function normalizeCategoryPath(pathStr: string): string | null {
     'mothers-day-cards': 'mothersday',
     'new-baby': 'baby',
     'baby-cards': 'baby',
-    'sympathy-cards': 'sympathy',
-    'halloween-cards': 'halloween',
-    'halloween-card': 'halloween',
-    'deepawali-card': 'deepawali',
-    'diwali': 'deepawali',
-    'diwali-card': 'deepawali',
-    'diwali-cards': 'deepawali'
+    'sympathy-cards': 'sympathy'
   };
 
   return aliasMap[directKey] || null;
@@ -560,7 +513,6 @@ export function getMetadataForPath(rawPath: string): ResolvedMetadata {
       getwell: 'get-well',
       goodluck: 'good-luck',
       christmas: 'holidays-christmas',
-      deepawali: 'festivals',
       mothersday: 'family-days',
       baby: 'congratulations',
       girlfriend: 'anniversary',
@@ -629,7 +581,7 @@ export function getMetadataForPath(rawPath: string): ResolvedMetadata {
 
   // 5. Shared wish/card receiving routes (/w/:id, /c/:id, /v/:id, /card, /view, /open, etc. and query param cards)
   const isSharedCardRoute = /^\/(w|c|v|card|view|open)(\/|$)/.test(cleanPath) ||
-    /^\/(christmas|halloween|deepawali)\/[^/]+$/.test(cleanPath) ||
+    /^\/christmas\/[^/]+$/.test(cleanPath) ||
     rawPath.includes('?c=') || rawPath.includes('?card=') || rawPath.includes('?s=') || rawPath.includes('?sender=') || rawPath.includes('?wishId=');
 
   if (isSharedCardRoute) {
@@ -727,22 +679,42 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
       {
         "@context": "https://schema.org",
         "@type": "Organization",
+        "@id": `${BASE_APEX_URL}/#organization`,
         "name": SEO_BRAND_NAME,
         "alternateName": ["Precious Wishes", "PreciousWishes Greeting Cards"],
         "url": BASE_APEX_URL,
-        "logo": `${BASE_APEX_URL}/favicon-96x96.png`,
+        "logo": {
+          "@type": "ImageObject",
+          "url": `${BASE_APEX_URL}/favicon-96x96.png`,
+          "width": 96,
+          "height": 96
+        },
         "image": `${BASE_APEX_URL}/preview-banner.png`,
-        "description": "PreciousWishes is the premier free online greeting card generator and digital wish maker with 3D folding envelopes, music, and instant shareable links.",
+        "description": "PreciousWishes is a 100% free online greeting card maker and instant quick-wish platform featuring 3D folding envelopes, acoustic music, and private short share links.",
+        "knowsAbout": [
+          "Free Online Greeting Cards",
+          "Quick Wish Sender",
+          "Birthday Card Generator",
+          "Animated Christmas Cards",
+          "3D Folding Digital Envelopes",
+          "Editorial Stationery & Wax Seals"
+        ],
         "sameAs": [BASE_APEX_URL]
       },
       {
         "@context": "https://schema.org",
         "@type": "WebSite",
+        "@id": `${BASE_APEX_URL}/#website`,
         "name": SEO_BRAND_NAME,
         "alternateName": ["Precious Wishes"],
         "url": BASE_APEX_URL,
+        "inLanguage": "en-US",
+        "publisher": { "@id": `${BASE_APEX_URL}/#organization` },
         "image": `${BASE_APEX_URL}/preview-banner.png`,
-        "logo": `${BASE_APEX_URL}/favicon-96x96.png`,
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": ["h1", "meta[name='description']"]
+        },
         "potentialAction": {
           "@type": "SearchAction",
           "target": {
@@ -755,14 +727,16 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
+        "@id": `${BASE_APEX_URL}/#webapp`,
         "name": "Precious Wishes Free Greeting Card Generator & Wish Sender",
         "alternateName": ["Free E-Card Generator", "Free Wish Sender", "Free E-Wish Maker"],
         "url": BASE_APEX_URL,
+        "provider": { "@id": `${BASE_APEX_URL}/#organization` },
         "image": `${BASE_APEX_URL}/preview-banner.png`,
-        "logo": `${BASE_APEX_URL}/logo.png`,
         "description": "Design and send personalized digital greeting cards with 3D envelope physics, procedural audio, confetti, and instant shareable links.",
         "applicationCategory": "DesignApplication",
-        "operatingSystem": "All",
+        "operatingSystem": "Web Browser",
+        "isAccessibleForFree": true,
         "browserRequirements": "Requires JavaScript. Requires HTML5.",
         "offers": {
           "@type": "Offer",
@@ -824,30 +798,27 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
       { name: cat.title, url: canonicalUrl }
     ]));
 
-    // Product Schema with Offer $0
+    // SoftwareApplication Schema with Offer $0 (accurate tool entity for free digital stationery)
     schemas.push({
       "@context": "https://schema.org",
-      "@type": "Product",
-      "name": `Custom ${cat.title}`,
+      "@type": "SoftwareApplication",
+      "name": `Free ${cat.title} Maker`,
       "description": cat.tagline || cat.metaDescription,
       "image": `${BASE_APEX_URL}/preview-banner.png`,
-      "brand": {
-        "@type": "Brand",
-        "name": SEO_BRAND_NAME
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Web Browser",
+      "isAccessibleForFree": true,
+      "provider": {
+        "@type": "Organization",
+        "name": SEO_BRAND_NAME,
+        "url": BASE_APEX_URL
       },
-      "category": `${cat.title}`,
       "offers": {
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "USD",
         "availability": "https://schema.org/InStock",
-        "priceValidUntil": "2027-12-31",
         "url": canonicalUrl
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "380"
       }
     });
 
@@ -958,10 +929,13 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
 
     schemas.push({
       "@context": "https://schema.org",
-      "@type": "Product",
-      "name": "Free Digital Greeting Card Templates",
+      "@type": "SoftwareApplication",
+      "name": "PreciousWishes Free Digital Greeting Card Templates Studio",
       "image": `${BASE_APEX_URL}/preview-banner.png`,
-      "brand": { "@type": "Brand", "name": SEO_BRAND_NAME },
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Web Browser",
+      "isAccessibleForFree": true,
+      "provider": { "@type": "Organization", "name": SEO_BRAND_NAME, "url": BASE_APEX_URL },
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -1056,29 +1030,24 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
     '/good-luck-wishes': 'Good Luck Wishes',
     '/christmas': 'Christmas Cards',
     '/christmas-card': 'Christmas Cards',
-    '/christmas-cards': 'Christmas Cards',
-    '/halloween-card': 'Halloween Cards',
-    '/halloween-cards': 'Halloween Cards',
-    '/halloween': 'Halloween Cards',
-    '/deepawali-card': 'Diwali Greeting Cards',
-    '/deepawali': 'Diwali Greeting Cards',
-    '/diwali-card': 'Diwali Greeting Cards',
-    '/diwali-cards': 'Diwali Greeting Cards',
-    '/diwali': 'Diwali Greeting Cards'
+    '/christmas-cards': 'Christmas Cards'
   };
 
   const pageName = pageNameMap[normPath] || 'Digital Cards';
   schemas.push(makeBreadcrumb([{ name: pageName, url: canonicalUrl }]));
 
-  // Product & HowTo schema for builders and generators
-  if (normPath === '/create' || normPath === '/quick' || normPath.includes('generator') || normPath.includes('card') || normPath.includes('wish')) {
+  // SoftwareApplication & HowTo schema for builders and generators
+  if (normPath === '/create' || normPath === '/quick' || normPath === '/christmas' || normPath.includes('generator') || normPath.includes('card') || normPath.includes('wish')) {
     schemas.push({
       "@context": "https://schema.org",
-      "@type": "Product",
+      "@type": "SoftwareApplication",
       "name": `${pageName} - Free Online E-Cards`,
-      "description": "Create, customize, and deliver bespoke digital greeting cards with music and 3D animations.",
+      "description": "Create, customize, and deliver bespoke digital greeting cards with music, 3D animations, and short shareable links.",
       "image": `${BASE_APEX_URL}/preview-banner.png`,
-      "brand": { "@type": "Brand", "name": SEO_BRAND_NAME },
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Web Browser",
+      "isAccessibleForFree": true,
+      "provider": { "@type": "Organization", "name": SEO_BRAND_NAME, "url": BASE_APEX_URL },
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -1087,7 +1056,7 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
       }
     });
 
-    if (normPath === '/create' || normPath === '/quick' || normPath === '/quick-wish' || normPath === '/send-wish' || normPath === '/greeting-card-generator' || normPath === '/birthday-card-generator' || normPath === '/wish-generator') {
+    if (normPath === '/create' || normPath === '/quick' || normPath === '/quick-wish' || normPath === '/send-wish' || normPath === '/christmas' || normPath === '/greeting-card-generator' || normPath === '/birthday-card-generator' || normPath === '/wish-generator') {
       schemas.push({
         "@context": "https://schema.org",
         "@type": "HowTo",
@@ -1119,7 +1088,7 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
   }
 
   // FAQPage schema for pages with FAQs
-  if (normPath === '/faq' || normPath === '/pricing' || normPath.includes('generator') || normPath.includes('wish')) {
+  if (normPath === '/faq' || normPath === '/pricing' || normPath === '/christmas' || normPath.includes('generator') || normPath.includes('wish')) {
     schemas.push({
       "@context": "https://schema.org",
       "@type": "FAQPage",

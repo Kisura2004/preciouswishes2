@@ -180,15 +180,11 @@ export function normalizeIncomingCard(input: SaveCardInput): Omit<StoredCardReco
 
   const cardType: StoredCardType =
     input.cardType ||
-    (payload?.theme === 'deepawali'
-      ? 'deepawali'
-      : payload?.quickWishType
-        ? 'quick_wish'
-        : payload?.theme === 'halloween'
-          ? 'halloween'
-          : payload?.theme === 'christmas'
-            ? 'christmas'
-            : 'studio');
+    (payload?.quickWishType
+      ? 'quick_wish'
+      : payload?.theme === 'christmas'
+        ? 'christmas'
+        : 'studio');
 
   const recipientName = cleanStr(
     input.recipientName || payload?.recipientName || designSummary.recipientName,
@@ -198,23 +194,13 @@ export function normalizeIncomingCard(input: SaveCardInput): Omit<StoredCardReco
     input.senderName || payload?.senderName || designSummary.senderName,
     80
   );
-  const defaultOccasion =
-    cardType === 'christmas'
-      ? 'christmas'
-      : cardType === 'halloween'
-        ? 'halloween'
-        : cardType === 'deepawali'
-          ? 'deepawali'
-          : 'birthday';
+  const defaultOccasion = cardType === 'christmas' ? 'christmas' : 'birthday';
   const occasion =
     cleanStr(input.occasion || payload?.occasion || (design ? designSummary.occasion : '') || defaultOccasion, 48) ||
     defaultOccasion;
   const themeId = cleanStr(
     input.themeId ||
       payload?.themeId ||
-      payload?.deepawaliThemeId ||
-      payload?.halloweenThemeId ||
-      payload?.halloweenStyle ||
       payload?.quickWishType ||
       payload?.templateId ||
       designSummary.themeId,
@@ -466,15 +452,11 @@ async function fetchFromLegacyFirestore(slug: string): Promise<StoredCardRecord 
     const wishData = await fetchFirestoreDocRest('interactive_wishes', slug);
     if (wishData) {
       const cardType: StoredCardType =
-        wishData.theme === 'deepawali'
-          ? 'deepawali'
-          : wishData.theme === 'halloween'
-            ? 'halloween'
-            : wishData.theme === 'christmas'
-              ? 'christmas'
-              : wishData.quickWishType || slug.startsWith('qw_')
-                ? 'quick_wish'
-                : 'holiday';
+        wishData.theme === 'christmas'
+          ? 'christmas'
+          : wishData.quickWishType || slug.startsWith('qw_')
+            ? 'quick_wish'
+            : 'holiday';
       return {
         slug,
         cardType,
@@ -483,10 +465,7 @@ async function fetchFromLegacyFirestore(slug: string): Promise<StoredCardRecord 
         title: cleanStr(wishData.templateTitle, 120),
         message: cleanStr(wishData.customMessage, 800),
         occasion: cleanStr(wishData.occasion || wishData.theme || 'birthday', 48),
-        themeId: cleanStr(
-          wishData.themeId || wishData.deepawaliThemeId || wishData.halloweenThemeId || wishData.quickWishType || '',
-          64
-        ),
+        themeId: cleanStr(wishData.themeId || wishData.quickWishType || '', 64),
         design: null,
         payload: wishData,
         createdAt: wishData.createdAt || new Date().toISOString(),

@@ -877,52 +877,6 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
         answer: "It allows the injured party to read your words in privacy without feeling pressured to provide an immediate verbal response, fostering calmer, more empathetic healing."
       }
     ]
-  },
-  festivals: {
-    id: "festivals",
-    title: "Diwali, Eid & Festive Season Greeting Cards",
-    tagline: "Celebrate light, unity, and sacred seasonal blessings with 3D festive stationery",
-    metaTitle: "Free Festive Greeting Cards: Diwali, Eid & Holiday Wishes",
-    metaDescription: "Create free 3D festival greeting cards for Diwali, Eid, and cultural celebrations. Express blessings of light, abundance, peace, and togetherness.",
-    keywords: "diwali greeting cards, eid wishes card, festival greetings maker, free cultural ecards, deepawali wish generator",
-    editorialIntro: [
-      "Festivals of faith, light, and cultural renewal bring families and communities together across the globe. From the luminous oil lamps of Diwali to the joyful dawn prayers and feasts of Eid, sacred traditions remind us of hope overcoming darkness and compassion uniting humanity.",
-      "A digital festival card with glowing lanterns, sacred calligraphy, and harmonic chimes bridges geographical distances, delivering heartfelt blessings directly to your loved ones on WhatsApp, iMessage, or email.",
-      "Explore curated wishes for peace, prosperity, and joyous family celebrations below."
-    ],
-    etiquetteTips: [
-      {
-        title: "Honor the Sacred Meaning",
-        description: "Tailor your blessings to the specific celebration—wishing light, wealth, and joy for Diwali, or peace, spiritual fulfillment, and joyous fellowship for Eid."
-      },
-      {
-        title: "Include Family Blessings",
-        description: "Festivals are inherently communal; extend your warm greetings to the recipient's entire household and elders."
-      }
-    ],
-    wishes: [
-      {
-        id: "fest_1",
-        tone: "heartfelt",
-        text: "May the divine light illuminate your path with joy, good health, and abundant peace. Wishing you and your loved ones a blessed celebration."
-      },
-      {
-        id: "fest_2",
-        tone: "short",
-        text: "Wishing you a season filled with light, laughter, and cherished moments with family. Warm festival greetings!"
-      },
-      {
-        id: "fest_3",
-        tone: "poetic",
-        text: "May every lamp lit today dispel doubt, ignite hope, and fill your home with radiant serenity and sweet fellowship."
-      }
-    ],
-    faqs: [
-      {
-        question: "Can I customize the greeting for specific festivals like Diwali or Eid?",
-        answer: "Yes! Every template allows full customization of titles, messages, music tracks, and festive icons to match your specific celebration."
-      }
-    ]
   }
 };
 
@@ -932,7 +886,5 @@ CATEGORY_CONTENT['get-well'] = CATEGORY_CONTENT.getwell;
 CATEGORY_CONTENT['good-luck'] = CATEGORY_CONTENT.goodluck;
 CATEGORY_CONTENT['holidays-christmas'] = CATEGORY_CONTENT.christmas;
 CATEGORY_CONTENT['family-days'] = CATEGORY_CONTENT.mothersday;
-CATEGORY_CONTENT['diwali'] = CATEGORY_CONTENT.festivals;
-CATEGORY_CONTENT['deepawali'] = CATEGORY_CONTENT.festivals;
 
 

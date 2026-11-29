@@ -32,7 +32,7 @@ async function prerenderSSG() {
   }
 
   // Add essential static pages that should have static HTML (preserve empty #root on '/' to guarantee 0 CLS on mobile LCP while pre-rendering rich HTML on canonical subpages)
-  const auxiliaryRoutes = ['/editorial-policy', '/404'];
+  const auxiliaryRoutes = ['/editorial-policy', '/create', '/pricing', '/curation', '/sitemap', '/404'];
   for (const route of auxiliaryRoutes) {
     routesToRender.add(route);
   }
@@ -101,6 +101,11 @@ async function prerenderSSG() {
       fs.copyFileSync(src, dest);
     }
   }
+
+  // Always write freshly generated sitemap.xml to public/ and dist/ so removed seasonal URLs never persist
+  fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapResult.xml, 'utf8');
+  fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapResult.xml, 'utf8');
+  console.log(`🗺️ Synced dynamic sitemap.xml (${sitemapResult.urlCount} URLs) to public/ and dist/`);
   console.log(`📋 Verified all critical assets (favicons, manifest, preview-banner, sitemap, robots) in dist/`);
 
   const duration = Date.now() - startTime;

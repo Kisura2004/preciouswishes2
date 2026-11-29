@@ -34,8 +34,6 @@ function handler(req, res) {
     },
     features: {
       interactiveWishCardEnabled: true,
-      halloweenWishCardEnabled: true,
-      deepawaliWishCardEnabled: true,
       festivalYear: "auto"
     },
     templates: [],

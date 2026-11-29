@@ -23,6 +23,7 @@
 
     <!-- Open Graph / Facebook -->
     <meta property="og:site_name" content="PreciousWishes" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://preciouswishes.com/" />
     <meta property="og:title" content="Free Greeting Card & Wish Maker Online | PreciousWishes" />
@@ -81,12 +82,26 @@
       {
         "@context": "https://schema.org",
         "@type": "Organization",
+        "@id": "https://preciouswishes.com/#organization",
         "name": "PreciousWishes",
         "alternateName": ["Precious Wishes", "PreciousWishes Greeting Cards"],
         "url": "https://preciouswishes.com",
-        "logo": "https://preciouswishes.com/favicon-96x96.png",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://preciouswishes.com/favicon-96x96.png",
+          "width": 96,
+          "height": 96
+        },
         "image": "https://preciouswishes.com/preview-banner.png",
-        "description": "PreciousWishes is the premier free online greeting card generator and digital wish maker with 3D folding envelopes, music, and instant shareable links.",
+        "description": "PreciousWishes is a 100% free online greeting card maker and instant quick-wish platform featuring 3D folding envelopes, acoustic music, and private short share links.",
+        "knowsAbout": [
+          "Free Online Greeting Cards",
+          "Quick Wish Sender",
+          "Birthday Card Generator",
+          "Animated Christmas Cards",
+          "3D Folding Digital Envelopes",
+          "Editorial Stationery & Wax Seals"
+        ],
         "sameAs": [
           "https://preciouswishes.com"
         ]
@@ -94,11 +109,17 @@
       {
         "@context": "https://schema.org",
         "@type": "WebSite",
+        "@id": "https://preciouswishes.com/#website",
         "name": "PreciousWishes",
         "alternateName": ["Precious Wishes"],
         "url": "https://preciouswishes.com",
+        "inLanguage": "en-US",
+        "publisher": { "@id": "https://preciouswishes.com/#organization" },
         "image": "https://preciouswishes.com/preview-banner.png",
-        "logo": "https://preciouswishes.com/favicon-96x96.png",
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": ["h1", "meta[name='description']"]
+        },
         "potentialAction": {
           "@type": "SearchAction",
           "target": {
@@ -111,11 +132,12 @@
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
+        "@id": "https://preciouswishes.com/#webapp",
         "name": "PreciousWishes Free Quick Wish Sender & 3D Greeting Card Maker",
         "alternateName": ["PreciousWishes Quick Wish", "Free E-Card Generator", "Instant Online Wish Maker"],
         "url": "https://preciouswishes.com",
+        "provider": { "@id": "https://preciouswishes.com/#organization" },
         "image": "https://preciouswishes.com/preview-banner.png",
-        "logo": "https://preciouswishes.com/logo.png",
         "description": "Send a quick wish or personalized 3D folding greeting card online free with zero sign-up. Includes celebration vibes, party confetti, soothing music, wax-sealed envelopes, and instant WhatsApp or iMessage short links.",
         "applicationCategory": "DesignApplication",
         "applicationSubCategory": "Online Quick Wish Sender & Digital Stationery",
@@ -207,7 +229,7 @@
             var s = window.location.search || '';
             if (document.querySelector('meta[name="robots"][content*="noindex"]')) return false;
             if (/^\/(c|v|w|card|view|open|create|admin|quick|quick-wish|send-wish)(\/|$)/i.test(p)) return false;
-            if (/^\/(christmas|halloween|deepawali)\/[^/]+/i.test(p)) return false;
+            if (/^\/christmas\/[^/]+/i.test(p)) return false;
             if (/[?&](c|card|wishId|s|sender)=/i.test(s)) return false;
             return true;
           } catch (e) {

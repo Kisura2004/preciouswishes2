@@ -59,13 +59,9 @@ app.use((req, res, next) => {
     return res.redirect(301, `https://${host}${req.url}`);
   }
 
-  // 3. Eliminate duplicate paths that cause GSC duplicate/alternative page flags & consolidate 12 canonical template categories
+  // 3. Eliminate duplicate paths that cause GSC duplicate/alternative page flags & consolidate canonical template categories
   const templateCategoryRedirects: Record<string, string> = {
     '/templates/thankyou': '/templates/thank-you',
-    '/templates/thanksgiving': '/templates/thank-you',
-    '/thanksgiving': '/templates/thank-you',
-    '/thanksgiving-card': '/templates/thank-you',
-    '/thanksgiving-cards': '/templates/thank-you',
     '/templates/getwell': '/templates/get-well',
     '/templates/goodluck': '/templates/good-luck',
     '/templates/christmas': '/templates/holidays-christmas',
@@ -77,9 +73,6 @@ app.use((req, res, next) => {
     '/templates/fathersday': '/templates/family-days',
     '/templates/fathers-day': '/templates/family-days',
     '/templates/father-day': '/templates/family-days',
-    '/templates/diwali': '/templates/festivals',
-    '/templates/deepawali': '/templates/festivals',
-    '/templates/eid': '/templates/festivals',
     '/templates/girlfriend': '/templates/anniversary',
     '/templates/girlfriend-day': '/templates/anniversary',
     '/templates/girlfriends-day': '/templates/anniversary',
@@ -91,9 +84,6 @@ app.use((req, res, next) => {
   if (targetCategoryRedirect) {
     const query = req.url.slice(req.path.length);
     return res.redirect(301, targetCategoryRedirect + query);
-  }
-  if (req.path === "/halloween" || req.path === "/halloween-cards") {
-    return res.redirect(301, "/halloween-card");
   }
 
   // 4. Trailing slash normalization for non-root paths (e.g. /about/ -> /about)
@@ -136,8 +126,6 @@ interface SiteConfig {
   };
   features: {
     interactiveWishCardEnabled: boolean;
-    halloweenWishCardEnabled: boolean;
-    deepawaliWishCardEnabled: boolean;
     festivalYear?: string;
   };
   templates: any[];
@@ -154,8 +142,6 @@ const DEFAULT_CONFIG: SiteConfig = {
   },
   features: {
     interactiveWishCardEnabled: true,
-    halloweenWishCardEnabled: true,
-    deepawaliWishCardEnabled: true,
     festivalYear: "auto"
   },
   templates: [],
@@ -514,7 +500,7 @@ const DEFAULT_ANALYTICS: AnalyticsData = {
     "/greeting-card-generator": 18,
     "/birthday-card-generator": 16,
     "/wish-generator": 12,
-    "/halloween-card": 22,
+    "/christmas": 22,
     "/congratulations-card-generator": 8,
     "/create": 14
   },

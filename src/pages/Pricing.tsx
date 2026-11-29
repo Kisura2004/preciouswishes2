@@ -32,6 +32,7 @@ export default function Pricing() {
     description: "PreciousWishes is a free digital greeting card generator. Unlimited custom cards, 3D envelope physics, procedural audio, and instant sharing with zero fees.",
     keywords: "free greeting cards, free e cards no subscription, free wish maker, no paywall ecard generator, free birthday card online",
     canonicalUrl: "https://preciouswishes.com/pricing",
+    noindex: true,
     structuredData
   });
 
@@ -147,7 +148,7 @@ export default function Pricing() {
               </li>
               <li className="flex items-center gap-2">
                 <Check size={14} className="text-emerald-600 shrink-0" />
-                <span>Full access to all occasions (Birthday, Halloween, Christmas, Weddings)</span>
+                <span>Full access to all occasions (Birthday, Christmas, Weddings, Thank You)</span>
               </li>
               <li className="flex items-center gap-2">
                 <Check size={14} className="text-emerald-600 shrink-0" />

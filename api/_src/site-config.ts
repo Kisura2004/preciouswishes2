@@ -10,8 +10,6 @@ export default function handler(req: any, res: any) {
     },
     features: {
       interactiveWishCardEnabled: true,
-      halloweenWishCardEnabled: true,
-      deepawaliWishCardEnabled: true,
       festivalYear: 'auto'
     },
     templates: [],

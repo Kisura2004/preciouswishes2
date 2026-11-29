@@ -86,13 +86,8 @@ export default function CardWorkspace({
   const [isSpacePressed, setIsSpacePressed] = useState<boolean>(false);
   const [showZoomMenu, setShowZoomMenu] = useState<boolean>(false);
 
-  // Desktop Arrow Keys Guide Popup State (can be closed, remembers dismissal, toggleable via keyboard icon)
-  const [showArrowHint, setShowArrowHint] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    const isDesktop = window.innerWidth >= 768;
-    const dismissed = localStorage.getItem('preciouswishes_arrow_hint_dismissed');
-    return isDesktop && !dismissed;
-  });
+  // Desktop Arrow Keys Guide Popup State (collapsed by default so canvas stays unobstructed; toggleable via keyboard icon)
+  const [showArrowHint, setShowArrowHint] = useState<boolean>(false);
 
   const handleDismissArrowHint = () => {
     setShowArrowHint(false);
@@ -1403,7 +1398,7 @@ export default function CardWorkspace({
                     transform: `translate(-50%, -50%) scale(${counterScale})`,
                     transformOrigin: 'center center',
                   }}
-                  className="absolute bg-stone-900/95 backdrop-blur-md border border-stone-700/80 rounded-xl px-2.5 py-1.5 flex items-center gap-1.5 sm:gap-2 text-white z-[9990] shadow-2xl whitespace-nowrap animate-fadeIn select-none touch-auto"
+                  className="flex lg:hidden absolute bg-stone-900/95 backdrop-blur-md border border-stone-700/80 rounded-xl px-2.5 py-1.5 items-center gap-1.5 sm:gap-2 text-white z-[9990] shadow-2xl whitespace-nowrap animate-fadeIn select-none touch-auto"
                 >
                   {selEl.type === 'image' && (
                     <>
@@ -1498,7 +1493,7 @@ export default function CardWorkspace({
                   }),
                   transform: 'translateX(-50%)',
                 }}
-                className="z-[9999] bg-white/98 backdrop-blur-xl border border-stone-200/90 rounded-xl p-2 shadow-xl w-[210px] sm:w-[230px] max-w-[calc(100vw-24px)] animate-fadeIn text-stone-900 pointer-events-auto overflow-y-auto scrollbar-thin space-y-1.5"
+                className="block lg:hidden z-[9999] bg-white/98 backdrop-blur-xl border border-stone-200/90 rounded-xl p-2 shadow-xl w-[210px] sm:w-[230px] max-w-[calc(100vw-24px)] animate-fadeIn text-stone-900 pointer-events-auto overflow-y-auto scrollbar-thin space-y-1.5"
               >
                 {/* Popover Header */}
                 <div className="flex justify-between items-center pb-1 border-b border-stone-200/80">
