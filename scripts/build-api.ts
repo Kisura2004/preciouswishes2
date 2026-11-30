@@ -1,3 +1,4 @@
+import fs from 'fs';
 import path from 'path';
 import { build } from 'esbuild';
 
@@ -12,15 +13,26 @@ const ENDPOINTS = [
   'og',
   'share',
   'share/[id]',
-  'site-config',
   'analytics/track',
-  'weddings/admin/login',
-  'weddings/admin/me',
-  'weddings/admin/logout',
-  'weddings/admin/weddings',
-  'weddings/by-slug',
+  'weddings/admin',
   'weddings/rsvp',
 ];
+
+function pruneStaleApiFunctions(dir: string, allowedFiles: Set<string>) {
+  if (!fs.existsSync(dir)) return;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name.startsWith('_') || entry.name === 'node_modules') continue;
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      pruneStaleApiFunctions(fullPath, allowedFiles);
+      if (fs.readdirSync(fullPath).length === 0) {
+        fs.rmdirSync(fullPath);
+      }
+    } else if (entry.isFile() && entry.name.endsWith('.js') && !allowedFiles.has(fullPath)) {
+      fs.unlinkSync(fullPath);
+    }
+  }
+}
 
 // Re-export default handler directly as module.exports while preserving .default / __esModule
 // so both @vercel/node CommonJS loaders and standard require() work identically.
@@ -29,6 +41,9 @@ const CJS_EXPORT_FOOTER =
 
 async function buildAllApiRoutes() {
   const t0 = Date.now();
+  const allowedFiles = new Set(ENDPOINTS.map((entry) => path.join(outBase, `${entry}.js`)));
+  pruneStaleApiFunctions(outBase, allowedFiles);
+
   await Promise.all(
     ENDPOINTS.map((entry) =>
       build({

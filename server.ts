@@ -14,6 +14,7 @@ import {
   handleWeddingAdminLogin,
   handleWeddingAdminLogout,
   handleWeddingAdminMe,
+  handleWeddingAdminUnified,
   handleWeddingAdminWeddings,
   handleWeddingRsvp,
 } from "./src/lib/server/weddingApiHandlers";
@@ -914,6 +915,7 @@ app.get("/api/cards/:slug", async (req, res) => {
 });
 
 // ISOLATED WEDDING E-INVITATION SYSTEM API (Supabase Service Role + HttpOnly Auth Cookie)
+app.all("/api/weddings/admin", handleWeddingAdminUnified);
 app.all("/api/weddings/admin/login", handleWeddingAdminLogin);
 app.all("/api/weddings/admin/me", handleWeddingAdminMe);
 app.all("/api/weddings/admin/logout", handleWeddingAdminLogout);

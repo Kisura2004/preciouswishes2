@@ -233,7 +233,7 @@ export default function WeddingInvitation() {
     setNotFoundState(false);
     setPausedCoupleNames(null);
 
-    fetch(`/api/weddings/by-slug?slug=${encodeURIComponent(check.slug)}`)
+    fetch(`/api/weddings/rsvp?mode=wedding&slug=${encodeURIComponent(check.slug)}`)
       .then(async (res) => {
         if (!active) return;
         const data = await res.json().catch(() => ({}));

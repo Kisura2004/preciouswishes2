@@ -178,6 +178,19 @@ function cleanId(val: unknown): string {
   return typeof val === 'string' ? val.trim() : '';
 }
 
+export async function handleWeddingAdminUnified(req: any, res: any) {
+  setNoStoreJsonHeaders(res);
+  if (req.method === 'OPTIONS') return res.status(200).end();
+
+  const action = getQueryParam(req, 'action').trim().toLowerCase();
+  if (action === 'login') return handleWeddingAdminLogin(req, res);
+  if (action === 'me') return handleWeddingAdminMe(req, res);
+  if (action === 'logout') return handleWeddingAdminLogout(req, res);
+  if (!action || action === 'weddings') return handleWeddingAdminWeddings(req, res);
+
+  return res.status(400).json({ error: 'Unknown wedding admin action.' });
+}
+
 export async function handlePublicWeddingBySlug(req: any, res: any) {
   setNoStoreJsonHeaders(res);
   if (req.method === 'OPTIONS') return res.status(200).end();
@@ -211,6 +224,10 @@ export async function handleWeddingRsvp(req: any, res: any) {
 
   try {
     if (req.method === 'GET') {
+      const mode = getQueryParam(req, 'mode').trim().toLowerCase();
+      if (mode === 'wedding') {
+        return handlePublicWeddingBySlug(req, res);
+      }
       const slug = getQueryParam(req, 'slug');
       const weddingId = getQueryParam(req, 'weddingId');
       const q = getQueryParam(req, 'q') || getQueryParam(req, 'name');

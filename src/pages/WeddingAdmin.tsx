@@ -196,7 +196,7 @@ export default function WeddingAdmin() {
   const loadWeddings = useCallback(async () => {
     setLoadingList(true);
     try {
-      const res = await fetch('/api/weddings/admin/weddings', { credentials: 'include' });
+      const res = await fetch('/api/weddings/admin', { credentials: 'include' });
       if (res.status === 401) {
         navigate('/admin', { replace: true });
         return;
@@ -214,7 +214,7 @@ export default function WeddingAdmin() {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/weddings/admin/me', { credentials: 'include' })
+    fetch('/api/weddings/admin?action=me', { credentials: 'include' })
       .then(async (res) => {
         if (!active) return;
         if (!res.ok) {
@@ -236,7 +236,7 @@ export default function WeddingAdmin() {
 
   const handleSignOut = async () => {
     try {
-      await fetch('/api/weddings/admin/logout', {
+      await fetch('/api/weddings/admin?action=logout', {
         method: 'POST',
         credentials: 'include',
       });
@@ -302,7 +302,7 @@ export default function WeddingAdmin() {
   const handleExportRsvpExcel = async (wedding: WeddingWithStats) => {
     try {
       const res = await fetch(
-        `/api/weddings/admin/weddings?weddingId=${encodeURIComponent(wedding.id)}`,
+        `/api/weddings/admin?weddingId=${encodeURIComponent(wedding.id)}`,
         { credentials: 'include' }
       );
       if (!res.ok) {
@@ -340,7 +340,7 @@ export default function WeddingAdmin() {
     setInspectModal({ wedding, guests: [], loading: true, filter: '' });
     try {
       const res = await fetch(
-        `/api/weddings/admin/weddings?weddingId=${encodeURIComponent(wedding.id)}`,
+        `/api/weddings/admin?weddingId=${encodeURIComponent(wedding.id)}`,
         { credentials: 'include' }
       );
       if (res.ok) {
@@ -356,7 +356,7 @@ export default function WeddingAdmin() {
 
   const handleToggleActive = async (wedding: WeddingWithStats) => {
     try {
-      const res = await fetch('/api/weddings/admin/weddings', {
+      const res = await fetch('/api/weddings/admin', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
@@ -382,7 +382,7 @@ export default function WeddingAdmin() {
     }
     try {
       const res = await fetch(
-        `/api/weddings/admin/weddings?weddingId=${encodeURIComponent(wedding.id)}`,
+        `/api/weddings/admin?weddingId=${encodeURIComponent(wedding.id)}`,
         { method: 'DELETE', credentials: 'include' }
       );
       if (res.ok) {
@@ -408,7 +408,7 @@ export default function WeddingAdmin() {
 
     setSubmitting(true);
     try {
-      const res = await fetch('/api/weddings/admin/weddings', {
+      const res = await fetch('/api/weddings/admin', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',

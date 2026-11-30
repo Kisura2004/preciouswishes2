@@ -382,11 +382,40 @@ function handleError(res, err) {
   console.error("[Weddings API Error]:", err);
   return res.status(500).json({ error: err?.message || "Internal server error." });
 }
+async function handlePublicWeddingBySlug(req, res) {
+  setNoStoreJsonHeaders(res);
+  if (req.method === "OPTIONS") return res.status(200).end();
+  if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
+  try {
+    const slug = getQueryParam(req, "slug");
+    if (!slug) {
+      return res.status(400).json({ error: "Slug is required." });
+    }
+    const lookup = await getWeddingLookupBySlug(slug);
+    if (lookup.status === "paused") {
+      return res.status(403).json({
+        status: "paused",
+        couple_names: lookup.couple_names,
+        error: "This wedding invitation is currently paused or private."
+      });
+    }
+    if (lookup.status === "not_found") {
+      return res.status(404).json({ status: "not_found", error: "Wedding invitation not found." });
+    }
+    return res.status(200).json({ wedding: lookup.wedding });
+  } catch (err) {
+    return handleError(res, err);
+  }
+}
 async function handleWeddingRsvp(req, res) {
   setNoStoreJsonHeaders(res);
   if (req.method === "OPTIONS") return res.status(200).end();
   try {
     if (req.method === "GET") {
+      const mode = getQueryParam(req, "mode").trim().toLowerCase();
+      if (mode === "wedding") {
+        return handlePublicWeddingBySlug(req, res);
+      }
       const slug = getQueryParam(req, "slug");
       const weddingId = getQueryParam(req, "weddingId");
       const q = getQueryParam(req, "q") || getQueryParam(req, "name");

@@ -26,12 +26,12 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 ));
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-// api/_src/weddings/admin/weddings.ts
-var weddings_exports = {};
-__export(weddings_exports, {
-  default: () => weddings_default
+// api/_src/weddings/admin.ts
+var admin_exports = {};
+__export(admin_exports, {
+  default: () => admin_default
 });
-module.exports = __toCommonJS(weddings_exports);
+module.exports = __toCommonJS(admin_exports);
 
 // src/lib/server/weddingAuth.ts
 var import_crypto = __toESM(require("crypto"), 1);
@@ -102,6 +102,31 @@ function safeEqualText(a, b) {
   const digestB = import_crypto.default.createHash("sha256").update(b, "utf8").digest();
   return import_crypto.default.timingSafeEqual(digestA, digestB);
 }
+function verifyWeddingCredentials(username, password) {
+  ensureWeddingEnvLoaded();
+  const envUser = (process.env.WEDDING_ADMIN_USERNAME || "").trim();
+  const envPass = process.env.WEDDING_ADMIN_PASSWORD || "";
+  if (!envUser || !envPass) {
+    return false;
+  }
+  const cleanUser = (username || "").trim();
+  if (!cleanUser || !password) {
+    return false;
+  }
+  return safeEqualText(cleanUser, envUser) && safeEqualText(password, envPass);
+}
+function createWeddingSessionToken(username) {
+  const nowSec = Math.floor(Date.now() / 1e3);
+  const payload = {
+    role: "weddings",
+    username,
+    iat: nowSec,
+    exp: nowSec + SESSION_TTL_SECONDS
+  };
+  const encodedPayload = Buffer.from(JSON.stringify(payload), "utf8").toString("base64url");
+  const sig = import_crypto.default.createHmac("sha256", getSigningSecret()).update(encodedPayload, "utf8").digest("base64url");
+  return `${encodedPayload}.${sig}`;
+}
 function verifyWeddingSessionToken(token) {
   if (!token || typeof token !== "string") return null;
   const parts = token.split(".");
@@ -143,6 +168,23 @@ function parseCookieHeader(cookieHeader) {
 function getWeddingSessionFromRequest(req) {
   const cookies = parseCookieHeader(req?.headers?.cookie);
   return verifyWeddingSessionToken(cookies[WEDDING_SESSION_COOKIE]);
+}
+function isHttpsRequest(req) {
+  const proto = String(req?.headers?.["x-forwarded-proto"] || "").toLowerCase();
+  const host = String(req?.headers?.host || "").toLowerCase();
+  if (proto === "https") return true;
+  if (process.env.VERCEL && host && !host.includes("localhost") && !host.includes("127.0.0.1")) {
+    return true;
+  }
+  return false;
+}
+function buildWeddingSessionCookie(token, req) {
+  const base = `${WEDDING_SESSION_COOKIE}=${encodeURIComponent(token)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${SESSION_TTL_SECONDS}`;
+  return isHttpsRequest(req) ? `${base}; Secure` : base;
+}
+function buildClearWeddingSessionCookie(req) {
+  const base = `${WEDDING_SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`;
+  return isHttpsRequest(req) ? `${base}; Secure` : base;
 }
 
 // src/lib/weddingTypes.ts
@@ -508,6 +550,49 @@ function handleError(res, err) {
   console.error("[Weddings API Error]:", err);
   return res.status(500).json({ error: err?.message || "Internal server error." });
 }
+async function handleWeddingAdminLogin(req, res) {
+  setNoStoreJsonHeaders(res);
+  if (req.method === "OPTIONS") return res.status(200).end();
+  if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
+  try {
+    const body = parseBody(req);
+    const username = typeof body.username === "string" ? body.username.trim() : "";
+    const password = typeof body.password === "string" ? body.password : "";
+    if (!verifyWeddingCredentials(username, password)) {
+      return res.status(401).json({ error: "Invalid credentials." });
+    }
+    const token = createWeddingSessionToken(username);
+    res.setHeader("Set-Cookie", buildWeddingSessionCookie(token, req));
+    return res.status(200).json({
+      authenticated: true,
+      role: "weddings",
+      username
+    });
+  } catch (err) {
+    return handleError(res, err);
+  }
+}
+async function handleWeddingAdminMe(req, res) {
+  setNoStoreJsonHeaders(res);
+  if (req.method === "OPTIONS") return res.status(200).end();
+  if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
+  const session = getWeddingSessionFromRequest(req);
+  if (!session) {
+    return res.status(401).json({ authenticated: false, error: "Unauthorized" });
+  }
+  return res.status(200).json({
+    authenticated: true,
+    role: session.role,
+    username: session.username
+  });
+}
+async function handleWeddingAdminLogout(req, res) {
+  setNoStoreJsonHeaders(res);
+  if (req.method === "OPTIONS") return res.status(200).end();
+  if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
+  res.setHeader("Set-Cookie", buildClearWeddingSessionCookie(req));
+  return res.status(200).json({ success: true });
+}
 async function handleWeddingAdminWeddings(req, res) {
   setNoStoreJsonHeaders(res);
   if (req.method === "OPTIONS") return res.status(200).end();
@@ -568,7 +653,17 @@ async function handleWeddingAdminWeddings(req, res) {
 function cleanId(val) {
   return typeof val === "string" ? val.trim() : "";
 }
+async function handleWeddingAdminUnified(req, res) {
+  setNoStoreJsonHeaders(res);
+  if (req.method === "OPTIONS") return res.status(200).end();
+  const action = getQueryParam(req, "action").trim().toLowerCase();
+  if (action === "login") return handleWeddingAdminLogin(req, res);
+  if (action === "me") return handleWeddingAdminMe(req, res);
+  if (action === "logout") return handleWeddingAdminLogout(req, res);
+  if (!action || action === "weddings") return handleWeddingAdminWeddings(req, res);
+  return res.status(400).json({ error: "Unknown wedding admin action." });
+}
 
-// api/_src/weddings/admin/weddings.ts
-var weddings_default = handleWeddingAdminWeddings;
+// api/_src/weddings/admin.ts
+var admin_default = handleWeddingAdminUnified;
 if(module.exports&&typeof module.exports.default==='function'){const _d=module.exports.default;Object.assign(_d,module.exports);module.exports=_d;}

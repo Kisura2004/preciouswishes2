@@ -168,7 +168,7 @@ export default function Admin() {
     if (token) {
       verifyToken(token);
     } else {
-      fetch('/api/weddings/admin/me', { credentials: 'include' })
+      fetch('/api/weddings/admin?action=me', { credentials: 'include' })
         .then((res) => {
           if (res.ok) {
             navigate('/admin/weddings', { replace: true });
@@ -414,7 +414,7 @@ export default function Admin() {
     try {
       // Check server-side role-based session login first (isolated admin portals)
       try {
-        const roleRes = await fetch('/api/weddings/admin/login', {
+        const roleRes = await fetch('/api/weddings/admin?action=login', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           credentials: 'include',
