@@ -175,7 +175,7 @@ export default function WeddingsPortal() {
               FAQ
             </a>
             <Link
-              to="/weddings/login"
+              to="/admin"
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0F261F] hover:bg-[#17382E] text-[#E3C587] text-xs font-semibold transition shadow-2xs"
             >
               <Lock size={13} />
@@ -205,7 +205,7 @@ export default function WeddingsPortal() {
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
-                  to="/weddings/login"
+                  to="/admin"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0F261F] hover:bg-[#17382E] text-[#E3C587] text-xs sm:text-sm font-bold shadow-md transition"
                 >
                   <Lock size={15} />
@@ -433,7 +433,7 @@ export default function WeddingsPortal() {
                 </h3>
               </div>
               <Link
-                to="/weddings/login"
+                to="/admin"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#E3C587] hover:bg-[#EDD39C] text-[#0F261F] text-xs font-bold transition shrink-0"
               >
                 <Users size={15} />
@@ -461,7 +461,7 @@ export default function WeddingsPortal() {
             <a href="#faq" className="hover:text-white transition">
               FAQ
             </a>
-            <Link to="/weddings/login" className="text-[#E3C587] hover:underline">
+            <Link to="/admin" className="text-[#E3C587] hover:underline">
               Studio Login
             </Link>
           </div>

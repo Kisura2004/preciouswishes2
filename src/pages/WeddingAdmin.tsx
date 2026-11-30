@@ -198,7 +198,7 @@ export default function WeddingAdmin() {
     try {
       const res = await fetch('/api/weddings/admin/weddings', { credentials: 'include' });
       if (res.status === 401) {
-        navigate('/weddings/login', { replace: true });
+        navigate('/admin', { replace: true });
         return;
       }
       if (res.ok) {
@@ -218,7 +218,7 @@ export default function WeddingAdmin() {
       .then(async (res) => {
         if (!active) return;
         if (!res.ok) {
-          navigate('/weddings/login', { replace: true });
+          navigate('/admin', { replace: true });
           return;
         }
         const data = await res.json();
@@ -227,7 +227,7 @@ export default function WeddingAdmin() {
         await loadWeddings();
       })
       .catch(() => {
-        if (active) navigate('/weddings/login', { replace: true });
+        if (active) navigate('/admin', { replace: true });
       });
     return () => {
       active = false;
@@ -243,7 +243,7 @@ export default function WeddingAdmin() {
     } catch {
       // Proceed to login page cleanly even on transient error
     }
-    navigate('/weddings/login', { replace: true });
+    navigate('/admin', { replace: true });
   };
 
   const handleCoupleNamesChange = (val: string) => {

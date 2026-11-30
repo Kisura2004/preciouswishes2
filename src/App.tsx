@@ -26,7 +26,6 @@ const Blog = lazy(() => import('./pages/Blog'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
 const Admin = lazy(() => import('./pages/Admin'));
 const WeddingsPortal = lazy(() => import('./pages/WeddingsPortal'));
-const WeddingsLogin = lazy(() => import('./pages/WeddingsLogin'));
 const WeddingAdmin = lazy(() => import('./pages/WeddingAdmin'));
 const WeddingInvitation = lazy(() => import('./pages/WeddingInvitation'));
 const WishCard = lazy(() => import('./pages/WishCard'));
@@ -478,18 +477,20 @@ function AppRouterShell() {
     pathname === '/weddings' || pathname.startsWith('/weddings/');
   const isWeddingsAdmin =
     pathname === '/admin/weddings' || pathname.startsWith('/admin/weddings/');
+  const isUnifiedAdmin =
+    pathname === '/admin' || (pathname.startsWith('/admin/') && !isWeddingsAdmin);
   const singleSegMatch = /^\/([A-Za-z0-9][A-Za-z0-9-]{1,62}[A-Za-z0-9])$/.exec(pathname);
   const isCandidateCoupleSlug = Boolean(
     singleSegMatch && validateWeddingSlug(singleSegMatch[1]).valid
   );
 
-  // Completely isolated Weddings Portal & Host Sign-In (/weddings, /weddings/login)
+  // Completely isolated Weddings Portal (/weddings) — login routes straight to unified /admin
   if (isWeddingsSection) {
     return (
       <Suspense fallback={<WeddingsFallback />}>
         <Routes>
           <Route path="/weddings" element={<WeddingsPortal />} />
-          <Route path="/weddings/login" element={<WeddingsLogin />} />
+          <Route path="/weddings/login" element={<Navigate to="/admin" replace />} />
           <Route path="/weddings/*" element={<Navigate to="/weddings" replace />} />
         </Routes>
       </Suspense>
@@ -505,6 +506,20 @@ function AppRouterShell() {
           <Route path="/admin/weddings/*" element={<WeddingAdmin />} />
         </Routes>
       </Suspense>
+    );
+  }
+
+  // Unified Single-Directory Admin Login Portal (/admin -> role routes to E-Wish or Weddings Studio)
+  if (isUnifiedAdmin) {
+    return (
+      <SiteConfigProvider>
+        <Suspense fallback={<PageFallback />}>
+          <Routes>
+            <Route path="/admin" element={<Admin />} />
+            <Route path="/admin/*" element={<Admin />} />
+          </Routes>
+        </Suspense>
+      </SiteConfigProvider>
     );
   }
 

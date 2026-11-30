@@ -1137,7 +1137,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
         <nav style="display: flex; gap: 18px; font-size: 13px; align-items: center;">
           <a href="/weddings#themes" style="color: #44403c; text-decoration: none;">Stationery Themes</a>
           <a href="/weddings#features" style="color: #44403c; text-decoration: none;">Excel &amp; RSVP Suite</a>
-          <a href="/weddings/login" style="color: #E3C587; background: #0F261F; padding: 8px 14px; border-radius: 10px; font-weight: bold; text-decoration: none;">Studio Sign In</a>
+          <a href="/admin" style="color: #E3C587; background: #0F261F; padding: 8px 14px; border-radius: 10px; font-weight: bold; text-decoration: none;">Studio Sign In</a>
         </nav>
       </header>
       <main style="max-width: 960px; margin: 0 auto; padding: 48px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
@@ -1147,19 +1147,19 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
           <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 10px;">Built Strictly for Weddings &amp; Event Planners</h2>
           <p style="font-size: 14px; color: #57534e;">Upload any .xlsx, .xls, or .csv seating chart containing Full Name, Table Number, Seat Count, and Group/Side. Publish a private couple portal excluded from public search engines with zero advertisements.</p>
           <p style="margin-top: 14px;">
-            <a href="/weddings/login" style="color: #0F261F; font-weight: bold;">Sign In to Weddings Studio →</a>
+            <a href="/admin" style="color: #0F261F; font-weight: bold;">Sign In to Weddings Studio →</a>
           </p>
         </section>
       </main>
     `;
   }
 
-  // ISOLATED WEDDINGS PORTAL SHELLS (Zero e-card chrome)
-  if (p.startsWith("/weddings/") || p === "/admin/weddings" || p.startsWith("/admin/weddings/")) {
+  // ISOLATED WEDDINGS & UNIFIED ADMIN PORTAL SHELLS (Zero e-card chrome)
+  if (p.startsWith("/weddings/") || p === "/admin" || p.startsWith("/admin/")) {
     return `
       <main style="max-width: 720px; margin: 0 auto; padding: 64px 20px; font-family: sans-serif; color: #1c1917; text-align: center;">
-        <h1 style="font-size: 28px; font-family: serif; margin-bottom: 10px;">PreciousWishes Weddings Atelier</h1>
-        <p style="font-size: 14px; color: #57534e;">Private digital wedding invitation management &amp; guest RSVP portal.</p>
+        <h1 style="font-size: 28px; font-family: serif; margin-bottom: 10px;">PreciousWishes Studio Portal</h1>
+        <p style="font-size: 14px; color: #57534e;">Sign in with your administrator credentials to open your dashboard.</p>
       </main>
     `;
   }

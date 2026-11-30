@@ -1216,7 +1216,7 @@ async function run() {
       }
       try {
         if ((cleanPath === "/admin/weddings" || cleanPath.startsWith("/admin/weddings/")) && !getWeddingSessionFromRequest(req)) {
-          return res.redirect(302, "/weddings/login");
+          return res.redirect(302, "/admin");
         }
         const indexPath = path.join(process.cwd(), "index.html");
         let template = fs.readFileSync(indexPath, "utf8");
@@ -1302,7 +1302,7 @@ async function run() {
       }
 
       if ((cleanPath === "/admin/weddings" || cleanPath.startsWith("/admin/weddings/")) && !getWeddingSessionFromRequest(req)) {
-        return res.redirect(302, "/weddings/login");
+        return res.redirect(302, "/admin");
       }
 
       const template = cachedProdIndexHtml || (fs.existsSync(prodIndexPath) ? fs.readFileSync(prodIndexPath, "utf8") : null);

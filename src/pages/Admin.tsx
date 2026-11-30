@@ -1294,7 +1294,7 @@ export default function Admin() {
   // --- CLEAN UNAUTHENTICATED LOGIN SCREEN ---
   if (!token || !adminUser) {
     return (
-      <div className="min-h-[85vh] flex items-center justify-center px-4 py-12 bg-gradient-to-br from-stone-100 via-amber-50/20 to-stone-200 font-sans">
+      <div className="min-h-screen flex items-center justify-center px-4 py-12 bg-gradient-to-br from-stone-100 via-amber-50/20 to-stone-200 font-sans">
         <div className="w-full max-w-md bg-white border border-stone-200/90 rounded-3xl p-8 shadow-2xl relative overflow-hidden">
           
           {/* Header Accent Bar */}
@@ -1308,9 +1308,9 @@ export default function Admin() {
               <Globe size={12} className="text-amber-600" />
               <span>preciouswishes.com/admin</span>
             </div>
-            <h1 className="text-2xl font-serif font-bold text-stone-900">Admin Portal</h1>
+            <h1 className="text-2xl font-serif font-bold text-stone-900">Studio Admin Portal</h1>
             <p className="text-xs text-stone-500 mt-1">
-              Sign in to manage custom templates, site branding, logo, and system configurations
+              Sign in with your administrator account to open your respective dashboard
             </p>
           </div>
 
