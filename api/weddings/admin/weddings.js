@@ -1,0 +1,574 @@
+var __create = Object.create;
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __getProtoOf = Object.getPrototypeOf;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
+};
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+  // If the importer is in node compatibility mode or this is not an ESM
+  // file that has been converted to a CommonJS file using a Babel-
+  // compatible transform (i.e. "__esModule" has not been set), then set
+  // "default" to the CommonJS "module.exports" for node compatibility.
+  isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
+  mod
+));
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+// api/_src/weddings/admin/weddings.ts
+var weddings_exports = {};
+__export(weddings_exports, {
+  default: () => weddings_default
+});
+module.exports = __toCommonJS(weddings_exports);
+
+// src/lib/server/weddingAuth.ts
+var import_crypto = __toESM(require("crypto"), 1);
+
+// src/lib/supabase-wedding.ts
+var import_fs = __toESM(require("fs"), 1);
+var import_path = __toESM(require("path"), 1);
+var import_supabase_js = require("@supabase/supabase-js");
+var envLoaded = false;
+function ensureWeddingEnvLoaded() {
+  if (envLoaded) return;
+  envLoaded = true;
+  if (process.env.VERCEL) return;
+  try {
+    const cwd = process.cwd();
+    for (const fileName of [".env.local", ".env"]) {
+      const fullPath = import_path.default.join(cwd, fileName);
+      if (!import_fs.default.existsSync(fullPath)) continue;
+      const lines = import_fs.default.readFileSync(fullPath, "utf8").split(/\r?\n/);
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line || line.startsWith("#")) continue;
+        const eqIdx = line.indexOf("=");
+        if (eqIdx <= 0) continue;
+        const key = line.slice(0, eqIdx).trim();
+        let val = line.slice(eqIdx + 1).trim();
+        if (val.startsWith('"') && val.endsWith('"') || val.startsWith("'") && val.endsWith("'")) {
+          val = val.slice(1, -1);
+        }
+        if (process.env[key] === void 0) {
+          process.env[key] = val;
+        }
+      }
+    }
+  } catch {
+  }
+}
+var cachedWeddingSupabase = null;
+function getSupabaseWeddingAdmin() {
+  ensureWeddingEnvLoaded();
+  if (cachedWeddingSupabase) return cachedWeddingSupabase;
+  const supabaseUrl = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
+  if (!supabaseUrl || !serviceRoleKey) {
+    throw new Error(
+      "Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY in server environment."
+    );
+  }
+  cachedWeddingSupabase = (0, import_supabase_js.createClient)(supabaseUrl, serviceRoleKey, {
+    auth: { persistSession: false, autoRefreshToken: false }
+  });
+  return cachedWeddingSupabase;
+}
+
+// src/lib/server/weddingAuth.ts
+var WEDDING_SESSION_COOKIE = "pw_wedding_session";
+var SESSION_TTL_SECONDS = 60 * 60 * 12;
+function getSigningSecret() {
+  ensureWeddingEnvLoaded();
+  const secret = process.env.WEDDING_SESSION_SECRET || process.env.SUPABASE_JWT_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || process.env.WEDDING_ADMIN_PASSWORD || "";
+  if (!secret) {
+    throw new Error("Missing server signing secret for wedding admin session.");
+  }
+  return secret;
+}
+function safeEqualText(a, b) {
+  const digestA = import_crypto.default.createHash("sha256").update(a, "utf8").digest();
+  const digestB = import_crypto.default.createHash("sha256").update(b, "utf8").digest();
+  return import_crypto.default.timingSafeEqual(digestA, digestB);
+}
+function verifyWeddingSessionToken(token) {
+  if (!token || typeof token !== "string") return null;
+  const parts = token.split(".");
+  if (parts.length !== 2) return null;
+  const [encodedPayload, sig] = parts;
+  if (!encodedPayload || !sig) return null;
+  try {
+    const expectedSig = import_crypto.default.createHmac("sha256", getSigningSecret()).update(encodedPayload, "utf8").digest("base64url");
+    if (!safeEqualText(sig, expectedSig)) return null;
+    const decoded = JSON.parse(Buffer.from(encodedPayload, "base64url").toString("utf8"));
+    if (!decoded || decoded.role !== "weddings" || typeof decoded.exp !== "number") {
+      return null;
+    }
+    const nowSec = Math.floor(Date.now() / 1e3);
+    if (decoded.exp <= nowSec) {
+      return null;
+    }
+    return decoded;
+  } catch {
+    return null;
+  }
+}
+function parseCookieHeader(cookieHeader) {
+  const map = {};
+  if (!cookieHeader) return map;
+  for (const part of cookieHeader.split(";")) {
+    const idx = part.indexOf("=");
+    if (idx <= 0) continue;
+    const key = part.slice(0, idx).trim();
+    const val = part.slice(idx + 1).trim();
+    try {
+      map[key] = decodeURIComponent(val);
+    } catch {
+      map[key] = val;
+    }
+  }
+  return map;
+}
+function getWeddingSessionFromRequest(req) {
+  const cookies = parseCookieHeader(req?.headers?.cookie);
+  return verifyWeddingSessionToken(cookies[WEDDING_SESSION_COOKIE]);
+}
+
+// src/lib/weddingTypes.ts
+var RESERVED_WEDDING_SLUGS = /* @__PURE__ */ new Set([
+  "",
+  "about",
+  "admin",
+  "ads",
+  "android-chrome",
+  "anniversary-cards",
+  "anniversary-wishes",
+  "api",
+  "apology",
+  "apple-touch-icon",
+  "assets",
+  "baby",
+  "baby-cards",
+  "birthday-card-generator",
+  "birthday-cards",
+  "birthday-wishes",
+  "blog",
+  "c",
+  "card",
+  "cards",
+  "cheer-people",
+  "cheerup-a-friend",
+  "christmas",
+  "christmas-card",
+  "christmas-cards",
+  "christmas-wish",
+  "congratulations-card-generator",
+  "congratulations-cards",
+  "congratulations-wishes",
+  "contact",
+  "create",
+  "curation",
+  "curation-log",
+  "editorial-policy",
+  "faq",
+  "father-day",
+  "fathers-day",
+  "fathersday",
+  "favicon",
+  "gallery",
+  "get-well-cards",
+  "get-well-wishes",
+  "girlfriend",
+  "girlfriend-day",
+  "girlfriends-day",
+  "good-luck-wishes",
+  "google",
+  "greeting-card-generator",
+  "index",
+  "llms",
+  "llms-full",
+  "logo",
+  "manifest",
+  "mother-day",
+  "mothers-day",
+  "mothers-day-cards",
+  "mothersday",
+  "new-baby",
+  "og-envelope",
+  "open",
+  "preview-banner",
+  "pricing",
+  "privacy",
+  "privacy-policy",
+  "quick",
+  "quick-wish",
+  "robots",
+  "send-wish",
+  "site",
+  "sitemap",
+  "sympathy-cards",
+  "sympathy-wishes",
+  "templates",
+  "terms",
+  "terms-of-service",
+  "thank-you-cards",
+  "thank-you-wishes",
+  "v",
+  "view",
+  "w",
+  "wedding",
+  "wedding-cards",
+  "wedding-wishes",
+  "weddings",
+  "wish",
+  "wish-friends",
+  "wish-generator",
+  "wishes",
+  "xmas",
+  "404",
+  // Retired e-wish seasonal slugs (kept separate so they never shadow e-wish 404s)
+  "diwali",
+  "easter",
+  "halloween",
+  "hanukkah",
+  "holi",
+  "new-year",
+  "newyear",
+  "ramadan",
+  "thanksgiving",
+  "valentines",
+  "valentines-day"
+]);
+function autoSlugFromCoupleNames(coupleNames) {
+  return (coupleNames || "").toLowerCase().replace(/&/g, "and").replace(/\+/g, "and").replace(/[^a-z0-9]/g, "").slice(0, 64);
+}
+function sanitizeWeddingSlug(rawSlug) {
+  return (rawSlug || "").trim().toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9-]/g, "").replace(/-+/g, "-").replace(/^-+|-+$/g, "").slice(0, 64);
+}
+function validateWeddingSlug(rawSlug) {
+  const slug = sanitizeWeddingSlug(rawSlug);
+  if (!slug || slug.length < 3) {
+    return {
+      valid: false,
+      slug,
+      error: "Slug must be at least 3 lowercase letters or digits (e.g. johnandanna)."
+    };
+  }
+  if (!/^[a-z0-9][a-z0-9-]{1,62}[a-z0-9]$/.test(slug)) {
+    return {
+      valid: false,
+      slug,
+      error: "Slug may only contain lowercase letters, numbers, and interior hyphens."
+    };
+  }
+  if (RESERVED_WEDDING_SLUGS.has(slug)) {
+    return {
+      valid: false,
+      slug,
+      error: `The slug "/${slug}" is reserved by PreciousWishes. Choose another couple URL.`
+    };
+  }
+  return { valid: true, slug };
+}
+
+// src/lib/server/weddingDb.ts
+var ALLOWED_THEMES = /* @__PURE__ */ new Set([
+  "ivory-letterpress",
+  "emerald-foil",
+  "botanical-linen",
+  "editorial-minimal"
+]);
+function normalizeTheme(raw) {
+  const val = (raw || "").trim();
+  return ALLOWED_THEMES.has(val) ? val : "ivory-letterpress";
+}
+function cleanText(val, maxLen = 400) {
+  if (typeof val !== "string") return "";
+  return val.trim().slice(0, maxLen);
+}
+function normalizeSchedule(raw) {
+  if (!Array.isArray(raw)) return [];
+  return raw.map((item) => ({
+    time: cleanText(item?.time, 40),
+    title: cleanText(item?.title, 120),
+    description: cleanText(item?.description, 320)
+  })).filter((item) => item.time || item.title);
+}
+var WeddingApiError = class extends Error {
+  constructor(status, message) {
+    super(message);
+    this.status = status;
+  }
+};
+async function listWeddingsWithStats() {
+  const supabase = getSupabaseWeddingAdmin();
+  const { data: weddings, error: weddingErr } = await supabase.from("weddings").select("*").order("created_at", { ascending: false });
+  if (weddingErr) {
+    throw new WeddingApiError(500, weddingErr.message || "Failed to load weddings.");
+  }
+  const rows = weddings || [];
+  if (rows.length === 0) return [];
+  const weddingIds = rows.map((r) => r.id);
+  const { data: guestRows, error: guestErr } = await supabase.from("wedding_guests").select("wedding_id, seat_count, rsvp_status, attending_count").in("wedding_id", weddingIds);
+  if (guestErr) {
+    throw new WeddingApiError(500, guestErr.message || "Failed to load RSVP statistics.");
+  }
+  const statsMap = /* @__PURE__ */ new Map();
+  for (const w of rows) {
+    statsMap.set(w.id, {
+      totalGuests: 0,
+      totalReservedSeats: 0,
+      attendingParties: 0,
+      attendingHeads: 0,
+      declinedParties: 0,
+      pendingParties: 0
+    });
+  }
+  for (const g of guestRows || []) {
+    const s = statsMap.get(g.wedding_id);
+    if (!s) continue;
+    s.totalGuests += 1;
+    s.totalReservedSeats += Number(g.seat_count) || 0;
+    if (g.rsvp_status === "attending") {
+      s.attendingParties += 1;
+      s.attendingHeads += Number(g.attending_count) || 0;
+    } else if (g.rsvp_status === "declined") {
+      s.declinedParties += 1;
+    } else {
+      s.pendingParties += 1;
+    }
+  }
+  return rows.map((w) => ({
+    ...w,
+    schedule: Array.isArray(w.schedule) ? w.schedule : [],
+    design_theme: normalizeTheme(w.design_theme),
+    stats: statsMap.get(w.id)
+  }));
+}
+async function getWeddingExportData(weddingId) {
+  const supabase = getSupabaseWeddingAdmin();
+  const { data: wedding, error: wErr } = await supabase.from("weddings").select("*").eq("id", weddingId).maybeSingle();
+  if (wErr) throw new WeddingApiError(500, wErr.message);
+  if (!wedding) throw new WeddingApiError(404, "Wedding not found.");
+  const { data: guests, error: gErr } = await supabase.from("wedding_guests").select("*").eq("wedding_id", weddingId).order("table_number", { ascending: true }).order("full_name", { ascending: true });
+  if (gErr) throw new WeddingApiError(500, gErr.message);
+  return {
+    wedding,
+    guests: guests || []
+  };
+}
+async function createWeddingWithGuests(input) {
+  const coupleNames = cleanText(input.couple_names, 140);
+  if (!coupleNames) {
+    throw new WeddingApiError(400, "Couple names are required.");
+  }
+  const candidateSlug = input.slug?.trim() || autoSlugFromCoupleNames(coupleNames);
+  const slugCheck = validateWeddingSlug(candidateSlug);
+  if (!slugCheck.valid) {
+    throw new WeddingApiError(400, slugCheck.error || "Invalid couple URL slug.");
+  }
+  const supabase = getSupabaseWeddingAdmin();
+  const { data: existing, error: existErr } = await supabase.from("weddings").select("id").eq("slug", slugCheck.slug).maybeSingle();
+  if (existErr) throw new WeddingApiError(500, existErr.message);
+  if (existing) {
+    throw new WeddingApiError(
+      409,
+      `The link "/${slugCheck.slug}" is already taken. Choose another slug.`
+    );
+  }
+  const sanitizedGuests = (Array.isArray(input.guests) ? input.guests : []).map((g) => ({
+    full_name: cleanText(g.full_name, 140),
+    table_number: cleanText(String(g.table_number ?? ""), 40) || "TBA",
+    seat_count: Math.max(1, Math.min(30, Math.floor(Number(g.seat_count) || 1))),
+    guest_group: cleanText(g.guest_group, 80)
+  })).filter((g) => g.full_name.length > 0);
+  const schedule = normalizeSchedule(input.schedule);
+  const designTheme = normalizeTheme(input.design_theme);
+  const { data: createdWedding, error: insertErr } = await supabase.from("weddings").insert({
+    slug: slugCheck.slug,
+    couple_names: coupleNames,
+    event_date: cleanText(input.event_date, 120),
+    event_time: cleanText(input.event_time, 80),
+    venue_name: cleanText(input.venue_name, 160),
+    venue_address: cleanText(input.venue_address, 300),
+    venue_map_url: cleanText(input.venue_map_url, 600),
+    dress_code: cleanText(input.dress_code, 140),
+    welcome_message: cleanText(input.welcome_message, 1200),
+    schedule,
+    design_theme: designTheme,
+    is_active: true
+  }).select("*").single();
+  if (insertErr || !createdWedding) {
+    throw new WeddingApiError(500, insertErr?.message || "Failed to create wedding record.");
+  }
+  const weddingRecord = createdWedding;
+  if (sanitizedGuests.length > 0) {
+    const chunkSize = 400;
+    try {
+      for (let i = 0; i < sanitizedGuests.length; i += chunkSize) {
+        const batch = sanitizedGuests.slice(i, i + chunkSize).map((g) => ({
+          wedding_id: weddingRecord.id,
+          full_name: g.full_name,
+          table_number: g.table_number,
+          seat_count: g.seat_count,
+          guest_group: g.guest_group,
+          rsvp_status: "pending",
+          attending_count: 0
+        }));
+        const { error: guestInsertErr } = await supabase.from("wedding_guests").insert(batch);
+        if (guestInsertErr) {
+          throw guestInsertErr;
+        }
+      }
+    } catch (err) {
+      await supabase.from("weddings").delete().eq("id", weddingRecord.id);
+      throw new WeddingApiError(500, err?.message || "Failed to import guest list.");
+    }
+  }
+  const totalSeats = sanitizedGuests.reduce((sum, g) => sum + g.seat_count, 0);
+  return {
+    ...weddingRecord,
+    schedule,
+    design_theme: designTheme,
+    stats: {
+      totalGuests: sanitizedGuests.length,
+      totalReservedSeats: totalSeats,
+      attendingParties: 0,
+      attendingHeads: 0,
+      declinedParties: 0,
+      pendingParties: sanitizedGuests.length
+    }
+  };
+}
+async function updateWeddingAdmin(weddingId, updates) {
+  const supabase = getSupabaseWeddingAdmin();
+  const payload = {};
+  if (typeof updates.is_active === "boolean") {
+    payload.is_active = updates.is_active;
+  }
+  if (updates.design_theme) {
+    payload.design_theme = normalizeTheme(updates.design_theme);
+  }
+  const { data, error } = await supabase.from("weddings").update(payload).eq("id", weddingId).select("*").maybeSingle();
+  if (error) throw new WeddingApiError(500, error.message);
+  if (!data) throw new WeddingApiError(404, "Wedding not found.");
+  return data;
+}
+async function deleteWeddingAdmin(weddingId) {
+  const supabase = getSupabaseWeddingAdmin();
+  const { error } = await supabase.from("weddings").delete().eq("id", weddingId);
+  if (error) throw new WeddingApiError(500, error.message);
+}
+
+// src/lib/server/weddingApiHandlers.ts
+function parseBody(req) {
+  if (!req?.body) return {};
+  if (typeof req.body === "string") {
+    try {
+      return JSON.parse(req.body);
+    } catch {
+      return {};
+    }
+  }
+  return typeof req.body === "object" ? req.body : {};
+}
+function getQueryParam(req, key) {
+  const fromQuery = req?.query?.[key];
+  if (typeof fromQuery === "string") return fromQuery;
+  if (Array.isArray(fromQuery) && typeof fromQuery[0] === "string") return fromQuery[0];
+  try {
+    const rawUrl = req?.originalUrl || req?.url || "";
+    const qIdx = rawUrl.indexOf("?");
+    if (qIdx >= 0) {
+      return new URLSearchParams(rawUrl.slice(qIdx)).get(key) || "";
+    }
+  } catch {
+  }
+  return "";
+}
+function setNoStoreJsonHeaders(res) {
+  res.setHeader("Content-Type", "application/json");
+  res.setHeader("Cache-Control", "no-store, max-age=0");
+}
+function handleError(res, err) {
+  if (err instanceof WeddingApiError) {
+    return res.status(err.status).json({ error: err.message });
+  }
+  console.error("[Weddings API Error]:", err);
+  return res.status(500).json({ error: err?.message || "Internal server error." });
+}
+async function handleWeddingAdminWeddings(req, res) {
+  setNoStoreJsonHeaders(res);
+  if (req.method === "OPTIONS") return res.status(200).end();
+  const session = getWeddingSessionFromRequest(req);
+  if (!session) {
+    return res.status(401).json({ error: "Unauthorized: Wedding admin session required." });
+  }
+  try {
+    if (req.method === "GET") {
+      const weddingId = getQueryParam(req, "weddingId");
+      if (weddingId) {
+        const exportData = await getWeddingExportData(weddingId);
+        return res.status(200).json(exportData);
+      }
+      const weddings = await listWeddingsWithStats();
+      return res.status(200).json({ weddings });
+    }
+    if (req.method === "POST") {
+      const body = parseBody(req);
+      const wedding = await createWeddingWithGuests({
+        slug: body.slug,
+        couple_names: body.couple_names,
+        event_date: body.event_date,
+        event_time: body.event_time,
+        venue_name: body.venue_name,
+        venue_address: body.venue_address,
+        venue_map_url: body.venue_map_url,
+        dress_code: body.dress_code,
+        welcome_message: body.welcome_message,
+        schedule: body.schedule,
+        design_theme: body.design_theme,
+        guests: body.guests
+      });
+      return res.status(201).json({ wedding });
+    }
+    if (req.method === "PATCH") {
+      const body = parseBody(req);
+      const weddingId = cleanId(body.id || getQueryParam(req, "weddingId"));
+      if (!weddingId) return res.status(400).json({ error: "Wedding ID is required." });
+      const wedding = await updateWeddingAdmin(weddingId, {
+        is_active: body.is_active,
+        design_theme: body.design_theme
+      });
+      return res.status(200).json({ wedding });
+    }
+    if (req.method === "DELETE") {
+      const body = parseBody(req);
+      const weddingId = cleanId(getQueryParam(req, "weddingId") || body.id);
+      if (!weddingId) return res.status(400).json({ error: "Wedding ID is required." });
+      await deleteWeddingAdmin(weddingId);
+      return res.status(200).json({ success: true });
+    }
+    return res.status(405).json({ error: "Method not allowed" });
+  } catch (err) {
+    return handleError(res, err);
+  }
+}
+function cleanId(val) {
+  return typeof val === "string" ? val.trim() : "";
+}
+
+// api/_src/weddings/admin/weddings.ts
+var weddings_default = handleWeddingAdminWeddings;
+if(module.exports&&typeof module.exports.default==='function'){const _d=module.exports.default;Object.assign(_d,module.exports);module.exports=_d;}

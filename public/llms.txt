@@ -14,6 +14,7 @@
 - [Full 3D Greeting Card Studio](https://preciouswishes.com/create): Editorial portrait card designer (Vintage Letterpress, Midnight Gold, Botanical Linen, Playful Pop), typography pairings, stickers, background music, and wax-sealed 3D envelope physics.
 - [Handcrafted Templates Gallery](https://preciouswishes.com/templates): Curated templates for Christmas & Holidays, Birthdays, Weddings, Anniversaries, Graduations, Get Well Soon, Thank You, and Friendships.
 - [Wishes & Messages Library](https://preciouswishes.com/wishes): Ready-to-copy heartfelt messages for every occasion.
+- [PreciousWishes Weddings Atelier](https://preciouswishes.com/weddings): Standalone luxury digital wedding invitations with couple links, Excel seating import, private name table lookup, and live RSVP exports (completely separate from the free daily e-cards platform).
 
 ## Platform Highlights
 - Cost: 100% free forever, unlimited cards and links, no paywalls.

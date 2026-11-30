@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { getEmojiSvgUrl } from '../utils';
+import { getEmojiSvgUrl } from '../utils/cardTextHelpers';
 
 interface EmojiImageProps {
   emoji: string;

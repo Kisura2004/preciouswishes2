@@ -1,6 +1,10 @@
-import React from 'react';
 import { CardDesign, CardElement } from './types';
 import LZString from 'lz-string';
+export {
+  getEmojiSvgUrl,
+  buildTextStyle,
+  getTextElementWidths,
+} from './utils/cardTextHelpers';
 
 const KEY_MAP_DESIGN: Record<string, string> = {
   occasion: 'oc',
@@ -49,40 +53,7 @@ const KEY_MAP_ELEMENT: Record<string, string> = {
   borderRadius: 'br',
 };
 
-/**
- * Utility function to convert standard unicode emojis into safe, fast high-quality
- * Twemoji vector SVG URLs hosted on the jsDelivr open-source CDN.
- * 
- * Supports multi-character emojis and safely strips the U+FE0F variation selector 
- * to guarantee image resolution.
- */
-export function getEmojiSvgUrl(emojiStr: string): string {
-  if (!emojiStr) return '';
-  
-  const codePointsList: string[] = [];
-  
-  for (let i = 0; i < emojiStr.length; i++) {
-    const cp = emojiStr.codePointAt(i);
-    if (cp === undefined) continue;
-    
-    // Skip surrogate pair low halves since codePointAt retrieves the full codepoint on the high surrogate
-    if (cp > 0xffff) {
-      i++;
-    }
-    
-    // Twemoji filenames typically skip the variation selector U+FE0F
-    if (cp === 0xfe0f) {
-      continue;
-    }
-    
-    codePointsList.push(cp.toString(16).toLowerCase());
-  }
-  
-  const codepointHex = codePointsList.join('-');
-  
-  // High-reliability jsDelivr flat-vector SVG emoji asset pack
-  return `https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/${codepointHex}.svg`;
-}
+// Emoji URL helper moved to ./utils/cardTextHelpers to keep entry bundles lean.
 
 /**
  * Compresses or optimizes an image data URL preserving crisp high resolution and quality.
@@ -396,120 +367,7 @@ export async function safeHtml2Canvas(element: HTMLElement, options: any): Promi
   }
 }
 
-/**
- * Builds CSS style properties for a text element including font size, color, alignment,
- * gradient text, drop shadow, border outline, and glow effects.
- */
-export function buildTextStyle(el: CardElement): React.CSSProperties {
-  const isGradient = !!el.textGradient && el.textGradient !== 'none';
-  const colorStr = (el.color || '#ffffff').toLowerCase().trim();
-  
-  // Detect if text color is dark (charcoal, brown, dark green, dark slate) vs light (white, cream, gold)
-  const isDarkColor = 
-    colorStr.startsWith('#1') || 
-    colorStr.startsWith('#2') || 
-    colorStr.startsWith('#3') || 
-    colorStr.startsWith('#4') || 
-    colorStr.startsWith('#5') ||
-    colorStr.startsWith('#78') ||
-    colorStr.startsWith('#92') ||
-    colorStr.startsWith('#b4') ||
-    colorStr.startsWith('#06') ||
-    colorStr.startsWith('#0f') ||
-    colorStr === '#000000' ||
-    colorStr === 'black';
-
-  // Text Shadow & Glow
-  const shadowParts: string[] = [];
-
-  if (el.textShadowColor && (el.textShadowBlur || el.textShadowOffsetX || el.textShadowOffsetY)) {
-    shadowParts.push(`${el.textShadowOffsetX ?? 2}px ${el.textShadowOffsetY ?? 2}px ${el.textShadowBlur ?? 8}px ${el.textShadowColor}`);
-    shadowParts.push('0 0 ' + Math.max(12, (el.textShadowBlur || 8) * 1.5) + 'px ' + el.textShadowColor);
-  } else if (!isDarkColor && (colorStr === '#ffffff' || colorStr === '#fff' || colorStr === 'white' || colorStr === '#fafafa' || colorStr === '#f8fafc')) {
-    // Only apply subtle, crisp legibility shadow for pure white text over photographic/dark backdrops
-    shadowParts.push('0 1px 3px rgba(0, 0, 0, 0.6)');
-  }
-
-  if (el.textGlowColor && el.textGlowRadius) {
-    shadowParts.push('0 0 ' + el.textGlowRadius + 'px ' + el.textGlowColor);
-    shadowParts.push('0 0 ' + Math.round(el.textGlowRadius * 1.5) + 'px ' + el.textGlowColor);
-  }
-
-  const textShadowCss = shadowParts.length > 0 ? shadowParts.join(', ') : undefined;
-
-  // Text Stroke / Outline
-  const webkitTextStroke = (el.textBorderWidth && el.textBorderWidth > 0 && el.textBorderColor)
-    ? el.textBorderWidth + 'px ' + el.textBorderColor
-    : undefined;
-
-  return {
-    fontSize: (el.fontSize || 16) + 'px',
-    color: isGradient ? 'transparent' : (el.color || '#1c1917'),
-    textAlign: el.align || 'center',
-    background: isGradient ? el.textGradient : undefined,
-    WebkitBackgroundClip: isGradient ? 'text' : undefined,
-    WebkitTextFillColor: isGradient ? 'transparent' : undefined,
-    textShadow: textShadowCss,
-    WebkitTextStroke: webkitTextStroke,
-  };
-}
-
-
-/**
- * Resolves layout-aware width and maxWidth for text elements so that short badges
- * hug their content (preventing accidental overlay/click capture), and long messages
- * take advantage of wider aspect ratios without wrapping excessively into tall vertical blocks.
- */
-export function getTextElementWidths(
-  el: CardElement,
-  aspectRatio: 'portrait' | 'landscape' | 'square' = 'portrait',
-  isSimulation = false
-): { width: string; maxWidth: string } {
-  if (el.width && el.width > 0) {
-    return {
-      width: `${el.width}px`,
-      maxWidth: '94%',
-    };
-  }
-
-  const isShort = (el.text || '').length <= 32;
-  const isSplit = el.x !== undefined && (el.x > 62 || el.x < 38);
-
-  if (isShort) {
-    return {
-      width: 'max-content',
-      maxWidth: isSplit ? (isSimulation ? '45%' : '48%') : '92%',
-    };
-  }
-
-  // Adaptive defaults by aspect ratio
-  if (isSplit) {
-    return {
-      width: 'auto',
-      maxWidth: isSimulation ? '160px' : '220px',
-    };
-  }
-
-  if (aspectRatio === 'landscape') {
-    return {
-      width: 'auto',
-      maxWidth: isSimulation ? '320px' : '520px',
-    };
-  }
-
-  if (aspectRatio === 'square') {
-    return {
-      width: 'auto',
-      maxWidth: isSimulation ? '260px' : '440px',
-    };
-  }
-
-  // Portrait default
-  return {
-    width: 'auto',
-    maxWidth: isSimulation ? '220px' : '360px',
-  };
-}
+// Text style and width helpers moved to ./utils/cardTextHelpers to keep entry bundles lean.
 
 /**
  * Intelligently adapts element positions and dimensions when switching aspect ratios

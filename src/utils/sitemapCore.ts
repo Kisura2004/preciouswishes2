@@ -42,6 +42,7 @@ export const STATIC_SITE_ROUTES = [
   '/',
   '/create',
   '/templates',
+  '/weddings',
   '/christmas',
   '/quick',
   '/greeting-card-generator',
@@ -96,6 +97,11 @@ export function getRouteMetadata(routePath: string): {
     routePath === '/mothersday'
   ) {
     return { priority: 0.95, changefreq: 'daily', category: 'card-category-landing' };
+  }
+
+  // Standalone Weddings Portal
+  if (routePath === '/weddings') {
+    return { priority: 0.95, changefreq: 'weekly', category: 'weddings-portal' };
   }
 
   // Core application hubs
@@ -181,7 +187,9 @@ export function buildIndexableRoutes(
   // Exclude private routes, tool canvases, removed seasonal pages, and duplicate synonym aliases
   const excludedPatterns = [
     /^\*$/,                       // 404 wildcard
-    /^\/admin(\/.*)?$/,           // Admin panel
+    /^\/admin(\/.*)?$/,           // Admin & Weddings Admin Studio
+    /^\/weddings\/.+/,            // Weddings login & subpaths stay private
+    /:coupleSlug/,                // Private couple wedding invitation URLs
     /^\/c(\/.*)?$/,               // Private recipient short links
     /^\/v(\/.*)?$/,               // Private recipient short links
     /^\/w(\/.*)?$/,               // Dynamic wish loader

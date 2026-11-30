@@ -9,6 +9,16 @@ import { db, doc, onSnapshot } from "./src/lib/firebase";
 import { saveCardToDb, getCardBySlug, incrementCardViews } from "./src/lib/server/cardDb";
 import { renderOgImagePng, ogInputFromCard } from "./src/lib/server/ogRenderer";
 import { buildBaseOrigin, injectCardSeoHtml } from "./src/lib/server/cardMetadata";
+import {
+  handlePublicWeddingBySlug,
+  handleWeddingAdminLogin,
+  handleWeddingAdminLogout,
+  handleWeddingAdminMe,
+  handleWeddingAdminWeddings,
+  handleWeddingRsvp,
+} from "./src/lib/server/weddingApiHandlers";
+import { getWeddingSessionFromRequest } from "./src/lib/server/weddingAuth";
+import { maybeRenderWeddingHtml } from "./src/lib/server/weddingSeo";
 
 dotenv.config({ path: ".env.local" });
 dotenv.config();
@@ -903,6 +913,14 @@ app.get("/api/cards/:slug", async (req, res) => {
   }
 });
 
+// ISOLATED WEDDING E-INVITATION SYSTEM API (Supabase Service Role + HttpOnly Auth Cookie)
+app.all("/api/weddings/admin/login", handleWeddingAdminLogin);
+app.all("/api/weddings/admin/me", handleWeddingAdminMe);
+app.all("/api/weddings/admin/logout", handleWeddingAdminLogout);
+app.all("/api/weddings/admin/weddings", handleWeddingAdminWeddings);
+app.all("/api/weddings/by-slug", handlePublicWeddingBySlug);
+app.all("/api/weddings/rsvp", handleWeddingRsvp);
+
 // DYNAMIC OPEN GRAPH PREVIEW IMAGE GENERATOR (/api/og)
 app.get("/api/og", async (req, res) => {
   try {
@@ -1197,6 +1215,9 @@ async function run() {
         return next();
       }
       try {
+        if ((cleanPath === "/admin/weddings" || cleanPath.startsWith("/admin/weddings/")) && !getWeddingSessionFromRequest(req)) {
+          return res.redirect(302, "/weddings/login");
+        }
         const indexPath = path.join(process.cwd(), "index.html");
         let template = fs.readFileSync(indexPath, "utf8");
         template = await vite.transformIndexHtml(req.originalUrl, template);
@@ -1210,6 +1231,10 @@ async function run() {
           );
           const html = injectCardSeoHtml(template, slug, card, origin);
           return res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(html);
+        }
+        const weddingHtml = await maybeRenderWeddingHtml(cleanPath, template);
+        if (weddingHtml) {
+          return res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(weddingHtml);
         }
         const html = renderHtmlWithSeo(cleanPath, template, req.headers.host, siteConfig);
         res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(html);
@@ -1259,6 +1284,12 @@ async function run() {
       }));
     }
 
+    let cachedProdIndexHtml: string | null = null;
+    const prodIndexPath = path.join(distPath, "index.html");
+    if (fs.existsSync(prodIndexPath)) {
+      cachedProdIndexHtml = fs.readFileSync(prodIndexPath, "utf8");
+    }
+
     // 3. Catch-all route for SPA navigation
     app.get("*", async (req, res, next) => {
       if (req.originalUrl.startsWith("/api")) return next();
@@ -1270,9 +1301,12 @@ async function run() {
         return res.status(404).type("text/plain").send("Not Found");
       }
 
-      const indexPath = path.join(distPath, "index.html");
-      if (fs.existsSync(indexPath)) {
-        const template = fs.readFileSync(indexPath, "utf8");
+      if ((cleanPath === "/admin/weddings" || cleanPath.startsWith("/admin/weddings/")) && !getWeddingSessionFromRequest(req)) {
+        return res.redirect(302, "/weddings/login");
+      }
+
+      const template = cachedProdIndexHtml || (fs.existsSync(prodIndexPath) ? fs.readFileSync(prodIndexPath, "utf8") : null);
+      if (template) {
         const cardMatch = /^\/(?:c|v)\/([A-Za-z0-9_-]{4,32})\/?$/.exec(cleanPath);
         if (cardMatch) {
           const slug = cardMatch[1];
@@ -1283,6 +1317,10 @@ async function run() {
           );
           const html = injectCardSeoHtml(template, slug, card, origin);
           return res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(html);
+        }
+        const weddingHtml = await maybeRenderWeddingHtml(cleanPath, template);
+        if (weddingHtml) {
+          return res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(weddingHtml);
         }
         const html = renderHtmlWithSeo(cleanPath, template, req.headers.host, siteConfig);
         return res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(html);

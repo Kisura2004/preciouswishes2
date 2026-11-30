@@ -48,6 +48,8 @@ export const DISALLOWED_ROUTES = [
   '/api/',
   '/admin',
   '/admin/*',
+  '/weddings/login',
+  '/weddings/login/*',
   '/c/',
   '/v/',
   '/w/',
@@ -73,7 +75,7 @@ export const DISALLOWED_ROUTES = [
  */
 export function generateRobotsTxt(options: RobotsOptions = {}): string {
   const baseUrl = (options.baseUrl || 'https://preciouswishes.com').replace(/\/+$/, '');
-  const aiPrivateDisallows = ['/api/', '/admin', '/c/', '/v/', '/w/']
+  const aiPrivateDisallows = ['/api/', '/admin', '/weddings/login', '/c/', '/v/', '/w/']
     .map((r) => `Disallow: ${r}`)
     .join('\n');
   const aiSearchBots = [
@@ -91,6 +93,7 @@ export function generateRobotsTxt(options: RobotsOptions = {}): string {
       (bot) => `User-agent: ${bot}
 Allow: /
 Allow: /quick
+Allow: /weddings
 Allow: /llms.txt
 Allow: /llms-full.txt
 ${aiPrivateDisallows}`
@@ -106,6 +109,7 @@ ${aiPrivateDisallows}`
 User-agent: Googlebot
 Allow: /
 Allow: /quick
+Allow: /weddings
 Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /*.js

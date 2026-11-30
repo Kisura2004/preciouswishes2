@@ -14,6 +14,12 @@ const ENDPOINTS = [
   'share/[id]',
   'site-config',
   'analytics/track',
+  'weddings/admin/login',
+  'weddings/admin/me',
+  'weddings/admin/logout',
+  'weddings/admin/weddings',
+  'weddings/by-slug',
+  'weddings/rsvp',
 ];
 
 // Re-export default handler directly as module.exports while preserving .default / __esModule

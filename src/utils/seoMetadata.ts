@@ -155,6 +155,19 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
     title: 'Free Greeting Card Templates Gallery',
     description: 'Browse curated digital greeting card templates for birthdays, weddings, anniversaries, and holidays with music. Choose your template and send wishes now!'
   },
+  '/weddings': {
+    title: 'Digital Wedding Invitations & RSVP Concierge',
+    description: 'Launch private digital wedding invitations with Excel seating charts, guest table lookup, 4 stationery themes, and live RSVP exports today!',
+    keywords: 'digital wedding invitations, wedding rsvp concierge, online wedding invitation website, guest table finder, excel wedding guest list',
+    canonicalPath: '/weddings',
+    noindex: false
+  },
+  '/weddings/login': {
+    title: 'Weddings Atelier Studio Sign In',
+    description: 'Private host and planner sign-in portal for managing digital wedding invitations, table seating charts, and guest RSVP lists.',
+    canonicalPath: '/weddings/login',
+    noindex: true
+  },
   '/quick': {
     title: 'Send a Quick Wish Online Free',
     description: 'Want to send a quick wish? Pick a celebratory vibe, add a note, and share an instant 3D gift-box link on WhatsApp or SMS—100% free, no sign-up required!'
@@ -788,6 +801,48 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
   });
 
   const schemas: object[] = [];
+
+  // Standalone Weddings Atelier SEO schema (zero e-card references or links)
+  if (normPath === '/weddings') {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "PreciousWishes Weddings Atelier",
+      "url": `${BASE_APEX_URL}/weddings`,
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Web Browser",
+      "description": "Private digital wedding invitation suite featuring luxury stationery themes, custom couple URLs, Excel seating chart import, and interactive guest RSVP table lookup.",
+      "featureList": [
+        "Four curated stationery themes: Ivory Letterpress, Emerald Foil, Botanical Linen, Editorial Minimal",
+        "Private couple URL with search-engine noindex protection",
+        "Excel (.xlsx/.xls/.csv) guest seating import & live RSVP export",
+        "Day-of schedule timeline and Google Maps venue directions"
+      ]
+    });
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does guest table lookup stay completely private?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every couple receives a private URL excluded from search indexing. Guests search their name to view only their matching party, table number, and reserved seat count."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can wedding planners import guests directly from Excel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Planners upload any .xlsx, .xls, or .csv spreadsheet containing Full Name, Table Number, Seat Count, and Group/Side columns and publish in one click."
+          }
+        }
+      ]
+    });
+    return schemas;
+  }
 
   // 2. Category / Template Category Pages
   const catKey = normalizeCategoryPath(normPath);

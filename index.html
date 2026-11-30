@@ -225,15 +225,21 @@
         var adsLoaded = false;
         function isAdEligibleRoute() {
           try {
-            var p = window.location.pathname.toLowerCase();
+            var p = window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
             var s = window.location.search || '';
+            if (window.__PW_DISABLE_ADSENSE__) return false;
             if (document.querySelector('meta[name="robots"][content*="noindex"]')) return false;
-            if (/^\/(c|v|w|card|view|open|create|admin|quick|quick-wish|send-wish)(\/|$)/i.test(p)) return false;
+            if (/^\/(c|v|w|card|view|open|create|admin|weddings|quick|quick-wish|send-wish)(\/|$)/i.test(p)) return false;
             if (/^\/christmas\/[^/]+/i.test(p)) return false;
             if (/[?&](c|card|wishId|s|sender)=/i.test(s)) return false;
-            return true;
+            // Strictly allowlist public e-wish & editorial routes so private couple wedding pages (/[coupleSlug]) never load AdSense
+            if (p === '/' || p === '/christmas' || p === '/wishes' || p === '/mothersday' || p === '/gallery') return true;
+            if (/^\/(templates|blog)(\/|$)/i.test(p)) return true;
+            if (/^\/(greeting-card-generator|birthday-card-generator|congratulations-card-generator|wish-generator|wish-friends|cheer-people|good-luck-wishes|editorial-policy|about|contact|faq|privacy-policy|terms-of-service|pricing)$/i.test(p)) return true;
+            if (/-(cards|wishes)$/i.test(p)) return true;
+            return false;
           } catch (e) {
-            return true;
+            return false;
           }
         }
         function loadAdSense() {

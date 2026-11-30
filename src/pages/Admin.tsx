@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   ShieldCheck,
   Lock,
@@ -70,6 +71,7 @@ export interface AdminAccount {
 }
 
 export default function Admin() {
+  const navigate = useNavigate();
   const { siteConfig, refreshSiteConfig } = useSiteConfig();
 
   // Auth State (Clean login without public credential disclosures)
@@ -166,6 +168,13 @@ export default function Admin() {
     if (token) {
       verifyToken(token);
     } else {
+      fetch('/api/weddings/admin/me', { credentials: 'include' })
+        .then((res) => {
+          if (res.ok) {
+            navigate('/admin/weddings', { replace: true });
+          }
+        })
+        .catch(() => {});
       fetchAdmins();
     }
 
@@ -403,6 +412,27 @@ export default function Admin() {
     const inputPass = loginPassword; // CASE SENSITIVE EXACT PASSWORD
 
     try {
+      // Check server-side role-based session login first (isolated admin portals)
+      try {
+        const roleRes = await fetch('/api/weddings/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ username: inputUser, password: inputPass })
+        });
+        if (roleRes.ok) {
+          const roleData = await roleRes.json();
+          if (roleData?.authenticated && roleData?.role === 'weddings') {
+            setAuthSuccess('Signed in to Weddings Admin Studio. Redirecting...');
+            setAuthLoading(false);
+            navigate('/admin/weddings', { replace: true });
+            return;
+          }
+        }
+      } catch {
+        // Fall through to standard E-Wish Admin authentication
+      }
+
       const querySnap = await getDocs(collection(db, 'admin_users'));
       const adminDocs = querySnap.docs;
 

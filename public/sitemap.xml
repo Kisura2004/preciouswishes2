@@ -73,6 +73,12 @@
     <priority>0.95</priority>
   </url>
   <url>
+    <loc>https://preciouswishes.com/weddings</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://preciouswishes.com/create</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>daily</changefreq>

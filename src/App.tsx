@@ -1,7 +1,8 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { CatHeartLogo } from './components/CatHeartLogo';
 import { SiteConfigProvider } from './context/SiteConfigContext';
+import { validateWeddingSlug } from './lib/weddingTypes';
 
 // Custom routing components
 import Navbar from './components/Navbar';
@@ -24,6 +25,10 @@ const TermsOfService = lazy(() => import('./pages/TermsOfService'));
 const Blog = lazy(() => import('./pages/Blog'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
 const Admin = lazy(() => import('./pages/Admin'));
+const WeddingsPortal = lazy(() => import('./pages/WeddingsPortal'));
+const WeddingsLogin = lazy(() => import('./pages/WeddingsLogin'));
+const WeddingAdmin = lazy(() => import('./pages/WeddingAdmin'));
+const WeddingInvitation = lazy(() => import('./pages/WeddingInvitation'));
 const WishCard = lazy(() => import('./pages/WishCard'));
 const WishesLibrary = lazy(() => import('./pages/WishesLibrary'));
 const EditorialPolicy = lazy(() => import('./pages/EditorialPolicy'));
@@ -447,26 +452,89 @@ export default function App() {
     );
   }
 
-  // Standard Multi-Page Site Navigation Layout
+  // Standard & Isolated Route Shell
   return (
     <ErrorBoundary>
-      <SiteConfigProvider>
-        <BrowserRouter>
-          <PageTrackerRunner />
-          <div className="min-h-screen bg-[#faf9f6] flex flex-col font-sans text-stone-850">
-            
-            {/* ACCESSIBILITY SKIP NAVIGATION LINK */}
-            <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-3 focus:bg-amber-400 focus:text-stone-950 focus:font-bold focus:rounded-lg focus:m-2">
-              Skip to main content
-            </a>
+      <BrowserRouter>
+        <AppRouterShell />
+      </BrowserRouter>
+    </ErrorBoundary>
+  );
+}
 
-            {/* RESPONSIVE HEADER NAVIGATION */}
-            <Navbar />
+function WeddingsFallback() {
+  return (
+    <div className="min-h-screen bg-[#FAF8F4] flex flex-col items-center justify-center p-6">
+      <div className="w-10 h-10 rounded-full border-2 border-[#C5A467] border-t-transparent animate-spin" />
+    </div>
+  );
+}
 
-            {/* ACTIVE SUBPAGE COMPONENT CONTENT */}
-            <main id="main-content" className="flex-1">
-              <Suspense fallback={<PageFallback />}>
-                <Routes>
+function AppRouterShell() {
+  const location = useLocation();
+  const pathname = (location.pathname || '/').replace(/\/+$/, '') || '/';
+
+  const isWeddingsSection =
+    pathname === '/weddings' || pathname.startsWith('/weddings/');
+  const isWeddingsAdmin =
+    pathname === '/admin/weddings' || pathname.startsWith('/admin/weddings/');
+  const singleSegMatch = /^\/([A-Za-z0-9][A-Za-z0-9-]{1,62}[A-Za-z0-9])$/.exec(pathname);
+  const isCandidateCoupleSlug = Boolean(
+    singleSegMatch && validateWeddingSlug(singleSegMatch[1]).valid
+  );
+
+  // Completely isolated Weddings Portal & Host Sign-In (/weddings, /weddings/login)
+  if (isWeddingsSection) {
+    return (
+      <Suspense fallback={<WeddingsFallback />}>
+        <Routes>
+          <Route path="/weddings" element={<WeddingsPortal />} />
+          <Route path="/weddings/login" element={<WeddingsLogin />} />
+          <Route path="/weddings/*" element={<Navigate to="/weddings" replace />} />
+        </Routes>
+      </Suspense>
+    );
+  }
+
+  // Completely isolated Weddings Admin Studio (no e-wish chrome, nav, footer, or AdSense)
+  if (isWeddingsAdmin) {
+    return (
+      <Suspense fallback={<WeddingsFallback />}>
+        <Routes>
+          <Route path="/admin/weddings" element={<WeddingAdmin />} />
+          <Route path="/admin/weddings/*" element={<WeddingAdmin />} />
+        </Routes>
+      </Suspense>
+    );
+  }
+
+  // Completely isolated Couple Wedding E-Invitation Portal (/[coupleSlug]) — never redirects to e-cards
+  if (isCandidateCoupleSlug) {
+    return (
+      <Suspense fallback={<WeddingsFallback />}>
+        <Routes>
+          <Route path="/:coupleSlug" element={<WeddingInvitation />} />
+        </Routes>
+      </Suspense>
+    );
+  }
+
+  return (
+    <SiteConfigProvider>
+      <PageTrackerRunner />
+      <div className="min-h-screen bg-[#faf9f6] flex flex-col font-sans text-stone-850">
+        {/* ACCESSIBILITY SKIP NAVIGATION LINK */}
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-3 focus:bg-amber-400 focus:text-stone-950 focus:font-bold focus:rounded-lg focus:m-2">
+          Skip to main content
+        </a>
+
+        {/* RESPONSIVE HEADER NAVIGATION */}
+        <Navbar />
+
+        {/* ACTIVE SUBPAGE COMPONENT CONTENT */}
+        <main id="main-content" className="flex-1">
+          <Suspense fallback={<PageFallback />}>
+            <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/create" element={<Create />} />
               <Route path="/c/:shareId" element={<Create />} />
@@ -509,7 +577,7 @@ export default function App() {
               <Route path="/baby-cards" element={<TemplateCategory />} />
               <Route path="/sympathy-cards" element={<TemplateCategory />} />
               <Route path="/sympathy-wishes" element={<TemplateCategory />} />
-              
+
               {/* INSTANT 5-SECOND QUICK WISH GENERATOR */}
               <Route path="/quick" element={<QuickWish />} />
               <Route path="/send-wish" element={<QuickWish />} />
@@ -555,10 +623,7 @@ export default function App() {
 
         {/* COOKIE & PRIVACY CONSENT BANNER FOR ADSENSE COMPLIANCE */}
         <CookieConsentBanner />
-
       </div>
-    </BrowserRouter>
-  </SiteConfigProvider>
-</ErrorBoundary>
+    </SiteConfigProvider>
   );
 }

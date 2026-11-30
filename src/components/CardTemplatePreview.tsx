@@ -4,7 +4,7 @@ import { FONTS_LIST, QUICK_BUILD_TEMPLATES } from '../data/templatesCatalog';
 import { BlurUpImage } from './BlurUpImage';
 import EmojiImage from './EmojiImage';
 import { Eye } from 'lucide-react';
-import { buildTextStyle, getTextElementWidths } from '../utils';
+import { buildTextStyle, getTextElementWidths } from '../utils/cardTextHelpers';
 import { CardLayoutDecoration } from './CardLayoutDecoration';
 
 export interface CardTemplatePreviewProps {

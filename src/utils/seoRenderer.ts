@@ -34,7 +34,6 @@ export function normalizeCategoryPath(pathStr: string): string | null {
     'birthdays': 'birthday',
     'birthday-cards': 'birthday',
     'birthday-card': 'birthday',
-    'weddings': 'wedding',
     'wedding-cards': 'wedding',
     'wedding-card': 'wedding',
     'anniversaries': 'anniversary',
@@ -1127,6 +1126,41 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
         </section>
       </main>
       ${footerHtml}
+    `;
+  }
+
+  // STANDALONE WEDDINGS ATELIER DISCOVERY PAGE (Zero e-card header/footer/links)
+  if (p === "/weddings") {
+    return `
+      <header style="height: 64px; border-bottom: 1px solid #e7e5e4; padding: 0 24px; background: #faf8f4; display: flex; justify-content: space-between; align-items: center; font-family: sans-serif;">
+        <a href="/weddings" style="font-size: 18px; font-weight: bold; color: #1c1917; text-decoration: none; font-family: serif;">Weddings Atelier</a>
+        <nav style="display: flex; gap: 18px; font-size: 13px; align-items: center;">
+          <a href="/weddings#themes" style="color: #44403c; text-decoration: none;">Stationery Themes</a>
+          <a href="/weddings#features" style="color: #44403c; text-decoration: none;">Excel &amp; RSVP Suite</a>
+          <a href="/weddings/login" style="color: #E3C587; background: #0F261F; padding: 8px 14px; border-radius: 10px; font-weight: bold; text-decoration: none;">Studio Sign In</a>
+        </nav>
+      </header>
+      <main style="max-width: 960px; margin: 0 auto; padding: 48px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
+        <h1 style="font-size: 38px; font-weight: bold; font-family: serif; margin-bottom: 14px;">Luxury Digital Wedding Invitations &amp; Guest Table Concierge</h1>
+        <p style="font-size: 16px; color: #57534e; margin-bottom: 24px;">Create private custom-slug wedding invitations with tactile envelope unboxing, day-of schedule timelines, Google Maps venue directions, four stationery themes (Ivory Letterpress, Emerald Foil, Botanical Linen, Editorial Minimal), Excel guest list import, private name table lookup, and live RSVP .xlsx exports.</p>
+        <section style="background: #fff; border: 1px solid #e7e5e4; border-radius: 20px; padding: 24px; margin-bottom: 24px;">
+          <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 10px;">Built Strictly for Weddings &amp; Event Planners</h2>
+          <p style="font-size: 14px; color: #57534e;">Upload any .xlsx, .xls, or .csv seating chart containing Full Name, Table Number, Seat Count, and Group/Side. Publish a private couple portal excluded from public search engines with zero advertisements.</p>
+          <p style="margin-top: 14px;">
+            <a href="/weddings/login" style="color: #0F261F; font-weight: bold;">Sign In to Weddings Studio →</a>
+          </p>
+        </section>
+      </main>
+    `;
+  }
+
+  // ISOLATED WEDDINGS PORTAL SHELLS (Zero e-card chrome)
+  if (p.startsWith("/weddings/") || p === "/admin/weddings" || p.startsWith("/admin/weddings/")) {
+    return `
+      <main style="max-width: 720px; margin: 0 auto; padding: 64px 20px; font-family: sans-serif; color: #1c1917; text-align: center;">
+        <h1 style="font-size: 28px; font-family: serif; margin-bottom: 10px;">PreciousWishes Weddings Atelier</h1>
+        <p style="font-size: 14px; color: #57534e;">Private digital wedding invitation management &amp; guest RSVP portal.</p>
+      </main>
     `;
   }
 
