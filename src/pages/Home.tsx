@@ -17,6 +17,7 @@ import ScrollFade from '../components/common/ScrollFade';
 import Interactive3DTiltCard from '../components/common/Interactive3DTiltCard';
 import AdSenseBanner from '../components/AdSenseBanner';
 import { CardTemplatePreview } from '../components/CardTemplatePreview';
+import { OccasionIcon } from '../components/OccasionIcon';
 
 export default function Home() {
   const navigate = useNavigate();
@@ -356,12 +357,13 @@ export default function Home() {
                   key={occ.id}
                   type="button"
                   onClick={() => setSelectedOccasionFilter(occ.id)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer whitespace-nowrap ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer whitespace-nowrap ${
                     selectedOccasionFilter === occ.id
                       ? 'bg-stone-900 text-white font-bold shadow-xs'
-                      : 'bg-stone-100 hover:bg-stone-200 text-stone-600'
+                      : 'bg-stone-100 hover:bg-stone-200 text-stone-700'
                   }`}
                 >
+                  <OccasionIcon id={occ.id} size={14} strokeWidth={1.6} className="shrink-0 pointer-events-none select-none opacity-80" />
                   <span>{occ.label}</span>
                 </button>
               ))}

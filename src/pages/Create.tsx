@@ -741,7 +741,7 @@ export default function Create() {
           {/* Occasion Title */}
           <div className="flex items-center gap-1.5 shrink-0" title={`Card Occasion: ${currentOccasionObj.label}`}>
             <h1 className="text-xs sm:text-sm font-bold text-stone-900 flex items-center gap-1.5 font-serif m-0">
-              <OccasionIcon id={design.occasion || 'birthday'} size={15} className="text-amber-600 shrink-0" />
+              <OccasionIcon id={design.occasion || 'birthday'} size={16} strokeWidth={1.6} className="text-stone-700 shrink-0 pointer-events-none select-none" />
               <span>{currentOccasionObj.label} Card</span>
             </h1>
           </div>
@@ -2728,10 +2728,13 @@ export default function Create() {
                       key={occ}
                       type="button"
                       onClick={() => setTemplateOccasionFilter(occ)}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold capitalize whitespace-nowrap transition cursor-pointer ${templateOccasionFilter === occ ? 'bg-stone-900 text-white' : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold capitalize whitespace-nowrap transition cursor-pointer ${templateOccasionFilter === occ ? 'bg-stone-900 text-white' : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
                         }`}
                     >
-                      {occ === 'all' ? 'All Occasions' : occ}
+                      {occ !== 'all' && (
+                        <OccasionIcon id={occ} size={13} strokeWidth={1.6} className="shrink-0 pointer-events-none select-none opacity-80" />
+                      )}
+                      <span>{occ === 'all' ? 'All Occasions' : occ}</span>
                     </button>
                   ))}
                 </div>

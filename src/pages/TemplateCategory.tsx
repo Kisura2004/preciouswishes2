@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { OCCASIONS_LIST, QUICK_BUILD_TEMPLATES } from '../data/templatesCatalog';
 import { CATEGORY_CONTENT, CategoryContent } from '../data/categoryContent';
-import { OccasionIcon } from '../components/OccasionIcon';
+import { OccasionIcon, getOccasionBadgeStyle } from '../components/OccasionIcon';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { CardTemplatePreview } from '../components/CardTemplatePreview';
 import { TemplatePreviewModal } from '../components/TemplatePreviewModal';
@@ -178,11 +178,12 @@ export default function TemplateCategory() {
 
       {/* HERO SECTION */}
       <section className="bg-white border border-stone-200/90 rounded-3xl p-6 sm:p-10 shadow-xs flex flex-col md:flex-row items-center gap-8">
-        <div className="h-24 w-24 rounded-3xl bg-gradient-to-br from-amber-50 to-orange-100 border border-amber-200/70 flex items-center justify-center shrink-0 shadow-sm">
+        <div className={`h-20 w-20 sm:h-24 sm:w-24 rounded-3xl border ${getOccasionBadgeStyle(occId).bg} ${getOccasionBadgeStyle(occId).border} text-stone-800 flex items-center justify-center shrink-0 shadow-xs`}>
           <OccasionIcon
             id={occId}
-            size={44}
-            className="text-amber-700 pointer-events-none select-none"
+            size={40}
+            strokeWidth={1.35}
+            className="pointer-events-none select-none"
           />
         </div>
         

@@ -32,12 +32,11 @@ export interface ChristmasThemeOption {
   id: string;
   name: string;
   subtitle: string;
-  cardBg: string;
   borderColor: string;
-  glowGradient: string;
   accentText: string;
   tagline: string;
   defaultMessage: string;
+  sceneImage: string;
   imageSrc: string;
   assetAlt: string;
 }
@@ -46,54 +45,50 @@ export const CHRISTMAS_THEMES: ChristmasThemeOption[] = [
   {
     id: 'theme_santa_cheer',
     name: "Santa's Holiday Cheer",
-    subtitle: 'Warm Velvet & North Pole Joy',
-    cardBg: 'from-[#2e0909] via-[#1c0505] to-[#0c0202]',
-    borderColor: 'border-red-400/80',
-    glowGradient: 'from-red-600 via-rose-500 to-amber-500',
-    accentText: '#fecaca',
-    tagline: 'Delivering Warmth & Belly Laughs',
-    defaultMessage: 'May your Christmas be wrapped in warmth, filled with belly laughs, and blessed with joyful holiday surprises from Santa! Wishing you and your loved ones the merriest holiday season!',
-    imageSrc: '/assets/christmas/santa_claus.png',
-    assetAlt: 'Jolly Santa Claus'
+    subtitle: 'Lantern Glow & Crimson Velvet',
+    borderColor: 'border-amber-300/45',
+    accentText: '#fde68a',
+    tagline: 'Lantern Light & Holiday Wonder',
+    defaultMessage: 'May your Christmas be wrapped in warmth, filled with laughter around the table, and blessed with quiet winter wonder.',
+    sceneImage: '/assets/christmas/xmas_scene_santa.webp',
+    imageSrc: '/assets/christmas/santa_claus.webp',
+    assetAlt: 'Santa Claus holding a glowing brass lantern in snowfall'
   },
   {
     id: 'theme_rudolph_light',
-    name: 'Rudolph & Golden Light',
-    subtitle: 'Gentle Magic & Guided Hope',
-    cardBg: 'from-[#072418] via-[#04160e] to-[#020b07]',
-    borderColor: 'border-emerald-400/80',
-    glowGradient: 'from-emerald-600 via-amber-500 to-teal-500',
+    name: 'Rudolph & Starlit Woods',
+    subtitle: 'Frosted Antlers & Sleigh Bells',
+    borderColor: 'border-emerald-300/45',
     accentText: '#a7f3d0',
-    tagline: 'A Bright Beacon of Wonder',
-    defaultMessage: 'Like Rudolph’s bright beacon through a snowy winter night, may hope, wonder, and endless joy illuminate your path this Christmas. Sending you the warmest holiday hugs!',
-    imageSrc: '/assets/christmas/reindeer_rudolph.png',
-    assetAlt: 'Rudolph the Reindeer'
+    tagline: 'Guided Through Winter Starlight',
+    defaultMessage: 'May hope, gentle wonder, and bright cheer guide your steps through winter snows into a luminous New Year.',
+    sceneImage: '/assets/christmas/xmas_scene_reindeer.webp',
+    imageSrc: '/assets/christmas/reindeer_rudolph.webp',
+    assetAlt: 'Reindeer with frost-dusted antlers in starlit snowy forest'
   },
   {
     id: 'theme_evergreen_pines',
-    name: 'Evergreen Tree & Star',
-    subtitle: 'Peaceful Pines & Bethlehem Light',
-    cardBg: 'from-[#041a2f] via-[#02101e] to-[#010810]',
-    borderColor: 'border-amber-400/80',
-    glowGradient: 'from-amber-500 via-yellow-400 to-emerald-600',
+    name: 'Evergreen Fir & Parlor Window',
+    subtitle: 'Golden Lights & Velvet Ornaments',
+    borderColor: 'border-amber-300/45',
     accentText: '#fef08a',
-    tagline: 'Serene Peace & Eternal Hope',
-    defaultMessage: 'May the evergreen spirit of Christmas bring serene peace to your heart, quiet joy to your soul, and radiant holiday light to every corner of your home. Merry Christmas!',
-    imageSrc: '/assets/christmas/christmas_tree.png',
-    assetAlt: 'Evergreen Christmas Tree'
+    tagline: 'Peaceful Pines & Bethlehem Star',
+    defaultMessage: 'May the timeless peace of Christmas fill your home with candlelight, quiet gratitude, and warm company.',
+    sceneImage: '/assets/christmas/xmas_scene_tree.webp',
+    imageSrc: '/assets/christmas/christmas_tree.webp',
+    assetAlt: 'Lit Nordmann fir Christmas tree beside a snowy parlor window'
   },
   {
     id: 'theme_jingle_hearth',
-    name: 'Jingle Bells & Cozy Hearth',
-    subtitle: 'Crackling Fires & Warm Cider',
-    cardBg: 'from-[#2a1303] via-[#1a0a02] to-[#0a0401]',
-    borderColor: 'border-amber-400/80',
-    glowGradient: 'from-amber-600 via-orange-500 to-yellow-500',
+    name: 'Jingle Bells & Fireside Hearth',
+    subtitle: 'Antique Brass & Crimson Silk',
+    borderColor: 'border-amber-300/50',
     accentText: '#fed7aa',
-    tagline: 'Warm Fires & Cherished Moments',
-    defaultMessage: 'Hear the holiday bells ring in health, sweet comfort, and togetherness! Here is to crackling fireplaces, warm drinks, and treasured moments with those who mean the most.',
-    imageSrc: '/assets/christmas/golden_bells.png',
-    assetAlt: 'Golden Jingle Bells'
+    tagline: 'Warm Fires & Cherished Bells',
+    defaultMessage: 'Hear the holiday bells ring in steady health, warm fireside evenings, and treasured hours with the people you love.',
+    sceneImage: '/assets/christmas/xmas_scene_bells.webp',
+    imageSrc: '/assets/christmas/golden_bells.webp',
+    assetAlt: 'Antique brass sleigh bells tied with crimson velvet ribbon by fireplace'
   }
 ];
 
@@ -121,6 +116,76 @@ const MESSAGE_PRESETS = [
 ];
 
 type StudioTab = 'names' | 'artwork' | 'message';
+
+interface ChristmasDesignerCardProps {
+  theme: ChristmasThemeOption;
+  recipient: string;
+  sender: string;
+  message: string;
+  year: string;
+}
+
+function ChristmasDesignerCard({
+  theme,
+  recipient,
+  sender,
+  message,
+  year,
+}: ChristmasDesignerCardProps) {
+  return (
+    <div className={`relative w-full aspect-[3/4] rounded-[28px] overflow-hidden border ${theme.borderColor} shadow-[0_28px_70px_rgba(0,0,0,0.85)] bg-stone-950 select-none`}>
+      {/* Full-Bleed Designer Holiday Illustration */}
+      <img
+        src={theme.sceneImage}
+        alt={theme.assetAlt}
+        className="absolute inset-0 w-full h-full object-cover object-top"
+      />
+
+      {/* Top Subtle Scrim + Lower Editorial Typography Vignette */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/95" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[52%] bg-gradient-to-t from-black/95 via-black/75 to-transparent" />
+
+      {/* Foil Double Hairline Stationery Frame */}
+      <div className="pointer-events-none absolute inset-3 rounded-[20px] border border-amber-200/35" />
+      <div className="pointer-events-none absolute inset-4 rounded-[16px] border border-amber-100/15" />
+
+      {/* Top Minimal Edition Eyebrow */}
+      <div className="relative z-10 flex items-center justify-between px-6 pt-6 text-[10px] font-mono uppercase tracking-[0.2em] text-amber-100/90 drop-shadow">
+        <span>Christmas Edition</span>
+        <span>{year}</span>
+      </div>
+
+      {/* Bottom Calibrated Graphic-Designer Typography Block */}
+      <div className="absolute inset-x-0 bottom-0 z-10 px-6 sm:px-7 pb-6 sm:pb-7 text-center space-y-3">
+        <div className="space-y-1">
+          <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-amber-300/90 block">
+            {theme.tagline}
+          </span>
+          <h2 className="text-2xl sm:text-[1.75rem] font-serif text-white leading-tight tracking-tight drop-shadow-md">
+            Merry Christmas,{' '}
+            <span className="italic font-medium" style={{ color: theme.accentText }}>
+              {recipient}
+            </span>
+          </h2>
+        </div>
+
+        <p className="font-serif italic text-stone-100/95 text-xs sm:text-sm leading-relaxed max-w-sm mx-auto drop-shadow line-clamp-4">
+          &ldquo;{message}&rdquo;
+        </p>
+
+        <div className="pt-2.5 flex flex-col items-center gap-1">
+          <div className="w-12 h-px bg-amber-300/45" />
+          <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-stone-300 pt-1">
+            With Warmest Wishes From
+          </span>
+          <span className="text-sm sm:text-base font-serif italic text-amber-200">
+            {sender}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function ChristmasCard({ initialCard }: { initialCard?: StoredCardRecord } = {}) {
   const [searchParams] = useSearchParams();
@@ -420,65 +485,24 @@ export default function ChristmasCard({ initialCard }: { initialCard?: StoredCar
         <main className="flex-1 flex items-center justify-center p-4 sm:p-6 md:p-8 overflow-y-auto relative">
 
           {canvasMode === 'flat' ? (
-            /* FLAT LIVE CANVAS: Interactive Master Card Display */
+            /* FLAT LIVE CANVAS: Illustrated Designer Holiday Card */
             <div
               ref={cardRef}
-              className="w-full max-w-md my-auto animate-fadeIn"
+              className="w-full max-w-[410px] my-auto animate-fadeIn"
             >
-              <div className={`relative w-full rounded-3xl bg-gradient-to-b ${activeTheme.cardBg} border-2 ${activeTheme.borderColor} p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.8)] space-y-5 text-center overflow-hidden transition-all duration-500`}>
-
-                {/* Aura Glow */}
-                <div className={`absolute -top-24 left-1/2 -translate-x-1/2 w-64 h-64 bg-gradient-to-b ${activeTheme.glowGradient} rounded-full blur-3xl opacity-35 pointer-events-none`} />
-
-                {/* Card Header */}
-                <div className="relative z-10 space-y-1 border-b border-white/10 pb-3">
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-amber-300 font-bold block">
-                    Christmas Greeting
-                  </span>
-                  <h2 className="text-2xl sm:text-3xl font-serif text-white tracking-tight drop-shadow-md">
-                    Merry Christmas, <span style={{ color: activeTheme.accentText }}>{activeRecipient}</span>!
-                  </h2>
-                </div>
-
-                {/* Handcrafted Graphic Artwork */}
-                <div className="relative z-10 flex flex-col items-center justify-center py-2">
-                  <img
-                    src={activeTheme.imageSrc}
-                    alt={activeTheme.assetAlt}
-                    width={140}
-                    height={140}
-                    className="w-28 sm:w-32 h-28 sm:h-32 object-contain drop-shadow-[0_8px_24px_rgba(0,0,0,0.6)] transform hover:scale-105 transition-transform duration-300 select-none"
-                  />
-                  <span className="text-[11px] font-mono tracking-widest text-stone-300 uppercase font-semibold mt-2">
-                    {activeTheme.tagline}
-                  </span>
-                </div>
-
-                {/* Message Body */}
-                <div className="relative z-10 px-4 py-3.5 rounded-2xl bg-black/40 backdrop-blur-xs border border-white/10 text-stone-200 font-serif text-sm sm:text-base leading-relaxed italic shadow-inner">
-                  "{activeMessage}"
-                </div>
-
-                {/* Sender Signature */}
-                <div className="relative z-10 pt-1 text-center">
-                  <span className="text-[10px] font-mono text-stone-300 uppercase tracking-widest block">With Warmest Love From</span>
-                  <span className="text-base font-serif italic text-amber-200 font-bold">
-                    {activeSender}
-                  </span>
-                </div>
-
-                {/* Footer Seal */}
-                <div className="relative z-10 pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-stone-400 font-mono">
-                  <span>PreciousWishes</span>
-                  <span className="text-amber-400 font-semibold">{festivalYear}</span>
-                </div>
-              </div>
+              <ChristmasDesignerCard
+                theme={activeTheme}
+                recipient={activeRecipient}
+                sender={activeSender}
+                message={activeMessage}
+                year={String(festivalYear)}
+              />
             </div>
           ) : (
             /* 3D ENVELOPE UNBOXING SIMULATION */
-            <div className="w-full max-w-md my-auto text-center space-y-6 animate-fadeIn">
+            <div className="w-full max-w-[430px] my-auto text-center space-y-5 animate-fadeIn">
               {!envelopeOpened ? (
-                /* Closed 3D Envelope */
+                /* Closed 3D Luxury Velvet Envelope */
                 <div className="space-y-4">
                   <div className="space-y-1">
                     <span className="text-[10px] font-mono uppercase tracking-widest px-3 py-1 rounded-full bg-red-950/80 text-red-200 border border-red-500/40 font-semibold inline-block">
@@ -494,83 +518,42 @@ export default function ChristmasCard({ initialCard }: { initialCard?: StoredCar
 
                   <div
                     onClick={handleOpenEnvelope}
-                    className="group relative w-full aspect-[4/3] rounded-3xl bg-gradient-to-br from-red-900 via-rose-950 to-stone-950 border-2 border-amber-400/60 shadow-[0_20px_50px_rgba(220,38,38,0.3)] hover:shadow-[0_25px_60px_rgba(251,191,36,0.4)] transition-all duration-500 cursor-pointer flex flex-col items-center justify-center p-6 overflow-hidden transform hover:-translate-y-1"
+                    className="group relative w-full aspect-[4/3] rounded-[28px] border-2 border-amber-300/60 shadow-[0_24px_60px_rgba(0,0,0,0.7)] hover:shadow-[0_28px_70px_rgba(251,191,36,0.35)] transition-all duration-500 cursor-pointer flex flex-col justify-between p-6 overflow-hidden transform hover:-translate-y-1 bg-stone-950"
                   >
-                    <div className="absolute inset-0 border-t-[3px] border-amber-400/40 pointer-events-none" />
-                    <svg className="absolute inset-0 w-full h-full opacity-30 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
-                      <line x1="0" y1="0" x2="50%" y2="50%" stroke="#fbbf24" strokeWidth="1" />
-                      <line x1="100%" y1="0" x2="50%" y2="50%" stroke="#fbbf24" strokeWidth="1" />
-                    </svg>
+                    <img
+                      src="/assets/christmas/xmas_envelope_cover.webp"
+                      alt="Wax-sealed crimson ribbon Christmas envelope"
+                      className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 select-none"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-black/15 to-black/80" />
+                    <div className="pointer-events-none absolute inset-2.5 rounded-[20px] border border-amber-200/35" />
 
-                    {/* Recipient Tag */}
-                    <div className="relative z-10 px-5 py-2 rounded-2xl bg-black/40 backdrop-blur-md border border-amber-400/40 shadow-inner mb-4">
-                      <span className="text-xs font-serif italic text-amber-200">
-                        To Dearest: <strong className="font-bold text-white not-italic">{activeRecipient}</strong>
+                    {/* Recipient Address Label */}
+                    <div className="relative z-10 self-center px-4 py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-amber-300/45 shadow-sm">
+                      <span className="text-xs font-serif italic text-amber-100">
+                        For Dearest:{' '}
+                        <strong className="font-bold text-white not-italic">{activeRecipient}</strong>
                       </span>
                     </div>
 
-                    {/* Wax Seal Button */}
-                    <div className="relative z-10 group-hover:scale-110 transition-transform duration-300 flex flex-col items-center gap-2">
-                      <div className="h-16 w-16 rounded-full bg-gradient-to-br from-amber-300 via-amber-500 to-amber-700 shadow-[0_0_24px_rgba(251,191,36,0.8)] border-2 border-yellow-200 flex items-center justify-center text-stone-950 p-2.5 overflow-hidden">
-                        <img
-                          src="/assets/christmas/golden_bells.webp"
-                          alt="Wax Seal Bells"
-                          width={44}
-                          height={44}
-                          className="w-11 h-11 object-contain drop-shadow-sm select-none"
-                        />
-                      </div>
-                      <span className="text-[11px] font-mono uppercase tracking-widest text-amber-300 font-bold animate-pulse">
-                        Tap to Open Card
+                    {/* Interactive Unseal CTA */}
+                    <div className="relative z-10 self-center pt-4">
+                      <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-amber-400/95 group-hover:bg-amber-300 text-stone-950 text-[11px] font-mono uppercase tracking-widest font-bold shadow-lg transition">
+                        <span>Tap Seal to Open Card</span>
                       </span>
                     </div>
                   </div>
                 </div>
               ) : (
-                /* Revealed Card inside 3D simulation */
+                /* Revealed Designer Card inside 3D simulation */
                 <div className="space-y-4 animate-fadeIn">
-                  <div className={`relative w-full rounded-3xl bg-gradient-to-b ${activeTheme.cardBg} border-2 ${activeTheme.borderColor} p-6 sm:p-8 shadow-[0_25px_60px_rgba(0,0,0,0.8)] space-y-5 text-center overflow-hidden`}>
-
-                    <div className={`absolute -top-24 left-1/2 -translate-x-1/2 w-64 h-64 bg-gradient-to-b ${activeTheme.glowGradient} rounded-full blur-3xl opacity-35 pointer-events-none`} />
-
-                    <div className="relative z-10 space-y-1 border-b border-white/10 pb-3">
-                      <span className="text-[10px] font-mono uppercase tracking-widest text-amber-300 font-bold block">
-                        Christmas Greeting
-                      </span>
-                      <h2 className="text-2xl sm:text-3xl font-serif text-white tracking-tight drop-shadow-md">
-                        Merry Christmas, <span style={{ color: activeTheme.accentText }}>{activeRecipient}</span>!
-                      </h2>
-                    </div>
-
-                    <div className="relative z-10 flex flex-col items-center justify-center py-2">
-                      <img
-                        src={activeTheme.imageSrc}
-                        alt={activeTheme.assetAlt}
-                        width={140}
-                        height={140}
-                        className="w-28 sm:w-32 h-28 sm:h-32 object-contain drop-shadow-[0_8px_24px_rgba(0,0,0,0.6)] select-none"
-                      />
-                      <span className="text-[11px] font-mono tracking-widest text-stone-300 uppercase font-semibold mt-2">
-                        {activeTheme.tagline}
-                      </span>
-                    </div>
-
-                    <div className="relative z-10 px-4 py-3.5 rounded-2xl bg-black/40 backdrop-blur-xs border border-white/10 text-stone-200 font-serif text-sm sm:text-base leading-relaxed italic shadow-inner">
-                      "{activeMessage}"
-                    </div>
-
-                    <div className="relative z-10 pt-1 text-center">
-                      <span className="text-[10px] font-mono text-stone-300 uppercase tracking-widest block">With Warmest Love From</span>
-                      <span className="text-base font-serif italic text-amber-200 font-bold">
-                        {activeSender}
-                      </span>
-                    </div>
-
-                    <div className="relative z-10 pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-stone-400 font-mono">
-                      <span>PreciousWishes</span>
-                      <span className="text-amber-400 font-semibold">{festivalYear}</span>
-                    </div>
-                  </div>
+                  <ChristmasDesignerCard
+                    theme={activeTheme}
+                    recipient={activeRecipient}
+                    sender={activeSender}
+                    message={activeMessage}
+                    year={String(festivalYear)}
+                  />
 
                   <div className="flex items-center justify-center gap-3 pt-1">
                     <button
@@ -699,13 +682,13 @@ export default function ChristmasCard({ initialCard }: { initialCard?: StoredCar
                             : 'bg-stone-950/70 border-stone-800 hover:border-stone-700 hover:bg-stone-950'
                             }`}
                         >
-                          <div className="w-12 h-12 rounded-xl bg-black/50 border border-white/10 flex items-center justify-center shrink-0 p-1">
+                          <div className="w-12 h-14 rounded-xl bg-black/50 border border-white/15 overflow-hidden shrink-0 shadow-xs">
                             <img
-                              src={theme.imageSrc}
+                              src={theme.sceneImage}
                               alt={theme.name}
-                              width={44}
-                              height={44}
-                              className="w-10 h-10 object-contain drop-shadow-sm select-none"
+                              width={48}
+                              height={56}
+                              className="w-full h-full object-cover object-top select-none"
                             />
                           </div>
                           <div className="flex-1 min-w-0">
@@ -828,7 +811,7 @@ export default function ChristmasCard({ initialCard }: { initialCard?: StoredCar
                 <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-1.5">
                   <h2 className="text-sm font-serif font-bold text-stone-900">2. Match Visual &amp; Musical Mood</h2>
                   <p className="text-xs text-stone-600 font-light leading-relaxed">
-                    Pick Santa&apos;s Cheer for joyful family wishes, Rudolph &amp; Golden Light for long-distance encouragement, or Evergreen Pines for classic peaceful blessings.
+                    Pick Santa&apos;s Holiday Cheer for joyful family wishes, Rudolph &amp; Starlit Woods for long-distance encouragement, Evergreen Fir &amp; Parlor Window for timeless holiday blessings, or Jingle Bells &amp; Fireside Hearth for cozy celebrations.
                   </p>
                 </div>
                 <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-1.5">

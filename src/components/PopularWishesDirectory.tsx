@@ -1,19 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Heart, 
-  Sparkles, 
-  Gift, 
-  Sun, 
-  PartyPopper, 
-  Award, 
-  Feather, 
-  Compass, 
-  BookOpen, 
-  Coffee,
-  ArrowRight,
-  TreePine
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { OccasionIcon, getOccasionBadgeStyle } from './OccasionIcon';
 
 export interface DirectoryItem {
   id: string;
@@ -34,7 +22,7 @@ export const POPULAR_OCCASIONS_DIRECTORY: DirectoryItem[] = [
     slug: '/templates/birthday',
     anchorText: 'Send Birthday Cards & Wishes Online',
     description: 'Interactive 3D unboxing envelopes with popping confetti, celebratory fanfare melodies, and custom photo frames.',
-    icon: <PartyPopper size={20} className="text-amber-500" />,
+    icon: <OccasionIcon id="birthday" size={18} strokeWidth={1.5} />,
     badge: 'Most Popular'
   },
   {
@@ -44,7 +32,7 @@ export const POPULAR_OCCASIONS_DIRECTORY: DirectoryItem[] = [
     slug: '/templates/congratulations',
     anchorText: 'Create Congratulations & Graduation Cards',
     description: 'Celebrate academic graduations, career promotions, new home purchases, and personal victories with triumphant fanfare.',
-    icon: <Award size={20} className="text-indigo-500" />,
+    icon: <OccasionIcon id="congratulations" size={18} strokeWidth={1.5} />,
     badge: 'Milestone'
   },
   {
@@ -54,7 +42,7 @@ export const POPULAR_OCCASIONS_DIRECTORY: DirectoryItem[] = [
     slug: '/cheer-people',
     anchorText: 'Cheer Up a Friend with Comforting Wishes',
     description: 'Deliver comforting sunshine vibes, peaceful acoustic chimes, and virtual hugs across the miles when loved ones need it most.',
-    icon: <Sun size={20} className="text-amber-400" />,
+    icon: <OccasionIcon id="cheerup" size={18} strokeWidth={1.5} />,
     badge: 'Comfort'
   },
   {
@@ -64,7 +52,7 @@ export const POPULAR_OCCASIONS_DIRECTORY: DirectoryItem[] = [
     slug: '/templates/wedding',
     anchorText: 'Design Wedding & Anniversary Keepsakes',
     description: 'Commemorate vows, romantic milestones, and lifelong love stories with timeless serif typography and gentle harp melodies.',
-    icon: <Heart size={20} className="text-rose-500" />
+    icon: <OccasionIcon id="wedding" size={18} strokeWidth={1.5} />
   },
   {
     id: 'christmas',
@@ -73,7 +61,7 @@ export const POPULAR_OCCASIONS_DIRECTORY: DirectoryItem[] = [
     slug: '/christmas',
     anchorText: 'Send Animated Christmas Cards',
     description: 'Snowy 3D holiday envelopes, pine candlelight artwork, golden bells, and warm holiday melodies sent with short share links.',
-    icon: <TreePine size={20} className="text-emerald-700" />,
+    icon: <OccasionIcon id="christmas" size={18} strokeWidth={1.5} />,
     badge: 'Christmas Special'
   },
   {
@@ -83,7 +71,7 @@ export const POPULAR_OCCASIONS_DIRECTORY: DirectoryItem[] = [
     slug: '/templates/thank-you',
     anchorText: 'Craft Thank You & Appreciation E-Cards',
     description: 'Express heartfelt thanks and sincere appreciation to mentors, colleagues, teachers, and compassionate friends.',
-    icon: <Feather size={20} className="text-teal-500" />
+    icon: <OccasionIcon id="thankyou" size={18} strokeWidth={1.5} />
   },
   {
     id: 'getwell',
@@ -92,7 +80,7 @@ export const POPULAR_OCCASIONS_DIRECTORY: DirectoryItem[] = [
     slug: '/templates/get-well',
     anchorText: 'Send Get Well Soon & Restorative Wishes',
     description: 'Quiet restorative strength, gentle botanical watercolor art, and thoughtful healing wishes for loved ones recovering.',
-    icon: <Coffee size={20} className="text-emerald-600" />
+    icon: <OccasionIcon id="getwell" size={18} strokeWidth={1.5} />
   },
   {
     id: 'goodluck',
@@ -101,7 +89,7 @@ export const POPULAR_OCCASIONS_DIRECTORY: DirectoryItem[] = [
     slug: '/good-luck-wishes',
     anchorText: 'Wish Friends Good Luck & Victory',
     description: 'Victory horns, sparkling golden laurels, and motivating affirmations for job interviews, exams, and new adventures.',
-    icon: <Sparkles size={20} className="text-amber-500" />
+    icon: <OccasionIcon id="goodluck" size={18} strokeWidth={1.5} />
   },
   {
     id: 'wishes-library',
@@ -110,7 +98,7 @@ export const POPULAR_OCCASIONS_DIRECTORY: DirectoryItem[] = [
     slug: '/wishes',
     anchorText: 'Explore Curated Wishes & Sentiments Library',
     description: 'Over 200+ human-crafted messages, literary quotes from Emily Dickinson and Mark Twain, and message length analyzer.',
-    icon: <BookOpen size={20} className="text-sky-500" />,
+    icon: <OccasionIcon id="wishes-library" size={18} strokeWidth={1.5} />,
     badge: 'Encyclopedia'
   },
   {
@@ -120,7 +108,7 @@ export const POPULAR_OCCASIONS_DIRECTORY: DirectoryItem[] = [
     slug: '/wish-generator',
     anchorText: 'Make Free Online Wishes in 5 Seconds',
     description: 'The effortless way to send daily love online. Pick an energetic vibe, enter recipient names, and share a 3D gift box instantly.',
-    icon: <Gift size={20} className="text-rose-500" />
+    icon: <OccasionIcon id="custom" size={18} strokeWidth={1.5} />
   },
   {
     id: 'template-gallery',
@@ -129,7 +117,7 @@ export const POPULAR_OCCASIONS_DIRECTORY: DirectoryItem[] = [
     slug: '/templates',
     anchorText: 'Browse 50+ Aesthetic Card Templates',
     description: 'Explore curated layouts across floral watercolors, Canva editorial aesthetics, Studio Ghibli vibes, and wax seal envelopes.',
-    icon: <Compass size={20} className="text-indigo-500" />
+    icon: <OccasionIcon id="custom" size={18} strokeWidth={1.5} />
   }
 ];
 
@@ -188,7 +176,7 @@ export const PopularWishesDirectory: React.FC<PopularWishesDirectoryProps> = ({
             className="group bg-stone-50/70 hover:bg-white border border-stone-200/80 hover:border-amber-400 rounded-2xl p-4 flex flex-col justify-between transition-all duration-200 shadow-2xs hover:shadow-sm cursor-pointer gap-3"
           >
             <div className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-xl bg-white border border-stone-200/80 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+              <div className={`w-9 h-9 rounded-xl border ${getOccasionBadgeStyle(item.id).bg} ${getOccasionBadgeStyle(item.id).border} text-stone-700 group-hover:text-amber-800 group-hover:border-amber-300/80 group-hover:bg-amber-50/40 flex items-center justify-center shrink-0 transition`}>
                 {item.icon}
               </div>
               <div className="min-w-0">

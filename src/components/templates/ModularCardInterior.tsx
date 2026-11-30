@@ -6,7 +6,8 @@ import { BATCH_3_TEMPLATES } from '../../data/batch3Templates';
 import { BATCH_4_TEMPLATES } from '../../data/batch4Templates';
 import { BATCH_5_TEMPLATES } from '../../data/batch5Templates';
 import { BATCH_6_TEMPLATES } from '../../data/batch6Templates';
-const ALL_TEMPLATES = [...BATCH_5_TEMPLATES, ...BATCH_6_TEMPLATES, ...BATCH_1_TEMPLATES, ...BATCH_2_TEMPLATES, ...BATCH_3_TEMPLATES, ...BATCH_4_TEMPLATES];
+import { BATCH_7_TEMPLATES } from '../../data/batch7Templates';
+const ALL_TEMPLATES = [...BATCH_7_TEMPLATES, ...BATCH_5_TEMPLATES, ...BATCH_6_TEMPLATES, ...BATCH_1_TEMPLATES, ...BATCH_2_TEMPLATES, ...BATCH_3_TEMPLATES, ...BATCH_4_TEMPLATES];
 import { BlurUpImage } from '../BlurUpImage';
 
 export const MODULAR_LAYOUT_VARIANTS = new Set<string>([

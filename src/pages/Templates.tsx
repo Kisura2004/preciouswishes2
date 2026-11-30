@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Search, ArrowRight, Filter, X } from 'lucide-react';
 import { OCCASIONS_LIST, QUICK_BUILD_TEMPLATES, TRENDING_TAGS } from '../data/templatesCatalog';
-import { OccasionIcon } from '../components/OccasionIcon';
+import { OccasionIcon, getOccasionBadgeStyle } from '../components/OccasionIcon';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import ScrollFade from '../components/common/ScrollFade';
 import Interactive3DTiltCard from '../components/common/Interactive3DTiltCard';
@@ -196,11 +196,12 @@ export default function Templates() {
                 key={occ.id}
                 type="button"
                 onClick={() => setSelectedOccasionFilter(occ.id)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer whitespace-nowrap ${selectedOccasionFilter === occ.id
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer whitespace-nowrap ${selectedOccasionFilter === occ.id
                   ? 'bg-stone-900 text-white font-bold shadow-xs'
-                  : 'bg-stone-100 hover:bg-stone-200 text-stone-600'
+                  : 'bg-stone-100 hover:bg-stone-200 text-stone-700'
                   }`}
               >
+                <OccasionIcon id={occ.id} size={14} strokeWidth={1.6} className="shrink-0 pointer-events-none select-none opacity-80" />
                 <span>{occ.label}</span>
               </button>
             ))}
@@ -338,14 +339,16 @@ export default function Templates() {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
           {OCCASIONS_LIST.map((occ) => {
             const isCustom = occ.id === 'custom';
+            const badge = getOccasionBadgeStyle(occ.id);
             const inner = (
               <>
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="h-8 w-8 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center shrink-0">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className={`h-9 w-9 rounded-xl border ${badge.bg} ${badge.border} text-stone-700 group-hover:text-amber-800 group-hover:border-amber-300/80 group-hover:bg-amber-50/40 flex items-center justify-center shrink-0 transition`}>
                     <OccasionIcon
                       id={occ.id}
-                      size={16}
-                      className="text-amber-700 pointer-events-none select-none"
+                      size={18}
+                      strokeWidth={1.5}
+                      className="pointer-events-none select-none"
                     />
                   </div>
                   <span className="text-xs font-bold text-stone-900 truncate capitalize group-hover:text-amber-800 transition">
