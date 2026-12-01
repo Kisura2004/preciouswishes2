@@ -165,13 +165,34 @@ export default function WeddingsPortal() {
             aria-label="Weddings Navigation"
             className="flex items-center gap-4 sm:gap-6 text-xs font-medium text-stone-600"
           >
-            <a href="#themes" className="hidden sm:inline hover:text-stone-900 transition">
+            <a
+              href="/weddings#themes"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById('themes')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+              className="hidden sm:inline hover:text-stone-900 transition"
+            >
               Stationery Themes
             </a>
-            <a href="#features" className="hidden md:inline hover:text-stone-900 transition">
+            <a
+              href="/weddings#features"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById('features')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+              className="hidden md:inline hover:text-stone-900 transition"
+            >
               Excel &amp; RSVP Suite
             </a>
-            <a href="#faq" className="hidden sm:inline hover:text-stone-900 transition">
+            <a
+              href="/weddings#faq"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById('faq')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+              className="hidden sm:inline hover:text-stone-900 transition"
+            >
               FAQ
             </a>
             <Link
@@ -213,7 +234,11 @@ export default function WeddingsPortal() {
                   <ArrowRight size={15} />
                 </Link>
                 <a
-                  href="#themes"
+                  href="/weddings#themes"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document.getElementById('themes')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }}
                   className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white hover:bg-stone-50 border border-stone-300 text-stone-800 text-xs sm:text-sm font-semibold transition"
                 >
                   <span>Explore 4 Card Themes</span>
@@ -452,13 +477,34 @@ export default function WeddingsPortal() {
             <span>PreciousWishes Weddings Atelier</span>
           </div>
           <div className="flex flex-wrap items-center gap-5">
-            <a href="#themes" className="hover:text-white transition">
+            <a
+              href="/weddings#themes"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById('themes')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+              className="hover:text-white transition"
+            >
               Stationery Themes
             </a>
-            <a href="#features" className="hover:text-white transition">
+            <a
+              href="/weddings#features"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById('features')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+              className="hover:text-white transition"
+            >
               Excel RSVP Workflow
             </a>
-            <a href="#faq" className="hover:text-white transition">
+            <a
+              href="/weddings#faq"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById('faq')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+              className="hover:text-white transition"
+            >
               FAQ
             </a>
             <Link to="/admin" className="text-[#E3C587] hover:underline">

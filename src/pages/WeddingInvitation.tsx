@@ -566,7 +566,13 @@ export default function WeddingInvitation() {
 
                 <div className="pt-2">
                   <a
-                    href="#rsvp-concierge"
+                    href={`/${wedding.slug}#rsvp-concierge`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      document
+                        .getElementById('rsvp-concierge')
+                        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }}
                     className={`inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-wider transition ${palette.primaryBtn}`}
                   >
                     <Users size={14} />
