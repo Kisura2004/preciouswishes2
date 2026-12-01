@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Calendar,
+  CalendarPlus,
   Check,
   CheckCircle2,
   Clock,
@@ -157,6 +158,139 @@ function BotanicalOliveSprig({ className = '' }: { className?: string }) {
       <circle cx="36" cy="24" r="1.5" />
     </svg>
   );
+}
+
+function buildGoogleMapsEmbedUrl(
+  venueMapUrl?: string | null,
+  venueName?: string | null,
+  venueAddress?: string | null
+): string {
+  const rawUrl = (venueMapUrl || '').trim();
+  const fallbackQuery = [venueName, venueAddress].filter(Boolean).join(', ').trim();
+
+  if (rawUrl) {
+    if (/\/maps\/embed/i.test(rawUrl) || /[?&]output=embed\b/i.test(rawUrl)) {
+      return rawUrl;
+    }
+    const coordMatch = /@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/.exec(rawUrl);
+    if (coordMatch) {
+      return `https://maps.google.com/maps?q=${coordMatch[1]},${coordMatch[2]}&z=15&output=embed`;
+    }
+    try {
+      const parsed = new URL(rawUrl);
+      const qParam = parsed.searchParams.get('q') || parsed.searchParams.get('query');
+      if (qParam) {
+        return `https://maps.google.com/maps?q=${encodeURIComponent(qParam)}&output=embed`;
+      }
+      const placeMatch = /\/maps\/place\/([^/]+)/.exec(parsed.pathname);
+      if (placeMatch && placeMatch[1]) {
+        const placeName = decodeURIComponent(placeMatch[1].replace(/\+/g, ' '));
+        return `https://maps.google.com/maps?q=${encodeURIComponent(placeName)}&output=embed`;
+      }
+    } catch {
+      // Fall back to venue name / address query
+    }
+  }
+
+  if (fallbackQuery) {
+    return `https://maps.google.com/maps?q=${encodeURIComponent(fallbackQuery)}&output=embed`;
+  }
+  return '';
+}
+
+function parseWeddingCalendarRange(eventDate?: string | null, eventTime?: string | null): {
+  start: Date;
+  end: Date;
+} {
+  const now = new Date();
+  let hours = 16;
+  let minutes = 0;
+
+  const rawTime = (eventTime || '').trim();
+  if (rawTime) {
+    const timeMatch = /(\d{1,2})(?:[:.](\d{2}))?\s*(a\.?m\.?|p\.?m\.?)?/i.exec(rawTime);
+    if (timeMatch) {
+      let h = parseInt(timeMatch[1], 10);
+      const m = timeMatch[2] ? parseInt(timeMatch[2], 10) : 0;
+      const meridiem = (timeMatch[3] || '').replace(/\./g, '').toLowerCase();
+      if (meridiem === 'pm' && h < 12) h += 12;
+      else if (meridiem === 'am' && h === 12) h = 0;
+      if (h >= 0 && h <= 23 && m >= 0 && m <= 59) {
+        hours = h;
+        minutes = m;
+      }
+    }
+  }
+
+  const rawDate = (eventDate || '').trim();
+  let start: Date | null = null;
+
+  if (rawDate) {
+    const isoMatch = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(rawDate);
+    if (isoMatch) {
+      start = new Date(
+        parseInt(isoMatch[1], 10),
+        parseInt(isoMatch[2], 10) - 1,
+        parseInt(isoMatch[3], 10),
+        hours,
+        minutes,
+        0
+      );
+    } else {
+      const cleaned = rawDate
+        .replace(/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b,?/gi, ' ')
+        .replace(/\b(\d{1,2})(st|nd|rd|th)\b/gi, '$1')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      const hasYear = /\b(19|20)\d{2}\b/.test(cleaned);
+      const candidateStr = hasYear ? cleaned : `${cleaned} ${now.getFullYear()}`;
+      const parsed = new Date(candidateStr);
+      if (!Number.isNaN(parsed.getTime())) {
+        if (!hasYear) {
+          const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+          if (parsed < todayStart) {
+            parsed.setFullYear(now.getFullYear() + 1);
+          }
+        }
+        start = new Date(
+          parsed.getFullYear(),
+          parsed.getMonth(),
+          parsed.getDate(),
+          hours,
+          minutes,
+          0
+        );
+      }
+    }
+  }
+
+  if (!start || Number.isNaN(start.getTime())) {
+    start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hours, minutes, 0);
+  }
+
+  const end = new Date(start.getTime() + 4 * 60 * 60 * 1000);
+  return { start, end };
+}
+
+function formatIcsLocalDateTime(date: Date): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return (
+    `${date.getFullYear()}` +
+    `${pad(date.getMonth() + 1)}` +
+    `${pad(date.getDate())}T` +
+    `${pad(date.getHours())}` +
+    `${pad(date.getMinutes())}` +
+    `${pad(date.getSeconds())}`
+  );
+}
+
+function escapeIcsText(val: string): string {
+  return val
+    .replace(/\\/g, '\\\\')
+    .replace(/\r?\n/g, '\\n')
+    .replace(/,/g, '\\,')
+    .replace(/;/g, '\\;');
 }
 
 function getCoupleMonogram(coupleNames: string): string {
@@ -449,6 +583,66 @@ export default function WeddingInvitation() {
           [wedding.venue_name, wedding.venue_address].filter(Boolean).join(', ')
         )}`
       : '');
+  const mapsEmbedUrl = buildGoogleMapsEmbedUrl(
+    wedding.venue_map_url,
+    wedding.venue_name,
+    wedding.venue_address
+  );
+
+  const calendarRange = parseWeddingCalendarRange(wedding.event_date, wedding.event_time);
+  const eventLocation = [wedding.venue_name, wedding.venue_address].filter(Boolean).join(', ');
+  const calendarTitle = `${wedding.couple_names} — Wedding Celebration`;
+  const calendarDetails = [
+    wedding.welcome_message,
+    wedding.dress_code ? `Dress Code: ${wedding.dress_code}` : '',
+    mapsHref ? `Directions: ${mapsHref}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n\n');
+  const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
+    calendarTitle
+  )}&dates=${formatIcsLocalDateTime(calendarRange.start)}/${formatIcsLocalDateTime(
+    calendarRange.end
+  )}${eventLocation ? `&location=${encodeURIComponent(eventLocation)}` : ''}${
+    calendarDetails ? `&details=${encodeURIComponent(calendarDetails)}` : ''
+  }`;
+
+  const handleSaveToCalendar = () => {
+    const pageUrl = typeof window !== 'undefined' ? window.location.href : '';
+    const fullDesc = [calendarDetails, pageUrl ? `Invitation: ${pageUrl}` : '']
+      .filter(Boolean)
+      .join('\n\n');
+    const icsLines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//PreciousWishes//Wedding Invitation//EN',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'BEGIN:VEVENT',
+      `UID:${wedding.id}@preciouswishes.com`,
+      `DTSTAMP:${formatIcsLocalDateTime(new Date())}`,
+      `DTSTART:${formatIcsLocalDateTime(calendarRange.start)}`,
+      `DTEND:${formatIcsLocalDateTime(calendarRange.end)}`,
+      `SUMMARY:${escapeIcsText(calendarTitle)}`,
+      eventLocation ? `LOCATION:${escapeIcsText(eventLocation)}` : '',
+      fullDesc ? `DESCRIPTION:${escapeIcsText(fullDesc)}` : '',
+      pageUrl ? `URL:${pageUrl}` : '',
+      'END:VEVENT',
+      'END:VCALENDAR',
+    ]
+      .filter(Boolean)
+      .join('\r\n');
+
+    const blob = new Blob([icsLines], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${wedding.slug}-wedding.ics`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
 
   return (
     <div className={`min-h-screen ${palette.pageBg} ${palette.pageText} font-sans transition-colors`}>
@@ -564,7 +758,11 @@ export default function WeddingInvitation() {
                   </p>
                 )}
 
-                <div className="pt-2">
+                <div
+                  className={`pt-2 flex flex-wrap items-center gap-3 ${
+                    wedding.design_theme === 'editorial-minimal' ? '' : 'justify-center'
+                  }`}
+                >
                   <a
                     href={`/${wedding.slug}#rsvp-concierge`}
                     onClick={(e) => {
@@ -577,6 +775,23 @@ export default function WeddingInvitation() {
                   >
                     <Users size={14} />
                     <span>Find Your Table &amp; RSVP</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleSaveToCalendar}
+                    className={`inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-semibold uppercase tracking-wider transition cursor-pointer ${palette.secondaryBtn}`}
+                  >
+                    <CalendarPlus size={14} className={palette.accentText} />
+                    <span>Save to Calendar</span>
+                  </button>
+                  <a
+                    href={googleCalendarUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-1.5 px-4 py-3 rounded-full text-xs font-semibold uppercase tracking-wider transition ${palette.secondaryBtn}`}
+                  >
+                    <Calendar size={14} className={palette.accentText} />
+                    <span>Google Calendar</span>
                   </a>
                 </div>
               </div>
@@ -680,6 +895,19 @@ export default function WeddingInvitation() {
                   </p>
                 </div>
               </div>
+
+              {mapsEmbedUrl && (
+                <div className={`rounded-2xl overflow-hidden border ${palette.innerBorder} bg-stone-100`}>
+                  <iframe
+                    title={`Map to ${wedding.venue_name || wedding.couple_names}`}
+                    src={mapsEmbedUrl}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="w-full h-72 sm:h-80 border-0 block"
+                    allowFullScreen
+                  />
+                </div>
+              )}
 
               {mapsHref && (
                 <div className="pt-1">
