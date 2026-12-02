@@ -1,6 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { motion, AnimatePresence } from 'motion/react';
 import {
   Calendar,
   CalendarPlus,
@@ -11,8 +10,9 @@ import {
   Heart,
   Lock,
   MapPin,
+  RotateCcw,
   Search,
-  Sparkles,
+  Shirt,
   Users,
   Utensils,
   XCircle,
@@ -20,10 +20,16 @@ import {
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import {
   validateWeddingSlug,
-  WeddingDesignTheme,
   WeddingRecord,
   WeddingRsvpStatus,
 } from '../lib/weddingTypes';
+import {
+  getPatternCssStyle,
+  getStationerySpec,
+  StationeryCornerFlourishes,
+  StationeryCrestOrnament,
+  WeddingOpeningCurtain,
+} from '../components/weddings/WeddingStationery';
 
 interface PublicGuestMatch {
   id: string;
@@ -37,203 +43,29 @@ interface PublicGuestMatch {
   guest_message: string;
 }
 
-interface ThemeVisualPalette {
-  pageBg: string;
-  pageText: string;
-  cardBg: string;
-  cardBorder: string;
-  innerBorder: string;
-  mutedText: string;
-  accentText: string;
-  primaryBtn: string;
-  secondaryBtn: string;
-  pillBg: string;
-  inputBg: string;
-  envelopeBg: string;
-  envelopeBorder: string;
-  sealBg: string;
-  sealText: string;
-  timelineDot: string;
-  isDark: boolean;
+const EMPTY_WEDDING_SCHEMA: Array<Record<string, any>> = [];
+const DEFAULT_WEDDING_OG_IMAGE = 'https://preciouswishes.com/assets/weddings/kandyan-couple-cartoon.webp';
+
+function safeHttpUrl(raw?: string | null): string {
+  const trimmed = (raw || '').trim();
+  if (!trimmed) return '';
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.toString();
+    }
+  } catch {
+    // Reject non-URL / javascript: payloads
+  }
+  return '';
 }
 
-const THEME_PALETTES: Record<WeddingDesignTheme, ThemeVisualPalette> = {
-  kandyan: {
-    pageBg: 'bg-[#FAF4EC]',
-    pageText: 'text-[#2A181B]',
-    cardBg: 'bg-[#FFFDF9]',
-    cardBorder: 'border-[#9A6E2A]/45',
-    innerBorder: 'border-[#9A6E2A]/25',
-    mutedText: 'text-[#685255]',
-    accentText: 'text-[#6E182A]',
-    primaryBtn: 'bg-[#5A1221] hover:bg-[#420C17] text-[#F5E3B3]',
-    secondaryBtn: 'bg-[#FAF1E4] hover:bg-[#F3E4CE] text-[#420C17] border border-[#B88B42]/45',
-    pillBg: 'bg-[#F5E7CE] text-[#5A1221] border border-[#B88B42]/45',
-    inputBg: 'bg-[#FAF6EE] border-[#D8C7AF] text-[#2A181B] placeholder-[#8E767A]',
-    envelopeBg: 'bg-[#FBF3E6]',
-    envelopeBorder: 'border-[#7A182D]/55',
-    sealBg: 'bg-[#5A1221]',
-    sealText: 'text-[#F5E3B3]',
-    timelineDot: 'bg-[#6E182A]',
-    isDark: false,
-  },
-  traditional: {
-    pageBg: 'bg-[#F7F3E9]',
-    pageText: 'text-[#2A2218]',
-    cardBg: 'bg-[#FFFDF8]',
-    cardBorder: 'border-[#B88635]/50',
-    innerBorder: 'border-[#B88635]/30',
-    mutedText: 'text-[#6B5D4D]',
-    accentText: 'text-[#8C5E14]',
-    primaryBtn: 'bg-[#7D5211] hover:bg-[#613E0B] text-[#FFFDF8]',
-    secondaryBtn: 'bg-[#F3EBD8] hover:bg-[#EADDC1] text-[#2A2218] border border-[#B88635]/45',
-    pillBg: 'bg-[#F4EAD2] text-[#7D5211] border border-[#B88635]/40',
-    inputBg: 'bg-[#FAF7EF] border-[#DCCBB0] text-[#2A2218] placeholder-[#94836E]',
-    envelopeBg: 'bg-[#F0E6D2]',
-    envelopeBorder: 'border-[#B88635]/60',
-    sealBg: 'bg-[#8C5E14]',
-    sealText: 'text-[#FFFDF8]',
-    timelineDot: 'bg-[#8C5E14]',
-    isDark: false,
-  },
-  western: {
-    pageBg: 'bg-[#F8F8F5]',
-    pageText: 'text-[#1C1E1B]',
-    cardBg: 'bg-white',
-    cardBorder: 'border-stone-300',
-    innerBorder: 'border-stone-200',
-    mutedText: 'text-stone-500',
-    accentText: 'text-[#4F5D4E]',
-    primaryBtn: 'bg-stone-900 hover:bg-stone-800 text-white',
-    secondaryBtn: 'bg-white hover:bg-stone-50 text-stone-900 border border-stone-300',
-    pillBg: 'bg-stone-100 text-stone-700 border border-stone-300',
-    inputBg: 'bg-white border-stone-300 text-stone-950 placeholder-stone-400',
-    envelopeBg: 'bg-white',
-    envelopeBorder: 'border-stone-300',
-    sealBg: 'bg-stone-900',
-    sealText: 'text-white',
-    timelineDot: 'bg-[#4F5D4E]',
-    isDark: false,
-  },
-  military: {
-    pageBg: 'bg-[#09121F]',
-    pageText: 'text-[#F5F1E8]',
-    cardBg: 'bg-[#101E33]',
-    cardBorder: 'border-[#D4B062]/55',
-    innerBorder: 'border-[#D4B062]/30',
-    mutedText: 'text-[#AEBCCF]',
-    accentText: 'text-[#E5C67E]',
-    primaryBtn: 'bg-[#D4B062] hover:bg-[#E2C27A] text-[#09121F]',
-    secondaryBtn: 'bg-[#152742] hover:bg-[#1B3152] text-[#F5F1E8] border border-[#D4B062]/45',
-    pillBg: 'bg-[#162945] text-[#E5C67E] border border-[#D4B062]/40',
-    inputBg: 'bg-[#0B1524] border-[#29436B] text-[#F5F1E8] placeholder-[#7C93B3]',
-    envelopeBg: 'bg-[#0D1A2D]',
-    envelopeBorder: 'border-[#D4B062]/65',
-    sealBg: 'bg-[#D4B062]',
-    sealText: 'text-[#09121F]',
-    timelineDot: 'bg-[#E5C67E]',
-    isDark: true,
-  },
-  'ivory-letterpress': {
-    pageBg: 'bg-[#FAF6EE]',
-    pageText: 'text-[#2C241E]',
-    cardBg: 'bg-[#FFFDF9]',
-    cardBorder: 'border-[#C5A467]/50',
-    innerBorder: 'border-[#C5A467]/30',
-    mutedText: 'text-[#6E5F52]',
-    accentText: 'text-[#8B6B2E]',
-    primaryBtn: 'bg-[#8B6B2E] hover:bg-[#755823] text-[#FFFDF9]',
-    secondaryBtn: 'bg-[#FAF6EE] hover:bg-[#F3EBD9] text-[#2C241E] border border-[#C5A467]/50',
-    pillBg: 'bg-[#F5EEDB] text-[#7A5C24] border border-[#C5A467]/40',
-    inputBg: 'bg-[#FAF8F4] border-[#D8CBB8] text-[#2C241E] placeholder-[#9B8B7B]',
-    envelopeBg: 'bg-[#F4ECE0]',
-    envelopeBorder: 'border-[#C5A467]/60',
-    sealBg: 'bg-[#8B6B2E]',
-    sealText: 'text-[#FFFDF9]',
-    timelineDot: 'bg-[#8B6B2E]',
-    isDark: false,
-  },
-  'emerald-foil': {
-    pageBg: 'bg-[#081712]',
-    pageText: 'text-[#F5EFE2]',
-    cardBg: 'bg-[#0F261F]',
-    cardBorder: 'border-[#D4AF6A]/60',
-    innerBorder: 'border-[#D4AF6A]/30',
-    mutedText: 'text-[#B5C6BE]',
-    accentText: 'text-[#E3C587]',
-    primaryBtn: 'bg-[#D4AF6A] hover:bg-[#E2C282] text-[#081712]',
-    secondaryBtn: 'bg-[#14332A] hover:bg-[#1B4236] text-[#F5EFE2] border border-[#D4AF6A]/45',
-    pillBg: 'bg-[#15352B] text-[#E3C587] border border-[#D4AF6A]/40',
-    inputBg: 'bg-[#0A1C16] border-[#2A5447] text-[#F5EFE2] placeholder-[#7FA095]',
-    envelopeBg: 'bg-[#0C211A]',
-    envelopeBorder: 'border-[#D4AF6A]/65',
-    sealBg: 'bg-[#D4AF6A]',
-    sealText: 'text-[#081712]',
-    timelineDot: 'bg-[#E3C587]',
-    isDark: true,
-  },
-  'botanical-linen': {
-    pageBg: 'bg-[#F4F3EE]',
-    pageText: 'text-[#252B21]',
-    cardBg: 'bg-[#FAF9F6]',
-    cardBorder: 'border-[#737C67]/40',
-    innerBorder: 'border-[#737C67]/25',
-    mutedText: 'text-[#5C6454]',
-    accentText: 'text-[#4F5B42]',
-    primaryBtn: 'bg-[#4F5B42] hover:bg-[#3F4A34] text-[#FAF9F6]',
-    secondaryBtn: 'bg-[#ECEEE7] hover:bg-[#E2E5DB] text-[#252B21] border border-[#737C67]/40',
-    pillBg: 'bg-[#E9ECE3] text-[#434F37] border border-[#737C67]/35',
-    inputBg: 'bg-white border-[#CBD0C3] text-[#252B21] placeholder-[#8A9182]',
-    envelopeBg: 'bg-[#ECEEE6]',
-    envelopeBorder: 'border-[#737C67]/45',
-    sealBg: 'bg-[#4F5B42]',
-    sealText: 'text-[#FAF9F6]',
-    timelineDot: 'bg-[#4F5B42]',
-    isDark: false,
-  },
-  'editorial-minimal': {
-    pageBg: 'bg-[#F8F8F7]',
-    pageText: 'text-stone-950',
-    cardBg: 'bg-white',
-    cardBorder: 'border-stone-900',
-    innerBorder: 'border-stone-200',
-    mutedText: 'text-stone-500',
-    accentText: 'text-stone-800',
-    primaryBtn: 'bg-stone-950 hover:bg-stone-800 text-white',
-    secondaryBtn: 'bg-white hover:bg-stone-50 text-stone-950 border border-stone-900',
-    pillBg: 'bg-stone-100 text-stone-800 border border-stone-300',
-    inputBg: 'bg-white border-stone-300 text-stone-950 placeholder-stone-400',
-    envelopeBg: 'bg-white',
-    envelopeBorder: 'border-stone-900',
-    sealBg: 'bg-stone-950',
-    sealText: 'text-white',
-    timelineDot: 'bg-stone-950',
-    isDark: false,
-  },
-};
-
-function BotanicalOliveSprig({ className = '' }: { className?: string }) {
-  return (
-    <svg
-      width="72"
-      height="36"
-      viewBox="0 0 72 36"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="M6 26C19 23 30 17 36 10C42 17 53 23 66 26" />
-      <path d="M20 22C19 16 22 12 26 11C26 16 24 20 20 22Z" />
-      <path d="M30 16C28 11 30 6 34 5C35 9 33 14 30 16Z" />
-      <path d="M52 22C53 16 50 12 46 11C46 16 48 20 52 22Z" />
-      <path d="M42 16C44 11 42 6 38 5C37 9 39 14 42 16Z" />
-      <circle cx="36" cy="24" r="1.5" />
-    </svg>
-  );
+function inferImageMimeType(url: string): string {
+  const clean = url.split('?')[0].toLowerCase();
+  if (clean.endsWith('.jpg') || clean.endsWith('.jpeg')) return 'image/jpeg';
+  if (clean.endsWith('.png')) return 'image/png';
+  if (clean.endsWith('.avif')) return 'image/avif';
+  return 'image/webp';
 }
 
 function buildGoogleMapsEmbedUrl(
@@ -241,7 +73,7 @@ function buildGoogleMapsEmbedUrl(
   venueName?: string | null,
   venueAddress?: string | null
 ): string {
-  const rawUrl = (venueMapUrl || '').trim();
+  const rawUrl = safeHttpUrl(venueMapUrl);
   const fallbackQuery = [venueName, venueAddress].filter(Boolean).join(', ').trim();
 
   if (rawUrl) {
@@ -274,7 +106,10 @@ function buildGoogleMapsEmbedUrl(
   return '';
 }
 
-function parseWeddingCalendarRange(eventDate?: string | null, eventTime?: string | null): {
+function parseWeddingCalendarRange(
+  eventDate?: string | null,
+  eventTime?: string | null
+): {
   start: Date;
   end: Date;
 } {
@@ -369,17 +204,6 @@ function escapeIcsText(val: string): string {
     .replace(/;/g, '\\;');
 }
 
-function getCoupleMonogram(coupleNames: string): string {
-  const parts = (coupleNames || '')
-    .split(/&|\+|and/i)
-    .map((p) => p.trim())
-    .filter(Boolean);
-  if (parts.length >= 2) {
-    return `${parts[0].charAt(0).toUpperCase()} & ${parts[1].charAt(0).toUpperCase()}`;
-  }
-  return (coupleNames || 'W').trim().slice(0, 2).toUpperCase();
-}
-
 export default function WeddingInvitation() {
   const { coupleSlug } = useParams<{ coupleSlug: string }>();
 
@@ -396,6 +220,15 @@ export default function WeddingInvitation() {
   const [pausedCoupleNames, setPausedCoupleNames] = useState<string | null>(null);
   const [notFoundState, setNotFoundState] = useState<boolean>(false);
   const [isOpened, setIsOpened] = useState<boolean>(false);
+  const [curtainKey, setCurtainKey] = useState<number>(0);
+  const mainSuiteRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const el = mainSuiteRef.current as (HTMLElement & { inert?: boolean }) | null;
+    if (el && 'inert' in el) {
+      el.inert = !isOpened && !loading && !notFoundState && pausedCoupleNames === null;
+    }
+  }, [isOpened, loading, notFoundState, pausedCoupleNames]);
 
   // Guest Search & RSVP State
   const [searchQuery, setSearchQuery] = useState('');
@@ -475,13 +308,34 @@ export default function WeddingInvitation() {
     };
   }, [coupleSlug, preloadedWedding]);
 
+  const hasCustomCoverOg = Boolean(
+    wedding && wedding.cover_mode === 'image' && wedding.cover_image_url
+  );
+  const resolvedOgImage = hasCustomCoverOg
+    ? wedding!.cover_image_url!
+    : DEFAULT_WEDDING_OG_IMAGE;
+
   useDocumentMetadata({
     title: wedding
       ? `${wedding.couple_names} — Wedding Invitation`
       : 'Private Wedding Invitation',
+    rawTitle: true,
     description: wedding
-      ? `You are warmly invited to celebrate the wedding of ${wedding.couple_names}${wedding.event_date ? ` on ${wedding.event_date}` : ''}.`
-      : 'Private digital wedding invitation and RSVP concierge.',
+      ? `You are warmly invited to celebrate the wedding of ${wedding.couple_names}${
+          wedding.event_date ? ` on ${wedding.event_date}` : ''
+        }.`
+      : 'Private digital wedding invitation and guest table RSVP.',
+    rawDescription: true,
+    ogImage: resolvedOgImage,
+    ogImageWidth: hasCustomCoverOg ? 0 : 1200,
+    ogImageHeight: hasCustomCoverOg ? 0 : 896,
+    ogImageType: hasCustomCoverOg ? inferImageMimeType(resolvedOgImage) : 'image/webp',
+    ogImageAlt: wedding
+      ? `${wedding.couple_names} — Wedding Invitation`
+      : 'Private Wedding Invitation',
+    siteName: 'PreciousWishes Weddings',
+    author: 'PreciousWishes Weddings',
+    structuredData: EMPTY_WEDDING_SCHEMA,
     noindex: true,
   });
 
@@ -577,10 +431,10 @@ export default function WeddingInvitation() {
 
   if (pausedCoupleNames !== null) {
     return (
-      <div className="min-h-screen bg-[#FAF8F4] text-stone-900 flex items-center justify-center p-6 font-sans">
-        <div className="max-w-md w-full rounded-[2rem] border border-[#C5A467]/45 bg-[#FFFDF9] p-8 sm:p-10 text-center shadow-xl space-y-5">
-          <div className="w-12 h-12 rounded-full bg-[#FAF6EE] border border-[#C5A467]/50 text-[#8B6B2E] mx-auto flex items-center justify-center">
-            <Lock size={20} />
+      <div className="min-h-screen bg-[#FAF7F1] text-stone-900 flex items-center justify-center p-6 font-sans">
+        <div className="max-w-md w-full border border-[#B6893B]/50 bg-[#FFFDF8] p-8 sm:p-10 text-center space-y-5">
+          <div className="w-11 h-11 rounded-full bg-[#FAF5EA] border border-[#B6893B]/45 text-[#6A1627] mx-auto flex items-center justify-center">
+            <Lock size={18} />
           </div>
           <div className="space-y-2">
             <div className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#8B6B2E]">
@@ -598,9 +452,9 @@ export default function WeddingInvitation() {
           <div className="pt-2">
             <Link
               to="/weddings"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8B6B2E] hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6A1627] hover:underline"
             >
-              <span>Weddings Atelier Portal</span>
+              PreciousWishes Weddings
             </Link>
           </div>
         </div>
@@ -610,28 +464,28 @@ export default function WeddingInvitation() {
 
   if (notFoundState) {
     return (
-      <div className="min-h-screen bg-[#FAF8F4] text-stone-900 flex items-center justify-center p-6 font-sans">
-        <div className="max-w-md w-full rounded-[2rem] border border-stone-200 bg-white p-8 sm:p-10 text-center shadow-xl space-y-5">
-          <div className="w-12 h-12 rounded-full bg-[#FAF6EE] border border-[#C5A467]/45 text-[#8B6B2E] mx-auto flex items-center justify-center">
-            <Heart size={20} />
+      <div className="min-h-screen bg-[#FAF7F1] text-stone-900 flex items-center justify-center p-6 font-sans">
+        <div className="max-w-md w-full border border-stone-300 bg-white p-8 sm:p-10 text-center space-y-5">
+          <div className="w-11 h-11 rounded-full bg-[#FAF6EE] border border-[#C5A467]/45 text-[#8B6B2E] mx-auto flex items-center justify-center">
+            <Heart size={18} />
           </div>
           <div className="space-y-2">
             <div className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#8B6B2E]">
-              Weddings Concierge
+              Wedding Guest Directory
             </div>
             <h1 className="text-2xl font-serif font-bold text-stone-900">
               Wedding Invitation Not Found
             </h1>
             <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-              We couldn&apos;t find an active wedding invitation at this address. Please verify the private invitation URL shared by the couple.
+              We could not find an active wedding invitation at this address. Please check the private invitation URL shared by the couple.
             </p>
           </div>
           <div className="pt-2">
             <Link
               to="/weddings"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F261F] hover:bg-[#17382E] text-[#E3C587] text-xs font-semibold transition"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#5A1221] hover:bg-[#420C17] text-[#F5E3B3] text-xs font-semibold tracking-wider uppercase transition"
             >
-              <span>Explore Weddings Atelier</span>
+              Explore Weddings Studio
             </Link>
           </div>
         </div>
@@ -641,19 +495,21 @@ export default function WeddingInvitation() {
 
   if (loading || !wedding) {
     return (
-      <div className="min-h-screen bg-[#FAF8F4] flex flex-col items-center justify-center p-6 text-center">
-        <div className="w-10 h-10 rounded-full border-2 border-[#C5A467] border-t-transparent animate-spin" />
-        <p className="mt-4 text-xs font-serif tracking-widest uppercase text-stone-500">
-          Preparing Invitation...
+      <div className="min-h-screen bg-[#FAF7F1] flex flex-col items-center justify-center p-6 text-center">
+        <div className="w-8 h-8 rounded-full border-2 border-[#B6893B] border-t-transparent animate-spin" />
+        <p className="mt-4 text-[11px] font-serif tracking-[0.22em] uppercase text-stone-500">
+          Loading Stationery...
         </p>
       </div>
     );
   }
 
-  const palette = THEME_PALETTES[wedding.design_theme] || THEME_PALETTES['ivory-letterpress'];
-  const monogram = getCoupleMonogram(wedding.couple_names);
+  const spec = getStationerySpec(wedding.design_theme);
+  const patternBackdropStyle = getPatternCssStyle(spec);
+  const isLeftAlignedEditorial = wedding.design_theme === 'editorial-minimal';
+
   const mapsHref =
-    wedding.venue_map_url?.trim() ||
+    safeHttpUrl(wedding.venue_map_url) ||
     (wedding.venue_name || wedding.venue_address
       ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
           [wedding.venue_name, wedding.venue_address].filter(Boolean).join(', ')
@@ -721,541 +577,519 @@ export default function WeddingInvitation() {
   };
 
   return (
-    <div className={`min-h-screen ${palette.pageBg} ${palette.pageText} font-sans transition-colors`}>
-      <AnimatePresence mode="wait">
-        {!isOpened ? (
-          /* STAGE 1: Tactile Envelope Reveal */
-          <motion.section
-            key="envelope-cover"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97, y: -16 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="min-h-screen flex flex-col items-center justify-center px-5 py-12"
-          >
-            <div
-              className={`w-full max-w-lg rounded-[2rem] border-2 ${palette.envelopeBg} ${palette.envelopeBorder} p-8 sm:p-12 shadow-2xl text-center relative overflow-hidden`}
+    <div className={`min-h-screen ${spec.pageBg} ${spec.headingText} font-sans relative overflow-x-hidden`}>
+      {/* Subtle full-page stationery pattern margin on outer canvas */}
+      <div
+        aria-hidden="true"
+        style={{
+          ...patternBackdropStyle,
+          opacity: spec.isDark ? 0.35 : 0.25,
+        }}
+        className="fixed inset-0 pointer-events-none"
+      />
+
+      {/* STAGE 1 OVERLAY: Animated Ornamental Pattern (or Optimized Custom Photo) Opening Gates */}
+      {!isOpened && (
+        <WeddingOpeningCurtain
+          resetSignal={curtainKey}
+          theme={wedding.design_theme}
+          coupleNames={wedding.couple_names}
+          eventDate={wedding.event_date}
+          venueName={wedding.venue_name}
+          coverMode={wedding.cover_mode || 'pattern'}
+          coverImageUrl={wedding.cover_image_url || ''}
+          onOpened={() => setIsOpened(true)}
+        />
+      )}
+
+      {/* STAGE 2: Full Stationery Invitation Suite (mounted underneath so reveal transitions zero-jump) */}
+      <main
+        ref={mainSuiteRef}
+        aria-hidden={!isOpened}
+        className={`relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-14 space-y-7 transition-opacity duration-500 ${
+          isOpened ? 'opacity-100' : 'opacity-95 pointer-events-none select-none'
+        }`}
+      >
+        {isOpened && (
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={() => {
+                setCurtainKey((k) => k + 1);
+                setIsOpened(false);
+              }}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-medium tracking-wider uppercase transition cursor-pointer ${spec.secondaryBtn}`}
             >
-              {/* Inner hairline framing */}
+              <RotateCcw size={12} />
+              <span>Replay Opening</span>
+            </button>
+          </div>
+        )}
+
+        {/* 1. BESPOKE EDITORIAL INVITATION SHEET */}
+        <section className={`relative ${spec.paperBg} border ${spec.paperBorder} p-3 sm:p-4 shadow-xl`}>
+          {wedding.design_theme === 'military' && (
+            <div className="flex h-1 w-full mb-2">
+              <div className="flex-1 bg-[#D4AF63]" />
+              <div className="w-16 bg-[#8D2330]" />
+              <div className="flex-1 bg-[#D4AF63]" />
+            </div>
+          )}
+
+          <StationeryCornerFlourishes spec={spec} />
+
+          <div
+            className={`border ${spec.paperInnerRule} px-5 py-10 sm:px-11 sm:py-14 ${
+              isLeftAlignedEditorial ? 'text-left' : 'text-center'
+            } space-y-6`}
+          >
+            <StationeryCrestOrnament
+              kind={spec.ornament}
+              className={`${isLeftAlignedEditorial ? '' : 'mx-auto'} ${spec.accentText}`}
+            />
+
+            <div className={`text-[11px] font-semibold uppercase tracking-[0.28em] ${spec.accentText}`}>
+              Together With Their Families
+            </div>
+
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif font-bold tracking-tight leading-[1.08]">
+              {wedding.couple_names}
+            </h1>
+
+            {(wedding.event_date || wedding.event_time) && (
               <div
-                className={`border ${palette.innerBorder} rounded-[1.5rem] px-6 py-10 sm:py-14 space-y-6`}
+                className={`inline-flex flex-wrap items-center gap-2 px-4 py-1.5 border text-xs font-medium ${spec.pillClass}`}
               >
-                {wedding.design_theme === 'botanical-linen' && (
-                  <BotanicalOliveSprig className={`mx-auto ${palette.accentText} opacity-80`} />
-                )}
+                <Calendar size={13} />
+                <span>
+                  {[wedding.event_date, wedding.event_time].filter(Boolean).join('  •  ')}
+                </span>
+              </div>
+            )}
 
-                <div className={`text-[11px] font-semibold uppercase tracking-[0.28em] ${palette.accentText}`}>
-                  Wedding Invitation
-                </div>
+            {wedding.welcome_message && (
+              <p
+                className={`text-sm sm:text-base leading-relaxed max-w-xl ${
+                  isLeftAlignedEditorial ? '' : 'mx-auto'
+                } ${spec.bodyText}`}
+              >
+                {wedding.welcome_message}
+              </p>
+            )}
 
-                {/* Wax Monogram Crest */}
-                <div className="flex justify-center py-2">
-                  <div
-                    className={`w-20 h-20 rounded-full ${palette.sealBg} ${palette.sealText} flex items-center justify-center shadow-lg border border-white/20`}
-                  >
-                    <span className="font-serif text-xl font-bold tracking-wider">
-                      {monogram}
-                    </span>
-                  </div>
-                </div>
+            <div
+              className={`pt-3 flex flex-wrap items-center gap-2.5 ${
+                isLeftAlignedEditorial ? '' : 'justify-center'
+              }`}
+            >
+              <a
+                href={`/${wedding.slug}#rsvp-concierge`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  document
+                    .getElementById('rsvp-concierge')
+                    ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
+                className={`inline-flex items-center gap-2 px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition ${spec.primaryBtn}`}
+              >
+                <Users size={14} />
+                <span>Find Table &amp; RSVP</span>
+              </a>
+              <button
+                type="button"
+                onClick={handleSaveToCalendar}
+                className={`inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition cursor-pointer ${spec.secondaryBtn}`}
+              >
+                <CalendarPlus size={14} className={spec.accentText} />
+                <span>Save to Calendar</span>
+              </button>
+              <a
+                href={googleCalendarUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center gap-1.5 px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition ${spec.secondaryBtn}`}
+              >
+                <Calendar size={14} className={spec.accentText} />
+                <span>Google Calendar</span>
+              </a>
+            </div>
+          </div>
+        </section>
 
-                <div className="space-y-2">
-                  <h1 className="text-3xl sm:text-4xl font-serif font-bold tracking-tight leading-tight">
-                    {wedding.couple_names}
-                  </h1>
-                  {(wedding.event_date || wedding.venue_name) && (
-                    <p className={`text-xs sm:text-sm ${palette.mutedText}`}>
-                      {[wedding.event_date, wedding.venue_name].filter(Boolean).join(' • ')}
+        {/* 2. ORDER OF CEREMONY & TIMELINE */}
+        <section className={`${spec.paperBg} border ${spec.paperBorder} p-6 sm:p-10 shadow-lg space-y-6`}>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b pb-4 border-current/15">
+            <div>
+              <div className={`text-[10px] font-semibold uppercase tracking-[0.26em] ${spec.accentText}`}>
+                Order Of Events
+              </div>
+              <h2 className="text-2xl font-serif font-bold mt-1">
+                Wedding Day Schedule
+              </h2>
+            </div>
+            {wedding.event_date && (
+              <div className={`inline-flex items-center gap-1.5 text-xs ${spec.mutedText}`}>
+                <Clock size={14} className={spec.accentText} />
+                <span>
+                  {wedding.event_date}
+                  {wedding.event_time ? ` • Begins ${wedding.event_time}` : ''}
+                </span>
+              </div>
+            )}
+          </div>
+
+          {Array.isArray(wedding.schedule) && wedding.schedule.length > 0 ? (
+            <div className={`space-y-6 relative pl-6 border-l ${spec.timelineLine} ml-2`}>
+              {wedding.schedule.map((item, idx) => (
+                <div key={idx} className="relative space-y-1">
+                  <span
+                    className={`absolute -left-[29px] top-1.5 w-2.5 h-2.5 rotate-45 ${spec.timelineDot}`}
+                  />
+                  {item.time && (
+                    <div className={`text-xs font-mono font-semibold ${spec.accentText}`}>
+                      {item.time}
+                    </div>
+                  )}
+                  {item.title && (
+                    <h3 className="text-base sm:text-lg font-serif font-bold">
+                      {item.title}
+                    </h3>
+                  )}
+                  {item.description && (
+                    <p className={`text-xs sm:text-sm leading-relaxed ${spec.mutedText}`}>
+                      {item.description}
                     </p>
                   )}
                 </div>
+              ))}
+            </div>
+          ) : (
+            <div className={`text-sm ${spec.mutedText}`}>
+              Ceremony begins at {wedding.event_time || 'the scheduled time'}. Full celebration schedule will follow upon arrival.
+            </div>
+          )}
+        </section>
 
-                <div className="pt-3">
+        {/* 3. VENUE, ATTIRE & DIRECTIONS */}
+        <section className={`${spec.paperBg} border ${spec.paperBorder} p-6 sm:p-10 shadow-lg space-y-6`}>
+          <div className="border-b border-current/15 pb-4">
+            <div className={`text-[10px] font-semibold uppercase tracking-[0.26em] ${spec.accentText}`}>
+              Celebration Setting
+            </div>
+            <h2 className="text-2xl font-serif font-bold mt-1">
+              Venue &amp; Directions
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className={`p-5 border ${spec.paperInnerRule} ${spec.accentBgSoft} space-y-2`}>
+              <div className="flex items-center gap-2">
+                <MapPin size={15} className={spec.accentText} />
+                <span className="text-[11px] font-semibold uppercase tracking-[0.18em]">
+                  Location
+                </span>
+              </div>
+              <div className="text-lg font-serif font-bold">
+                {wedding.venue_name || 'Venue Details'}
+              </div>
+              {wedding.venue_address && (
+                <p className={`text-xs leading-relaxed ${spec.mutedText}`}>
+                  {wedding.venue_address}
+                </p>
+              )}
+            </div>
+
+            <div className={`p-5 border ${spec.paperInnerRule} ${spec.accentBgSoft} space-y-2`}>
+              <div className="flex items-center gap-2">
+                <Shirt size={15} className={spec.accentText} />
+                <span className="text-[11px] font-semibold uppercase tracking-[0.18em]">
+                  Attire Guide
+                </span>
+              </div>
+              <div className="text-lg font-serif font-bold">
+                {wedding.dress_code || 'Ceremonial & Formal Attire'}
+              </div>
+              <p className={`text-xs leading-relaxed ${spec.mutedText}`}>
+                Thoughtful formal or Sri Lankan traditional attire is warmly appreciated.
+              </p>
+            </div>
+          </div>
+
+          {mapsEmbedUrl && (
+            <div className={`overflow-hidden border ${spec.paperInnerRule} bg-stone-100`}>
+              <iframe
+                title={`Map to ${wedding.venue_name || wedding.couple_names}`}
+                src={mapsEmbedUrl}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="w-full h-72 sm:h-80 border-0 block"
+                allowFullScreen
+              />
+            </div>
+          )}
+
+          {mapsHref && (
+            <div>
+              <a
+                href={mapsHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition ${spec.secondaryBtn}`}
+              >
+                <MapPin size={14} className={spec.accentText} />
+                <span>Open in Google Maps</span>
+                <ExternalLink size={13} />
+              </a>
+            </div>
+          )}
+        </section>
+
+        {/* 4. PRIVATE TABLE FINDER & INTERACTIVE RSVP */}
+        <section
+          id="rsvp-concierge"
+          className={`${spec.paperBg} border ${spec.paperBorder} p-6 sm:p-10 shadow-xl space-y-6`}
+        >
+          <div className="border-b border-current/15 pb-4">
+            <div className={`text-[10px] font-semibold uppercase tracking-[0.26em] ${spec.accentText}`}>
+              Private Guest Concierge
+            </div>
+            <h2 className="text-2xl font-serif font-bold mt-1">
+              Table Finder &amp; Interactive RSVP
+            </h2>
+            <p className={`text-xs sm:text-sm mt-1 ${spec.mutedText}`}>
+              Enter your name below to view your assigned table, reserved seats, and confirm your attendance.
+            </p>
+          </div>
+
+          <form onSubmit={handleSearchGuests} className="flex flex-col sm:flex-row gap-2.5">
+            <div className="relative flex-1">
+              <Search
+                size={15}
+                className={`absolute left-3.5 top-1/2 -translate-y-1/2 ${spec.mutedText}`}
+              />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Type your full or first name..."
+                className={`w-full pl-10 pr-4 py-3 border text-sm focus:outline-none focus:ring-1 focus:ring-current ${spec.inputClass}`}
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={searching}
+              className={`px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition cursor-pointer disabled:opacity-60 ${spec.primaryBtn}`}
+            >
+              {searching ? 'Searching...' : 'Find Invitation'}
+            </button>
+          </form>
+
+          {searchError && (
+            <div className="border border-rose-400/50 bg-rose-500/10 p-3 text-xs text-rose-500">
+              {searchError}
+            </div>
+          )}
+
+          {hasSearched && !searching && guestMatches.length === 0 && !searchError && (
+            <div className={`border ${spec.paperInnerRule} p-5 text-xs ${spec.mutedText}`}>
+              No invitation match was found for &ldquo;{searchQuery.trim()}&rdquo;. Try searching with just your first or last name, or contact the couple for assistance.
+            </div>
+          )}
+
+          {guestMatches.length > 0 && !selectedGuest && (
+            <div className="space-y-3">
+              <div className={`text-xs font-semibold ${spec.mutedText}`}>
+                Select your name to view your table &amp; RSVP:
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {guestMatches.map((g) => (
                   <button
+                    key={g.id}
                     type="button"
-                    onClick={() => setIsOpened(true)}
-                    className={`inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase shadow-md transition cursor-pointer ${palette.primaryBtn}`}
+                    onClick={() => handleSelectGuest(g)}
+                    className={`text-left p-4 border transition cursor-pointer flex items-center justify-between gap-3 ${spec.secondaryBtn}`}
                   >
-                    <Sparkles size={15} />
-                    <span>Open Invitation</span>
+                    <div>
+                      <div className="font-serif font-bold text-base">{g.full_name}</div>
+                      <div className={`text-xs mt-0.5 ${spec.mutedText}`}>
+                        {g.seat_count} Reserved {g.seat_count === 1 ? 'Seat' : 'Seats'}
+                        {g.guest_group ? ` • ${g.guest_group}` : ''}
+                      </div>
+                    </div>
+                    <span className={`px-2.5 py-1 border text-[11px] font-semibold ${spec.pillClass}`}>
+                      Select &rarr;
+                    </span>
                   </button>
-                </div>
+                ))}
               </div>
             </div>
-          </motion.section>
-        ) : (
-          /* STAGE 2: Full Luxury Invitation Suite */
-          <motion.main
-            key="invitation-suite"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-16 space-y-8"
-          >
-            {/* 1. INVITATION HERO */}
-            <section
-              className={`rounded-[2rem] border ${palette.cardBg} ${palette.cardBorder} p-6 sm:p-10 shadow-xl`}
-            >
-              <div
-                className={`border ${palette.innerBorder} rounded-[1.5rem] px-5 py-10 sm:px-10 sm:py-14 ${
-                  wedding.design_theme === 'editorial-minimal' ? 'text-left' : 'text-center'
-                } space-y-6`}
-              >
-                {wedding.design_theme === 'botanical-linen' && (
-                  <BotanicalOliveSprig className={`mx-auto ${palette.accentText}`} />
-                )}
+          )}
 
-                <div className={`text-[11px] font-semibold uppercase tracking-[0.28em] ${palette.accentText}`}>
-                  Together With Their Families
+          {selectedGuest && (
+            <div className={`border ${spec.paperInnerRule} ${spec.accentBgSoft} p-5 sm:p-7 space-y-6`}>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-current/15 pb-4">
+                <div>
+                  <div className={`text-[10px] font-semibold uppercase tracking-[0.2em] ${spec.accentText}`}>
+                    Guest Seating Pass
+                  </div>
+                  <h3 className="text-2xl font-serif font-bold mt-0.5">
+                    {selectedGuest.full_name}
+                  </h3>
+                  {selectedGuest.guest_group && (
+                    <p className={`text-xs ${spec.mutedText}`}>{selectedGuest.guest_group}</p>
+                  )}
                 </div>
 
-                <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif font-bold tracking-tight leading-[1.08]">
-                  {wedding.couple_names}
-                </h1>
-
-                {(wedding.event_date || wedding.event_time) && (
-                  <div
-                    className={`inline-flex flex-wrap items-center gap-2 px-4 py-2 rounded-full text-xs font-medium ${palette.pillBg}`}
-                  >
-                    <Calendar size={14} />
-                    <span>
-                      {[wedding.event_date, wedding.event_time].filter(Boolean).join(' • ')}
-                    </span>
-                  </div>
-                )}
-
-                {wedding.welcome_message && (
-                  <p
-                    className={`text-sm sm:text-base leading-relaxed max-w-xl ${
-                      wedding.design_theme === 'editorial-minimal' ? '' : 'mx-auto'
-                    } ${palette.mutedText}`}
-                  >
-                    {wedding.welcome_message}
-                  </p>
-                )}
-
-                <div
-                  className={`pt-2 flex flex-wrap items-center gap-3 ${
-                    wedding.design_theme === 'editorial-minimal' ? '' : 'justify-center'
-                  }`}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedGuest(null);
+                    setRsvpConfirmed(false);
+                  }}
+                  className={`self-start px-3.5 py-1.5 text-xs font-medium cursor-pointer ${spec.secondaryBtn}`}
                 >
-                  <a
-                    href={`/${wedding.slug}#rsvp-concierge`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      document
-                        .getElementById('rsvp-concierge')
-                        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }}
-                    className={`inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-wider transition ${palette.primaryBtn}`}
-                  >
-                    <Users size={14} />
-                    <span>Find Your Table &amp; RSVP</span>
-                  </a>
+                  Switch Guest
+                </button>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div className={`p-4 border ${spec.paperInnerRule} ${spec.paperBg} text-center`}>
+                  <div className={`text-[10px] font-semibold uppercase tracking-widest ${spec.mutedText}`}>
+                    Assigned Table
+                  </div>
+                  <div className={`text-2xl sm:text-3xl font-serif font-bold mt-1 ${spec.accentText}`}>
+                    {selectedGuest.table_number}
+                  </div>
+                </div>
+                <div className={`p-4 border ${spec.paperInnerRule} ${spec.paperBg} text-center`}>
+                  <div className={`text-[10px] font-semibold uppercase tracking-widest ${spec.mutedText}`}>
+                    Reserved Seats
+                  </div>
+                  <div className="text-2xl sm:text-3xl font-serif font-bold mt-1">
+                    {selectedGuest.seat_count}
+                  </div>
+                </div>
+              </div>
+
+              {rsvpConfirmed && (
+                <div className="border border-emerald-500/45 bg-emerald-500/15 p-4 flex items-start gap-3">
+                  <CheckCircle2 size={18} className="text-emerald-600 shrink-0 mt-0.5" />
+                  <div className="text-xs sm:text-sm space-y-1">
+                    <div className="font-bold">
+                      Thank you, {selectedGuest.full_name}! Your RSVP has been recorded.
+                    </div>
+                    <div className={spec.mutedText}>
+                      Status:{' '}
+                      <strong className="capitalize">{selectedGuest.rsvp_status}</strong>
+                      {selectedGuest.rsvp_status === 'attending'
+                        ? ` (${selectedGuest.attending_count} attending • Table ${selectedGuest.table_number})`
+                        : ''}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              <form onSubmit={handleSubmitRsvp} className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <button
                     type="button"
-                    onClick={handleSaveToCalendar}
-                    className={`inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-semibold uppercase tracking-wider transition cursor-pointer ${palette.secondaryBtn}`}
+                    onClick={() => {
+                      setRsvpStatus('attending');
+                      if (attendingCount < 1) setAttendingCount(selectedGuest.seat_count);
+                    }}
+                    className={`p-3.5 border text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 transition cursor-pointer ${
+                      rsvpStatus === 'attending' ? spec.primaryBtn : spec.secondaryBtn
+                    }`}
                   >
-                    <CalendarPlus size={14} className={palette.accentText} />
-                    <span>Save to Calendar</span>
+                    <Check size={15} />
+                    <span>Joyfully Accepts</span>
                   </button>
-                  <a
-                    href={googleCalendarUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-1.5 px-4 py-3 rounded-full text-xs font-semibold uppercase tracking-wider transition ${palette.secondaryBtn}`}
-                  >
-                    <Calendar size={14} className={palette.accentText} />
-                    <span>Google Calendar</span>
-                  </a>
-                </div>
-              </div>
-            </section>
 
-            {/* 2. TIME & EVENT SCHEDULE */}
-            <section
-              className={`rounded-[2rem] border ${palette.cardBg} ${palette.cardBorder} p-7 sm:p-10 shadow-lg space-y-6`}
-            >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-4 border-current/10">
-                <div>
-                  <div className={`text-[10px] font-semibold uppercase tracking-[0.25em] ${palette.accentText}`}>
-                    Order Of Events
-                  </div>
-                  <h2 className="text-2xl font-serif font-bold mt-1">
-                    Wedding Day Schedule
-                  </h2>
+                  <button
+                    type="button"
+                    onClick={() => setRsvpStatus('declined')}
+                    className={`p-3.5 border text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 transition cursor-pointer ${
+                      rsvpStatus === 'declined'
+                        ? 'bg-rose-800 text-white border-rose-800'
+                        : spec.secondaryBtn
+                    }`}
+                  >
+                    <XCircle size={15} />
+                    <span>Regretfully Declines</span>
+                  </button>
                 </div>
-                {wedding.event_date && (
-                  <div className={`inline-flex items-center gap-1.5 text-xs ${palette.mutedText}`}>
-                    <Clock size={14} className={palette.accentText} />
-                    <span>
-                      {wedding.event_date}
-                      {wedding.event_time ? ` • Begins ${wedding.event_time}` : ''}
-                    </span>
+
+                {rsvpStatus === 'attending' && (
+                  <div>
+                    <label className="block text-xs font-semibold mb-1.5">
+                      Number of Guests Attending (Up to {selectedGuest.seat_count} reserved)
+                    </label>
+                    <select
+                      value={attendingCount}
+                      onChange={(e) => setAttendingCount(Number(e.target.value))}
+                      className={`w-full px-3.5 py-2.5 border text-sm focus:outline-none ${spec.inputClass}`}
+                    >
+                      {Array.from({ length: selectedGuest.seat_count }, (_, idx) => idx + 1).map(
+                        (count) => (
+                          <option
+                            key={count}
+                            value={count}
+                            className={spec.isDark ? 'bg-[#0E1C31] text-[#F5F1E8]' : 'bg-white text-stone-900'}
+                          >
+                            {count} {count === 1 ? 'Guest Attending' : 'Guests Attending'}
+                          </option>
+                        )
+                      )}
+                    </select>
                   </div>
                 )}
-              </div>
 
-              {Array.isArray(wedding.schedule) && wedding.schedule.length > 0 ? (
-                <div className="space-y-5 relative pl-6 border-l border-current/15 ml-2">
-                  {wedding.schedule.map((item, idx) => (
-                    <div key={idx} className="relative space-y-1">
-                      <span
-                        className={`absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full ${palette.timelineDot} ring-4 ring-transparent`}
-                      />
-                      {item.time && (
-                        <div className={`text-xs font-mono font-semibold ${palette.accentText}`}>
-                          {item.time}
-                        </div>
-                      )}
-                      {item.title && (
-                        <h3 className="text-base sm:text-lg font-serif font-bold">
-                          {item.title}
-                        </h3>
-                      )}
-                      {item.description && (
-                        <p className={`text-xs sm:text-sm leading-relaxed ${palette.mutedText}`}>
-                          {item.description}
-                        </p>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <div className={`text-sm ${palette.mutedText}`}>
-                  Ceremony begins at {wedding.event_time || 'the scheduled time'}. Full celebration schedule will follow upon arrival.
-                </div>
-              )}
-            </section>
-
-            {/* 3. VENUE & DIRECTIONS */}
-            <section
-              className={`rounded-[2rem] border ${palette.cardBg} ${palette.cardBorder} p-7 sm:p-10 shadow-lg space-y-6`}
-            >
-              <div>
-                <div className={`text-[10px] font-semibold uppercase tracking-[0.25em] ${palette.accentText}`}>
-                  Celebration Setting
-                </div>
-                <h2 className="text-2xl font-serif font-bold mt-1">
-                  Venue &amp; Directions
-                </h2>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div className={`p-5 rounded-2xl border ${palette.innerBorder} space-y-2`}>
-                  <div className="flex items-center gap-2">
-                    <MapPin size={16} className={palette.accentText} />
-                    <span className="text-xs font-semibold uppercase tracking-wider">Location</span>
-                  </div>
-                  <div className="text-lg font-serif font-bold">
-                    {wedding.venue_name || 'Venue Details'}
-                  </div>
-                  {wedding.venue_address && (
-                    <p className={`text-xs leading-relaxed ${palette.mutedText}`}>
-                      {wedding.venue_address}
-                    </p>
-                  )}
-                </div>
-
-                <div className={`p-5 rounded-2xl border ${palette.innerBorder} space-y-2`}>
-                  <div className="flex items-center gap-2">
-                    <Sparkles size={16} className={palette.accentText} />
-                    <span className="text-xs font-semibold uppercase tracking-wider">Dress Code</span>
-                  </div>
-                  <div className="text-lg font-serif font-bold">
-                    {wedding.dress_code || 'Cocktail & Formal Attire'}
-                  </div>
-                  <p className={`text-xs leading-relaxed ${palette.mutedText}`}>
-                    Comfortable evening celebration footwear is warmly encouraged.
-                  </p>
-                </div>
-              </div>
-
-              {mapsEmbedUrl && (
-                <div className={`rounded-2xl overflow-hidden border ${palette.innerBorder} bg-stone-100`}>
-                  <iframe
-                    title={`Map to ${wedding.venue_name || wedding.couple_names}`}
-                    src={mapsEmbedUrl}
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    className="w-full h-72 sm:h-80 border-0 block"
-                    allowFullScreen
-                  />
-                </div>
-              )}
-
-              {mapsHref && (
-                <div className="pt-1">
-                  <a
-                    href={mapsHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-semibold transition ${palette.secondaryBtn}`}
-                  >
-                    <MapPin size={14} className={palette.accentText} />
-                    <span>Open in Google Maps</span>
-                    <ExternalLink size={13} />
-                  </a>
-                </div>
-              )}
-            </section>
-
-            {/* 4. PRIVATE TABLE FINDER & INTERACTIVE RSVP */}
-            <section
-              id="rsvp-concierge"
-              className={`rounded-[2rem] border ${palette.cardBg} ${palette.cardBorder} p-7 sm:p-10 shadow-xl space-y-6`}
-            >
-              <div>
-                <div className={`text-[10px] font-semibold uppercase tracking-[0.25em] ${palette.accentText}`}>
-                  Private Guest Concierge
-                </div>
-                <h2 className="text-2xl font-serif font-bold mt-1">
-                  Table Finder &amp; Interactive RSVP
-                </h2>
-                <p className={`text-xs sm:text-sm mt-1 ${palette.mutedText}`}>
-                  Enter your name below to view your assigned table, reserved seats, and confirm your attendance.
-                </p>
-              </div>
-
-              {/* Search Bar */}
-              <form onSubmit={handleSearchGuests} className="flex flex-col sm:flex-row gap-2.5">
-                <div className="relative flex-1">
-                  <Search
-                    size={16}
-                    className={`absolute left-3.5 top-1/2 -translate-y-1/2 ${palette.mutedText}`}
-                  />
+                <div>
+                  <label className="flex items-center gap-1.5 text-xs font-semibold mb-1.5">
+                    <Utensils size={13} className={spec.accentText} />
+                    <span>Dietary Preferences or Allergies (Optional)</span>
+                  </label>
                   <input
                     type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Type your full or first name..."
-                    className={`w-full pl-10 pr-4 py-3 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-current/25 ${palette.inputBg}`}
+                    value={dietaryNotes}
+                    onChange={(e) => setDietaryNotes(e.target.value)}
+                    placeholder="Vegetarian, Halal, nut allergy..."
+                    className={`w-full px-3.5 py-2.5 border text-sm focus:outline-none ${spec.inputClass}`}
                   />
                 </div>
+
+                <div>
+                  <label className="flex items-center gap-1.5 text-xs font-semibold mb-1.5">
+                    <Heart size={13} className={spec.accentText} />
+                    <span>A Wish for {wedding.couple_names} (Optional)</span>
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={guestMessage}
+                    onChange={(e) => setGuestMessage(e.target.value)}
+                    placeholder="Share a warm blessing for the couple..."
+                    className={`w-full px-3.5 py-2.5 border text-sm focus:outline-none ${spec.inputClass}`}
+                  />
+                </div>
+
+                {rsvpError && (
+                  <div className="border border-rose-400/50 bg-rose-500/10 p-3 text-xs text-rose-500">
+                    {rsvpError}
+                  </div>
+                )}
+
                 <button
                   type="submit"
-                  disabled={searching}
-                  className={`px-6 py-3 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer disabled:opacity-60 ${palette.primaryBtn}`}
+                  disabled={savingRsvp}
+                  className={`w-full py-3.5 text-xs font-bold uppercase tracking-[0.18em] shadow-sm transition cursor-pointer disabled:opacity-60 ${spec.primaryBtn}`}
                 >
-                  {searching ? 'Searching...' : 'Find Invitation'}
+                  {savingRsvp ? 'Saving Your Response...' : 'Confirm RSVP'}
                 </button>
               </form>
-
-              {searchError && (
-                <div className="rounded-xl bg-rose-500/10 border border-rose-400/40 p-3 text-xs text-rose-500">
-                  {searchError}
-                </div>
-              )}
-
-              {/* Search Matches */}
-              {hasSearched && !searching && guestMatches.length === 0 && !searchError && (
-                <div className={`rounded-2xl border ${palette.innerBorder} p-5 text-xs ${palette.mutedText}`}>
-                  No invitation match was found for &ldquo;{searchQuery.trim()}&rdquo;. Try searching with just your first or last name, or contact the couple for assistance.
-                </div>
-              )}
-
-              {guestMatches.length > 0 && !selectedGuest && (
-                <div className="space-y-2.5">
-                  <div className={`text-xs font-semibold ${palette.mutedText}`}>
-                    Select your name to view your table &amp; RSVP:
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {guestMatches.map((g) => (
-                      <button
-                        key={g.id}
-                        type="button"
-                        onClick={() => handleSelectGuest(g)}
-                        className={`text-left p-4 rounded-2xl border transition cursor-pointer flex items-center justify-between gap-3 ${palette.secondaryBtn}`}
-                      >
-                        <div>
-                          <div className="font-serif font-bold text-base">{g.full_name}</div>
-                          <div className={`text-xs mt-0.5 ${palette.mutedText}`}>
-                            {g.seat_count} Reserved {g.seat_count === 1 ? 'Seat' : 'Seats'}
-                            {g.guest_group ? ` • ${g.guest_group}` : ''}
-                          </div>
-                        </div>
-                        <span className={`px-2.5 py-1 rounded-full text-[11px] font-semibold ${palette.pillBg}`}>
-                          Select &rarr;
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Selected Guest Seating Details + Interactive RSVP Form */}
-              {selectedGuest && (
-                <div className={`rounded-2xl border ${palette.innerBorder} p-5 sm:p-7 space-y-6`}>
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-current/10 pb-4">
-                    <div>
-                      <div className={`text-[10px] font-semibold uppercase tracking-[0.2em] ${palette.accentText}`}>
-                        Guest Seating Pass
-                      </div>
-                      <h3 className="text-2xl font-serif font-bold mt-0.5">
-                        {selectedGuest.full_name}
-                      </h3>
-                      {selectedGuest.guest_group && (
-                        <p className={`text-xs ${palette.mutedText}`}>{selectedGuest.guest_group}</p>
-                      )}
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedGuest(null);
-                        setRsvpConfirmed(false);
-                      }}
-                      className={`self-start px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer ${palette.secondaryBtn}`}
-                    >
-                      Switch Guest
-                    </button>
-                  </div>
-
-                  {/* Table Number & Reserved Seat Count Callout */}
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className={`p-4 rounded-2xl border ${palette.innerBorder} text-center`}>
-                      <div className={`text-[10px] font-semibold uppercase tracking-widest ${palette.mutedText}`}>
-                        Assigned Table
-                      </div>
-                      <div className={`text-2xl sm:text-3xl font-serif font-bold mt-1 ${palette.accentText}`}>
-                        {selectedGuest.table_number}
-                      </div>
-                    </div>
-                    <div className={`p-4 rounded-2xl border ${palette.innerBorder} text-center`}>
-                      <div className={`text-[10px] font-semibold uppercase tracking-widest ${palette.mutedText}`}>
-                        Reserved Seats
-                      </div>
-                      <div className="text-2xl sm:text-3xl font-serif font-bold mt-1">
-                        {selectedGuest.seat_count}
-                      </div>
-                    </div>
-                  </div>
-
-                  {rsvpConfirmed && (
-                    <div className="rounded-2xl bg-emerald-500/15 border border-emerald-500/40 p-4 flex items-start gap-3">
-                      <CheckCircle2 size={18} className="text-emerald-500 shrink-0 mt-0.5" />
-                      <div className="text-xs sm:text-sm space-y-1">
-                        <div className="font-bold">
-                          Thank you, {selectedGuest.full_name}! Your RSVP has been recorded.
-                        </div>
-                        <div className={palette.mutedText}>
-                          Status:{' '}
-                          <strong className="capitalize">{selectedGuest.rsvp_status}</strong>
-                          {selectedGuest.rsvp_status === 'attending'
-                            ? ` (${selectedGuest.attending_count} attending • Table ${selectedGuest.table_number})`
-                            : ''}
-                        </div>
-                      </div>
-                    </div>
-                  )}
-
-                  <form onSubmit={handleSubmitRsvp} className="space-y-4">
-                    {/* Accept / Decline Choice */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setRsvpStatus('attending');
-                          if (attendingCount < 1) setAttendingCount(selectedGuest.seat_count);
-                        }}
-                        className={`p-3.5 rounded-xl border text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer ${
-                          rsvpStatus === 'attending'
-                            ? palette.primaryBtn
-                            : palette.secondaryBtn
-                        }`}
-                      >
-                        <Check size={15} />
-                        <span>Joyfully Accepts</span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => setRsvpStatus('declined')}
-                        className={`p-3.5 rounded-xl border text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer ${
-                          rsvpStatus === 'declined'
-                            ? 'bg-rose-700 text-white border-rose-700'
-                            : palette.secondaryBtn
-                        }`}
-                      >
-                        <XCircle size={15} />
-                        <span>Regretfully Declines</span>
-                      </button>
-                    </div>
-
-                    {rsvpStatus === 'attending' && (
-                      <div>
-                        <label className="block text-xs font-semibold mb-1.5">
-                          Number of Guests Attending (Up to {selectedGuest.seat_count} reserved)
-                        </label>
-                        <select
-                          value={attendingCount}
-                          onChange={(e) => setAttendingCount(Number(e.target.value))}
-                          className={`w-full px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none ${palette.inputBg}`}
-                        >
-                          {Array.from({ length: selectedGuest.seat_count }, (_, idx) => idx + 1).map(
-                            (count) => (
-                              <option
-                                key={count}
-                                value={count}
-                                className={palette.isDark ? 'bg-[#0F261F] text-[#F5EFE2]' : 'bg-white text-stone-900'}
-                              >
-                                {count} {count === 1 ? 'Guest Attending' : 'Guests Attending'}
-                              </option>
-                            )
-                          )}
-                        </select>
-                      </div>
-                    )}
-
-                    <div>
-                      <label className="flex items-center gap-1.5 text-xs font-semibold mb-1.5">
-                        <Utensils size={13} className={palette.accentText} />
-                        <span>Dietary Preferences or Allergies (Optional)</span>
-                      </label>
-                      <input
-                        type="text"
-                        value={dietaryNotes}
-                        onChange={(e) => setDietaryNotes(e.target.value)}
-                        placeholder="Vegetarian, nut allergy, gluten-free..."
-                        className={`w-full px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none ${palette.inputBg}`}
-                      />
-                    </div>
-
-                    <div>
-                      <label className="flex items-center gap-1.5 text-xs font-semibold mb-1.5">
-                        <Heart size={13} className={palette.accentText} />
-                        <span>A Wish for {wedding.couple_names} (Optional)</span>
-                      </label>
-                      <textarea
-                        rows={3}
-                        value={guestMessage}
-                        onChange={(e) => setGuestMessage(e.target.value)}
-                        placeholder="Share a heartfelt note for the couple..."
-                        className={`w-full px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none ${palette.inputBg}`}
-                      />
-                    </div>
-
-                    {rsvpError && (
-                      <div className="rounded-xl bg-rose-500/10 border border-rose-400/40 p-3 text-xs text-rose-500">
-                        {rsvpError}
-                      </div>
-                    )}
-
-                    <button
-                      type="submit"
-                      disabled={savingRsvp}
-                      className={`w-full py-3.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider shadow-md transition cursor-pointer disabled:opacity-60 ${palette.primaryBtn}`}
-                    >
-                      {savingRsvp ? 'Saving Your Response...' : 'Confirm RSVP'}
-                    </button>
-                  </form>
-                </div>
-              )}
-            </section>
-          </motion.main>
-        )}
-      </AnimatePresence>
+            </div>
+          )}
+        </section>
+      </main>
     </div>
   );
 }

@@ -5,6 +5,9 @@ import { parseHumanDateToIso } from './articleUtils';
 export interface RouteMetadata {
   title: string;
   description: string;
+  exactTitle?: string;
+  exactDescription?: string;
+  siteName?: string;
   keywords?: string;
   canonicalPath?: string;
   ogType?: 'website' | 'article';
@@ -160,9 +163,12 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
     description: 'Browse curated digital greeting card templates for birthdays, weddings, anniversaries, and holidays with music. Choose your template and send wishes now!'
   },
   '/weddings': {
-    title: 'Sri Lankan Digital Wedding Invitations',
-    description: 'Bespoke Sri Lankan digital wedding invitations for Kandyan, Traditional, Western & Military weddings. Private table RSVP & Google Map — reserve today!',
-    keywords: 'Sri Lankan wedding invitations, Kandyan wedding invitation, Poruwa Nekath website, Sri Lanka military sabre arch wedding, digital wedding RSVP Sri Lanka',
+    title: 'Digital Wedding Invitations Sri Lanka',
+    description: 'Digital wedding invitations for Kandyan, Traditional, Western & Military weddings in Sri Lanka. Private table RSVP & map — 5,000 per 100 entries. Book today!',
+    exactTitle: 'Digital Wedding Invitations Sri Lanka | PreciousWishes Weddings',
+    exactDescription: 'Digital wedding invitations for Kandyan, Traditional, Western & Military weddings in Sri Lanka. Private table RSVP & map — 5,000 per 100 entries. Book today!',
+    siteName: 'PreciousWishes Weddings',
+    keywords: 'Sri Lankan wedding invitations, Kandyan wedding website, Poruwa Nekath digital invitation, Sri Lanka wedding RSVP site, military sabre arch wedding invitation, Gedara Yaama homecoming invite',
     canonicalPath: '/weddings',
     ogImage: `${BASE_APEX_URL}/assets/weddings/kandyan-couple-cartoon.webp`,
     ogImageWidth: 1200,
@@ -510,8 +516,8 @@ export function getMetadataForPath(rawPath: string): ResolvedMetadata {
       ? `${BASE_APEX_URL}${entry.canonicalPath}`
       : defaultCanonicalUrl;
     return {
-      title: formatSeoTitle(entry.title),
-      description: formatSeoDescription(entry.description),
+      title: entry.exactTitle || formatSeoTitle(entry.title),
+      description: entry.exactDescription || formatSeoDescription(entry.description),
       keywords: entry.keywords || DEFAULT_KEYWORDS,
       canonicalUrl: resolvedCanonical,
       ogType: entry.ogType || 'website',
@@ -520,7 +526,7 @@ export function getMetadataForPath(rawPath: string): ResolvedMetadata {
       ogImageHeight: entry.ogImageHeight || 630,
       ogImageType: entry.ogImageType || 'image/png',
       ogImageAlt: entry.ogImageAlt || `${entry.title} - Precious Wishes`,
-      siteName: SEO_BRAND_NAME,
+      siteName: entry.siteName || SEO_BRAND_NAME,
       twitterCard: 'summary_large_image',
       noindex: entry.noindex || false
     };
@@ -811,21 +817,107 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
 
   const schemas: object[] = [];
 
-  // Standalone Weddings Atelier SEO schema (zero e-card references or links)
+  // Standalone Weddings Portal SEO schema (100% independent web property identity — zero e-card references)
   if (normPath === '/weddings') {
+    const weddingsUrl = `${BASE_APEX_URL}/weddings`;
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": `${weddingsUrl}#website`,
+      "name": "PreciousWishes Weddings",
+      "alternateName": ["PreciousWishes Weddings Sri Lanka"],
+      "url": weddingsUrl,
+      "inLanguage": "en-LK",
+      "description": "Standalone Sri Lankan digital wedding invitation house offering Kandyan, Traditional, Western, and Military ceremony stationery with private table lookup and RSVP.",
+      "image": `${BASE_APEX_URL}/assets/weddings/kandyan-couple-cartoon.webp`
+    });
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${weddingsUrl}#webpage`,
+      "url": weddingsUrl,
+      "name": "Digital Wedding Invitations Sri Lanka | PreciousWishes Weddings",
+      "isPartOf": { "@id": `${weddingsUrl}#website` },
+      "inLanguage": "en-LK",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": `${BASE_APEX_URL}/assets/weddings/kandyan-couple-cartoon.webp`,
+        "width": 1200,
+        "height": 896
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": ["h1", "meta[name='description']"]
+      }
+    });
     schemas.push({
       "@context": "https://schema.org",
       "@type": "Service",
-      "name": "PreciousWishes Weddings Atelier",
-      "url": `${BASE_APEX_URL}/weddings`,
-      "areaServed": "Sri Lanka",
+      "@id": `${weddingsUrl}#service`,
+      "name": "PreciousWishes Weddings — Custom Digital Wedding Invitations",
+      "url": weddingsUrl,
+      "serviceType": "Digital Wedding Stationery & Guest Table RSVP Portal",
+      "provider": {
+        "@type": "ProfessionalService",
+        "name": "PreciousWishes Weddings",
+        "url": weddingsUrl,
+        "logo": `${BASE_APEX_URL}/favicon.png`,
+        "email": "hello@preciouswishes.com",
+        "areaServed": {
+          "@type": "Country",
+          "name": "Sri Lanka"
+        }
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Sri Lanka"
+      },
       "image": `${BASE_APEX_URL}/assets/weddings/kandyan-couple-cartoon.webp`,
-      "description": "Bespoke Sri Lankan digital wedding invitations across Kandyan Heritage, Traditional Classic, Western Elegance, and Military Honour themes with private table concierge, Google Map view, and calendar export.",
+      "description": "Custom Sri Lankan digital wedding websites across Kandyan Heritage, Traditional Classic, Western Elegance, and Military Honour themes featuring a parting pattern or cover photo opening, ceremony schedule, Google Map directions, calendar saving, and private table RSVP.",
       "offers": {
         "@type": "Offer",
         "price": "5000",
-        "description": "Up to 100 guest entries per wedding portal"
+        "priceCurrency": "LKR",
+        "availability": "https://schema.org/InStock",
+        "url": weddingsUrl,
+        "description": "One-time commission covering up to 100 invited guest entries per wedding website"
       }
+    });
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "@id": `${weddingsUrl}#editions`,
+      "name": "Sri Lankan Wedding Stationery Editions",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Kandyan Heritage",
+          "image": `${BASE_APEX_URL}/assets/weddings/kandyan-couple-cartoon.webp`,
+          "description": "Deep crimson velvet, antique gold hairlines, Liya Wela lotus crest, and Poruwa Nekath timing."
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Traditional Classic",
+          "image": `${BASE_APEX_URL}/assets/weddings/traditional-couple-cartoon.webp`,
+          "description": "Sandalwood ivory parchment, Karthu Pahana brass oil lamp motif, and Gedara Yaama Homecoming itinerary."
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Western Elegance",
+          "image": `${BASE_APEX_URL}/assets/weddings/western-couple-cartoon.webp`,
+          "description": "Cotton vellum stationery, white rose and olive crest, and cathedral or garden cocktail itinerary."
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Military Honour",
+          "image": `${BASE_APEX_URL}/assets/weddings/military-couple-cartoon.webp`,
+          "description": "Midnight regimental navy, bullion gold trim, crossed sabres emblem, and Guard of Honour Sabre Arch timing."
+        }
+      ]
     });
     schemas.push({
       "@context": "https://schema.org",
@@ -836,7 +928,15 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
           "name": "How does the 5,000 pricing work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Every bespoke wedding website is 5,000 as a single one-time fee covering up to 100 invited guest entries, all ceremony schedules, Google Map directions, calendar saving, and private RSVP collection."
+            "text": "Every bespoke wedding website is LKR 5,000 as a one-time fee covering up to 100 invited guest entries, ceremony schedules, Google Map directions, calendar saving, and private RSVP collection. Larger guest lists scale at 5,000 per additional 100 entries."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we replace the default pattern opening with our own photograph?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. By default, every couple URL opens smoothly with your edition's ornamental cultural pattern so it renders instantaneously on any connection. If preferred, we can switch it to your couple portrait automatically optimized to WebP and edge-cached."
           }
         },
         {
@@ -853,14 +953,6 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Every couple receives an unlisted private address excluded from search engines and free from advertising. Invited guests enter their own name to view only their reserved seats, assigned table number, and RSVP form."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do elderly relatives or overseas guests need an app?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Never. Your invitation opens cleanly inside WhatsApp, Safari, or Chrome on any phone or desktop, with one-tap Save to Calendar and live Google Map directions."
           }
         }
       ]

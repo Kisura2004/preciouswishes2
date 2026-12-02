@@ -10,6 +10,8 @@ export type WeddingDesignTheme =
 
 export type WeddingRsvpStatus = 'pending' | 'attending' | 'declined';
 
+export type WeddingCoverMode = 'pattern' | 'image';
+
 export interface WeddingScheduleItem {
   id?: string;
   time: string;
@@ -30,6 +32,8 @@ export interface WeddingRecord {
   welcome_message: string;
   schedule: WeddingScheduleItem[];
   design_theme: WeddingDesignTheme;
+  cover_mode?: WeddingCoverMode;
+  cover_image_url?: string;
   is_active: boolean;
   created_at: string;
 }

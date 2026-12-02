@@ -231,9 +231,32 @@ var ALLOWED_THEMES = /* @__PURE__ */ new Set([
   "botanical-linen",
   "editorial-minimal"
 ]);
+var MAX_COVER_IMAGE_BYTES = 750 * 1024;
 function normalizeTheme(raw) {
   const val = (raw || "").trim();
   return ALLOWED_THEMES.has(val) ? val : "kandyan";
+}
+function cleanCoverImageUrl(raw) {
+  if (typeof raw !== "string") return "";
+  const trimmed = raw.trim().slice(0, 1e3);
+  if (!trimmed) return "";
+  if (/^\/(?!\/)/.test(trimmed)) {
+    return trimmed;
+  }
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === "https:") {
+      return parsed.toString();
+    }
+  } catch {
+  }
+  return "";
+}
+function normalizeCoverMode(raw, coverUrl) {
+  if (raw === "image" && coverUrl && coverUrl.length > 0) {
+    return "image";
+  }
+  return "pattern";
 }
 function cleanText(val, maxLen = 400) {
   if (typeof val !== "string") return "";
@@ -250,7 +273,7 @@ async function getWeddingLookupBySlug(rawSlug) {
   if (!slugCheck.valid) return { status: "not_found" };
   const supabase = getSupabaseWeddingAdmin();
   const { data, error } = await supabase.from("weddings").select(
-    "id, slug, couple_names, event_date, event_time, venue_name, venue_address, venue_map_url, dress_code, welcome_message, schedule, design_theme, is_active, created_at"
+    "id, slug, couple_names, event_date, event_time, venue_name, venue_address, venue_map_url, dress_code, welcome_message, schedule, design_theme, cover_mode, cover_image_url, is_active, created_at"
   ).eq("slug", slugCheck.slug).maybeSingle();
   if (error) {
     throw new WeddingApiError(500, error.message);
@@ -262,12 +285,15 @@ async function getWeddingLookupBySlug(rawSlug) {
       couple_names: cleanText(data.couple_names, 140)
     };
   }
+  const cleanCoverUrl = cleanCoverImageUrl(data.cover_image_url);
   return {
     status: "found",
     wedding: {
       ...data,
       schedule: Array.isArray(data.schedule) ? data.schedule : [],
-      design_theme: normalizeTheme(data.design_theme)
+      design_theme: normalizeTheme(data.design_theme),
+      cover_mode: normalizeCoverMode(data.cover_mode, cleanCoverUrl),
+      cover_image_url: cleanCoverUrl
     }
   };
 }

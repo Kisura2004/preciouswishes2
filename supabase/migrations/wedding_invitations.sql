@@ -45,3 +45,20 @@ CREATE INDEX IF NOT EXISTS idx_wedding_guests_lookup
 -- server-side routes using SUPABASE_SERVICE_ROLE_KEY.
 ALTER TABLE public.weddings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.wedding_guests ENABLE ROW LEVEL SECURITY;
+
+-- Add configurable opening cover mode ('pattern' default vs 'image' custom cover photo)
+ALTER TABLE public.weddings
+  ADD COLUMN IF NOT EXISTS cover_mode text NOT NULL DEFAULT 'pattern';
+
+ALTER TABLE public.weddings
+  ADD COLUMN IF NOT EXISTS cover_image_url text NOT NULL DEFAULT '';
+
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint WHERE conname = 'weddings_cover_mode_check'
+  ) THEN
+    ALTER TABLE public.weddings
+      ADD CONSTRAINT weddings_cover_mode_check CHECK (cover_mode IN ('pattern', 'image'));
+  END IF;
+END $$;

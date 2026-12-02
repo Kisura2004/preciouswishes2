@@ -1,7 +1,9 @@
+import crypto from 'crypto';
 import { getSupabaseWeddingAdmin } from '../supabase-wedding';
 import {
   autoSlugFromCoupleNames,
   validateWeddingSlug,
+  WeddingCoverMode,
   WeddingDesignTheme,
   WeddingGuestRecord,
   WeddingRecord,
@@ -22,9 +24,212 @@ const ALLOWED_THEMES = new Set<WeddingDesignTheme>([
   'editorial-minimal',
 ]);
 
+const WEDDING_COVER_BUCKET = 'wedding-covers';
+const MAX_COVER_IMAGE_BYTES = 750 * 1024; // Enforces fast edge-cached WebP payloads
+let coverBucketReadyPromise: Promise<void> | null = null;
+
 function normalizeTheme(raw?: string): WeddingDesignTheme {
   const val = (raw || '').trim() as WeddingDesignTheme;
   return ALLOWED_THEMES.has(val) ? val : 'kandyan';
+}
+
+function cleanCoverImageUrl(raw: unknown): string {
+  if (typeof raw !== 'string') return '';
+  const trimmed = raw.trim().slice(0, 1000);
+  if (!trimmed) return '';
+  if (/^\/(?!\/)/.test(trimmed)) {
+    return trimmed;
+  }
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:') {
+      return parsed.toString();
+    }
+  } catch {
+    // Reject invalid URLs
+  }
+  return '';
+}
+
+function getExpectedSupabaseOrigin(): string {
+  const supabaseUrl =
+    process.env.SUPABASE_URL ||
+    process.env.VITE_SUPABASE_URL ||
+    process.env.NEXT_PUBLIC_SUPABASE_URL ||
+    '';
+  try {
+    return supabaseUrl ? new URL(supabaseUrl).origin : '';
+  } catch {
+    return '';
+  }
+}
+
+function validateAllowedCoverUrlForWrite(raw: unknown, slug: string): string {
+  const cleaned = cleanCoverImageUrl(raw);
+  if (!cleaned) return '';
+  if (cleaned.startsWith('/assets/weddings/')) {
+    return cleaned;
+  }
+  const expectedOrigin = getExpectedSupabaseOrigin();
+  try {
+    const parsed = new URL(cleaned);
+    const expectedPrefix = `/storage/v1/object/public/${WEDDING_COVER_BUCKET}/${slug}/`;
+    if (expectedOrigin && parsed.origin === expectedOrigin && parsed.pathname.startsWith(expectedPrefix)) {
+      return cleaned;
+    }
+  } catch {
+    // reject invalid URL
+  }
+  throw new WeddingApiError(
+    400,
+    'Cover image URL must point to a managed wedding cover asset or uploaded cover photo.'
+  );
+}
+
+function normalizeCoverMode(raw?: unknown, coverUrl?: string): WeddingCoverMode {
+  if (raw === 'image' && coverUrl && coverUrl.length > 0) {
+    return 'image';
+  }
+  return 'pattern';
+}
+
+function verifyImageMagicBytes(buffer: Buffer, mime: string): boolean {
+  if (mime === 'image/webp') {
+    return (
+      buffer.length >= 12 &&
+      buffer.toString('ascii', 0, 4) === 'RIFF' &&
+      buffer.toString('ascii', 8, 12) === 'WEBP'
+    );
+  }
+  if (mime === 'image/jpeg') {
+    return buffer.length >= 3 && buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff;
+  }
+  if (mime === 'image/png') {
+    return (
+      buffer.length >= 8 &&
+      buffer[0] === 0x89 &&
+      buffer[1] === 0x50 &&
+      buffer[2] === 0x4e &&
+      buffer[3] === 0x47 &&
+      buffer[4] === 0x0d &&
+      buffer[5] === 0x0a &&
+      buffer[6] === 0x1a &&
+      buffer[7] === 0x0a
+    );
+  }
+  if (mime === 'image/avif') {
+    if (buffer.length < 12 || buffer.toString('ascii', 4, 8) !== 'ftyp') return false;
+    const brandWindow = buffer.toString('ascii', 8, Math.min(buffer.length, 32));
+    return brandWindow.includes('avif') || brandWindow.includes('avis');
+  }
+  return false;
+}
+
+async function ensureWeddingCoverBucket(): Promise<void> {
+  if (coverBucketReadyPromise) return coverBucketReadyPromise;
+  coverBucketReadyPromise = (async () => {
+    try {
+      const supabase = getSupabaseWeddingAdmin();
+      const { data: existing, error: getErr } = await supabase.storage.getBucket(WEDDING_COVER_BUCKET);
+      if (existing && !getErr) return;
+
+      const { error: createErr } = await supabase.storage.createBucket(WEDDING_COVER_BUCKET, {
+        public: true,
+        fileSizeLimit: 2 * 1024 * 1024,
+        allowedMimeTypes: ['image/webp', 'image/jpeg', 'image/png', 'image/avif'],
+      });
+      if (createErr && !/already exists/i.test(createErr.message || '')) {
+        throw new WeddingApiError(500, createErr.message || 'Failed to prepare wedding cover storage.');
+      }
+    } catch (err) {
+      coverBucketReadyPromise = null;
+      throw err;
+    }
+  })();
+  return coverBucketReadyPromise;
+}
+
+async function uploadWeddingCoverDataUrl(slug: string, dataUrl: string): Promise<string> {
+  const match = /^data:(image\/(?:webp|jpeg|jpg|png|avif));base64,([A-Za-z0-9+/=\s]+)$/i.exec(
+    (dataUrl || '').trim()
+  );
+  if (!match) {
+    throw new WeddingApiError(
+      400,
+      'Invalid cover image encoding. Please upload a JPG, PNG, WebP, or AVIF image.'
+    );
+  }
+
+  const rawMime = match[1].toLowerCase();
+  const mime = rawMime === 'image/jpg' ? 'image/jpeg' : rawMime;
+  const extMap: Record<string, string> = {
+    'image/webp': 'webp',
+    'image/jpeg': 'jpg',
+    'image/png': 'png',
+    'image/avif': 'avif',
+  };
+  const ext = extMap[mime] || 'webp';
+  const buffer = Buffer.from(match[2].replace(/\s+/g, ''), 'base64');
+
+  if (!buffer.length || buffer.length > MAX_COVER_IMAGE_BYTES) {
+    throw new WeddingApiError(
+      400,
+      'Cover image exceeds optimized 750 KB budget. Please re-select the photo to auto-optimize.'
+    );
+  }
+
+  if (!verifyImageMagicBytes(buffer, mime)) {
+    throw new WeddingApiError(
+      400,
+      'Uploaded cover bytes do not match the declared image format.'
+    );
+  }
+
+  await ensureWeddingCoverBucket();
+  const supabase = getSupabaseWeddingAdmin();
+  const filePath = `${slug}/${slug}-${crypto.randomBytes(4).toString('hex')}.${ext}`;
+
+  const { error: upErr } = await supabase.storage.from(WEDDING_COVER_BUCKET).upload(filePath, buffer, {
+    contentType: mime,
+    cacheControl: '31536000',
+    upsert: true,
+  });
+
+  if (upErr) {
+    throw new WeddingApiError(500, upErr.message || 'Failed to store optimized wedding cover.');
+  }
+
+  const { data } = supabase.storage.from(WEDDING_COVER_BUCKET).getPublicUrl(filePath);
+  if (!data?.publicUrl) {
+    throw new WeddingApiError(500, 'Could not resolve public URL for wedding cover image.');
+  }
+  return data.publicUrl;
+}
+
+async function deleteManagedCoverByUrl(
+  coverUrl?: string | null,
+  expectedSlug?: string
+): Promise<void> {
+  if (!coverUrl) return;
+  try {
+    const parsed = new URL(coverUrl);
+    const expectedOrigin = getExpectedSupabaseOrigin();
+    if (expectedOrigin && parsed.origin !== expectedOrigin) {
+      return;
+    }
+    const marker = `/storage/v1/object/public/${WEDDING_COVER_BUCKET}/`;
+    const idx = parsed.pathname.indexOf(marker);
+    if (idx < 0) return;
+    const objectPath = decodeURIComponent(parsed.pathname.slice(idx + marker.length) || '');
+    if (!objectPath) return;
+    if (expectedSlug && !objectPath.startsWith(`${expectedSlug}/`)) {
+      return;
+    }
+    const supabase = getSupabaseWeddingAdmin();
+    await supabase.storage.from(WEDDING_COVER_BUCKET).remove([objectPath]);
+  } catch {
+    // Non-fatal cleanup error (handles malformed URLs / URIError safely)
+  }
 }
 
 function cleanText(val: unknown, maxLen = 400): string {
@@ -62,6 +267,9 @@ export interface CreateWeddingInput {
   welcome_message: string;
   schedule: WeddingScheduleItem[];
   design_theme: WeddingDesignTheme;
+  cover_mode?: WeddingCoverMode;
+  cover_image_url?: string;
+  cover_image_data?: string;
   guests: CreateGuestInput[];
 }
 
@@ -125,12 +333,17 @@ export async function listWeddingsWithStats(): Promise<WeddingWithStats[]> {
     }
   }
 
-  return rows.map((w) => ({
-    ...w,
-    schedule: Array.isArray(w.schedule) ? w.schedule : [],
-    design_theme: normalizeTheme(w.design_theme),
-    stats: statsMap.get(w.id)!,
-  }));
+  return rows.map((w) => {
+    const cleanCoverUrl = cleanCoverImageUrl((w as any).cover_image_url);
+    return {
+      ...w,
+      schedule: Array.isArray(w.schedule) ? w.schedule : [],
+      design_theme: normalizeTheme(w.design_theme),
+      cover_mode: normalizeCoverMode((w as any).cover_mode, cleanCoverUrl),
+      cover_image_url: cleanCoverUrl,
+      stats: statsMap.get(w.id)!,
+    };
+  });
 }
 
 export async function getWeddingExportData(weddingId: string): Promise<{
@@ -157,8 +370,16 @@ export async function getWeddingExportData(weddingId: string): Promise<{
 
   if (gErr) throw new WeddingApiError(500, gErr.message);
 
+  const rawWedding = wedding as WeddingRecord;
+  const cleanCoverUrl = cleanCoverImageUrl((rawWedding as any).cover_image_url);
+
   return {
-    wedding: wedding as WeddingRecord,
+    wedding: {
+      ...rawWedding,
+      design_theme: normalizeTheme(rawWedding.design_theme),
+      cover_mode: normalizeCoverMode((rawWedding as any).cover_mode, cleanCoverUrl),
+      cover_image_url: cleanCoverUrl,
+    },
     guests: (guests || []) as WeddingGuestRecord[],
   };
 }
@@ -206,6 +427,19 @@ export async function createWeddingWithGuests(
   const schedule = normalizeSchedule(input.schedule);
   const designTheme = normalizeTheme(input.design_theme);
 
+  let uploadedCoverUrl = '';
+  let finalCoverUrl = input.cover_mode === 'image'
+    ? validateAllowedCoverUrlForWrite(input.cover_image_url, slugCheck.slug)
+    : '';
+  if (input.cover_mode === 'image' && input.cover_image_data) {
+    uploadedCoverUrl = await uploadWeddingCoverDataUrl(slugCheck.slug, input.cover_image_data);
+    finalCoverUrl = uploadedCoverUrl;
+  }
+  const finalCoverMode = normalizeCoverMode(input.cover_mode, finalCoverUrl);
+  if (finalCoverMode === 'pattern') {
+    finalCoverUrl = '';
+  }
+
   const { data: createdWedding, error: insertErr } = await supabase
     .from('weddings')
     .insert({
@@ -220,12 +454,17 @@ export async function createWeddingWithGuests(
       welcome_message: cleanText(input.welcome_message, 1200),
       schedule,
       design_theme: designTheme,
+      cover_mode: finalCoverMode,
+      cover_image_url: finalCoverUrl,
       is_active: true,
     })
     .select('*')
     .single();
 
   if (insertErr || !createdWedding) {
+    if (uploadedCoverUrl) {
+      await deleteManagedCoverByUrl(uploadedCoverUrl);
+    }
     throw new WeddingApiError(500, insertErr?.message || 'Failed to create wedding record.');
   }
 
@@ -254,8 +493,11 @@ export async function createWeddingWithGuests(
         }
       }
     } catch (err: any) {
-      // Roll back wedding row if bulk guest import fails so state remains clean
+      // Roll back wedding row & cover image if bulk guest import fails so state remains clean
       await supabase.from('weddings').delete().eq('id', weddingRecord.id);
+      if (uploadedCoverUrl) {
+        await deleteManagedCoverByUrl(uploadedCoverUrl);
+      }
       throw new WeddingApiError(500, err?.message || 'Failed to import guest list.');
     }
   }
@@ -265,6 +507,8 @@ export async function createWeddingWithGuests(
     ...weddingRecord,
     schedule,
     design_theme: designTheme,
+    cover_mode: finalCoverMode,
+    cover_image_url: finalCoverUrl,
     stats: {
       totalGuests: sanitizedGuests.length,
       totalReservedSeats: totalSeats,
@@ -278,15 +522,79 @@ export async function createWeddingWithGuests(
 
 export async function updateWeddingAdmin(
   weddingId: string,
-  updates: { is_active?: boolean; design_theme?: WeddingDesignTheme }
+  updates: {
+    is_active?: boolean;
+    design_theme?: WeddingDesignTheme;
+    cover_mode?: WeddingCoverMode;
+    cover_image_url?: string;
+    cover_image_data?: string;
+  }
 ): Promise<WeddingRecord> {
   const supabase = getSupabaseWeddingAdmin();
+  const touchesCover =
+    updates.cover_mode !== undefined ||
+    updates.cover_image_url !== undefined ||
+    updates.cover_image_data !== undefined;
+
+  let existingRow: { slug: string; cover_image_url?: string; cover_mode?: string } | null = null;
+  if (touchesCover) {
+    const { data: curr, error: currErr } = await supabase
+      .from('weddings')
+      .select('slug, cover_mode, cover_image_url')
+      .eq('id', weddingId)
+      .maybeSingle();
+    if (currErr) throw new WeddingApiError(500, currErr.message);
+    if (!curr) throw new WeddingApiError(404, 'Wedding not found.');
+    existingRow = curr as any;
+  }
+
   const payload: Record<string, any> = {};
   if (typeof updates.is_active === 'boolean') {
     payload.is_active = updates.is_active;
   }
   if (updates.design_theme) {
     payload.design_theme = normalizeTheme(updates.design_theme);
+  }
+
+  let newUploadedUrl = '';
+  let previousManagedUrlToDelete = '';
+
+  if (touchesCover && existingRow) {
+    if (updates.cover_mode === 'pattern') {
+      payload.cover_mode = 'pattern';
+      payload.cover_image_url = '';
+      if (existingRow.cover_image_url) {
+        previousManagedUrlToDelete = existingRow.cover_image_url;
+      }
+    } else if (updates.cover_image_data) {
+      newUploadedUrl = await uploadWeddingCoverDataUrl(existingRow.slug, updates.cover_image_data);
+      payload.cover_mode = 'image';
+      payload.cover_image_url = newUploadedUrl;
+      if (existingRow.cover_image_url && existingRow.cover_image_url !== newUploadedUrl) {
+        previousManagedUrlToDelete = existingRow.cover_image_url;
+      }
+    } else if (updates.cover_image_url !== undefined) {
+      const cleanUrl = validateAllowedCoverUrlForWrite(updates.cover_image_url, existingRow.slug);
+      payload.cover_image_url = cleanUrl;
+      payload.cover_mode = normalizeCoverMode(updates.cover_mode || 'image', cleanUrl);
+      if (existingRow.cover_image_url && existingRow.cover_image_url !== cleanUrl) {
+        previousManagedUrlToDelete = existingRow.cover_image_url;
+      }
+    } else if (updates.cover_mode === 'image') {
+      const preservedUrl = cleanCoverImageUrl(existingRow.cover_image_url);
+      if (!preservedUrl) {
+        throw new WeddingApiError(
+          400,
+          'Please upload a cover image before switching cover mode to image.'
+        );
+      }
+      payload.cover_mode = 'image';
+      payload.cover_image_url = preservedUrl;
+    }
+  }
+
+  if (Object.keys(payload).length === 0) {
+    throw new WeddingApiError(400, 'No valid update fields provided.');
   }
 
   const { data, error } = await supabase
@@ -296,15 +604,47 @@ export async function updateWeddingAdmin(
     .select('*')
     .maybeSingle();
 
-  if (error) throw new WeddingApiError(500, error.message);
-  if (!data) throw new WeddingApiError(404, 'Wedding not found.');
-  return data as WeddingRecord;
+  if (error) {
+    if (newUploadedUrl) {
+      await deleteManagedCoverByUrl(newUploadedUrl, existingRow?.slug);
+    }
+    throw new WeddingApiError(500, error.message);
+  }
+  if (!data) {
+    if (newUploadedUrl) {
+      await deleteManagedCoverByUrl(newUploadedUrl, existingRow?.slug);
+    }
+    throw new WeddingApiError(404, 'Wedding not found.');
+  }
+
+  if (previousManagedUrlToDelete) {
+    await deleteManagedCoverByUrl(previousManagedUrlToDelete, existingRow?.slug);
+  }
+
+  const record = data as WeddingRecord;
+  const normalizedUrl = cleanCoverImageUrl((record as any).cover_image_url);
+  return {
+    ...record,
+    design_theme: normalizeTheme(record.design_theme),
+    cover_mode: normalizeCoverMode((record as any).cover_mode, normalizedUrl),
+    cover_image_url: normalizedUrl,
+  };
 }
 
 export async function deleteWeddingAdmin(weddingId: string): Promise<void> {
   const supabase = getSupabaseWeddingAdmin();
+  const { data: existing } = await supabase
+    .from('weddings')
+    .select('slug, cover_image_url')
+    .eq('id', weddingId)
+    .maybeSingle();
+
   const { error } = await supabase.from('weddings').delete().eq('id', weddingId);
   if (error) throw new WeddingApiError(500, error.message);
+
+  if ((existing as any)?.cover_image_url) {
+    await deleteManagedCoverByUrl((existing as any).cover_image_url, (existing as any).slug);
+  }
 }
 
 export type WeddingLookupResult =
@@ -320,7 +660,7 @@ export async function getWeddingLookupBySlug(rawSlug: string): Promise<WeddingLo
   const { data, error } = await supabase
     .from('weddings')
     .select(
-      'id, slug, couple_names, event_date, event_time, venue_name, venue_address, venue_map_url, dress_code, welcome_message, schedule, design_theme, is_active, created_at'
+      'id, slug, couple_names, event_date, event_time, venue_name, venue_address, venue_map_url, dress_code, welcome_message, schedule, design_theme, cover_mode, cover_image_url, is_active, created_at'
     )
     .eq('slug', slugCheck.slug)
     .maybeSingle();
@@ -337,12 +677,16 @@ export async function getWeddingLookupBySlug(rawSlug: string): Promise<WeddingLo
     };
   }
 
+  const cleanCoverUrl = cleanCoverImageUrl((data as any).cover_image_url);
+
   return {
     status: 'found',
     wedding: {
       ...(data as WeddingRecord),
       schedule: Array.isArray((data as any).schedule) ? (data as any).schedule : [],
       design_theme: normalizeTheme((data as any).design_theme),
+      cover_mode: normalizeCoverMode((data as any).cover_mode, cleanCoverUrl),
+      cover_image_url: cleanCoverUrl,
     },
   };
 }

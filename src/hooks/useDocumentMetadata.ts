@@ -15,7 +15,15 @@ interface MetadataProps {
   canonicalUrl?: string;
   structuredData?: Record<string, any> | Array<Record<string, any>>;
   ogImage?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
+  ogImageType?: string;
+  ogImageAlt?: string;
   ogType?: 'website' | 'article';
+  siteName?: string;
+  author?: string;
+  rawTitle?: boolean;
+  rawDescription?: boolean;
   noindex?: boolean;
 }
 
@@ -51,16 +59,24 @@ export function useDocumentMetadata({
   canonicalUrl,
   structuredData,
   ogImage = DEFAULT_OG_IMAGE,
+  ogImageWidth = 1200,
+  ogImageHeight = 630,
+  ogImageType = 'image/png',
+  ogImageAlt,
   ogType = 'website',
+  siteName = SEO_BRAND_NAME,
+  author = SEO_BRAND_NAME,
+  rawTitle = false,
+  rawDescription = false,
   noindex = false
 }: MetadataProps) {
   useEffect(() => {
-    // 1. Format Title strictly to 50–60 characters with primary keyword near front and " | Precious Wishes"
-    const finalTitle = formatSeoTitle(title);
+    // 1. Format Title (preserve exact title when requested for standalone sub-sites like /weddings)
+    const finalTitle = rawTitle ? title : formatSeoTitle(title);
     document.title = finalTitle;
 
-    // 2. Format Meta Description strictly to 140–160 characters with clear call to action
-    const finalDescription = formatSeoDescription(description);
+    // 2. Format Meta Description
+    const finalDescription = rawDescription ? description : formatSeoDescription(description);
 
     // 3. Set Robots Directive
     setOrCreateMeta('meta[name="robots"]', 'name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow');
@@ -68,7 +84,7 @@ export function useDocumentMetadata({
     // 4. Set Meta Description & Keywords
     setOrCreateMeta('meta[name="description"]', 'name', 'description', finalDescription);
     setOrCreateMeta('meta[name="keywords"]', 'name', 'keywords', keywords || DEFAULT_KEYWORDS);
-    setOrCreateMeta('meta[name="author"]', 'name', 'author', SEO_BRAND_NAME);
+    setOrCreateMeta('meta[name="author"]', 'name', 'author', author);
 
     // 5. Enforce Canonical Tag with apex domain
     const activePath = window.location.pathname === '/' ? '/' : window.location.pathname.replace(/\/+$/, '') || '/';
@@ -86,24 +102,36 @@ export function useDocumentMetadata({
     }
     setOrCreateLink('canonical', currentUrl);
 
+    const resolvedAlt = ogImageAlt || finalTitle;
+
     // 6. Open Graph Tags
-    setOrCreateMeta('meta[property="og:site_name"]', 'property', 'og:site_name', SEO_BRAND_NAME);
+    setOrCreateMeta('meta[property="og:site_name"]', 'property', 'og:site_name', siteName);
     setOrCreateMeta('meta[property="og:title"]', 'property', 'og:title', finalTitle);
     setOrCreateMeta('meta[property="og:description"]', 'property', 'og:description', finalDescription);
     setOrCreateMeta('meta[property="og:url"]', 'property', 'og:url', currentUrl);
     setOrCreateMeta('meta[property="og:type"]', 'property', 'og:type', ogType);
     setOrCreateMeta('meta[property="og:image"]', 'property', 'og:image', ogImage);
-    setOrCreateMeta('meta[property="og:image:width"]', 'property', 'og:image:width', '1200');
-    setOrCreateMeta('meta[property="og:image:height"]', 'property', 'og:image:height', '630');
-    setOrCreateMeta('meta[property="og:image:type"]', 'property', 'og:image:type', 'image/png');
-    setOrCreateMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt', finalTitle);
+    if (ogImage.startsWith('https://')) {
+      setOrCreateMeta('meta[property="og:image:secure_url"]', 'property', 'og:image:secure_url', ogImage);
+    } else {
+      document.querySelector('meta[property="og:image:secure_url"]')?.remove();
+    }
+    if (ogImageWidth > 0 && ogImageHeight > 0) {
+      setOrCreateMeta('meta[property="og:image:width"]', 'property', 'og:image:width', String(ogImageWidth));
+      setOrCreateMeta('meta[property="og:image:height"]', 'property', 'og:image:height', String(ogImageHeight));
+    } else {
+      document.querySelector('meta[property="og:image:width"]')?.remove();
+      document.querySelector('meta[property="og:image:height"]')?.remove();
+    }
+    setOrCreateMeta('meta[property="og:image:type"]', 'property', 'og:image:type', ogImageType);
+    setOrCreateMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt', resolvedAlt);
 
     // 7. Twitter Card Tags
     setOrCreateMeta('meta[property="twitter:card"]', 'property', 'twitter:card', 'summary_large_image');
     setOrCreateMeta('meta[property="twitter:title"]', 'property', 'twitter:title', finalTitle);
     setOrCreateMeta('meta[property="twitter:description"]', 'property', 'twitter:description', finalDescription);
     setOrCreateMeta('meta[property="twitter:image"]', 'property', 'twitter:image', ogImage);
-    setOrCreateMeta('meta[property="twitter:image:alt"]', 'property', 'twitter:image:alt', finalTitle);
+    setOrCreateMeta('meta[property="twitter:image:alt"]', 'property', 'twitter:image:alt', resolvedAlt);
     setOrCreateMeta('meta[property="twitter:url"]', 'property', 'twitter:url', currentUrl);
 
     // 8. Preserve unified Favicon, Apple Touch Icon & Web Manifest links in <head>
@@ -148,5 +176,5 @@ export function useDocumentMetadata({
     return () => {
       cancelled = true;
     };
-  }, [title, description, keywords, canonicalUrl, structuredData, ogImage, ogType, noindex]);
+  }, [title, description, keywords, canonicalUrl, structuredData, ogImage, ogImageWidth, ogImageHeight, ogImageType, ogImageAlt, ogType, siteName, author, rawTitle, rawDescription, noindex]);
 }

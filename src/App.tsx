@@ -463,8 +463,17 @@ export default function App() {
 
 function WeddingsFallback() {
   return (
-    <div className="min-h-screen bg-[#FAF8F4] flex flex-col items-center justify-center p-6">
-      <div className="w-10 h-10 rounded-full border-2 border-[#C5A467] border-t-transparent animate-spin" />
+    <div className="min-h-screen bg-[#FAF8F4] flex flex-col items-center justify-center p-6 gap-4">
+      <span className="w-11 h-11 rounded-xl overflow-hidden bg-[#131214] border border-[#DFD7C8] inline-flex items-center justify-center shadow-xs">
+        <img
+          src="/favicon.png"
+          alt="PreciousWishes Weddings"
+          width={44}
+          height={44}
+          className="w-full h-full object-cover scale-[1.37]"
+        />
+      </span>
+      <div className="w-8 h-8 rounded-full border-2 border-[#C5A467] border-t-transparent animate-spin" />
     </div>
   );
 }
