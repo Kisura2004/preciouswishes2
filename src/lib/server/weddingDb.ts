@@ -12,6 +12,10 @@ import {
 } from '../weddingTypes';
 
 const ALLOWED_THEMES = new Set<WeddingDesignTheme>([
+  'kandyan',
+  'traditional',
+  'western',
+  'military',
   'ivory-letterpress',
   'emerald-foil',
   'botanical-linen',
@@ -20,7 +24,7 @@ const ALLOWED_THEMES = new Set<WeddingDesignTheme>([
 
 function normalizeTheme(raw?: string): WeddingDesignTheme {
   const val = (raw || '').trim() as WeddingDesignTheme;
-  return ALLOWED_THEMES.has(val) ? val : 'ivory-letterpress';
+  return ALLOWED_THEMES.has(val) ? val : 'kandyan';
 }
 
 function cleanText(val: unknown, maxLen = 400): string {

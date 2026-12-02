@@ -326,6 +326,10 @@ function validateWeddingSlug(rawSlug) {
 
 // src/lib/server/weddingDb.ts
 var ALLOWED_THEMES = /* @__PURE__ */ new Set([
+  "kandyan",
+  "traditional",
+  "western",
+  "military",
   "ivory-letterpress",
   "emerald-foil",
   "botanical-linen",
@@ -333,7 +337,7 @@ var ALLOWED_THEMES = /* @__PURE__ */ new Set([
 ]);
 function normalizeTheme(raw) {
   const val = (raw || "").trim();
-  return ALLOWED_THEMES.has(val) ? val : "ivory-letterpress";
+  return ALLOWED_THEMES.has(val) ? val : "kandyan";
 }
 function cleanText(val, maxLen = 400) {
   if (typeof val !== "string") return "";

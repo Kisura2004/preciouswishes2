@@ -9,6 +9,10 @@ export interface RouteMetadata {
   canonicalPath?: string;
   ogType?: 'website' | 'article';
   ogImage?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
+  ogImageType?: string;
+  ogImageAlt?: string;
   noindex?: boolean;
 }
 
@@ -156,10 +160,15 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
     description: 'Browse curated digital greeting card templates for birthdays, weddings, anniversaries, and holidays with music. Choose your template and send wishes now!'
   },
   '/weddings': {
-    title: 'Digital Wedding Invitations & RSVP Concierge',
-    description: 'Launch private digital wedding invitations with Excel seating charts, guest table lookup, 4 stationery themes, and live RSVP exports today!',
-    keywords: 'digital wedding invitations, wedding rsvp concierge, online wedding invitation website, guest table finder, excel wedding guest list',
+    title: 'Sri Lankan Digital Wedding Invitations',
+    description: 'Bespoke Sri Lankan digital wedding invitations for Kandyan, Traditional, Western & Military weddings. Private table RSVP & Google Map — reserve today!',
+    keywords: 'Sri Lankan wedding invitations, Kandyan wedding invitation, Poruwa Nekath website, Sri Lanka military sabre arch wedding, digital wedding RSVP Sri Lanka',
     canonicalPath: '/weddings',
+    ogImage: `${BASE_APEX_URL}/assets/weddings/kandyan-couple-cartoon.webp`,
+    ogImageWidth: 1200,
+    ogImageHeight: 896,
+    ogImageType: 'image/webp',
+    ogImageAlt: 'Sri Lankan Digital Wedding Invitations — Kandyan, Traditional, Western & Military | PreciousWishes Weddings',
     noindex: false
   },
   '/weddings/login': {
@@ -507,10 +516,10 @@ export function getMetadataForPath(rawPath: string): ResolvedMetadata {
       canonicalUrl: resolvedCanonical,
       ogType: entry.ogType || 'website',
       ogImage: entry.ogImage || DEFAULT_OG_IMAGE,
-      ogImageWidth: 1200,
-      ogImageHeight: 630,
-      ogImageType: 'image/png',
-      ogImageAlt: `${entry.title} - Precious Wishes`,
+      ogImageWidth: entry.ogImageWidth || 1200,
+      ogImageHeight: entry.ogImageHeight || 630,
+      ogImageType: entry.ogImageType || 'image/png',
+      ogImageAlt: entry.ogImageAlt || `${entry.title} - Precious Wishes`,
       siteName: SEO_BRAND_NAME,
       twitterCard: 'summary_large_image',
       noindex: entry.noindex || false
@@ -806,18 +815,17 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
   if (normPath === '/weddings') {
     schemas.push({
       "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
+      "@type": "Service",
       "name": "PreciousWishes Weddings Atelier",
       "url": `${BASE_APEX_URL}/weddings`,
-      "applicationCategory": "LifestyleApplication",
-      "operatingSystem": "Web Browser",
-      "description": "Private digital wedding invitation suite featuring luxury stationery themes, custom couple URLs, Excel seating chart import, and interactive guest RSVP table lookup.",
-      "featureList": [
-        "Four curated stationery themes: Ivory Letterpress, Emerald Foil, Botanical Linen, Editorial Minimal",
-        "Private couple URL with search-engine noindex protection",
-        "Excel (.xlsx/.xls/.csv) guest seating import & live RSVP export",
-        "Day-of schedule timeline and Google Maps venue directions"
-      ]
+      "areaServed": "Sri Lanka",
+      "image": `${BASE_APEX_URL}/assets/weddings/kandyan-couple-cartoon.webp`,
+      "description": "Bespoke Sri Lankan digital wedding invitations across Kandyan Heritage, Traditional Classic, Western Elegance, and Military Honour themes with private table concierge, Google Map view, and calendar export.",
+      "offers": {
+        "@type": "Offer",
+        "price": "5000",
+        "description": "Up to 100 guest entries per wedding portal"
+      }
     });
     schemas.push({
       "@context": "https://schema.org",
@@ -825,18 +833,34 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How does guest table lookup stay completely private?",
+          "name": "How does the 5,000 pricing work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Every couple receives a private URL excluded from search indexing. Guests search their name to view only their matching party, table number, and reserved seat count."
+            "text": "Every bespoke wedding website is 5,000 as a single one-time fee covering up to 100 invited guest entries, all ceremony schedules, Google Map directions, calendar saving, and private RSVP collection."
           }
         },
         {
           "@type": "Question",
-          "name": "Can wedding planners import guests directly from Excel?",
+          "name": "Can one invitation cover both Poruwa timings and Homecoming?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Planners upload any .xlsx, .xls, or .csv spreadsheet containing Full Name, Table Number, Seat Count, and Group/Side columns and publish in one click."
+            "text": "Yes. Each itinerary accommodates exact Nekath times, morning Poruwa rituals, Magul Bera arrivals, Sabre Arch entrances, cocktail hours, and Homecoming (Gedara Yaama) details cleanly in one private link."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is our guest list kept strictly private?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every couple receives an unlisted private address excluded from search engines and free from advertising. Invited guests enter their own name to view only their reserved seats, assigned table number, and RSVP form."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do elderly relatives or overseas guests need an app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Never. Your invitation opens cleanly inside WhatsApp, Safari, or Chrome on any phone or desktop, with one-tap Save to Calendar and live Google Map directions."
           }
         }
       ]

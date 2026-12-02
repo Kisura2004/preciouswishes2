@@ -1,4 +1,8 @@
 export type WeddingDesignTheme =
+  | 'kandyan'
+  | 'traditional'
+  | 'western'
+  | 'military'
   | 'ivory-letterpress'
   | 'emerald-foil'
   | 'botanical-linen'
@@ -62,6 +66,9 @@ export interface WeddingThemeMeta {
   name: string;
   subtitle: string;
   description: string;
+  traditionNote: string;
+  attireGuide: string;
+  scheduleHighlights: string[];
   previewBg: string;
   previewBorder: string;
   previewAccent: string;
@@ -70,44 +77,80 @@ export interface WeddingThemeMeta {
 
 export const WEDDING_THEMES: WeddingThemeMeta[] = [
   {
-    id: 'ivory-letterpress',
-    name: 'Ivory Letterpress',
-    subtitle: 'Warm cotton paper & gold hairline framing',
-    description: 'Timeless ivory stationery embossed with classical serif typography and champagne gold rules.',
-    previewBg: 'bg-[#FAF6EE]',
-    previewBorder: 'border-[#C5A467]/60',
-    previewAccent: 'text-[#8B6B2E]',
-    previewText: 'text-[#2C241E]',
-  },
-  {
-    id: 'emerald-foil',
-    name: 'Emerald Foil',
-    subtitle: 'Deep botanical emerald-noir & champagne foil',
-    description: 'Candlelit estate aesthetic on rich dark spruce linen with luminous metallic gold double borders.',
-    previewBg: 'bg-[#0F261F]',
+    id: 'kandyan',
+    name: 'Kandyan Heritage',
+    subtitle: 'Crimson Velvet, Antique Gold & Nekath Precision',
+    description:
+      'Rooted in Kandyan royal court attire—deep maroon velvet and hand-gilded gold accents designed around Poruwa rituals and auspicious Nekath timings.',
+    traditionNote:
+      'Guided by astrologically timed Nekath milestones, Magul Bera drummers welcome the groom before ascending the carved Poruwa right foot first for betel offerings, Ran Nulsulan finger-binding, and Jayamangala Gatha.',
+    attireGuide: 'Kandyan Osariya with Nalalpata / Nilame Mulunduma or National Dress',
+    scheduleHighlights: [
+      'Auspicious Magul Bera welcome & Poruwa Nekath',
+      'Jayamangala Gatha & sacred water blessing',
+      'Traditional Kiribath offering, oil lamp & banquet',
+    ],
+    previewBg: 'bg-[#5A1221]',
     previewBorder: 'border-[#D4AF6A]/65',
-    previewAccent: 'text-[#E3C587]',
-    previewText: 'text-[#F5EFE2]',
+    previewAccent: 'text-[#F0D594]',
+    previewText: 'text-[#FFF9EF]',
   },
   {
-    id: 'botanical-linen',
-    name: 'Botanical Linen',
-    subtitle: 'Soft natural weave & monochrome olive sprig',
-    description: 'Calm garden estate invitation pairing fine-line botanical illustration with airy linen textures.',
-    previewBg: 'bg-[#F4F3EE]',
-    previewBorder: 'border-[#737C67]/45',
-    previewAccent: 'text-[#4F5B42]',
-    previewText: 'text-[#252B21]',
+    id: 'traditional',
+    name: 'Traditional Classic',
+    subtitle: 'Sandalwood Ivory, Brass Oil Lamp & Family Blessings',
+    description:
+      'Warm temple-ivory parchment and heirloom brass tones honoring multi-generational Sri Lankan Poruwa, Ashtaka, and Homecoming celebrations.',
+    traditionNote:
+      'Built for sacred family blessings: lighting the multi-tiered Karthu Pahan brass oil lamp, welcoming both families with betel leaves and traditional Kiribath, and celebrating Gedara Yaama (Homecoming).',
+    attireGuide: 'Traditional Saree, National Dress, Verti / Kurta, or Formal Sri Lankan Attire',
+    scheduleHighlights: [
+      'Karthu Pahan brass oil lamp lighting',
+      'Poruwa / cultural blessings & family gift exchange',
+      'Reception feast & Homecoming (Gedara Yaama)',
+    ],
+    previewBg: 'bg-[#FAF5E9]',
+    previewBorder: 'border-[#B88635]/55',
+    previewAccent: 'text-[#8C5E14]',
+    previewText: 'text-[#2A2218]',
   },
   {
-    id: 'editorial-minimal',
-    name: 'Editorial Minimal',
-    subtitle: 'Pure gallery stock & modern asymmetry',
-    description: 'Modern architectural typography bathed in generous negative space with razor-thin obsidian borders.',
+    id: 'western',
+    name: 'Western Elegance',
+    subtitle: 'Alabaster Silk, Champagne Foliage & Garden Vows',
+    description:
+      'Crisp editorial stock and soft sage framing tailored for Colombo cathedral aisles, Cinnamon Gardens estates, and sunlit coastal receptions.',
+    traditionNote:
+      'Structured gracefully around aisle processionals, vows and ring exchange, marriage register signing, lawn cocktails, speeches, cake cutting, and first-dance celebrations.',
+    attireGuide: 'Gowns, Tailored Suits, Lounge Wear, or Tropical Cocktail Attire',
+    scheduleHighlights: [
+      'Church / garden aisle vows & register signing',
+      'Lawn cocktails & family portrait hour',
+      'Seated dinner, speeches, cake cutting & dancing',
+    ],
     previewBg: 'bg-white',
-    previewBorder: 'border-stone-900',
-    previewAccent: 'text-stone-600',
+    previewBorder: 'border-stone-300',
+    previewAccent: 'text-[#4F5D4E]',
     previewText: 'text-stone-950',
+  },
+  {
+    id: 'military',
+    name: 'Military Honour',
+    subtitle: 'Regimental Navy, Ceremonial Dress White & Brass Sabres',
+    description:
+      'Distinguished midnight navy and ceremonial brass accents crafted for Sri Lanka Army, Navy, and Air Force commissioned officer weddings.',
+    traditionNote:
+      'Combines morning Poruwa or civil registration with the grand Sabre Arch (Guard of Honour)—where fellow officers raise crossed swords over the couple through the final blade salute and sword cake-cutting.',
+    attireGuide: 'No. 1 Ceremonial Uniform, Service Dress, Lounge Suit, or Evening Saree',
+    scheduleHighlights: [
+      'Morning Poruwa / ceremony arrival',
+      'Guard of Honour & Sabre Arch ballroom entrance',
+      'Sword cake-cutting, Officer’s Mess toast & dinner',
+    ],
+    previewBg: 'bg-[#0C1829]',
+    previewBorder: 'border-[#D4B062]/60',
+    previewAccent: 'text-[#E5C67E]',
+    previewText: 'text-[#F5F1E8]',
   },
 ];
 

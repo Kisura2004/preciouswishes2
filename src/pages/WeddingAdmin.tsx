@@ -166,7 +166,7 @@ export default function WeddingAdmin() {
   const [welcomeMessage, setWelcomeMessage] = useState(
     'Together with our families, we joyfully invite you to celebrate our wedding day.'
   );
-  const [designTheme, setDesignTheme] = useState<WeddingDesignTheme>('ivory-letterpress');
+  const [designTheme, setDesignTheme] = useState<WeddingDesignTheme>('kandyan');
   const [schedule, setSchedule] = useState<WeddingScheduleItem[]>([
     { time: '4:00 PM', title: 'Ceremony Arrival & Seating', description: 'Soft string prelude in the garden courtyard.' },
     { time: '4:30 PM', title: 'Wedding Vows & Exchange of Rings', description: 'Ceremony followed by family portraits.' },

@@ -1129,26 +1129,60 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
     `;
   }
 
-  // STANDALONE WEDDINGS ATELIER DISCOVERY PAGE (Zero e-card header/footer/links)
+  // STANDALONE WEDDINGS ATELIER DISCOVERY PAGE (Zero e-card chrome & zero admin login links)
   if (p === "/weddings") {
     return `
-      <header style="height: 64px; border-bottom: 1px solid #e7e5e4; padding: 0 24px; background: #faf8f4; display: flex; justify-content: space-between; align-items: center; font-family: sans-serif;">
-        <a href="/weddings" style="font-size: 18px; font-weight: bold; color: #1c1917; text-decoration: none; font-family: serif;">Weddings Atelier</a>
+      <header style="height: 64px; border-bottom: 1px solid #e7e5e4; padding: 0 24px; background: #faf7f1; display: flex; justify-content: space-between; align-items: center; font-family: sans-serif;">
+        <a href="/weddings" style="font-size: 18px; font-weight: bold; color: #1c1917; text-decoration: none; font-family: serif;">PreciousWishes Weddings</a>
         <nav style="display: flex; gap: 18px; font-size: 13px; align-items: center;">
-          <a href="/weddings#themes" style="color: #44403c; text-decoration: none;">Stationery Themes</a>
-          <a href="/weddings#features" style="color: #44403c; text-decoration: none;">Excel &amp; RSVP Suite</a>
-          <a href="/admin" style="color: #E3C587; background: #0F261F; padding: 8px 14px; border-radius: 10px; font-weight: bold; text-decoration: none;">Studio Sign In</a>
+          <a href="/weddings#themes" style="color: #44403c; text-decoration: none;">Themes</a>
+          <a href="/weddings#experience" style="color: #44403c; text-decoration: none;">Guest Experience</a>
+          <a href="/weddings#pricing" style="color: #44403c; text-decoration: none;">Pricing</a>
+          <a href="/weddings#faq" style="color: #44403c; text-decoration: none;">FAQ</a>
+          <a href="mailto:hello@preciouswishes.com" style="color: #F5E3B3; background: #5A1221; padding: 8px 16px; border-radius: 999px; font-weight: bold; text-decoration: none;">Book Inquiry</a>
         </nav>
       </header>
       <main style="max-width: 960px; margin: 0 auto; padding: 48px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
-        <h1 style="font-size: 38px; font-weight: bold; font-family: serif; margin-bottom: 14px;">Luxury Digital Wedding Invitations &amp; Guest Table Concierge</h1>
-        <p style="font-size: 16px; color: #57534e; margin-bottom: 24px;">Create private custom-slug wedding invitations with tactile envelope unboxing, day-of schedule timelines, Google Maps venue directions, four stationery themes (Ivory Letterpress, Emerald Foil, Botanical Linen, Editorial Minimal), Excel guest list import, private name table lookup, and live RSVP .xlsx exports.</p>
-        <section style="background: #fff; border: 1px solid #e7e5e4; border-radius: 20px; padding: 24px; margin-bottom: 24px;">
-          <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 10px;">Built Strictly for Weddings &amp; Event Planners</h2>
-          <p style="font-size: 14px; color: #57534e;">Upload any .xlsx, .xls, or .csv seating chart containing Full Name, Table Number, Seat Count, and Group/Side. Publish a private couple portal excluded from public search engines with zero advertisements.</p>
-          <p style="margin-top: 14px;">
-            <a href="/admin" style="color: #0F261F; font-weight: bold;">Sign In to Weddings Studio →</a>
-          </p>
+        <section>
+          <p style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #6E182A; font-weight: bold;">Sri Lankan Wedding Stationery House</p>
+          <h1 style="font-size: 38px; font-weight: bold; font-family: serif; margin: 8px 0 14px;">Crafted Digital Invitations for Ceylon’s Timeless Ceremonies</h1>
+          <p style="font-size: 16px; color: #57534e; margin-bottom: 24px;">Designed around the rhythm of Sri Lankan weddings—from auspicious Kandyan Nekath timings and Poruwa blessings to coastal Western lawns, classic Homecomings, and Officer Guard of Honour Sabre Arches.</p>
+          <img src="/assets/weddings/kandyan-couple-cartoon.webp" alt="Cartoon illustration of a Sri Lankan Kandyan wedding couple in Nilame and Osariya attire under a Poruwa arch" width="1200" height="896" style="max-width: 100%; height: auto; border-radius: 20px; border: 1px solid #d6c5a3;" />
+        </section>
+
+        <section id="themes" style="margin-top: 40px;">
+          <h2 style="font-size: 26px; font-weight: bold; font-family: serif; margin-bottom: 12px;">Tailored to Four Sri Lankan Wedding Traditions</h2>
+          <ul>
+            <li><strong>Kandyan Heritage:</strong> Rooted in Kandyan royal court attire—deep maroon velvet and hand-gilded gold accents designed around Poruwa rituals, Magul Bera drummers, Ran Nulsulan finger-binding, Jayamangala Gatha blessings, and auspicious Nekath timings.</li>
+            <li><strong>Traditional Classic:</strong> Warm temple-ivory parchment and brass oil lamp (Karthu Pahan) aesthetic honoring multi-generational Sri Lankan Poruwa, Ashtaka, Kiribath hospitality, and Homecoming (Gedara Yaama) celebrations.</li>
+            <li><strong>Western Elegance:</strong> Crisp editorial stock and soft sage framing tailored for Colombo cathedral aisles, garden lawns, vows, marriage register signing, cocktails, cake cutting, and evening receptions.</li>
+            <li><strong>Military Honour:</strong> Midnight navy and ceremonial brass accents crafted for Sri Lanka Army, Navy, and Air Force commissioned officer weddings featuring Guard of Honour crossed Sabre Arches and Officer’s Mess toasts.</li>
+          </ul>
+        </section>
+
+        <section id="experience" style="margin-top: 36px;">
+          <h2 style="font-size: 26px; font-weight: bold; font-family: serif; margin-bottom: 12px;">Graceful Guest Experience Across Sri Lanka &amp; Abroad</h2>
+          <ol>
+            <li><strong>Nekath &amp; Event Schedule:</strong> Highlight auspicious Poruwa timings, Magul Bera arrivals, Sabre Arch entrances, and dinner milestones clearly.</li>
+            <li><strong>Google Map Venue View:</strong> Embedded interactive Google Map of your hotel or estate paired with direct turn-by-turn directions.</li>
+            <li><strong>One-Tap Calendar Save:</strong> Save wedding details directly to Apple Calendar, Outlook, or Google Calendar in seconds.</li>
+            <li><strong>Private Table Finder &amp; RSVP:</strong> Invited guests enter their name to view only their reserved seats and table number, confirm attendance, add dietary notes, and leave warm wishes.</li>
+          </ol>
+        </section>
+
+        <section id="pricing" style="margin-top: 36px; background: #fff; border: 2px solid #5A1221; border-radius: 20px; padding: 28px;">
+          <h2 style="font-size: 26px; font-weight: bold; font-family: serif; margin-bottom: 8px;">5,000 for 100 Guest Entries</h2>
+          <p style="font-size: 14px; color: #57534e;">One-time fee per wedding portal covering up to 100 guest entries, custom private URL (preciouswishes.com/yourname), choice of all 4 Sri Lankan editions, embedded Google Map, calendar export, live RSVP tracking, and ad-free search-excluded privacy. Larger banquets scale cleanly at 5,000 per additional 100 entries.</p>
+        </section>
+
+        <section id="faq" style="margin-top: 36px;">
+          <h2 style="font-size: 26px; font-weight: bold; font-family: serif; margin-bottom: 12px;">Frequently Asked Questions</h2>
+          <h3>How does the 5,000 pricing work?</h3>
+          <p>Every bespoke wedding website is 5,000 one-time for up to 100 guest entries including schedules, Google Map directions, calendar saving, and RSVP collection.</p>
+          <h3>Can one invitation cover both Poruwa timings and Homecoming?</h3>
+          <p>Yes. Each itinerary accommodates exact Nekath times, Poruwa rituals, Sabre Arch entrances, and Gedara Yaama Homecoming details in one private link.</p>
+          <h3>How is our guest list kept strictly private?</h3>
+          <p>Each couple receives an unlisted ad-free address excluded from search engines; guests enter their own name to see only their reserved seats and table number.</p>
         </section>
       </main>
     `;
@@ -1283,16 +1317,28 @@ export function renderHtmlWithSeo(reqPath: string, rawHtml: string, hostHeader?:
     html = html.replace("</head>", `\n    <meta property="og:image" content="${meta.ogImage}" />\n  </head>`);
   }
 
+  if (html.includes('property="og:image:secure_url"')) {
+    html = html.replace(/<meta property="og:image:secure_url" content=".*?" \/>/s, `<meta property="og:image:secure_url" content="${meta.ogImage}" />`);
+  }
+
   if (html.includes('property="og:image:width"')) {
-    html = html.replace(/<meta property="og:image:width" content=".*?" \/>/s, `<meta property="og:image:width" content="1200" />`);
+    html = html.replace(/<meta property="og:image:width" content=".*?" \/>/s, `<meta property="og:image:width" content="${meta.ogImageWidth}" />`);
   } else {
-    html = html.replace("</head>", `\n    <meta property="og:image:width" content="1200" />\n  </head>`);
+    html = html.replace("</head>", `\n    <meta property="og:image:width" content="${meta.ogImageWidth}" />\n  </head>`);
   }
 
   if (html.includes('property="og:image:height"')) {
-    html = html.replace(/<meta property="og:image:height" content=".*?" \/>/s, `<meta property="og:image:height" content="630" />`);
+    html = html.replace(/<meta property="og:image:height" content=".*?" \/>/s, `<meta property="og:image:height" content="${meta.ogImageHeight}" />`);
   } else {
-    html = html.replace("</head>", `\n    <meta property="og:image:height" content="630" />\n  </head>`);
+    html = html.replace("</head>", `\n    <meta property="og:image:height" content="${meta.ogImageHeight}" />\n  </head>`);
+  }
+
+  if (html.includes('property="og:image:type"')) {
+    html = html.replace(/<meta property="og:image:type" content=".*?" \/>/s, `<meta property="og:image:type" content="${meta.ogImageType}" />`);
+  }
+
+  if (html.includes('property="og:image:alt"')) {
+    html = html.replace(/<meta property="og:image:alt" content=".*?" \/>/s, `<meta property="og:image:alt" content="${meta.ogImageAlt}" />`);
   }
 
   // Twitter Card Tags (summary_large_image)
@@ -1324,6 +1370,10 @@ export function renderHtmlWithSeo(reqPath: string, rawHtml: string, hostHeader?:
     html = html.replace(/<meta property="twitter:image" content=".*?" \/>/s, `<meta property="twitter:image" content="${meta.ogImage}" />`);
   } else {
     html = html.replace("</head>", `\n    <meta property="twitter:image" content="${meta.ogImage}" />\n  </head>`);
+  }
+
+  if (html.includes('property="twitter:image:alt"')) {
+    html = html.replace(/<meta property="twitter:image:alt" content=".*?" \/>/s, `<meta property="twitter:image:alt" content="${meta.ogImageAlt}" />`);
   }
 
   // Favicon & Web Manifest Injection (unified 48px multiples + SVG matching index.html)
@@ -1371,6 +1421,14 @@ export function renderHtmlWithSeo(reqPath: string, rawHtml: string, hostHeader?:
     } else {
       html = html.replace('</head>', `\n    <meta name="robots" content="noindex, follow" />\n  </head>`);
     }
+  }
+
+  // Preload the Kandyan couple showcase on /weddings instead of the e-card logo
+  if ((cleanPath || "/") === "/weddings") {
+    html = html.replace(
+      'href="/logo.webp"',
+      'href="/assets/weddings/kandyan-couple-cartoon.webp"'
+    );
   }
 
   // Pre-render HTML body into <div id="root">
