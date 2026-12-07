@@ -103,7 +103,7 @@ export default function Templates() {
           Greeting Card <span className="font-serif italic text-stone-950 font-light">Templates</span>
         </h1>
         <p className="text-sm font-light text-stone-500 leading-relaxed">
-          Select any template below to launch the editor canvas instantly. Every design comes pre-loaded with beautiful typography, high-resolution photography, and comforting musical soundtracks.
+          Pick a design and customize it in seconds.
         </p>
       </div>
 
@@ -114,9 +114,6 @@ export default function Templates() {
             <h2 className="text-2xl font-serif text-stone-900">
               Featured Card Templates
             </h2>
-            <p className="text-xs text-stone-500 font-light mt-1">
-              Click "Use Template" on any card to open and edit it in the interactive canvas.
-            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-4 text-xs shrink-0">
@@ -335,7 +332,7 @@ export default function Templates() {
               Browse By Category
             </h2>
             <p className="text-xs text-stone-500 font-light mt-0.5">
-              Jump directly to dedicated occasion guides and curated wishes, or open the blank studio canvas.
+              Explore cards by occasion.
             </p>
           </div>
           <Link

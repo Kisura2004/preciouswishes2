@@ -1355,10 +1355,7 @@ export default function CardOpeningSimulation({
                   <div className="h-8 w-8 rounded-full bg-amber-50 text-amber-700 flex items-center justify-center">
                     <Disc size={15} />
                   </div>
-                  <div>
-                    <h3 className="text-xs font-mono uppercase tracking-wider font-extrabold text-[#372d30]">Composer & Sound Chimes</h3>
-                    <p className="text-[10px] text-stone-550 leading-relaxed font-sans">100% Client synthesized sound board. No network dependency.</p>
-                  </div>
+                  <h3 className="text-xs font-mono uppercase tracking-wider font-extrabold text-[#372d30]">Card Music</h3>
                 </div>
 
                 <div className="space-y-4 text-xs font-sans">
@@ -1375,10 +1372,10 @@ export default function CardOpeningSimulation({
                       </button>
                       <div>
                         <span className="font-bold text-stone-850 text-[11px] block uppercase font-mono">
-                          {isPlaying ? 'Synthesizer Active' : 'Audition Paused'}
+                          {isPlaying ? 'Playing' : 'Paused'}
                         </span>
                         <span className="text-[10px] text-stone-550 truncate max-w-[200px] block">
-                          {activeTrack === 'none' ? 'Silent Mode' : MELODIES[activeTrack]?.title || activeTrack}
+                          {activeTrack === 'none' ? 'Silent' : MELODIES[activeTrack]?.title || activeTrack}
                         </span>
                       </div>
                     </div>
@@ -1426,15 +1423,15 @@ export default function CardOpeningSimulation({
 
                   {/* Instrument Style choices */}
                   <div className="space-y-1.5">
-                    <label className="text-[9px] uppercase tracking-wider font-bold text-stone-500 font-mono">Chime Oscillator Tone Instrument Style</label>
+                    <label className="text-[9px] uppercase tracking-wider font-bold text-stone-500 font-mono">Instrument</label>
                     <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
                       {[
                         { id: 'celeste', label: 'Celeste', desc: 'Music box' },
-                        { id: 'flute', label: 'Flute', desc: 'Acoustic woodwind' },
-                        { id: 'violin', label: 'Violin', desc: 'Solo bowed strings' },
-                        { id: 'chime', label: 'Bells', desc: 'Symphonic bells' },
-                        { id: 'ambient', label: 'Pad', desc: 'Warm slow swell' },
-                        { id: 'arcade', label: 'Chiptune', desc: 'Retro 8-bit' }
+                        { id: 'flute', label: 'Flute', desc: 'Woodwind' },
+                        { id: 'violin', label: 'Violin', desc: 'Strings' },
+                        { id: 'chime', label: 'Bells', desc: 'Chimes' },
+                        { id: 'ambient', label: 'Pad', desc: 'Warm' },
+                        { id: 'arcade', label: 'Retro', desc: '8-bit' }
                       ].map((inst) => (
                         <button
                           key={inst.id}
@@ -1456,7 +1453,7 @@ export default function CardOpeningSimulation({
 
                   {/* Composition Note Sequence selections */}
                   <div className="space-y-1.5">
-                    <label className="text-[9px] uppercase tracking-wider font-bold text-stone-500 font-mono">Custom Preset Melody Composition</label>
+                    <label className="text-[9px] uppercase tracking-wider font-bold text-stone-500 font-mono">Song</label>
                     <div className="grid grid-cols-2 gap-1.5 max-h-[140px] overflow-y-auto pr-1">
                       <button
                         onClick={() => {
@@ -1468,7 +1465,7 @@ export default function CardOpeningSimulation({
                           : 'border-stone-200 bg-white text-stone-700 hover:bg-stone-50'
                           }`}
                       >
-                        <span>Silent (No chimes)</span>
+                        <span>Silent</span>
                       </button>
                       {Object.entries(MELODIES).map(([id, melody]) => (
                         <button
@@ -1485,12 +1482,7 @@ export default function CardOpeningSimulation({
                             : 'border-stone-200 bg-white text-stone-700 hover:bg-stone-55'
                             }`}
                         >
-                          <div className="truncate pr-2">
-                            <span className="truncate block font-bold">{melody.title}</span>
-                            <span className="text-[9px] text-stone-500 font-normal block truncate">
-                              {melody.orchestration}
-                            </span>
-                          </div>
+                          <span className="truncate pr-2 font-bold">{melody.title}</span>
                           {activeTrack === id && <span className="h-2 w-2 rounded-full bg-amber-500 shrink-0" />}
                         </button>
                       ))}

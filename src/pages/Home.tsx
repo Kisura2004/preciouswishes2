@@ -292,7 +292,7 @@ export default function Home() {
                 Choose a Card Template
               </h2>
               <p className="text-xs text-stone-500 font-light mt-1">
-                Search by occasion or style, preview how it looks, and click Use Template to edit text and music.
+                Pick a template below to preview or customize.
               </p>
             </div>
 
@@ -526,112 +526,63 @@ export default function Home() {
         </div>
       </section>
 
-      {/* EDITORIAL CRAFT, ETIQUETTE GUIDE & FAQS SECTION */}
-      <section className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 pt-2 space-y-8">
-        <div className="bg-white border border-stone-200 rounded-3xl p-6 sm:p-10 space-y-8 shadow-xs">
-          <div className="space-y-3 max-w-3xl">
-            <div className="flex items-center gap-2 text-amber-800 text-xs font-mono font-bold uppercase tracking-widest">
-              <BookOpen size={14} />
-              <span>PreciousWishes Digital Stationery &amp; Etiquette Guide</span>
+      {/* SIMPLIFIED QUIET EDITORIAL & FAQ STRIP */}
+      <section className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 pt-2">
+        <div className="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-7 space-y-3">
+            <div className="flex items-center gap-2 text-amber-800 text-[11px] font-mono font-bold uppercase tracking-widest">
+              <BookOpen size={13} />
+              <span>Craft &amp; Privacy</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-serif text-stone-950">
-              How Thoughtful Words &amp; Tactile 3D Stationery Turn Brief Texts Into Keepsakes
+            <h2 className="text-xl sm:text-2xl font-serif text-stone-950 leading-snug">
+              Digital Stationery Made to Feel Personal
             </h2>
-            <p className="text-xs sm:text-sm text-stone-600 font-light leading-relaxed">
-              Most messages today disappear inside fast-moving group chats within minutes. PreciousWishes pairs 500&times;700 portrait editorial stationery&mdash;Vintage Letterpress, Botanical Linen, Midnight Gold, and festive Winter editions&mdash;with interactive 3D wax-seal envelopes and gentle instrumental melodies. Every card opens cleanly inside a recipient&apos;s phone browser via a short /c/ link, keeping sentiment focused without paywalls or logins.
+            <p className="text-xs sm:text-sm text-stone-600 font-light leading-relaxed max-w-2xl">
+              PreciousWishes pairs portrait stationery, 3D wax-seal envelopes, and gentle melodies into lightweight links that open directly in any browser&mdash;free and private with no login required.
             </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <article className="p-5 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-2">
-              <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-amber-800">Birthdays</span>
-              <h3 className="text-base font-serif font-bold text-stone-900">Go Beyond &ldquo;HBD&rdquo;</h3>
-              <p className="text-xs text-stone-600 font-light leading-relaxed">
-                Name one trait you admire or a small adventure from the past year. Pairing a portrait cake card with celebratory music makes milestone birthdays unforgettable.
-              </p>
-              <Link to="/templates/birthday" className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-800 hover:underline pt-1">
-                <span>Birthday Card Guides</span>
-                <ArrowRight size={11} />
+            <div className="flex flex-wrap items-center gap-4 pt-2 text-xs font-bold">
+              <Link to="/templates" className="text-amber-800 hover:text-amber-950 underline">
+                Browse Templates &rarr;
               </Link>
-            </article>
-
-            <article className="p-5 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-2">
-              <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-red-700">Holidays &amp; Christmas</span>
-              <h3 className="text-base font-serif font-bold text-stone-900">Seasonal Peace &amp; Snowfall</h3>
-              <p className="text-xs text-stone-600 font-light leading-relaxed">
-                Bridge long distances across time zones during winter holidays with our interactive Christmas Card Studio featuring snowfall, pine candlelight, and chimes.
-              </p>
-              <Link to="/christmas" className="inline-flex items-center gap-1 text-[11px] font-bold text-red-700 hover:underline pt-1">
-                <span>Christmas Card Studio</span>
-                <ArrowRight size={11} />
+              <Link to="/blog" className="text-stone-700 hover:text-stone-950 underline">
+                Writing Guides &rarr;
               </Link>
-            </article>
-
-            <article className="p-5 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-2">
-              <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-emerald-800">Thank You &amp; Kindness</span>
-              <h3 className="text-base font-serif font-bold text-stone-900">Specific Gratitude Lasts</h3>
-              <p className="text-xs text-stone-600 font-light leading-relaxed">
-                Sending a prompt thank-you note after dinner, mentorship, or help during a busy week signals genuine respect and care.
-              </p>
-              <Link to="/templates/thank-you" className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 hover:underline pt-1">
-                <span>Thank You Templates</span>
-                <ArrowRight size={11} />
+              <Link to="/editorial-policy" className="text-stone-700 hover:text-stone-950 underline">
+                Editorial Standards &rarr;
               </Link>
-            </article>
-
-            <article className="p-5 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-2">
-              <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-indigo-700">10-Second Wishes</span>
-              <h3 className="text-base font-serif font-bold text-stone-900">Encourage Friends Instantly</h3>
-              <p className="text-xs text-stone-600 font-light leading-relaxed">
-                Celebrating good news, wishing luck before an interview, or cheering up a tired friend takes ten seconds in Quick Wish with zero login.
-              </p>
-              <Link to="/quick" className="inline-flex items-center gap-1 text-[11px] font-bold text-indigo-700 hover:underline pt-1">
-                <span>Open Quick Wish</span>
-                <ArrowRight size={11} />
-              </Link>
-            </article>
-          </div>
-
-          <div className="border-t border-stone-100 pt-6 grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="space-y-1.5">
-              <h3 className="text-sm font-serif font-bold text-stone-900">What is PreciousWishes?</h3>
-              <p className="text-xs text-stone-600 font-light leading-relaxed">
-                An independent, 100% free online greeting card studio combining editorial stationery design, 3D wax-seal envelope unboxing, and Web Audio soundscapes without paywalls or sign-ups.
-              </p>
-            </div>
-            <div className="space-y-1.5">
-              <h3 className="text-sm font-serif font-bold text-stone-900">How fast can I send a quick wish?</h3>
-              <p className="text-xs text-stone-600 font-light leading-relaxed">
-                Under 10 seconds in <Link to="/quick" className="font-semibold text-amber-800 hover:underline">Quick Wish</Link>. Recipients tap your short /c/ link in WhatsApp, iMessage, SMS, or email with zero app downloads or accounts.
-              </p>
-            </div>
-            <div className="space-y-1.5">
-              <h3 className="text-sm font-serif font-bold text-stone-900">How is card privacy handled?</h3>
-              <p className="text-xs text-stone-600 font-light leading-relaxed">
-                No user accounts or email addresses are required. Personal short links use strict noindex tags so private wishes stay between you and your recipient.
-              </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-4 pt-1 text-xs font-bold border-t border-stone-100">
-            <Link to="/templates" className="text-amber-800 hover:text-amber-950 underline">
-              Browse Card Templates &rarr;
-            </Link>
-            <Link to="/wishes" className="text-stone-700 hover:text-stone-950 underline">
-              200+ Wishes Library &rarr;
-            </Link>
-            <Link to="/blog" className="text-stone-700 hover:text-stone-950 underline">
-              Read the PreciousWishes Blog &rarr;
-            </Link>
-            <Link to="/faq" className="text-stone-700 hover:text-stone-950 underline">
-              FAQ &rarr;
-            </Link>
-            <Link to="/about" className="text-stone-700 hover:text-stone-950 underline">
-              About &amp; Editorial Story &rarr;
-            </Link>
-            <Link to="/editorial-policy" className="text-stone-700 hover:text-stone-950 underline">
-              Editorial Policy &amp; Curation Log &rarr;
-            </Link>
+          <div className="lg:col-span-5 divide-y divide-stone-100 border-t lg:border-t-0 lg:border-l border-stone-100 pt-4 lg:pt-0 lg:pl-8">
+            <details className="group py-2.5">
+              <summary className="flex items-center justify-between gap-3 text-xs sm:text-sm font-serif font-semibold text-stone-900 cursor-pointer list-none">
+                <span>Is PreciousWishes completely free?</span>
+                <span className="text-stone-400 group-open:rotate-180 transition-transform text-xs">&#9662;</span>
+              </summary>
+              <p className="text-xs text-stone-600 font-light leading-relaxed pt-2">
+                Yes&mdash;designing templates, adding music, downloading PNGs, and sharing 3D greeting links are 100% free with zero sign-ups or subscriptions.
+              </p>
+            </details>
+
+            <details className="group py-2.5">
+              <summary className="flex items-center justify-between gap-3 text-xs sm:text-sm font-serif font-semibold text-stone-900 cursor-pointer list-none">
+                <span>Do recipients need an app or account?</span>
+                <span className="text-stone-400 group-open:rotate-180 transition-transform text-xs">&#9662;</span>
+              </summary>
+              <p className="text-xs text-stone-600 font-light leading-relaxed pt-2">
+                No. Recipients simply tap your short link on WhatsApp, iMessage, SMS, or email to open the interactive 3D card directly in their browser.
+              </p>
+            </details>
+
+            <details className="group py-2.5">
+              <summary className="flex items-center justify-between gap-3 text-xs sm:text-sm font-serif font-semibold text-stone-900 cursor-pointer list-none">
+                <span>How is card privacy handled?</span>
+                <span className="text-stone-400 group-open:rotate-180 transition-transform text-xs">&#9662;</span>
+              </summary>
+              <p className="text-xs text-stone-600 font-light leading-relaxed pt-2">
+                Personal shared card links require no accounts and carry strict <code className="font-mono text-[11px]">noindex</code> tags so private notes stay strictly between you and your recipient.
+              </p>
+            </details>
           </div>
         </div>
 

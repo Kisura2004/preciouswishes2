@@ -192,7 +192,7 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
                   ? 'bg-amber-100/90 text-amber-950 border-amber-300 shadow-2xs font-bold'
                   : 'bg-stone-50 hover:bg-stone-100 text-stone-700 border-stone-200'
               }`}
-              title="Preview 3-piece live band soundtrack"
+              title="Listen to preview"
             >
               {isPlayingAudio ? (
                 <>
@@ -202,14 +202,12 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
               ) : (
                 <>
                   <Volume2 size={14} className="text-stone-600 shrink-0" />
-                  <span className="truncate">Listen to Music ({template.design.musicInstrument || 'Live Trio'})</span>
+                  <span className="truncate">Play Music</span>
                 </>
               )}
             </button>
           ) : (
-            <div className="hidden sm:block text-[11px] text-stone-400 italic">
-              Handcrafted stationery
-            </div>
+            <div className="hidden sm:block" />
           )}
 
           <div className="flex items-center gap-2">

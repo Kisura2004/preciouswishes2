@@ -403,10 +403,92 @@ export default function Create() {
     }
   }, [searchParams]);
 
-  // Filter templates
+  // Normalize occasion aliases so hyphenated (thank-you) and compact (thankyou) templates match uniformly
+  const normalizeOccasionKey = (val?: string): string => {
+    const key = (val || '').toLowerCase().trim();
+    if (key === 'thankyou' || key === 'thank-you') return 'thank-you';
+    if (key === 'getwell' || key === 'get-well') return 'get-well';
+    if (key === 'goodluck' || key === 'good-luck') return 'good-luck';
+    return key;
+  };
+
   const filteredTemplates = QUICK_BUILD_TEMPLATES.filter((tpl) => {
-    return templateOccasionFilter === 'all' || tpl.occasion === templateOccasionFilter;
+    if (templateOccasionFilter === 'all') return true;
+    if (templateOccasionFilter === 'pinterest-atelier') return tpl.id.startsWith('pinterest-');
+    const normFilter = normalizeOccasionKey(templateOccasionFilter);
+    return (
+      normalizeOccasionKey(tpl.occasion) === normFilter ||
+      normalizeOccasionKey(tpl.category) === normFilter
+    );
   });
+
+  const handleApplyTemplate = (tpl: (typeof QUICK_BUILD_TEMPLATES)[number]) => {
+    const copy = JSON.parse(JSON.stringify(tpl.design));
+    copy.aspectRatio = copy.aspectRatio || 'portrait';
+    setDesign(copy, true);
+    setSelectedElementId(null);
+    setActivePanelTab('inspector');
+  };
+
+  const handleApplyTemplateBackdrop = (tpl: (typeof QUICK_BUILD_TEMPLATES)[number]) => {
+    setDesign((prev) => ({
+      ...prev,
+      backgroundImage: tpl.design.backgroundImage,
+      backgroundImageOpacity: tpl.design.backgroundImageOpacity ?? 85,
+      backgroundImageBlur: tpl.design.backgroundImageBlur ?? 0,
+      backgroundImageBrightness: 100,
+      backgroundImageContrast: 100,
+      backgroundImageFit: 'cover',
+      backgroundGradient: undefined,
+    }));
+  };
+
+  const renderMediaSubTabs = () => {
+    const mediaSubTabs: Array<{
+      id: 'template_bgs' | 'stock' | 'upload' | 'cakes' | 'graphics';
+      label: string;
+      icon: React.ComponentType<{ size?: number; className?: string }>;
+    }> = [
+      { id: 'template_bgs', label: 'Backdrops', icon: LayoutTemplate },
+      { id: 'stock', label: 'Stock', icon: Search },
+      { id: 'upload', label: 'Uploads', icon: Upload },
+      { id: 'cakes', label: 'Cakes', icon: CakeIcon },
+      { id: 'graphics', label: 'Stickers', icon: Smile },
+    ];
+
+    return (
+      <div className="flex gap-1 bg-stone-100 p-0.5 rounded-xl border border-stone-200 overflow-x-auto no-scrollbar">
+        {mediaSubTabs.map((sub) => {
+          const Icon = sub.icon;
+          const isCurrent =
+            sub.id === 'graphics'
+              ? activePanelTab === 'graphics'
+              : activePanelTab === 'photos' && photosSubView === sub.id;
+
+          return (
+            <button
+              key={sub.id}
+              type="button"
+              onClick={() => {
+                if (sub.id === 'graphics') {
+                  setActivePanelTab('graphics');
+                } else {
+                  setActivePanelTab('photos');
+                  setPhotosSubView(sub.id);
+                }
+              }}
+              className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap ${
+                isCurrent ? 'bg-stone-900 text-white shadow-3xs' : 'text-stone-600 hover:text-stone-900'
+              }`}
+            >
+              <Icon size={12} className={isCurrent ? 'text-amber-400' : 'text-stone-500'} />
+              <span>{sub.label}</span>
+            </button>
+          );
+        })}
+      </div>
+    );
+  };
 
   const handleAddNewText = (type: 'heading' | 'subheading' | 'body' = 'body') => {
     const textId = 'txt_' + Math.random().toString(36).substring(2, 9);
@@ -2154,53 +2236,7 @@ export default function Create() {
             {/* 3. PHOTOS & MEDIA TAB (Upload, Camera, Stock Photos, and Celebration Cakes) */}
             {activePanelTab === 'photos' && (
               <div className="space-y-4 text-left">
-                {/* Subview Navigation */}
-                <div className="flex gap-1 bg-stone-100 p-0.5 rounded-xl border border-stone-200 overflow-x-auto no-scrollbar">
-                  <button
-                    type="button"
-                    onClick={() => setPhotosSubView('template_bgs')}
-                    className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap ${photosSubView === 'template_bgs' ? 'bg-stone-900 text-white shadow-3xs' : 'text-stone-600 hover:text-stone-900'
-                      }`}
-                  >
-                    <LayoutTemplate size={12} className={photosSubView === 'template_bgs' ? 'text-amber-400' : 'text-amber-600'} />
-                    <span>Template Backdrops</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setPhotosSubView('stock')}
-                    className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap ${photosSubView === 'stock' ? 'bg-stone-900 text-white shadow-3xs' : 'text-stone-600 hover:text-stone-900'
-                      }`}
-                  >
-                    <Search size={12} />
-                    <span>Stock Photos</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setPhotosSubView('upload')}
-                    className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap ${photosSubView === 'upload' ? 'bg-stone-900 text-white shadow-3xs' : 'text-stone-600 hover:text-stone-900'
-                      }`}
-                  >
-                    <Upload size={12} />
-                    <span>Uploads</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setPhotosSubView('cakes')}
-                    className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap ${photosSubView === 'cakes' ? 'bg-stone-900 text-white shadow-3xs' : 'text-stone-600 hover:text-stone-900'
-                      }`}
-                  >
-                    <CakeIcon size={12} />
-                    <span>Cakes</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActivePanelTab('graphics')}
-                    className="flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap text-stone-600 hover:text-stone-900"
-                  >
-                    <Smile size={12} className="text-amber-600" />
-                    <span>Stickers</span>
-                  </button>
-                </div>
+                {renderMediaSubTabs()}
 
                 {/* Subview 0: Template Stock Backdrops */}
                 {photosSubView === 'template_bgs' && (
@@ -2517,60 +2553,7 @@ export default function Create() {
             {/* 4. GRAPHICS & STICKERS TAB (Accessible directly under Media) */}
             {activePanelTab === 'graphics' && (
               <div className="space-y-3.5 text-left">
-                <div className="flex gap-1 bg-stone-100 p-0.5 rounded-xl border border-stone-200 overflow-x-auto no-scrollbar">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setActivePanelTab('photos');
-                      setPhotosSubView('template_bgs');
-                    }}
-                    className="flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap text-stone-600 hover:text-stone-900"
-                  >
-                    <LayoutTemplate size={12} className="text-amber-600" />
-                    <span>Backdrops</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setActivePanelTab('photos');
-                      setPhotosSubView('stock');
-                    }}
-                    className="flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap text-stone-600 hover:text-stone-900"
-                  >
-                    <Search size={12} />
-                    <span>Stock</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setActivePanelTab('photos');
-                      setPhotosSubView('upload');
-                    }}
-                    className="flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap text-stone-600 hover:text-stone-900"
-                  >
-                    <Upload size={12} />
-                    <span>Uploads</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setActivePanelTab('photos');
-                      setPhotosSubView('cakes');
-                    }}
-                    className="flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap text-stone-600 hover:text-stone-900"
-                  >
-                    <CakeIcon size={12} />
-                    <span>Cakes</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActivePanelTab('graphics')}
-                    className="flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap bg-stone-900 text-white shadow-3xs"
-                  >
-                    <Smile size={12} className="text-amber-400" />
-                    <span>Stickers</span>
-                  </button>
-                </div>
+                {renderMediaSubTabs()}
 
                 <div className="border-b border-stone-200 pb-2">
                   <div className="flex items-center justify-between">
@@ -2703,15 +2686,13 @@ export default function Create() {
 
             {/* 6. SOUNDTRACK TAB */}
             {activePanelTab === 'audio' && (
-              <div className="space-y-4 text-left">
-                <div className="border-b border-stone-200 pb-2">
+              <div className="space-y-3 text-left">
+                <div className="border-b border-stone-200 pb-2 flex items-center justify-between">
                   <h4 className="text-xs font-bold text-stone-900 uppercase font-mono tracking-wider flex items-center gap-1.5">
                     <Music size={14} className="text-amber-600" />
-                    <span>Greeting Card Soundtrack</span>
+                    <span>Card Music</span>
                   </h4>
-                  <p className="text-[11px] text-stone-500 mt-0.5">
-                    This ambient melody plays harmoniously when the recipient opens your 3D digital envelope.
-                  </p>
+                  <span className="text-[11px] text-stone-500">Plays when opened</span>
                 </div>
 
                 <div className="space-y-2">
@@ -2722,36 +2703,23 @@ export default function Create() {
                     return (
                       <div
                         key={id}
-                        className={`p-3.5 rounded-2xl border transition flex items-center justify-between gap-3 ${isSelected
+                        className={`p-3 rounded-2xl border transition flex items-center justify-between gap-2 ${isSelected
                           ? 'bg-amber-50/80 border-amber-400 shadow-3xs'
                           : 'bg-stone-50/70 border-stone-200/80 hover:bg-white'
                           }`}
                       >
-                        <div className="space-y-1 flex-1 min-w-0">
-                          <div className="flex items-center gap-2">
-                            <span className="text-xs font-bold text-stone-900 truncate">
-                              {melody.title}
+                        <div className="flex items-center gap-2 flex-1 min-w-0">
+                          <span className="text-xs font-bold text-stone-900 truncate">
+                            {melody.title}
+                          </span>
+                          {isSelected && (
+                            <span className="text-[10px] font-bold bg-amber-400 text-stone-950 px-1.5 py-0.5 rounded-md font-mono shrink-0">
+                              Active
                             </span>
-                            {isSelected && (
-                              <span className="text-[10px] font-bold bg-amber-400 text-stone-950 px-2 py-0.5 rounded-md font-mono tracking-wide">
-                                Active
-                              </span>
-                            )}
-                          </div>
-                          <div className="space-y-0.5">
-                            <p className="text-[10px] font-bold text-amber-800 tracking-wide">
-                              {melody.orchestration || 'Acoustic Chamber Ensemble'}
-                            </p>
-                            <p className="text-[10px] text-stone-500 font-medium truncate">
-                              Instruments: {(melody.instruments || []).join(' • ')}
-                            </p>
-                            <span className="text-[9px] text-stone-400 block font-mono">
-                              Tempo: {melody.bpm} BPM • Multi-Instrument Audio Synthesis
-                            </span>
-                          </div>
+                          )}
                         </div>
 
-                        <div className="flex items-center gap-2 shrink-0">
+                        <div className="flex items-center gap-1.5 shrink-0">
                           <button
                             type="button"
                             onClick={() => {
@@ -2766,9 +2734,9 @@ export default function Create() {
                             }}
                             className={`p-2 rounded-xl text-xs font-bold transition flex items-center justify-center cursor-pointer ${isPreviewing ? 'bg-amber-500 text-stone-950 shadow-3xs' : 'bg-stone-200 text-stone-700 hover:bg-stone-300'
                               }`}
-                            title={isPreviewing ? "Stop audio preview" : "Listen to melody"}
+                            title={isPreviewing ? 'Stop' : 'Play'}
                           >
-                            {isPreviewing ? <Square size={13} /> : <Play size={13} className="ml-0.5" />}
+                            {isPreviewing ? <Square size={12} /> : <Play size={12} className="ml-0.5" />}
                           </button>
 
                           <button
@@ -2791,62 +2759,57 @@ export default function Create() {
 
             {/* 7. TEMPLATES TAB */}
             {activePanelTab === 'templates' && (
-              <div className="space-y-4 text-left">
-                <div className="border-b border-stone-200 pb-2">
+              <div className="space-y-3.5 text-left">
+                <div className="border-b border-stone-200 pb-2 flex items-center justify-between">
                   <h4 className="text-xs font-bold text-stone-900 uppercase font-mono tracking-wider">
-                    Instant Card Templates
+                    Card Designs
                   </h4>
-                  <p className="text-[11px] text-stone-500 mt-0.5">
-                    Click any design to replace the canvas with a pre-configured template.
-                  </p>
+                  <span className="text-[11px] text-stone-500">Tap to load</span>
                 </div>
 
                 {/* Occasion filter */}
                 <div className="flex gap-1 overflow-x-auto pb-1 scrollbar-none">
                   {[
-                    'all',
-                    'birthday',
-                    'wedding',
-                    'anniversary',
-                    'thankyou',
-                    'congratulations',
-                    'goodluck',
-                    'graduation',
-                    'getwell',
-                    'sympathy',
-                    'holidays-christmas'
-                  ].map(occ => (
+                    { id: 'all', label: 'All' },
+                    { id: 'pinterest-atelier', label: 'Pinterest' },
+                    { id: 'birthday', label: 'Birthday' },
+                    { id: 'wedding', label: 'Wedding' },
+                    { id: 'anniversary', label: 'Anniversary' },
+                    { id: 'thank-you', label: 'Thank You' },
+                    { id: 'congratulations', label: 'Congrats' },
+                    { id: 'good-luck', label: 'Good Luck' },
+                    { id: 'graduation', label: 'Graduation' },
+                    { id: 'get-well', label: 'Get Well' },
+                    { id: 'sympathy', label: 'Sympathy' },
+                    { id: 'holidays-christmas', label: 'Holiday' },
+                  ].map((occ) => (
                     <button
-                      key={occ}
+                      key={occ.id}
                       type="button"
-                      onClick={() => setTemplateOccasionFilter(occ)}
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold capitalize whitespace-nowrap transition cursor-pointer ${templateOccasionFilter === occ ? 'bg-stone-900 text-white' : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
-                        }`}
+                      onClick={() => setTemplateOccasionFilter(occ.id)}
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition cursor-pointer ${
+                        templateOccasionFilter === occ.id
+                          ? 'bg-stone-900 text-white'
+                          : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
+                      }`}
                     >
-                      {occ !== 'all' && (
-                        <OccasionIcon id={occ} size={13} strokeWidth={1.6} className="shrink-0 pointer-events-none select-none opacity-80" />
+                      {occ.id !== 'all' && occ.id !== 'pinterest-atelier' && (
+                        <OccasionIcon id={occ.id} size={13} strokeWidth={1.6} className="shrink-0 pointer-events-none select-none opacity-80" />
                       )}
-                      <span>{occ === 'all' ? 'All Occasions' : occ}</span>
+                      <span>{occ.label}</span>
                     </button>
                   ))}
                 </div>
 
                 <div className="grid grid-cols-2 gap-3 max-h-[460px] overflow-y-auto pr-1">
-                  {filteredTemplates.map(tpl => (
+                  {filteredTemplates.map((tpl) => (
                     <div
                       key={tpl.id}
                       className="group bg-white border border-stone-200/90 rounded-2xl overflow-hidden hover:shadow-md hover:border-amber-400 transition"
                     >
                       <div
-                        onClick={() => {
-                          const copy = JSON.parse(JSON.stringify(tpl.design));
-                          copy.aspectRatio = copy.aspectRatio || 'portrait';
-                          setDesign(copy, true);
-                          setSelectedElementId(null);
-                          setActivePanelTab('inspector');
-                        }}
+                        onClick={() => handleApplyTemplate(tpl)}
                         className="cursor-pointer"
-                        title="Click to apply complete template"
                       >
                         <CardTemplatePreview
                           title={tpl.title}
@@ -2861,54 +2824,33 @@ export default function Create() {
                         />
                       </div>
                       <div className="p-2.5 space-y-1.5 border-t border-stone-100">
-                        <div className="flex justify-between items-center text-[10px]">
-                          <span className="font-mono font-bold text-amber-900">
-                            No. {String(filteredTemplates.indexOf(tpl) + 1).padStart(2, '0')}
-                          </span>
-                          <span className="text-stone-400 capitalize">{tpl.occasion}</span>
-                        </div>
-                        <span className="text-xs font-bold text-stone-900 block truncate group-hover:text-amber-800 transition">{tpl.title}</span>
+                        <span className="text-xs font-bold text-stone-900 block truncate group-hover:text-amber-800 transition">
+                          {tpl.title}
+                        </span>
 
-                        <div className="flex gap-1 pt-1">
+                        <div className="flex gap-1 pt-0.5">
                           {tpl.design?.backgroundImage && (
                             <button
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
-                                setDesign(prev => ({
-                                  ...prev,
-                                  backgroundImage: tpl.design.backgroundImage,
-                                  backgroundImageOpacity: tpl.design.backgroundImageOpacity ?? 85,
-                                  backgroundImageBlur: tpl.design.backgroundImageBlur ?? 0,
-                                  backgroundImageBrightness: 100,
-                                  backgroundImageContrast: 100,
-                                  backgroundImageFit: 'cover',
-                                  backgroundGradient: undefined
-                                }));
+                                handleApplyTemplateBackdrop(tpl);
                               }}
                               className={`flex-1 py-1.5 px-2 rounded-xl text-[10px] font-bold transition flex items-center justify-center gap-1 cursor-pointer border ${design.backgroundImage === tpl.design.backgroundImage
                                 ? 'bg-amber-400 text-stone-950 border-amber-500 shadow-2xs'
                                 : 'bg-stone-50 hover:bg-amber-50 text-stone-700 hover:text-amber-900 border-stone-200'
                                 }`}
-                              title="Keep custom messages & stickers, only apply this template backdrop"
                             >
                               <LayoutTemplate size={10} />
-                              <span>{design.backgroundImage === tpl.design.backgroundImage ? 'Active Backdrop' : 'Use Background'}</span>
+                              <span>{design.backgroundImage === tpl.design.backgroundImage ? 'Active' : 'Backdrop'}</span>
                             </button>
                           )}
                           <button
                             type="button"
-                            onClick={() => {
-                              const copy = JSON.parse(JSON.stringify(tpl.design));
-                              copy.aspectRatio = 'portrait';
-                              setDesign(copy, true);
-                              setSelectedElementId(null);
-                              setActivePanelTab('inspector');
-                            }}
+                            onClick={() => handleApplyTemplate(tpl)}
                             className="flex-1 py-1.5 px-2 rounded-xl text-[10px] font-bold transition bg-stone-900 hover:bg-stone-800 text-white flex items-center justify-center gap-1 cursor-pointer shadow-3xs"
-                            title="Load full template with pre-configured layout"
                           >
-                            <span>Load All</span>
+                            <span>Use</span>
                           </button>
                         </div>
                       </div>

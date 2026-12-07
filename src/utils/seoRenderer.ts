@@ -292,6 +292,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
 
   const headerNavLinks = [
     `<a href="/templates" style="color: #44403c; text-decoration: none;">Templates</a>`,
+    `<a href="/weddings" style="color: #44403c; text-decoration: none;">Weddings</a>`,
     `<a href="/christmas" style="color: #b91c1c; font-weight: bold; text-decoration: none;">Christmas</a>`,
     `<a href="/quick" style="color: #92400e; font-weight: bold; text-decoration: none;">Quick Wish</a>`,
     `<a href="/templates/birthday" style="color: #44403c; text-decoration: none;">Birthday</a>`,

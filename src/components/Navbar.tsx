@@ -13,6 +13,7 @@ export default function Navbar() {
   const navItems = [
     { label: 'Home', path: '/' },
     { label: 'Templates', path: '/templates' },
+    { label: 'Weddings', path: '/weddings' },
     { label: 'Christmas', path: '/christmas', isFestive: true },
     { label: 'Quick Wish', path: '/quick', isQuick: true },
     { label: 'Wishes', path: '/wishes' },
@@ -156,6 +157,7 @@ export default function Navbar() {
             {[
               { label: 'Home', path: '/' },
               { label: 'Templates Gallery', path: '/templates' },
+              { label: 'Weddings', path: '/weddings' },
               { label: 'Wishes Library', path: '/wishes' },
               { label: 'Help & FAQ', path: '/faq' },
               { label: 'About PreciousWishes', path: '/about' },
