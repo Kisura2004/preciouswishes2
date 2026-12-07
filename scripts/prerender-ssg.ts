@@ -51,9 +51,9 @@ async function prerenderSSG() {
       let outFilePath: string;
 
       if (route === '/' || route === '') {
-        // Keep '/' clean <div id="root"></div> for 0ms CLS mobile PageSpeed while enhancing JSON-LD & bot/SEO metadata via index.html
-        outFilePath = indexHtmlPath;
-        continue;
+        // Keep dist/index.html clean as the SPA fallback for dynamic private routes (/w/:id, /c/:id),
+        // while writing full pre-rendered publisher HTML for '/' to dist/home.html (served via vercel.json rewrite).
+        outFilePath = path.join(distDir, 'home.html');
       } else if (route === '/404') {
         outFilePath = path.join(distDir, '404.html');
       } else {

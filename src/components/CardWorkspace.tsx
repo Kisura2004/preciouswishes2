@@ -62,6 +62,7 @@ export default function CardWorkspace({
   const cardRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const gestureHistorySavedRef = useRef<boolean>(false);
+  const wasSelectedBeforeDownRef = useRef<string | null>(null);
   const currentRatio = 'portrait' as const;
   const profile = RATIO_PROFILES.portrait;
 
@@ -591,6 +592,7 @@ export default function CardWorkspace({
       return;
     }
     e.stopPropagation();
+    wasSelectedBeforeDownRef.current = selectedElementId;
     if (onSelectElement) {
       onSelectElement(el.id);
     }
@@ -610,6 +612,7 @@ export default function CardWorkspace({
       return;
     }
     e.stopPropagation();
+    wasSelectedBeforeDownRef.current = selectedElementId;
     if (onSelectElement) {
       onSelectElement(el.id);
     }
@@ -1167,7 +1170,7 @@ export default function CardWorkspace({
                   } ${
                     isSelected 
                       ? 'ring-2 ring-amber-400 ring-offset-2 rounded-lg bg-amber-50/10 backdrop-blur-[0.5px] shadow-sm' 
-                      : (!readOnly ? 'hover:ring-1 hover:ring-stone-300 rounded' : '')
+                      : (!readOnly ? 'hover:outline hover:outline-1 hover:outline-dashed hover:outline-amber-500/70 rounded' : '')
                   }`}
                 >
                   {el.type === 'text' ? (
@@ -1210,7 +1213,15 @@ export default function CardWorkspace({
                         onClick={(e) => {
                           if (!readOnly) {
                             e.stopPropagation();
-                            onSelectElement?.(el.id);
+                            const distMoved = Math.hypot(
+                              e.clientX - dragStartRef.current.clientX,
+                              e.clientY - dragStartRef.current.clientY
+                            );
+                            if (wasSelectedBeforeDownRef.current === el.id && distMoved < 5) {
+                              setEditingTextId(el.id);
+                            } else {
+                              onSelectElement?.(el.id);
+                            }
                           }
                         }}
                         onDoubleClick={(e) => {
@@ -1225,7 +1236,7 @@ export default function CardWorkspace({
                         onTouchEnd={() => handleTextTouchEndOrCancel(el.id)}
                         onTouchCancel={() => handleTextTouchEndOrCancel(el.id)}
                         className="group/text relative cursor-text"
-                        title="Double-click on PC or tap & hold on mobile to edit text"
+                        title="Click twice or tap Edit Text to type directly"
                       >
                         <p
                           style={{
@@ -1241,7 +1252,7 @@ export default function CardWorkspace({
                         </p>
                         {!readOnly && (
                           <span className="absolute -top-6 left-1/2 -translate-x-1/2 text-[9px] font-mono font-bold bg-amber-400 text-stone-900 px-1.5 py-0.5 rounded-full shadow opacity-0 group-hover/text:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-50">
-                            Double-click or Tap & Hold to edit
+                            {isSelected ? 'Click again to type' : 'Click to select'}
                           </span>
                         )}
                       </div>
@@ -1423,13 +1434,26 @@ export default function CardWorkspace({
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
+                          setEditingTextId(selEl.id);
+                          setOpenTextOptionsId(null);
+                        }}
+                        className="px-2.5 py-0.5 bg-amber-400 hover:bg-amber-300 text-stone-950 rounded-lg text-[10px] font-bold flex items-center gap-1 cursor-pointer shadow-xs"
+                        title="Type directly on card"
+                      >
+                        <Type size={11} />
+                        <span>Type</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
                           setOpenTextOptionsId(openTextOptionsId === selEl.id ? null : selEl.id);
                         }}
                         className="px-2 py-0.5 hover:bg-stone-700 rounded text-[10px] font-bold flex items-center gap-1.5 cursor-pointer text-stone-200 hover:text-white"
                         title="Text Options, Font & Effects"
                       >
-                        <Type size={11} className="text-amber-400" />
-                        <span>Text Options</span>
+                        <Sliders size={11} className="text-amber-400" />
+                        <span>Style</span>
                       </button>
                       <div className="w-[1px] h-3 bg-stone-700" />
                     </>

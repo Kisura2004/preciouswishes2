@@ -149,7 +149,7 @@ export function getRouteMetadata(routePath: string): {
 }
 
 // Static baseline release date for core routes (conforms to real content dates)
-export const STATIC_CONTENT_RELEASE_DATE = '2026-12-02';
+export const STATIC_CONTENT_RELEASE_DATE = '2026-12-07';
 
 function parsePostDateToIso(dateStr: string): string {
   try {

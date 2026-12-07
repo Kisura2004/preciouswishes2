@@ -629,6 +629,9 @@ export default function Home() {
             <Link to="/about" className="text-stone-700 hover:text-stone-950 underline">
               About &amp; Editorial Story &rarr;
             </Link>
+            <Link to="/editorial-policy" className="text-stone-700 hover:text-stone-950 underline">
+              Editorial Policy &amp; Curation Log &rarr;
+            </Link>
           </div>
         </div>
 

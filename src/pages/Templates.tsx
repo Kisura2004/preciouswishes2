@@ -67,6 +67,7 @@ export default function Templates() {
   const filteredTemplates = QUICK_BUILD_TEMPLATES.filter((tpl) => {
     const matchesOccasion =
       selectedOccasionFilter === 'all' ||
+      (selectedOccasionFilter === 'pinterest-atelier' && tpl.id.startsWith('pinterest-')) ||
       tpl.occasion === selectedOccasionFilter ||
       tpl.category === selectedOccasionFilter;
 
@@ -189,6 +190,16 @@ export default function Templates() {
                 }`}
             >
               All Templates
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelectedOccasionFilter('pinterest-atelier')}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer whitespace-nowrap border ${selectedOccasionFilter === 'pinterest-atelier'
+                ? 'bg-amber-600 text-white border-amber-700 shadow-xs'
+                : 'bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-200'
+                }`}
+            >
+              Pinterest Atelier (New)
             </button>
 
             {OCCASIONS_LIST.filter(o => o.id !== 'custom').map((occ) => (

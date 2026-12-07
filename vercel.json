@@ -315,6 +315,10 @@
   ],
   "rewrites": [
     {
+      "source": "/",
+      "destination": "/home.html"
+    },
+    {
       "source": "/c/:slug",
       "destination": "/api/card-page?slug=:slug"
     },

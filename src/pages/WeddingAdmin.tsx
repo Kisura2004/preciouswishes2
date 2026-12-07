@@ -622,7 +622,7 @@ export default function WeddingAdmin() {
             <span className="w-9 h-9 rounded-lg overflow-hidden bg-[#131214] border border-[#C5A467]/60 inline-flex items-center justify-center shrink-0 shadow-xs">
               <img
                 src="/favicon.png"
-                alt="PreciousWishes Weddings logo"
+                alt="PreciousWeddings logo"
                 width={36}
                 height={36}
                 className="w-full h-full object-cover scale-[1.37]"
@@ -630,7 +630,7 @@ export default function WeddingAdmin() {
             </span>
             <div>
               <div className="text-sm font-serif font-bold tracking-tight text-stone-900">
-                PreciousWishes Weddings Atelier
+                Precious<span className="text-[#A87239]">Weddings</span> Atelier
               </div>
               <div className="text-[11px] text-stone-500">
                 Private E-Invitation &amp; Guest Table Concierge

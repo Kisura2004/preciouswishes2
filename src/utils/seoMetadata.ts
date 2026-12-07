@@ -165,16 +165,16 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
   '/weddings': {
     title: 'Digital Wedding Invitations Sri Lanka',
     description: 'Digital wedding invitations for Kandyan, Traditional, Western & Military weddings in Sri Lanka. Private table RSVP & map — 5,000 per 100 entries. Book today!',
-    exactTitle: 'Digital Wedding Invitations Sri Lanka | PreciousWishes Weddings',
+    exactTitle: 'Digital Wedding Invitations Sri Lanka | PreciousWeddings',
     exactDescription: 'Digital wedding invitations for Kandyan, Traditional, Western & Military weddings in Sri Lanka. Private table RSVP & map — 5,000 per 100 entries. Book today!',
-    siteName: 'PreciousWishes Weddings',
+    siteName: 'PreciousWeddings',
     keywords: 'Sri Lankan wedding invitations, Kandyan wedding website, Poruwa Nekath digital invitation, Sri Lanka wedding RSVP site, military sabre arch wedding invitation, Gedara Yaama homecoming invite',
     canonicalPath: '/weddings',
     ogImage: `${BASE_APEX_URL}/assets/weddings/kandyan-couple-cartoon.webp`,
     ogImageWidth: 1200,
     ogImageHeight: 896,
     ogImageType: 'image/webp',
-    ogImageAlt: 'Sri Lankan Digital Wedding Invitations — Kandyan, Traditional, Western & Military | PreciousWishes Weddings',
+    ogImageAlt: 'Sri Lankan Digital Wedding Invitations — Kandyan, Traditional, Western & Military | PreciousWeddings',
     noindex: false
   },
   '/weddings/login': {
@@ -506,7 +506,8 @@ export function normalizeCategoryPath(pathStr: string): string | null {
  * Resolves complete, guaranteed-compliant metadata for ANY route in the site.
  */
 export function getMetadataForPath(rawPath: string): ResolvedMetadata {
-  const cleanPath = (rawPath || '/').split('?')[0].replace(/\/+$/, '') || '/';
+  const rawClean = (rawPath || '/').split('?')[0].replace(/\/+$/, '') || '/';
+  const cleanPath = rawClean.startsWith('/') ? rawClean : `/${rawClean}`;
   const defaultCanonicalUrl = `${BASE_APEX_URL}${cleanPath === '/' ? '/' : cleanPath}`;
 
   // 1. Direct hit in master directory
@@ -647,7 +648,7 @@ export function getMetadataForPath(rawPath: string): ResolvedMetadata {
     };
   }
 
-  // 6. Universal fallback
+  // 6. Universal fallback (unmatched 404 paths or private dynamic couple slugs stay strictly unindexed)
   return {
     title: formatSeoTitle('Free Greeting Card & Wish Maker Online'),
     description: formatSeoDescription('Create custom birthday cards, congratulations wishes, and 3D folding greeting cards with music.'),
@@ -660,7 +661,8 @@ export function getMetadataForPath(rawPath: string): ResolvedMetadata {
     ogImageType: 'image/png',
     ogImageAlt: 'Precious Wishes - Free E-Card Generator & Wish Maker',
     siteName: SEO_BRAND_NAME,
-    twitterCard: 'summary_large_image'
+    twitterCard: 'summary_large_image',
+    noindex: true
   };
 }
 
@@ -824,8 +826,8 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
       "@context": "https://schema.org",
       "@type": "WebSite",
       "@id": `${weddingsUrl}#website`,
-      "name": "PreciousWishes Weddings",
-      "alternateName": ["PreciousWishes Weddings Sri Lanka"],
+      "name": "PreciousWeddings",
+      "alternateName": ["PreciousWeddings Sri Lanka", "PreciousWishes Weddings"],
       "url": weddingsUrl,
       "inLanguage": "en-LK",
       "description": "Standalone Sri Lankan digital wedding invitation house offering Kandyan, Traditional, Western, and Military ceremony stationery with private table lookup and RSVP.",
@@ -836,7 +838,7 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
       "@type": "WebPage",
       "@id": `${weddingsUrl}#webpage`,
       "url": weddingsUrl,
-      "name": "Digital Wedding Invitations Sri Lanka | PreciousWishes Weddings",
+      "name": "Digital Wedding Invitations Sri Lanka | PreciousWeddings",
       "isPartOf": { "@id": `${weddingsUrl}#website` },
       "inLanguage": "en-LK",
       "primaryImageOfPage": {
@@ -854,12 +856,12 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
       "@context": "https://schema.org",
       "@type": "Service",
       "@id": `${weddingsUrl}#service`,
-      "name": "PreciousWishes Weddings — Custom Digital Wedding Invitations",
+      "name": "PreciousWeddings — Custom Digital Wedding Invitations",
       "url": weddingsUrl,
       "serviceType": "Digital Wedding Stationery & Guest Table RSVP Portal",
       "provider": {
         "@type": "ProfessionalService",
-        "name": "PreciousWishes Weddings",
+        "name": "PreciousWeddings",
         "url": weddingsUrl,
         "logo": `${BASE_APEX_URL}/favicon.png`,
         "email": "hello@preciouswishes.com",

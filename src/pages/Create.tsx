@@ -1,11 +1,10 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   Type,
   Image as ImageIcon,
   Download,
   ChevronLeft,
-  ChevronRight,
   Palette,
   Plus,
   Trash2,
@@ -83,42 +82,10 @@ export default function Create() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
 
-  // Active Studio Settings Tab (Right Panel)
+  // Active Studio Settings Tab (Left on PC, Bottom on mobile)
   const [activePanelTab, setActivePanelTab] = useState<StudioPanelTab>('inspector');
-  const studioTabsRef = useRef<HTMLDivElement>(null);
   const panelBodyRef = useRef<HTMLDivElement>(null);
-  const [canScrollTabsLeft, setCanScrollTabsLeft] = useState(false);
-  const [canScrollTabsRight, setCanScrollTabsRight] = useState(false);
-
-  const updateStudioTabsScrollState = useCallback(() => {
-    const el = studioTabsRef.current;
-    if (!el) return;
-    setCanScrollTabsLeft(el.scrollLeft > 4);
-    setCanScrollTabsRight(el.scrollWidth - el.clientWidth - el.scrollLeft > 4);
-  }, []);
-
-  useEffect(() => {
-    const el = studioTabsRef.current;
-    if (!el) return;
-    const rafId = window.requestAnimationFrame(updateStudioTabsScrollState);
-    if (typeof ResizeObserver === 'undefined') {
-      return () => window.cancelAnimationFrame(rafId);
-    }
-    const ro = new ResizeObserver(() => {
-      window.requestAnimationFrame(updateStudioTabsScrollState);
-    });
-    ro.observe(el);
-    return () => {
-      window.cancelAnimationFrame(rafId);
-      ro.disconnect();
-    };
-  }, [updateStudioTabsScrollState]);
-
-  const scrollStudioTabs = (delta: number) => {
-    const el = studioTabsRef.current;
-    if (!el) return;
-    el.scrollBy({ left: delta, behavior: 'smooth' });
-  };
+  const [showCoverCustomize, setShowCoverCustomize] = useState(false);
 
   // Preview Mode: 'flat' (Interactive Canvas Studio) or '3D' (Realistic Envelope Simulation)
   const [canvasOption, setCanvasOption] = useState<'flat' | '3D'>('flat');
@@ -1136,14 +1103,14 @@ export default function Create() {
             ) : (
               /* DOCKED CANVA-STYLE CARD CANVAS CONTROLS (When nothing selected) */
               <div className="flex items-center justify-between gap-3 w-full">
-                <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-mono text-stone-600 uppercase font-bold flex items-center gap-1.5">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="text-[11px] font-mono text-stone-700 uppercase font-bold flex items-center gap-1.5 shrink-0">
                     <SlidersHorizontal size={13} className="text-amber-600" />
-                    <span>Card Canvas</span>
+                    <span>Interactive Card</span>
                   </span>
-                  <span className="text-stone-300">•</span>
-                  <span className="text-[11px] text-stone-500 hidden md:inline">
-                    Click any element on the card to edit, move, or resize
+                  <span className="text-stone-300 shrink-0">&bull;</span>
+                  <span className="text-[11px] text-stone-600 truncate">
+                    Click any text or photo on the card to move, resize, or type directly
                   </span>
                 </div>
 
@@ -1174,7 +1141,6 @@ export default function Create() {
                   setSelectedElementId(id);
                   if (id) {
                     setActivePanelTab('inspector');
-                    studioTabsRef.current?.scrollTo({ left: 0, behavior: 'smooth' });
                     panelBodyRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
                   }
                 }}
@@ -1245,95 +1211,69 @@ export default function Create() {
           aria-label="Studio tools and inspector settings"
           className="order-2 lg:order-1 flex-1 lg:flex-none w-full lg:w-[390px] xl:w-[430px] lg:h-full bg-white border-r-0 lg:border-r border-stone-200/90 flex flex-col shadow-lg z-20 shrink-0 overflow-hidden"
         >
-          {/* TOP STUDIO NAVIGATION TABS (High-quality Lucide icons with non-overlapping scroll arrows) */}
-          <div className="px-2.5 sm:px-3 pt-2.5 sm:pt-3 pb-2.5 border-b border-stone-200/90 bg-stone-50/70 shrink-0">
-            <div className="flex items-center gap-1.5">
-              {canScrollTabsLeft && (
-                <button
-                  type="button"
-                  onClick={() => scrollStudioTabs(-180)}
-                  aria-label="Scroll left to earlier options"
-                  title="Earlier options"
-                  className="h-8 w-7 rounded-xl bg-white border border-stone-200 shadow-xs hover:border-stone-400 hover:bg-stone-100 text-stone-700 flex items-center justify-center transition cursor-pointer shrink-0"
-                >
-                  <ChevronLeft size={14} />
-                </button>
-              )}
-
-              <div className="relative flex-1 min-w-0">
-                <div
-                  ref={studioTabsRef}
-                  onScroll={updateStudioTabsScrollState}
-                  onWheel={(e) => {
-                    const el = e.currentTarget;
-                    if (el.scrollWidth > el.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-                      el.scrollLeft += e.deltaY;
-                    }
-                  }}
-                  className="flex gap-1.5 overflow-x-auto scrollbar-none scroll-smooth"
-                >
-                  {[
-                    {
-                      id: 'inspector' as StudioPanelTab,
-                      label: selectedElement
-                        ? selectedElement.type === 'text'
-                          ? 'Edit Text'
-                          : selectedElement.type === 'image'
-                          ? 'Edit Photo'
-                          : 'Edit Sticker'
-                        : 'Card & Names',
-                      icon: SlidersHorizontal,
-                    },
-                    { id: 'templates' as StudioPanelTab, label: 'Templates', icon: LayoutTemplate },
-                    { id: 'text' as StudioPanelTab, label: 'Text', icon: Type },
-                    { id: 'photos' as StudioPanelTab, label: 'Photos', icon: ImageIcon },
-                    { id: 'graphics' as StudioPanelTab, label: 'Stickers', icon: Smile },
-                    { id: 'style' as StudioPanelTab, label: 'Colors & Paper', icon: Palette },
-                    { id: 'audio' as StudioPanelTab, label: 'Music', icon: Music },
-                  ].map((tab) => {
-                    const isActive = activePanelTab === tab.id;
-                    const Icon = tab.icon;
-
-                    return (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        onClick={(e) => {
-                          setActivePanelTab(tab.id);
-                          e.currentTarget.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-                        }}
-                        className={`flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap shrink-0 cursor-pointer ${isActive
-                          ? 'bg-stone-900 text-white shadow-xs'
-                          : 'bg-white border border-stone-200 text-stone-600 hover:text-stone-900 hover:bg-stone-100'
-                          }`}
-                      >
-                        <Icon size={14} className={isActive ? 'text-amber-400' : 'text-stone-400'} />
-                        <span>{tab.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {canScrollTabsLeft && (
-                  <div className="pointer-events-none absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-stone-50/90 to-transparent" />
-                )}
-                {canScrollTabsRight && (
-                  <div className="pointer-events-none absolute inset-y-0 right-0 w-5 bg-gradient-to-l from-stone-50/95 to-transparent" />
-                )}
-              </div>
-
-              {canScrollTabsRight && (
-                <button
-                  type="button"
-                  onClick={() => scrollStudioTabs(180)}
-                  aria-label="More studio options: Stickers, Colors & Paper, Music"
-                  title="More options: Stickers, Colors & Paper, Music"
-                  className="h-8 px-2 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300/90 shadow-xs text-stone-900 text-[11px] font-bold flex items-center gap-0.5 transition cursor-pointer shrink-0"
-                >
-                  <span>More</span>
-                  <ChevronRight size={13} />
-                </button>
-              )}
+          {/* TOP STUDIO NAVIGATION TABS (Zero-overflow 6-tab grid: everything visible at a glance) */}
+          <div className="px-2 sm:px-3 pt-2.5 pb-2 border-b border-stone-200/90 bg-stone-50/80 shrink-0">
+            <div className="grid grid-cols-6 gap-1" role="tablist" aria-label="Card studio sections">
+              {[
+                {
+                  id: 'inspector' as StudioPanelTab,
+                  label: selectedElement ? 'Item' : 'Write',
+                  icon: SlidersHorizontal,
+                  active: activePanelTab === 'inspector',
+                },
+                {
+                  id: 'templates' as StudioPanelTab,
+                  label: 'Designs',
+                  icon: LayoutTemplate,
+                  active: activePanelTab === 'templates',
+                },
+                {
+                  id: 'text' as StudioPanelTab,
+                  label: 'Text+',
+                  icon: Type,
+                  active: activePanelTab === 'text',
+                },
+                {
+                  id: 'photos' as StudioPanelTab,
+                  label: 'Media',
+                  icon: ImageIcon,
+                  active: activePanelTab === 'photos' || activePanelTab === 'graphics',
+                },
+                {
+                  id: 'style' as StudioPanelTab,
+                  label: 'Paper',
+                  icon: Palette,
+                  active: activePanelTab === 'style',
+                },
+                {
+                  id: 'audio' as StudioPanelTab,
+                  label: 'Music',
+                  icon: Music,
+                  active: activePanelTab === 'audio',
+                },
+              ].map((tab) => {
+                const Icon = tab.icon;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={tab.active}
+                    onClick={() => {
+                      setActivePanelTab(tab.id);
+                      panelBodyRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className={`flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-xl text-[10px] font-bold transition cursor-pointer ${
+                      tab.active
+                        ? 'bg-stone-900 text-white shadow-xs'
+                        : 'bg-white border border-stone-200 text-stone-600 hover:text-stone-900 hover:bg-stone-100'
+                    }`}
+                  >
+                    <Icon size={14} className={tab.active ? 'text-amber-400' : 'text-stone-500'} />
+                    <span className="leading-none truncate max-w-full">{tab.label}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -1359,9 +1299,10 @@ export default function Create() {
                       <button
                         type="button"
                         onClick={() => setSelectedElementId(null)}
-                        className="text-xs text-stone-500 hover:text-stone-900 font-semibold cursor-pointer"
+                        className="text-xs text-amber-800 hover:text-amber-950 font-bold cursor-pointer inline-flex items-center gap-1 bg-amber-50 hover:bg-amber-100 px-2.5 py-1 rounded-lg border border-amber-200"
                       >
-                        Deselect
+                        <ChevronLeft size={13} />
+                        <span>Card Text</span>
                       </button>
                     </div>
 
@@ -1797,16 +1738,37 @@ export default function Create() {
                 ) : (
                   /* Friendly Card Setup (When nothing selected on canvas) */
                   <div className="space-y-4">
-                    <div className="border-b border-stone-200 pb-2.5">
+                    {/* Clear 3-Step Visual Guide */}
+                    <div className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-stone-100 border border-stone-200/80 text-[10px] font-bold text-center">
+                      <button
+                        type="button"
+                        onClick={() => setActivePanelTab('templates')}
+                        className="py-1.5 px-2 rounded-xl bg-white text-stone-700 hover:text-stone-950 border border-stone-200/80 transition cursor-pointer truncate"
+                      >
+                        1. Pick Design
+                      </button>
+                      <div className="py-1.5 px-2 rounded-xl bg-stone-900 text-amber-300 truncate">
+                        2. Edit Words
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setCanvasOption('3D')}
+                        className="py-1.5 px-2 rounded-xl bg-white text-stone-700 hover:text-stone-950 border border-stone-200/80 transition cursor-pointer truncate"
+                      >
+                        3. 3D &amp; Share
+                      </button>
+                    </div>
+
+                    <div className="border-b border-stone-200 pb-2">
                       <h4 className="text-sm font-bold text-stone-900 font-serif">
                         Personalize Your Card
                       </h4>
                       <p className="text-[11px] text-stone-500 font-normal mt-0.5 leading-relaxed">
-                        Add names and update your greeting below, or tap any text or photo on the card to adjust it.
+                        Type your names, headline, and message below—updates appear live on the card. Click any text or photo on the card to drag or restyle.
                       </p>
                     </div>
 
-                    {/* Step 1: Names & Direct Greeting Message */}
+                    {/* Step 1: Names, Headline & Direct Greeting Message */}
                     <div className="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/90 space-y-3">
                       <div className="grid grid-cols-2 gap-2">
                         <div>
@@ -1832,35 +1794,102 @@ export default function Create() {
                       </div>
 
                       {(() => {
+                        const textEls = design.elements.filter((e) => e.type === 'text');
+                        const headlineEl =
+                          textEls.find((e) => /headline|title/i.test(e.id || '')) || textEls[0];
                         const msgEl =
-                          design.elements.find(
-                            (e) =>
-                              e.type === 'text' &&
-                              (e.id?.endsWith('-msg') || e.id?.includes('message') || e.id === 'init_msg')
-                          ) ||
-                          design.elements.filter((e) => e.type === 'text')[1] ||
-                          design.elements.find((e) => e.type === 'text');
-                        if (!msgEl) return null;
+                          textEls.find(
+                            (e) => e.id !== headlineEl?.id && /msg|message/i.test(e.id || '')
+                          ) || textEls.find((e) => e.id !== headlineEl?.id);
                         return (
-                          <div>
-                            <label className="block text-[10px] font-bold text-stone-700 mb-0.5">
-                              Card Message
-                            </label>
-                            <textarea
-                              rows={3}
-                              value={msgEl.text || ''}
-                              onChange={(e) => {
-                                const updated = design.elements.map((item) =>
-                                  item.id === msgEl.id ? { ...item, text: e.target.value } : item
-                                );
-                                setDesign({ ...design, elements: updated }, false);
-                              }}
-                              placeholder="Write your heartfelt message..."
-                              className="w-full px-2.5 py-2 rounded-lg bg-white border border-amber-200/90 text-xs text-stone-900 focus:outline-none focus:border-amber-500 leading-relaxed"
-                            />
+                          <div className="space-y-2.5">
+                            {headlineEl && (
+                              <div>
+                                <div className="flex items-center justify-between mb-0.5">
+                                  <label className="block text-[10px] font-bold text-stone-700">
+                                    Card Headline
+                                  </label>
+                                  <button
+                                    type="button"
+                                    onClick={() => setSelectedElementId(headlineEl.id)}
+                                    className="text-[10px] font-bold text-amber-800 hover:underline cursor-pointer"
+                                  >
+                                    Font &amp; Color
+                                  </button>
+                                </div>
+                                <input
+                                  type="text"
+                                  value={(headlineEl.text || '').replace(/\n/g, ' ')}
+                                  onChange={(e) => {
+                                    const updated = design.elements.map((item) =>
+                                      item.id === headlineEl.id ? { ...item, text: e.target.value } : item
+                                    );
+                                    setDesign({ ...design, elements: updated }, false);
+                                  }}
+                                  placeholder="Card title..."
+                                  className="w-full px-2.5 py-2 rounded-lg bg-white border border-amber-200/90 text-xs font-semibold text-stone-900 focus:outline-none focus:border-amber-500"
+                                />
+                              </div>
+                            )}
+                            {msgEl && (
+                              <div>
+                                <div className="flex items-center justify-between mb-0.5">
+                                  <label className="block text-[10px] font-bold text-stone-700">
+                                    Card Message
+                                  </label>
+                                  <button
+                                    type="button"
+                                    onClick={() => setSelectedElementId(msgEl.id)}
+                                    className="text-[10px] font-bold text-amber-800 hover:underline cursor-pointer"
+                                  >
+                                    Font &amp; Color
+                                  </button>
+                                </div>
+                                <textarea
+                                  rows={3}
+                                  value={msgEl.text || ''}
+                                  onChange={(e) => {
+                                    const updated = design.elements.map((item) =>
+                                      item.id === msgEl.id ? { ...item, text: e.target.value } : item
+                                    );
+                                    setDesign({ ...design, elements: updated }, false);
+                                  }}
+                                  placeholder="Write your heartfelt message..."
+                                  className="w-full px-2.5 py-2 rounded-lg bg-white border border-amber-200/90 text-xs text-stone-900 focus:outline-none focus:border-amber-500 leading-relaxed"
+                                />
+                              </div>
+                            )}
                           </div>
                         );
                       })()}
+
+                      <div className="pt-1 border-t border-amber-200/70">
+                        <button
+                          type="button"
+                          onClick={() => setShowCoverCustomize((v) => !v)}
+                          className="text-[11px] font-bold text-amber-900 hover:underline cursor-pointer"
+                        >
+                          {showCoverCustomize ? 'Hide 3D Envelope Cover Text ▲' : 'Customize 3D Envelope Cover Text ▼'}
+                        </button>
+                        {showCoverCustomize && (
+                          <div className="mt-2 grid grid-cols-1 gap-2">
+                            <input
+                              type="text"
+                              value={design.coverTitle || ''}
+                              onChange={(e) => setDesign(prev => ({ ...prev, coverTitle: e.target.value }), false)}
+                              placeholder="Envelope Cover Title (e.g. FOR YOU)"
+                              className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-amber-200/90 text-xs text-stone-900 focus:outline-none focus:border-amber-500"
+                            />
+                            <input
+                              type="text"
+                              value={design.coverSubtitle || ''}
+                              onChange={(e) => setDesign(prev => ({ ...prev, coverSubtitle: e.target.value }), false)}
+                              placeholder="Envelope Cover Subtitle"
+                              className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-amber-200/90 text-xs text-stone-900 focus:outline-none focus:border-amber-500"
+                            />
+                          </div>
+                        )}
+                      </div>
                     </div>
 
                     {/* Quick Curated Stationery & Font Pairing Switcher */}
@@ -2162,6 +2191,14 @@ export default function Create() {
                   >
                     <CakeIcon size={12} />
                     <span>Cakes</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActivePanelTab('graphics')}
+                    className="flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap text-stone-600 hover:text-stone-900"
+                  >
+                    <Smile size={12} className="text-amber-600" />
+                    <span>Stickers</span>
                   </button>
                 </div>
 
@@ -2477,9 +2514,64 @@ export default function Create() {
               </div>
             )}
 
-            {/* 4. GRAPHICS & STICKERS TAB */}
+            {/* 4. GRAPHICS & STICKERS TAB (Accessible directly under Media) */}
             {activePanelTab === 'graphics' && (
               <div className="space-y-3.5 text-left">
+                <div className="flex gap-1 bg-stone-100 p-0.5 rounded-xl border border-stone-200 overflow-x-auto no-scrollbar">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActivePanelTab('photos');
+                      setPhotosSubView('template_bgs');
+                    }}
+                    className="flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap text-stone-600 hover:text-stone-900"
+                  >
+                    <LayoutTemplate size={12} className="text-amber-600" />
+                    <span>Backdrops</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActivePanelTab('photos');
+                      setPhotosSubView('stock');
+                    }}
+                    className="flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap text-stone-600 hover:text-stone-900"
+                  >
+                    <Search size={12} />
+                    <span>Stock</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActivePanelTab('photos');
+                      setPhotosSubView('upload');
+                    }}
+                    className="flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap text-stone-600 hover:text-stone-900"
+                  >
+                    <Upload size={12} />
+                    <span>Uploads</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActivePanelTab('photos');
+                      setPhotosSubView('cakes');
+                    }}
+                    className="flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap text-stone-600 hover:text-stone-900"
+                  >
+                    <CakeIcon size={12} />
+                    <span>Cakes</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActivePanelTab('graphics')}
+                    className="flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap bg-stone-900 text-white shadow-3xs"
+                  >
+                    <Smile size={12} className="text-amber-400" />
+                    <span>Stickers</span>
+                  </button>
+                </div>
+
                 <div className="border-b border-stone-200 pb-2">
                   <div className="flex items-center justify-between">
                     <h4 className="text-xs font-bold text-stone-900 uppercase font-mono tracking-wider flex items-center gap-1.5">

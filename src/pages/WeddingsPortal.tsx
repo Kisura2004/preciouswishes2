@@ -2,14 +2,23 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { WEDDING_THEMES, WeddingCoverMode, WeddingDesignTheme } from '../lib/weddingTypes';
 import {
+  buildCoupleMonogram,
+  getPatternCssStyle,
   getStationerySpec,
+  PreciousWeddingsWordmark,
   StationeryCornerFlourishes,
   StationeryCrestOrnament,
+  StationeryMonogramSeal,
   WeddingOpeningCurtain,
 } from '../components/weddings/WeddingStationery';
 
 const THEME_ORDER: WeddingDesignTheme[] = ['kandyan', 'traditional', 'western', 'military'];
 const SLIDE_THEMES: WeddingDesignTheme[] = [...THEME_ORDER, THEME_ORDER[0]];
+
+interface EditionSchedulePreview {
+  time: string;
+  event: string;
+}
 
 interface EditionDisplay {
   shortLabel: string;
@@ -17,8 +26,12 @@ interface EditionDisplay {
   imageAlt: string;
   eyebrow: string;
   sampleCouple: string;
+  sampleSlug: string;
   sampleDate: string;
   sampleVenue: string;
+  sampleNote: string;
+  sampleSchedule: EditionSchedulePreview[];
+  sampleTable: string;
 }
 
 const EDITION_DISPLAY: Record<string, EditionDisplay> = {
@@ -29,8 +42,16 @@ const EDITION_DISPLAY: Record<string, EditionDisplay> = {
       'Illustrated Kandyan wedding couple in Nilame and Osariya attire framed under a Poruwa arch',
     eyebrow: 'Up-Country Royal Court Tradition',
     sampleCouple: 'Kasun & Dilhani',
+    sampleSlug: 'kasun-dilhani',
     sampleDate: 'Subha Nekath • 9:18 AM Poruwa Ascent',
     sampleVenue: 'The Grand Ballroom, Kandy',
+    sampleNote:
+      'Together with our families, we joyfully invite you to witness our Poruwa rituals and evening banquet.',
+    sampleSchedule: [
+      { time: '09:18 AM', event: 'Subha Nekath & Poruwa' },
+      { time: '12:30 PM', event: 'Magul Mesa Reception' },
+    ],
+    sampleTable: 'Table 04 · Nilame Pavilion',
   },
   traditional: {
     shortLabel: 'Traditional',
@@ -39,8 +60,16 @@ const EDITION_DISPLAY: Record<string, EditionDisplay> = {
       'Illustrated Traditional Sri Lankan wedding couple standing beside a lit brass Karthu Pahana oil lamp',
     eyebrow: 'Heritage Ceremony & Homecoming',
     sampleCouple: 'Nuwan & Tharushi',
+    sampleSlug: 'nuwan-tharushi',
     sampleDate: 'Morning Poruwa • Gedara Yaama Homecoming',
     sampleVenue: 'Cinnamon Courtyard, Colombo',
+    sampleNote:
+      'With blessings of both families, join us for the sacred oil lamp lighting and Gedara Yaama celebrations.',
+    sampleSchedule: [
+      { time: '08:45 AM', event: 'Oil Lamp & Poruwa' },
+      { time: '04:30 PM', event: 'Gedara Yaama Homecoming' },
+    ],
+    sampleTable: 'Table 07 · Heritage Hall',
   },
   western: {
     shortLabel: 'Western',
@@ -49,8 +78,16 @@ const EDITION_DISPLAY: Record<string, EditionDisplay> = {
       'Illustrated Western elegance wedding couple beneath a white rose and eucalyptus arch',
     eyebrow: 'Cathedral Aisle, Lawn & Reception',
     sampleCouple: 'Shehan & Natalie',
+    sampleSlug: 'shehan-natalie',
     sampleDate: '5:00 PM Garden Vows • Dinner Under Stars',
     sampleVenue: 'Galle Face Terrace, Colombo',
+    sampleNote:
+      'Request the honour of your presence for our coastal garden vows and candlelit dinner by the sea.',
+    sampleSchedule: [
+      { time: '05:00 PM', event: 'Coastal Lawn Vows' },
+      { time: '07:15 PM', event: 'Candlelit Reception' },
+    ],
+    sampleTable: 'Table 12 · Terrace Lawn',
   },
   military: {
     shortLabel: 'Military',
@@ -59,8 +96,16 @@ const EDITION_DISPLAY: Record<string, EditionDisplay> = {
       'Illustrated Sri Lankan Military wedding couple passing beneath an officer Guard of Honour Sabre Arch',
     eyebrow: 'Commissioned Officer Sabre Arch',
     sampleCouple: 'Capt. Ashan & Pavithra',
+    sampleSlug: 'ashan-pavithra',
     sampleDate: 'Guard of Honour & Sabre Arch • 6:30 PM',
     sampleVenue: 'Galle Face Hotel Regency Hall',
+    sampleNote:
+      'With the pride of the Regiment, share our Guard of Honour Sabre Arch and formal Regency Banquet.',
+    sampleSchedule: [
+      { time: '06:30 PM', event: 'Guard of Honour Sabre Arch' },
+      { time: '07:45 PM', event: 'Regency Mess Banquet' },
+    ],
+    sampleTable: 'Table 02 · Officers Gallery',
   },
 };
 
@@ -104,8 +149,8 @@ const WEDDINGS_STRUCTURED_DATA: Array<Record<string, any>> = [
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     '@id': 'https://preciouswishes.com/weddings#website',
-    name: 'PreciousWishes Weddings',
-    alternateName: ['PreciousWishes Weddings Sri Lanka'],
+    name: 'PreciousWeddings',
+    alternateName: ['PreciousWeddings Sri Lanka', 'PreciousWishes Weddings'],
     url: 'https://preciouswishes.com/weddings',
     inLanguage: 'en-LK',
     description:
@@ -117,7 +162,7 @@ const WEDDINGS_STRUCTURED_DATA: Array<Record<string, any>> = [
     '@type': 'WebPage',
     '@id': 'https://preciouswishes.com/weddings#webpage',
     url: 'https://preciouswishes.com/weddings',
-    name: 'Digital Wedding Invitations Sri Lanka | PreciousWishes Weddings',
+    name: 'Digital Wedding Invitations Sri Lanka | PreciousWeddings',
     isPartOf: { '@id': 'https://preciouswishes.com/weddings#website' },
     inLanguage: 'en-LK',
     primaryImageOfPage: {
@@ -135,12 +180,12 @@ const WEDDINGS_STRUCTURED_DATA: Array<Record<string, any>> = [
     '@context': 'https://schema.org',
     '@type': 'Service',
     '@id': 'https://preciouswishes.com/weddings#service',
-    name: 'PreciousWishes Weddings — Custom Digital Wedding Invitations',
+    name: 'PreciousWeddings — Custom Digital Wedding Invitations',
     url: 'https://preciouswishes.com/weddings',
     serviceType: 'Digital Wedding Stationery & Guest Table RSVP Portal',
     provider: {
       '@type': 'ProfessionalService',
-      name: 'PreciousWishes Weddings',
+      name: 'PreciousWeddings',
       url: 'https://preciouswishes.com/weddings',
       logo: 'https://preciouswishes.com/favicon.png',
       email: 'hello@preciouswishes.com',
@@ -327,7 +372,7 @@ export default function WeddingsPortal() {
   };
 
   useDocumentMetadata({
-    title: 'Digital Wedding Invitations Sri Lanka | PreciousWishes Weddings',
+    title: 'Digital Wedding Invitations Sri Lanka | PreciousWeddings',
     rawTitle: true,
     description:
       'Digital wedding invitations for Kandyan, Traditional, Western & Military weddings in Sri Lanka. Private table RSVP & map — 5,000 per 100 entries. Book today!',
@@ -340,9 +385,9 @@ export default function WeddingsPortal() {
     ogImageHeight: 896,
     ogImageType: 'image/webp',
     ogImageAlt:
-      'Sri Lankan Digital Wedding Invitations — Kandyan, Traditional, Western & Military | PreciousWishes Weddings',
-    siteName: 'PreciousWishes Weddings',
-    author: 'PreciousWishes Weddings',
+      'Sri Lankan Digital Wedding Invitations — Kandyan, Traditional, Western & Military | PreciousWeddings',
+    siteName: 'PreciousWeddings',
+    author: 'PreciousWeddings',
     structuredData: WEDDINGS_STRUCTURED_DATA,
     noindex: false,
   });
@@ -360,25 +405,22 @@ export default function WeddingsPortal() {
           <a
             href="/weddings#top"
             onClick={(e) => scrollToSection(e, 'top')}
+            aria-label="PreciousWeddings Home"
             className="flex items-center gap-3"
           >
             <span className="w-9 h-9 rounded-lg overflow-hidden bg-[#131214] inline-flex items-center justify-center shrink-0 border border-[#DFD7C8]">
               <img
                 src="/favicon.png"
-                alt="PreciousWishes Weddings logo"
+                alt="PreciousWeddings logo"
                 width={36}
                 height={36}
                 className="w-full h-full object-cover scale-[1.37]"
               />
             </span>
-            <span className="flex items-baseline gap-2.5">
-              <span className="text-lg sm:text-xl font-serif font-bold tracking-tight text-[#1D1B18]">
-                PreciousWishes Weddings
-              </span>
-              <span className="hidden sm:inline text-xs text-[#7B6E5C] font-serif italic">
-                — Sri Lanka
-              </span>
-            </span>
+            <PreciousWeddingsWordmark
+              variant="light"
+              className="text-xl sm:text-[23px]"
+            />
           </a>
 
           <nav
@@ -625,57 +667,150 @@ export default function WeddingsPortal() {
 
               {/* Interactive Scaled Pattern-Opening Sample Invitation */}
               <div className="lg:col-span-7">
-                <div className={`relative border border-[#D4CBB8] ${activeSpec.pageBg} overflow-hidden shadow-sm min-h-[420px] flex items-center justify-center p-4 sm:p-6`}>
-                  {/* Revealed Card Inside (revealed cleanly as patterned doors slide open) */}
-                  <div className={`relative w-full ${activeSpec.paperBg} ${activeSpec.headingText} border ${activeSpec.paperBorder} p-2.5 sm:p-3`}>
-                    {activeTheme.id === 'military' && (
-                      <div className="flex h-1 w-full mb-2">
-                        <div className="flex-1 bg-[#D4AF63]" />
-                        <div className="w-12 bg-[#8D2330]" />
-                        <div className="flex-1 bg-[#D4AF63]" />
-                      </div>
-                    )}
-                    <StationeryCornerFlourishes spec={activeSpec} />
-                    <div className={`border ${activeSpec.paperInnerRule} px-5 py-9 sm:py-11 text-center space-y-4`}>
-                      <StationeryCrestOrnament
-                        kind={activeSpec.ornament}
-                        className={`mx-auto ${activeSpec.accentText}`}
-                      />
-                      <div className={`text-[10px] font-semibold uppercase tracking-[0.26em] ${activeSpec.accentText}`}>
-                        Together With Their Families
-                      </div>
-                      <div className="text-3xl sm:text-4xl font-serif font-bold">
-                        {activeDisplay.sampleCouple}
-                      </div>
-                      <div className={`inline-block px-3.5 py-1 border text-[11px] font-medium ${activeSpec.pillClass}`}>
-                        {activeDisplay.sampleDate}
-                      </div>
-                      <div className={`text-xs font-serif italic ${activeSpec.mutedText}`}>
-                        {activeDisplay.sampleVenue}
-                      </div>
-                      <div className={`pt-3 text-[11px] border-t ${activeSpec.paperInnerRule} ${activeSpec.mutedText}`}>
-                        Ceremony Schedule &bull; Google Map &bull; Save to Calendar &bull; Private Table RSVP
-                      </div>
+                <div className="border border-[#CFC5B1] bg-[#FBF9F4] shadow-[0_24px_60px_-24px_rgba(29,27,24,0.28)] overflow-hidden">
+                  {/* Subtle Stationery Sample Bar */}
+                  <div className="border-b border-[#DFD7C8] bg-[#FBF9F4] px-4 py-2.5 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#7D5211] shrink-0">
+                        {activeDisplay.shortLabel}
+                      </span>
+                      <span aria-hidden="true" className="text-[#C8BFA9]">&bull;</span>
+                      <span className="font-mono text-[11px] text-[#6E6458] truncate">
+                        preciouswishes.com/{activeDisplay.sampleSlug}
+                      </span>
                     </div>
+                    {previewOpened ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setPreviewOpened(false);
+                          setPreviewKey((k) => k + 1);
+                        }}
+                        className="text-[11px] font-medium text-[#5A1221] hover:underline shrink-0 cursor-pointer"
+                      >
+                        Close &amp; Replay
+                      </button>
+                    ) : (
+                      <span className="text-[10px] uppercase tracking-[0.16em] text-[#7B6E5C] shrink-0">
+                        {previewCoverMode === 'image' ? 'Photo Cover' : 'Pattern Seal'}
+                      </span>
+                    )}
                   </div>
 
-                  {/* Interactive Overlay Parting Doors */}
-                  {!previewOpened && (
-                    <div className="absolute inset-0 z-10">
-                      <WeddingOpeningCurtain
-                        resetSignal={previewKey}
-                        theme={activeTheme.id}
-                        coupleNames={activeDisplay.sampleCouple}
-                        eventDate={activeDisplay.sampleDate}
-                        venueName={activeDisplay.sampleVenue}
-                        coverMode={previewCoverMode}
-                        coverImageUrl={previewCoverMode === 'image' ? activeDisplay.imageSrc : ''}
-                        onOpened={() => setPreviewOpened(true)}
-                        embeddedPreview={true}
-                        ctaLabel="Preview Opening"
-                      />
+                  {/* Interactive Stationery Stage */}
+                  <div
+                    style={getPatternCssStyle(activeSpec)}
+                    className="relative overflow-hidden min-h-[470px] sm:min-h-[500px] flex items-center justify-center p-4 sm:p-7"
+                  >
+                    {/* Revealed Card Inside (revealed cleanly as patterned doors slide open) */}
+                    <div
+                      className={`relative w-full ${activeSpec.paperBg} ${activeSpec.headingText} border ${activeSpec.paperBorder} p-2.5 sm:p-3.5 shadow-[0_18px_44px_-16px_rgba(16,12,8,0.38)]`}
+                    >
+                      {activeTheme.id === 'military' && (
+                        <div aria-hidden="true" className="flex h-1 w-full mb-2">
+                          <div className="flex-1 bg-[#D4AF63]" />
+                          <div className="w-12 bg-[#8D2330]" />
+                          <div className="flex-1 bg-[#D4AF63]" />
+                        </div>
+                      )}
+                      <StationeryCornerFlourishes spec={activeSpec} />
+                      <div className={`border ${activeSpec.paperInnerRule} px-4 py-6 sm:px-7 sm:py-8 text-center space-y-3.5`}>
+                        <StationeryCrestOrnament
+                          kind={activeSpec.ornament}
+                          className={`mx-auto ${activeSpec.accentText}`}
+                        />
+
+                        <div className="flex justify-center pt-0.5">
+                          <StationeryMonogramSeal
+                            spec={activeSpec}
+                            monogram={buildCoupleMonogram(activeDisplay.sampleCouple)}
+                            size="sm"
+                          />
+                        </div>
+
+                        <div className={`text-[10px] font-semibold uppercase tracking-[0.26em] ${activeSpec.accentText}`}>
+                          Together With Their Families
+                        </div>
+
+                        <div className="text-2xl sm:text-4xl font-serif font-bold tracking-tight leading-tight">
+                          {activeDisplay.sampleCouple}
+                        </div>
+
+                        <p className={`text-xs sm:text-[13px] font-serif italic max-w-md mx-auto leading-relaxed ${activeSpec.mutedText}`}>
+                          {activeDisplay.sampleNote}
+                        </p>
+
+                        <div className="space-y-1.5 pt-0.5">
+                          <div className={`inline-block px-3.5 py-1 border text-[11px] font-medium ${activeSpec.pillClass}`}>
+                            {activeDisplay.sampleDate}
+                          </div>
+                          <div className={`text-xs font-serif italic ${activeSpec.mutedText}`}>
+                            {activeDisplay.sampleVenue}
+                          </div>
+                        </div>
+
+                        {/* Compact Inside Schedule + Private Table Snippet */}
+                        <div className={`grid grid-cols-1 sm:grid-cols-2 gap-3 text-left border-t pt-4 mt-1 ${activeSpec.paperInnerRule}`}>
+                          <div className={`p-3 border ${activeSpec.paperInnerRule} ${activeSpec.accentBgSoft}`}>
+                            <div className={`text-[9px] font-semibold uppercase tracking-[0.18em] mb-2 ${activeSpec.accentText}`}>
+                              Order of Day
+                            </div>
+                            <div className="space-y-1.5">
+                              {activeDisplay.sampleSchedule.map((slot, idx) => (
+                                <div key={idx} className="flex items-start gap-2 text-[11px] leading-snug">
+                                  <span className={`w-1.5 h-1.5 rounded-full mt-1.5 shrink-0 ${activeSpec.timelineDot}`} />
+                                  <div>
+                                    <span className="font-semibold">{slot.time}</span>
+                                    <span className={`block ${activeSpec.mutedText}`}>{slot.event}</span>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className={`p-3 border ${activeSpec.paperInnerRule} ${activeSpec.accentBgSoft} flex flex-col justify-between gap-2.5`}>
+                            <div>
+                              <div className={`text-[9px] font-semibold uppercase tracking-[0.18em] mb-1 ${activeSpec.accentText}`}>
+                                Reserved Seating
+                              </div>
+                              <div className="text-xs font-serif font-bold">
+                                {activeDisplay.sampleTable}
+                              </div>
+                              <div className={`text-[11px] mt-0.5 ${activeSpec.mutedText}`}>
+                                Personalized table lookup &amp; map
+                              </div>
+                            </div>
+                            <div aria-hidden="true" className="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold">
+                              <span className={`px-2.5 py-1 ${activeSpec.primaryBtn}`}>
+                                Confirm RSVP
+                              </span>
+                              <span className={`px-2.5 py-1 ${activeSpec.secondaryBtn}`}>
+                                Ceremony Map
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                  )}
+
+                    {/* Interactive Overlay Parting Doors */}
+                    {!previewOpened && (
+                      <div className="absolute inset-0 z-10">
+                        <WeddingOpeningCurtain
+                          resetSignal={previewKey}
+                          theme={activeTheme.id}
+                          coupleNames={activeDisplay.sampleCouple}
+                          eventDate={activeDisplay.sampleDate}
+                          venueName={activeDisplay.sampleVenue}
+                          coverMode={previewCoverMode}
+                          coverImageUrl={previewCoverMode === 'image' ? activeDisplay.imageSrc : ''}
+                          onOpened={() => setPreviewOpened(true)}
+                          embeddedPreview={true}
+                          ctaLabel="Preview Opening"
+                        />
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
@@ -806,18 +941,18 @@ export default function WeddingsPortal() {
       {/* Quiet Standalone Footer (Zero e-card or admin links) */}
       <footer className="bg-[#FBF9F4] text-[#575046] border-t border-[#DFD7C8] py-8 px-5 sm:px-8 text-xs">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5 font-serif text-[#1D1B18] font-semibold">
+          <div className="flex items-center gap-2.5">
             <span className="w-6 h-6 rounded-md overflow-hidden bg-[#131214] inline-flex items-center justify-center shrink-0 border border-[#DFD7C8]">
               <img
                 src="/favicon.png"
-                alt="PreciousWishes Weddings logo"
+                alt="PreciousWeddings logo"
                 width={24}
                 height={24}
                 loading="lazy"
                 className="w-full h-full object-cover scale-[1.37]"
               />
             </span>
-            <span>PreciousWishes Weddings &bull; Sri Lanka</span>
+            <PreciousWeddingsWordmark variant="light" className="text-base" />
           </div>
           <div className="flex flex-wrap items-center justify-center gap-6">
             <a

@@ -1,21 +1,18 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Heart, ShieldCheck, Music, ArrowRight, BookOpen, Code2, Globe, Mail, Github, Linkedin, Twitter } from 'lucide-react';
+import { Heart, ShieldCheck, Music, ArrowRight, BookOpen, Code2, Globe, Mail, Github } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { CatHeartLogo } from '../components/CatHeartLogo';
 import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
 
 // ============================================================================
 // Creator & Contact Profile Configuration
-// Replace or customize these variables with your personal social profile URLs.
 // ============================================================================
 export const CREATOR_NAME = "Kisura N. Wijeweera";
 export const CREATOR_ROLE = "Independent Software Developer & Designer";
 export const CREATOR_LOCATION = "Sri Lanka";
 export const CREATOR_EMAIL = "hello@preciouswishes.com";
 export const CREATOR_GITHUB = "https://github.com/Kisura2004";
-export const CREATOR_LINKEDIN = "https://linkedin.com/in/kisura"; // Replace with your LinkedIn profile URL
-export const CREATOR_TWITTER = "https://x.com/kisura"; // Replace with your X (Twitter) profile URL
 export const AD_CONTACT_PHONE = "+94 783790678";
 
 export default function About() {
@@ -38,9 +35,7 @@ export default function About() {
       },
       "url": "https://preciouswishes.com/about",
       "sameAs": [
-        CREATOR_GITHUB,
-        CREATOR_LINKEDIN,
-        CREATOR_TWITTER
+        CREATOR_GITHUB
       ]
     },
     {
@@ -186,26 +181,6 @@ export default function About() {
               >
                 <Github size={13} />
                 <span>GitHub</span>
-              </a>
-              <a
-                href={CREATOR_LINKEDIN}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-medium transition cursor-pointer"
-                title="LinkedIn Profile"
-              >
-                <Linkedin size={13} />
-                <span>LinkedIn</span>
-              </a>
-              <a
-                href={CREATOR_TWITTER}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-medium transition cursor-pointer"
-                title="X / Twitter"
-              >
-                <Twitter size={13} />
-                <span>X</span>
               </a>
             </div>
           </div>

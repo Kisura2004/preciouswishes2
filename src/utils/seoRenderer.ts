@@ -1032,7 +1032,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
       ${headerHtml}
       <main style="max-width: 800px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8; font-size: 14px;">
         <h1 style="font-size: 32px; font-weight: 300; font-family: serif; margin-bottom: 16px;">Editorial Policy &amp; Content Curation Standards</h1>
-        <p style="font-size: 12px; color: #78716c; margin-bottom: 24px;">Last Reviewed: November 2026 • Editorial Version 2.7.0</p>
+        <p style="font-size: 12px; color: #78716c; margin-bottom: 24px;">Last Reviewed: December 2026 • Editorial Version 2.8.0</p>
 
         <p>PreciousWishes was established to provide thoughtful, beautifully crafted, and culturally resonant digital stationery that elevates how human beings share milestone well-wishes across distances.</p>
 
@@ -1041,6 +1041,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
 
         <h2 style="font-size: 18px; font-weight: bold; margin-top: 20px;">Public Curation Log (Active Maintenance)</h2>
         <ul style="padding-left: 20px; line-height: 1.9;">
+          <li><strong>December 2026 (v2.8.0):</strong> Published Batch 8 (Pinterest Editorial Atelier Collection featuring Pressed Herbarium, Vinyl &amp; Espresso, Amalfi Majolica, Art Deco Emerald, Celestial Midnight Foil, Scandi Hygge, Kintsugi Solace, and Parisian Linen cards), simplified the Studio Canvas to a 6-tab layout with click-to-type inline text editing, added homepage SSR pre-rendering, and completed route crawl hygiene audits.</li>
           <li><strong>November 2026 (v2.7.0):</strong> Deep precision canvas zoom, realistic acoustic multi-instrument synthesis with procedural convolution reverb, standardized short /w/:id links, and comprehensive category content expansion across occasions.</li>
           <li><strong>October 2026 (v2.4.0):</strong> Standards compliance &amp; SEO quality release with universal routing aliases and expanded wishes library.</li>
         </ul>
@@ -1133,7 +1134,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
   if (p === "/weddings") {
     return `
       <header style="height: 64px; border-bottom: 1px solid #dfd7c8; padding: 0 24px; background: #fbf9f4; display: flex; justify-content: space-between; align-items: center; font-family: sans-serif;">
-        <a href="/weddings" style="display: inline-flex; align-items: center; gap: 10px; font-size: 18px; font-weight: bold; color: #1c1917; text-decoration: none; font-family: serif;"><span style="width: 36px; height: 36px; border-radius: 8px; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; background: #131214; border: 1px solid #dfd7c8; flex-shrink: 0;"><img src="/favicon.png" alt="PreciousWishes Weddings logo" width="36" height="36" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.37);" /></span><span>PreciousWishes Weddings <span style="font-weight: normal; font-size: 13px; color: #78716c;">— Sri Lanka</span></span></a>
+        <a href="/weddings" aria-label="PreciousWeddings Home" style="display: inline-flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 600; text-decoration: none; font-family: Georgia, 'Times New Roman', serif; letter-spacing: -0.028em; line-height: 1;"><span style="width: 36px; height: 36px; border-radius: 8px; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; background: #131214; border: 1px solid #dfd7c8; flex-shrink: 0;"><img src="/favicon.png" alt="PreciousWeddings logo" width="36" height="36" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.37);" /></span><span style="display: inline-flex; align-items: baseline;"><span style="color: #1D1B18;">Precious</span><span style="color: #A87239; margin-left: -0.045em;">Weddings</span></span></a>
         <nav aria-label="Weddings Navigation" style="display: flex; gap: 20px; font-size: 13px; align-items: center;">
           <a href="/weddings#themes" style="color: #44403c; text-decoration: none;">Editions</a>
           <a href="/weddings#experience" style="color: #44403c; text-decoration: none;">Guest Experience</a>
@@ -1192,7 +1193,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
         </section>
       </main>
       <footer style="border-top: 1px solid #dfd7c8; padding: 24px; background: #fbf9f4; text-align: center; font-size: 12px; color: #57534e; font-family: sans-serif;">
-        <span style="display: inline-flex; align-items: center; gap: 8px; vertical-align: middle;"><span style="width: 24px; height: 24px; border-radius: 6px; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; background: #131214; border: 1px solid #dfd7c8; flex-shrink: 0;"><img src="/favicon.png" alt="PreciousWishes Weddings logo" width="24" height="24" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.37);" /></span><span>PreciousWishes Weddings &bull; Sri Lanka</span></span> &bull; <a href="mailto:hello@preciouswishes.com" style="color: #5A1221;">hello@preciouswishes.com</a>
+        <span style="display: inline-flex; align-items: center; gap: 8px; vertical-align: middle;"><span style="width: 24px; height: 24px; border-radius: 6px; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; background: #131214; border: 1px solid #dfd7c8; flex-shrink: 0;"><img src="/favicon.png" alt="PreciousWeddings logo" width="24" height="24" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.37);" /></span><span style="font-family: Georgia, 'Times New Roman', serif; font-weight: 600; letter-spacing: -0.028em;"><span style="color: #1D1B18;">Precious</span><span style="color: #A87239; margin-left: -0.045em;">Weddings</span></span></span> &bull; <a href="mailto:hello@preciouswishes.com" style="color: #5A1221;">hello@preciouswishes.com</a>
       </footer>
     `;
   }
@@ -1204,6 +1205,26 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
         <h1 style="font-size: 28px; font-family: serif; margin-bottom: 10px;">PreciousWishes Studio Portal</h1>
         <p style="font-size: 14px; color: #57534e;">Sign in with your administrator credentials to open your dashboard.</p>
       </main>
+    `;
+  }
+
+  // INSTANT 10-SECOND QUICK WISH MAKER (/quick)
+  if (p === "/quick") {
+    return `
+      ${headerHtml}
+      <main style="max-width: 960px; margin: 0 auto; padding: 40px 24px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
+        <div style="text-align: center; margin-bottom: 28px;">
+          <span style="font-size: 11px; font-family: monospace; font-weight: bold; text-transform: uppercase; color: #b45309; background: #fffbeb; padding: 4px 14px; border-radius: 99px; border: 1px solid #fde68a;">Instant 3D Gift-Box Sender</span>
+          <h1 style="font-size: 38px; font-weight: 300; font-family: serif; margin: 12px 0;">Send a Free Quick Wish Online in 10 Seconds</h1>
+          <p style="font-size: 16px; color: #57534e; max-width: 720px; margin: 0 auto;">Need a warm note fast? Choose an occasion mood (Birthday Confetti, Cheer Up Sunshine, Good Luck Victory, Heartfelt Gratitude, or Daily Encouragement), write a short personal note, and copy an interactive 3D gift-box link ready for WhatsApp or SMS.</p>
+        </div>
+        <section style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px; margin-bottom: 28px;">
+          <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 10px;">Zero Sign-Up &amp; Instant Browser Unboxing</h2>
+          <p style="font-size: 14px; color: #57534e; margin: 0 0 12px 0;">Unlike app-locked greeting platforms, Quick Wish links open immediately in Safari, Chrome, or WhatsApp in-app browsers with celebratory confetti physics and chimes.</p>
+          <p style="margin: 0;"><a href="/templates" style="color: #b45309; font-weight: bold;">Or explore full multi-layer card templates →</a></p>
+        </section>
+      </main>
+      ${footerHtml}
     `;
   }
 
@@ -1439,8 +1460,8 @@ export function renderHtmlWithSeo(reqPath: string, rawHtml: string, hostHeader?:
       .replace(/<meta property="og:locale" content="[^"]*"\s*\/>/i, '<meta property="og:locale" content="en_LK" />')
       .replace(/<link rel="alternate"[^>]*llms\.txt[^>]*>\s*/i, '')
       .replace(/<meta name="google-adsense-account"[^>]*>\s*/i, '')
-      .replace(/<meta name="apple-mobile-web-app-title" content="[^"]*"\s*\/>/i, '<meta name="apple-mobile-web-app-title" content="PreciousWishes Weddings" />')
-      .replace(/<meta name="author" content="[^"]*"\s*\/>/i, '<meta name="author" content="PreciousWishes Weddings" />')
+      .replace(/<meta name="apple-mobile-web-app-title" content="[^"]*"\s*\/>/i, '<meta name="apple-mobile-web-app-title" content="PreciousWeddings" />')
+      .replace(/<meta name="author" content="[^"]*"\s*\/>/i, '<meta name="author" content="PreciousWeddings" />')
       .replace(/<meta name="developer" content="[^"]*"\s*\/>/i, '');
   }
 

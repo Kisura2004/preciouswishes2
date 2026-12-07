@@ -34,7 +34,7 @@ export default function EditorialPolicy() {
           Editorial Policy &amp; Content Curation Standards
         </h1>
         <p className="text-xs text-stone-500 font-mono">
-          Last Curated &amp; Reviewed: November 2026 · Editorial Version 2.6 · <a href="/curation" className="underline font-semibold text-stone-700 hover:text-amber-800">View Chronological Curation Log &rarr;</a>
+          Last Curated &amp; Reviewed: December 2026 · Editorial Version 2.8 · <a href="/curation" className="underline font-semibold text-stone-700 hover:text-amber-800">View Chronological Curation Log &rarr;</a>
         </p>
       </div>
 
@@ -146,10 +146,20 @@ export default function EditorialPolicy() {
         </p>
 
         <div className="space-y-3 text-xs">
+          <div className="p-4 rounded-2xl bg-white border border-amber-200/90 shadow-2xs space-y-1">
+            <div className="flex items-center justify-between text-[11px] font-mono text-stone-500">
+              <span className="font-bold text-stone-900">December 7, 2026 • Editorial &amp; Studio Release v2.8</span>
+              <span className="bg-emerald-50 text-emerald-800 px-2 py-0.5 rounded-md border border-emerald-200">Active</span>
+            </div>
+            <p className="text-stone-700 font-light leading-relaxed text-[11px]">
+              <strong>Pinterest Atelier Batch 8 &amp; Simplified Canvas UX:</strong> Published 8 new bespoke stationery templates (Pressed Wildflower Herbarium, Sunlit Vinyl &amp; Espresso, Amalfi Citrus Majolica, Art Deco Emerald Champagne, Midnight Celestial Constellation, Nordic Hygge Comfort, Kintsugi Sakura Solace, and Parisian Linen Wedding). Streamlined the Card Studio navigation and added direct headline &amp; 2-click inline text editing alongside full homepage SSR pre-rendering.
+            </p>
+          </div>
+
           <div className="p-4 rounded-2xl bg-white border border-stone-200/80 shadow-2xs space-y-1">
             <div className="flex items-center justify-between text-[11px] font-mono text-stone-500">
               <span className="font-bold text-stone-900">October 26, 2026 • Quality Release v2.4</span>
-              <span className="bg-emerald-50 text-emerald-800 px-2 py-0.5 rounded-md border border-emerald-200">Active</span>
+              <span className="bg-stone-100 text-stone-700 px-2 py-0.5 rounded-md">Curated</span>
             </div>
             <p className="text-stone-700 font-light leading-relaxed text-[11px]">
               <strong>Structural Optimization &amp; Standards Compliance:</strong> Replaced decorative AI-style sparkle glyphs with human-crafted stationery seals. Streamlined homepage architecture by eliminating redundant occasion grids in favor of real-time category filtering. Added comprehensive routing aliases (/privacy, /terms, /curation) to guarantee zero 404 dead ends across crawler paths.

@@ -333,8 +333,8 @@ export default function WeddingInvitation() {
     ogImageAlt: wedding
       ? `${wedding.couple_names} — Wedding Invitation`
       : 'Private Wedding Invitation',
-    siteName: 'PreciousWishes Weddings',
-    author: 'PreciousWishes Weddings',
+    siteName: 'PreciousWeddings',
+    author: 'PreciousWeddings',
     structuredData: EMPTY_WEDDING_SCHEMA,
     noindex: true,
   });
@@ -454,7 +454,7 @@ export default function WeddingInvitation() {
               to="/weddings"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6A1627] hover:underline"
             >
-              PreciousWishes Weddings
+              PreciousWeddings
             </Link>
           </div>
         </div>

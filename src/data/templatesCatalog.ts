@@ -6,6 +6,7 @@ import { BATCH_4_TEMPLATES } from './batch4Templates';
 import { BATCH_5_TEMPLATES } from './batch5Templates';
 import { BATCH_6_TEMPLATES } from './batch6Templates';
 import { BATCH_7_TEMPLATES } from './batch7Templates';
+import { BATCH_8_TEMPLATES } from './batch8Templates';
 
 export const OCCASIONS_LIST = [
   { id: 'holidays-christmas', label: 'Christmas & Holiday', icon: 'christmas', description: 'Festive pine, gold foil & winter holiday warmth' },
@@ -73,6 +74,7 @@ const OTHER_BATCH_4 = BATCH_4_TEMPLATES.filter(
 );
 
 export const QUICK_BUILD_TEMPLATES: QuickTemplate[] = [
+  ...BATCH_8_TEMPLATES,
   ...CHRISTMAS_BATCH_4,
   ...BATCH_7_TEMPLATES,
   ...BATCH_5_TEMPLATES,

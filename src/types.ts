@@ -130,7 +130,14 @@ export type CardLayoutVariant =
   | 'plum-double-border'
   | 'sienna-scallop-arch'
   | 'periwinkle-diagonal-note'
-  | 'ochre-split-harvest';
+  | 'ochre-split-harvest'
+  // Batch 8 Layouts (Pinterest Editorial Atelier)
+  | 'herbal-pressed'
+  | 'mediterranean-tile'
+  | 'celestial-constellation'
+  | 'art-deco-arch'
+  | 'film-strip-frame'
+  | 'kintsugi-wabi';
 
 export type CardTone = 'playful' | 'warm' | 'punchy' | 'formal';
 

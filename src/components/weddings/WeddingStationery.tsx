@@ -581,15 +581,82 @@ export function StationeryCornerFlourishes({
   );
 }
 
+const HONORIFIC_OR_RANK_TOKEN =
+  /^(?:1st|2nd|3rd|lieutenant|lt\.?|captain|capt\.?|cpt\.?|major|maj\.?|colonel|col\.?|lt-col\.?|brigadier|brig\.?|general|gen\.?|maj-gen\.?|lt-gen\.?|commander|cmdr\.?|cdr\.?|commodore|cdre\.?|admiral|adm\.?|squadron|sqn\.?|leader|ldr\.?|sqn-ldr\.?|flight|flt\.?|flt-lt\.?|flight-lieutenant|flying|fg\.?|pilot|plt\.?|officer|off\.?|wing|wg\.?|wg-cdr\.?|group|gp\.?|gp-capt\.?|air|marshal|ensign|ens\.?|sergeant|sgt\.?|corporal|cpl\.?|sub|sub-lt\.?|sub-lieutenant|second|rear|vice|field|cadet|cdt\.?|o\/cdt|wo|asp|sp|ssp|dig|sdig|igp|inspector|si|ci|ip|dr\.?|prof\.?|professor|eng\.?|archt\.?|atty\.?|hon\.?|rev\.?|reverend|ven\.?|venerable|fr\.?|mr\.?|mrs\.?|ms\.?|miss|mx\.?|sir|lady|lord)$/i;
+
+function extractPartnerInitial(rawName: string): string {
+  const normalized = rawName.trim().replace(/\.(?=[A-Za-z])/g, '. ');
+  const words = normalized.split(/\s+/).filter(Boolean);
+  if (words.length === 0) return '';
+
+  // Skip leading rank/honorific prefixes (e.g. "Capt.", "Lt. Col.") while preserving single-word names.
+  let idx = 0;
+  while (idx < words.length - 1 && HONORIFIC_OR_RANK_TOKEN.test(words[idx])) {
+    idx += 1;
+  }
+
+  const target = words[idx];
+  const letterMatch = target.match(/[A-Za-zÀ-ÖØ-öø-ÿ]/);
+  return (letterMatch ? letterMatch[0] : target.charAt(0)).toUpperCase();
+}
+
 export function buildCoupleMonogram(coupleNames: string): string {
   const parts = (coupleNames || '')
-    .split(/&|\+|and/i)
+    .split(/\s*(?:&|\+|\band\b)\s*/i)
     .map((p) => p.trim())
     .filter(Boolean);
   if (parts.length >= 2) {
-    return `${parts[0].charAt(0).toUpperCase()} & ${parts[1].charAt(0).toUpperCase()}`;
+    const first = extractPartnerInitial(parts[0]);
+    const second = extractPartnerInitial(parts[1]);
+    if (first && second) {
+      return `${first} & ${second}`;
+    }
   }
-  return (coupleNames || 'W').trim().slice(0, 2).toUpperCase();
+  const single = extractPartnerInitial(coupleNames || '');
+  return (single || (coupleNames || 'W').trim().slice(0, 2)).toUpperCase();
+}
+
+export function PreciousWeddingsWordmark({
+  variant = 'light',
+  className = '',
+}: {
+  variant?: 'light' | 'dark';
+  className?: string;
+}) {
+  const primaryColor = variant === 'dark' ? 'text-white' : 'text-[#1D1B18]';
+  const weddingBronze = variant === 'dark' ? 'text-[#C48F56]' : 'text-[#A87239]';
+  return (
+    <span
+      className={`inline-flex items-baseline font-serif font-semibold tracking-[-0.028em] leading-none select-none ${className}`}
+    >
+      <span className={primaryColor}>Precious</span>
+      <span className={`${weddingBronze} -ml-[0.045em]`}>Weddings</span>
+    </span>
+  );
+}
+
+export function StationeryMonogramSeal({
+  spec,
+  monogram,
+  size = 'md',
+}: {
+  spec: WeddingStationeryThemeSpec;
+  monogram: string;
+  size?: 'sm' | 'md';
+}) {
+  const dimensions = size === 'sm' ? 'w-12 h-12 text-xs' : 'w-16 h-16 text-lg';
+  const innerInset = size === 'sm' ? 'inset-[3px]' : 'inset-[4px]';
+  return (
+    <div
+      className={`relative ${dimensions} rounded-full ${spec.crestBg} ${spec.crestText} border ${spec.crestBorder} flex items-center justify-center shadow-[0_10px_24px_-8px_rgba(16,12,8,0.42)]`}
+    >
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute ${innerInset} rounded-full border border-current opacity-30`}
+      />
+      <span className="relative font-serif font-bold tracking-wider">{monogram}</span>
+    </div>
+  );
 }
 
 export interface WeddingOpeningCurtainProps {
@@ -773,8 +840,15 @@ export function WeddingOpeningCurtain({
         className="relative z-10 w-full max-w-md mx-5"
       >
         <div
-          className={`relative ${spec.gateCardBg} ${spec.gateText} border ${spec.gateCardBorder} p-3 sm:p-4 shadow-2xl`}
+          className={`relative ${spec.gateCardBg} ${spec.gateText} border ${spec.gateCardBorder} p-3 sm:p-4 shadow-[0_26px_64px_-22px_rgba(12,10,8,0.56)]`}
         >
+          {spec.id === 'military' && (
+            <div aria-hidden="true" className="flex h-1 w-full mb-2">
+              <div className="flex-1 bg-[#D4AF63]" />
+              <div className="w-10 bg-[#8D2330]" />
+              <div className="flex-1 bg-[#D4AF63]" />
+            </div>
+          )}
           <StationeryCornerFlourishes spec={spec} />
 
           <div className={`border ${spec.gateCardInnerBorder} px-6 py-8 sm:px-9 sm:py-11 text-center space-y-5`}>
@@ -787,13 +861,9 @@ export function WeddingOpeningCurtain({
               Wedding Invitation
             </div>
 
-            {/* Wax / Brass Monogram Crest */}
+            {/* Embossed Double-Ring Wax / Brass Monogram Seal */}
             <div className="flex justify-center">
-              <div
-                className={`w-16 h-16 rounded-full ${spec.crestBg} ${spec.crestText} border ${spec.crestBorder} flex items-center justify-center shadow-md`}
-              >
-                <span className="font-serif text-lg font-bold tracking-wider">{monogram}</span>
-              </div>
+              <StationeryMonogramSeal spec={spec} monogram={monogram} size="md" />
             </div>
 
             <div className="space-y-2">

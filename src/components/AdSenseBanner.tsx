@@ -62,6 +62,12 @@ export default function AdSenseBanner({
   const isDummySlot = slot === '7890123456' || slot === '1234567890' || slot === '0123456789';
   const validSlot = slot && !isDummySlot && slot !== '3327472051439291' && /^\d{8,12}$/.test(slot) ? slot : undefined;
 
+  // Never render empty bordered "Advertisement" placeholder boxes when no explicit slot ID is configured;
+  // Google Auto Ads places responsive units natively across eligible editorial routes.
+  if (!validSlot) {
+    return null;
+  }
+
   return (
     <aside
       ref={containerRef}
@@ -81,7 +87,7 @@ export default function AdSenseBanner({
             className="adsbygoogle block w-full text-center"
             style={{ display: 'block', minHeight: '90px' }}
             data-ad-client="ca-pub-3327472051439291"
-            {...(validSlot ? { 'data-ad-slot': validSlot } : {})}
+            data-ad-slot={validSlot}
             data-ad-format={format}
             data-full-width-responsive="true"
           />

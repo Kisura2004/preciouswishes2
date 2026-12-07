@@ -467,7 +467,7 @@ function WeddingsFallback() {
       <span className="w-11 h-11 rounded-xl overflow-hidden bg-[#131214] border border-[#DFD7C8] inline-flex items-center justify-center shadow-xs">
         <img
           src="/favicon.png"
-          alt="PreciousWishes Weddings"
+          alt="PreciousWeddings"
           width={44}
           height={44}
           className="w-full h-full object-cover scale-[1.37]"

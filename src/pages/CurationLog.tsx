@@ -21,6 +21,20 @@ interface CurationEntry {
 
 const CURATION_ENTRIES: CurationEntry[] = [
   {
+    version: "v2.8.0",
+    date: "December 2026",
+    title: "Pinterest Editorial Atelier Collection, Streamlined Studio Canvas & Indexing Audit",
+    category: "editorial",
+    summary: "Released 8 bespoke Pinterest-inspired card templates (Pressed Wildflower Herbarium, Sunlit Vinyl & Espresso, Amalfi Citrus Majolica, Art Deco Emerald Toast, Midnight Celestial Constellation, Nordic Hygge Comfort, Kintsugi Sakura Solace, and Parisian Linen Wedding). Simplified the Studio Canvas with 6 non-scrolling tabs, direct Headline/Message controls, and 2nd-click inline typing.",
+    highlights: [
+      "Pinterest Editorial Atelier (Batch 8): Crafted 8 custom illustrated & vector stationery themes with bespoke borders and acoustic pairings.",
+      "Simplified Card Edit Canvas: Replaced overflowing 7-tab carousel with a clean 6-tab overview, added Headline and Envelope Cover customization right inside Write, and enabled click-twice inline card editing.",
+      "Publisher Quality & SSR Pre-rendering: Added full semantic HTML pre-rendering for the homepage (dist/home.html), verified external profile links, and cleaned unslotted ad placeholders.",
+      "Route Crawl & Canonical Audit: Corrected fallback canonical paths and ensured private couple URLs and unknown routes emit strict noindex headers."
+    ],
+    auditedBy: "Kisura N. Wijeweera (Lead Developer & Designer)"
+  },
+  {
     version: "v2.7.0",
     date: "November 2026",
     title: "1000% Deep Precision Canvas Zoom, Realistic Acoustic Synthesis & Streamlined Short Links",

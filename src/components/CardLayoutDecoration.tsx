@@ -595,6 +595,116 @@ export const CardLayoutDecoration: React.FC<CardLayoutDecorationProps> = ({
         </div>
       );
 
+    // =========================================================================
+    // BATCH 8 LAYOUTS: PINTEREST EDITORIAL ATELIER COLLECTION
+    // =========================================================================
+
+    case 'herbal-pressed':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          <div className="absolute inset-3 border border-[#495742]/20 rounded-xs" />
+          <div className="absolute top-2.5 left-2.5 w-3 h-3 border-t border-l border-[#495742]/45" />
+          <div className="absolute top-2.5 right-2.5 w-3 h-3 border-t border-r border-[#495742]/45" />
+          <div className="absolute bottom-2.5 left-2.5 w-3 h-3 border-b border-l border-[#495742]/45" />
+          <div className="absolute bottom-2.5 right-2.5 w-3 h-3 border-b border-r border-[#495742]/45" />
+        </div>
+      );
+
+    case 'mediterranean-tile':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          <div className="absolute inset-3 border border-[#1E477A]/20 rounded-xs" />
+          <div className="absolute inset-4 border border-[#C9972C]/25 rounded-xs" />
+        </div>
+      );
+
+    case 'celestial-constellation':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_28%,rgba(229,201,123,0.12)_0%,transparent_65%)]" />
+          <div className="absolute inset-3 border border-[#E5C97B]/40 rounded-xs" />
+          <div className="absolute inset-4.5 border border-[#E5C97B]/18 rounded-xs" />
+          <div className="absolute top-[9%] left-1/2 -translate-x-1/2 w-[78%] h-[74%] rounded-t-full border-t border-x border-[#E5C97B]/30" />
+          {/* Fine Vector Crescent Moon & North Star Crest */}
+          <svg
+            className={`absolute top-[13%] left-1/2 -translate-x-1/2 text-[#E5C97B]/85 ${isMini ? 'w-7 h-7' : 'w-11 h-11'}`}
+            viewBox="0 0 48 48"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.2"
+          >
+            <path d="M27 10a13 13 0 1 0 11 19 10 10 0 1 1-11-19Z" fill="currentColor" fillOpacity="0.14" />
+            <path d="M35 12v5M32.5 14.5h5" strokeLinecap="round" />
+            <circle cx="14" cy="18" r="1" fill="currentColor" />
+            <circle cx="38" cy="24" r="1" fill="currentColor" />
+          </svg>
+          {[
+            'top-4 left-4',
+            'top-4 right-4',
+            'bottom-4 left-4',
+            'bottom-4 right-4',
+          ].map((pos, idx) => (
+            <svg
+              key={idx}
+              className={`absolute ${pos} text-[#E5C97B]/65 ${isMini ? 'w-3 h-3' : 'w-4 h-4'}`}
+              viewBox="0 0 16 16"
+              fill="currentColor"
+            >
+              <path d="M8 0L9.6 6.4L16 8L9.6 9.6L8 16L6.4 9.6L0 8L6.4 6.4Z" />
+            </svg>
+          ))}
+        </div>
+      );
+
+    case 'art-deco-arch':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          <div className="absolute inset-3 border border-[#D8B467]/45" />
+          <div className="absolute inset-4.5 border border-[#D8B467]/25" />
+          <div className="absolute top-3 left-3 w-3.5 h-3.5 border-b border-r border-[#D8B467]/55" />
+          <div className="absolute top-3 right-3 w-3.5 h-3.5 border-b border-l border-[#D8B467]/55" />
+          <div className="absolute bottom-3 left-3 w-3.5 h-3.5 border-t border-r border-[#D8B467]/55" />
+          <div className="absolute bottom-3 right-3 w-3.5 h-3.5 border-t border-l border-[#D8B467]/55" />
+        </div>
+      );
+
+    case 'film-strip-frame':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_18%,rgba(197,164,103,0.1)_0%,transparent_65%)]" />
+          <div className="absolute inset-3 border border-[#8E6F4E]/28 rounded-xs" />
+          <div className="absolute inset-4.5 border border-[#8E6F4E]/15 rounded-xs" />
+          <svg
+            className={`absolute top-[11%] left-1/2 -translate-x-1/2 text-[#9C7847]/70 ${isMini ? 'w-8 h-4' : 'w-14 h-6'}`}
+            viewBox="0 0 64 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.2"
+          >
+            <path d="M4 12H24M40 12H60" />
+            <circle cx="32" cy="12" r="4" />
+            <path d="M32 4V7M32 17V20" />
+          </svg>
+          <div className="absolute bottom-6 left-12 right-12 h-px bg-[#8E6F4E]/20" />
+        </div>
+      );
+
+    case 'kintsugi-wabi':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          <div className="absolute inset-3.5 border border-[#A58958]/25 rounded-xs" />
+          <svg
+            className={`absolute bottom-3 right-3 text-[#C49A45]/45 ${isMini ? 'w-6 h-6' : 'w-10 h-10'}`}
+            viewBox="0 0 40 40"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.2"
+          >
+            <path d="M6 34 C14 28, 18 22, 26 18 C30 16, 33 10, 36 6" />
+          </svg>
+        </div>
+      );
+
     default:
       return null;
   }
