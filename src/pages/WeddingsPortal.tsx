@@ -375,7 +375,7 @@ export default function WeddingsPortal() {
     title: 'Digital Wedding Invitations Sri Lanka | PreciousWeddings',
     rawTitle: true,
     description:
-      'Digital wedding invitations for Kandyan, Traditional, Western & Military weddings in Sri Lanka. Private table RSVP & map — 5,000 per 100 entries. Book today!',
+      'Digital wedding invitations for Kandyan, Traditional, Western & Military weddings in Sri Lanka. Private table RSVP & map—5,000 LKR per 100 guests.',
     rawDescription: true,
     keywords:
       'Sri Lankan wedding invitations, Kandyan wedding website, Poruwa Nekath digital invitation, Sri Lanka wedding RSVP site, military sabre arch wedding invitation, Gedara Yaama homecoming invite',

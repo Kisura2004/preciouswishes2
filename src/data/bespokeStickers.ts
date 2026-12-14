@@ -4004,3 +4004,19 @@ export const BESPOKE_ASSETS_MAP: Record<string, string> = {
   art_lucky_clover: '/assets/graphics/nature/nature_icon_29.png',
   art_music_clef: '/assets/graphics/activities/activities_icon_25.png'
 };
+
+export interface StickerGalleryItem {
+  id: string;
+  emoji: string;
+  category: GraphicCategory;
+  label: string;
+  tags: string[];
+}
+
+export const STICKERS_GALLERY: StickerGalleryItem[] = BESPOKE_STICKER_ASSETS.map((asset) => ({
+  id: asset.id,
+  emoji: asset.dataUri,
+  category: asset.category,
+  label: asset.label,
+  tags: asset.tags
+}));

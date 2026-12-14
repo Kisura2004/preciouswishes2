@@ -26,7 +26,7 @@ export default function TermsOfService() {
 
   useDocumentMetadata({
     title: "Terms of Service & User Agreement",
-    description: "Read the official Terms of Service for PreciousWishes. Clear guidelines on permitted use, free card sharing, acceptable content standards, and intellectual property rights.",
+    description: "Read the official PreciousWishes Terms of Service covering permitted use, free card sharing, content standards, and intellectual property rights.",
     keywords: "terms of service, user agreement, ecard fair use, acceptable use policy, preciouswishes terms",
     canonicalUrl: "https://preciouswishes.com/terms-of-service",
     structuredData

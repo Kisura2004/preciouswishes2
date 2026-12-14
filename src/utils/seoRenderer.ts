@@ -284,6 +284,66 @@ export const KEYWORD_CONFIGS_SERVER: Record<string, KeywordServerConfig> = {
       { q: "What sound effects play on good luck wishes?", a: "A triumphant brass fanfare horn blast and celebratory confetti popper audio that energizes the recipient!" },
       { q: "Is it suitable for job interviews and exams?", a: "Yes! It strikes the ideal balance between high-energy encouragement and genuine warmth, making it popular for professional and academic exams." }
     ]
+  },
+  "wedding-invitations": {
+    badge: "PreciousWeddings • 3D Digital Invites",
+    h1: "3D Animated Wedding Invitations Online",
+    subtitle: "Create an interactive 3D animated wedding invitation online and send your WhatsApp wedding invitation with RSVP, table seating, and venue directions via PreciousWeddings.",
+    lead: "Modern couples deserve digital wedding invitations that feel just as ceremonial as engraved cotton stationery. With PreciousWeddings, guests tap your short WhatsApp link to break an animated wax seal, experience cultural or Western artwork, read ceremony timings, locate venues on Google Maps, and confirm their RSVP with seat tracking in seconds.",
+    wishes: [
+      "Together with our families, we joyfully invite you to share in our celebration of love, vows, and new beginnings.",
+      "Your presence is the greatest blessing on our wedding day—tap to open your invitation and confirm your seat.",
+      "Save the date and join us for an unforgettable evening of music, warmth, and cherished memories.",
+      "With hearts full of gratitude, we welcome you to witness the start of our forever together."
+    ],
+    etiquette: [
+      { title: "Share Early via WhatsApp & Short Links", desc: "Send your digital wedding invitation 6 to 8 weeks ahead so guests can confirm attendance effortlessly from their phones." },
+      { title: "Match Theme to Your Ceremony", desc: "Choose Kandyan, Traditional, Western, or Military aesthetics inside PreciousWeddings, or customize free 3D wedding cards in our Studio." }
+    ],
+    faqs: [
+      { q: "How does the WhatsApp wedding invitation with RSVP work?", a: "PreciousWeddings generates a clean short link you can paste into WhatsApp. Guests open your 3D animated invitation in any browser and submit their RSVP instantly." },
+      { q: "Can I also design free 3D wedding greeting cards?", a: "Yes! Browse our free 3D wedding card templates or open PreciousWeddings for full invitation and RSVP management." }
+    ]
+  },
+  "anniversary-wishes": {
+    badge: "Interactive Anniversary Wishes Maker",
+    h1: "Free 3D Anniversary Cards & Wishes Maker",
+    subtitle: "Design free 3D anniversary cards online with our interactive anniversary wishes maker. Pair romantic stationery, wax-sealed envelopes, and acoustic melodies with zero sign-up.",
+    lead: "Every shared year deserves more than a fleeting text message. Our interactive anniversary wishes maker lets you pair timeless serif typography, romantic evening watercolors, and gentle acoustic chimes inside a tactile 3D folding card that opens smoothly on any phone.",
+    wishes: [
+      "Every year beside you feels richer, kinder, and brighter than the one before. Happy Anniversary to my favorite person.",
+      "Through quiet mornings and grand adventures, choosing you remains the easiest promise of my life.",
+      "Wishing you both a milestone anniversary filled with laughter, gratitude, and many joyful decades ahead.",
+      "Here is to another year of shared inside jokes, patient love, and building a life we adore."
+    ],
+    etiquette: [
+      { title: "Recall One Specific Shared Moment", desc: "Mention a real memory from the past year—a favorite trip, quiet evening, or small kindness—to make your card feel deeply personal." },
+      { title: "Pair Romance with Gentle Acoustics", desc: "Match twilight indigo or botanical ivory stationery with warm string or chime melodies for an unforgettable envelope reveal." }
+    ],
+    faqs: [
+      { q: "Are all 3D anniversary cards completely free online?", a: "Yes! Every 3D anniversary card template, envelope animation, and romantic melody on PreciousWishes is 100% free with zero paywalls." },
+      { q: "Can I customize anniversary cards with personal photos?", a: "Yes, launch any anniversary template in the Studio to add your own photos, stickers, and custom messages." }
+    ]
+  },
+  "holiday-cards": {
+    badge: "Seasonal & Christmas 3D E-Cards",
+    h1: "Free 3D Holiday E-Cards & Seasonal Cards",
+    subtitle: "Send free 3D holiday e-cards and digital seasonal greeting cards featuring falling snow, cozy festive artwork, acoustic carols, and instant WhatsApp short links—100% free.",
+    lead: "Bridge distances across cities and time zones with handcrafted 3D holiday e-cards. Choose winter candlelight, evergreen wreaths, and falling snow animations paired with festive acoustic melodies—crafted in seconds and shared via one clean link with zero login required.",
+    wishes: [
+      "Wishing your home warmth, peaceful winter evenings, and joyful moments with everyone you hold dear this holiday season.",
+      "May your holidays sparkle with laughter, heartfelt gratitude, and bright hopes for the New Year ahead.",
+      "Sending cozy seasonal greetings across the miles—may peace, health, and happiness fill your coming year.",
+      "Warmest holiday wishes to you and your family! Thank you for making this past year so memorable."
+    ],
+    etiquette: [
+      { title: "Send Across Time Zones Without Delays", desc: "Digital seasonal greeting cards arrive immediately on WhatsApp, iMessage, or email with zero postage delays." },
+      { title: "Explore the Christmas 3D Card Studio", desc: "Customize Santa, reindeer, pine tree, and cozy hearth scenes with falling snow and carols in our dedicated holiday studio." }
+    ],
+    faqs: [
+      { q: "Are your 3D holiday and Christmas e-cards free?", a: "Yes! Design and share unlimited 3D holiday e-cards and digital seasonal greeting cards for free with zero sign-up." },
+      { q: "Do seasonal cards include snow and music?", a: "Yes, seasonal templates include gentle snowfall particles, wax-seal envelope physics, and festive acoustic chimes." }
+    ]
   }
 };
 
@@ -744,6 +804,12 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
   const matchedCat = normalizeCategoryPath(p);
   if (matchedCat && CATEGORY_CONTENT[matchedCat]) {
     const catData = CATEGORY_CONTENT[matchedCat];
+    const resolvedH1 =
+      p === '/birthday-wishes'
+        ? 'Birthday Wishes &amp; 3D E-Card Maker'
+        : p === '/templates/birthday'
+        ? 'Birthday Greeting Card Templates'
+        : catData.title;
 
     return `
       ${headerHtml}
@@ -755,7 +821,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
         </div>
 
         <h1 style="font-size: 40px; font-weight: 300; font-family: serif; text-align: center; margin-bottom: 12px; color: #1c1917; line-height: 1.2;">
-          ${catData.title}
+          ${resolvedH1}
         </h1>
 
         <p style="font-size: 17px; color: #57534e; text-align: center; max-width: 800px; margin: 0 auto 32px;">
@@ -774,6 +840,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
         <section style="background: #fff; border: 1px solid #e7e5e4; border-radius: 24px; padding: 36px; margin-bottom: 40px;">
           <h2 style="font-size: 24px; font-weight: bold; font-family: serif; color: #1c1917; margin-bottom: 16px;">The Cultural &amp; Emotional Meaning of ${catData.title}</h2>
           <div style="font-size: 15px; color: #44403c; line-height: 1.8; display: flex; flex-direction: column; gap: 16px;">
+            <p style="margin: 0;">Explore free interactive 3D ${catData.id} card templates crafted for effortless customization in the PreciousWishes Studio. Personalize typography, cotton-paper textures, curated stickers, and acoustic melodies, then share your animated wax-seal envelope via an instant short link with zero sign-up or fees.</p>
             ${catData.editorialIntro.map(para => `<p style="margin: 0;">${para}</p>`).join('')}
           </div>
         </section>

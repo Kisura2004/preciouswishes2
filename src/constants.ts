@@ -1,4 +1,3 @@
-import { BESPOKE_STICKER_ASSETS } from './data/bespokeStickers';
 import {
   OCCASIONS_LIST,
   TRENDING_TAGS,
@@ -633,13 +632,7 @@ export const BIRTHDAY_CAKES_LIST: BirthdayCakeOption[] = [
   }
 ];
 
-export const STICKERS_GALLERY = BESPOKE_STICKER_ASSETS.map((asset) => ({
-  id: asset.id,
-  emoji: asset.dataUri,
-  category: asset.category,
-  label: asset.label,
-  tags: asset.tags
-}));
+export type { StickerGalleryItem } from './data/bespokeStickers';
 
 export interface TemplateStockBackground {
   id: string;

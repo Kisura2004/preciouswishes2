@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   Type,
@@ -59,8 +59,7 @@ import {
   TEMPLATE_STOCK_BACKGROUNDS,
   FONTS_LIST,
   TEXT_GRADIENTS,
-  STOCK_PHOTOS_GALLERY,
-  STICKERS_GALLERY
+  STOCK_PHOTOS_GALLERY
 } from '../constants';
 import { MELODIES, globalSynth } from '../utils/audioSynth';
 import CardWorkspace from '../components/CardWorkspace';
@@ -72,7 +71,7 @@ import { createShortCard } from '../lib/cardApi';
 import { exportCardAsImage, CardExportResult } from '../utils/cardExporter';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import EmojiImage from '../components/EmojiImage';
-import { ASSET_CATEGORIES } from '../data/bespokeStickers';
+import { ASSET_CATEGORIES, STICKERS_GALLERY } from '../data/bespokeStickers';
 import { BlurUpImage } from '../components/BlurUpImage';
 import { CardTemplatePreview } from '../components/CardTemplatePreview';
 
@@ -249,7 +248,7 @@ export default function Create() {
   ) => {
     setDesignState((current) => {
       const resolved = typeof nextDesign === 'function' ? nextDesign(current) : nextDesign;
-      if (JSON.stringify(current) === JSON.stringify(resolved)) {
+      if (current === resolved) {
         return current;
       }
       if (saveHistory) {
@@ -412,7 +411,7 @@ export default function Create() {
     return key;
   };
 
-  const filteredTemplates = QUICK_BUILD_TEMPLATES.filter((tpl) => {
+  const filteredTemplates = useMemo(() => QUICK_BUILD_TEMPLATES.filter((tpl) => {
     if (templateOccasionFilter === 'all') return true;
     if (templateOccasionFilter === 'pinterest-atelier') return tpl.id.startsWith('pinterest-');
     const normFilter = normalizeOccasionKey(templateOccasionFilter);
@@ -420,7 +419,7 @@ export default function Create() {
       normalizeOccasionKey(tpl.occasion) === normFilter ||
       normalizeOccasionKey(tpl.category) === normFilter
     );
-  });
+  }), [templateOccasionFilter]);
 
   const handleApplyTemplate = (tpl: (typeof QUICK_BUILD_TEMPLATES)[number]) => {
     const copy = JSON.parse(JSON.stringify(tpl.design));

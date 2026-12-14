@@ -43,7 +43,8 @@ import {
 } from 'lucide-react';
 import { useSiteConfig } from '../context/SiteConfigContext';
 import { ColorAndStyleStudio } from '../components/ColorAndStyleStudio';
-import { OCCASIONS_LIST, STICKERS_GALLERY, FONTS_LIST } from '../constants';
+import { OCCASIONS_LIST, FONTS_LIST } from '../constants';
+import { STICKERS_GALLERY } from '../data/bespokeStickers';
 import { db, doc, setDoc, deleteDoc, collection, getDocs, onSnapshot } from '../lib/firebase';
 import { compressImageBase64 } from '../utils';
 import CardWorkspace from '../components/CardWorkspace';

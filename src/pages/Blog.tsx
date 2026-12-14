@@ -74,7 +74,7 @@ export default function Blog() {
 
   useDocumentMetadata({
     title: "Christmas Wishes, Greeting Card Etiquette & Design Blog",
-    description: "Explore handcrafted Christmas card wishes, digital keepsake tutorials, birthday wording guides, and greeting card etiquette authored by Kisura N. Wijeweera.",
+    description: "Explore handcrafted Christmas card wishes, digital keepsake guides, birthday wording tips, and greeting card etiquette by Kisura N. Wijeweera.",
     keywords: "christmas card wishes guide, ecard blog, holiday greeting card etiquette, birthday wishes guide, how to write card wish, digital ecard tips",
     canonicalUrl: "https://preciouswishes.com/blog",
     structuredData

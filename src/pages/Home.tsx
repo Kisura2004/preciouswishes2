@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { 
   ArrowRight, 
@@ -11,6 +11,7 @@ import {
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { CatHeartLogo } from '../components/CatHeartLogo';
 import { OCCASIONS_LIST, QUICK_BUILD_TEMPLATES, QuickTemplate } from '../data/templatesCatalog';
+import { prefetchRoute } from '../utils/prefetchRoutes';
 const TemplatePreviewModal = React.lazy(() => import('../components/TemplatePreviewModal'));
 const StarryBackground3D = React.lazy(() => import('../components/three/StarryBackground3D'));
 import ScrollFade from '../components/common/ScrollFade';
@@ -57,7 +58,7 @@ export default function Home() {
   }, [location.hash]);
 
   // Optimized Search & Filter matching
-  const filteredTemplates = QUICK_BUILD_TEMPLATES.filter((tpl) => {
+  const filteredTemplates = useMemo(() => QUICK_BUILD_TEMPLATES.filter((tpl) => {
     const matchesOccasion = 
       selectedOccasionFilter === 'all' || 
       tpl.occasion === selectedOccasionFilter || 
@@ -85,9 +86,9 @@ export default function Home() {
 
     const matchesSearch = effectiveTokens.every(token => searchableText.includes(token));
     return matchesOccasion && matchesSearch;
-  });
+  }), [selectedOccasionFilter, searchQuery]);
 
-  const displayedTemplates = filteredTemplates.slice(0, visibleCount);
+  const displayedTemplates = useMemo(() => filteredTemplates.slice(0, visibleCount), [filteredTemplates, visibleCount]);
 
   // SEO Structured Schema with Rich WebApplication & FAQPage Graph for Top Search Indexing
   const homeSchema = {
@@ -161,7 +162,7 @@ export default function Home() {
 
   useDocumentMetadata({
     title: "Digital Greeting Cards & Celebration Wishes",
-    description: "Design meaningful digital greeting cards and celebration wishes with gentle ambient music, 3D envelope physics, and instant short shareable links. Zero sign-up required.",
+    description: "Design digital greeting cards and celebration wishes with ambient music, 3D envelope physics, and short shareable links. Zero sign-up required.",
     keywords: "digital greeting cards, christmas cards, holiday cards, celebration wishes, e-cards with music, send birthday wishes, online greetings, wedding wishes, animated greeting cards",
     structuredData: homeSchema
   });
@@ -214,6 +215,8 @@ export default function Home() {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 max-w-xl mx-auto">
                 <Link
                   to="/create"
+                  onMouseEnter={() => prefetchRoute('/create')}
+                  onFocus={() => prefetchRoute('/create')}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-amber-400 hover:bg-amber-300 text-stone-950 px-8 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer shadow-lg hover:shadow-amber-400/25"
                 >
                   <span>Design a Card</span>
@@ -221,6 +224,8 @@ export default function Home() {
                 </Link>
                 <Link
                   to="/quick"
+                  onMouseEnter={() => prefetchRoute('/quick')}
+                  onFocus={() => prefetchRoute('/quick')}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white/10 hover:bg-white/20 text-white backdrop-blur-md px-8 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer border border-white/25 shadow-md"
                 >
                   <span>Send a 10s Quick Wish</span>
@@ -450,6 +455,8 @@ export default function Home() {
 
             <Link
               to="/templates"
+              onMouseEnter={() => prefetchRoute('/templates')}
+              onFocus={() => prefetchRoute('/templates')}
               className="px-6 py-3 rounded-full border border-stone-300 bg-white hover:bg-stone-50 text-stone-900 text-xs font-bold transition flex items-center gap-2 cursor-pointer shadow-2xs hover:shadow-sm"
             >
               <span>See All Templates ({QUICK_BUILD_TEMPLATES.length})</span>

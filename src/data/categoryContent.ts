@@ -32,7 +32,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     title: "Birthday Greeting Cards & Heartfelt Wishes",
     tagline: "Celebrate life's precious milestones with bespoke digital stationery and melodic chimes",
     metaTitle: "Free Birthday Cards Online: 3D E-Cards & Wishes Maker",
-    metaDescription: "Design custom birthday cards with 3D envelope unboxing, cake stamps, and ambient chimes. Explore 30+ curated birthday wishes for friends, family, and coworkers.",
+    metaDescription: "Design custom birthday cards with 3D envelope unboxing, cake stamps, and ambient chimes. Explore 30+ curated birthday wishes for friends and family.",
     keywords: "free birthday cards, birthday card maker, online birthday wishes, birthday ecard with music, happy birthday card generator, milestone birthday wishes",
     editorialIntro: [
       "A birthday is fundamentally a celebration of presence—an annual pause in our hurried lives to say to another human being: 'I am so glad you exist in this world.' While human beings have celebrated anniversaries since ancient times, the modern tradition of exchanging birthday greetings gained momentum in nineteenth-century Britain and Germany, transforming from royal court declarations into intimate, democratic tokens of affection.",
@@ -359,7 +359,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     title: "Thank You & Gratitude Greeting Cards",
     tagline: "Express profound appreciation for kindness, hospitality, mentorship, and generous gifts",
     metaTitle: "Free Thank You Cards Online: Custom Gratitude E-Cards",
-    metaDescription: "Send heartfelt thank you cards online. Choose botanical deckle edges, soothing ambient audio, and 20+ authentic gratitude messages for kindness and support.",
+    metaDescription: "Send heartfelt thank you cards online with botanical stationery, soothing ambient audio, and 20+ authentic gratitude messages for kindness.",
     keywords: "thank you cards, free thank you ecard, gratitude card maker, appreciation cards online, thank you note generator, send thank you card",
     editorialIntro: [
       "Psychological research has consistently confirmed that expressing gratitude is one of the most powerful catalysts for human happiness, strengthening neural pathways associated with empathy and contentment. Yet in the flurry of daily notifications, a sincere 'Thank you' is too frequently reduced to a hasty email sign-off.",
@@ -411,7 +411,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     title: "Get Well Soon & Restorative Healing Cards",
     tagline: "Wrap sick or recovering loved ones in soft comfort, gentle thoughts, and healing patience",
     metaTitle: "Free Get Well Soon Cards Online: Healing E-Cards & Wishes",
-    metaDescription: "Comfort loved ones with gentle get well cards. Calming natural landscapes, soothing chime audio, and compassionate recovery messages with zero reply pressure.",
+    metaDescription: "Comfort loved ones with gentle get well cards. Calming natural landscapes, soothing chime audio, and compassionate recovery wishes with no pressure.",
     keywords: "get well soon cards, free get well ecard, healing wishes, recovery greeting cards, comforting card maker, get well message ideas",
     editorialIntro: [
       "Illness, surgical recovery, and chronic pain are uniquely vulnerable experiences. When someone we care for is bedridden or navigating treatment, standard text messages can paradoxically feel overwhelming—demanding mental energy to reply or create conversational banter.",
@@ -519,7 +519,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     title: "Sympathy, Condolence & Bereavement Cards",
     tagline: "Offer tender, quiet solace to those walking through the valley of grief and heartbreak",
     metaTitle: "Free Sympathy Cards Online: Condolence E-Cards & Solace",
-    metaDescription: "Send gentle digital sympathy cards. Soothing natural watercolors, soft acoustic cello melodies, and respectful condolence words with zero conversational pressure.",
+    metaDescription: "Send gentle digital sympathy cards with soothing watercolors, soft acoustic cello melodies, and respectful condolence words with no pressure.",
     keywords: "sympathy cards, free sympathy ecard, condolence cards online, bereavement wishes, words of comfort for loss, digital sympathy card maker",
     editorialIntro: [
       "Grief is not a problem to be solved; it is the natural, aching shadow cast by deep love. When someone loses a parent, spouse, child, sibling, or beloved companion, the world around them becomes disorienting and heavy.",
@@ -722,7 +722,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     title: "Graduation Congratulations Cards & Bright Horizons",
     tagline: "Applaud academic triumph, relentless perseverance, and the exciting dawn of adulthood",
     metaTitle: "Free Graduation Cards Online: 3D Congratulations E-Cards",
-    metaDescription: "Honor new graduates with customized congratulations cards. Graduation cap stamps, triumphant fanfare music, and inspiring messages for high school and college grads.",
+    metaDescription: "Honor new graduates with custom congratulations cards, cap stamps, fanfare music, and inspiring wishes for high school and college milestones.",
     keywords: "graduation cards, free graduation ecard, college graduation wishes, high school grad cards, congrats graduate card generator",
     editorialIntro: [
       "A graduation represents the triumphant culmination of thousands of hours of study, late-night exams, creative exploration, and personal maturation. As graduates move their tassels and step into the professional or academic arena, receiving heartfelt validation from loved ones affirms that their hard work was seen, valued, and celebrated.",
@@ -808,7 +808,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     title: "New Baby & Newborn Welcome Cards",
     tagline: "Welcome precious new life with pastel stationery, lullaby chimes, and loving blessings",
     metaTitle: "Free New Baby Cards Online: Newborn Congratulations E-Cards",
-    metaDescription: "Welcome a sweet newborn into the world with custom baby congratulations cards. Soft lullaby music box chimes, pastel balloons, and heartfelt blessings for parents.",
+    metaDescription: "Welcome a sweet newborn with custom baby congratulations cards, soft lullaby chimes, pastel balloons, and heartfelt blessings for new parents.",
     keywords: "new baby cards, free newborn ecard, baby shower cards, welcome baby wishes, baby congratulations generator",
     editorialIntro: [
       "The arrival of a newborn baby is one of life's most miraculous and transformative milestones. Welcoming a little one brings immense wonder, sleepless nights, and unconditional love.",

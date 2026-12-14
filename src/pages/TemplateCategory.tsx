@@ -29,7 +29,7 @@ export default function TemplateCategory() {
   const [copiedIndex, setCopiedIndex] = useState<string | null>(null);
   const [activeTone, setActiveTone] = useState<string>('all');
   const [wishSearch, setWishSearch] = useState<string>('');
-  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [previewTemplate, setPreviewTemplate] = useState<(typeof QUICK_BUILD_TEMPLATES)[0] | null>(null);
 
   const CANONICAL_CATEGORY_MAP: Record<string, string> = {
@@ -120,8 +120,22 @@ export default function TemplateCategory() {
     }
   ];
 
+  const resolvedMetaTitle =
+    rawPath === '/birthday-wishes'
+      ? 'Birthday Wishes & 3D E-Cards Maker | PreciousWishes'
+      : rawPath === '/templates/birthday'
+      ? '3D Birthday Card Templates – Free Online E-Cards | PreciousWishes'
+      : content.metaTitle;
+
+  const resolvedH1 =
+    rawPath === '/birthday-wishes'
+      ? 'Birthday Wishes & 3D E-Card Maker'
+      : rawPath === '/templates/birthday'
+      ? 'Birthday Greeting Card Templates'
+      : content.title;
+
   useDocumentMetadata({
-    title: content.metaTitle,
+    title: resolvedMetaTitle,
     description: content.metaDescription,
     keywords: content.keywords,
     canonicalUrl,
@@ -193,7 +207,7 @@ export default function TemplateCategory() {
             <span>Curated {occasionData.label} Atelier</span>
           </div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extralight tracking-tight text-stone-950 font-serif leading-tight">
-            {content.title}
+            {resolvedH1}
           </h1>
           <p className="text-sm text-stone-600 font-light leading-relaxed max-w-2xl">
             {content.tagline}
@@ -226,6 +240,9 @@ export default function TemplateCategory() {
           </h2>
         </div>
         <div className="space-y-3.5 text-xs text-stone-600 leading-relaxed font-light">
+          <p className="leading-relaxed">
+            Explore free interactive 3D {occasionData.label.toLowerCase()} card templates crafted for effortless customization in the PreciousWishes Studio. Personalize typography, cotton-paper textures, curated stickers, and acoustic melodies, then share your animated wax-seal envelope via an instant short link with zero sign-up or fees.
+          </p>
           {content.editorialIntro.map((paragraph, pIdx) => (
             <p key={pIdx} className="leading-relaxed">
               {paragraph}

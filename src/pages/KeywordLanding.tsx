@@ -32,7 +32,10 @@ export type KeywordPageType =
   | 'wish-friends'
   | 'cheer-people'
   | 'cheerup-a-friend'
-  | 'good-luck-wishes';
+  | 'good-luck-wishes'
+  | 'wedding-invitations'
+  | 'anniversary-wishes'
+  | 'holiday-cards';
 
 interface EtiquetteTip {
   title: string;
@@ -511,6 +514,156 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
         a: 'Yes, 100% free with no sign-up or payments.'
       }
     ]
+  },
+  'wedding-invitations': {
+    type: 'wedding-invitations',
+    badge: 'PreciousWeddings • 3D Digital Invites',
+    h1: '3D Animated Wedding Invitations Online',
+    subtitle: 'Create an interactive 3D animated wedding invitation online and send your WhatsApp wedding invitation with RSVP, guest table seating, and venue directions via PreciousWeddings.',
+    metaTitle: '3D Digital Wedding Invitations Online | PreciousWishes',
+    metaDescription: 'Create 3D animated wedding invitations online with PreciousWeddings. Share digital WhatsApp wedding invitations with live guest RSVP and table seating.',
+    keywords: '3D animated wedding invitation online, WhatsApp wedding invitation with RSVP, digital wedding invitation, PreciousWeddings, wedding card maker',
+    occasionFilter: 'wedding',
+    icon: <Heart size={24} className="text-amber-300" />,
+    heroGradient: 'from-stone-900 via-amber-900 to-stone-800',
+    sampleWishes: [
+      'Together with our families, we joyfully invite you to share in our celebration of love, vows, and new beginnings.',
+      'Your presence is the greatest blessing on our wedding day—tap to open your invitation and confirm your seat.',
+      'Save the date and join us for an unforgettable evening of music, warmth, and cherished memories.',
+      'With hearts full of gratitude, we welcome you to witness the start of our forever together.'
+    ],
+    etiquetteTips: [
+      {
+        title: 'Share Early via WhatsApp & Short Links',
+        advice: 'Send your digital wedding invitation 6 to 8 weeks ahead so guests can tap once to view ceremony timings, dress notes, and venue maps.'
+      },
+      {
+        title: 'Simplify Guest RSVP & Table Planning',
+        advice: 'Using PreciousWeddings lets guests confirm attendance directly from their phones while you track meal preferences and seating smoothly.'
+      },
+      {
+        title: 'Match Theme to Ceremony Heritage',
+        advice: 'Choose Kandyan, Traditional, Western, or Military stationery styling so the envelope opening sets the tone before guests arrive.'
+      },
+      {
+        title: 'Pair with Gentle Instrumental Audio',
+        advice: 'Subtle acoustic chimes or string melodies elevate the 3D card reveal into a keepsake worth revisiting.'
+      }
+    ],
+    faqs: [
+      {
+        q: 'How does the WhatsApp wedding invitation with RSVP work?',
+        a: 'PreciousWeddings generates a clean short URL you can paste directly into WhatsApp. Guests tap the link to open your animated 3D invitation and submit their RSVP in seconds.'
+      },
+      {
+        q: 'Can I customize 3D wedding greeting cards for free too?',
+        a: 'Yes! You can customize 3D wedding wishes and congratulations cards completely free in the PreciousWishes Studio, or upgrade into full RSVP & table management via PreciousWeddings.'
+      },
+      {
+        q: 'Do guests need an app to view the digital wedding invitation?',
+        a: 'No app or login is required—every invitation opens smoothly in mobile and desktop browsers.'
+      }
+    ]
+  },
+  'anniversary-wishes': {
+    type: 'anniversary-wishes',
+    badge: 'Interactive Anniversary Wishes Maker',
+    h1: 'Free 3D Anniversary Cards & Wishes Maker',
+    subtitle: 'Design free 3D anniversary cards online with our interactive anniversary wishes maker. Pair romantic stationery, wax-sealed envelopes, and acoustic melodies with zero sign-up.',
+    metaTitle: 'Free 3D Anniversary Cards & Wishes Maker | PreciousWishes',
+    metaDescription: 'Design free 3D anniversary cards online with our interactive anniversary wishes maker. Add romantic chimes, wax seals, and share via short links today.',
+    keywords: 'free 3D anniversary cards online, interactive anniversary wishes maker, digital anniversary card, romantic wedding anniversary wishes',
+    occasionFilter: 'anniversary',
+    icon: <Heart size={24} className="text-rose-300" />,
+    heroGradient: 'from-rose-900 via-amber-900 to-stone-900',
+    sampleWishes: [
+      'Every year beside you feels richer, kinder, and brighter than the one before. Happy Anniversary to my favorite person.',
+      'Through quiet mornings and grand adventures, choosing you remains the easiest promise of my life.',
+      'Wishing you both a milestone anniversary filled with laughter, gratitude, and many joyful decades ahead.',
+      'Here is to another year of shared inside jokes, patient love, and building a life we adore.'
+    ],
+    etiquetteTips: [
+      {
+        title: 'Recall One Specific Shared Moment',
+        advice: 'Anchor your anniversary note in a real memory from the past year—a quiet trip, milestone, or small kindness—rather than broad clichés.'
+      },
+      {
+        title: 'Use Warm Typography & Evening Hues',
+        advice: 'Deep midnight gold, botanical linen, and serif italics lend timeless romance to milestone 1st, 10th, or 25th anniversaries.'
+      },
+      {
+        title: 'Add Romantic Acoustic Audio',
+        advice: 'Pair your 3D wax-seal reveal with soft chime or string melodies so opening the card feels unhurried and personal.'
+      },
+      {
+        title: 'Share Privately Across Any Distance',
+        advice: 'Send your encrypted short link via WhatsApp, iMessage, or email so it opens smoothly without accounts or downloads.'
+      }
+    ],
+    faqs: [
+      {
+        q: 'Are all 3D anniversary cards completely free online?',
+        a: 'Yes! Every 3D anniversary card template, envelope reveal, and romantic melody on PreciousWishes is 100% free with zero paywalls.'
+      },
+      {
+        q: 'Can I customize the card with our names and photos?',
+        a: 'Yes. Open any anniversary template in the Studio to add custom text, personal photos, stickers, and your preferred font pairing.'
+      },
+      {
+        q: 'How fast can I send an anniversary wish?',
+        a: 'Pick a message here to generate an instant 3D wish link in seconds, or open the Studio for full multi-layer customization.'
+      }
+    ]
+  },
+  'holiday-cards': {
+    type: 'holiday-cards',
+    badge: 'Seasonal & Christmas 3D E-Cards',
+    h1: 'Free 3D Holiday E-Cards & Seasonal Cards',
+    subtitle: 'Send free 3D holiday e-cards and digital seasonal greeting cards featuring falling snow, cozy festive artwork, acoustic carols, and instant WhatsApp short links—100% free.',
+    metaTitle: 'Free 3D Holiday E-Cards & Seasonal Cards | PreciousWishes',
+    metaDescription: 'Send free 3D holiday e-cards and digital seasonal greeting cards with falling snow, festive acoustic carols, and instant WhatsApp short links today.',
+    keywords: 'free 3D holiday e-cards, digital seasonal greeting cards, animated Christmas e-cards, winter holiday wishes, free online seasonal cards',
+    occasionFilter: 'holidays-christmas',
+    icon: <Star size={24} className="text-amber-300" />,
+    heroGradient: 'from-emerald-950 via-red-950 to-stone-900',
+    sampleWishes: [
+      'Wishing your home warmth, peaceful winter evenings, and joyful moments with everyone you hold dear this holiday season.',
+      'May your holidays sparkle with laughter, heartfelt gratitude, and bright hopes for the New Year ahead.',
+      'Sending cozy seasonal greetings across the miles—may peace, health, and happiness fill your coming year.',
+      'Warmest holiday wishes to you and your family! Thank you for making this past year so memorable.'
+    ],
+    etiquetteTips: [
+      {
+        title: 'Send Seasonal Cards Across Time Zones Effortlessly',
+        advice: 'Digital holiday e-cards arrive instantly without postal delays, making them ideal for distant relatives, overseas friends, and remote teams.'
+      },
+      {
+        title: 'Pair Winter Visuals with Festive Carols',
+        advice: 'Combine pine candlelight, velvet ribbon stationery, or snowfall scenes with gentle chime carols for an immersive 3D reveal.'
+      },
+      {
+        title: 'Keep Messages Inclusive & Sincere',
+        advice: 'For colleagues and diverse friend groups, focus on warmth, rest, gratitude, and bright wishes for the New Year.'
+      },
+      {
+        title: 'Try the Dedicated Christmas Studio',
+        advice: 'Visit our festive Christmas Card Studio for interactive Santa, reindeer, pine tree, and golden bell 3D keepsakes.'
+      }
+    ],
+    faqs: [
+      {
+        q: 'Are your 3D holiday and Christmas e-cards free?',
+        a: 'Yes! You can design and share unlimited 3D holiday e-cards and seasonal greeting cards for free with zero sign-up.'
+      },
+      {
+        q: 'Do seasonal cards include snow animations and music?',
+        a: 'Yes. Select holiday templates feature falling snow particles, wax-seal envelope physics, and warm seasonal chimes.'
+      },
+      {
+        q: 'Can I share one holiday card link with family groups?',
+        a: 'Yes, copy your short link and share it directly in family WhatsApp chats, iMessage, or email newsletters.'
+      }
+    ]
   }
 };
 
@@ -838,9 +991,27 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
               </div>
             )}
 
-            <div className="pt-2 text-center border-t border-stone-100">
+            <div className="pt-2 text-center border-t border-stone-100 flex flex-wrap items-center justify-center gap-4">
+              {config.type === 'wedding-invitations' && (
+                <Link
+                  to="/weddings"
+                  className="text-xs text-stone-900 hover:text-amber-700 font-bold inline-flex items-center gap-1 underline"
+                >
+                  <span>Explore PreciousWeddings (RSVP &amp; Seating)</span>
+                  <ArrowRight size={12} />
+                </Link>
+              )}
+              {config.type === 'holiday-cards' && (
+                <Link
+                  to="/christmas"
+                  className="text-xs text-red-800 hover:underline font-bold inline-flex items-center gap-1"
+                >
+                  <span>Open Christmas 3D Studio</span>
+                  <ArrowRight size={12} />
+                </Link>
+              )}
               <Link
-                to="/create"
+                to={config.occasionFilter !== 'all' ? `/create?occasion=${config.occasionFilter}` : '/create'}
                 className="text-xs text-amber-700 hover:underline font-bold inline-flex items-center gap-1"
               >
                 <span>Or open Full Multi-Layer Design Studio</span>

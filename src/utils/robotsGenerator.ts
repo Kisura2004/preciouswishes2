@@ -18,6 +18,10 @@ export interface RobotsResult {
 export const CORE_KEYWORD_LANDING_PAGES = [
   '/quick',
   '/christmas',
+  '/wedding-invitations',
+  '/anniversary-wishes',
+  '/holiday-cards',
+  '/birthday-wishes',
   '/wish-friends',
   '/cheer-people',
   '/good-luck-wishes',
@@ -51,7 +55,9 @@ export const DISALLOWED_ROUTES = [
   '/weddings/login',
   '/weddings/login/*',
   '/c/',
+  '/c/*',
   '/v/',
+  '/v/*',
   '/w/',
   '/w/*',
   '/card',
@@ -60,11 +66,12 @@ export const DISALLOWED_ROUTES = [
   '/view/*',
   '/open',
   '/open/*',
-  '/*/:wishId',
-  '/christmas/:wishId',
+  '/christmas/*',
   '/create?*',
   '/*?template=*',
-  '/*?from=*'
+  '/*?from=*',
+  '/*.map$',
+  '/*.json$'
 ];
 
 /**
@@ -75,7 +82,20 @@ export const DISALLOWED_ROUTES = [
  */
 export function generateRobotsTxt(options: RobotsOptions = {}): string {
   const baseUrl = (options.baseUrl || 'https://preciouswishes.com').replace(/\/+$/, '');
-  const aiPrivateDisallows = ['/api/', '/admin', '/weddings/login', '/c/', '/v/', '/w/']
+  const privateDisallowBlock = DISALLOWED_ROUTES.map((r) => `Disallow: ${r}`).join('\n');
+  const socialPrivateDisallows = [
+    '/api/',
+    '/admin',
+    '/admin/*',
+    '/weddings/login',
+    '/weddings/login/*',
+    '/c/',
+    '/c/*',
+    '/v/',
+    '/v/*',
+    '/w/',
+    '/w/*'
+  ]
     .map((r) => `Disallow: ${r}`)
     .join('\n');
   const aiSearchBots = [
@@ -92,11 +112,12 @@ export function generateRobotsTxt(options: RobotsOptions = {}): string {
     .map(
       (bot) => `User-agent: ${bot}
 Allow: /
+Allow: /api/og
 Allow: /quick
 Allow: /weddings
 Allow: /llms.txt
 Allow: /llms-full.txt
-${aiPrivateDisallows}`
+${privateDisallowBlock}`
     )
     .join('\n\n');
 
@@ -108,6 +129,7 @@ ${aiPrivateDisallows}`
 # Googlebot Directives: Full access to public pages, CSS, JS, and assets
 User-agent: Googlebot
 Allow: /
+Allow: /api/og
 Allow: /quick
 Allow: /weddings
 Allow: /llms.txt
@@ -115,7 +137,7 @@ Allow: /llms-full.txt
 Allow: /*.js
 Allow: /*.css
 Allow: /assets/
-${DISALLOWED_ROUTES.map((r) => `Disallow: ${r}`).join('\n')}
+${privateDisallowBlock}
 
 # Universal Crawler Directives: Allow all crawlers
 User-agent: *
@@ -123,7 +145,7 @@ Allow: /
 Allow: /api/og
 Allow: /llms.txt
 Allow: /llms-full.txt
-${DISALLOWED_ROUTES.map((r) => `Disallow: ${r}`).join('\n')}
+${privateDisallowBlock}
 
 # AI Search & Answer-Engine Crawlers (ChatGPT Search, Perplexity, Claude, Gemini, Bing)
 ${aiSearchBots}
@@ -131,24 +153,38 @@ ${aiSearchBots}
 # Social Link Preview Crawlers (WhatsApp, iMessage, Facebook, X, Slack, Discord)
 User-agent: WhatsApp
 Allow: /
+Allow: /api/og
+${socialPrivateDisallows}
 
 User-agent: facebookexternalhit
 Allow: /
+Allow: /api/og
+${socialPrivateDisallows}
 
 User-agent: Twitterbot
 Allow: /
+Allow: /api/og
+${socialPrivateDisallows}
 
 User-agent: Slackbot
 Allow: /
+Allow: /api/og
+${socialPrivateDisallows}
 
 User-agent: LinkedInBot
 Allow: /
+Allow: /api/og
+${socialPrivateDisallows}
 
 User-agent: Discordbot
 Allow: /
+Allow: /api/og
+${socialPrivateDisallows}
 
 User-agent: Applebot
 Allow: /
+Allow: /api/og
+${socialPrivateDisallows}
 
 # Google AdSense Crawler Directives
 User-agent: Mediapartners-Google

@@ -588,7 +588,9 @@ function AppRouterShell() {
               <Route path="/wedding-cards" element={<TemplateCategory />} />
               <Route path="/wedding-wishes" element={<TemplateCategory />} />
               <Route path="/anniversary-cards" element={<TemplateCategory />} />
-              <Route path="/anniversary-wishes" element={<TemplateCategory />} />
+              <Route path="/anniversary-wishes" element={<KeywordLanding pageType="anniversary-wishes" />} />
+              <Route path="/wedding-invitations" element={<KeywordLanding pageType="wedding-invitations" />} />
+              <Route path="/holiday-cards" element={<KeywordLanding pageType="holiday-cards" />} />
               <Route path="/christmas-cards" element={<TemplateCategory />} />
               <Route path="/thank-you-cards" element={<TemplateCategory />} />
               <Route path="/thank-you-wishes" element={<TemplateCategory />} />

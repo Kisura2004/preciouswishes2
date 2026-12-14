@@ -52,7 +52,7 @@ export default defineConfig(() => {
       target: 'es2020',
       minify: 'esbuild',
       cssMinify: true,
-      sourcemap: true,
+      sourcemap: false,
       chunkSizeWarningLimit: 1000,
       rollupOptions: {
         output: {

@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Mail } from 'lucide-react';
 import { CatHeartLogo } from './CatHeartLogo';
 import { useSiteConfig } from '../context/SiteConfigContext';
+import { prefetchRoute } from '../utils/prefetchRoutes';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -52,6 +53,8 @@ export default function Navbar() {
                 <Link
                   key={item.path}
                   to={item.path}
+                  onMouseEnter={() => prefetchRoute(item.path)}
+                  onFocus={() => prefetchRoute(item.path)}
                   className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold tracking-wide transition-all duration-200 cursor-pointer border whitespace-nowrap shrink-0 ${
                     isActive(item.path)
                       ? 'bg-gradient-to-r from-red-900 via-stone-900 to-emerald-900 text-amber-200 border-amber-400/80 shadow-xs'
@@ -68,6 +71,8 @@ export default function Navbar() {
                 <Link
                   key={item.path}
                   to={item.path}
+                  onMouseEnter={() => prefetchRoute(item.path)}
+                  onFocus={() => prefetchRoute(item.path)}
                   className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold tracking-wide transition-all duration-200 cursor-pointer border whitespace-nowrap shrink-0 ${
                     isActive(item.path)
                       ? 'bg-amber-400 text-stone-950 border-amber-500 shadow-xs'
@@ -83,6 +88,8 @@ export default function Navbar() {
               <Link
                 key={item.path}
                 to={item.path}
+                onMouseEnter={() => prefetchRoute(item.path)}
+                onFocus={() => prefetchRoute(item.path)}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-medium tracking-wide transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 ${
                   isActive(item.path)
                     ? 'bg-stone-900 text-stone-50 shadow-xs font-semibold'
@@ -99,6 +106,8 @@ export default function Navbar() {
         <div className="hidden lg:flex items-center gap-3 shrink-0">
           <Link
             to="/create"
+            onMouseEnter={() => prefetchRoute('/create')}
+            onFocus={() => prefetchRoute('/create')}
             className="inline-flex items-center gap-2 rounded-full bg-stone-900 px-5 py-2 text-xs font-semibold text-stone-50 hover:bg-stone-800 transition-all duration-150 cursor-pointer shadow-xs active:scale-95 border border-stone-800 whitespace-nowrap"
           >
             <Mail size={13} className="text-amber-400 shrink-0" />

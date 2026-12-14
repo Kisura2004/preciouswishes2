@@ -1,5 +1,5 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import { QuickTemplate } from '../constants';
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
+import type { QuickTemplate } from '../data/templatesCatalog';
 
 export interface SiteBranding {
   siteName: string;
@@ -122,7 +122,7 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   const [siteConfig, setSiteConfig] = useState<SiteConfigState>(getInitialSiteConfig);
   const [loading, setLoading] = useState<boolean>(true);
 
-  const fetchConfig = async () => {
+  const fetchConfig = useCallback(async () => {
     let localTemplates: any[] = [];
     let localElements: any[] = [];
 
@@ -270,7 +270,7 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     }
 
     setLoading(false);
-  };
+  }, []);
 
   useEffect(() => {
     // Initial config is already synchronously populated from preloaded SSR state or localStorage
@@ -427,7 +427,7 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     };
   }, []);
 
-  const updateFeatures = async (newFeatures: Partial<SiteFeatures>): Promise<boolean> => {
+  const updateFeatures = useCallback(async (newFeatures: Partial<SiteFeatures>): Promise<boolean> => {
     try {
       let updatedFeatures: SiteFeatures = { ...DEFAULT_FEATURES, ...newFeatures };
 
@@ -496,10 +496,15 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       console.error('Failed to update features in Firestore:', err);
       return false;
     }
-  };
+  }, []);
+
+  const contextValue = useMemo(
+    () => ({ siteConfig, loading, refreshSiteConfig: fetchConfig, updateFeatures }),
+    [siteConfig, loading, fetchConfig, updateFeatures]
+  );
 
   return (
-    <SiteConfigContext.Provider value={{ siteConfig, loading, refreshSiteConfig: fetchConfig, updateFeatures }}>
+    <SiteConfigContext.Provider value={contextValue}>
       {children}
     </SiteConfigContext.Provider>
   );

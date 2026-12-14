@@ -47,11 +47,15 @@ export const STATIC_SITE_ROUTES = [
   '/quick',
   '/greeting-card-generator',
   '/birthday-card-generator',
+  '/birthday-wishes',
   '/congratulations-card-generator',
   '/wish-generator',
   '/wish-friends',
   '/cheer-people',
   '/good-luck-wishes',
+  '/wedding-invitations',
+  '/anniversary-wishes',
+  '/holiday-cards',
   '/wishes',
   '/editorial-policy',
   '/about',
@@ -84,6 +88,9 @@ export function getRouteMetadata(routePath: string): {
     routePath === '/cheer-people' ||
     routePath === '/cheerup-a-friend' ||
     routePath === '/good-luck-wishes' ||
+    routePath === '/wedding-invitations' ||
+    routePath === '/anniversary-wishes' ||
+    routePath === '/holiday-cards' ||
     routePath === '/christmas' ||
     routePath === '/christmas-card'
   ) {
@@ -220,8 +227,16 @@ export function buildIndexableRoutes(
   // Combine provided routes and static routes
   const combined = Array.from(new Set([...sourceRoutes, ...(options.extraRoutes || [])]));
 
+  const explicitlyIncluded = new Set([
+    '/birthday-wishes',
+    '/good-luck-wishes',
+    '/wedding-invitations',
+    '/anniversary-wishes',
+    '/holiday-cards',
+  ]);
+
   for (const route of combined) {
-    if (excludedPatterns.some((pattern) => pattern.test(route))) {
+    if (!explicitlyIncluded.has(route) && excludedPatterns.some((pattern) => pattern.test(route))) {
       continue;
     }
 

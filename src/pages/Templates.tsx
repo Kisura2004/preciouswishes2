@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Search, ArrowRight, Filter, X } from 'lucide-react';
 import { OCCASIONS_LIST, QUICK_BUILD_TEMPLATES, TRENDING_TAGS } from '../data/templatesCatalog';
@@ -19,7 +19,7 @@ export default function Templates() {
 
   useDocumentMetadata({
     title: "Free E-Card Generator & Wish Templates | Birthday Wishes & Greeting Cards",
-    description: "Explore free e-card templates for birthday wishes, anniversaries, thank you notes, and holidays on PreciousWishes. Select any design to launch the editor canvas.",
+    description: "Explore free e-card templates for birthdays, anniversaries, thank you notes, and holidays on PreciousWishes. Pick a design and customize it.",
     keywords: "free E card generator, free wish sender, free e card, free e wish, birthday wishes, greeting card templates, free e-cards",
     structuredData: [
       {
@@ -64,7 +64,7 @@ export default function Templates() {
     ]
   });
 
-  const filteredTemplates = QUICK_BUILD_TEMPLATES.filter((tpl) => {
+  const filteredTemplates = useMemo(() => QUICK_BUILD_TEMPLATES.filter((tpl) => {
     const matchesOccasion =
       selectedOccasionFilter === 'all' ||
       (selectedOccasionFilter === 'pinterest-atelier' && tpl.id.startsWith('pinterest-')) ||
@@ -92,7 +92,7 @@ export default function Templates() {
 
     const rawQuery = searchQuery.toLowerCase().trim();
     return matchesOccasion && matchesTag && searchableText.includes(rawQuery);
-  });
+  }), [selectedOccasionFilter, selectedTag, searchQuery]);
 
   return (
     <div className="max-w-[1700px] w-full mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 py-10 space-y-10 font-sans select-none animate-fadeIn">

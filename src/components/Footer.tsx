@@ -18,9 +18,11 @@ export default function Footer() {
 
   const occasionLinks = [
     { label: 'Birthday Cards', path: '/templates/birthday' },
+    { label: 'Wedding Invitations', path: '/wedding-invitations' },
+    { label: 'Anniversary Wishes', path: '/anniversary-wishes' },
+    { label: 'Holiday E-Cards', path: '/holiday-cards' },
     { label: 'Congratulations', path: '/templates/congratulations' },
     { label: 'Thank You Notes', path: '/templates/thank-you' },
-    { label: 'Wedding & Anniversary', path: '/templates/wedding' },
     { label: 'Get Well Soon', path: '/templates/get-well' },
   ];
 

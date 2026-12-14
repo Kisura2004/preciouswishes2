@@ -54,7 +54,7 @@ export default function About() {
 
   useDocumentMetadata({
     title: "About PreciousWishes: Story, Craft & Publishing Mission",
-    description: `Discover PreciousWishes, built by independent developer ${CREATOR_NAME}. Enjoy 100% free, privacy-first interactive greeting cards with 3D envelope physics and ambient audio.`,
+    description: `Discover PreciousWishes, built by ${CREATOR_NAME}. Enjoy free, privacy-first 3D greeting cards with interactive envelopes and ambient audio.`,
     keywords: "about preciouswishes, ecard company, digital stationery, greeting card developer, free ecard mission, Kisura N. Wijeweera",
     canonicalUrl: "https://preciouswishes.com/about",
     structuredData

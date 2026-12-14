@@ -77,12 +77,17 @@ export function formatSeoTitle(rawTitle: string): string {
  * 3. Clear call to action (CTA)
  */
 export function formatSeoDescription(rawDesc: string): string {
-  const MIN_LEN = 140;
-  const MAX_LEN = 160;
+  const MIN_LEN = 130;
+  const MAX_LEN = 155;
 
   let desc = (rawDesc || '').trim().replace(/\s+/g, ' ');
   if (!desc) {
-    desc = 'Create personalized birthday cards, congratulations wishes, and 3D folding greeting cards with music.';
+    desc = 'Create personalized birthday cards, congratulations wishes, and 3D folding greeting cards with music. Design and share your digital card today!';
+  }
+
+  // If already within 130-155 characters, return complete sentence as-is without chopping
+  if (desc.length >= MIN_LEN && desc.length <= MAX_LEN) {
+    return desc;
   }
 
   const standardCtas = [
@@ -95,31 +100,23 @@ export function formatSeoDescription(rawDesc: string): string {
     'Send free wishes to loved ones today!'
   ];
 
-  const hasCta = /(now|today|start|send|create|browse|design|explore|customize)\s*[!.]?$/i.test(desc) ||
-    /(now!|today!|start now|send now|create now)/i.test(desc);
-
-  // If already in 140-160 and has a CTA, return directly
-  if (desc.length >= MIN_LEN && desc.length <= MAX_LEN && hasCta) {
-    return desc;
-  }
-
   const defaultCta = 'Create your free card now!'; // 26 chars
 
-  // If too long, truncate body cleanly and attach CTA
+  // If too long, truncate body cleanly at word boundary and attach CTA
   if (desc.length > MAX_LEN) {
-    const maxBody = MAX_LEN - defaultCta.length - 1; // 133 chars
+    const maxBody = MAX_LEN - defaultCta.length - 1;
     let body = desc.substring(0, maxBody);
     const lastSpace = body.lastIndexOf(' ');
     if (lastSpace > 85) body = body.substring(0, lastSpace);
     body = body.replace(/[,;:\-–—|/&.]+$/, '').trim();
-    let result = `${body}. ${defaultCta}`;
-    if (result.length > MAX_LEN) {
-      result = result.substring(0, MAX_LEN - 1) + '!';
-    }
-    return result;
+    const result = `${body}. ${defaultCta}`;
+    if (result.length <= MAX_LEN) return result;
+    const trimmed = desc.substring(0, MAX_LEN - 1);
+    const cut = trimmed.lastIndexOf(' ');
+    return `${cut > 90 ? trimmed.substring(0, cut) : trimmed}.`;
   }
 
-  // If too short, pick a CTA that lands it squarely inside 140-160
+  // If too short, pick a CTA that lands cleanly inside 130-155
   for (const cta of standardCtas) {
     const candidate = desc.endsWith('.') ? `${desc} ${cta}` : `${desc}. ${cta}`;
     if (candidate.length >= MIN_LEN && candidate.length <= MAX_LEN) {
@@ -141,9 +138,9 @@ export function formatSeoDescription(rawDesc: string): string {
     }
   }
 
-  let result = desc.endsWith('.') ? `${desc} ${defaultCta}` : `${desc}. ${defaultCta}`;
-  if (result.length > MAX_LEN) result = result.substring(0, MAX_LEN - 1) + '!';
-  return result;
+  const fallback = desc.endsWith('.') ? `${desc} ${defaultCta}` : `${desc}. ${defaultCta}`;
+  if (fallback.length <= MAX_LEN) return fallback;
+  return desc;
 }
 
 /**
@@ -164,7 +161,7 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
   },
   '/weddings': {
     title: 'Digital Wedding Invitations Sri Lanka',
-    description: 'Digital wedding invitations for Kandyan, Traditional, Western & Military weddings in Sri Lanka. Private table RSVP & map — 5,000 per 100 entries. Book today!',
+    description: 'Digital wedding invitations for Kandyan, Traditional, Western & Military weddings in Sri Lanka. Private table RSVP & map—5,000 LKR per 100 guests.',
     exactTitle: 'Digital Wedding Invitations Sri Lanka | PreciousWeddings',
     exactDescription: 'Digital wedding invitations for Kandyan, Traditional, Western & Military weddings in Sri Lanka. Private table RSVP & map — 5,000 per 100 entries. Book today!',
     siteName: 'PreciousWeddings',
@@ -217,7 +214,7 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
   },
   '/wish-friends': {
     title: 'Wish Friends Online with Custom Cards',
-    description: 'Send warm digital greeting cards to wish friends happiness, good health, and success with popping confetti. Create and share a personalized friend wish today!'
+    description: 'Send warm digital greeting cards to wish friends happiness, good health, and success with confetti. Create and share a personalized friend wish today!'
   },
   '/cheer-people': {
     title: 'Cheer People Up with Uplifting Wishes',
@@ -232,6 +229,21 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
   '/good-luck-wishes': {
     title: 'Good Luck Wishes & Victory E-Cards',
     description: 'Send victory horns, golden confetti, and inspiring good luck wishes for exams, new jobs, and big milestones. Design and send your good luck card now!'
+  },
+  '/wedding-invitations': {
+    title: '3D Digital Wedding Invitations Online',
+    description: 'Create 3D animated wedding invitations online with PreciousWeddings. Share digital WhatsApp wedding invitations with live guest RSVP and table seating.',
+    keywords: '3D animated wedding invitation online, WhatsApp wedding invitation with RSVP, digital wedding invitation, PreciousWeddings, wedding e-card maker'
+  },
+  '/anniversary-wishes': {
+    title: 'Free 3D Anniversary Cards & Wishes Maker',
+    description: 'Design free 3D anniversary cards online with our interactive anniversary wishes maker. Add romantic chimes, wax seals, and share via short links today.',
+    keywords: 'free 3D anniversary cards online, interactive anniversary wishes maker, digital anniversary card, romantic wedding anniversary wishes'
+  },
+  '/holiday-cards': {
+    title: 'Free 3D Holiday E-Cards & Seasonal Cards',
+    description: 'Send free 3D holiday e-cards and digital seasonal greeting cards with falling snow, festive acoustic carols, and instant WhatsApp short links today.',
+    keywords: 'free 3D holiday e-cards, digital seasonal greeting cards, animated Christmas e-cards, winter holiday wishes, free online seasonal cards'
   },
   '/christmas': {
     title: 'Christmas Cards & Holiday Wishes Maker',
@@ -250,7 +262,7 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
     noindex: true
   },
   '/birthday-cards': {
-    title: 'Birthday Greeting Cards & 3D Wishes',
+    title: '3D Birthday Card Templates – Free Online E-Cards',
     description: 'Create personalized birthday greeting cards with 3D envelope unboxing, cheerful melody chimes, and cake stamps. Customize and send your birthday card now!',
     canonicalPath: '/templates/birthday',
     noindex: true
@@ -310,8 +322,8 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
     noindex: true
   },
   '/templates/birthday': {
-    title: 'Birthday Greeting Cards & 3D Wishes',
-    description: 'Create personalized birthday greeting cards with 3D envelope unboxing, cheerful melody chimes, and cake stamps. Customize and send your birthday card now!'
+    title: '3D Birthday Card Templates – Free Online E-Cards',
+    description: 'Browse 3D birthday card templates with envelope unboxing, cheerful chimes, and cake stamps. Customize any design and share free online.'
   },
   '/templates/wedding': {
     title: 'Wedding Greeting Cards & Wishes',
@@ -387,73 +399,73 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
   },
   '/wishes': {
     title: 'Greeting Card Wishes & Messages',
-    description: 'Browse 150+ curated greeting card messages for birthdays, weddings, milestones, and holidays. Copy your favorite text or launch it into a 3D card right now!'
+    description: 'Browse 150+ curated greeting card messages for birthdays, weddings, milestones, and holidays. Copy any wish or launch it into a 3D card right now!'
   },
   '/pricing': {
     title: 'Free E-Card Generator Pricing Plan',
-    description: 'Precious Wishes is 100% free with unlimited digital cards, 3D envelope animations, music, and zero subscriptions. Start creating your free custom card today!',
+    description: 'PreciousWishes is 100% free with unlimited digital cards, 3D envelope animations, music, and zero subscriptions. Start creating your custom card today!',
     noindex: true
   },
   '/about': {
     title: 'About Our Free Digital Card Studio',
-    description: 'Learn about Precious Wishes and our mission to provide handcrafted, privacy-first 3D digital cards with music for all. Explore our story and make a card now!'
+    description: 'Learn about PreciousWishes and our mission to craft privacy-first 3D digital cards with music for everyone. Explore our story and make a card today!'
   },
   '/contact': {
     title: 'Contact Customer Support & Help',
-    description: 'Have questions, feedback, or need assistance with digital cards? Contact the Precious Wishes support team today. Send us a message and we will reply soon!'
+    description: 'Have questions, feedback, or need assistance with digital cards? Contact the PreciousWishes support team today. Send us a message and we will reply soon!'
   },
   '/faq': {
     title: 'Frequently Asked Questions & FAQs',
-    description: 'Find answers about designing custom e-cards, adding background audio, sharing encrypted short links, and privacy. Explore our FAQs and create your card now!'
+    description: 'Find answers about designing custom e-cards, adding background audio, sharing short links, and privacy. Explore our FAQs and create your card today!'
   },
   '/privacy': {
     title: 'Privacy Policy & Data Protection',
-    description: 'Review how Precious Wishes protects user privacy with zero data tracking, encrypted URL parameters, and safe sharing. Read our privacy policy and learn more!',
+    description: 'Review how PreciousWishes protects your privacy with zero tracking, encrypted URL parameters, and safe sharing. Read our privacy policy to learn more!',
     canonicalPath: '/privacy-policy',
     noindex: true
   },
   '/privacy-policy': {
     title: 'Privacy Policy & Data Protection',
-    description: 'Review how Precious Wishes protects user privacy with zero data tracking, encrypted URL parameters, and safe sharing. Read our privacy policy and learn more!'
+    description: 'Review how PreciousWishes protects your privacy with zero tracking, encrypted URL parameters, and safe sharing. Read our privacy policy to learn more!'
   },
   '/terms': {
     title: 'Terms of Service & Usage Policy',
-    description: 'Read our terms and conditions for creating, sharing, and personalizing free digital greeting cards on Precious Wishes. Review our terms of service today!',
+    description: 'Read our terms and conditions for creating, sharing, and personalizing free digital greeting cards on PreciousWishes. Review our terms of service today!',
     canonicalPath: '/terms-of-service',
     noindex: true
   },
   '/terms-of-service': {
     title: 'Terms of Service & Usage Policy',
-    description: 'Read our terms and conditions for creating, sharing, and personalizing free digital greeting cards on Precious Wishes. Review our terms of service today!'
+    description: 'Read our terms and conditions for creating, sharing, and personalizing free digital greeting cards on PreciousWishes. Review our terms of service today!'
   },
   '/curation': {
     title: 'Editorial Policy & Content Standards',
-    description: 'Discover our editorial guidelines, fact-checking principles, and content curation standards for digital stationery. Learn about our editorial policies today!',
+    description: 'Discover our editorial guidelines, fact-checking principles, and content curation standards for digital stationery. Read our editorial policies today!',
     canonicalPath: '/editorial-policy',
     noindex: true
   },
   '/curation-log': {
     title: 'Editorial Policy & Content Standards',
-    description: 'Discover our editorial guidelines, fact-checking principles, and content curation standards for digital stationery. Learn about our editorial policies today!',
+    description: 'Discover our editorial guidelines, fact-checking principles, and content curation standards for digital stationery. Read our editorial policies today!',
     canonicalPath: '/editorial-policy',
     noindex: true
   },
   '/editorial-policy': {
     title: 'Editorial Policy & Content Standards',
-    description: 'Discover our editorial guidelines, fact-checking principles, and content curation standards for digital stationery. Learn about our editorial policies today!'
+    description: 'Discover our editorial guidelines, fact-checking principles, and content curation standards for digital stationery. Read our editorial policies today!'
   },
   '/blog': {
     title: 'PreciousWishes Blog: Wishes & Stories',
-    description: 'Read stories, seasonal writing inspiration, birthday messages, and digital card etiquette on the Precious Wishes blog. Explore our latest articles and read more!'
+    description: 'Read stories, seasonal writing inspiration, birthday messages, and digital card etiquette on the PreciousWishes blog. Explore our latest guides today!'
   },
   '/sitemap': {
     title: 'HTML Site Directory & Page Index',
-    description: 'Navigate all pages, greeting card categories, template galleries, and blog articles across Precious Wishes. Explore our comprehensive site directory now!',
+    description: 'Navigate all pages, greeting card categories, template galleries, and blog articles across PreciousWishes. Explore our comprehensive site directory now!',
     noindex: true
   },
   '/404': {
     title: 'Page Not Found (404)',
-    description: 'The requested page could not be found on Precious Wishes. Browse free digital greeting cards, holiday templates, and quick wishes starting from our homepage!',
+    description: 'The requested page could not be found on PreciousWishes. Browse free digital greeting cards, holiday templates, and quick wishes from our homepage!',
     noindex: true
   },
   '/admin': {
@@ -526,7 +538,7 @@ export function getMetadataForPath(rawPath: string): ResolvedMetadata {
       ogImageWidth: entry.ogImageWidth || 1200,
       ogImageHeight: entry.ogImageHeight || 630,
       ogImageType: entry.ogImageType || 'image/png',
-      ogImageAlt: entry.ogImageAlt || `${entry.title} - Precious Wishes`,
+      ogImageAlt: entry.ogImageAlt || `${entry.title} - PreciousWishes`,
       siteName: entry.siteName || SEO_BRAND_NAME,
       twitterCard: 'summary_large_image',
       noindex: entry.noindex || false
@@ -559,7 +571,7 @@ export function getMetadataForPath(rawPath: string): ResolvedMetadata {
       ogImageWidth: 1200,
       ogImageHeight: 630,
       ogImageType: 'image/png',
-      ogImageAlt: `${cat.title} - Precious Wishes`,
+      ogImageAlt: `${cat.title} - PreciousWishes`,
       siteName: SEO_BRAND_NAME,
       twitterCard: 'summary_large_image',
       noindex: isAlias
@@ -582,7 +594,7 @@ export function getMetadataForPath(rawPath: string): ResolvedMetadata {
         ogImageWidth: 1200,
         ogImageHeight: 630,
         ogImageType: 'image/png',
-        ogImageAlt: `${post.title} - Precious Wishes`,
+        ogImageAlt: `${post.title} - PreciousWishes`,
         siteName: SEO_BRAND_NAME,
         twitterCard: 'summary_large_image'
       };
@@ -601,7 +613,7 @@ export function getMetadataForPath(rawPath: string): ResolvedMetadata {
       ogImageWidth: 1200,
       ogImageHeight: 630,
       ogImageType: 'image/png',
-      ogImageAlt: 'Admin Control Center - Precious Wishes',
+      ogImageAlt: 'Admin Control Center - PreciousWishes',
       siteName: SEO_BRAND_NAME,
       twitterCard: 'summary_large_image',
       noindex: true
@@ -659,7 +671,7 @@ export function getMetadataForPath(rawPath: string): ResolvedMetadata {
     ogImageWidth: 1200,
     ogImageHeight: 630,
     ogImageType: 'image/png',
-    ogImageAlt: 'Precious Wishes - Free E-Card Generator & Wish Maker',
+    ogImageAlt: 'PreciousWishes - Free E-Card Generator & Wish Maker',
     siteName: SEO_BRAND_NAME,
     twitterCard: 'summary_large_image',
     noindex: true
@@ -675,8 +687,8 @@ const COMMON_FAQS = [
     a: "Open PreciousWishes.com/quick, pick a celebratory vibe (birthday confetti, cheer up, good luck, daily sunshine, or super proud), personalize your short note, and copy an instant 3D gift-box link in seconds with zero registration."
   },
   {
-    q: "Is Precious Wishes completely free to use?",
-    a: "Yes! Precious Wishes is 100% free forever. You can create, customize, 3D animate, and share unlimited greeting cards and quick wishes with zero subscriptions or paywalls."
+    q: "Is PreciousWishes completely free to use?",
+    a: "Yes! PreciousWishes is 100% free forever. You can create, customize, 3D animate, and share unlimited greeting cards and quick wishes with zero subscriptions or paywalls."
   },
   {
     q: "How do recipients open their 3D greeting cards?",
@@ -711,7 +723,7 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
         "@type": "Organization",
         "@id": `${BASE_APEX_URL}/#organization`,
         "name": SEO_BRAND_NAME,
-        "alternateName": ["Precious Wishes", "PreciousWishes Greeting Cards"],
+        "alternateName": ["PreciousWishes", "PreciousWishes Greeting Cards"],
         "url": BASE_APEX_URL,
         "logo": {
           "@type": "ImageObject",
@@ -736,7 +748,7 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
         "@type": "WebSite",
         "@id": `${BASE_APEX_URL}/#website`,
         "name": SEO_BRAND_NAME,
-        "alternateName": ["Precious Wishes"],
+        "alternateName": ["PreciousWishes"],
         "url": BASE_APEX_URL,
         "inLanguage": "en-US",
         "publisher": { "@id": `${BASE_APEX_URL}/#organization` },
@@ -758,7 +770,7 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
         "@context": "https://schema.org",
         "@type": "WebApplication",
         "@id": `${BASE_APEX_URL}/#webapp`,
-        "name": "Precious Wishes Free Greeting Card Generator & Wish Sender",
+        "name": "PreciousWishes Free Greeting Card Generator & Wish Sender",
         "alternateName": ["Free E-Card Generator", "Free Wish Sender", "Free E-Wish Maker"],
         "url": BASE_APEX_URL,
         "provider": { "@id": `${BASE_APEX_URL}/#organization` },

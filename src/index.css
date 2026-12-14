@@ -457,5 +457,15 @@ button, a, [role="button"], input, select, textarea {
   font-weight: 600;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+  }
+  .animate-fadeIn,
+  .animate-wax-pulse {
+    animation: none !important;
+  }
+}
+
 
 
