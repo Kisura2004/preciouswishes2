@@ -50,17 +50,17 @@ export interface WeddingStationeryThemeSpec {
 }
 
 const PATTERN_SVG_BUILDERS: Record<StationeryOrnamentKind, (stroke: string, fill: string) => string> = {
-  // Kandyan Palapethi & Bo-leaf diamond lattice
+  // Kandyan Sandakada Pahana (Moonstone), Palapethi & Bo-leaf Lattice
   kandyan: (stroke, fill) => {
     const s = encodeURIComponent(stroke);
     const f = encodeURIComponent(fill);
-    return `url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='${s}' stroke-width='0.9'%3E%3Cpath d='M48 4L92 48L48 92L4 48Z'/%3E%3Cpath d='M48 16L80 48L48 80L16 48Z' stroke-opacity='0.55'/%3E%3Cpath d='M48 31C53 39 58 43 65 48C58 53 53 57 48 65C43 57 38 53 31 48C38 43 43 39 48 31Z' fill='${f}'/%3E%3Ccircle cx='48' cy='48' r='3' fill='${s}' fill-opacity='0.55'/%3E%3Ccircle cx='0' cy='0' r='10'/%3E%3Ccircle cx='96' cy='0' r='10'/%3E%3Ccircle cx='0' cy='96' r='10'/%3E%3Ccircle cx='96' cy='96' r='10'/%3E%3C/g%3E%3C/svg%3E")`;
+    return `url("data:image/svg+xml,%3Csvg width='112' height='112' viewBox='0 0 112 112' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='${s}' stroke-width='0.9'%3E%3Cpath d='M56 4L108 56L56 108L4 56Z'/%3E%3Cpath d='M56 18L94 56L56 94L18 56Z' stroke-opacity='0.52'/%3E%3Cpath d='M36 56A20 20 0 0 1 76 56' stroke-opacity='0.7'/%3E%3Cpath d='M42 56A14 14 0 0 1 70 56' stroke-opacity='0.45'/%3E%3Cpath d='M56 34C61 42 66 47 72 56C66 65 61 70 56 78C51 70 46 65 40 56C46 47 51 42 56 34Z' fill='${f}'/%3E%3Cpath d='M0 20A20 20 0 0 0 20 0M92 0A20 20 0 0 0 112 20M0 92A20 20 0 0 1 20 112M112 92A20 20 0 0 0 92 112' stroke-opacity='0.6'/%3E%3Ccircle cx='56' cy='56' r='2.8' fill='${s}' fill-opacity='0.6'/%3E%3C/g%3E%3C/svg%3E")`;
   },
-  // Traditional Lotus Petal & Brass Kolam Mandala Trellis
+  // Traditional Sri Lankan Brass Pahana (Oil Lamp), Nelum Lotus & Moonstone Trellis
   traditional: (stroke, fill) => {
     const s = encodeURIComponent(stroke);
     const f = encodeURIComponent(fill);
-    return `url("data:image/svg+xml,%3Csvg width='88' height='88' viewBox='0 0 88 88' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='${s}' stroke-width='0.85'%3E%3Ccircle cx='44' cy='44' r='26' stroke-opacity='0.65'/%3E%3Ccircle cx='44' cy='44' r='15' stroke-opacity='0.45'/%3E%3Cpath d='M44 10C49 22 49 28 44 36C39 28 39 22 44 10Z' fill='${f}'/%3E%3Cpath d='M44 78C49 66 49 60 44 52C39 60 39 66 44 78Z' fill='${f}'/%3E%3Cpath d='M10 44C22 39 28 39 36 44C28 49 22 49 10 44Z' fill='${f}'/%3E%3Cpath d='M78 44C66 39 60 39 52 44C60 49 66 49 78 44Z' fill='${f}'/%3E%3Ccircle cx='44' cy='44' r='2.5' fill='${s}' fill-opacity='0.5'/%3E%3Cpath d='M0 0L14 14M88 0L74 14M0 88L14 74M88 88L74 74' stroke-opacity='0.45'/%3E%3C/g%3E%3C/svg%3E")`;
+    return `url("data:image/svg+xml,%3Csvg width='108' height='108' viewBox='0 0 108 108' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='${s}' stroke-width='0.85'%3E%3Ccircle cx='54' cy='54' r='34' stroke-opacity='0.6'/%3E%3Ccircle cx='54' cy='54' r='22' stroke-opacity='0.42'/%3E%3Cpath d='M54 28C56.5 33 56.5 37 54 40C51.5 37 51.5 33 54 28Z' fill='${f}'/%3E%3Cpath d='M44 45C48 47.5 60 47.5 64 45L54 41Z' fill='${f}'/%3E%3Cpath d='M54 46V64M47 64H61M49 68H59'/%3E%3Cpath d='M16 54C26 49 32 49 39 54C32 59 26 59 16 54Z' fill='${f}'/%3E%3Cpath d='M92 54C82 49 76 49 69 54C76 59 82 59 92 54Z' fill='${f}'/%3E%3Cpath d='M0 0L18 18M108 0L90 18M0 108L18 90M108 108L90 90' stroke-opacity='0.45'/%3E%3Ccircle cx='54' cy='14' r='2' fill='${s}' fill-opacity='0.45'/%3E%3Ccircle cx='54' cy='94' r='2' fill='${s}' fill-opacity='0.45'/%3E%3C/g%3E%3C/svg%3E")`;
   },
   // Western Chamfered Botanical & French Linen Lattice
   western: (stroke, fill) => {
@@ -413,12 +413,12 @@ export function StationeryCrestOrnament({
   className?: string;
 }) {
   if (kind === 'kandyan') {
-    // Kandyan Liya Wela & Pun Kalasa Lotus Motif
+    // Kandyan Sandakada Pahana (Moonstone), Lit Pahana Lamp & Liya Wela Scrolls
     return (
       <svg
-        width="104"
-        height="34"
-        viewBox="0 0 104 34"
+        width="124"
+        height="44"
+        viewBox="0 0 124 44"
         fill="none"
         stroke="currentColor"
         strokeWidth="1.15"
@@ -427,24 +427,25 @@ export function StationeryCrestOrnament({
         aria-hidden="true"
         className={className}
       >
-        <path d="M52 5C55 11 55 17 52 22C49 17 49 11 52 5Z" />
-        <path d="M52 22C58 17 62 12 63 8C57 10 53 15 52 22Z" />
-        <path d="M52 22C46 17 42 12 41 8C47 10 51 15 52 22Z" />
-        <path d="M41 25C45 25 59 25 63 25" />
-        <path d="M64 21C74 21 82 14 91 17C96 19 95 25 89 24C84 23 82 19 86 17" />
-        <path d="M40 21C30 21 22 14 13 17C8 19 9 25 15 24C20 23 22 19 18 17" />
-        <circle cx="52" cy="29" r="1.4" fill="currentColor" stroke="none" />
+        <path d="M26 36A36 30 0 0 1 98 36" strokeOpacity="0.45" />
+        <path d="M35 36A27 22 0 0 1 89 36" strokeOpacity="0.7" />
+        <path d="M62 4C64.5 8 64.5 11.5 62 14C59.5 11.5 59.5 8 62 4Z" fill="currentColor" fillOpacity="0.22" />
+        <path d="M51 19C56 22 68 22 73 19L62 15Z" />
+        <path d="M62 21V33M53 33H71M56 37H68" />
+        <path d="M46 31C34 31 24 22 13 26C7 28 8 35 15 34C21 33 23 28 19 26" />
+        <path d="M78 31C90 31 100 22 111 26C117 28 116 35 109 34C103 33 101 28 105 26" />
+        <circle cx="62" cy="40.5" r="1.4" fill="currentColor" stroke="none" />
       </svg>
     );
   }
 
   if (kind === 'traditional') {
-    // Karthu Pahana Traditional Brass Oil Lamp Silhouette
+    // Ceremonial Sri Lankan Brass Oil Lamp (Pahana) & Scalloped Moonstone Base
     return (
       <svg
-        width="96"
-        height="36"
-        viewBox="0 0 96 36"
+        width="118"
+        height="44"
+        viewBox="0 0 118 44"
         fill="none"
         stroke="currentColor"
         strokeWidth="1.15"
@@ -453,15 +454,16 @@ export function StationeryCrestOrnament({
         aria-hidden="true"
         className={className}
       >
-        <path d="M48 3C50 6.5 50 9.5 48 11.5C46 9.5 46 6.5 48 3Z" />
-        <path d="M48 12V28" />
-        <path d="M36 17C40 19.5 56 19.5 60 17" />
-        <path d="M40 16L48 13L56 16" />
-        <path d="M39 28H57" />
-        <path d="M42 32H54" />
-        <path d="M12 24H31M65 24H84" strokeOpacity="0.6" />
-        <circle cx="34" cy="24" r="1.2" fill="currentColor" stroke="none" />
-        <circle cx="62" cy="24" r="1.2" fill="currentColor" stroke="none" />
+        <path d="M29 37A30 26 0 0 1 89 37" strokeOpacity="0.45" />
+        <path d="M38 37A21 18 0 0 1 80 37" strokeOpacity="0.72" />
+        <path d="M59 4C61.5 8 61.5 11.5 59 14C56.5 11.5 56.5 8 59 4Z" fill="currentColor" fillOpacity="0.24" />
+        <circle cx="59" cy="9" r="5.5" strokeOpacity="0.25" />
+        <path d="M47 19C52 22 66 22 71 19L59 15Z" />
+        <path d="M49 27C54 29 64 29 69 27" strokeOpacity="0.8" />
+        <path d="M59 21V34M50 34H68M53 38H65" />
+        <path d="M12 31H31M87 31H106" strokeOpacity="0.55" />
+        <circle cx="34" cy="31" r="1.3" fill="currentColor" stroke="none" />
+        <circle cx="84" cy="31" r="1.3" fill="currentColor" stroke="none" />
       </svg>
     );
   }
@@ -667,6 +669,7 @@ export interface WeddingOpeningCurtainProps {
   coverMode?: WeddingCoverMode;
   coverImageUrl?: string;
   resetSignal?: number | string;
+  onOpeningStart?: () => void;
   onOpened?: () => void;
   embeddedPreview?: boolean;
   ctaLabel?: string;
@@ -687,6 +690,7 @@ export function WeddingOpeningCurtain({
   coverMode = 'pattern',
   coverImageUrl = '',
   resetSignal,
+  onOpeningStart,
   onOpened,
   embeddedPreview = false,
   ctaLabel = 'Open Invitation',
@@ -695,20 +699,29 @@ export function WeddingOpeningCurtain({
   const patternStyle = getPatternCssStyle(spec);
   const monogram = buildCoupleMonogram(coupleNames);
 
-  const [phase, setPhase] = useState<'sealed' | 'parting' | 'done'>('sealed');
+  const [phase, setPhase] = useState<'sealed' | 'unsealing' | 'parting' | 'done'>('sealed');
   const [imageReady, setImageReady] = useState<boolean>(false);
   const openTimerRef = useRef<number | null>(null);
+  const partTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     if (openTimerRef.current !== null) {
       window.clearTimeout(openTimerRef.current);
       openTimerRef.current = null;
     }
+    if (partTimerRef.current !== null) {
+      window.clearTimeout(partTimerRef.current);
+      partTimerRef.current = null;
+    }
     setPhase('sealed');
     return () => {
       if (openTimerRef.current !== null) {
         window.clearTimeout(openTimerRef.current);
         openTimerRef.current = null;
+      }
+      if (partTimerRef.current !== null) {
+        window.clearTimeout(partTimerRef.current);
+        partTimerRef.current = null;
       }
     };
   }, [resetSignal, theme, coverMode]);
@@ -738,15 +751,21 @@ export function WeddingOpeningCurtain({
 
   const handleTriggerOpen = () => {
     if (phase !== 'sealed') return;
-    setPhase('parting');
-    if (openTimerRef.current !== null) {
-      window.clearTimeout(openTimerRef.current);
-    }
+    setPhase('unsealing');
+    onOpeningStart?.();
+    if (openTimerRef.current !== null) window.clearTimeout(openTimerRef.current);
+    if (partTimerRef.current !== null) window.clearTimeout(partTimerRef.current);
+
+    partTimerRef.current = window.setTimeout(() => {
+      partTimerRef.current = null;
+      setPhase('parting');
+    }, 220);
+
     openTimerRef.current = window.setTimeout(() => {
       openTimerRef.current = null;
       setPhase('done');
       onOpened?.();
-    }, 680);
+    }, 1080);
   };
 
   if (phase === 'done' && !embeddedPreview) {
@@ -757,22 +776,27 @@ export function WeddingOpeningCurtain({
     ? 'relative w-full h-full min-h-[380px] sm:min-h-[420px] overflow-hidden flex items-center justify-center'
     : 'fixed inset-0 z-40 overflow-hidden flex items-center justify-center';
 
+  const isUnsealing = phase === 'unsealing';
   const isParting = phase === 'parting' || phase === 'done';
 
   return (
     <div
       className={wrapperClass}
+      style={{ perspective: '1400px' }}
       role={embeddedPreview ? undefined : 'dialog'}
       aria-modal={embeddedPreview ? undefined : true}
       aria-label={`Wedding invitation cover for ${coupleNames}`}
     >
-      {/* LEFT PARTING PANEL (GPU-composited transform) */}
+      {/* LEFT PARTING PANEL (GPU-composited 3D silk-door glide) */}
       <div
         aria-hidden="true"
         style={{
           ...patternStyle,
-          transform: isParting ? 'translate3d(-103%, 0, 0)' : 'translate3d(0, 0, 0)',
-          transition: 'transform 680ms cubic-bezier(0.22, 1, 0.36, 1)',
+          transformOrigin: 'left center',
+          transform: isParting
+            ? 'translate3d(-104%, 0, 0) rotateY(7deg)'
+            : 'translate3d(0, 0, 0) rotateY(0deg)',
+          transition: 'transform 860ms cubic-bezier(0.22, 1, 0.36, 1)',
         }}
         className={`absolute inset-y-0 left-0 w-1/2 overflow-hidden border-r ${spec.gateSeamColor} will-change-transform`}
       >
@@ -798,13 +822,16 @@ export function WeddingOpeningCurtain({
         />
       </div>
 
-      {/* RIGHT PARTING PANEL (GPU-composited transform) */}
+      {/* RIGHT PARTING PANEL (GPU-composited 3D silk-door glide) */}
       <div
         aria-hidden="true"
         style={{
           ...patternStyle,
-          transform: isParting ? 'translate3d(103%, 0, 0)' : 'translate3d(0, 0, 0)',
-          transition: 'transform 680ms cubic-bezier(0.22, 1, 0.36, 1)',
+          transformOrigin: 'right center',
+          transform: isParting
+            ? 'translate3d(104%, 0, 0) rotateY(-7deg)'
+            : 'translate3d(0, 0, 0) rotateY(0deg)',
+          transition: 'transform 860ms cubic-bezier(0.22, 1, 0.36, 1)',
         }}
         className={`absolute inset-y-0 right-0 w-1/2 overflow-hidden border-l ${spec.gateSeamColor} will-change-transform`}
       >
@@ -833,9 +860,13 @@ export function WeddingOpeningCurtain({
       {/* CENTER STATIONERY PLACARD & SEAL */}
       <div
         style={{
-          opacity: isParting ? 0 : 1,
-          transform: isParting ? 'translate3d(0, -10px, 0) scale(0.96)' : 'translate3d(0, 0, 0) scale(1)',
-          transition: 'opacity 260ms ease-out, transform 280ms cubic-bezier(0.22, 1, 0.36, 1)',
+          opacity: isParting ? 0 : isUnsealing ? 0.92 : 1,
+          transform: isParting
+            ? 'translate3d(0, -14px, 0) scale(0.95)'
+            : isUnsealing
+            ? 'translate3d(0, -3px, 0) scale(1.02)'
+            : 'translate3d(0, 0, 0) scale(1)',
+          transition: 'opacity 320ms ease-out, transform 340ms cubic-bezier(0.22, 1, 0.36, 1)',
         }}
         className="relative z-10 w-full max-w-md mx-5"
       >

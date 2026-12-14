@@ -220,6 +220,7 @@ export default function WeddingInvitation() {
   const [pausedCoupleNames, setPausedCoupleNames] = useState<string | null>(null);
   const [notFoundState, setNotFoundState] = useState<boolean>(false);
   const [isOpened, setIsOpened] = useState<boolean>(false);
+  const [isRevealing, setIsRevealing] = useState<boolean>(false);
   const [curtainKey, setCurtainKey] = useState<number>(0);
   const mainSuiteRef = useRef<HTMLElement | null>(null);
 
@@ -598,7 +599,11 @@ export default function WeddingInvitation() {
           venueName={wedding.venue_name}
           coverMode={wedding.cover_mode || 'pattern'}
           coverImageUrl={wedding.cover_image_url || ''}
-          onOpened={() => setIsOpened(true)}
+          onOpeningStart={() => setIsRevealing(true)}
+          onOpened={() => {
+            setIsRevealing(false);
+            setIsOpened(true);
+          }}
         />
       )}
 
@@ -606,8 +611,12 @@ export default function WeddingInvitation() {
       <main
         ref={mainSuiteRef}
         aria-hidden={!isOpened}
-        className={`relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-14 space-y-7 transition-opacity duration-500 ${
-          isOpened ? 'opacity-100' : 'opacity-95 pointer-events-none select-none'
+        className={`relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-14 space-y-7 transition-all duration-700 ease-out ${
+          isOpened
+            ? 'opacity-100 scale-100'
+            : isRevealing
+            ? 'opacity-100 scale-[0.99] pointer-events-none select-none'
+            : 'opacity-95 scale-[0.985] pointer-events-none select-none'
         }`}
       >
         {isOpened && (
@@ -616,6 +625,7 @@ export default function WeddingInvitation() {
               type="button"
               onClick={() => {
                 setCurtainKey((k) => k + 1);
+                setIsRevealing(false);
                 setIsOpened(false);
               }}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-medium tracking-wider uppercase transition cursor-pointer ${spec.secondaryBtn}`}
