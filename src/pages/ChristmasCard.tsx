@@ -383,7 +383,7 @@ export default function ChristmasCard({ initialCard }: { initialCard?: StoredCar
   };
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] flex flex-col bg-[#070b12] text-stone-100 font-sans select-none overflow-hidden relative">
+    <div className="min-h-[calc(100dvh-4rem)] flex flex-col bg-[#070b12] text-stone-100 font-sans select-none overflow-hidden relative">
 
       {/* Snowfall Animation Canvas Layer */}
       <SnowfallAnimationLayer intensity="medium" className="fixed inset-0 pointer-events-none z-10" />

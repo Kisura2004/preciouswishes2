@@ -868,10 +868,10 @@ export function WeddingOpeningCurtain({
             : 'translate3d(0, 0, 0) scale(1)',
           transition: 'opacity 320ms ease-out, transform 340ms cubic-bezier(0.22, 1, 0.36, 1)',
         }}
-        className="relative z-10 w-full max-w-md mx-5"
+        className="relative z-10 w-full max-w-md mx-4 sm:mx-5"
       >
         <div
-          className={`relative ${spec.gateCardBg} ${spec.gateText} border ${spec.gateCardBorder} p-3 sm:p-4 shadow-[0_26px_64px_-22px_rgba(12,10,8,0.56)]`}
+          className={`relative ${spec.gateCardBg} ${spec.gateText} border ${spec.gateCardBorder} p-2.5 sm:p-4 shadow-[0_26px_64px_-22px_rgba(12,10,8,0.56)]`}
         >
           {spec.id === 'military' && (
             <div aria-hidden="true" className="flex h-1 w-full mb-2">
@@ -882,7 +882,7 @@ export function WeddingOpeningCurtain({
           )}
           <StationeryCornerFlourishes spec={spec} />
 
-          <div className={`border ${spec.gateCardInnerBorder} px-6 py-8 sm:px-9 sm:py-11 text-center space-y-5`}>
+          <div className={`border ${spec.gateCardInnerBorder} px-5 py-6 sm:px-9 sm:py-11 text-center space-y-4 sm:space-y-5`}>
             <StationeryCrestOrnament
               kind={spec.ornament}
               className={`mx-auto ${spec.gateAccentText}`}
@@ -897,8 +897,8 @@ export function WeddingOpeningCurtain({
               <StationeryMonogramSeal spec={spec} monogram={monogram} size="md" />
             </div>
 
-            <div className="space-y-2">
-              <p className="text-3xl sm:text-4xl font-serif font-bold tracking-tight leading-[1.12]">
+            <div className="space-y-1.5 sm:space-y-2">
+              <p className="text-2xl sm:text-4xl font-serif font-bold tracking-tight leading-[1.12]">
                 {coupleNames}
               </p>
               {(eventDate || venueName) && (
@@ -908,11 +908,11 @@ export function WeddingOpeningCurtain({
               )}
             </div>
 
-            <div className="pt-2">
+            <div className="pt-1 sm:pt-2">
               <button
                 type="button"
                 onClick={handleTriggerOpen}
-                className={`inline-flex items-center justify-center px-8 py-3 text-xs font-semibold uppercase tracking-[0.2em] transition cursor-pointer ${spec.gateButton}`}
+                className={`inline-flex items-center justify-center min-h-[44px] px-8 py-3 text-xs font-semibold uppercase tracking-[0.2em] transition cursor-pointer ${spec.gateButton}`}
               >
                 {ctaLabel}
               </button>

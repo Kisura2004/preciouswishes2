@@ -557,7 +557,7 @@ export default function QuickWish() {
       {/* PREVIEW MODAL */}
       {showPreviewModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs">
-          <div className="relative w-full max-w-2xl bg-white rounded-3xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+          <div className="relative w-full max-w-2xl bg-white rounded-3xl overflow-hidden shadow-2xl max-h-[90dvh] flex flex-col">
             <div className="p-3 bg-stone-100 border-b border-stone-200 flex items-center justify-between">
               <span className="text-xs font-bold text-stone-800">
                 Preview: How Your Friend Sees It

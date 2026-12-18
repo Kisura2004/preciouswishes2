@@ -1799,7 +1799,7 @@ export default function CardOpeningSimulation({
       {/* HIGH-RES CARD DOWNLOAD MODAL (Bypasses all iframe sandbox restrictions) */}
       {downloadModalUrl && (
         <div className="fixed inset-0 bg-stone-950/80 backdrop-blur-md z-[99999] flex items-center justify-center p-4 animate-fadeIn">
-          <div className="bg-white border border-stone-200 rounded-3xl p-6 max-w-xl w-full space-y-5 shadow-2xl overflow-y-auto max-h-[90vh]">
+          <div className="bg-white border border-stone-200 rounded-3xl p-6 max-w-xl w-full space-y-5 shadow-2xl overflow-y-auto max-h-[90dvh]">
             <div className="flex items-center justify-between border-b border-stone-100 pb-3">
               <div className="flex items-center gap-2 text-stone-900 font-bold text-base">
                 <Download size={18} className="text-amber-500" />
@@ -2134,7 +2134,7 @@ export default function CardOpeningSimulation({
           }}
         >
           <div
-            className="bg-white rounded-3xl p-6 max-w-lg w-full shadow-2xl border border-stone-200 text-stone-900 space-y-5 animate-scaleUp text-left max-h-[90vh] overflow-y-auto"
+            className="bg-white rounded-3xl p-6 max-w-lg w-full shadow-2xl border border-stone-200 text-stone-900 space-y-5 animate-scaleUp text-left max-h-[90dvh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-stone-100 pb-3">

@@ -11,6 +11,11 @@
   --font-caveat: "Caveat", cursive;
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
   background-color: #faf8f5;
@@ -20,12 +25,22 @@ body {
   -webkit-tap-highlight-color: transparent;
   text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 /* Mobile Touch & Tap Latency Optimization */
 button, a, [role="button"], input, select, textarea {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Prevent forced iOS Safari viewport zoom when focusing small mobile form fields */
+@media (max-width: 639px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
 }
 
 /* iOS Smooth Momentum Scrolling */
@@ -462,9 +477,24 @@ button, a, [role="button"], input, select, textarea {
     scroll-behavior: auto !important;
   }
   .animate-fadeIn,
-  .animate-wax-pulse {
+  .animate-wax-pulse,
+  .animate-wedding-float {
     animation: none !important;
   }
+}
+
+@keyframes weddingFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) scale(1.018);
+  }
+}
+
+.animate-wedding-float {
+  animation: weddingFloat 5.5s ease-in-out infinite;
+  will-change: transform;
 }
 
 
