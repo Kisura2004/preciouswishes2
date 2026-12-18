@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { Check, MapPin, RotateCcw, ShieldCheck, Sparkles, Users } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { WEDDING_THEMES, WeddingCoverMode, WeddingDesignTheme } from '../lib/weddingTypes';
 import {
@@ -215,9 +214,9 @@ export default function WeddingsPortal() {
   const heroDisplay = EDITION_DISPLAY[heroThemeKey] || EDITION_DISPLAY.kandyan;
 
   return (
-    <div className="min-h-screen bg-[#FAF8F4] text-[#1D1B18] font-sans flex flex-col overflow-x-clip">
+    <div className="min-h-screen bg-[#F9F7F3] text-[#181615] font-sans flex flex-col overflow-x-clip">
       {/* Clean Sticky Masthead */}
-      <header className="sticky top-0 z-30 bg-[#FAF8F4]/95 backdrop-blur-md border-b border-[#E5DEC9]">
+      <header className="sticky top-0 z-30 bg-[#F9F7F3]/95 backdrop-blur-md border-b border-[#E6E0D4]">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-6">
           <a
             href="/weddings#top"
@@ -225,7 +224,7 @@ export default function WeddingsPortal() {
             aria-label="PreciousWeddings Home"
             className="flex items-center gap-3"
           >
-            <span className="w-9 h-9 rounded-lg overflow-hidden bg-[#131214] inline-flex items-center justify-center shrink-0 border border-[#DFD7C8]">
+            <span className="w-9 h-9 rounded-lg overflow-hidden bg-[#181615] inline-flex items-center justify-center shrink-0 border border-[#DFD8CA]">
               <img
                 src="/favicon.png"
                 alt="PreciousWeddings logo"
@@ -237,19 +236,19 @@ export default function WeddingsPortal() {
             <PreciousWeddingsWordmark variant="light" className="text-xl sm:text-[23px]" />
           </a>
 
-          <nav aria-label="Weddings Navigation" className="flex items-center gap-5 sm:gap-7 text-xs font-medium text-[#575046]">
-            <a href="/weddings#editions" onClick={(e) => scrollToSection(e, 'editions')} className="hidden sm:inline hover:text-[#1D1B18] transition">
+          <nav aria-label="Weddings Navigation" className="flex items-center gap-5 sm:gap-7 text-xs font-medium text-[#5C564E]">
+            <a href="/weddings#editions" onClick={(e) => scrollToSection(e, 'editions')} className="hidden sm:inline hover:text-[#181615] transition">
               Editions
             </a>
-            <a href="/weddings#preview" onClick={(e) => scrollToSection(e, 'preview')} className="hidden sm:inline hover:text-[#1D1B18] transition">
+            <a href="/weddings#preview" onClick={(e) => scrollToSection(e, 'preview')} className="hidden sm:inline hover:text-[#181615] transition">
               Live Preview
             </a>
-            <a href="/weddings#pricing" onClick={(e) => scrollToSection(e, 'pricing')} className="hover:text-[#1D1B18] transition">
+            <a href="/weddings#pricing" onClick={(e) => scrollToSection(e, 'pricing')} className="hover:text-[#181615] transition">
               Pricing
             </a>
             <a
               href="mailto:hello@preciouswishes.com?subject=Wedding%20Stationery%20Booking"
-              className="px-4 py-2 rounded-full bg-[#5A1221] hover:bg-[#420C17] text-[#FFFDF8] text-xs font-semibold tracking-wide transition shadow-xs"
+              className="px-4 py-2 rounded-full bg-[#24201C] hover:bg-[#12100E] text-[#FAF8F4] text-xs font-semibold tracking-wide transition shadow-xs"
             >
               Book Now
             </a>
@@ -259,20 +258,19 @@ export default function WeddingsPortal() {
 
       <main id="top" className="flex-1">
         {/* PINTEREST EDITORIAL SPLIT HERO */}
-        <section className="max-w-6xl mx-auto px-4 sm:px-8 pt-7 pb-12 sm:pt-14 sm:pb-20 border-b border-[#E5DEC9]">
+        <section className="max-w-6xl mx-auto px-4 sm:px-8 pt-7 pb-12 sm:pt-14 sm:pb-20 border-b border-[#E6E0D4]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
             {/* Left Copy */}
             <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F4ECE0] border border-[#DFD2B8] text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6D1829]">
-                <Sparkles size={12} className="text-[#B6893B]" />
-                <span>Sri Lankan Wedding Atelier</span>
+              <div className="inline-block text-[11px] font-semibold uppercase tracking-[0.26em] text-[#5E6B5C]">
+                Sri Lankan Wedding Atelier
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-serif font-bold tracking-tight text-[#1D1B18] leading-[1.08]">
+              <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-serif font-bold tracking-tight text-[#181615] leading-[1.08]">
                 Timeless Digital Wedding Invitations
               </h1>
 
-              <p className="text-sm sm:text-base text-[#575046] leading-relaxed max-w-xl mx-auto lg:mx-0">
+              <p className="text-sm sm:text-base text-[#5C564E] leading-relaxed max-w-xl mx-auto lg:mx-0">
                 Cultural 3D openings, Nekath timings, Google Maps, and private guest table RSVPs crafted into one effortless link for your guests.
               </p>
 
@@ -280,39 +278,32 @@ export default function WeddingsPortal() {
                 <a
                   href="/weddings#preview"
                   onClick={(e) => scrollToSection(e, 'preview')}
-                  className="px-6 py-3.5 sm:py-3 rounded-full bg-[#5A1221] hover:bg-[#420C17] text-[#FFFDF8] text-xs font-semibold uppercase tracking-[0.14em] transition shadow-sm text-center"
+                  className="px-6 py-3.5 sm:py-3 rounded-full bg-[#24201C] hover:bg-[#12100E] text-[#FAF8F4] text-xs font-semibold uppercase tracking-[0.14em] transition shadow-sm text-center"
                 >
                   Try Live Opening
                 </a>
                 <a
                   href="/weddings#pricing"
                   onClick={(e) => scrollToSection(e, 'pricing')}
-                  className="px-6 py-3.5 sm:py-3 rounded-full bg-white hover:bg-[#F6F1E6] text-[#1D1B18] border border-[#D8CEBC] text-xs font-semibold uppercase tracking-[0.14em] transition text-center"
+                  className="px-6 py-3.5 sm:py-3 rounded-full bg-white hover:bg-[#F1EDE5] text-[#181615] border border-[#DBD4C6] text-xs font-semibold uppercase tracking-[0.14em] transition text-center"
                 >
                   LKR 5,000 Flat
                 </a>
               </div>
 
-              <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-5 text-xs text-[#6A6054]">
-                <span className="inline-flex items-center gap-1.5">
-                  <Users size={14} className="text-[#8B6B2E]" />
-                  <span>100 Guest Entries</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin size={14} className="text-[#8B6B2E]" />
-                  <span>Venue Maps &amp; Nekath</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck size={14} className="text-[#8B6B2E]" />
-                  <span>Private &amp; Ad-Free</span>
-                </span>
+              <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 text-xs text-[#6B645B]">
+                <span>100 Guest Entries</span>
+                <span aria-hidden="true" className="text-[#A6834D]">·</span>
+                <span>Venue Maps &amp; Nekath</span>
+                <span aria-hidden="true" className="text-[#A6834D]">·</span>
+                <span>Private &amp; Ad-Free</span>
               </div>
             </div>
 
             {/* Right Joyful Couple Illustration Frame */}
             <div className="lg:col-span-6">
-              <div className="relative rounded-3xl bg-[#F5EFE2] border border-[#DFD2B8] p-3 sm:p-4 shadow-[0_24px_60px_-24px_rgba(40,28,16,0.22)]">
-                <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#FAF6EA]">
+              <div className="relative rounded-3xl bg-[#F1EDE5] border border-[#E2DBD0] p-3 sm:p-4 shadow-[0_24px_60px_-24px_rgba(24,22,21,0.16)]">
+                <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#FAF8F4]">
                   {THEME_ORDER.map((themeKey, idx) => {
                     const disp = EDITION_DISPLAY[themeKey];
                     const isActive = idx === heroIndex;
@@ -334,11 +325,11 @@ export default function WeddingsPortal() {
                   })}
 
                   {/* Minimal Pinterest Pill Caption */}
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 px-3.5 py-2 rounded-full bg-white/90 backdrop-blur-md border border-[#E5DEC9] text-xs shadow-xs">
-                    <span className="font-serif font-semibold text-[#1D1B18]">
+                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 px-3.5 py-2 rounded-full bg-white/92 backdrop-blur-md border border-[#E6E0D4] text-xs shadow-xs">
+                    <span className="font-serif font-semibold text-[#181615]">
                       {heroDisplay.sampleCouple}
                     </span>
-                    <span className="text-[11px] text-[#7D5211] font-medium">
+                    <span className="text-[11px] text-[#5E6B5C] font-medium">
                       {heroDisplay.shortLabel} Edition
                     </span>
                   </div>
@@ -356,7 +347,7 @@ export default function WeddingsPortal() {
                     >
                       <span
                         className={`block h-1.5 rounded-full transition-all ${
-                          idx === heroIndex ? 'w-6 bg-[#5A1221]' : 'w-1.5 bg-[#D4C8B4] hover:bg-[#8B6B2E]'
+                          idx === heroIndex ? 'w-6 bg-[#24201C]' : 'w-1.5 bg-[#D4CCC0] hover:bg-[#5E6B5C]'
                         }`}
                       />
                     </button>
@@ -368,17 +359,17 @@ export default function WeddingsPortal() {
         </section>
 
         {/* PINTEREST LOOKBOOK: FOUR EDITIONS GRID */}
-        <section id="editions" className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20 border-b border-[#E5DEC9]">
+        <section id="editions" className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20 border-b border-[#E6E0D4]">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-10">
             <div>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7D5211]">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#5E6B5C]">
                 The Collection
               </span>
-              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#1D1B18] mt-1">
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#181615] mt-1">
                 Four Signature Editions
               </h2>
             </div>
-            <p className="text-xs sm:text-sm text-[#6A6054]">
+            <p className="text-xs sm:text-sm text-[#6B645B]">
               Select any style below to preview its interactive 3D gate opening.
             </p>
           </div>
@@ -397,11 +388,11 @@ export default function WeddingsPortal() {
                   }}
                   className={`group text-left rounded-2xl overflow-hidden bg-white border transition-all cursor-pointer ${
                     isSelected
-                      ? 'border-[#5A1221] ring-2 ring-[#5A1221]/15 shadow-md'
-                      : 'border-[#E5DEC9] hover:border-[#B6893B] hover:shadow-md'
+                      ? 'border-[#24201C] ring-2 ring-[#24201C]/12 shadow-md'
+                      : 'border-[#E6E0D4] hover:border-[#A6834D] hover:shadow-md'
                   }`}
                 >
-                  <div className="aspect-[4/3] bg-[#FAF6EA] overflow-hidden relative">
+                  <div className="aspect-[4/3] bg-[#FAF8F4] overflow-hidden relative">
                     <img
                       src={disp.imageSrc}
                       alt={disp.imageAlt}
@@ -412,16 +403,16 @@ export default function WeddingsPortal() {
                   </div>
                   <div className="p-4 space-y-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-serif font-bold text-base text-[#1D1B18]">
+                      <span className="font-serif font-bold text-base text-[#181615]">
                         {disp.shortLabel}
                       </span>
                       {isSelected && (
-                        <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#5A1221] text-white">
+                        <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#24201C] text-white">
                           Active
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-[#6A6054]">{disp.tagline}</p>
+                    <p className="text-xs text-[#6B645B]">{disp.tagline}</p>
                   </div>
                 </button>
               );
@@ -430,23 +421,23 @@ export default function WeddingsPortal() {
         </section>
 
         {/* INTERACTIVE LIVE 3D GATE PREVIEW */}
-        <section id="preview" className="bg-[#F4EFE4] border-b border-[#E5DEC9] py-16 sm:py-20">
+        <section id="preview" className="bg-[#F1EDE5] border-b border-[#E6E0D4] py-16 sm:py-20">
           <div className="max-w-6xl mx-auto px-5 sm:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               {/* Left Controls */}
               <div className="lg:col-span-5 space-y-5">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7D5211]">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#5E6B5C]">
                   Interactive Preview
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#1D1B18]">
+                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#181615]">
                   {activeTheme.name}
                 </h2>
-                <p className="text-sm text-[#575046] leading-relaxed">
+                <p className="text-sm text-[#5C564E] leading-relaxed">
                   {activeTheme.traditionNote}
                 </p>
 
                 <div className="space-y-2 pt-1">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#1D1B18] block">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#181615] block">
                     Opening Cover Style
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -455,8 +446,8 @@ export default function WeddingsPortal() {
                       onClick={() => handleTogglePreviewCoverMode('pattern')}
                       className={`px-4 py-2 rounded-full text-xs font-medium border transition cursor-pointer ${
                         previewCoverMode === 'pattern'
-                          ? 'bg-[#1D1B18] text-white border-[#1D1B18]'
-                          : 'bg-white text-[#4F473D] border-[#D8CEBC] hover:border-[#1D1B18]'
+                          ? 'bg-[#24201C] text-white border-[#24201C]'
+                          : 'bg-white text-[#5C564E] border-[#DBD4C6] hover:border-[#24201C]'
                       }`}
                     >
                       Sri Lankan Pattern
@@ -466,8 +457,8 @@ export default function WeddingsPortal() {
                       onClick={() => handleTogglePreviewCoverMode('image')}
                       className={`px-4 py-2 rounded-full text-xs font-medium border transition cursor-pointer ${
                         previewCoverMode === 'image'
-                          ? 'bg-[#1D1B18] text-white border-[#1D1B18]'
-                          : 'bg-white text-[#4F473D] border-[#D8CEBC] hover:border-[#1D1B18]'
+                          ? 'bg-[#24201C] text-white border-[#24201C]'
+                          : 'bg-white text-[#5C564E] border-[#DBD4C6] hover:border-[#24201C]'
                       }`}
                     >
                       Custom Portrait
@@ -478,9 +469,9 @@ export default function WeddingsPortal() {
 
               {/* Right Interactive Preview Card */}
               <div className="lg:col-span-7">
-                <div className="rounded-3xl border border-[#DFD2B8] bg-[#FAF8F4] shadow-lg overflow-hidden">
-                  <div className="px-4 py-2.5 bg-white border-b border-[#E5DEC9] flex items-center justify-between text-[11px]">
-                    <span className="text-[#6A6054] font-medium">
+                <div className="rounded-3xl border border-[#DFD8CA] bg-[#F9F7F3] shadow-lg overflow-hidden">
+                  <div className="px-4 py-2.5 bg-white border-b border-[#E6E0D4] flex items-center justify-between text-[11px]">
+                    <span className="text-[#6B645B] font-medium">
                       {activeDisplay.sampleCouple} · {activeDisplay.shortLabel}
                     </span>
                     {previewOpened ? (
@@ -490,13 +481,12 @@ export default function WeddingsPortal() {
                           setPreviewOpened(false);
                           setPreviewKey((k) => k + 1);
                         }}
-                        className="inline-flex items-center gap-1 font-semibold text-[#5A1221] hover:underline cursor-pointer"
+                        className="font-semibold text-[#24201C] hover:underline cursor-pointer"
                       >
-                        <RotateCcw size={11} />
-                        <span>Replay</span>
+                        Replay Opening
                       </button>
                     ) : (
-                      <span className="text-[#8B6B2E] font-medium">Tap button inside card</span>
+                      <span className="text-[#5E6B5C] font-medium">Tap button inside card</span>
                     )}
                   </div>
 
@@ -557,59 +547,57 @@ export default function WeddingsPortal() {
         {/* SIMPLE 3-STEP EXPERIENCE + CONCISE PRICING */}
         <section id="pricing" className="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-20 space-y-14">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
-            <div className="p-6 rounded-2xl bg-white border border-[#E5DEC9] space-y-2">
-              <div className="text-xs font-serif italic text-[#8B6B2E]">01. Arrival</div>
-              <h3 className="font-serif font-bold text-lg text-[#1D1B18]">3D Cultural Opening</h3>
-              <p className="text-xs text-[#6A6054] leading-relaxed">
+            <div className="p-6 rounded-2xl bg-white border border-[#E6E0D4] space-y-2">
+              <div className="text-xs font-serif italic text-[#5E6B5C]">01. Arrival</div>
+              <h3 className="font-serif font-bold text-lg text-[#181615]">3D Cultural Opening</h3>
+              <p className="text-xs text-[#6B645B] leading-relaxed">
                 Starts fast with a Sandakada Pahana or Pahana pattern, or a custom couple photo.
               </p>
             </div>
-            <div className="p-6 rounded-2xl bg-white border border-[#E5DEC9] space-y-2">
-              <div className="text-xs font-serif italic text-[#8B6B2E]">02. Details</div>
-              <h3 className="font-serif font-bold text-lg text-[#1D1B18]">Nekath &amp; Venue Map</h3>
-              <p className="text-xs text-[#6A6054] leading-relaxed">
+            <div className="p-6 rounded-2xl bg-white border border-[#E6E0D4] space-y-2">
+              <div className="text-xs font-serif italic text-[#5E6B5C]">02. Details</div>
+              <h3 className="font-serif font-bold text-lg text-[#181615]">Nekath &amp; Venue Map</h3>
+              <p className="text-xs text-[#6B645B] leading-relaxed">
                 Poruwa &amp; Homecoming timings with embedded Google Maps and calendar saving.
               </p>
             </div>
-            <div className="p-6 rounded-2xl bg-white border border-[#E5DEC9] space-y-2">
-              <div className="text-xs font-serif italic text-[#8B6B2E]">03. Guests</div>
-              <h3 className="font-serif font-bold text-lg text-[#1D1B18]">Private Table RSVP</h3>
-              <p className="text-xs text-[#6A6054] leading-relaxed">
+            <div className="p-6 rounded-2xl bg-white border border-[#E6E0D4] space-y-2">
+              <div className="text-xs font-serif italic text-[#5E6B5C]">03. Guests</div>
+              <h3 className="font-serif font-bold text-lg text-[#181615]">Private Table RSVP</h3>
+              <p className="text-xs text-[#6B645B] leading-relaxed">
                 Guests search their own name to see only their table, seat count, and RSVP form.
               </p>
             </div>
           </div>
 
           {/* Clean Pricing Card */}
-          <div className="rounded-3xl border border-[#B6893B]/60 bg-[#FFFDF8] p-7 sm:p-10 shadow-sm">
+          <div className="rounded-3xl border border-[#DFD8CA] bg-white p-7 sm:p-10 shadow-sm">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
               <div className="md:col-span-5 space-y-3 text-center md:text-left">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6D1829]">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#5E6B5C]">
                   Simple Pricing
                 </span>
-                <div className="text-4xl sm:text-5xl font-serif font-bold text-[#1D1B18]">
+                <div className="text-4xl sm:text-5xl font-serif font-bold text-[#181615]">
                   LKR 5,000
                 </div>
-                <p className="text-xs text-[#6A6054]">
+                <p className="text-xs text-[#6B645B]">
                   Flat fee for up to 100 guest entries (+5,000 per extra 100).
                 </p>
                 <div className="pt-2">
                   <a
                     href="mailto:hello@preciouswishes.com?subject=Wedding%20Stationery%20Booking%20(5%2C000%20%2F%20100%20Entries)"
-                    className="inline-block px-7 py-3 rounded-full bg-[#5A1221] hover:bg-[#420C17] text-[#FFFDF8] text-xs font-semibold uppercase tracking-[0.16em] transition"
+                    className="inline-block px-7 py-3 rounded-full bg-[#24201C] hover:bg-[#12100E] text-[#FAF8F4] text-xs font-semibold uppercase tracking-[0.16em] transition"
                   >
                     Reserve Your Date
                   </a>
                 </div>
               </div>
 
-              <div className="md:col-span-7 md:border-l border-[#E5DEC9] md:pl-8">
-                <ul className="space-y-3 text-xs sm:text-sm text-[#3F382F]">
+              <div className="md:col-span-7 md:border-l border-[#E6E0D4] md:pl-8">
+                <ul className="space-y-3 text-xs sm:text-sm text-[#433E38]">
                   {SUITE_INCLUSIONS.map((item) => (
-                    <li key={item} className="flex items-center gap-3">
-                      <span className="w-5 h-5 rounded-full bg-[#F4ECE0] text-[#5A1221] flex items-center justify-center shrink-0">
-                        <Check size={12} />
-                      </span>
+                    <li key={item} className="flex items-baseline gap-3">
+                      <span className="font-serif text-[#A6834D] shrink-0">&mdash;</span>
                       <span>{item}</span>
                     </li>
                   ))}
@@ -620,19 +608,19 @@ export default function WeddingsPortal() {
         </section>
 
         {/* COMPACT FAQ */}
-        <section id="faq" className="bg-[#F4EFE4] border-t border-[#E5DEC9] py-14 sm:py-16">
+        <section id="faq" className="bg-[#F1EDE5] border-t border-[#E6E0D4] py-14 sm:py-16">
           <div className="max-w-3xl mx-auto px-5 sm:px-8 space-y-6">
-            <h2 className="text-2xl font-serif font-bold text-[#1D1B18] text-center">
+            <h2 className="text-2xl font-serif font-bold text-[#181615] text-center">
               Quick Questions
             </h2>
-            <div className="divide-y divide-[#DFD7C8] border-y border-[#DFD7C8]">
+            <div className="divide-y divide-[#DFD8CA] border-y border-[#DFD8CA]">
               {SRI_LANKA_FAQS.map((item) => (
                 <details key={item.q} className="group py-3.5">
-                  <summary className="flex items-center justify-between gap-4 text-sm font-serif font-semibold text-[#1D1B18] cursor-pointer list-none">
+                  <summary className="flex items-center justify-between gap-4 text-sm font-serif font-semibold text-[#181615] cursor-pointer list-none">
                     <span>{item.q}</span>
-                    <span className="text-[#7B6E5C] group-open:rotate-45 transition-transform text-lg leading-none">+</span>
+                    <span className="text-[#6B645B] group-open:rotate-45 transition-transform text-lg leading-none">+</span>
                   </summary>
-                  <p className="text-xs sm:text-sm text-[#534C42] leading-relaxed pt-2.5 pr-6">
+                  <p className="text-xs sm:text-sm text-[#5C564E] leading-relaxed pt-2.5 pr-6">
                     {item.a}
                   </p>
                 </details>
@@ -643,10 +631,10 @@ export default function WeddingsPortal() {
       </main>
 
       {/* Clean Standalone Footer */}
-      <footer className="bg-[#FAF8F4] text-[#575046] border-t border-[#E5DEC9] py-8 px-5 sm:px-8 text-xs">
+      <footer className="bg-[#F9F7F3] text-[#5C564E] border-t border-[#E6E0D4] py-8 px-5 sm:px-8 text-xs">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
-            <span className="w-6 h-6 rounded-md overflow-hidden bg-[#131214] inline-flex items-center justify-center shrink-0 border border-[#DFD7C8]">
+            <span className="w-6 h-6 rounded-md overflow-hidden bg-[#181615] inline-flex items-center justify-center shrink-0 border border-[#DFD8CA]">
               <img
                 src="/favicon.png"
                 alt="PreciousWeddings logo"
@@ -659,16 +647,16 @@ export default function WeddingsPortal() {
             <PreciousWeddingsWordmark variant="light" className="text-base" />
           </div>
           <div className="flex flex-wrap items-center justify-center gap-6">
-            <a href="/weddings#editions" onClick={(e) => scrollToSection(e, 'editions')} className="hover:text-[#1D1B18] transition">
+            <a href="/weddings#editions" onClick={(e) => scrollToSection(e, 'editions')} className="hover:text-[#181615] transition">
               Editions
             </a>
-            <a href="/weddings#preview" onClick={(e) => scrollToSection(e, 'preview')} className="hover:text-[#1D1B18] transition">
+            <a href="/weddings#preview" onClick={(e) => scrollToSection(e, 'preview')} className="hover:text-[#181615] transition">
               Preview
             </a>
-            <a href="/weddings#pricing" onClick={(e) => scrollToSection(e, 'pricing')} className="hover:text-[#1D1B18] transition">
+            <a href="/weddings#pricing" onClick={(e) => scrollToSection(e, 'pricing')} className="hover:text-[#181615] transition">
               Pricing
             </a>
-            <a href="mailto:hello@preciouswishes.com" className="text-[#5A1221] font-medium hover:underline">
+            <a href="mailto:hello@preciouswishes.com" className="text-[#24201C] font-medium hover:underline">
               hello@preciouswishes.com
             </a>
           </div>
