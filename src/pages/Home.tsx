@@ -191,16 +191,25 @@ export default function Home() {
         >
           {CHRISTMAS_HOME_THEME ? (
             <>
-              {/* Seasonal Evergreen, Crimson & Champagne Ambient Backdrop */}
+              {/* Seasonal Vibrant Christmas Trees Hero Backdrop */}
+              <img
+                src="/images/christmas-hero-trees.jpg"
+                alt=""
+                aria-hidden="true"
+                fetchPriority="high"
+                decoding="async"
+                className="absolute inset-0 w-full h-full object-cover object-center scale-[1.01] select-none pointer-events-none z-0"
+              />
+              {/* Balanced Center Vignette — keeps trees vibrant on sides & center text crisp */}
               <div
-                className="absolute inset-0 rounded-3xl pointer-events-none overflow-hidden select-none z-0"
+                className="absolute inset-0 rounded-3xl pointer-events-none select-none z-0"
                 style={{
                   background:
-                    'radial-gradient(ellipse at 50% 0%, #19382E 0%, #0A1D17 48%, #07110E 100%)',
+                    'radial-gradient(ellipse at 50% 48%, rgba(5,16,13,0.62) 0%, rgba(5,16,13,0.34) 48%, rgba(5,16,13,0.18) 100%)',
                 }}
-              >
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_22%,rgba(197,164,103,0.18)_0%,transparent_48%),radial-gradient(circle_at_84%_76%,rgba(139,30,46,0.22)_0%,transparent_52%),radial-gradient(circle_at_50%_100%,rgba(245,232,199,0.08)_0%,transparent_45%)] pointer-events-none" />
-              </div>
+              />
+              {/* Warm golden & ruby festive edge glow */}
+              <div className="absolute inset-0 rounded-3xl bg-[linear-gradient(180deg,rgba(8,23,19,0.22)_0%,transparent_28%,transparent_72%,rgba(8,23,19,0.42)_100%)] pointer-events-none z-0" />
               <SnowfallAnimationLayer
                 intensity={isMobileViewport ? 'light' : 'medium'}
                 className="absolute inset-0 rounded-3xl pointer-events-none z-0"
