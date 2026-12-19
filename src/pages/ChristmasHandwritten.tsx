@@ -5,7 +5,9 @@ import {
   ChevronLeft,
   Copy,
   Eraser,
+  Maximize2,
   MessageCircle,
+  Minimize2,
   Music,
   Share2,
   Undo2,
@@ -36,15 +38,125 @@ const INK_COLORS = [
 ] as const;
 
 const PEN_SIZES = [
-  { id: 'fine', label: 'Fine', value: 2.2 },
-  { id: 'medium', label: 'Medium', value: 4 },
-  { id: 'bold', label: 'Bold', value: 7 },
+  { id: 'fine', label: 'Fine', value: 3 },
+  { id: 'medium', label: 'Medium', value: 5.5 },
+  { id: 'bold', label: 'Bold', value: 9.5 },
 ] as const;
 
+// Fixed logical stationery dimensions — consistent across every phone, tablet & desktop browser
+const CANVAS_WIDTH = 1000;
+const CANVAS_HEIGHT = 1250;
 const CARD_BG = '#FCF8EF';
-const MAX_MP3_BYTES = 3 * 1024 * 1024; // 3 MB limit for reliable Vercel/Supabase save
 
-function sanitizeMp3Source(raw: string): string {
+// Audio compression limits for fast loading & universal browser playback
+const MAX_UPLOAD_MP3_BYTES = 15 * 1024 * 1024; // Accept up to 15 MB input and compress automatically
+const KEEP_RAW_MP3_BYTES = 1.2 * 1024 * 1024; // Keep small MP3s untouched (already compact & fast)
+const TARGET_SAMPLE_RATE = 16000; // Clean voice/music clarity at compact size
+const MAX_COMPRESSED_SECONDS = 45; // Trims oversized tracks with smooth fade-out so links load fast
+
+function formatBytes(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+function encodeMonoWavDataUrl(buffer: AudioBuffer): string {
+  const numSamples = buffer.length;
+  const dataSize = numSamples * 2; // 16-bit mono PCM
+  const arrayBuffer = new ArrayBuffer(44 + dataSize);
+  const view = new DataView(arrayBuffer);
+
+  const writeStr = (offset: number, str: string) => {
+    for (let i = 0; i < str.length; i++) {
+      view.setUint8(offset + i, str.charCodeAt(i));
+    }
+  };
+
+  writeStr(0, 'RIFF');
+  view.setUint32(4, 36 + dataSize, true);
+  writeStr(8, 'WAVE');
+  writeStr(12, 'fmt ');
+  view.setUint32(16, 16, true); // PCM chunk size
+  view.setUint16(20, 1, true); // PCM format
+  view.setUint16(22, 1, true); // Mono
+  view.setUint32(24, buffer.sampleRate, true);
+  view.setUint32(28, buffer.sampleRate * 2, true); // Byte rate
+  view.setUint16(32, 2, true); // Block align
+  view.setUint16(34, 16, true); // Bits per sample
+  writeStr(36, 'data');
+  view.setUint32(40, dataSize, true);
+
+  const channelData = buffer.getChannelData(0);
+  let offset = 44;
+  for (let i = 0; i < numSamples; i++) {
+    const sample = Math.max(-1, Math.min(1, channelData[i]));
+    view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
+    offset += 2;
+  }
+
+  // Convert ArrayBuffer to base64 in chunks to avoid call-stack limits
+  const bytes = new Uint8Array(arrayBuffer);
+  let binary = '';
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+  }
+  return `data:audio/wav;base64,${btoa(binary)}`;
+}
+
+async function compressAudioForFastLoad(file: File): Promise<{ dataUrl: string; sizeLabel: string }> {
+  // Small MP3s are already smaller than PCM WAV — keep them directly
+  if (file.size <= KEEP_RAW_MP3_BYTES) {
+    const dataUrl = await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ''));
+      reader.onerror = () => reject(new Error('Failed to read audio file'));
+      reader.readAsDataURL(file);
+    });
+    return { dataUrl, sizeLabel: formatBytes(file.size) };
+  }
+
+  // Larger files: decode & downsample to mono 16 kHz (capped at 45s with smooth fade-out)
+  // WAV plays natively in 100% of browsers (Chrome, Safari/iOS, Firefox, Edge).
+  const rawBuffer = await file.arrayBuffer();
+  const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+  const decodeCtx = new AudioCtx();
+  let decoded: AudioBuffer;
+  try {
+    decoded = await decodeCtx.decodeAudioData(rawBuffer.slice(0));
+  } finally {
+    decodeCtx.close().catch(() => {});
+  }
+
+  const durationSec = Math.min(decoded.duration, MAX_COMPRESSED_SECONDS);
+  const frameCount = Math.max(1, Math.floor(durationSec * TARGET_SAMPLE_RATE));
+  const offline = new OfflineAudioContext(1, frameCount, TARGET_SAMPLE_RATE);
+
+  const src = offline.createBufferSource();
+  src.buffer = decoded;
+
+  // Apply gentle 1.5s fade-out if track was trimmed
+  const gain = offline.createGain();
+  gain.gain.setValueAtTime(1, 0);
+  if (decoded.duration > MAX_COMPRESSED_SECONDS && durationSec > 2) {
+    gain.gain.setValueAtTime(1, durationSec - 1.5);
+    gain.gain.linearRampToValueAtTime(0, durationSec);
+  }
+
+  src.connect(gain);
+  gain.connect(offline.destination);
+  src.start(0);
+
+  const rendered = await offline.startRendering();
+  const dataUrl = encodeMonoWavDataUrl(rendered);
+  const approxBytes = Math.round((dataUrl.length * 3) / 4);
+  return {
+    dataUrl,
+    sizeLabel: `${formatBytes(approxBytes)} (compressed from ${formatBytes(file.size)})`,
+  };
+}
+
+function sanitizeAudioSource(raw: string): string {
   const trimmed = raw.trim();
   if (!trimmed) return '';
   if (trimmed.startsWith('data:audio/')) {
@@ -54,7 +166,7 @@ function sanitizeMp3Source(raw: string): string {
     const parsed = new URL(trimmed);
     if (
       (parsed.protocol === 'https:' || parsed.protocol === 'http:') &&
-      /\.mp3(\?|$)/i.test(parsed.pathname + parsed.search)
+      /\.(mp3|wav|m4a|ogg)(\?|$)/i.test(parsed.pathname + parsed.search)
     ) {
       return parsed.toString();
     }
@@ -79,16 +191,17 @@ export default function ChristmasHandwritten() {
   // Shared card viewer state
   const [loadingShared, setLoadingShared] = useState<boolean>(Boolean(sharedSlug));
   const [sharedImageUrl, setSharedImageUrl] = useState<string>('');
-  const [sharedMp3Src, setSharedMp3Src] = useState<string>('');
+  const [sharedAudioSrc, setSharedAudioSrc] = useState<string>('');
   const [sharedError, setSharedError] = useState<string>('');
   const [revealed, setRevealed] = useState<boolean>(false);
   const [imageReady, setImageReady] = useState<boolean>(false);
   const [audioReady, setAudioReady] = useState<boolean>(false);
   const [isMuted, setIsMuted] = useState<boolean>(false);
+  const [isZoomed, setIsZoomed] = useState<boolean>(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const startedRef = useRef<boolean>(false);
 
-  // Drawing canvas state
+  // Drawing canvas state (fixed logical size 1000 x 1250)
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const strokesRef = useRef<Stroke[]>([]);
   const activeStrokeRef = useRef<Stroke | null>(null);
@@ -96,10 +209,11 @@ export default function ChristmasHandwritten() {
   const [inkColor, setInkColor] = useState<string>(INK_COLORS[0].value);
   const [penSize, setPenSize] = useState<number>(PEN_SIZES[1].value);
 
-  // Optional custom MP3 track (upload .mp3 OR paste direct .mp3 URL)
+  // Optional custom MP3 track (upload .mp3 with automatic compression OR paste direct .mp3 URL)
   const mp3InputRef = useRef<HTMLInputElement | null>(null);
-  const [mp3DataOrUrl, setMp3DataOrUrl] = useState<string>('');
-  const [mp3FileName, setMp3FileName] = useState<string>('');
+  const [audioDataOrUrl, setAudioDataOrUrl] = useState<string>('');
+  const [audioFileLabel, setAudioFileLabel] = useState<string>('');
+  const [compressingAudio, setCompressingAudio] = useState<boolean>(false);
   const [mp3UrlInput, setMp3UrlInput] = useState<string>('');
 
   // Sharing state
@@ -108,12 +222,12 @@ export default function ChristmasHandwritten() {
   const [shareError, setShareError] = useState<string>('');
   const [copied, setCopied] = useState<boolean>(false);
 
-  // Fetch card metadata + image + MP3 URL, then preload & decode image before starting reveal
+  // Fetch card metadata + image + audio URL, then preload & decode image before starting reveal
   useEffect(() => {
     if (!sharedSlug) {
       setLoadingShared(false);
       setSharedImageUrl('');
-      setSharedMp3Src('');
+      setSharedAudioSrc('');
       setSharedError('');
       setRevealed(false);
       setImageReady(false);
@@ -139,12 +253,12 @@ export default function ChristmasHandwritten() {
             : '';
         const rawTrack =
           typeof record?.payload?.trackUrl === 'string'
-            ? sanitizeMp3Source(record.payload.trackUrl)
+            ? sanitizeAudioSource(record.payload.trackUrl)
             : '';
 
         if (imgUrl && imgUrl.startsWith('data:image/')) {
           setSharedImageUrl(imgUrl);
-          setSharedMp3Src(rawTrack);
+          setSharedAudioSrc(rawTrack);
           if (!rawTrack) {
             setAudioReady(true);
           }
@@ -178,9 +292,9 @@ export default function ChristmasHandwritten() {
     };
   }, [sharedSlug]);
 
-  // Wait for MP3 to buffer enough to play smoothly (canplay / HAVE_CURRENT_DATA) with fast safety timeout
+  // Wait for audio to buffer enough to play smoothly with fast safety timeout
   useEffect(() => {
-    if (!sharedSlug || !sharedMp3Src || loadingShared) return;
+    if (!sharedSlug || !sharedAudioSrc || loadingShared) return;
     const audio = audioRef.current;
     if (!audio) return;
 
@@ -201,9 +315,9 @@ export default function ChristmasHandwritten() {
       audio.removeEventListener('loadeddata', markReady);
       audio.removeEventListener('error', markReady);
     };
-  }, [sharedSlug, sharedMp3Src, loadingShared]);
+  }, [sharedSlug, sharedAudioSrc, loadingShared]);
 
-  // Start MP3 playback AND 8s top-to-bottom fade-in on the EXACT same frame once ready
+  // Start audio playback AND 8s top-to-bottom fade-in on the exact same frame once ready
   useEffect(() => {
     if (!sharedSlug || !sharedImageUrl || loadingShared || startedRef.current) return;
     if (!imageReady || !audioReady) return;
@@ -217,7 +331,7 @@ export default function ChristmasHandwritten() {
 
     const rafId = window.requestAnimationFrame(() => {
       setRevealed(true);
-      if (audio && sharedMp3Src) {
+      if (audio && sharedAudioSrc) {
         audio.currentTime = 0;
         const playPromise = audio.play();
         if (playPromise && typeof playPromise.catch === 'function') {
@@ -235,38 +349,34 @@ export default function ChristmasHandwritten() {
         window.removeEventListener('pointerdown', unlockOnGesture);
       }
     };
-  }, [sharedSlug, sharedImageUrl, sharedMp3Src, loadingShared, imageReady, audioReady]);
+  }, [sharedSlug, sharedImageUrl, sharedAudioSrc, loadingShared, imageReady, audioReady]);
 
+  // Draw the entire fixed 1000x1250 stationery sheet cleanly
   const redrawCanvas = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const width = canvas.width / dpr;
-    const height = canvas.height / dpr;
-
     ctx.save();
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
 
     // Warm cream cotton stationery background
     ctx.fillStyle = CARD_BG;
-    ctx.fillRect(0, 0, width, height);
+    ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 
     // Subtle hairline stationery border
     ctx.strokeStyle = 'rgba(154, 110, 40, 0.28)';
-    ctx.lineWidth = 1;
-    ctx.strokeRect(12, 12, width - 24, height - 24);
+    ctx.lineWidth = 2;
+    ctx.strokeRect(24, 24, CANVAS_WIDTH - 48, CANVAS_HEIGHT - 48);
 
     // Subtle ruled writing lines
-    ctx.strokeStyle = 'rgba(120, 108, 92, 0.12)';
-    ctx.lineWidth = 1;
-    const lineStep = 42;
-    for (let y = 78; y < height - 32; y += lineStep) {
+    ctx.strokeStyle = 'rgba(120, 108, 92, 0.14)';
+    ctx.lineWidth = 1.5;
+    for (let y = 130; y < CANVAS_HEIGHT - 60; y += 72) {
       ctx.beginPath();
-      ctx.moveTo(28, y);
-      ctx.lineTo(width - 28, y);
+      ctx.moveTo(56, y);
+      ctx.lineTo(CANVAS_WIDTH - 56, y);
       ctx.stroke();
     }
 
@@ -307,32 +417,25 @@ export default function ChristmasHandwritten() {
     ctx.restore();
   }, []);
 
-  // Initialize crisp responsive canvas size
+  // Initialize fixed 1000x1250 buffer once (never cropped or wiped on window resize)
   useEffect(() => {
     if (sharedSlug) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
-
-    const setupSize = () => {
-      const rect = canvas.getBoundingClientRect();
-      if (rect.width <= 0 || rect.height <= 0) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(rect.width * dpr);
-      canvas.height = Math.round(rect.height * dpr);
-      redrawCanvas();
-    };
-
-    setupSize();
-    window.addEventListener('resize', setupSize);
-    return () => window.removeEventListener('resize', setupSize);
+    if (canvas.width !== CANVAS_WIDTH || canvas.height !== CANVAS_HEIGHT) {
+      canvas.width = CANVAS_WIDTH;
+      canvas.height = CANVAS_HEIGHT;
+    }
+    redrawCanvas();
   }, [sharedSlug, redrawCanvas]);
 
+  // Map pointer coordinates accurately from display size onto fixed 1000x1250 logical canvas
   const getPoint = (e: React.PointerEvent<HTMLCanvasElement>): StrokePoint => {
     const canvas = canvasRef.current!;
     const rect = canvas.getBoundingClientRect();
     return {
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
+      x: (e.clientX - rect.left) * (CANVAS_WIDTH / rect.width),
+      y: (e.clientY - rect.top) * (CANVAS_HEIGHT / rect.height),
     };
   };
 
@@ -385,39 +488,41 @@ export default function ChristmasHandwritten() {
     redrawCanvas();
   };
 
-  const handleMp3FileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleMp3FileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
-    const isMp3 = file.type === 'audio/mpeg' || /\.mp3$/i.test(file.name);
-    if (!isMp3) {
-      setShareError('Please choose an MP3 (.mp3) audio file.');
-      e.target.value = '';
+
+    const isAudio =
+      file.type.startsWith('audio/') || /\.(mp3|wav|m4a|ogg)$/i.test(file.name);
+    if (!isAudio) {
+      setShareError('Please choose an MP3 audio file.');
       return;
     }
-    if (file.size > MAX_MP3_BYTES) {
-      setShareError('Please choose an MP3 file under 3 MB, or paste a direct .mp3 link.');
-      e.target.value = '';
+    if (file.size > MAX_UPLOAD_MP3_BYTES) {
+      setShareError('Please choose an audio file under 15 MB.');
       return;
     }
 
-    const reader = new FileReader();
-    reader.onload = () => {
-      const result = typeof reader.result === 'string' ? reader.result : '';
-      if (result.startsWith('data:audio/')) {
-        setMp3DataOrUrl(result);
-        setMp3FileName(file.name);
-        setMp3UrlInput('');
-        setShareUrl('');
-        setShareError('');
-      }
-    };
-    reader.readAsDataURL(file);
-    e.target.value = '';
+    setCompressingAudio(true);
+    setShareError('');
+    setShareUrl('');
+
+    try {
+      const { dataUrl, sizeLabel } = await compressAudioForFastLoad(file);
+      setAudioDataOrUrl(dataUrl);
+      setAudioFileLabel(`${file.name} • ${sizeLabel}`);
+      setMp3UrlInput('');
+    } catch {
+      setShareError('Could not process that audio file. Please try another MP3.');
+    } finally {
+      setCompressingAudio(false);
+    }
   };
 
-  const handleClearMp3 = () => {
-    setMp3DataOrUrl('');
-    setMp3FileName('');
+  const handleClearAudio = () => {
+    setAudioDataOrUrl('');
+    setAudioFileLabel('');
     setMp3UrlInput('');
     setShareUrl('');
   };
@@ -433,9 +538,9 @@ export default function ChristmasHandwritten() {
   const handleCreateShareLink = async () => {
     if (!hasInk || !canvasRef.current) return;
 
-    let finalTrack = mp3DataOrUrl;
+    let finalTrack = audioDataOrUrl;
     if (!finalTrack && mp3UrlInput.trim()) {
-      finalTrack = sanitizeMp3Source(mp3UrlInput);
+      finalTrack = sanitizeAudioSource(mp3UrlInput);
       if (!finalTrack) {
         setShareError('Please enter a valid direct .mp3 URL, or upload an MP3 file.');
         return;
@@ -446,7 +551,7 @@ export default function ChristmasHandwritten() {
     setShareError('');
 
     try {
-      // Export compact WebP image (quality 0.76 for fast loading while keeping ink crisp)
+      // Export compact WebP image of the full fixed 1000x1250 canvas
       let imageDataUrl = canvasRef.current.toDataURL('image/webp', 0.76);
       if (!imageDataUrl.startsWith('data:image/webp')) {
         imageDataUrl = canvasRef.current.toDataURL('image/jpeg', 0.76);
@@ -512,8 +617,19 @@ export default function ChristmasHandwritten() {
         <span className="font-serif font-bold text-sm sm:text-base text-[#F5E8C7]">
           Hand Written Card
         </span>
-        <div className="w-20 sm:w-28 flex justify-end">
-          {sharedSlug && sharedMp3Src && (
+        <div className="w-24 sm:w-28 flex justify-end gap-1.5">
+          {sharedSlug && sharedImageUrl && !sharedError && (
+            <button
+              type="button"
+              onClick={() => setIsZoomed((z) => !z)}
+              aria-label={isZoomed ? 'Fit entire card' : 'Zoom and pan card'}
+              title={isZoomed ? 'Fit entire card' : 'Zoom and pan'}
+              className="p-1.5 rounded-lg bg-stone-800 border border-stone-700 text-[#F5E8C7] hover:text-white transition cursor-pointer"
+            >
+              {isZoomed ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
+            </button>
+          )}
+          {sharedSlug && sharedAudioSrc && (
             <button
               type="button"
               onClick={handleToggleMute}
@@ -526,10 +642,10 @@ export default function ChristmasHandwritten() {
         </div>
       </header>
 
-      <main className="relative z-10 flex-1 w-full max-w-3xl mx-auto px-4 py-6 sm:py-10 flex flex-col items-center justify-center gap-5">
+      <main className="relative z-10 flex-1 w-full max-w-3xl mx-auto px-4 py-6 sm:py-8 flex flex-col items-center justify-center gap-4">
         {sharedSlug ? (
-          /* SHARED VIEW MODE — MP3 plays in sync with top-to-bottom fade-in */
-          <div className="w-full space-y-5 text-center">
+          /* SHARED VIEW MODE — Full fixed card, scrollable/pannable, audio + 8s reveal synced */
+          <div className="w-full space-y-4 text-center">
             {loadingShared ? (
               <div className="py-20 text-sm text-stone-300">Opening hand written card...</div>
             ) : sharedError ? (
@@ -544,13 +660,20 @@ export default function ChristmasHandwritten() {
               </div>
             ) : (
               <>
-                {sharedMp3Src && (
-                  <audio ref={audioRef} src={sharedMp3Src} preload="auto" loop playsInline className="hidden" />
+                {sharedAudioSrc && (
+                  <audio ref={audioRef} src={sharedAudioSrc} preload="auto" loop playsInline className="hidden" />
                 )}
 
-                <div className="relative w-full rounded-2xl overflow-hidden border-2 border-[#C5A467]/60 shadow-2xl bg-[#FCF8EF]">
+                <p className="text-[11px] text-stone-400">
+                  {isZoomed
+                    ? 'Scroll or drag to read every part of the note.'
+                    : 'Tap the expand icon in the top-right to zoom and pan.'}
+                </p>
+
+                {/* Scrollable/pannable frame showing 100% of the fixed 1000x1250 writing sheet */}
+                <div className="relative w-full max-h-[74dvh] overflow-auto rounded-2xl border-2 border-[#C5A467]/60 shadow-2xl bg-[#FCF8EF] touch-pan-x touch-pan-y">
                   {(!imageReady || !audioReady) && (
-                    <div className="absolute inset-0 z-10 flex items-center justify-center bg-[#FCF8EF] text-xs font-medium text-stone-500">
+                    <div className="sticky top-0 inset-x-0 z-10 min-h-[320px] flex items-center justify-center bg-[#FCF8EF] text-xs font-medium text-stone-500">
                       Preparing your card...
                     </div>
                   )}
@@ -559,7 +682,9 @@ export default function ChristmasHandwritten() {
                     alt="Hand written card"
                     decoding="sync"
                     fetchPriority="high"
-                    className="w-full h-auto block will-change-[clip-path,opacity]"
+                    className={`block h-auto mx-auto will-change-[clip-path,opacity] ${
+                      isZoomed ? 'w-[1000px] max-w-none' : 'w-full max-w-[640px]'
+                    }`}
                     style={{
                       clipPath: revealed ? 'inset(0 0 0% 0)' : 'inset(0 0 100% 0)',
                       opacity: revealed ? 1 : 0.12,
@@ -579,10 +704,10 @@ export default function ChristmasHandwritten() {
             )}
           </div>
         ) : (
-          /* WRITING CANVAS MODE ONLY */
+          /* WRITING CANVAS MODE ONLY (Fixed 1000 x 1250 portrait stationery) */
           <>
             <p className="text-xs sm:text-sm text-stone-300 text-center">
-              Write your note directly on the card below, optionally attach an MP3 track, then share.
+              Write on the full card below, optionally attach an MP3 track, then share.
             </p>
 
             {/* Clean Drawing Toolbar */}
@@ -645,35 +770,41 @@ export default function ChristmasHandwritten() {
               </div>
             </div>
 
-            {/* Cotton Cardstock Writing Canvas */}
-            <div className="w-full rounded-2xl overflow-hidden border-2 border-[#C5A467]/50 shadow-2xl bg-[#FCF8EF]">
+            {/* Fixed 1000 x 1250 Portrait Writing Sheet (scales cleanly inside viewport with zero cropping) */}
+            <div className="w-full max-w-[560px] mx-auto rounded-2xl overflow-hidden border-2 border-[#C5A467]/50 shadow-2xl bg-[#FCF8EF]">
               <canvas
                 ref={canvasRef}
+                width={CANVAS_WIDTH}
+                height={CANVAS_HEIGHT}
                 onPointerDown={handlePointerDown}
                 onPointerMove={handlePointerMove}
                 onPointerUp={handlePointerUp}
                 onPointerCancel={handlePointerUp}
-                className="w-full aspect-[4/3] sm:aspect-[5/4] block touch-none cursor-crosshair"
+                className="w-full h-auto block touch-none cursor-crosshair"
               />
             </div>
 
-            {/* Optional Custom MP3 Track (Upload MP3 file OR paste direct .mp3 link) */}
+            {/* Optional Custom MP3 Track (automatically compresses large files for fast loading) */}
             <div className="w-full flex flex-wrap items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-stone-900/85 border border-stone-800">
               <Music size={15} className="text-[#F5E8C7] shrink-0" />
               <input
                 ref={mp3InputRef}
                 type="file"
-                accept=".mp3,audio/mpeg"
+                accept=".mp3,audio/mpeg,audio/mp3,audio/*"
                 onChange={handleMp3FileChange}
                 className="hidden"
               />
 
-              {mp3FileName ? (
+              {compressingAudio ? (
+                <span className="flex-1 text-xs text-[#F5E8C7]">
+                  Compressing audio for fast playback...
+                </span>
+              ) : audioFileLabel ? (
                 <div className="flex-1 flex items-center justify-between gap-2 text-xs text-stone-100">
-                  <span className="truncate">{mp3FileName}</span>
+                  <span className="truncate">{audioFileLabel}</span>
                   <button
                     type="button"
-                    onClick={handleClearMp3}
+                    onClick={handleClearAudio}
                     className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 text-[11px] cursor-pointer shrink-0"
                   >
                     <X size={12} />
@@ -714,7 +845,7 @@ export default function ChristmasHandwritten() {
               <button
                 type="button"
                 onClick={handleCreateShareLink}
-                disabled={!hasInk || saving}
+                disabled={!hasInk || saving || compressingAudio}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-red-700 via-rose-700 to-amber-600 hover:from-red-600 hover:to-amber-500 text-white text-xs font-bold uppercase tracking-wider shadow-lg transition disabled:opacity-45 cursor-pointer"
               >
                 <Share2 size={14} />

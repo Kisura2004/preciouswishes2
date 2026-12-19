@@ -27,7 +27,7 @@ import { SnowfallAnimationLayer } from '../components/ChristmasAssets';
  * Seasonal theme switch for the homepage hero.
  * Set to `false` anytime to instantly revert back to the original starry-night homepage.
  */
-export const CHRISTMAS_HOME_THEME = true;
+export const CHRISTMAS_HOME_THEME = false;
 
 export default function Home() {
   const navigate = useNavigate();
