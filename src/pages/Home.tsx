@@ -312,12 +312,12 @@ export default function Home() {
                   </div>
                 </>
               ) : (
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 max-w-xl mx-auto">
+                <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 max-w-2xl mx-auto">
                   <Link
                     to="/create"
                     onMouseEnter={() => prefetchRoute('/create')}
                     onFocus={() => prefetchRoute('/create')}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-amber-400 hover:bg-amber-300 text-stone-950 px-8 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer shadow-lg hover:shadow-amber-400/25"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-amber-400 hover:bg-amber-300 text-stone-950 px-7 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer shadow-lg hover:shadow-amber-400/25"
                   >
                     <span>Design a Card</span>
                     <ArrowRight size={14} />
@@ -326,9 +326,18 @@ export default function Home() {
                     to="/quick"
                     onMouseEnter={() => prefetchRoute('/quick')}
                     onFocus={() => prefetchRoute('/quick')}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white/10 hover:bg-white/20 text-white backdrop-blur-md px-8 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer border border-white/25 shadow-md"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white/10 hover:bg-white/20 text-white backdrop-blur-md px-7 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer border border-white/25 shadow-md"
                   >
                     <span>Send a 10s Quick Wish</span>
+                  </Link>
+                  <Link
+                    to="/christmas/handwritten"
+                    onMouseEnter={() => prefetchRoute('/christmas/handwritten')}
+                    onFocus={() => prefetchRoute('/christmas/handwritten')}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#FCF8EF] hover:bg-white text-stone-900 px-7 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer shadow-md border border-[#C5A467]/40"
+                  >
+                    <PenTool size={14} />
+                    <span>Hand Written Card</span>
                   </Link>
                 </div>
               )}
@@ -348,9 +357,9 @@ export default function Home() {
 
       </section>
 
-      {/* SIMPLE 3-WAY CHOOSER SO NEW VISITORS IMMEDIATELY UNDERSTAND THEIR OPTIONS */}
+      {/* SIMPLE 4-WAY CHOOSER SO NEW VISITORS IMMEDIATELY UNDERSTAND THEIR OPTIONS */}
       <section id="chooser-ways" className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 scroll-mt-20">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <a
             href="#quick-build"
             className="group p-5 rounded-2xl bg-white border border-stone-200 hover:border-amber-400 shadow-2xs hover:shadow-sm transition flex items-start justify-between gap-4"
@@ -383,6 +392,19 @@ export default function Home() {
               <p className="text-xs text-stone-300 font-light leading-relaxed">Snowfall, Santa &amp; pine cards with a 3D golden-bell envelope.</p>
             </div>
             <ArrowRight size={16} className="text-amber-300 mt-1 shrink-0" />
+          </Link>
+          <Link
+            to="/christmas/handwritten"
+            onMouseEnter={() => prefetchRoute('/christmas/handwritten')}
+            onFocus={() => prefetchRoute('/christmas/handwritten')}
+            className="group p-5 rounded-2xl bg-[#FCF8EF] border border-[#C5A467]/50 hover:border-amber-500 shadow-2xs hover:shadow-sm transition flex items-start justify-between gap-4"
+          >
+            <div className="space-y-1">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#8A6732]">4. Personal Note</span>
+              <h2 className="text-base font-serif font-bold text-stone-900 group-hover:text-[#8A6732] transition">Hand Written Card</h2>
+              <p className="text-xs text-stone-600 font-light leading-relaxed">Write in your own handwriting, attach an MP3 track, and share with a slow fade-in.</p>
+            </div>
+            <ArrowRight size={16} className="text-[#8A6732] mt-1 shrink-0" />
           </Link>
         </div>
       </section>
