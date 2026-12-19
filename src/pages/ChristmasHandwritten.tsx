@@ -82,8 +82,11 @@ export default function ChristmasHandwritten() {
   const [sharedMp3Src, setSharedMp3Src] = useState<string>('');
   const [sharedError, setSharedError] = useState<string>('');
   const [revealed, setRevealed] = useState<boolean>(false);
+  const [imageReady, setImageReady] = useState<boolean>(false);
+  const [audioReady, setAudioReady] = useState<boolean>(false);
   const [isMuted, setIsMuted] = useState<boolean>(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const startedRef = useRef<boolean>(false);
 
   // Drawing canvas state
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -105,7 +108,7 @@ export default function ChristmasHandwritten() {
   const [shareError, setShareError] = useState<string>('');
   const [copied, setCopied] = useState<boolean>(false);
 
-  // Start 8s reveal immediately on load and autoplay MP3 with no overlay required
+  // Fetch card metadata + image + MP3 URL, then preload & decode image before starting reveal
   useEffect(() => {
     if (!sharedSlug) {
       setLoadingShared(false);
@@ -113,6 +116,9 @@ export default function ChristmasHandwritten() {
       setSharedMp3Src('');
       setSharedError('');
       setRevealed(false);
+      setImageReady(false);
+      setAudioReady(false);
+      startedRef.current = false;
       return;
     }
 
@@ -120,6 +126,9 @@ export default function ChristmasHandwritten() {
     setLoadingShared(true);
     setSharedError('');
     setRevealed(false);
+    setImageReady(false);
+    setAudioReady(false);
+    startedRef.current = false;
 
     fetchCardBySlug(sharedSlug)
       .then((record) => {
@@ -136,11 +145,23 @@ export default function ChristmasHandwritten() {
         if (imgUrl && imgUrl.startsWith('data:image/')) {
           setSharedImageUrl(imgUrl);
           setSharedMp3Src(rawTrack);
-          window.requestAnimationFrame(() => {
-            window.setTimeout(() => {
-              if (!cancelled) setRevealed(true);
-            }, 80);
-          });
+          if (!rawTrack) {
+            setAudioReady(true);
+          }
+
+          // Pre-decode image in memory so it renders instantaneously on frame 1
+          const preloadImg = new Image();
+          preloadImg.decoding = 'sync';
+          preloadImg.src = imgUrl;
+          const markDecoded = () => {
+            if (!cancelled) setImageReady(true);
+          };
+          if (typeof preloadImg.decode === 'function') {
+            preloadImg.decode().then(markDecoded).catch(markDecoded);
+          } else {
+            preloadImg.onload = markDecoded;
+            preloadImg.onerror = markDecoded;
+          }
         } else {
           setSharedError('This hand written card could not be found.');
         }
@@ -157,33 +178,64 @@ export default function ChristmasHandwritten() {
     };
   }, [sharedSlug]);
 
-  // Autoplay MP3 immediately on load; if a mobile browser blocks sound before interaction,
-  // resume silently on the first tap/click anywhere without blocking the card reveal.
+  // Wait for MP3 to buffer enough to play smoothly (canplay / HAVE_CURRENT_DATA) with fast safety timeout
   useEffect(() => {
-    if (!sharedSlug || !sharedImageUrl || !sharedMp3Src || loadingShared) return;
+    if (!sharedSlug || !sharedMp3Src || loadingShared) return;
     const audio = audioRef.current;
     if (!audio) return;
 
-    let unlockListenerAttached = false;
-    const unlockOnGesture = () => {
-      audio.play().catch(() => {});
-    };
-
-    audio.currentTime = 0;
-    const playPromise = audio.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => {
-        unlockListenerAttached = true;
-        window.addEventListener('pointerdown', unlockOnGesture, { once: true, passive: true });
-      });
+    const markReady = () => setAudioReady(true);
+    if (audio.readyState >= 2) {
+      markReady();
+      return;
     }
 
+    audio.addEventListener('canplay', markReady, { once: true });
+    audio.addEventListener('loadeddata', markReady, { once: true });
+    audio.addEventListener('error', markReady, { once: true });
+    const safetyTimer = window.setTimeout(markReady, 2200);
+
     return () => {
+      window.clearTimeout(safetyTimer);
+      audio.removeEventListener('canplay', markReady);
+      audio.removeEventListener('loadeddata', markReady);
+      audio.removeEventListener('error', markReady);
+    };
+  }, [sharedSlug, sharedMp3Src, loadingShared]);
+
+  // Start MP3 playback AND 8s top-to-bottom fade-in on the EXACT same frame once ready
+  useEffect(() => {
+    if (!sharedSlug || !sharedImageUrl || loadingShared || startedRef.current) return;
+    if (!imageReady || !audioReady) return;
+
+    startedRef.current = true;
+    const audio = audioRef.current;
+    let unlockListenerAttached = false;
+    const unlockOnGesture = () => {
+      audio?.play().catch(() => {});
+    };
+
+    const rafId = window.requestAnimationFrame(() => {
+      setRevealed(true);
+      if (audio && sharedMp3Src) {
+        audio.currentTime = 0;
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {
+            unlockListenerAttached = true;
+            window.addEventListener('pointerdown', unlockOnGesture, { once: true, passive: true });
+          });
+        }
+      }
+    });
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
       if (unlockListenerAttached) {
         window.removeEventListener('pointerdown', unlockOnGesture);
       }
     };
-  }, [sharedSlug, sharedImageUrl, sharedMp3Src, loadingShared]);
+  }, [sharedSlug, sharedImageUrl, sharedMp3Src, loadingShared, imageReady, audioReady]);
 
   const redrawCanvas = useCallback(() => {
     const canvas = canvasRef.current;
@@ -394,10 +446,10 @@ export default function ChristmasHandwritten() {
     setShareError('');
 
     try {
-      // Export compact WebP image (falls back to JPEG if browser lacks WebP encode)
-      let imageDataUrl = canvasRef.current.toDataURL('image/webp', 0.85);
+      // Export compact WebP image (quality 0.76 for fast loading while keeping ink crisp)
+      let imageDataUrl = canvasRef.current.toDataURL('image/webp', 0.76);
       if (!imageDataUrl.startsWith('data:image/webp')) {
-        imageDataUrl = canvasRef.current.toDataURL('image/jpeg', 0.85);
+        imageDataUrl = canvasRef.current.toDataURL('image/jpeg', 0.76);
       }
 
       const payload: Record<string, string> = {
@@ -497,10 +549,17 @@ export default function ChristmasHandwritten() {
                 )}
 
                 <div className="relative w-full rounded-2xl overflow-hidden border-2 border-[#C5A467]/60 shadow-2xl bg-[#FCF8EF]">
+                  {(!imageReady || !audioReady) && (
+                    <div className="absolute inset-0 z-10 flex items-center justify-center bg-[#FCF8EF] text-xs font-medium text-stone-500">
+                      Preparing your card...
+                    </div>
+                  )}
                   <img
                     src={sharedImageUrl}
                     alt="Hand written card"
-                    className="w-full h-auto block"
+                    decoding="sync"
+                    fetchPriority="high"
+                    className="w-full h-auto block will-change-[clip-path,opacity]"
                     style={{
                       clipPath: revealed ? 'inset(0 0 0% 0)' : 'inset(0 0 100% 0)',
                       opacity: revealed ? 1 : 0.12,
