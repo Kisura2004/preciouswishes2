@@ -201,8 +201,12 @@ export default function App() {
     : null;
 
   // Synchronous initial check to see if landing on a shared card URL
+  const isHandwrittenRoute =
+    typeof window !== 'undefined' &&
+    window.location.pathname.startsWith('/christmas/handwritten');
+
   const [isLoadingCard, setIsLoadingCard] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
+    if (typeof window === 'undefined' || isHandwrittenRoute) return false;
     if (initialPreloadedCard && initialPreloadedCard.slug === initialPathSlug) return false;
     const searchParams = new URLSearchParams(window.location.search);
     let shareId = searchParams.get('c') || initialPathSlug;
@@ -243,7 +247,20 @@ export default function App() {
 
   // Check on load if 'card' or 'c' query parameter or hash exists (e.g. for e-card recipient view)
   useEffect(() => {
+    // Let /christmas/handwritten handle its own ?c=<slug> viewer directly so it renders the exact saved handwritten image
+    if (isHandwrittenRoute) {
+      setIsLoadingCard(false);
+      return;
+    }
+
     if (initialPreloadedCard && initialPreloadedCard.slug === initialPathSlug) {
+      if (
+        initialPreloadedCard.themeId === 'christmas-handwritten' ||
+        initialPreloadedCard.payload?.mode === 'handwritten' ||
+        initialPreloadedCard.payload?.mode === 'handwritten-photo'
+      ) {
+        window.location.replace(`/christmas/handwritten?c=${encodeURIComponent(initialPreloadedCard.slug)}`);
+      }
       return;
     }
 
@@ -276,6 +293,14 @@ export default function App() {
       fetchCardBySlug(shareId)
         .then(async (cardRecord) => {
           if (cardRecord) {
+            if (
+              cardRecord.themeId === 'christmas-handwritten' ||
+              cardRecord.payload?.mode === 'handwritten' ||
+              cardRecord.payload?.mode === 'handwritten-photo'
+            ) {
+              window.location.replace(`/christmas/handwritten?c=${encodeURIComponent(cardRecord.slug)}`);
+              return;
+            }
             setLoadedCardRecord(cardRecord);
             if (cardRecord.design) {
               setDesign(cardRecord.design);
