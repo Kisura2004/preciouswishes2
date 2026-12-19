@@ -7,7 +7,6 @@ import {
   Eraser,
   MessageCircle,
   Music,
-  Play,
   Share2,
   Undo2,
   Volume2,
@@ -83,7 +82,6 @@ export default function ChristmasHandwritten() {
   const [sharedMp3Src, setSharedMp3Src] = useState<string>('');
   const [sharedError, setSharedError] = useState<string>('');
   const [revealed, setRevealed] = useState<boolean>(false);
-  const [needsTapToPlay, setNeedsTapToPlay] = useState<boolean>(false);
   const [isMuted, setIsMuted] = useState<boolean>(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -107,20 +105,7 @@ export default function ChristmasHandwritten() {
   const [shareError, setShareError] = useState<string>('');
   const [copied, setCopied] = useState<boolean>(false);
 
-  // Start reveal + MP3 in sync
-  const startRevealAndAudio = useCallback(() => {
-    setNeedsTapToPlay(false);
-    setRevealed(true);
-    const audio = audioRef.current;
-    if (audio) {
-      audio.currentTime = 0;
-      audio.play().catch(() => {
-        // Fallback if browser still blocks playback
-      });
-    }
-  }, []);
-
-  // Load shared hand written card when ?c=slug is present
+  // Start 8s reveal immediately on load and autoplay MP3 with no overlay required
   useEffect(() => {
     if (!sharedSlug) {
       setLoadingShared(false);
@@ -128,7 +113,6 @@ export default function ChristmasHandwritten() {
       setSharedMp3Src('');
       setSharedError('');
       setRevealed(false);
-      setNeedsTapToPlay(false);
       return;
     }
 
@@ -136,7 +120,6 @@ export default function ChristmasHandwritten() {
     setLoadingShared(true);
     setSharedError('');
     setRevealed(false);
-    setNeedsTapToPlay(false);
 
     fetchCardBySlug(sharedSlug)
       .then((record) => {
@@ -153,14 +136,11 @@ export default function ChristmasHandwritten() {
         if (imgUrl && imgUrl.startsWith('data:image/')) {
           setSharedImageUrl(imgUrl);
           setSharedMp3Src(rawTrack);
-
-          if (!rawTrack) {
-            window.requestAnimationFrame(() => {
-              window.setTimeout(() => {
-                if (!cancelled) setRevealed(true);
-              }, 90);
-            });
-          }
+          window.requestAnimationFrame(() => {
+            window.setTimeout(() => {
+              if (!cancelled) setRevealed(true);
+            }, 80);
+          });
         } else {
           setSharedError('This hand written card could not be found.');
         }
@@ -177,37 +157,31 @@ export default function ChristmasHandwritten() {
     };
   }, [sharedSlug]);
 
-  // Attempt synced autoplay + fade-in once the shared MP3 element mounts
+  // Autoplay MP3 immediately on load; if a mobile browser blocks sound before interaction,
+  // resume silently on the first tap/click anywhere without blocking the card reveal.
   useEffect(() => {
     if (!sharedSlug || !sharedImageUrl || !sharedMp3Src || loadingShared) return;
     const audio = audioRef.current;
     if (!audio) return;
 
-    let cancelled = false;
+    let unlockListenerAttached = false;
+    const unlockOnGesture = () => {
+      audio.play().catch(() => {});
+    };
+
     audio.currentTime = 0;
     const playPromise = audio.play();
-
-    if (playPromise && typeof playPromise.then === 'function') {
-      playPromise
-        .then(() => {
-          if (!cancelled) {
-            setNeedsTapToPlay(false);
-            setRevealed(true);
-          }
-        })
-        .catch(() => {
-          // Browser blocked unmuted autoplay -> show tap button so MP3 + fade-in start together
-          if (!cancelled) {
-            setRevealed(false);
-            setNeedsTapToPlay(true);
-          }
-        });
-    } else {
-      setRevealed(true);
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        unlockListenerAttached = true;
+        window.addEventListener('pointerdown', unlockOnGesture, { once: true, passive: true });
+      });
     }
 
     return () => {
-      cancelled = true;
+      if (unlockListenerAttached) {
+        window.removeEventListener('pointerdown', unlockOnGesture);
+      }
     };
   }, [sharedSlug, sharedImageUrl, sharedMp3Src, loadingShared]);
 
@@ -534,21 +508,6 @@ export default function ChristmasHandwritten() {
                         'clip-path 8000ms linear, opacity 2400ms ease-out',
                     }}
                   />
-
-                  {needsTapToPlay && (
-                    <button
-                      type="button"
-                      onClick={startRevealAndAudio}
-                      className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#070b12]/65 backdrop-blur-xs text-[#FCF8EF] cursor-pointer transition hover:bg-[#070b12]/55"
-                    >
-                      <span className="w-14 h-14 rounded-full bg-[#FCF8EF] text-stone-900 flex items-center justify-center shadow-xl">
-                        <Play size={22} className="ml-0.5" />
-                      </span>
-                      <span className="text-xs font-bold uppercase tracking-widest">
-                        Tap to Reveal &amp; Play Track
-                      </span>
-                    </button>
-                  )}
                 </div>
 
                 <Link
