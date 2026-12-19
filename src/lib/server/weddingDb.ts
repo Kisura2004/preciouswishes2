@@ -270,6 +270,7 @@ export interface CreateWeddingInput {
   cover_mode?: WeddingCoverMode;
   cover_image_url?: string;
   cover_image_data?: string;
+  dietary_enabled?: boolean;
   guests: CreateGuestInput[];
 }
 
@@ -456,6 +457,7 @@ export async function createWeddingWithGuests(
       design_theme: designTheme,
       cover_mode: finalCoverMode,
       cover_image_url: finalCoverUrl,
+      dietary_enabled: input.dietary_enabled !== false,
       is_active: true,
     })
     .select('*')
@@ -524,6 +526,7 @@ export async function updateWeddingAdmin(
   weddingId: string,
   updates: {
     is_active?: boolean;
+    dietary_enabled?: boolean;
     design_theme?: WeddingDesignTheme;
     cover_mode?: WeddingCoverMode;
     cover_image_url?: string;
@@ -551,6 +554,9 @@ export async function updateWeddingAdmin(
   const payload: Record<string, any> = {};
   if (typeof updates.is_active === 'boolean') {
     payload.is_active = updates.is_active;
+  }
+  if (typeof updates.dietary_enabled === 'boolean') {
+    payload.dietary_enabled = updates.dietary_enabled;
   }
   if (updates.design_theme) {
     payload.design_theme = normalizeTheme(updates.design_theme);
@@ -660,7 +666,7 @@ export async function getWeddingLookupBySlug(rawSlug: string): Promise<WeddingLo
   const { data, error } = await supabase
     .from('weddings')
     .select(
-      'id, slug, couple_names, event_date, event_time, venue_name, venue_address, venue_map_url, dress_code, welcome_message, schedule, design_theme, cover_mode, cover_image_url, is_active, created_at'
+      'id, slug, couple_names, event_date, event_time, venue_name, venue_address, venue_map_url, dress_code, welcome_message, schedule, design_theme, cover_mode, cover_image_url, dietary_enabled, is_active, created_at'
     )
     .eq('slug', slugCheck.slug)
     .maybeSingle();
@@ -687,6 +693,7 @@ export async function getWeddingLookupBySlug(rawSlug: string): Promise<WeddingLo
       design_theme: normalizeTheme((data as any).design_theme),
       cover_mode: normalizeCoverMode((data as any).cover_mode, cleanCoverUrl),
       cover_image_url: cleanCoverUrl,
+      dietary_enabled: (data as any).dietary_enabled !== false,
     },
   };
 }

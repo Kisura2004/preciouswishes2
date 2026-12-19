@@ -642,6 +642,7 @@ async function createWeddingWithGuests(input) {
     design_theme: designTheme,
     cover_mode: finalCoverMode,
     cover_image_url: finalCoverUrl,
+    dietary_enabled: input.dietary_enabled !== false,
     is_active: true
   }).select("*").single();
   if (insertErr || !createdWedding) {
@@ -707,6 +708,9 @@ async function updateWeddingAdmin(weddingId, updates) {
   const payload = {};
   if (typeof updates.is_active === "boolean") {
     payload.is_active = updates.is_active;
+  }
+  if (typeof updates.dietary_enabled === "boolean") {
+    payload.dietary_enabled = updates.dietary_enabled;
   }
   if (updates.design_theme) {
     payload.design_theme = normalizeTheme(updates.design_theme);
@@ -898,6 +902,7 @@ async function handleWeddingAdminWeddings(req, res) {
         cover_mode: body.cover_mode,
         cover_image_url: body.cover_image_url,
         cover_image_data: body.cover_image_data,
+        dietary_enabled: body.dietary_enabled,
         guests: body.guests
       });
       return res.status(201).json({ wedding });
@@ -908,6 +913,7 @@ async function handleWeddingAdminWeddings(req, res) {
       if (!weddingId) return res.status(400).json({ error: "Wedding ID is required." });
       const wedding = await updateWeddingAdmin(weddingId, {
         is_active: body.is_active,
+        dietary_enabled: body.dietary_enabled,
         design_theme: body.design_theme,
         cover_mode: body.cover_mode,
         cover_image_url: body.cover_image_url,

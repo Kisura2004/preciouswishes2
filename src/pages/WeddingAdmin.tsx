@@ -28,6 +28,7 @@ import {
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import {
   autoSlugFromCoupleNames,
+  DIETARY_OPTIONS,
   sanitizeWeddingSlug,
   validateWeddingSlug,
   WEDDING_THEMES,
@@ -181,6 +182,7 @@ export default function WeddingAdmin() {
   );
   const [designTheme, setDesignTheme] = useState<WeddingDesignTheme>('kandyan');
   const [coverMode, setCoverMode] = useState<WeddingCoverMode>('pattern');
+  const [dietaryEnabled, setDietaryEnabled] = useState<boolean>(true);
   const [optimizedCover, setOptimizedCover] = useState<OptimizedCoverImageResult | null>(null);
   const [optimizingCover, setOptimizingCover] = useState(false);
   const [coverError, setCoverError] = useState('');
@@ -340,24 +342,99 @@ export default function WeddingAdmin() {
       }
       const data = await res.json();
       const guests: WeddingGuestRecord[] = data.guests || [];
+      const includeDietary = wedding.dietary_enabled !== false;
 
-      const exportRows = guests.map((g) => ({
-        'Full Name': g.full_name,
-        'Table Number': g.table_number,
-        'Seat Count': g.seat_count,
-        'Group / Side': g.guest_group || '',
-        'RSVP Status': g.rsvp_status.toUpperCase(),
-        'Attending Count': g.attending_count,
-        'Dietary Notes': g.dietary_notes || '',
-        'Guest Message': g.guest_message || '',
-        'RSVP Updated At': g.rsvp_updated_at
+      // Compute RSVP analytics
+      let totalSeats = 0;
+      let attendingParties = 0;
+      let attendingGuests = 0;
+      let declinedParties = 0;
+      let pendingParties = 0;
+      let pendingSeats = 0;
+      const dietaryCounts: Record<string, number> = {};
+      for (const opt of DIETARY_OPTIONS) {
+        dietaryCounts[opt.value] = 0;
+      }
+
+      for (const g of guests) {
+        const seats = Number(g.seat_count) || 1;
+        totalSeats += seats;
+        if (g.rsvp_status === 'attending') {
+          const coming = Number(g.attending_count) || seats;
+          attendingParties += 1;
+          attendingGuests += coming;
+          if (includeDietary) {
+            const rawDiet = (g.dietary_notes || 'None').trim() || 'None';
+            dietaryCounts[rawDiet] = (dietaryCounts[rawDiet] || 0) + coming;
+          }
+        } else if (g.rsvp_status === 'declined') {
+          declinedParties += 1;
+        } else {
+          pendingParties += 1;
+          pendingSeats += seats;
+        }
+      }
+
+      const respondedParties = attendingParties + declinedParties;
+      const responseRate = guests.length > 0 ? Math.round((respondedParties / guests.length) * 100) : 0;
+      const attendanceRate = totalSeats > 0 ? Math.round((attendingGuests / totalSeats) * 100) : 0;
+
+      // Sheet 1: Summary & Analytics
+      const summaryRows: Array<Array<string | number>> = [
+        ['PreciousWeddings — RSVP Summary & Analytics', ''],
+        ['Couple', wedding.couple_names],
+        ['Event Date', wedding.event_date || ''],
+        ['Venue', wedding.venue_name || ''],
+        ['Dietary Feature', includeDietary ? 'Enabled' : 'Disabled'],
+        ['Exported At', new Date().toLocaleString()],
+        ['', ''],
+        ['RSVP Metric', 'Count'],
+        ['Total Invited Parties', guests.length],
+        ['Total Invited Seats', totalSeats],
+        ['Total Coming (Parties)', attendingParties],
+        ['Total Coming (Guests)', attendingGuests],
+        ['Total Declined (Parties)', declinedParties],
+        ['No Response / Pending (Parties)', pendingParties],
+        ['No Response / Pending (Seats)', pendingSeats],
+        ['Response Rate (%)', `${responseRate}%`],
+        ['Attendance Rate of Invited Seats (%)', `${attendanceRate}%`],
+      ];
+
+      if (includeDietary) {
+        summaryRows.push(['', '']);
+        summaryRows.push(['Dietary Breakdown (Attending Guests)', 'Guests']);
+        for (const [label, count] of Object.entries(dietaryCounts)) {
+          summaryRows.push([label, count]);
+        }
+      }
+
+      const summaryWs = XLSX.utils.aoa_to_sheet(summaryRows);
+      summaryWs['!cols'] = [{ wch: 38 }, { wch: 24 }];
+
+      // Sheet 2: Detailed RSVP Guest List
+      const exportRows = guests.map((g) => {
+        const base: Record<string, string | number> = {
+          'Full Name': g.full_name,
+          'Table Number': g.table_number,
+          'Seat Count': g.seat_count,
+          'Group / Side': g.guest_group || '',
+          'RSVP Status': g.rsvp_status === 'pending' ? 'NO RESPONSE' : g.rsvp_status.toUpperCase(),
+          'Attending Count': g.attending_count,
+        };
+        if (includeDietary) {
+          base['Dietary Preference'] = g.dietary_notes || 'None';
+        }
+        base['Guest Message'] = g.guest_message || '';
+        base['RSVP Updated At'] = g.rsvp_updated_at
           ? new Date(g.rsvp_updated_at).toLocaleString()
-          : 'Not Yet Replied',
-      }));
+          : 'Not Yet Replied';
+        return base;
+      });
 
-      const ws = XLSX.utils.json_to_sheet(exportRows);
+      const guestsWs = XLSX.utils.json_to_sheet(exportRows);
       const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, 'RSVP Guest List');
+      XLSX.utils.book_append_sheet(wb, summaryWs, 'Summary & Analytics');
+      XLSX.utils.book_append_sheet(wb, guestsWs, 'RSVP Guest List');
       XLSX.writeFile(wb, `${wedding.slug}-rsvp-list.xlsx`);
     } catch (err) {
       console.error('Export error:', err);
@@ -398,6 +475,25 @@ export default function WeddingAdmin() {
       }
     } catch (err) {
       console.error('Failed to update status:', err);
+    }
+  };
+
+  const handleToggleDietary = async (wedding: WeddingWithStats) => {
+    const nextEnabled = wedding.dietary_enabled === false;
+    try {
+      const res = await fetch('/api/weddings/admin', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ id: wedding.id, dietary_enabled: nextEnabled }),
+      });
+      if (res.ok) {
+        setWeddings((prev) =>
+          prev.map((w) => (w.id === wedding.id ? { ...w, dietary_enabled: nextEnabled } : w))
+        );
+      }
+    } catch (err) {
+      console.error('Failed to update dietary setting:', err);
     }
   };
 
@@ -563,6 +659,7 @@ export default function WeddingAdmin() {
           design_theme: designTheme,
           cover_mode: coverMode,
           cover_image_data: coverMode === 'image' ? optimizedCover?.dataUrl : undefined,
+          dietary_enabled: dietaryEnabled,
           guests: parsedGuests,
         }),
       });
@@ -957,6 +1054,19 @@ export default function WeddingAdmin() {
 
                           <button
                             type="button"
+                            onClick={() => handleToggleDietary(w)}
+                            className={`px-3 py-2 rounded-xl text-[11px] font-semibold transition cursor-pointer border ${
+                              w.dietary_enabled !== false
+                                ? 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'
+                                : 'bg-stone-100 text-stone-500 border-stone-200 hover:bg-stone-200'
+                            }`}
+                            title="Toggle dietary preference dropdown on guest RSVP form"
+                          >
+                            {w.dietary_enabled !== false ? 'Dietary: On' : 'Dietary: Off'}
+                          </button>
+
+                          <button
+                            type="button"
                             onClick={() => handleToggleActive(w)}
                             className="px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-[11px] font-semibold text-stone-700 transition cursor-pointer"
                             title={w.is_active ? 'Pause invitation link' : 'Activate invitation link'}
@@ -1144,6 +1254,23 @@ export default function WeddingAdmin() {
                   className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#C5A467]"
                 />
               </div>
+
+              <label className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#FAF8F4] border border-stone-200 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={dietaryEnabled}
+                  onChange={(e) => setDietaryEnabled(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 rounded border-stone-300 text-[#0F261F] focus:ring-[#C5A467]"
+                />
+                <div className="space-y-0.5">
+                  <span className="text-xs font-semibold text-stone-900 block">
+                    Enable Dietary Preference Dropdown on RSVP
+                  </span>
+                  <span className="text-[11px] text-stone-500 block">
+                    Lets guests pick None, Meat, Fish, Vegetarian, Vegan, Halal, or Other (included in Excel analytics).
+                  </span>
+                </div>
+              </label>
 
               {/* Schedule Builder */}
               <div className="pt-2 border-t border-stone-100 space-y-3">

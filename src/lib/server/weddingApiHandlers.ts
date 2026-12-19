@@ -147,6 +147,7 @@ export async function handleWeddingAdminWeddings(req: any, res: any) {
         cover_mode: body.cover_mode,
         cover_image_url: body.cover_image_url,
         cover_image_data: body.cover_image_data,
+        dietary_enabled: body.dietary_enabled,
         guests: body.guests,
       });
       return res.status(201).json({ wedding });
@@ -158,6 +159,7 @@ export async function handleWeddingAdminWeddings(req: any, res: any) {
       if (!weddingId) return res.status(400).json({ error: 'Wedding ID is required.' });
       const wedding = await updateWeddingAdmin(weddingId, {
         is_active: body.is_active,
+        dietary_enabled: body.dietary_enabled,
         design_theme: body.design_theme,
         cover_mode: body.cover_mode,
         cover_image_url: body.cover_image_url,

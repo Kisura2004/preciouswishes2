@@ -50,17 +50,17 @@ export interface WeddingStationeryThemeSpec {
 }
 
 const PATTERN_SVG_BUILDERS: Record<StationeryOrnamentKind, (stroke: string, fill: string) => string> = {
-  // Kandyan Sandakada Pahana (Moonstone), Palapethi & Bo-leaf Lattice
+  // Kandyan Rata: Liyawela Scrolls, Palapethi Lotus Borders & Sandakada Pahana Lattice
   kandyan: (stroke, fill) => {
     const s = encodeURIComponent(stroke);
     const f = encodeURIComponent(fill);
-    return `url("data:image/svg+xml,%3Csvg width='112' height='112' viewBox='0 0 112 112' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='${s}' stroke-width='0.9'%3E%3Cpath d='M56 4L108 56L56 108L4 56Z'/%3E%3Cpath d='M56 18L94 56L56 94L18 56Z' stroke-opacity='0.52'/%3E%3Cpath d='M36 56A20 20 0 0 1 76 56' stroke-opacity='0.7'/%3E%3Cpath d='M42 56A14 14 0 0 1 70 56' stroke-opacity='0.45'/%3E%3Cpath d='M56 34C61 42 66 47 72 56C66 65 61 70 56 78C51 70 46 65 40 56C46 47 51 42 56 34Z' fill='${f}'/%3E%3Cpath d='M0 20A20 20 0 0 0 20 0M92 0A20 20 0 0 0 112 20M0 92A20 20 0 0 1 20 112M112 92A20 20 0 0 0 92 112' stroke-opacity='0.6'/%3E%3Ccircle cx='56' cy='56' r='2.8' fill='${s}' fill-opacity='0.6'/%3E%3C/g%3E%3C/svg%3E")`;
+    return `url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='${s}' stroke-width='0.85'%3E%3Ccircle cx='60' cy='60' r='44' stroke-opacity='0.48' stroke-dasharray='2.5 3.5'/%3E%3Ccircle cx='60' cy='60' r='34' stroke-opacity='0.6'/%3E%3Ccircle cx='60' cy='60' r='20' stroke-opacity='0.45'/%3E%3C!-- 8-Petal Palapethi & Nelum Rata --%3E%3Cpath d='M60 18C65 30 65 38 60 46C55 38 55 30 60 18Z' fill='${f}'/%3E%3Cpath d='M60 102C65 90 65 82 60 74C55 82 55 90 60 102Z' fill='${f}'/%3E%3Cpath d='M18 60C30 55 38 55 46 60C38 65 30 65 18 60Z' fill='${f}'/%3E%3Cpath d='M102 60C90 55 82 55 74 60C82 65 90 65 102 60Z' fill='${f}'/%3E%3Cpath d='M30 30C40 34 46 40 50 50C40 46 34 40 30 30Z' fill='${f}'/%3E%3Cpath d='M90 30C80 34 74 40 70 50C80 46 86 40 90 30Z' fill='${f}'/%3E%3Cpath d='M30 90C40 86 46 80 50 70C40 74 34 80 30 90Z' fill='${f}'/%3E%3Cpath d='M90 90C80 86 74 80 70 70C80 74 86 80 90 90Z' fill='${f}'/%3E%3C!-- Corner Liyawela & Moonstone Quarters --%3E%3Cpath d='M0 24A24 24 0 0 0 24 0M96 0A24 24 0 0 0 120 24M0 96A24 24 0 0 1 24 120M120 96A24 24 0 0 0 96 120' stroke-opacity='0.62'/%3E%3Cpath d='M0 14A14 14 0 0 0 14 0M106 0A14 14 0 0 0 120 14M0 106A14 14 0 0 1 14 120M120 106A14 14 0 0 0 106 120' stroke-opacity='0.38'/%3E%3Ccircle cx='60' cy='60' r='3.5' fill='${s}' fill-opacity='0.55'/%3E%3C/g%3E%3C/svg%3E")`;
   },
-  // Traditional Sri Lankan Brass Pahana (Oil Lamp), Nelum Lotus & Moonstone Trellis
+  // Traditional Sri Lankan Brass Pahana, Kolam Mandala & Liyawela Rata Trellis
   traditional: (stroke, fill) => {
     const s = encodeURIComponent(stroke);
     const f = encodeURIComponent(fill);
-    return `url("data:image/svg+xml,%3Csvg width='108' height='108' viewBox='0 0 108 108' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='${s}' stroke-width='0.85'%3E%3Ccircle cx='54' cy='54' r='34' stroke-opacity='0.6'/%3E%3Ccircle cx='54' cy='54' r='22' stroke-opacity='0.42'/%3E%3Cpath d='M54 28C56.5 33 56.5 37 54 40C51.5 37 51.5 33 54 28Z' fill='${f}'/%3E%3Cpath d='M44 45C48 47.5 60 47.5 64 45L54 41Z' fill='${f}'/%3E%3Cpath d='M54 46V64M47 64H61M49 68H59'/%3E%3Cpath d='M16 54C26 49 32 49 39 54C32 59 26 59 16 54Z' fill='${f}'/%3E%3Cpath d='M92 54C82 49 76 49 69 54C76 59 82 59 92 54Z' fill='${f}'/%3E%3Cpath d='M0 0L18 18M108 0L90 18M0 108L18 90M108 108L90 90' stroke-opacity='0.45'/%3E%3Ccircle cx='54' cy='14' r='2' fill='${s}' fill-opacity='0.45'/%3E%3Ccircle cx='54' cy='94' r='2' fill='${s}' fill-opacity='0.45'/%3E%3C/g%3E%3C/svg%3E")`;
+    return `url("data:image/svg+xml,%3Csvg width='116' height='116' viewBox='0 0 116 116' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='${s}' stroke-width='0.85'%3E%3Ccircle cx='58' cy='58' r='40' stroke-opacity='0.58'/%3E%3Ccircle cx='58' cy='58' r='32' stroke-opacity='0.38' stroke-dasharray='2 3'/%3E%3Ccircle cx='58' cy='58' r='22' stroke-opacity='0.45'/%3E%3C!-- Brass Oil Lamp & Flame Core --%3E%3Cpath d='M58 29C60.5 34 60.5 38 58 41C55.5 38 55.5 34 58 29Z' fill='${f}'/%3E%3Cpath d='M48 46C52 48.5 64 48.5 68 46L58 42Z' fill='${f}'/%3E%3Cpath d='M58 47V66M51 66H65M53 70H63'/%3E%3C!-- Interlocking Liyawela Side Scrolls --%3E%3Cpath d='M20 58C28 50 36 50 42 58C36 66 28 66 20 58Z' fill='${f}'/%3E%3Cpath d='M96 58C88 50 80 50 74 58C80 66 88 66 96 58Z' fill='${f}'/%3E%3Cpath d='M0 20C10 20 18 12 20 0M116 20C106 20 98 12 96 0M0 96C10 96 18 104 20 116M116 96C106 96 98 104 96 116' stroke-opacity='0.55'/%3E%3Ccircle cx='58' cy='14' r='2' fill='${s}' fill-opacity='0.5'/%3E%3Ccircle cx='58' cy='102' r='2' fill='${s}' fill-opacity='0.5'/%3E%3C/g%3E%3C/svg%3E")`;
   },
   // Western Chamfered Botanical & French Linen Lattice
   western: (stroke, fill) => {
@@ -682,6 +682,197 @@ export interface WeddingOpeningCurtainProps {
  * - Custom Image ('image'): Keeps the lightweight pattern underneath at 0ms while streaming the
  *   CDN-cached WebP portrait asynchronously across both parting panels with zero render blocking.
  */
+/**
+ * Authentic multi-ring counter-rotating Sri Lankan Rata Mandala:
+ * - Outer Palapethi (16 carved scalloped lotus petals with valley buds)
+ * - Double Arimbuwa (48 beaded pearl ring)
+ * - Middle Liyawela (12 flowing creeper scrolls & curled fern tips)
+ * - Inner Nelum Mala (layered double-tier sacred lotus with midribs & stamens)
+ */
+function RataMandalaBackdrop({
+  stroke,
+  isUnsealing,
+  isParting,
+  embeddedPreview,
+}: {
+  stroke: string;
+  isUnsealing: boolean;
+  isParting: boolean;
+  embeddedPreview: boolean;
+}) {
+  const sizeClass = embeddedPreview
+    ? 'w-[350px] h-[350px] sm:w-[430px] sm:h-[430px]'
+    : 'w-[390px] h-[390px] sm:w-[540px] sm:h-[540px]';
+
+  const palapethi16 = Array.from({ length: 16 }, (_, i) => i * 22.5);
+  const arimbuwa48 = Array.from({ length: 48 }, (_, i) => i * 7.5);
+  const liyawela12 = Array.from({ length: 12 }, (_, i) => i * 30);
+  const nelum8 = Array.from({ length: 8 }, (_, i) => i * 45);
+
+  return (
+    <div
+      aria-hidden="true"
+      style={{
+        opacity: isParting ? 0 : isUnsealing ? 0.98 : 0.86,
+        transform: isParting
+          ? 'scale(1.22) rotate(96deg)'
+          : isUnsealing
+          ? 'scale(1.06) rotate(18deg)'
+          : 'scale(1) rotate(0deg)',
+        transition: isParting
+          ? 'opacity 1800ms cubic-bezier(0.4, 0, 0.2, 1) 950ms, transform 2900ms cubic-bezier(0.22, 1, 0.36, 1)'
+          : 'opacity 360ms ease-out, transform 420ms cubic-bezier(0.22, 1, 0.36, 1)',
+      }}
+      className={`pointer-events-none absolute flex items-center justify-center ${sizeClass} z-[5] will-change-transform`}
+    >
+      {/* Outer Palapethi, Arimbuwa & Liyawela Ring (Clockwise Rotation) */}
+      <svg
+        viewBox="0 0 400 400"
+        fill="none"
+        className="absolute inset-0 w-full h-full animate-rata-cw"
+        style={{ color: stroke }}
+      >
+        {/* Outer Framing Hairlines */}
+        <circle cx="200" cy="200" r="194" stroke="currentColor" strokeWidth="1" strokeOpacity="0.45" />
+        <circle cx="200" cy="200" r="190" stroke="currentColor" strokeWidth="0.6" strokeOpacity="0.3" />
+        <circle cx="200" cy="200" r="160" stroke="currentColor" strokeWidth="1.2" strokeOpacity="0.65" />
+        <circle cx="200" cy="200" r="150" stroke="currentColor" strokeWidth="1" strokeOpacity="0.58" />
+        <circle cx="200" cy="200" r="112" stroke="currentColor" strokeWidth="1" strokeOpacity="0.52" />
+
+        {/* 16 Carved Palapethi Lotus Petals + Interlocking Valley Buds */}
+        {palapethi16.map((deg) => (
+          <g key={deg} transform={`rotate(${deg} 200 200)`}>
+            {/* Broad Scalloped Outer Petal */}
+            <path
+              d="M200 10C204 18 214 23 213 33C212 37 207 40 200 40C193 40 188 37 187 33C186 23 196 18 200 10Z"
+              fill="currentColor"
+              fillOpacity="0.1"
+              stroke="currentColor"
+              strokeWidth="1.05"
+              strokeLinejoin="round"
+              strokeOpacity="0.78"
+            />
+            {/* Inner Double-Vein Carved Groove */}
+            <path
+              d="M200 17C203 23 207 26 207 32C206 35 203 37 200 37C197 37 194 35 193 32C193 26 197 23 200 17Z"
+              stroke="currentColor"
+              strokeWidth="0.7"
+              strokeOpacity="0.52"
+            />
+            {/* Central Midrib & Tip Dot */}
+            <path d="M200 21V36" stroke="currentColor" strokeWidth="0.65" strokeOpacity="0.45" />
+            <circle cx="200" cy="7" r="1.4" fill="currentColor" fillOpacity="0.72" />
+            {/* Small Lotus Bud Nestled in Valley */}
+            <g transform="rotate(11.25 200 200)">
+              <path
+                d="M200 27C203 31 203 35 200 38C197 35 197 31 200 27Z"
+                fill="currentColor"
+                fillOpacity="0.22"
+                stroke="currentColor"
+                strokeWidth="0.65"
+                strokeOpacity="0.6"
+              />
+            </g>
+          </g>
+        ))}
+
+        {/* 48 Authentic Arimbuwa Pearl Beads */}
+        {arimbuwa48.map((deg) => (
+          <circle
+            key={`bead-${deg}`}
+            cx="200"
+            cy="45"
+            r="1.9"
+            fill="currentColor"
+            fillOpacity="0.68"
+            transform={`rotate(${deg} 200 200)`}
+          />
+        ))}
+
+        {/* 12 Continuous Liyawela Flowing Creeper Scrolls */}
+        {liyawela12.map((deg) => (
+          <g key={`liya-${deg}`} transform={`rotate(${deg} 200 200)`}>
+            {/* Sweeping S-Curve Vine Stem */}
+            <path
+              d="M170 62C184 53 202 54 214 66C222 74 218 84 208 84C201 84 198 78 202 74C205 71 210 72 210 76"
+              stroke="currentColor"
+              strokeWidth="1.15"
+              strokeLinecap="round"
+              strokeOpacity="0.76"
+            />
+            {/* Secondary Curling Fern Frond */}
+            <path
+              d="M188 57C185 65 180 71 174 71C170 71 169 67 172 64"
+              stroke="currentColor"
+              strokeWidth="0.9"
+              strokeLinecap="round"
+              strokeOpacity="0.62"
+            />
+            {/* Binara Mala Floret Tucked Inside Scroll */}
+            <circle cx="187" cy="75" r="2.6" fill="currentColor" fillOpacity="0.24" stroke="currentColor" strokeWidth="0.75" strokeOpacity="0.7" />
+            <circle cx="187" cy="75" r="0.9" fill="currentColor" fillOpacity="0.85" />
+            <circle cx="222" cy="60" r="1.2" fill="currentColor" fillOpacity="0.65" />
+          </g>
+        ))}
+      </svg>
+
+      {/* Inner Double-Layer Sacred Nelum Mala Lotus Ring (Counter-Clockwise Rotation) */}
+      <svg
+        viewBox="0 0 400 400"
+        fill="none"
+        className="absolute inset-0 w-full h-full animate-rata-ccw"
+        style={{ color: stroke }}
+      >
+        <circle cx="200" cy="200" r="108" stroke="currentColor" strokeWidth="0.85" strokeOpacity="0.48" />
+        <circle cx="200" cy="200" r="102" stroke="currentColor" strokeWidth="0.7" strokeDasharray="2 4" strokeOpacity="0.5" />
+        <circle cx="200" cy="200" r="56" stroke="currentColor" strokeWidth="1" strokeOpacity="0.55" />
+
+        {/* 8 Secondary Valley Lotus Petals (Offset 22.5deg) */}
+        {nelum8.map((deg) => (
+          <g key={`nelum-back-${deg}`} transform={`rotate(${deg + 22.5} 200 200)`}>
+            <path
+              d="M200 94C212 110 214 128 200 144C186 128 188 110 200 94Z"
+              fill="currentColor"
+              fillOpacity="0.06"
+              stroke="currentColor"
+              strokeWidth="0.9"
+              strokeOpacity="0.52"
+            />
+            <path d="M200 102V138" stroke="currentColor" strokeWidth="0.65" strokeOpacity="0.38" />
+          </g>
+        ))}
+
+        {/* 8 Primary Broad Kandyan Nelum Petals */}
+        {nelum8.map((deg) => (
+          <g key={`nelum-front-${deg}`} transform={`rotate(${deg} 200 200)`}>
+            <path
+              d="M200 88C207 100 218 110 216 126C214 136 208 144 200 146C192 144 186 136 184 126C182 110 193 100 200 88Z"
+              fill="currentColor"
+              fillOpacity="0.11"
+              stroke="currentColor"
+              strokeWidth="1.15"
+              strokeLinejoin="round"
+              strokeOpacity="0.78"
+            />
+            <path
+              d="M200 98C205 107 211 114 210 125C209 132 205 138 200 140C195 138 191 132 190 125C189 114 195 107 200 98Z"
+              stroke="currentColor"
+              strokeWidth="0.75"
+              strokeOpacity="0.5"
+            />
+            <path d="M200 102V138" stroke="currentColor" strokeWidth="0.7" strokeOpacity="0.45" />
+            <circle cx="200" cy="84" r="1.6" fill="currentColor" fillOpacity="0.72" />
+            {/* Fine Lotus Stamen Dots */}
+            <circle cx="200" cy="149" r="1.5" fill="currentColor" fillOpacity="0.7" />
+            <circle cx="208" cy="147" r="1.1" fill="currentColor" fillOpacity="0.55" />
+            <circle cx="192" cy="147" r="1.1" fill="currentColor" fillOpacity="0.55" />
+          </g>
+        ))}
+      </svg>
+    </div>
+  );
+}
+
 export function WeddingOpeningCurtain({
   theme,
   coupleNames,
@@ -759,13 +950,13 @@ export function WeddingOpeningCurtain({
     partTimerRef.current = window.setTimeout(() => {
       partTimerRef.current = null;
       setPhase('parting');
-    }, 220);
+    }, 360);
 
     openTimerRef.current = window.setTimeout(() => {
       openTimerRef.current = null;
       setPhase('done');
       onOpened?.();
-    }, 1080);
+    }, 3260);
   };
 
   if (phase === 'done' && !embeddedPreview) {
@@ -778,27 +969,33 @@ export function WeddingOpeningCurtain({
 
   const isUnsealing = phase === 'unsealing';
   const isParting = phase === 'parting' || phase === 'done';
+  const rataStrokeColor = showImageCover
+    ? 'rgba(255, 248, 232, 0.85)'
+    : spec.isDark
+    ? 'rgba(229, 198, 130, 0.8)'
+    : 'rgba(139, 94, 24, 0.72)';
 
   return (
     <div
       className={wrapperClass}
-      style={{ perspective: '1400px' }}
+      style={{ perspective: '1800px', transformStyle: 'preserve-3d' }}
       role={embeddedPreview ? undefined : 'dialog'}
       aria-modal={embeddedPreview ? undefined : true}
       aria-label={`Wedding invitation cover for ${coupleNames}`}
     >
-      {/* LEFT PARTING PANEL (GPU-composited 3D silk-door glide) */}
+      {/* LEFT HINGED 3D DOOR (Slow ceremonial swing open from left hinge) */}
       <div
         aria-hidden="true"
         style={{
           ...patternStyle,
           transformOrigin: 'left center',
+          backfaceVisibility: 'hidden',
           transform: isParting
-            ? 'translate3d(-104%, 0, 0) rotateY(7deg)'
-            : 'translate3d(0, 0, 0) rotateY(0deg)',
-          transition: 'transform 860ms cubic-bezier(0.22, 1, 0.36, 1)',
+            ? 'rotateY(-102deg) translate3d(-6%, 0, 0)'
+            : 'rotateY(0deg) translate3d(0, 0, 0)',
+          transition: 'transform 2900ms cubic-bezier(0.22, 1, 0.36, 1)',
         }}
-        className={`absolute inset-y-0 left-0 w-1/2 overflow-hidden border-r ${spec.gateSeamColor} will-change-transform`}
+        className={`absolute inset-y-0 left-0 w-1/2 overflow-hidden border-r ${spec.gateSeamColor} will-change-transform shadow-[inset_-18px_0_32px_rgba(0,0,0,0.18)]`}
       >
         {showImageCover && (
           <img
@@ -822,18 +1019,19 @@ export function WeddingOpeningCurtain({
         />
       </div>
 
-      {/* RIGHT PARTING PANEL (GPU-composited 3D silk-door glide) */}
+      {/* RIGHT HINGED 3D DOOR (Slow ceremonial swing open from right hinge) */}
       <div
         aria-hidden="true"
         style={{
           ...patternStyle,
           transformOrigin: 'right center',
+          backfaceVisibility: 'hidden',
           transform: isParting
-            ? 'translate3d(104%, 0, 0) rotateY(-7deg)'
-            : 'translate3d(0, 0, 0) rotateY(0deg)',
-          transition: 'transform 860ms cubic-bezier(0.22, 1, 0.36, 1)',
+            ? 'rotateY(102deg) translate3d(6%, 0, 0)'
+            : 'rotateY(0deg) translate3d(0, 0, 0)',
+          transition: 'transform 2900ms cubic-bezier(0.22, 1, 0.36, 1)',
         }}
-        className={`absolute inset-y-0 right-0 w-1/2 overflow-hidden border-l ${spec.gateSeamColor} will-change-transform`}
+        className={`absolute inset-y-0 right-0 w-1/2 overflow-hidden border-l ${spec.gateSeamColor} will-change-transform shadow-[inset_18px_0_32px_rgba(0,0,0,0.18)]`}
       >
         {showImageCover && (
           <img
@@ -857,16 +1055,24 @@ export function WeddingOpeningCurtain({
         />
       </div>
 
+      {/* COUNTER-ROTATING SRI LANKAN RATA MANDALA ORNAMENT */}
+      <RataMandalaBackdrop
+        stroke={rataStrokeColor}
+        isUnsealing={isUnsealing}
+        isParting={isParting}
+        embeddedPreview={embeddedPreview}
+      />
+
       {/* CENTER STATIONERY PLACARD & SEAL */}
       <div
         style={{
           opacity: isParting ? 0 : isUnsealing ? 0.92 : 1,
           transform: isParting
-            ? 'translate3d(0, -14px, 0) scale(0.95)'
+            ? 'translate3d(0, -18px, 0) scale(0.94)'
             : isUnsealing
             ? 'translate3d(0, -3px, 0) scale(1.02)'
             : 'translate3d(0, 0, 0) scale(1)',
-          transition: 'opacity 320ms ease-out, transform 340ms cubic-bezier(0.22, 1, 0.36, 1)',
+          transition: 'opacity 850ms ease-out, transform 920ms cubic-bezier(0.22, 1, 0.36, 1)',
         }}
         className="relative z-10 w-full max-w-md mx-4 sm:mx-5"
       >

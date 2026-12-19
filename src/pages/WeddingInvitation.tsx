@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import {
+  DIETARY_OPTIONS,
   validateWeddingSlug,
   WeddingRecord,
   WeddingRsvpStatus,
@@ -406,7 +407,7 @@ export default function WeddingInvitation() {
           guestId: selectedGuest.id,
           rsvpStatus,
           attendingCount: rsvpStatus === 'attending' ? attendingCount : 0,
-          dietaryNotes,
+          dietaryNotes: wedding.dietary_enabled === false ? '' : dietaryNotes,
           guestMessage,
         }),
       });
@@ -1054,19 +1055,38 @@ export default function WeddingInvitation() {
                   </div>
                 )}
 
-                <div>
-                  <label className="flex items-center gap-1.5 text-xs font-semibold mb-1.5">
-                    <Utensils size={13} className={spec.accentText} />
-                    <span>Dietary Preferences or Allergies (Optional)</span>
-                  </label>
-                  <input
-                    type="text"
-                    value={dietaryNotes}
-                    onChange={(e) => setDietaryNotes(e.target.value)}
-                    placeholder="Vegetarian, Halal, nut allergy..."
-                    className={`w-full px-3.5 py-2.5 border text-sm focus:outline-none ${spec.inputClass}`}
-                  />
-                </div>
+                {wedding.dietary_enabled !== false && (
+                  <div>
+                    <label className="flex items-center gap-1.5 text-xs font-semibold mb-1.5">
+                      <Utensils size={13} className={spec.accentText} />
+                      <span>Dietary Preference (Optional)</span>
+                    </label>
+                    <select
+                      value={dietaryNotes || 'None'}
+                      onChange={(e) => setDietaryNotes(e.target.value)}
+                      className={`w-full px-3.5 py-2.5 border text-sm focus:outline-none ${spec.inputClass}`}
+                    >
+                      {DIETARY_OPTIONS.map((opt) => (
+                        <option
+                          key={opt.value}
+                          value={opt.value}
+                          className={spec.isDark ? 'bg-[#0E1C31] text-[#F5F1E8]' : 'bg-white text-stone-900'}
+                        >
+                          {opt.label}
+                        </option>
+                      ))}
+                      {dietaryNotes &&
+                        !DIETARY_OPTIONS.some((opt) => opt.value === dietaryNotes) && (
+                          <option
+                            value={dietaryNotes}
+                            className={spec.isDark ? 'bg-[#0E1C31] text-[#F5F1E8]' : 'bg-white text-stone-900'}
+                          >
+                            {dietaryNotes}
+                          </option>
+                        )}
+                    </select>
+                  </div>
+                )}
 
                 <div>
                   <label className="flex items-center gap-1.5 text-xs font-semibold mb-1.5">

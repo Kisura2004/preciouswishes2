@@ -12,6 +12,16 @@ export type WeddingRsvpStatus = 'pending' | 'attending' | 'declined';
 
 export type WeddingCoverMode = 'pattern' | 'image';
 
+export const DIETARY_OPTIONS = [
+  { value: 'None', label: 'None (No Restriction)' },
+  { value: 'Meat', label: 'Meat (Non-Vegetarian)' },
+  { value: 'Fish', label: 'Fish (Pescatarian)' },
+  { value: 'Vegetarian', label: 'Vegetarian' },
+  { value: 'Vegan', label: 'Vegan' },
+  { value: 'Halal', label: 'Halal' },
+  { value: 'Other', label: 'Other' },
+] as const;
+
 export interface WeddingScheduleItem {
   id?: string;
   time: string;
@@ -34,6 +44,7 @@ export interface WeddingRecord {
   design_theme: WeddingDesignTheme;
   cover_mode?: WeddingCoverMode;
   cover_image_url?: string;
+  dietary_enabled?: boolean;
   is_active: boolean;
   created_at: string;
 }

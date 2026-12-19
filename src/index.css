@@ -478,7 +478,9 @@ button, a, [role="button"], input, select, textarea {
   }
   .animate-fadeIn,
   .animate-wax-pulse,
-  .animate-wedding-float {
+  .animate-wedding-float,
+  .animate-rata-cw,
+  .animate-rata-ccw {
     animation: none !important;
   }
 }
@@ -494,6 +496,34 @@ button, a, [role="button"], input, select, textarea {
 
 .animate-wedding-float {
   animation: weddingFloat 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes rataSpinCw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rataSpinCcw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.animate-rata-cw {
+  animation: rataSpinCw 34s linear infinite;
+  will-change: transform;
+}
+
+.animate-rata-ccw {
+  animation: rataSpinCcw 26s linear infinite;
   will-change: transform;
 }
 

@@ -273,7 +273,7 @@ async function getWeddingLookupBySlug(rawSlug) {
   if (!slugCheck.valid) return { status: "not_found" };
   const supabase = getSupabaseWeddingAdmin();
   const { data, error } = await supabase.from("weddings").select(
-    "id, slug, couple_names, event_date, event_time, venue_name, venue_address, venue_map_url, dress_code, welcome_message, schedule, design_theme, cover_mode, cover_image_url, is_active, created_at"
+    "id, slug, couple_names, event_date, event_time, venue_name, venue_address, venue_map_url, dress_code, welcome_message, schedule, design_theme, cover_mode, cover_image_url, dietary_enabled, is_active, created_at"
   ).eq("slug", slugCheck.slug).maybeSingle();
   if (error) {
     throw new WeddingApiError(500, error.message);
@@ -293,7 +293,8 @@ async function getWeddingLookupBySlug(rawSlug) {
       schedule: Array.isArray(data.schedule) ? data.schedule : [],
       design_theme: normalizeTheme(data.design_theme),
       cover_mode: normalizeCoverMode(data.cover_mode, cleanCoverUrl),
-      cover_image_url: cleanCoverUrl
+      cover_image_url: cleanCoverUrl,
+      dietary_enabled: data.dietary_enabled !== false
     }
   };
 }
