@@ -409,7 +409,16 @@ export default function WeddingAdmin() {
       }
 
       const summaryWs = XLSX.utils.aoa_to_sheet(summaryRows);
-      summaryWs['!cols'] = [{ wch: 38 }, { wch: 24 }];
+      summaryWs['!merges'] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 1 } }];
+      summaryWs['!cols'] = [{ wch: 42 }, { wch: 28 }];
+      summaryWs['!rows'] = summaryRows.map((row, idx) => {
+        if (idx === 0) return { hpt: 28 };
+        if (row[0] === 'RSVP Metric' || row[0] === 'Dietary Breakdown (Attending Guests)') {
+          return { hpt: 24 };
+        }
+        if (row[0] === '' && row[1] === '') return { hpt: 12 };
+        return { hpt: 20 };
+      });
 
       // Sheet 2: Detailed RSVP Guest List
       const exportRows = guests.map((g) => {
@@ -432,6 +441,31 @@ export default function WeddingAdmin() {
       });
 
       const guestsWs = XLSX.utils.json_to_sheet(exportRows);
+      const guestColWidths = [
+        { wch: 28 }, // Full Name
+        { wch: 15 }, // Table Number
+        { wch: 13 }, // Seat Count
+        { wch: 20 }, // Group / Side
+        { wch: 16 }, // RSVP Status
+        { wch: 16 }, // Attending Count
+      ];
+      if (includeDietary) {
+        guestColWidths.push({ wch: 22 }); // Dietary Preference
+      }
+      guestColWidths.push(
+        { wch: 40 }, // Guest Message
+        { wch: 24 }  // RSVP Updated At
+      );
+      guestsWs['!cols'] = guestColWidths;
+      guestsWs['!rows'] = [
+        { hpt: 24 },
+        ...exportRows.map(() => ({ hpt: 20 })),
+      ];
+      if (exportRows.length > 0) {
+        const lastColLetter = XLSX.utils.encode_col(guestColWidths.length - 1);
+        guestsWs['!autofilter'] = { ref: `A1:${lastColLetter}${exportRows.length + 1}` };
+      }
+
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, summaryWs, 'Summary & Analytics');
       XLSX.utils.book_append_sheet(wb, guestsWs, 'RSVP Guest List');
@@ -1691,64 +1725,97 @@ export default function WeddingAdmin() {
                   No guests uploaded for this wedding yet.
                 </div>
               ) : (
-                <table className="w-full text-left border-collapse text-xs">
-                  <thead className="border-b border-stone-200 text-[10px] uppercase tracking-wider text-stone-400">
-                    <tr>
-                      <th className="py-2 pr-3">Guest Name</th>
-                      <th className="py-2 px-3">Table</th>
-                      <th className="py-2 px-3">Seats</th>
-                      <th className="py-2 px-3">RSVP</th>
-                      <th className="py-2 pl-3">Dietary / Wish</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-stone-100">
-                    {inspectModal.guests
-                      .filter((g) => {
-                        const q = inspectModal.filter.trim().toLowerCase();
-                        if (!q) return true;
-                        return (
-                          g.full_name.toLowerCase().includes(q) ||
-                          g.table_number.toLowerCase().includes(q) ||
-                          g.rsvp_status.toLowerCase().includes(q)
-                        );
-                      })
-                      .map((g) => (
-                        <tr key={g.id}>
-                          <td className="py-2.5 pr-3 font-semibold text-stone-900">
-                            {g.full_name}
-                            {g.guest_group ? (
-                              <span className="block text-[10px] font-normal text-stone-400">
-                                {g.guest_group}
-                              </span>
-                            ) : null}
-                          </td>
-                          <td className="py-2.5 px-3 font-mono text-stone-700">{g.table_number}</td>
-                          <td className="py-2.5 px-3 font-mono text-stone-700">
-                            {g.attending_count} / {g.seat_count}
-                          </td>
-                          <td className="py-2.5 px-3">
-                            <span
-                              className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold capitalize ${
-                                g.rsvp_status === 'attending'
-                                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                  : g.rsvp_status === 'declined'
-                                  ? 'bg-rose-50 text-rose-700 border border-rose-200'
-                                  : 'bg-amber-50 text-amber-700 border border-amber-200'
+                <div className="rounded-xl border border-stone-200 overflow-hidden shadow-xs bg-white">
+                  <div className="overflow-x-auto">
+                    <table className="w-full min-w-[620px] text-left border-collapse text-xs">
+                      <thead className="sticky top-0 z-10 bg-stone-50 border-b border-stone-200 text-[10px] font-semibold uppercase tracking-wider text-stone-500">
+                        <tr>
+                          <th className="py-3 pl-4 pr-3">Guest Name</th>
+                          <th className="py-3 px-3">Table</th>
+                          <th className="py-3 px-3">Seats</th>
+                          <th className="py-3 px-3">RSVP</th>
+                          <th className="py-3 pl-3 pr-4">Dietary / Wish</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-stone-100">
+                        {inspectModal.guests
+                          .filter((g) => {
+                            const q = inspectModal.filter.trim().toLowerCase();
+                            if (!q) return true;
+                            return (
+                              g.full_name.toLowerCase().includes(q) ||
+                              g.table_number.toLowerCase().includes(q) ||
+                              g.rsvp_status.toLowerCase().includes(q) ||
+                              (g.dietary_notes || '').toLowerCase().includes(q)
+                            );
+                          })
+                          .map((g, idx) => (
+                            <tr
+                              key={g.id}
+                              className={`transition-colors hover:bg-amber-50/50 ${
+                                idx % 2 === 1 ? 'bg-stone-50/40' : 'bg-white'
                               }`}
                             >
-                              {g.rsvp_status}
-                            </span>
-                          </td>
-                          <td className="py-2.5 pl-3 text-stone-600 max-w-xs">
-                            {g.dietary_notes ? <div>Dietary: {g.dietary_notes}</div> : null}
-                            {g.guest_message ? (
-                              <div className="italic text-stone-500">"{g.guest_message}"</div>
-                            ) : null}
-                          </td>
-                        </tr>
-                      ))}
-                  </tbody>
-                </table>
+                              <td className="py-3 pl-4 pr-3 font-semibold text-stone-900">
+                                {g.full_name}
+                                {g.guest_group ? (
+                                  <span className="block text-[10px] font-normal text-stone-400 mt-0.5">
+                                    {g.guest_group}
+                                  </span>
+                                ) : null}
+                              </td>
+                              <td className="py-3 px-3">
+                                <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-stone-100 border border-stone-200 font-mono text-[11px] font-medium text-stone-700">
+                                  {g.table_number}
+                                </span>
+                              </td>
+                              <td className="py-3 px-3">
+                                <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-stone-50 border border-stone-200/80 font-mono text-[11px] text-stone-700">
+                                  {g.attending_count} / {g.seat_count}
+                                </span>
+                              </td>
+                              <td className="py-3 px-3">
+                                <span
+                                  className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold capitalize ${
+                                    g.rsvp_status === 'attending'
+                                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                      : g.rsvp_status === 'declined'
+                                      ? 'bg-rose-50 text-rose-700 border border-rose-200'
+                                      : 'bg-amber-50 text-amber-700 border border-amber-200'
+                                  }`}
+                                >
+                                  <span
+                                    className={`w-1.5 h-1.5 rounded-full ${
+                                      g.rsvp_status === 'attending'
+                                        ? 'bg-emerald-500'
+                                        : g.rsvp_status === 'declined'
+                                        ? 'bg-rose-500'
+                                        : 'bg-amber-500'
+                                    }`}
+                                  />
+                                  {g.rsvp_status === 'pending' ? 'No Response' : g.rsvp_status}
+                                </span>
+                              </td>
+                              <td className="py-3 pl-3 pr-4 text-stone-600 max-w-xs space-y-1">
+                                {g.dietary_notes && g.dietary_notes !== 'None' ? (
+                                  <span className="inline-block px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200/80 text-[10px] font-medium">
+                                    {g.dietary_notes}
+                                  </span>
+                                ) : null}
+                                {g.guest_message ? (
+                                  <div className="italic text-stone-500 leading-relaxed">
+                                    "{g.guest_message}"
+                                  </div>
+                                ) : !g.dietary_notes || g.dietary_notes === 'None' ? (
+                                  <span className="text-stone-300">—</span>
+                                ) : null}
+                              </td>
+                            </tr>
+                          ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
               )}
             </div>
           </div>

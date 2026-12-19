@@ -44,6 +44,7 @@ export const STATIC_SITE_ROUTES = [
   '/templates',
   '/weddings',
   '/christmas',
+  '/christmas/handwritten',
   '/quick',
   '/greeting-card-generator',
   '/birthday-card-generator',
@@ -92,6 +93,7 @@ export function getRouteMetadata(routePath: string): {
     routePath === '/anniversary-wishes' ||
     routePath === '/holiday-cards' ||
     routePath === '/christmas' ||
+    routePath === '/christmas/handwritten' ||
     routePath === '/christmas-card'
   ) {
     return { priority: 0.98, changefreq: 'daily', category: 'e-card-generators' };

@@ -34,6 +34,7 @@ const EditorialPolicy = lazy(() => import('./pages/EditorialPolicy'));
 const CurationLog = lazy(() => import('./pages/CurationLog'));
 const KeywordLanding = lazy(() => import('./pages/KeywordLanding'));
 const ChristmasCard = lazy(() => import('./pages/ChristmasCard'));
+const ChristmasHandwritten = lazy(() => import('./pages/ChristmasHandwritten'));
 const UniversalWishLoader = lazy(() => import('./pages/UniversalWishLoader'));
 const QuickWish = lazy(() => import('./pages/QuickWish'));
 const QuickWishUnwrapExperience = lazy(() => import('./components/QuickWishUnwrapExperience'));
@@ -580,6 +581,7 @@ function AppRouterShell() {
               <Route path="/christmas-card" element={<ChristmasCard />} />
               <Route path="/christmas-wish" element={<ChristmasCard />} />
               <Route path="/xmas" element={<ChristmasCard />} />
+              <Route path="/christmas/handwritten" element={<ChristmasHandwritten />} />
               <Route path="/christmas/:wishId" element={<ChristmasCard />} />
 
               {/* DEDICATED CARD TYPE SEO ROUTES (GOOGLE INDEXED) */}

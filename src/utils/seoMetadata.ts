@@ -246,8 +246,15 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
     keywords: 'free 3D holiday e-cards, digital seasonal greeting cards, animated Christmas e-cards, winter holiday wishes, free online seasonal cards'
   },
   '/christmas': {
-    title: 'Christmas Cards & Holiday Wishes Maker',
-    description: 'Send handcrafted Christmas cards with falling snow, Santa and pine artwork, cozy carols, 3D envelopes, and short share links. 100% free, no sign-up!'
+    title: 'Christmas Cards & Wish Delivery Maker',
+    description: 'Create free Christmas cards and instant Christmas wish delivery links with falling snow, handwritten notes, cozy carols, and 3D envelopes. No sign-up!',
+    keywords: 'christmas wish delivery, free christmas cards online, digital christmas wishes maker, animated christmas cards whatsapp, handwritten christmas card'
+  },
+  '/christmas/handwritten': {
+    title: 'Handwritten Christmas Card & Wish Delivery',
+    description: 'Write a handwritten Christmas card online or upload a photo of your real note on paper, then share instant Christmas wish delivery via WhatsApp for free.',
+    keywords: 'christmas wish delivery, handwritten christmas card online, upload handwriting christmas card, digital christmas wish delivery, personalized christmas card sri lanka, send handwritten christmas wishes, free christmas card whatsapp',
+    canonicalPath: '/christmas/handwritten'
   },
   '/christmas-card': {
     title: 'Christmas Cards & Holiday Greetings',
@@ -622,7 +629,7 @@ export function getMetadataForPath(rawPath: string): ResolvedMetadata {
 
   // 5. Shared wish/card receiving routes (/w/:id, /c/:id, /v/:id, /card, /view, /open, etc. and query param cards)
   const isSharedCardRoute = /^\/(w|c|v|card|view|open)(\/|$)/.test(cleanPath) ||
-    /^\/christmas\/[^/]+$/.test(cleanPath) ||
+    (/^\/christmas\/[^/]+$/.test(cleanPath) && cleanPath !== '/christmas/handwritten') ||
     rawPath.includes('?c=') || rawPath.includes('?card=') || rawPath.includes('?s=') || rawPath.includes('?sender=') || rawPath.includes('?wishId=');
 
   if (isSharedCardRoute) {

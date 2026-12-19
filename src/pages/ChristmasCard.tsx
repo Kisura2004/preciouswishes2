@@ -17,7 +17,8 @@ import {
   MessageSquare,
   ChevronLeft,
   BookOpen,
-  ArrowRight
+  ArrowRight,
+  PenTool
 } from 'lucide-react';
 import { createShortCard, fetchCardBySlug } from '../lib/cardApi';
 import type { StoredCardRecord } from '../types';
@@ -445,8 +446,17 @@ export default function ChristmasCard({ initialCard }: { initialCard?: StoredCar
           </button>
         </div>
 
-        {/* Right: Audio Toggle & Quick Share CTA */}
+        {/* Right: Audio Toggle, Handwritten Link & Quick Share CTA */}
         <div className="flex items-center gap-2">
+          <Link
+            to="/christmas/handwritten"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-950 border border-stone-800 hover:border-amber-500/40 text-stone-200 hover:text-amber-300 text-xs font-semibold transition shrink-0"
+            title="Write a handwritten Christmas card"
+          >
+            <PenTool size={13} />
+            <span>Handwritten</span>
+          </Link>
+
           <button
             type="button"
             onClick={toggleSound}

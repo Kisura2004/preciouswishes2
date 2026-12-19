@@ -6,7 +6,9 @@ import {
   X,
   Filter,
   ChevronDown,
-  BookOpen
+  BookOpen,
+  Gift,
+  PenTool
 } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { CatHeartLogo } from '../components/CatHeartLogo';
@@ -19,6 +21,13 @@ import Interactive3DTiltCard from '../components/common/Interactive3DTiltCard';
 import AdSenseBanner from '../components/AdSenseBanner';
 import { CardTemplatePreview } from '../components/CardTemplatePreview';
 import { OccasionIcon } from '../components/OccasionIcon';
+import { SnowfallAnimationLayer } from '../components/ChristmasAssets';
+
+/**
+ * Seasonal theme switch for the homepage hero.
+ * Set to `false` anytime to instantly revert back to the original starry-night homepage.
+ */
+export const CHRISTMAS_HOME_THEME = true;
 
 export default function Home() {
   const navigate = useNavigate();
@@ -170,12 +179,35 @@ export default function Home() {
   return (
     <div className="space-y-16 py-12 font-sans select-none overflow-x-hidden bg-paper-texture">
       
-      {/* HERO SECTION WITH 3D STARRY NIGHT BACKGROUND */}
+      {/* HERO SECTION (Reversible: toggle CHRISTMAS_HOME_THEME at top of file to revert) */}
       <section className="relative w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 text-center my-4">
         
-        <div className="relative rounded-3xl overflow-hidden border border-amber-500/20 shadow-2xl py-16 sm:py-24 lg:py-28 px-6 sm:px-12 flex flex-col justify-center items-center min-h-[540px] sm:min-h-[600px] lg:min-h-[640px] bg-stone-950">
-          {/* Cosmic Background Layer: Three.js on desktop, pure CSS on mobile to eliminate CPU freeze */}
-          {!isMobileViewport ? (
+        <div
+          className={`relative rounded-3xl overflow-hidden shadow-2xl py-16 sm:py-24 lg:py-28 px-6 sm:px-12 flex flex-col justify-center items-center min-h-[540px] sm:min-h-[600px] lg:min-h-[640px] border ${
+            CHRISTMAS_HOME_THEME
+              ? 'border-[#C5A467]/35 bg-[#081713]'
+              : 'border-amber-500/20 bg-stone-950'
+          }`}
+        >
+          {CHRISTMAS_HOME_THEME ? (
+            <>
+              {/* Seasonal Evergreen, Crimson & Champagne Ambient Backdrop */}
+              <div
+                className="absolute inset-0 rounded-3xl pointer-events-none overflow-hidden select-none z-0"
+                style={{
+                  background:
+                    'radial-gradient(ellipse at 50% 0%, #19382E 0%, #0A1D17 48%, #07110E 100%)',
+                }}
+              >
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_22%,rgba(197,164,103,0.18)_0%,transparent_48%),radial-gradient(circle_at_84%_76%,rgba(139,30,46,0.22)_0%,transparent_52%),radial-gradient(circle_at_50%_100%,rgba(245,232,199,0.08)_0%,transparent_45%)] pointer-events-none" />
+              </div>
+              <SnowfallAnimationLayer
+                intensity={isMobileViewport ? 'light' : 'medium'}
+                className="absolute inset-0 rounded-3xl pointer-events-none z-0"
+              />
+            </>
+          ) : !isMobileViewport ? (
+            /* Cosmic Background Layer: Three.js on desktop, pure CSS on mobile to eliminate CPU freeze */
             <React.Suspense fallback={<div className="absolute inset-0 bg-stone-950" />}>
               <StarryBackground3D className="rounded-3xl" intensity="full" />
             </React.Suspense>
@@ -195,42 +227,102 @@ export default function Home() {
             {/* MINIMALIST LOGO DISPLAY */}
             <div className="flex flex-col items-center justify-center">
               <div className="relative group p-2">
-                <div className="absolute -inset-1 bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-200 rounded-full blur-xl opacity-40 group-hover:opacity-70 transition duration-500"></div>
+                <div
+                  className={`absolute -inset-1 rounded-full blur-xl opacity-45 group-hover:opacity-75 transition duration-500 ${
+                    CHRISTMAS_HOME_THEME
+                      ? 'bg-gradient-to-r from-[#F5E8C7] via-[#C5A467] to-[#8B1E2E]'
+                      : 'bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-200'
+                  }`}
+                ></div>
                 <CatHeartLogo size={96} priority={true} className="relative transform hover:scale-105 transition duration-300" />
               </div>
             </div>
 
             <div className="space-y-3.5 max-w-2xl mx-auto">
+              {CHRISTMAS_HOME_THEME && (
+                <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F5E8C7]/90">
+                  Season&apos;s Greetings • Christmas Edition
+                </p>
+              )}
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif text-white leading-tight tracking-tight font-normal drop-shadow-md">
-                Handcrafted Digital Greeting Cards
+                {CHRISTMAS_HOME_THEME
+                  ? 'Handcrafted Christmas Wishes & 3D Cards'
+                  : 'Handcrafted Digital Greeting Cards'}
               </h1>
               
-              <p className="text-sm sm:text-base text-stone-300 font-light max-w-xl mx-auto leading-relaxed">
-                Pick a template or send a 10-second gift box with 3D envelope physics, gentle music, and a short share link—free with zero sign-up.
+              <p className="text-sm sm:text-base text-stone-200/90 font-light max-w-xl mx-auto leading-relaxed">
+                {CHRISTMAS_HOME_THEME
+                  ? 'Send a festive 3D Christmas card with falling snow and music, or write a personal handwritten wish card and share it instantly—free with zero sign-up.'
+                  : 'Pick a template or send a 10-second gift box with 3D envelope physics, gentle music, and a short share link—free with zero sign-up.'}
               </p>
             </div>
             
-            {/* Clear Two-Path Hero Actions + Quick Holiday Shortcut */}
+            {/* Hero Actions */}
             <div className="pt-2 space-y-4">
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 max-w-xl mx-auto">
-                <Link
-                  to="/create"
-                  onMouseEnter={() => prefetchRoute('/create')}
-                  onFocus={() => prefetchRoute('/create')}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-amber-400 hover:bg-amber-300 text-stone-950 px-8 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer shadow-lg hover:shadow-amber-400/25"
-                >
-                  <span>Design a Card</span>
-                  <ArrowRight size={14} />
-                </Link>
-                <Link
-                  to="/quick"
-                  onMouseEnter={() => prefetchRoute('/quick')}
-                  onFocus={() => prefetchRoute('/quick')}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white/10 hover:bg-white/20 text-white backdrop-blur-md px-8 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer border border-white/25 shadow-md"
-                >
-                  <span>Send a 10s Quick Wish</span>
-                </Link>
-              </div>
+              {CHRISTMAS_HOME_THEME ? (
+                <>
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 max-w-2xl mx-auto">
+                    <Link
+                      to="/christmas"
+                      onMouseEnter={() => prefetchRoute('/christmas')}
+                      onFocus={() => prefetchRoute('/christmas')}
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#8B1E2E] via-[#A6283B] to-[#B8893D] hover:from-[#9F2436] hover:to-[#C89847] text-white px-8 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer shadow-lg border border-[#F5E8C7]/25"
+                    >
+                      <Gift size={14} />
+                      <span>Christmas Wish Card</span>
+                      <ArrowRight size={14} />
+                    </Link>
+                    <Link
+                      to="/christmas/handwritten"
+                      onMouseEnter={() => prefetchRoute('/christmas/handwritten')}
+                      onFocus={() => prefetchRoute('/christmas/handwritten')}
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#FCF8EF] hover:bg-white text-stone-900 px-8 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer shadow-lg border border-[#C5A467]/40"
+                    >
+                      <PenTool size={14} />
+                      <span>Handwritten Wish Card</span>
+                    </Link>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-center gap-5 pt-1 text-xs text-[#F5E8C7]/85">
+                    <Link
+                      to="/create"
+                      onMouseEnter={() => prefetchRoute('/create')}
+                      onFocus={() => prefetchRoute('/create')}
+                      className="hover:text-white underline underline-offset-4 decoration-[#C5A467]/50 transition"
+                    >
+                      Design Any Card
+                    </Link>
+                    <span className="text-[#C5A467]/40" aria-hidden="true">•</span>
+                    <Link
+                      to="/quick"
+                      onMouseEnter={() => prefetchRoute('/quick')}
+                      onFocus={() => prefetchRoute('/quick')}
+                      className="hover:text-white underline underline-offset-4 decoration-[#C5A467]/50 transition"
+                    >
+                      Send a 10s Quick Wish
+                    </Link>
+                  </div>
+                </>
+              ) : (
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 max-w-xl mx-auto">
+                  <Link
+                    to="/create"
+                    onMouseEnter={() => prefetchRoute('/create')}
+                    onFocus={() => prefetchRoute('/create')}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-amber-400 hover:bg-amber-300 text-stone-950 px-8 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer shadow-lg hover:shadow-amber-400/25"
+                  >
+                    <span>Design a Card</span>
+                    <ArrowRight size={14} />
+                  </Link>
+                  <Link
+                    to="/quick"
+                    onMouseEnter={() => prefetchRoute('/quick')}
+                    onFocus={() => prefetchRoute('/quick')}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white/10 hover:bg-white/20 text-white backdrop-blur-md px-8 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer border border-white/25 shadow-md"
+                  >
+                    <span>Send a 10s Quick Wish</span>
+                  </Link>
+                </div>
+              )}
               <div className="pt-2 flex justify-center">
                 <a
                   href="#chooser-ways"

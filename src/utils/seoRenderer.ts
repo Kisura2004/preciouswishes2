@@ -1118,6 +1118,37 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
     `;
   }
 
+  // HANDWRITTEN CHRISTMAS CARD & WISH DELIVERY ROUTE
+  if (p === "/christmas/handwritten") {
+    return `
+      ${headerHtml}
+      <main style="max-width: 960px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
+        <h1 style="font-size: 36px; font-weight: 300; font-family: serif; margin-bottom: 14px;">Handwritten Christmas Card &amp; Instant Wish Delivery</h1>
+        <p style="font-size: 16px; color: #57534e; margin-bottom: 24px;">Send personal Christmas wish delivery online with your real handwriting. Draw directly on our cream cotton card canvas or upload a clear photo of a handwritten note on paper—PreciousWishes blends your ink cleanly onto a digital pull-out greeting card you can share instantly via WhatsApp, SMS, or email.</p>
+        <section style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px; margin-bottom: 24px;">
+          <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 10px;">How Digital Christmas Wish Delivery Works</h2>
+          <ol style="padding-left: 20px; font-size: 14px; color: #57534e;">
+            <li><strong>Write or Upload:</strong> Draw your note with charcoal, pine, crimson, or gold ink—or take a clear photo of your handwritten letter on white paper.</li>
+            <li><strong>Automatic Card Blending:</strong> Uploaded paper backgrounds blend smoothly onto the cream card so your handwriting takes center stage.</li>
+            <li><strong>Deliver Instantly:</strong> Create a private share link and deliver your handwritten pull-out Christmas card anywhere in Sri Lanka or worldwide in seconds.</li>
+          </ol>
+        </section>
+        <section style="background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px; margin-bottom: 24px;">
+          <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 10px;">Frequently Asked Questions</h2>
+          <h3 style="font-size: 15px; font-weight: bold; margin-bottom: 4px;">Can I upload a photo of my real handwriting?</h3>
+          <p style="font-size: 14px; color: #57534e; margin-bottom: 12px;">Yes. Switch to Upload Photo, pick a bright photo of your note written on paper, and PreciousWishes places it cleanly on the card ready for sharing.</p>
+          <h3 style="font-size: 15px; font-weight: bold; margin-bottom: 4px;">Is PreciousWishes Christmas wish delivery free?</h3>
+          <p style="font-size: 14px; color: #57534e; margin-bottom: 0;">Yes—creating, uploading, and sending your digital handwritten Christmas card link is completely free with no sign-up required.</p>
+          <p style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 16px;">
+            <a href="/christmas" style="color: #b91c1c; font-weight: bold;">Open 3D Christmas Card Studio →</a>
+            <a href="/holiday-cards" style="color: #44403c; font-weight: bold;">Browse Holiday E-Cards →</a>
+          </p>
+        </section>
+      </main>
+      ${footerHtml}
+    `;
+  }
+
   // CHRISTMAS SPECIAL EDITION ROUTE
   if (p === "/christmas" || p === "/christmas-card" || p === "/christmas-wish" || p === "/xmas") {
     return `
@@ -1129,7 +1160,8 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
           <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 10px;">How to Send a Heartfelt Holiday Card Across the Miles</h2>
           <p style="font-size: 14px; color: #57534e;">Recall a concrete shared memory from the year, choose a matching holiday artwork mood, and copy your instant 3D gift envelope link that opens directly inside any mobile or desktop browser.</p>
           <p style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 16px;">
-            <a href="/blog/christmas-card-wishes-what-to-write-by-recipient" style="color: #b91c1c; font-weight: bold;">What to Write in a Christmas Card (65+ Wishes) →</a>
+            <a href="/christmas/handwritten" style="color: #b91c1c; font-weight: bold;">Handwritten Christmas Card &amp; Wish Delivery →</a>
+            <a href="/blog/christmas-card-wishes-what-to-write-by-recipient" style="color: #44403c; font-weight: bold;">What to Write in a Christmas Card (65+ Wishes) →</a>
             <a href="/blog/how-to-make-send-digital-christmas-card-short-link" style="color: #44403c; font-weight: bold;">How to Send a 3D Short-Link Card →</a>
             <a href="/blog/the-evolution-of-christmas-cards-and-holiday-gifting" style="color: #44403c; font-weight: bold;">History of Christmas Cards →</a>
           </p>
