@@ -209,6 +209,13 @@ export default function ChristmasHandwritten() {
   const [inkColor, setInkColor] = useState<string>(INK_COLORS[0].value);
   const [penSize, setPenSize] = useState<number>(PEN_SIZES[1].value);
 
+  // Canvas panning state (two-finger drag on touch, right-click drag on PC)
+  const [pan, setPan] = useState<StrokePoint>({ x: 0, y: 0 });
+  const [isPanning, setIsPanning] = useState<boolean>(false);
+  const activePointersRef = useRef<Map<number, StrokePoint>>(new Map());
+  const isRightPanningRef = useRef<boolean>(false);
+  const lastPanPointRef = useRef<StrokePoint | null>(null);
+
   // Optional custom MP3 track (upload .mp3 with automatic compression OR paste direct .mp3 URL)
   const mp3InputRef = useRef<HTMLInputElement | null>(null);
   const [audioDataOrUrl, setAudioDataOrUrl] = useState<string>('');
@@ -439,9 +446,46 @@ export default function ChristmasHandwritten() {
     };
   };
 
+  const getMidpoint = (pointers: Map<number, StrokePoint>): StrokePoint => {
+    let sx = 0;
+    let sy = 0;
+    let count = 0;
+    pointers.forEach((pt) => {
+      sx += pt.x;
+      sy += pt.y;
+      count += 1;
+    });
+    return { x: sx / Math.max(count, 1), y: sy / Math.max(count, 1) };
+  };
+
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    if (e.button !== 0 && e.pointerType === 'mouse') return;
     e.currentTarget.setPointerCapture(e.pointerId);
+
+    // Right-click drag on PC -> pan canvas
+    if (e.pointerType === 'mouse' && e.button === 2) {
+      isRightPanningRef.current = true;
+      lastPanPointRef.current = { x: e.clientX, y: e.clientY };
+      setIsPanning(true);
+      return;
+    }
+
+    // Track touch pointers for two-finger panning
+    if (e.pointerType === 'touch') {
+      activePointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (activePointersRef.current.size >= 2) {
+        // Cancel any accidental single-finger stroke when second finger lands
+        if (activeStrokeRef.current) {
+          activeStrokeRef.current = null;
+          setHasInk(strokesRef.current.length > 0);
+          redrawCanvas();
+        }
+        lastPanPointRef.current = getMidpoint(activePointersRef.current);
+        setIsPanning(true);
+        return;
+      }
+    }
+
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
     activeStrokeRef.current = {
       color: inkColor,
       size: penSize,
@@ -454,18 +498,58 @@ export default function ChristmasHandwritten() {
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    // PC right-click drag pan
+    if (isRightPanningRef.current && lastPanPointRef.current) {
+      const dx = e.clientX - lastPanPointRef.current.x;
+      const dy = e.clientY - lastPanPointRef.current.y;
+      lastPanPointRef.current = { x: e.clientX, y: e.clientY };
+      setPan((prev) => ({ x: prev.x + dx, y: prev.y + dy }));
+      return;
+    }
+
+    // Touch two-finger pan
+    if (e.pointerType === 'touch' && activePointersRef.current.has(e.pointerId)) {
+      activePointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (activePointersRef.current.size >= 2) {
+        const mid = getMidpoint(activePointersRef.current);
+        if (lastPanPointRef.current) {
+          const dx = mid.x - lastPanPointRef.current.x;
+          const dy = mid.y - lastPanPointRef.current.y;
+          setPan((prev) => ({ x: prev.x + dx, y: prev.y + dy }));
+        }
+        lastPanPointRef.current = mid;
+        return;
+      }
+    }
+
     if (!activeStrokeRef.current) return;
     activeStrokeRef.current.points.push(getPoint(e));
     redrawCanvas();
   };
 
   const handlePointerUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    if (!activeStrokeRef.current) return;
     try {
       e.currentTarget.releasePointerCapture(e.pointerId);
     } catch {
       // ignore if already released
     }
+
+    if (isRightPanningRef.current && (e.button === 2 || e.pointerType === 'mouse')) {
+      isRightPanningRef.current = false;
+      lastPanPointRef.current = null;
+      setIsPanning(false);
+      return;
+    }
+
+    if (e.pointerType === 'touch') {
+      activePointersRef.current.delete(e.pointerId);
+      if (activePointersRef.current.size < 2) {
+        lastPanPointRef.current = null;
+        setIsPanning(false);
+      }
+    }
+
+    if (!activeStrokeRef.current) return;
     strokesRef.current.push(activeStrokeRef.current);
     activeStrokeRef.current = null;
     redrawCanvas();
@@ -770,18 +854,40 @@ export default function ChristmasHandwritten() {
               </div>
             </div>
 
-            {/* Fixed 1000 x 1250 Portrait Writing Sheet (scales cleanly inside viewport with zero cropping) */}
-            <div className="w-full max-w-[560px] mx-auto rounded-2xl overflow-hidden border-2 border-[#C5A467]/50 shadow-2xl bg-[#FCF8EF]">
-              <canvas
-                ref={canvasRef}
-                width={CANVAS_WIDTH}
-                height={CANVAS_HEIGHT}
-                onPointerDown={handlePointerDown}
-                onPointerMove={handlePointerMove}
-                onPointerUp={handlePointerUp}
-                onPointerCancel={handlePointerUp}
-                className="w-full h-auto block touch-none cursor-crosshair"
-              />
+            {/* Pan hint + optional reset */}
+            <div className="flex items-center justify-center gap-3 text-[11px] text-stone-400">
+              <span>Move canvas: two fingers on mobile • right-click &amp; drag on PC</span>
+              {(pan.x !== 0 || pan.y !== 0) && (
+                <button
+                  type="button"
+                  onClick={() => setPan({ x: 0, y: 0 })}
+                  className="text-amber-300 hover:text-amber-200 underline underline-offset-2 cursor-pointer"
+                >
+                  Center
+                </button>
+              )}
+            </div>
+
+            {/* Fixed 1000 x 1250 Portrait Writing Sheet (movable with two fingers or right-click drag) */}
+            <div className="w-full max-w-[560px] mx-auto rounded-2xl overflow-hidden border-2 border-[#C5A467]/50 shadow-2xl bg-stone-950/60">
+              <div
+                className="w-full will-change-transform"
+                style={{ transform: `translate3d(${pan.x}px, ${pan.y}px, 0)` }}
+              >
+                <canvas
+                  ref={canvasRef}
+                  width={CANVAS_WIDTH}
+                  height={CANVAS_HEIGHT}
+                  onPointerDown={handlePointerDown}
+                  onPointerMove={handlePointerMove}
+                  onPointerUp={handlePointerUp}
+                  onPointerCancel={handlePointerUp}
+                  onContextMenu={(e) => e.preventDefault()}
+                  className={`w-full h-auto block touch-none bg-[#FCF8EF] ${
+                    isPanning ? 'cursor-grabbing' : 'cursor-crosshair'
+                  }`}
+                />
+              </div>
             </div>
 
             {/* Optional Custom MP3 Track (automatically compresses large files for fast loading) */}
