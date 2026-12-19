@@ -451,10 +451,10 @@ export default function ChristmasCard({ initialCard }: { initialCard?: StoredCar
           <Link
             to="/christmas/handwritten"
             className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-950 border border-stone-800 hover:border-amber-500/40 text-stone-200 hover:text-amber-300 text-xs font-semibold transition shrink-0"
-            title="Write a handwritten Christmas card"
+            title="Write a hand written card"
           >
             <PenTool size={13} />
-            <span>Handwritten</span>
+            <span>Hand Written Card</span>
           </Link>
 
           <button

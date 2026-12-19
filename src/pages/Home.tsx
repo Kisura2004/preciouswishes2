@@ -288,7 +288,7 @@ export default function Home() {
                       className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#FCF8EF] hover:bg-white text-stone-900 px-8 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer shadow-lg border border-[#C5A467]/40"
                     >
                       <PenTool size={14} />
-                      <span>Handwritten Wish Card</span>
+                      <span>Hand Written Card</span>
                     </Link>
                   </div>
                   <div className="flex flex-wrap items-center justify-center gap-5 pt-1 text-xs text-[#F5E8C7]/85">
