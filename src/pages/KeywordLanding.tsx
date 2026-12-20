@@ -698,11 +698,20 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
       "url": canonicalUrl,
       "applicationCategory": "DesignApplication",
       "operatingSystem": "All",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
+      "offers": config.type === 'wedding-invitations'
+        ? {
+            "@type": "Offer",
+            "price": "5000",
+            "priceCurrency": "LKR",
+            "availability": "https://schema.org/InStock",
+            "url": "https://preciouswishes.com/weddings",
+            "description": "One-time commission covering up to 100 invited guest entries per wedding website"
+          }
+        : {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
       "featureList": [
         config.h1,
         config.type === 'wedding-invitations'

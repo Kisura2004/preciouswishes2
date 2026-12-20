@@ -76,11 +76,6 @@ export default function FAQ() {
     },
     {
       cat: "AdSense & Policy",
-      q: "Why does PreciousWishes maintain ad-supported quality standards?",
-      a: "To keep our digital e-card creator 100% free for everyone globally, we support our server infrastructure through unobtrusive Google AdSense partner advertisements that respect user privacy and layout elegance."
-    },
-    {
-      cat: "AdSense & Policy",
       q: "Can I use PreciousWishes for corporate or event invitations?",
       a: "Yes! PreciousWishes is free for personal, non-profit, corporate, and event use. You can design event announcements, thank you cards, and party invitations effortlessly."
     }
