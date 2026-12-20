@@ -17,7 +17,7 @@ export default function FAQ() {
     {
       cat: "General",
       q: "What is PreciousWishes.com?",
-      a: "PreciousWishes is a modern digital greeting card platform and free e-wish generator. We combine physical-style 3D folding card physics with customizable ambient soundscapes, allowing anyone to design and deliver heartfelt cards instantly with no app downloads. Public browsing pages are supported by non-intrusive Google AdSense ads so greeting cards remain free, while private shared cards and PreciousWeddings invitations stay ad-free."
+      a: "PreciousWishes is a modern digital greeting card platform and free e-wish generator. We combine physical-style 3D folding card physics with customizable ambient soundscapes, allowing anyone to design and deliver heartfelt cards instantly with no app downloads. PreciousWishes is free to use and does not currently run ads on personal cards."
     },
     {
       cat: "General",

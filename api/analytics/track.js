@@ -144,6 +144,102 @@ async function getCardCreationAnalytics() {
   };
 }
 
+// src/lib/server/weddingAuth.ts
+var import_crypto = __toESM(require("crypto"), 1);
+
+// src/lib/supabase-wedding.ts
+var import_fs2 = __toESM(require("fs"), 1);
+var import_path2 = __toESM(require("path"), 1);
+var import_supabase_js2 = require("@supabase/supabase-js");
+var envLoaded2 = false;
+function ensureWeddingEnvLoaded() {
+  if (envLoaded2) return;
+  envLoaded2 = true;
+  if (process.env.VERCEL) return;
+  try {
+    const cwd = process.cwd();
+    for (const fileName of [".env.local", ".env"]) {
+      const fullPath = import_path2.default.join(cwd, fileName);
+      if (!import_fs2.default.existsSync(fullPath)) continue;
+      const lines = import_fs2.default.readFileSync(fullPath, "utf8").split(/\r?\n/);
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line || line.startsWith("#")) continue;
+        const eqIdx = line.indexOf("=");
+        if (eqIdx <= 0) continue;
+        const key = line.slice(0, eqIdx).trim();
+        let val = line.slice(eqIdx + 1).trim();
+        if (val.startsWith('"') && val.endsWith('"') || val.startsWith("'") && val.endsWith("'")) {
+          val = val.slice(1, -1);
+        }
+        if (process.env[key] === void 0) {
+          process.env[key] = val;
+        }
+      }
+    }
+  } catch {
+  }
+}
+
+// src/lib/server/weddingAuth.ts
+var WEDDING_SESSION_COOKIE = "pw_wedding_session";
+var SESSION_TTL_SECONDS = 60 * 60 * 12;
+function getSigningSecret() {
+  ensureWeddingEnvLoaded();
+  const secret = process.env.WEDDING_SESSION_SECRET || process.env.SUPABASE_JWT_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || process.env.WEDDING_ADMIN_PASSWORD || "";
+  if (!secret) {
+    throw new Error("Missing server signing secret for wedding admin session.");
+  }
+  return secret;
+}
+function safeEqualText(a, b) {
+  const digestA = import_crypto.default.createHash("sha256").update(a, "utf8").digest();
+  const digestB = import_crypto.default.createHash("sha256").update(b, "utf8").digest();
+  return import_crypto.default.timingSafeEqual(digestA, digestB);
+}
+function verifyWeddingSessionToken(token) {
+  if (!token || typeof token !== "string") return null;
+  const parts = token.split(".");
+  if (parts.length !== 2) return null;
+  const [encodedPayload, sig] = parts;
+  if (!encodedPayload || !sig) return null;
+  try {
+    const expectedSig = import_crypto.default.createHmac("sha256", getSigningSecret()).update(encodedPayload, "utf8").digest("base64url");
+    if (!safeEqualText(sig, expectedSig)) return null;
+    const decoded = JSON.parse(Buffer.from(encodedPayload, "base64url").toString("utf8"));
+    if (!decoded || decoded.role !== "weddings" || typeof decoded.exp !== "number") {
+      return null;
+    }
+    const nowSec = Math.floor(Date.now() / 1e3);
+    if (decoded.exp <= nowSec) {
+      return null;
+    }
+    return decoded;
+  } catch {
+    return null;
+  }
+}
+function parseCookieHeader(cookieHeader) {
+  const map = {};
+  if (!cookieHeader) return map;
+  for (const part of cookieHeader.split(";")) {
+    const idx = part.indexOf("=");
+    if (idx <= 0) continue;
+    const key = part.slice(0, idx).trim();
+    const val = part.slice(idx + 1).trim();
+    try {
+      map[key] = decodeURIComponent(val);
+    } catch {
+      map[key] = val;
+    }
+  }
+  return map;
+}
+function getWeddingSessionFromRequest(req) {
+  const cookies = parseCookieHeader(req?.headers?.cookie);
+  return verifyWeddingSessionToken(cookies[WEDDING_SESSION_COOKIE]);
+}
+
 // api/_src/analytics/track.ts
 var ALLOWED_EVENTS = /* @__PURE__ */ new Set([
   "pageview",
@@ -190,14 +286,14 @@ async function handler(req, res) {
       }
       const rawDevice = String(body.device || "desktop").trim().toLowerCase();
       const device = ALLOWED_DEVICES.has(rawDevice) ? rawDevice : "desktop";
-      const path2 = sanitizePath(body.path);
+      const path3 = sanitizePath(body.path);
       const referrer = sanitizeReferrer(body.referrer);
       const channel = typeof body.channel === "string" ? body.channel.trim().toLowerCase().slice(0, 32) : eventType === "card_shared" ? referrer.toLowerCase().slice(0, 32) : "";
       const supabase = getSupabaseAdmin();
       if (supabase) {
         await supabase.from("analytics_events").insert({
           event_type: eventType,
-          path: path2,
+          path: path3,
           referrer,
           device,
           channel
@@ -209,6 +305,10 @@ async function handler(req, res) {
     }
   }
   if (req.method === "GET") {
+    const session = getWeddingSessionFromRequest(req);
+    if (!session) {
+      return res.status(401).json({ error: "Unauthorized: Admin session required to view analytics." });
+    }
     try {
       const supabase = getSupabaseAdmin();
       const cards = await getCardCreationAnalytics();

@@ -48,14 +48,12 @@ export const STATIC_SITE_ROUTES = [
   '/quick',
   '/greeting-card-generator',
   '/birthday-card-generator',
-  '/birthday-wishes',
   '/congratulations-card-generator',
   '/wish-generator',
   '/wish-friends',
   '/cheer-people',
   '/good-luck-wishes',
   '/wedding-invitations',
-  '/anniversary-wishes',
   '/holiday-cards',
   '/wishes',
   '/editorial-policy',
@@ -230,10 +228,8 @@ export function buildIndexableRoutes(
   const combined = Array.from(new Set([...sourceRoutes, ...(options.extraRoutes || [])]));
 
   const explicitlyIncluded = new Set([
-    '/birthday-wishes',
     '/good-luck-wishes',
     '/wedding-invitations',
-    '/anniversary-wishes',
     '/holiday-cards',
   ]);
 

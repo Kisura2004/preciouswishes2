@@ -344,6 +344,9 @@ export default function ChristmasCard({ initialCard }: { initialCard?: StoredCar
     const fullUrl = result.url;
     setGeneratedLink(fullUrl);
     setShareSaveWarning(!result.savedRemotely);
+    if (result.savedRemotely) {
+      trackCustomEvent('card_created', { path: '/christmas', cardId: result.slug, channel: 'christmas' });
+    }
     setIsGenerating(false);
     setShowShareModal(true);
 

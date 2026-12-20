@@ -1,4 +1,4 @@
-import { saveCardToDb, normalizeIncomingCard, getSupabaseAdmin } from '../../src/lib/server/cardDb';
+import { saveCardToDb, normalizeIncomingCard } from '../../src/lib/server/cardDb';
 
 export default async function handler(req: any, res: any) {
   res.setHeader('Content-Type', 'application/json');
@@ -34,19 +34,6 @@ export default async function handler(req: any, res: any) {
     });
 
     const summary = normalizeIncomingCard(body);
-    // Record anonymized card_created analytics event (fire-and-forget, zero PII)
-    const sb = getSupabaseAdmin();
-    if (sb) {
-      sb.from('analytics_events')
-        .insert({
-          event_type: 'card_created',
-          path: summary.themeId === 'christmas-handwritten' ? '/christmas/handwritten' : '/create',
-          referrer: 'App',
-          device: 'desktop',
-          channel: summary.cardType || 'studio',
-        })
-        .then(() => {}, () => {});
-    }
     return res.status(200).json({
       slug: result.slug,
       id: result.slug,

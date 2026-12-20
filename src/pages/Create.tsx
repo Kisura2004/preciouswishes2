@@ -720,6 +720,8 @@ export default function Create() {
         return;
       }
 
+      trackCustomEvent('card_created', { path: '/create', cardId: result.slug, channel: 'studio' });
+
       try {
         await navigator.clipboard.writeText(result.url);
         setShareConfig({ url: result.url, ogImageUrl: result.ogImageUrl, slug: result.slug, copied: true });

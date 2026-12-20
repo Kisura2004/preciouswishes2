@@ -447,6 +447,9 @@ export default function QuickWishUnwrapExperience({ wish }: QuickWishUnwrapProps
     });
 
     setGeneratedReturnLink(result.url);
+    if (result.savedRemotely) {
+      trackCustomEvent('card_created', { path: '/quick', cardId: result.slug, channel: 'quick_wish_return' });
+    }
     setIsGeneratingReturn(false);
 
     // Audio feedback

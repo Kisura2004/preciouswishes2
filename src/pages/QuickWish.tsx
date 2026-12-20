@@ -113,6 +113,9 @@ export default function QuickWish() {
 
     const fullUrl = result.url;
     setGeneratedLink(fullUrl);
+    if (result.savedRemotely) {
+      trackCustomEvent('card_created', { path: '/quick', cardId: result.slug, channel: 'quick_wish' });
+    }
 
     // Copy instantly to clipboard
     try {

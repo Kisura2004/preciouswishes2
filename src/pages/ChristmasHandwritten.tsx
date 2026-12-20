@@ -664,6 +664,8 @@ export default function ChristmasHandwritten() {
         return;
       }
 
+      trackCustomEvent('card_created', { path: '/christmas/handwritten', cardId: result.slug, channel: 'handwritten' });
+
       const baseOrigin = window.location.origin;
       setShareUrl(`${baseOrigin}/christmas/handwritten?c=${encodeURIComponent(result.slug)}`);
     } catch {

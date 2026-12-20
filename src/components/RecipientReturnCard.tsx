@@ -56,6 +56,9 @@ export default function RecipientReturnCard({ senderName = 'Friend', defaultOcca
     });
 
     setGeneratedLink(result.url);
+    if (result.savedRemotely) {
+      trackCustomEvent('card_created', { path: '/return-card', cardId: result.slug, channel: 'return_card' });
+    }
     setIsGenerating(false);
 
     try {

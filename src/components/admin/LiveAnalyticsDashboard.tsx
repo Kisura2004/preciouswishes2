@@ -61,6 +61,10 @@ export default function LiveAnalyticsDashboard() {
   const [summary, setSummary] = useState<AnalyticsSummary | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string>('');
+  const [authRequired, setAuthRequired] = useState<boolean>(false);
+  const [sessionUser, setSessionUser] = useState<string>('');
+  const [sessionPass, setSessionPass] = useState<string>('');
+  const [signingIn, setSigningIn] = useState<boolean>(false);
   const [hoveredDay, setHoveredDay] = useState<DailyPoint | null>(null);
   const [chartMetric, setChartMetric] = useState<'all' | 'visitors' | 'created' | 'shared'>('all');
 
@@ -68,9 +72,18 @@ export default function LiveAnalyticsDashboard() {
     setLoading(true);
     setError('');
     try {
-      const res = await fetch('/api/analytics/track?mode=summary', { cache: 'no-store' });
+      const res = await fetch('/api/analytics/track?mode=summary', {
+        cache: 'no-store',
+        credentials: 'include',
+      });
+      if (res.status === 401 || res.status === 403) {
+        setAuthRequired(true);
+        setSummary(null);
+        return;
+      }
       if (!res.ok) throw new Error('Could not load live analytics.');
       const json = await res.json();
+      setAuthRequired(false);
       setSummary(json);
     } catch (err: any) {
       setError(err?.message || 'Analytics unavailable right now.');
@@ -78,6 +91,30 @@ export default function LiveAnalyticsDashboard() {
       setLoading(false);
     }
   }, []);
+
+  const handleSessionUnlock = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSigningIn(true);
+    setError('');
+    try {
+      const res = await fetch('/api/weddings/admin?action=login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ username: sessionUser.trim(), password: sessionPass }),
+      });
+      if (!res.ok) {
+        setError('Invalid server admin credentials.');
+        return;
+      }
+      setSessionPass('');
+      await fetchSummary();
+    } catch {
+      setError('Could not establish admin session.');
+    } finally {
+      setSigningIn(false);
+    }
+  };
 
   useEffect(() => {
     fetchSummary();
@@ -169,6 +206,47 @@ export default function LiveAnalyticsDashboard() {
         <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-700">
           {error}
         </div>
+      )}
+
+      {authRequired && (
+        <form
+          onSubmit={handleSessionUnlock}
+          className="bg-white border border-amber-200 rounded-3xl p-6 shadow-sm space-y-4 max-w-md"
+        >
+          <div>
+            <h3 className="text-sm font-serif font-bold text-stone-900">
+              Admin Session Required for Live Analytics
+            </h3>
+            <p className="text-xs text-stone-500 mt-1">
+              Sign in with your server admin credentials to unlock private aggregate metrics.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input
+              type="text"
+              value={sessionUser}
+              onChange={(e) => setSessionUser(e.target.value)}
+              placeholder="Username"
+              required
+              className="px-3 py-2 rounded-xl border border-stone-300 text-xs"
+            />
+            <input
+              type="password"
+              value={sessionPass}
+              onChange={(e) => setSessionPass(e.target.value)}
+              placeholder="Password"
+              required
+              className="px-3 py-2 rounded-xl border border-stone-300 text-xs"
+            />
+          </div>
+          <button
+            type="submit"
+            disabled={signingIn}
+            className="px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+          >
+            {signingIn ? 'Verifying...' : 'Unlock Analytics'}
+          </button>
+        </form>
       )}
 
       {/* Top 6 KPI Cards */}

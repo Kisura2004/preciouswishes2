@@ -419,7 +419,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
       ${headerHtml}
       <main style="max-width: 1400px; margin: 0 auto; padding: 40px 24px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
         <h1 style="font-size: 42px; font-weight: 300; letter-spacing: -0.5px; text-align: center; margin-bottom: 16px; font-family: serif;">
-          Free Greeting Card Generator & Online Wish Maker
+          Handcrafted Digital Greeting Cards
         </h1>
         <p style="font-size: 17px; color: #57534e; text-align: center; max-width: 800px; margin: 0 auto 36px; font-weight: 300;">
           PreciousWishes is the ultimate free greeting card generator and online wish maker. Design personalized 3D folding cards, birthday wishes, congratulations cards, and holiday greetings with gentle ambient music and instant short links. Free with no hidden fees and zero personal data stored.
@@ -487,6 +487,24 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
             <li><strong>Share Instantly:</strong> Click "Make 3D & Share" to generate a short, secure share link under 50 characters. Send via WhatsApp, SMS, iMessage, or Email.</li>
           </ol>
         </article>
+
+        <section style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 16px; padding: 28px; margin-bottom: 40px;">
+          <h2 style="font-size: 22px; font-weight: bold; color: #1c1917; margin-bottom: 16px; font-family: serif;">Frequently Asked Questions</h2>
+          <div style="display: flex; flex-direction: column; gap: 14px; font-size: 14px; color: #44403c;">
+            <div>
+              <h3 style="font-size: 16px; font-weight: bold; color: #1c1917; margin: 0 0 4px 0;">What is PreciousWishes?</h3>
+              <p style="margin: 0;">PreciousWishes is a free digital greeting card studio and quick-wish platform combining tactile 3D folding envelopes, curated stationery typography, and soothing acoustic soundscapes without forced app installs or user accounts.</p>
+            </div>
+            <div>
+              <h3 style="font-size: 16px; font-weight: bold; color: #1c1917; margin: 0 0 4px 0;">Do recipients need an app or account to open cards?</h3>
+              <p style="margin: 0;">No. Recipients tap your short shareable link to watch the 3D wax-seal envelope open with animated particles and gentle background music directly in any phone or desktop browser.</p>
+            </div>
+            <div>
+              <h3 style="font-size: 16px; font-weight: bold; color: #1c1917; margin: 0 0 4px 0;">How does PreciousWishes protect card privacy?</h3>
+              <p style="margin: 0;">No account registration or email signup is ever needed. Short links (/c/slug) save only the card design you choose to send and are excluded from search engines via noindex and robots.txt, while legacy URL links continue working seamlessly.</p>
+            </div>
+          </div>
+        </section>
       </main>
       ${footerHtml}
     `;
@@ -521,7 +539,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
 
         <!-- TRUST MARKERS -->
         <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 36px; font-size: 12px; font-weight: bold; color: #15803d;">
-          <span style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 4px 14px; border-radius: 99px;">✓ 100% Free Forever</span>
+          <span style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 4px 14px; border-radius: 99px;">${kwKey === 'wedding-invitations' ? '✓ LKR 5,000 / 100 guests' : '✓ 100% Free Forever'}</span>
           <span style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 4px 14px; border-radius: 99px;">✓ Instant Shareable Links</span>
           <span style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 4px 14px; border-radius: 99px;">✓ Zero Personal Data Stored</span>
           <span style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 4px 14px; border-radius: 99px;">✓ No Apps or Sign-Up Needed</span>
@@ -538,7 +556,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
           <div style="margin-bottom: 24px;">
             <span style="font-size: 10px; font-family: monospace; font-weight: bold; text-transform: uppercase; letter-spacing: 0.1em; color: #92400e; background: #fef3c7; padding: 4px 12px; border-radius: 99px;">Seamless Workflow</span>
             <h2 style="font-size: 24px; font-weight: bold; font-family: serif; color: #1c1917; margin-top: 8px; margin-bottom: 6px;">How to Create &amp; Share in 3 Simple Steps</h2>
-            <p style="font-size: 14px; color: #78716c; margin: 0;">Zero friction, zero paywalls, and zero forced account registration.</p>
+            <p style="font-size: 14px; color: #78716c; margin: 0;">${kwKey === 'wedding-invitations' ? 'Simple one-time pricing (LKR 5,000 / 100 guests) — no guest app or login required.' : 'Zero friction, zero paywalls, and zero forced account registration.'}</p>
           </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
             <div style="background: #fff; padding: 22px; border-radius: 16px; border: 1px solid #e7e5e4;">
@@ -607,7 +625,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
             <tbody>
               <tr style="border-bottom: 1px solid #f5f5f4;">
                 <td style="padding: 12px 16px; font-weight: bold;">Cost</td>
-                <td style="padding: 12px 16px; color: #16a34a; font-weight: bold;">100% Free Forever</td>
+                <td style="padding: 12px 16px; color: #16a34a; font-weight: bold;">${kwKey === 'wedding-invitations' ? 'LKR 5,000 / 100 guests' : '100% Free Forever'}</td>
                 <td style="padding: 12px 16px; color: #78716c;">$4.99/mo subscription</td>
                 <td style="padding: 12px 16px; color: #78716c;">$5.00–$8.50 per card</td>
               </tr>
@@ -646,8 +664,11 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
           </div>
         </section>
 
-        <div style="text-align: center; margin-bottom: 40px;">
-          <a href="/${kwKey}" style="display: inline-block; background: #1c1917; color: #fff; padding: 16px 36px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 16px;">Launch Free ${kw.h1} Tool Now →</a>
+        <div style="text-align: center; margin-bottom: 40px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
+          ${kwKey === 'wedding-invitations'
+            ? `<a href="/weddings" style="display: inline-block; background: #1c1917; color: #fff; padding: 16px 36px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 16px;">Explore PreciousWeddings (LKR 5,000) →</a>
+               <a href="https://wa.me/94783790678?text=Hi%20PreciousWeddings!%20I%20would%20like%20to%20enquire%20about%20a%20digital%20wedding%20invitation%20package%20(LKR%205%2C000%20per%20100%20guest%20entries)." target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #25D366; color: #fff; padding: 16px 32px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 16px;">Enquire on WhatsApp</a>`
+            : `<a href="/${kwKey}" style="display: inline-block; background: #1c1917; color: #fff; padding: 16px 36px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 16px;">Launch Free ${kw.h1} Tool Now →</a>`}
         </div>
       </main>
       ${footerHtml}
@@ -959,7 +980,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
   // 4. FAQ PAGE
   if (p === "/faq") {
     const faqList = [
-      { cat: "General", q: "What is PreciousWishes.com?", a: "PreciousWishes is a modern digital greeting card platform and free e-wish generator. We combine physical-style 3D folding card physics with customizable ambient soundscapes, allowing anyone to design and deliver heartfelt cards instantly with no app downloads. Public browsing pages are supported by non-intrusive Google AdSense ads so greeting cards remain free, while private shared cards and PreciousWeddings invitations stay ad-free." },
+      { cat: "General", q: "What is PreciousWishes.com?", a: "PreciousWishes is a modern digital greeting card platform and free e-wish generator. We combine physical-style 3D folding card physics with customizable ambient soundscapes, allowing anyone to design and deliver heartfelt cards instantly with no app downloads. PreciousWishes is free to use and does not currently run ads on personal cards." },
       { cat: "General", q: "Is PreciousWishes completely free to use?", a: "Yes! Creating, customizing, 3D animating, and sharing digital greeting cards on PreciousWishes is 100% free with unlimited share link generation. There are no hidden subscription fees, paywalls, or forced account registrations." },
       { cat: "General", q: "What occasions are supported on PreciousWishes?", a: "We support National Girlfriend's Day (August 1st Special), Birthdays, Weddings, Anniversaries, Christmas & Holidays, Graduations, Get Well Soon, Thank You notes, Congratulations, and Custom personal milestones." },
       { cat: "Customization", q: "Can I customize the typography, stickers, and background images?", a: "Yes. Our interactive editor allows you to choose from curated Google Fonts (handwriting, serif, display, and sans-serif), customize font sizes, colors, text glow effects, add emoji stickers, and pick high-resolution background wallpapers or solid colors." },
@@ -1248,6 +1269,10 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
           <p style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #6E182A; font-weight: bold;">Sri Lankan Wedding Stationery</p>
           <h1 style="font-size: 38px; font-weight: bold; font-family: serif; margin: 8px 0 14px;">Digital Wedding Stationery for Sri Lanka</h1>
           <p style="font-size: 16px; color: #57534e; margin-bottom: 24px;">Private invitation sites tailored for Kandyan Poruwa Nekath timings, Traditional Homecomings, Western celebrations, and Military Sabre Arch weddings—bringing ceremony schedules, Google Map directions, calendar saving, and private table RSVP into one unlisted link.</p>
+          <p style="margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 12px;">
+            <a href="https://wa.me/94783790678?text=Hi%20PreciousWeddings!%20I%20would%20like%20to%20enquire%20about%20a%20digital%20wedding%20invitation%20package%20(LKR%205%2C000%20per%20100%20guest%20entries)." target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #25D366; color: #fff; padding: 10px 22px; border-radius: 99px; font-size: 13px; font-weight: bold; text-decoration: none;">WhatsApp Enquiry</a>
+            <a href="mailto:hello@preciouswishes.com?subject=Wedding%20Stationery%20Booking" style="display: inline-block; background: #24201C; color: #FAF8F4; padding: 10px 22px; border-radius: 99px; font-size: 13px; font-weight: bold; text-decoration: none;">Book via Email</a>
+          </p>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
             <img src="/assets/weddings/kandyan-couple-cartoon.webp" alt="Illustrated Kandyan wedding couple in Nilame and Osariya attire framed under a Poruwa arch" width="1200" height="896" style="max-width: 100%; height: auto; border: 1px solid #d6c5a3;" />
             <img src="/assets/weddings/traditional-couple-cartoon.webp" alt="Illustrated Traditional Sri Lankan wedding couple standing beside a lit brass Karthu Pahana oil lamp" width="1200" height="896" style="max-width: 100%; height: auto; border: 1px solid #d6c5a3;" />

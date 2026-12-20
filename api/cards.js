@@ -321,18 +321,6 @@ async function handler(req, res) {
       payload: body.payload
     });
     const summary = normalizeIncomingCard(body);
-    const sb = getSupabaseAdmin();
-    if (sb) {
-      sb.from("analytics_events").insert({
-        event_type: "card_created",
-        path: summary.themeId === "christmas-handwritten" ? "/christmas/handwritten" : "/create",
-        referrer: "App",
-        device: "desktop",
-        channel: summary.cardType || "studio"
-      }).then(() => {
-      }, () => {
-      });
-    }
     return res.status(200).json({
       slug: result.slug,
       id: result.slug,

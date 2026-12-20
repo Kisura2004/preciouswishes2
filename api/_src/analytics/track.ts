@@ -1,4 +1,5 @@
 import { getSupabaseAdmin, getCardCreationAnalytics } from '../../../src/lib/server/cardDb';
+import { getWeddingSessionFromRequest } from '../../../src/lib/server/weddingAuth';
 
 const ALLOWED_EVENTS = new Set([
   'pageview',
@@ -79,8 +80,12 @@ export default async function handler(req: any, res: any) {
     }
   }
 
-  // GET ?mode=summary: Strictly anonymized aggregate analytics (zero PII, zero names, zero messages)
+  // GET ?mode=summary: Admin-only strictly anonymized aggregate analytics (reject unauthenticated requests)
   if (req.method === 'GET') {
+    const session = getWeddingSessionFromRequest(req);
+    if (!session) {
+      return res.status(401).json({ error: 'Unauthorized: Admin session required to view analytics.' });
+    }
     try {
       const supabase = getSupabaseAdmin();
       const cards = await getCardCreationAnalytics();
