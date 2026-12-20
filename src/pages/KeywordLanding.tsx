@@ -557,7 +557,7 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
       },
       {
         q: 'Can I customize 3D wedding greeting cards for free too?',
-        a: 'Yes! You can customize 3D wedding wishes and congratulations cards completely free in the PreciousWishes Studio, or upgrade into full RSVP & table management via PreciousWeddings.'
+        a: 'Yes! Standard 3D wedding wishes and congratulations greeting cards in the PreciousWishes Studio are 100% free. The full PreciousWeddings digital invitation suite—with private RSVP, table seating, and venue maps—is a paid service priced at LKR 5,000 per 100 guest entries on /weddings.'
       },
       {
         q: 'Do guests need an app to view the digital wedding invitation?',
@@ -688,7 +688,7 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
 
   const canonicalUrl = `https://preciouswishes.com/${config.type}`;
 
-  // SEO Schema with WebApplication, AggregateRating, BreadcrumbList, and FAQPage
+  // SEO Schema with WebApplication, BreadcrumbList, and FAQPage
   const structuredSchema = [
     {
       "@context": "https://schema.org",
@@ -698,13 +698,6 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
       "url": canonicalUrl,
       "applicationCategory": "DesignApplication",
       "operatingSystem": "All",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "1480",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -712,7 +705,9 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
       },
       "featureList": [
         config.h1,
-        "100% Free Forever",
+        config.type === 'wedding-invitations'
+          ? 'Free Greeting Cards • Paid Invitations (LKR 5,000 / 100 Entries)'
+          : '100% Free Forever',
         "Instant Shareable Links",
         "Zero Personal Data Stored",
         "3D Folding Animation",
@@ -835,7 +830,11 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
             <div className="flex flex-wrap items-center justify-center gap-4 pt-2 text-xs font-semibold text-white/95">
               <span className="flex items-center gap-1.5 bg-black/20 px-3 py-1.5 rounded-full backdrop-blur-sm">
                 <CheckCircle2 size={14} className="text-emerald-300" />
-                <span>100% Free Forever</span>
+                <span>
+                  {config.type === 'wedding-invitations'
+                    ? 'Free Cards • Paid Invites LKR 5,000 / 100 Guests'
+                    : '100% Free Forever'}
+                </span>
               </span>
               <span className="flex items-center gap-1.5 bg-black/20 px-3 py-1.5 rounded-full backdrop-blur-sm">
                 <CheckCircle2 size={14} className="text-emerald-300" />

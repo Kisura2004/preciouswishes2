@@ -9,6 +9,7 @@ async function getIndexHtmlTemplate(origin: string): Promise<string> {
   if (cachedTemplateHtml) return cachedTemplateHtml;
 
   const candidates = [
+    path.join(process.cwd(), 'dist', 'spa.html'),
     path.join(process.cwd(), 'dist', 'index.html'),
     path.join(process.cwd(), 'index.html'),
   ];
@@ -27,10 +28,13 @@ async function getIndexHtmlTemplate(origin: string): Promise<string> {
     }
   }
 
-  // Fallback for serverless environments where dist/index.html is served statically from CDN
-  const res = await fetch(`${origin}/index.html`);
+  // Fallback for serverless environments where dist/spa.html is served statically from CDN
+  let res = await fetch(`${origin}/spa.html`);
   if (!res.ok) {
-    throw new Error(`Unable to fetch base index.html template (${res.status})`);
+    res = await fetch(`${origin}/index.html`);
+  }
+  if (!res.ok) {
+    throw new Error(`Unable to fetch base SPA template (${res.status})`);
   }
   const fetched = await res.text();
   cachedTemplateHtml = fetched;

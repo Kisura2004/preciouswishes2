@@ -55,7 +55,12 @@ export function usePageTracker() {
  * Helper to record high-intent custom events (e.g. card creation, card shares).
  */
 export function trackCustomEvent(
-  eventType: 'card_created' | 'card_opened' | 'card_shared',
+  eventType:
+    | 'card_created'
+    | 'card_opened'
+    | 'card_shared'
+    | 'return_card_clicked'
+    | 'weddings_whatsapp_clicked',
   details?: { path?: string; cardId?: string; channel?: string }
 ) {
   if (typeof window === 'undefined') return;
@@ -70,6 +75,7 @@ export function trackCustomEvent(
     eventType,
     path: details?.path || window.location.pathname,
     referrer: details?.channel || 'App',
+    channel: details?.channel || '',
     device,
     cardId: details?.cardId,
     timestamp: new Date().toISOString()

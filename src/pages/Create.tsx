@@ -70,6 +70,7 @@ import { compressImageBase64, getImageDimensions, adaptElementsForRatio } from '
 import { createShortCard } from '../lib/cardApi';
 import { exportCardAsImage, CardExportResult } from '../utils/cardExporter';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
+import { trackCustomEvent } from '../hooks/usePageTracker';
 import EmojiImage from '../components/EmojiImage';
 import { ASSET_CATEGORIES, STICKERS_GALLERY } from '../data/bespokeStickers';
 import { BlurUpImage } from '../components/BlurUpImage';
@@ -2932,6 +2933,7 @@ export default function Create() {
                   try {
                     await navigator.clipboard.writeText(shareConfig.url);
                     setShareConfig({ ...shareConfig, copied: true });
+                    trackCustomEvent('card_shared', { path: '/create', channel: 'copy' });
                   } catch { }
                 }}
                 className="px-3 py-1.5 bg-stone-900 hover:bg-stone-800 text-white rounded-lg text-xs font-bold cursor-pointer transition shadow-3xs shrink-0 flex items-center gap-1 active:scale-95"
@@ -2959,6 +2961,7 @@ export default function Create() {
                         text: `✨ I made a personalized ${currentOccasionObj.label.toLowerCase()} card for you on PreciousWishes! Tap to unwrap your 3D envelope & music:`,
                         url: shareConfig.url
                       });
+                      trackCustomEvent('card_shared', { path: '/create', channel: 'native_share' });
                     } catch {
                       // ignore cancelled share
                     }
@@ -2974,6 +2977,7 @@ export default function Create() {
                 href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`✨ I sent you a personalized card on PreciousWishes!\nTap to open your 3D envelope & music: ${shareConfig.url}`)}`}
                 target="_blank"
                 rel="noreferrer"
+                onClick={() => trackCustomEvent('card_shared', { path: '/create', channel: 'whatsapp' })}
                 className="flex-1 py-2 px-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer border border-emerald-200 active:scale-95 text-center"
               >
                 <span>WhatsApp</span>

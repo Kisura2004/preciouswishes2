@@ -458,6 +458,7 @@ var cachedTemplateHtml = null;
 async function getIndexHtmlTemplate(origin) {
   if (cachedTemplateHtml) return cachedTemplateHtml;
   const candidates = [
+    import_path2.default.join(process.cwd(), "dist", "spa.html"),
     import_path2.default.join(process.cwd(), "dist", "index.html"),
     import_path2.default.join(process.cwd(), "index.html")
   ];
@@ -473,9 +474,12 @@ async function getIndexHtmlTemplate(origin) {
     } catch {
     }
   }
-  const res = await fetch(`${origin}/index.html`);
+  let res = await fetch(`${origin}/spa.html`);
   if (!res.ok) {
-    throw new Error(`Unable to fetch base index.html template (${res.status})`);
+    res = await fetch(`${origin}/index.html`);
+  }
+  if (!res.ok) {
+    throw new Error(`Unable to fetch base SPA template (${res.status})`);
   }
   const fetched = await res.text();
   cachedTemplateHtml = fetched;

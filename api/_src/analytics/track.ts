@@ -1,6 +1,13 @@
 import { getSupabaseAdmin, getCardCreationAnalytics } from '../../../src/lib/server/cardDb';
 
-const ALLOWED_EVENTS = new Set(['pageview', 'card_created', 'card_shared', 'card_opened']);
+const ALLOWED_EVENTS = new Set([
+  'pageview',
+  'card_created',
+  'card_shared',
+  'card_opened',
+  'return_card_clicked',
+  'weddings_whatsapp_clicked',
+]);
 const ALLOWED_DEVICES = new Set(['mobile', 'desktop', 'tablet']);
 
 function sanitizePath(raw: unknown): string {

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Check, Heart, ArrowRight } from 'lucide-react';
 import { createShortCard } from '../lib/cardApi';
+import { trackCustomEvent } from '../hooks/usePageTracker';
 import { globalSynth } from '../utils/audioSynth';
 import { CatHeartLogo } from './CatHeartLogo';
 
@@ -66,12 +67,14 @@ export default function RecipientReturnCard({ senderName = 'Friend', defaultOcca
     if (!generatedLink) return;
     navigator.clipboard.writeText(generatedLink).then(() => {
       setIsCopied(true);
+      trackCustomEvent('card_shared', { path: '/return-card', channel: 'copy' });
       setTimeout(() => setIsCopied(false), 2500);
     });
   };
 
   const shareWhatsApp = () => {
     if (!generatedLink) return;
+    trackCustomEvent('card_shared', { path: '/return-card', channel: 'whatsapp' });
     const forName = recipientName.trim() || senderName;
     const text = encodeURIComponent(`Hi ${forName}! I sent you a greeting card back on PreciousWishes! Open your card here: ${generatedLink}`);
     window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
@@ -98,7 +101,10 @@ export default function RecipientReturnCard({ senderName = 'Friend', defaultOcca
 
           <button
             type="button"
-            onClick={() => setIsOpen(true)}
+            onClick={() => {
+              trackCustomEvent('return_card_clicked', { path: window.location.pathname, channel: 'card_view' });
+              setIsOpen(true);
+            }}
             className="w-full sm:w-auto px-5 py-2.5 rounded-full bg-stone-950 hover:bg-stone-850 text-white font-bold text-xs transition cursor-pointer shrink-0 shadow-sm flex items-center justify-center gap-1.5"
           >
             <span>Send a Card Back</span>

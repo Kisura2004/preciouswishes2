@@ -301,8 +301,8 @@ export const KEYWORD_CONFIGS_SERVER: Record<string, KeywordServerConfig> = {
       { title: "Match Theme to Your Ceremony", desc: "Choose Kandyan, Traditional, Western, or Military aesthetics inside PreciousWeddings, or customize free 3D wedding cards in our Studio." }
     ],
     faqs: [
-      { q: "How does the WhatsApp wedding invitation with RSVP work?", a: "PreciousWeddings generates a clean short link you can paste into WhatsApp. Guests open your 3D animated invitation in any browser and submit their RSVP instantly." },
-      { q: "Can I also design free 3D wedding greeting cards?", a: "Yes! Browse our free 3D wedding card templates or open PreciousWeddings for full invitation and RSVP management." }
+      { q: "How does the WhatsApp wedding invitation with RSVP work?", a: "PreciousWeddings generates a clean short link you can paste into WhatsApp. Guests open your 3D animated invitation in any browser and submit their RSVP instantly. PreciousWeddings is a paid service at LKR 5,000 per 100 guest entries (see /weddings)." },
+      { q: "Can I also design free 3D wedding greeting cards?", a: "Yes! Wedding greeting cards and congratulations cards in the PreciousWishes Studio are 100% free, while the full PreciousWeddings invitation, table seating, and RSVP management service on /weddings is LKR 5,000 per 100 guest entries." }
     ]
   },
   "anniversary-wishes": {
@@ -959,7 +959,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
   // 4. FAQ PAGE
   if (p === "/faq") {
     const faqList = [
-      { cat: "General", q: "What is PreciousWishes.com?", a: "PreciousWishes is a modern digital greeting card platform and free e-wish generator. We combine physical-style 3D folding card physics with customizable ambient soundscapes, allowing anyone to design and deliver heartfelt cards instantly without ads or app downloads." },
+      { cat: "General", q: "What is PreciousWishes.com?", a: "PreciousWishes is a modern digital greeting card platform and free e-wish generator. We combine physical-style 3D folding card physics with customizable ambient soundscapes, allowing anyone to design and deliver heartfelt cards instantly with no app downloads. Public browsing pages are supported by non-intrusive Google AdSense ads so greeting cards remain free, while private shared cards and PreciousWeddings invitations stay ad-free." },
       { cat: "General", q: "Is PreciousWishes completely free to use?", a: "Yes! Creating, customizing, 3D animating, and sharing digital greeting cards on PreciousWishes is 100% free with unlimited share link generation. There are no hidden subscription fees, paywalls, or forced account registrations." },
       { cat: "General", q: "What occasions are supported on PreciousWishes?", a: "We support National Girlfriend's Day (August 1st Special), Birthdays, Weddings, Anniversaries, Christmas & Holidays, Graduations, Get Well Soon, Thank You notes, Congratulations, and Custom personal milestones." },
       { cat: "Customization", q: "Can I customize the typography, stickers, and background images?", a: "Yes. Our interactive editor allows you to choose from curated Google Fonts (handwriting, serif, display, and sans-serif), customize font sizes, colors, text glow effects, add emoji stickers, and pick high-resolution background wallpapers or solid colors." },

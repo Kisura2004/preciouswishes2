@@ -145,7 +145,14 @@ async function getCardCreationAnalytics() {
 }
 
 // api/_src/analytics/track.ts
-var ALLOWED_EVENTS = /* @__PURE__ */ new Set(["pageview", "card_created", "card_shared", "card_opened"]);
+var ALLOWED_EVENTS = /* @__PURE__ */ new Set([
+  "pageview",
+  "card_created",
+  "card_shared",
+  "card_opened",
+  "return_card_clicked",
+  "weddings_whatsapp_clicked"
+]);
 var ALLOWED_DEVICES = /* @__PURE__ */ new Set(["mobile", "desktop", "tablet"]);
 function sanitizePath(raw) {
   if (typeof raw !== "string") return "/";

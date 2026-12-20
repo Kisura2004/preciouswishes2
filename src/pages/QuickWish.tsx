@@ -9,6 +9,7 @@ import {
   Eye
 } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
+import { trackCustomEvent } from '../hooks/usePageTracker';
 import { QUICK_BUILD_TEMPLATES, QuickTemplate } from '../constants';
 import { CardTemplatePreview } from '../components/CardTemplatePreview';
 import { TemplatePreviewModal } from '../components/TemplatePreviewModal';
@@ -141,12 +142,14 @@ export default function QuickWish() {
     if (!generatedLink) return;
     navigator.clipboard.writeText(generatedLink).then(() => {
       setIsCopied(true);
+      trackCustomEvent('card_shared', { path: '/quick', channel: 'copy' });
       setTimeout(() => setIsCopied(false), 2500);
     });
   };
 
   const handleShareWhatsApp = () => {
     if (!generatedLink) return;
+    trackCustomEvent('card_shared', { path: '/quick', channel: 'whatsapp' });
     const nameStr = recipientName.trim() ? `Hi ${recipientName.trim()}! ` : '';
     const text = encodeURIComponent(`${nameStr}I sent a special celebration gift box for you on PreciousWishes! Unwrap it here: ${generatedLink}`);
     window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');

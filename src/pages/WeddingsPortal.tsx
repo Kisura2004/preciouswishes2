@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
+import { trackCustomEvent } from '../hooks/usePageTracker';
 import { WEDDING_THEMES, WeddingCoverMode, WeddingDesignTheme } from '../lib/weddingTypes';
 import {
   buildCoupleMonogram,
@@ -13,6 +14,15 @@ import {
 } from '../components/weddings/WeddingStationery';
 
 const THEME_ORDER: WeddingDesignTheme[] = ['kandyan', 'traditional', 'western', 'military'];
+
+// Reuses the WhatsApp number configured in Contact.tsx (+94 783790678); override via VITE_WEDDINGS_WHATSAPP_NUMBER if needed.
+const WEDDINGS_WHATSAPP_NUMBER = (
+  ((import.meta as unknown as { env?: Record<string, string | undefined> }).env
+    ?.VITE_WEDDINGS_WHATSAPP_NUMBER) || '94783790678'
+).replace(/[^\d]/g, '');
+const WEDDINGS_WHATSAPP_HREF = `https://wa.me/${WEDDINGS_WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  'Hi PreciousWeddings! I would like to enquire about a digital wedding invitation package (LKR 5,000 per 100 guest entries).'
+)}`;
 
 interface EditionDisplay {
   shortLabel: string;
@@ -288,6 +298,20 @@ export default function WeddingsPortal() {
                   className="px-6 py-3.5 sm:py-3 rounded-full bg-white hover:bg-[#F1EDE5] text-[#181615] border border-[#DBD4C6] text-xs font-semibold uppercase tracking-[0.14em] transition text-center"
                 >
                   LKR 5,000 Flat
+                </a>
+                <a
+                  href={WEDDINGS_WHATSAPP_HREF}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackCustomEvent('weddings_whatsapp_clicked', {
+                      path: '/weddings',
+                      channel: 'whatsapp_hero',
+                    })
+                  }
+                  className="px-6 py-3.5 sm:py-3 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-semibold uppercase tracking-[0.14em] transition shadow-sm text-center"
+                >
+                  WhatsApp Enquiry
                 </a>
               </div>
 
@@ -583,12 +607,26 @@ export default function WeddingsPortal() {
                 <p className="text-xs text-[#6B645B]">
                   Flat fee for up to 100 guest entries (+5,000 per extra 100).
                 </p>
-                <div className="pt-2">
+                <div className="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-2.5">
                   <a
                     href="mailto:hello@preciouswishes.com?subject=Wedding%20Stationery%20Booking%20(5%2C000%20%2F%20100%20Entries)"
                     className="inline-block px-7 py-3 rounded-full bg-[#24201C] hover:bg-[#12100E] text-[#FAF8F4] text-xs font-semibold uppercase tracking-[0.16em] transition"
                   >
                     Reserve Your Date
+                  </a>
+                  <a
+                    href={WEDDINGS_WHATSAPP_HREF}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      trackCustomEvent('weddings_whatsapp_clicked', {
+                        path: '/weddings',
+                        channel: 'whatsapp_pricing',
+                      })
+                    }
+                    className="inline-block px-7 py-3 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-semibold uppercase tracking-[0.16em] transition"
+                  >
+                    WhatsApp Enquiry
                   </a>
                 </div>
               </div>

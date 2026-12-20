@@ -17,6 +17,11 @@ async function prerenderSSG() {
 
   const baseTemplate = fs.readFileSync(indexHtmlPath, 'utf8');
 
+  // Preserve a clean empty SPA shell at dist/spa.html for dynamic private routes (/c/:slug, /v/:slug, etc.),
+  // while writing the full pre-rendered homepage HTML directly into dist/index.html so Vercel serves it at '/'.
+  const spaTemplate = baseTemplate.replace(/(src|href)=["']\.\/assets\//g, '$1="/assets/');
+  fs.writeFileSync(path.join(distDir, 'spa.html'), spaTemplate, 'utf8');
+
   // 1. Fetch all routes from the dynamic sitemap
   const sitemapResult = generateSitemap({
     baseUrl: 'https://preciouswishes.com'
@@ -51,9 +56,9 @@ async function prerenderSSG() {
       let outFilePath: string;
 
       if (route === '/' || route === '') {
-        // Keep dist/index.html clean as the SPA fallback for dynamic private routes (/w/:id, /c/:id),
-        // while writing full pre-rendered publisher HTML for '/' to dist/home.html (served via vercel.json rewrite).
-        outFilePath = path.join(distDir, 'home.html');
+        // Write full pre-rendered homepage HTML directly to dist/index.html so hosts/CDNs (including Vercel)
+        // serve readable semantic HTML at '/' instead of shadowing rewrites with an empty SPA shell.
+        outFilePath = path.join(distDir, 'index.html');
       } else if (route === '/404') {
         outFilePath = path.join(distDir, '404.html');
       } else {

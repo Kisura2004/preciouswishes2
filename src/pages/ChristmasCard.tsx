@@ -24,6 +24,7 @@ import { createShortCard, fetchCardBySlug } from '../lib/cardApi';
 import type { StoredCardRecord } from '../types';
 import { globalSynth } from '../utils/audioSynth';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
+import { trackCustomEvent } from '../hooks/usePageTracker';
 import { useSiteConfig, getResolvedFestivalYear } from '../context/SiteConfigContext';
 import { SnowfallAnimationLayer } from '../components/ChristmasAssets';
 import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
@@ -363,6 +364,7 @@ export default function ChristmasCard({ initialCard }: { initialCard?: StoredCar
           text: `${activeSender} sent you a personalized 3D Christmas card on PreciousWishes!`,
           url: generatedLink,
         });
+        trackCustomEvent('card_shared', { path: '/christmas', channel: 'native_share' });
         return;
       } catch {
         // Fallback cleanly to clipboard copy
@@ -375,6 +377,7 @@ export default function ChristmasCard({ initialCard }: { initialCard?: StoredCar
     if (!generatedLink) return;
     navigator.clipboard.writeText(generatedLink).then(() => {
       setIsCopied(true);
+      trackCustomEvent('card_shared', { path: '/christmas', channel: 'copy' });
       setTimeout(() => setIsCopied(false), 3000);
     }).catch(() => { });
   };
@@ -939,6 +942,7 @@ export default function ChristmasCard({ initialCard }: { initialCard?: StoredCar
                 href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`Merry Christmas ${activeRecipient}! I made a special interactive holiday card for you with falling snow and 3D envelope: ${generatedLink}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackCustomEvent('card_shared', { path: '/christmas', channel: 'whatsapp' })}
                 className="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold text-center transition flex items-center justify-center gap-1.5 shadow-sm"
               >
                 <Share2 size={13} />

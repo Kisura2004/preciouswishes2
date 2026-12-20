@@ -10,6 +10,7 @@ import {
 import { globalSynth } from '../utils/audioSynth';
 import { CatHeartLogo } from './CatHeartLogo';
 import { createShortCard } from '../lib/cardApi';
+import { trackCustomEvent } from '../hooks/usePageTracker';
 import { QUICK_BUILD_TEMPLATES } from '../constants';
 import { CardTemplatePreview } from './CardTemplatePreview';
 
@@ -420,6 +421,7 @@ export default function QuickWishUnwrapExperience({ wish }: QuickWishUnwrapProps
   // Reciprocal card generator handler
   const handleCreateReturnWish = async (e: React.FormEvent) => {
     e.preventDefault();
+    trackCustomEvent('return_card_clicked', { path: '/quick', channel: 'quick_wish_return' });
     const myName = returnSenderName.trim() || 'Your Friend';
     const forName = returnRecipientName.trim() || wish.senderName || 'Friend';
 
@@ -455,12 +457,14 @@ export default function QuickWishUnwrapExperience({ wish }: QuickWishUnwrapProps
     if (!generatedReturnLink) return;
     navigator.clipboard.writeText(generatedReturnLink).then(() => {
       setIsCopiedReturn(true);
+      trackCustomEvent('card_shared', { path: '/quick', channel: 'return_copy' });
       setTimeout(() => setIsCopiedReturn(false), 2500);
     });
   };
 
   const shareWhatsApp = () => {
     if (!generatedReturnLink) return;
+    trackCustomEvent('card_shared', { path: '/quick', channel: 'return_whatsapp' });
     const forName = returnRecipientName.trim() || wish.senderName;
     const text = encodeURIComponent(`Hi ${forName}! I sent a special wish card back to you on PreciousWishes! Unwrap your gift here: ${generatedReturnLink}`);
     window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
