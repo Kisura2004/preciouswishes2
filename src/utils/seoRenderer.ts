@@ -1472,38 +1472,38 @@ export function renderHtmlWithSeo(reqPath: string, rawHtml: string, hostHeader?:
   }
 
   // Twitter Card Tags (summary_large_image)
-  if (html.includes('property="twitter:card"')) {
-    html = html.replace(/<meta property="twitter:card" content=".*?" \/>/s, `<meta property="twitter:card" content="summary_large_image" />`);
+  if (html.includes('name="twitter:card"') || html.includes('property="twitter:card"')) {
+    html = html.replace(/<meta (?:name|property)="twitter:card" content=".*?" \/>/s, `<meta name="twitter:card" content="summary_large_image" />`);
   } else {
-    html = html.replace("</head>", `\n    <meta property="twitter:card" content="summary_large_image" />\n  </head>`);
+    html = html.replace("</head>", `\n    <meta name="twitter:card" content="summary_large_image" />\n  </head>`);
   }
 
-  if (html.includes('property="twitter:url"')) {
-    html = html.replace(/<meta property="twitter:url" content=".*?" \/>/s, `<meta property="twitter:url" content="${meta.canonicalUrl}" />`);
+  if (html.includes('name="twitter:url"') || html.includes('property="twitter:url"')) {
+    html = html.replace(/<meta (?:name|property)="twitter:url" content=".*?" \/>/s, `<meta name="twitter:url" content="${meta.canonicalUrl}" />`);
   } else {
-    html = html.replace("</head>", `\n    <meta property="twitter:url" content="${meta.canonicalUrl}" />\n  </head>`);
+    html = html.replace("</head>", `\n    <meta name="twitter:url" content="${meta.canonicalUrl}" />\n  </head>`);
   }
 
-  if (html.includes('property="twitter:title"')) {
-    html = html.replace(/<meta property="twitter:title" content=".*?" \/>/s, `<meta property="twitter:title" content="${meta.title}" />`);
+  if (html.includes('name="twitter:title"') || html.includes('property="twitter:title"')) {
+    html = html.replace(/<meta (?:name|property)="twitter:title" content=".*?" \/>/s, `<meta name="twitter:title" content="${meta.title}" />`);
   } else {
-    html = html.replace("</head>", `\n    <meta property="twitter:title" content="${meta.title}" />\n  </head>`);
+    html = html.replace("</head>", `\n    <meta name="twitter:title" content="${meta.title}" />\n  </head>`);
   }
 
-  if (html.includes('property="twitter:description"')) {
-    html = html.replace(/<meta property="twitter:description" content=".*?" \/>/s, `<meta property="twitter:description" content="${meta.description}" />`);
+  if (html.includes('name="twitter:description"') || html.includes('property="twitter:description"')) {
+    html = html.replace(/<meta (?:name|property)="twitter:description" content=".*?" \/>/s, `<meta name="twitter:description" content="${meta.description}" />`);
   } else {
-    html = html.replace("</head>", `\n    <meta property="twitter:description" content="${meta.description}" />\n  </head>`);
+    html = html.replace("</head>", `\n    <meta name="twitter:description" content="${meta.description}" />\n  </head>`);
   }
 
-  if (html.includes('property="twitter:image"')) {
-    html = html.replace(/<meta property="twitter:image" content=".*?" \/>/s, `<meta property="twitter:image" content="${meta.ogImage}" />`);
+  if (html.includes('name="twitter:image"') || html.includes('property="twitter:image"')) {
+    html = html.replace(/<meta (?:name|property)="twitter:image" content=".*?" \/>/s, `<meta name="twitter:image" content="${meta.ogImage}" />`);
   } else {
-    html = html.replace("</head>", `\n    <meta property="twitter:image" content="${meta.ogImage}" />\n  </head>`);
+    html = html.replace("</head>", `\n    <meta name="twitter:image" content="${meta.ogImage}" />\n  </head>`);
   }
 
-  if (html.includes('property="twitter:image:alt"')) {
-    html = html.replace(/<meta property="twitter:image:alt" content=".*?" \/>/s, `<meta property="twitter:image:alt" content="${meta.ogImageAlt}" />`);
+  if (html.includes('name="twitter:image:alt"') || html.includes('property="twitter:image:alt"')) {
+    html = html.replace(/<meta (?:name|property)="twitter:image:alt" content=".*?" \/>/s, `<meta name="twitter:image:alt" content="${meta.ogImageAlt}" />`);
   }
 
   // Favicon & Web Manifest Injection (unified 48px multiples + SVG matching index.html)

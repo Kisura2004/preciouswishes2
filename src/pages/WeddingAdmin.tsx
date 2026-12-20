@@ -48,6 +48,7 @@ import {
   optimizeWeddingCoverImage,
   OptimizedCoverImageResult,
 } from '../lib/weddingImageOptimizer';
+import WeddingPageCustomizerModal from '../components/weddings/WeddingPageCustomizerModal';
 
 interface ParsedGuestDraft {
   full_name: string;
@@ -204,17 +205,8 @@ export default function WeddingAdmin() {
   const [createdBanner, setCreatedBanner] = useState<WeddingWithStats | null>(null);
   const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
 
-  // Edit Existing Wedding Theme / Opening Cover Modal State
-  const [appearanceModal, setAppearanceModal] = useState<{
-    wedding: WeddingWithStats;
-    designTheme: WeddingDesignTheme;
-    coverMode: WeddingCoverMode;
-    existingCoverUrl: string;
-    optimizedCover: OptimizedCoverImageResult | null;
-    optimizing: boolean;
-    saving: boolean;
-    error: string;
-  } | null>(null);
+  // Full Live-Preview Page Customizer Modal State
+  const [customizerWedding, setCustomizerWedding] = useState<WeddingWithStats | null>(null);
 
   // Live Guest Inspector Modal State
   const [inspectModal, setInspectModal] = useState<{
@@ -564,95 +556,6 @@ export default function WeddingAdmin() {
       setCoverError(err?.message || 'Failed to optimize cover image.');
     } finally {
       setOptimizingCover(false);
-    }
-  };
-
-  const handleAppearanceCoverFile = async (file: File | null | undefined) => {
-    if (!file || !appearanceModal) return;
-    const targetWeddingId = appearanceModal.wedding.id;
-    setAppearanceModal((prev) =>
-      prev && prev.wedding.id === targetWeddingId
-        ? { ...prev, optimizing: true, error: '' }
-        : prev
-    );
-    try {
-      const result = await optimizeWeddingCoverImage(file);
-      setAppearanceModal((prev) =>
-        prev && prev.wedding.id === targetWeddingId
-          ? { ...prev, optimizedCover: result, coverMode: 'image', optimizing: false }
-          : prev
-      );
-    } catch (err: any) {
-      setAppearanceModal((prev) =>
-        prev && prev.wedding.id === targetWeddingId
-          ? { ...prev, optimizing: false, error: err?.message || 'Failed to optimize image.' }
-          : prev
-      );
-    }
-  };
-
-  const handleSaveAppearanceModal = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!appearanceModal) return;
-
-    if (
-      appearanceModal.coverMode === 'image' &&
-      !appearanceModal.optimizedCover?.dataUrl &&
-      !appearanceModal.existingCoverUrl
-    ) {
-      setAppearanceModal((prev) =>
-        prev ? { ...prev, error: 'Please select a cover image or switch to Pattern (Default).' } : null
-      );
-      return;
-    }
-
-    setAppearanceModal((prev) => (prev ? { ...prev, saving: true, error: '' } : null));
-    try {
-      const bodyPayload: Record<string, any> = {
-        id: appearanceModal.wedding.id,
-        design_theme: appearanceModal.designTheme,
-        cover_mode: appearanceModal.coverMode,
-      };
-      if (appearanceModal.coverMode === 'image') {
-        if (appearanceModal.optimizedCover?.dataUrl) {
-          bodyPayload.cover_image_data = appearanceModal.optimizedCover.dataUrl;
-        } else {
-          bodyPayload.cover_image_url = appearanceModal.existingCoverUrl;
-        }
-      }
-
-      const res = await fetch('/api/weddings/admin', {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify(bodyPayload),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setAppearanceModal((prev) =>
-          prev ? { ...prev, saving: false, error: data.error || 'Failed to update appearance.' } : null
-        );
-        return;
-      }
-
-      const updated = data.wedding;
-      setWeddings((prev) =>
-        prev.map((w) =>
-          w.id === updated.id
-            ? {
-                ...w,
-                design_theme: updated.design_theme,
-                cover_mode: updated.cover_mode,
-                cover_image_url: updated.cover_image_url,
-              }
-            : w
-        )
-      );
-      setAppearanceModal(null);
-    } catch (err: any) {
-      setAppearanceModal((prev) =>
-        prev ? { ...prev, saving: false, error: err?.message || 'Network error updating appearance.' } : null
-      );
     }
   };
 
@@ -1056,25 +959,11 @@ export default function WeddingAdmin() {
 
                           <button
                             type="button"
-                            onClick={() =>
-                              setAppearanceModal({
-                                wedding: w,
-                                designTheme: w.design_theme,
-                                coverMode:
-                                  w.cover_mode === 'image' && w.cover_image_url
-                                    ? 'image'
-                                    : 'pattern',
-                                existingCoverUrl: w.cover_image_url || '',
-                                optimizedCover: null,
-                                optimizing: false,
-                                saving: false,
-                                error: '',
-                              })
-                            }
+                            onClick={() => setCustomizerWedding(w)}
                             className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-stone-50 border border-stone-200 text-xs font-semibold text-stone-700 transition cursor-pointer"
                           >
                             <Palette size={13} />
-                            <span>Theme &amp; Cover</span>
+                            <span>Customize Page</span>
                           </button>
 
                           <button
@@ -1822,178 +1711,17 @@ export default function WeddingAdmin() {
         </div>
       )}
 
-      {/* Edit Theme & Opening Cover Modal */}
-      {appearanceModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <form
-            onSubmit={handleSaveAppearanceModal}
-            className="bg-white rounded-3xl max-w-xl w-full border border-stone-200 shadow-2xl overflow-hidden"
-          >
-            <div className="px-6 py-4 border-b border-stone-200 flex items-center justify-between gap-4">
-              <div>
-                <h3 className="text-lg font-serif font-bold text-stone-900">
-                  {appearanceModal.wedding.couple_names} — Theme &amp; Opening Cover
-                </h3>
-                <p className="text-xs text-stone-500 font-mono">
-                  /{appearanceModal.wedding.slug}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setAppearanceModal(null)}
-                className="p-2 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-stone-100 cursor-pointer"
-              >
-                <X size={18} />
-              </button>
-            </div>
-
-            <div className="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
-              <div className="space-y-2">
-                <label className="block text-xs font-semibold text-stone-700">
-                  Card Stationery Theme
-                </label>
-                <div className="grid grid-cols-2 gap-2.5">
-                  {WEDDING_THEMES.map((t) => {
-                    const active = appearanceModal.designTheme === t.id;
-                    return (
-                      <button
-                        key={t.id}
-                        type="button"
-                        onClick={() =>
-                          setAppearanceModal((prev) =>
-                            prev ? { ...prev, designTheme: t.id } : null
-                          )
-                        }
-                        className={`p-3 rounded-xl border text-left transition cursor-pointer ${
-                          active
-                            ? 'border-stone-900 bg-[#FAF8F4]'
-                            : 'border-stone-200 hover:border-stone-300 bg-white'
-                        }`}
-                      >
-                        <div className="text-xs font-serif font-bold text-stone-900">{t.name}</div>
-                        <div className="text-[10px] text-stone-500">{t.subtitle}</div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div className="space-y-2.5">
-                <label className="block text-xs font-semibold text-stone-700">
-                  Opening Cover Mode
-                </label>
-                <div className="grid grid-cols-2 gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setAppearanceModal((prev) =>
-                        prev ? { ...prev, coverMode: 'pattern', error: '' } : null
-                      )
-                    }
-                    className={`p-3 rounded-xl border text-left transition cursor-pointer ${
-                      appearanceModal.coverMode === 'pattern'
-                        ? 'border-stone-900 bg-[#FAF8F4]'
-                        : 'border-stone-200 hover:border-stone-300 bg-white'
-                    }`}
-                  >
-                    <div className="text-xs font-bold text-stone-900">Pattern Reveal (Default)</div>
-                    <div className="text-[11px] text-stone-500">Zero payload theme pattern</div>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setAppearanceModal((prev) =>
-                        prev ? { ...prev, coverMode: 'image', error: '' } : null
-                      )
-                    }
-                    className={`p-3 rounded-xl border text-left transition cursor-pointer ${
-                      appearanceModal.coverMode === 'image'
-                        ? 'border-stone-900 bg-[#FAF8F4]'
-                        : 'border-stone-200 hover:border-stone-300 bg-white'
-                    }`}
-                  >
-                    <div className="text-xs font-bold text-stone-900">Custom Cover Photo</div>
-                    <div className="text-[11px] text-stone-500">Auto-optimized WebP photo</div>
-                  </button>
-                </div>
-
-                {appearanceModal.coverMode === 'image' && (
-                  <div className="rounded-xl border border-stone-200 bg-[#FAF8F4] p-4 space-y-3">
-                    {(appearanceModal.optimizedCover?.dataUrl ||
-                      appearanceModal.existingCoverUrl) && (
-                      <div className="flex items-center gap-3">
-                        <img
-                          src={
-                            appearanceModal.optimizedCover?.dataUrl ||
-                            appearanceModal.existingCoverUrl
-                          }
-                          alt="Current wedding cover preview"
-                          className="w-20 h-14 rounded-lg object-cover border border-stone-300"
-                        />
-                        <div className="text-[11px] text-stone-600">
-                          {appearanceModal.optimizedCover
-                            ? `Ready to upload: ${formatKbSize(
-                                appearanceModal.optimizedCover.optimizedBytes
-                              )} ${
-                                appearanceModal.optimizedCover.mimeType === 'image/jpeg'
-                                  ? 'JPEG'
-                                  : 'WebP'
-                              } (from ${formatKbSize(
-                                appearanceModal.optimizedCover.originalBytes
-                              )})`
-                            : 'Currently saved CDN cover image'}
-                        </div>
-                      </div>
-                    )}
-
-                    <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-stone-50 border border-stone-300 text-xs font-semibold text-stone-800 cursor-pointer">
-                      <Upload size={13} />
-                      <span>
-                        {appearanceModal.optimizing
-                          ? 'Optimizing Image...'
-                          : 'Choose & Optimize Cover Photo'}
-                      </span>
-                      <input
-                        type="file"
-                        accept="image/jpeg,image/png,image/webp,image/avif"
-                        className="sr-only"
-                        onChange={(e) => {
-                          const f = e.target.files?.[0];
-                          e.target.value = '';
-                          handleAppearanceCoverFile(f);
-                        }}
-                      />
-                    </label>
-                  </div>
-                )}
-              </div>
-
-              {appearanceModal.error && (
-                <div className="rounded-xl bg-rose-50 border border-rose-200 p-3 text-xs text-rose-700">
-                  {appearanceModal.error}
-                </div>
-              )}
-            </div>
-
-            <div className="px-6 py-4 border-t border-stone-200 bg-stone-50 flex items-center justify-end gap-2.5">
-              <button
-                type="button"
-                onClick={() => setAppearanceModal(null)}
-                className="px-4 py-2 rounded-xl border border-stone-300 bg-white text-xs font-semibold text-stone-700 cursor-pointer"
-              >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                disabled={appearanceModal.saving || appearanceModal.optimizing}
-                className="px-5 py-2 rounded-xl bg-[#0F261F] hover:bg-[#17382E] text-[#E3C587] text-xs font-bold cursor-pointer disabled:opacity-60"
-              >
-                {appearanceModal.saving ? 'Saving Changes...' : 'Save Appearance'}
-              </button>
-            </div>
-          </form>
-        </div>
+      {/* Full Live-Preview Wedding Page Customizer Studio */}
+      {customizerWedding && (
+        <WeddingPageCustomizerModal
+          wedding={customizerWedding}
+          onClose={() => setCustomizerWedding(null)}
+          onSaved={(updated) => {
+            setWeddings((prev) =>
+              prev.map((w) => (w.id === updated.id ? { ...w, ...updated } : w))
+            );
+          }}
+        />
       )}
     </div>
   );

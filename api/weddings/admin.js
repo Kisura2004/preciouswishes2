@@ -191,6 +191,54 @@ function buildClearWeddingSessionCookie(req) {
 var import_crypto2 = __toESM(require("crypto"), 1);
 
 // src/lib/weddingTypes.ts
+var HEX_COLOR_RE = /^#[0-9a-fA-F]{6}$/;
+function cleanHexOrEmpty(raw) {
+  if (typeof raw !== "string") return "";
+  const trimmed = raw.trim();
+  return HEX_COLOR_RE.test(trimmed) ? trimmed.toUpperCase() : "";
+}
+function cleanImageUrlClient(raw) {
+  if (typeof raw !== "string") return "";
+  const trimmed = raw.trim().slice(0, 1e3);
+  if (!trimmed) return "";
+  if (/^\/(?!\/)/.test(trimmed)) return trimmed;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+      return parsed.toString();
+    }
+  } catch {
+  }
+  return "";
+}
+function normalizeWeddingCustomization(raw) {
+  const src = raw && typeof raw === "object" ? raw : {};
+  const opacityNum = Number(src.page_bg_opacity);
+  const blurNum = Number(src.page_bg_blur);
+  const heroStyleRaw = String(src.hero_image_style || "banner");
+  const fontRaw = String(src.heading_font || "serif");
+  const tintRaw = String(src.page_bg_tint || "none");
+  const gallery = Array.isArray(src.gallery_images) ? src.gallery_images.map((u) => cleanImageUrlClient(u)).filter(Boolean).slice(0, 6) : [];
+  return {
+    page_bg_image_url: cleanImageUrlClient(src.page_bg_image_url),
+    page_bg_opacity: Number.isFinite(opacityNum) ? Math.max(10, Math.min(100, Math.round(opacityNum))) : 85,
+    page_bg_blur: Number.isFinite(blurNum) ? Math.max(0, Math.min(16, Math.round(blurNum))) : 0,
+    page_bg_tint: ["none", "ivory", "dark", "custom"].includes(tintRaw) ? tintRaw : "none",
+    page_bg_tint_color: cleanHexOrEmpty(src.page_bg_tint_color) || "#181615",
+    hero_image_url: cleanImageUrlClient(src.hero_image_url),
+    hero_image_style: ["banner", "arch", "oval", "background"].includes(heroStyleRaw) ? heroStyleRaw : "banner",
+    gallery_images: gallery,
+    accent_color: cleanHexOrEmpty(src.accent_color),
+    card_bg_color: cleanHexOrEmpty(src.card_bg_color),
+    heading_color: cleanHexOrEmpty(src.heading_color),
+    heading_font: ["serif", "cinzel", "script", "sans"].includes(fontRaw) ? fontRaw : "serif",
+    eyebrow_text: typeof src.eyebrow_text === "string" ? src.eyebrow_text.trim().slice(0, 80) : "",
+    show_schedule: src.show_schedule !== false,
+    show_venue_map: src.show_venue_map !== false,
+    show_dress_code: src.show_dress_code !== false,
+    show_gallery: src.show_gallery !== false
+  };
+}
 var RESERVED_WEDDING_SLUGS = /* @__PURE__ */ new Set([
   "",
   "about",
@@ -434,7 +482,15 @@ async function ensureWeddingCoverBucket() {
   })();
   return coverBucketReadyPromise;
 }
-async function uploadWeddingCoverDataUrl(slug, dataUrl) {
+async function uploadWeddingAssetDataUrl(weddingId, dataUrl, kind = "asset") {
+  const supabase = getSupabaseWeddingAdmin();
+  const { data: curr, error: currErr } = await supabase.from("weddings").select("slug").eq("id", weddingId).maybeSingle();
+  if (currErr) throw new WeddingApiError(500, currErr.message);
+  if (!curr) throw new WeddingApiError(404, "Wedding not found.");
+  const safeKind = kind.replace(/[^a-z0-9_-]/gi, "").slice(0, 20) || "asset";
+  return uploadWeddingCoverDataUrl(curr.slug, dataUrl, safeKind);
+}
+async function uploadWeddingCoverDataUrl(slug, dataUrl, kindPrefix = "") {
   const match = /^data:(image\/(?:webp|jpeg|jpg|png|avif));base64,([A-Za-z0-9+/=\s]+)$/i.exec(
     (dataUrl || "").trim()
   );
@@ -468,7 +524,8 @@ async function uploadWeddingCoverDataUrl(slug, dataUrl) {
   }
   await ensureWeddingCoverBucket();
   const supabase = getSupabaseWeddingAdmin();
-  const filePath = `${slug}/${slug}-${import_crypto2.default.randomBytes(4).toString("hex")}.${ext}`;
+  const suffix = kindPrefix ? `${kindPrefix}-` : "";
+  const filePath = `${slug}/${slug}-${suffix}${import_crypto2.default.randomBytes(4).toString("hex")}.${ext}`;
   const { error: upErr } = await supabase.storage.from(WEDDING_COVER_BUCKET).upload(filePath, buffer, {
     contentType: mime,
     cacheControl: "31536000",
@@ -568,6 +625,7 @@ async function listWeddingsWithStats() {
       design_theme: normalizeTheme(w.design_theme),
       cover_mode: normalizeCoverMode(w.cover_mode, cleanCoverUrl),
       cover_image_url: cleanCoverUrl,
+      customization: normalizeWeddingCustomization(w.customization),
       stats: statsMap.get(w.id)
     };
   });
@@ -698,8 +756,9 @@ async function createWeddingWithGuests(input) {
 async function updateWeddingAdmin(weddingId, updates) {
   const supabase = getSupabaseWeddingAdmin();
   const touchesCover = updates.cover_mode !== void 0 || updates.cover_image_url !== void 0 || updates.cover_image_data !== void 0;
+  const touchesCustomization = updates.customization !== void 0;
   let existingRow = null;
-  if (touchesCover) {
+  if (touchesCover || touchesCustomization) {
     const { data: curr, error: currErr } = await supabase.from("weddings").select("slug, cover_mode, cover_image_url").eq("id", weddingId).maybeSingle();
     if (currErr) throw new WeddingApiError(500, currErr.message);
     if (!curr) throw new WeddingApiError(404, "Wedding not found.");
@@ -714,6 +773,45 @@ async function updateWeddingAdmin(weddingId, updates) {
   }
   if (updates.design_theme) {
     payload.design_theme = normalizeTheme(updates.design_theme);
+  }
+  if (typeof updates.couple_names === "string") {
+    const cleaned = cleanText(updates.couple_names, 140);
+    if (cleaned) payload.couple_names = cleaned;
+  }
+  if (typeof updates.event_date === "string") {
+    payload.event_date = cleanText(updates.event_date, 120);
+  }
+  if (typeof updates.event_time === "string") {
+    payload.event_time = cleanText(updates.event_time, 80);
+  }
+  if (typeof updates.venue_name === "string") {
+    payload.venue_name = cleanText(updates.venue_name, 160);
+  }
+  if (typeof updates.venue_address === "string") {
+    payload.venue_address = cleanText(updates.venue_address, 300);
+  }
+  if (typeof updates.venue_map_url === "string") {
+    payload.venue_map_url = cleanText(updates.venue_map_url, 600);
+  }
+  if (typeof updates.dress_code === "string") {
+    payload.dress_code = cleanText(updates.dress_code, 140);
+  }
+  if (typeof updates.welcome_message === "string") {
+    payload.welcome_message = cleanText(updates.welcome_message, 1200);
+  }
+  if (touchesCustomization && existingRow) {
+    const normalized = normalizeWeddingCustomization(updates.customization);
+    const safePageBg = normalized.page_bg_image_url ? validateAllowedCoverUrlForWrite(normalized.page_bg_image_url, existingRow.slug) : "";
+    const safeHero = normalized.hero_image_url ? validateAllowedCoverUrlForWrite(normalized.hero_image_url, existingRow.slug) : "";
+    const safeGallery = (normalized.gallery_images || []).map(
+      (u) => validateAllowedCoverUrlForWrite(u, existingRow.slug)
+    );
+    payload.customization = {
+      ...normalized,
+      page_bg_image_url: safePageBg,
+      hero_image_url: safeHero,
+      gallery_images: safeGallery.filter(Boolean).slice(0, 6)
+    };
   }
   let newUploadedUrl = "";
   let previousManagedUrlToDelete = "";
@@ -775,7 +873,8 @@ async function updateWeddingAdmin(weddingId, updates) {
     ...record,
     design_theme: normalizeTheme(record.design_theme),
     cover_mode: normalizeCoverMode(record.cover_mode, normalizedUrl),
-    cover_image_url: normalizedUrl
+    cover_image_url: normalizedUrl,
+    customization: normalizeWeddingCustomization(record.customization)
   };
 }
 async function deleteWeddingAdmin(weddingId) {
@@ -917,7 +1016,16 @@ async function handleWeddingAdminWeddings(req, res) {
         design_theme: body.design_theme,
         cover_mode: body.cover_mode,
         cover_image_url: body.cover_image_url,
-        cover_image_data: body.cover_image_data
+        cover_image_data: body.cover_image_data,
+        couple_names: body.couple_names,
+        event_date: body.event_date,
+        event_time: body.event_time,
+        venue_name: body.venue_name,
+        venue_address: body.venue_address,
+        venue_map_url: body.venue_map_url,
+        dress_code: body.dress_code,
+        welcome_message: body.welcome_message,
+        customization: body.customization
       });
       return res.status(200).json({ wedding });
     }
@@ -936,6 +1044,28 @@ async function handleWeddingAdminWeddings(req, res) {
 function cleanId(val) {
   return typeof val === "string" ? val.trim() : "";
 }
+async function handleWeddingUploadImage(req, res) {
+  setNoStoreJsonHeaders(res);
+  if (req.method === "OPTIONS") return res.status(200).end();
+  if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
+  const session = getWeddingSessionFromRequest(req);
+  if (!session) {
+    return res.status(401).json({ error: "Unauthorized: Wedding admin session required." });
+  }
+  try {
+    const body = parseBody(req);
+    const weddingId = cleanId(body.weddingId || body.id);
+    const imageData = typeof body.imageData === "string" ? body.imageData : "";
+    const kind = typeof body.kind === "string" ? body.kind : "asset";
+    if (!weddingId || !imageData) {
+      return res.status(400).json({ error: "weddingId and imageData are required." });
+    }
+    const url = await uploadWeddingAssetDataUrl(weddingId, imageData, kind);
+    return res.status(200).json({ url });
+  } catch (err) {
+    return handleError(res, err);
+  }
+}
 async function handleWeddingAdminUnified(req, res) {
   setNoStoreJsonHeaders(res);
   if (req.method === "OPTIONS") return res.status(200).end();
@@ -943,6 +1073,7 @@ async function handleWeddingAdminUnified(req, res) {
   if (action === "login") return handleWeddingAdminLogin(req, res);
   if (action === "me") return handleWeddingAdminMe(req, res);
   if (action === "logout") return handleWeddingAdminLogout(req, res);
+  if (action === "upload-image") return handleWeddingUploadImage(req, res);
   if (!action || action === "weddings") return handleWeddingAdminWeddings(req, res);
   return res.status(400).json({ error: "Unknown wedding admin action." });
 }

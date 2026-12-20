@@ -574,7 +574,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     id: "goodluck",
     title: "Good Luck & New Beginnings Cards",
     tagline: "Inspire courage, focus, and radiant fortune for bold new chapters and adventures",
-    metaTitle: "Free Good Luck Cards Online: Best Wishes & Courage E-Cards",
+    metaTitle: "Free Good Luck Cards & Best Wishes E-Cards",
     metaDescription: "Send inspirational good luck cards for exams, job interviews, competitions, and new adventures. Ambient starry horizons and energizing music soundscapes.",
     keywords: "good luck cards, free good luck ecard, best wishes card, good luck for exams, interview good luck message, digital good luck card maker",
     editorialIntro: [
@@ -621,7 +621,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     id: "christmas",
     title: "Christmas & Holiday Greeting Cards",
     tagline: "Fill homes with festive warmth, winter wonderland landscapes, and joyous chimes",
-    metaTitle: "Free Christmas Cards Online: Holiday E-Cards & Wishes",
+    metaTitle: "Free Christmas Cards & Holiday E-Cards",
     metaDescription: "Design magical Christmas cards with 3D envelope physics, snowflake patterns, pine tree stamps, and cozy holiday carols. Free instant WhatsApp share links.",
     keywords: "christmas cards, free christmas ecard, holiday card maker, merry christmas wishes online, holiday greeting cards, 3d christmas cards",
     editorialIntro: [

@@ -14,6 +14,7 @@ import {
   searchWeddingGuestsByName,
   submitWeddingRsvp,
   updateWeddingAdmin,
+  uploadWeddingAssetDataUrl,
   WeddingApiError,
 } from './weddingDb';
 
@@ -164,6 +165,15 @@ export async function handleWeddingAdminWeddings(req: any, res: any) {
         cover_mode: body.cover_mode,
         cover_image_url: body.cover_image_url,
         cover_image_data: body.cover_image_data,
+        couple_names: body.couple_names,
+        event_date: body.event_date,
+        event_time: body.event_time,
+        venue_name: body.venue_name,
+        venue_address: body.venue_address,
+        venue_map_url: body.venue_map_url,
+        dress_code: body.dress_code,
+        welcome_message: body.welcome_message,
+        customization: body.customization,
       });
       return res.status(200).json({ wedding });
     }
@@ -186,6 +196,31 @@ function cleanId(val: unknown): string {
   return typeof val === 'string' ? val.trim() : '';
 }
 
+export async function handleWeddingUploadImage(req: any, res: any) {
+  setNoStoreJsonHeaders(res);
+  if (req.method === 'OPTIONS') return res.status(200).end();
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+
+  const session = getWeddingSessionFromRequest(req);
+  if (!session) {
+    return res.status(401).json({ error: 'Unauthorized: Wedding admin session required.' });
+  }
+
+  try {
+    const body = parseBody(req);
+    const weddingId = cleanId(body.weddingId || body.id);
+    const imageData = typeof body.imageData === 'string' ? body.imageData : '';
+    const kind = typeof body.kind === 'string' ? body.kind : 'asset';
+    if (!weddingId || !imageData) {
+      return res.status(400).json({ error: 'weddingId and imageData are required.' });
+    }
+    const url = await uploadWeddingAssetDataUrl(weddingId, imageData, kind);
+    return res.status(200).json({ url });
+  } catch (err) {
+    return handleError(res, err);
+  }
+}
+
 export async function handleWeddingAdminUnified(req: any, res: any) {
   setNoStoreJsonHeaders(res);
   if (req.method === 'OPTIONS') return res.status(200).end();
@@ -194,6 +229,7 @@ export async function handleWeddingAdminUnified(req: any, res: any) {
   if (action === 'login') return handleWeddingAdminLogin(req, res);
   if (action === 'me') return handleWeddingAdminMe(req, res);
   if (action === 'logout') return handleWeddingAdminLogout(req, res);
+  if (action === 'upload-image') return handleWeddingUploadImage(req, res);
   if (!action || action === 'weddings') return handleWeddingAdminWeddings(req, res);
 
   return res.status(400).json({ error: 'Unknown wedding admin action.' });

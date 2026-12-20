@@ -87,6 +87,54 @@ function getSupabaseWeddingAdmin() {
 var SESSION_TTL_SECONDS = 60 * 60 * 12;
 
 // src/lib/weddingTypes.ts
+var HEX_COLOR_RE = /^#[0-9a-fA-F]{6}$/;
+function cleanHexOrEmpty(raw) {
+  if (typeof raw !== "string") return "";
+  const trimmed = raw.trim();
+  return HEX_COLOR_RE.test(trimmed) ? trimmed.toUpperCase() : "";
+}
+function cleanImageUrlClient(raw) {
+  if (typeof raw !== "string") return "";
+  const trimmed = raw.trim().slice(0, 1e3);
+  if (!trimmed) return "";
+  if (/^\/(?!\/)/.test(trimmed)) return trimmed;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+      return parsed.toString();
+    }
+  } catch {
+  }
+  return "";
+}
+function normalizeWeddingCustomization(raw) {
+  const src = raw && typeof raw === "object" ? raw : {};
+  const opacityNum = Number(src.page_bg_opacity);
+  const blurNum = Number(src.page_bg_blur);
+  const heroStyleRaw = String(src.hero_image_style || "banner");
+  const fontRaw = String(src.heading_font || "serif");
+  const tintRaw = String(src.page_bg_tint || "none");
+  const gallery = Array.isArray(src.gallery_images) ? src.gallery_images.map((u) => cleanImageUrlClient(u)).filter(Boolean).slice(0, 6) : [];
+  return {
+    page_bg_image_url: cleanImageUrlClient(src.page_bg_image_url),
+    page_bg_opacity: Number.isFinite(opacityNum) ? Math.max(10, Math.min(100, Math.round(opacityNum))) : 85,
+    page_bg_blur: Number.isFinite(blurNum) ? Math.max(0, Math.min(16, Math.round(blurNum))) : 0,
+    page_bg_tint: ["none", "ivory", "dark", "custom"].includes(tintRaw) ? tintRaw : "none",
+    page_bg_tint_color: cleanHexOrEmpty(src.page_bg_tint_color) || "#181615",
+    hero_image_url: cleanImageUrlClient(src.hero_image_url),
+    hero_image_style: ["banner", "arch", "oval", "background"].includes(heroStyleRaw) ? heroStyleRaw : "banner",
+    gallery_images: gallery,
+    accent_color: cleanHexOrEmpty(src.accent_color),
+    card_bg_color: cleanHexOrEmpty(src.card_bg_color),
+    heading_color: cleanHexOrEmpty(src.heading_color),
+    heading_font: ["serif", "cinzel", "script", "sans"].includes(fontRaw) ? fontRaw : "serif",
+    eyebrow_text: typeof src.eyebrow_text === "string" ? src.eyebrow_text.trim().slice(0, 80) : "",
+    show_schedule: src.show_schedule !== false,
+    show_venue_map: src.show_venue_map !== false,
+    show_dress_code: src.show_dress_code !== false,
+    show_gallery: src.show_gallery !== false
+  };
+}
 var RESERVED_WEDDING_SLUGS = /* @__PURE__ */ new Set([
   "",
   "about",
@@ -273,7 +321,7 @@ async function getWeddingLookupBySlug(rawSlug) {
   if (!slugCheck.valid) return { status: "not_found" };
   const supabase = getSupabaseWeddingAdmin();
   const { data, error } = await supabase.from("weddings").select(
-    "id, slug, couple_names, event_date, event_time, venue_name, venue_address, venue_map_url, dress_code, welcome_message, schedule, design_theme, cover_mode, cover_image_url, dietary_enabled, is_active, created_at"
+    "id, slug, couple_names, event_date, event_time, venue_name, venue_address, venue_map_url, dress_code, welcome_message, schedule, design_theme, cover_mode, cover_image_url, dietary_enabled, customization, is_active, created_at"
   ).eq("slug", slugCheck.slug).maybeSingle();
   if (error) {
     throw new WeddingApiError(500, error.message);
@@ -294,7 +342,8 @@ async function getWeddingLookupBySlug(rawSlug) {
       design_theme: normalizeTheme(data.design_theme),
       cover_mode: normalizeCoverMode(data.cover_mode, cleanCoverUrl),
       cover_image_url: cleanCoverUrl,
-      dietary_enabled: data.dietary_enabled !== false
+      dietary_enabled: data.dietary_enabled !== false,
+      customization: normalizeWeddingCustomization(data.customization)
     }
   };
 }

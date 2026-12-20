@@ -15,11 +15,14 @@ import {
   Shirt,
   Users,
   Utensils,
+  X,
   XCircle,
 } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import {
   DIETARY_OPTIONS,
+  getWeddingHeadingFontClass,
+  normalizeWeddingCustomization,
   validateWeddingSlug,
   WeddingRecord,
   WeddingRsvpStatus,
@@ -248,6 +251,7 @@ export default function WeddingInvitation() {
   const [savingRsvp, setSavingRsvp] = useState<boolean>(false);
   const [rsvpError, setRsvpError] = useState<string>('');
   const [rsvpConfirmed, setRsvpConfirmed] = useState<boolean>(false);
+  const [lightboxImage, setLightboxImage] = useState<string | null>(null);
 
   useEffect(() => {
     (window as any).__PW_DISABLE_ADSENSE__ = true;
@@ -509,6 +513,31 @@ export default function WeddingInvitation() {
   const spec = getStationerySpec(wedding.design_theme);
   const patternBackdropStyle = getPatternCssStyle(spec);
   const isLeftAlignedEditorial = wedding.design_theme === 'editorial-minimal';
+  const custom = normalizeWeddingCustomization(wedding.customization);
+  const headingFontClass = getWeddingHeadingFontClass(custom.heading_font);
+  const galleryImages = (custom.gallery_images || []).filter(Boolean);
+  const cardSurfaceStyle: React.CSSProperties = custom.card_bg_color
+    ? { backgroundColor: custom.card_bg_color }
+    : {};
+  const accentTextStyle: React.CSSProperties = custom.accent_color
+    ? { color: custom.accent_color }
+    : {};
+  const headingTextStyle: React.CSSProperties = custom.heading_color
+    ? { color: custom.heading_color }
+    : {};
+  const primaryBtnStyle: React.CSSProperties = custom.accent_color
+    ? { backgroundColor: custom.accent_color, color: '#FFFFFF', borderColor: custom.accent_color }
+    : {};
+  const bgTintOverlay = custom.page_bg_image_url
+    ? custom.page_bg_tint === 'ivory'
+      ? 'rgba(250, 246, 238, 0.58)'
+      : custom.page_bg_tint === 'dark'
+      ? 'rgba(18, 16, 14, 0.55)'
+      : custom.page_bg_tint === 'custom'
+      ? `${custom.page_bg_tint_color || '#181615'}88`
+      : ''
+    : '';
+  const eyebrowLabel = custom.eyebrow_text || 'Together With Their Families';
 
   const mapsHref =
     safeHttpUrl(wedding.venue_map_url) ||
@@ -580,15 +609,36 @@ export default function WeddingInvitation() {
 
   return (
     <div className={`min-h-screen ${spec.pageBg} ${spec.headingText} font-sans relative overflow-x-hidden`}>
-      {/* Subtle full-page stationery pattern margin on outer canvas */}
-      <div
-        aria-hidden="true"
-        style={{
-          ...patternBackdropStyle,
-          opacity: spec.isDark ? 0.35 : 0.25,
-        }}
-        className="fixed inset-0 pointer-events-none"
-      />
+      {/* Full-page custom background image (when configured) or subtle stationery pattern */}
+      {custom.page_bg_image_url ? (
+        <div aria-hidden="true" className="fixed inset-0 pointer-events-none overflow-hidden">
+          <img
+            src={custom.page_bg_image_url}
+            alt=""
+            decoding="async"
+            className="w-full h-full object-cover scale-[1.03]"
+            style={{
+              opacity: (custom.page_bg_opacity ?? 85) / 100,
+              filter: custom.page_bg_blur ? `blur(${custom.page_bg_blur}px)` : undefined,
+            }}
+          />
+          {bgTintOverlay && (
+            <div
+              className="absolute inset-0"
+              style={{ backgroundColor: bgTintOverlay }}
+            />
+          )}
+        </div>
+      ) : (
+        <div
+          aria-hidden="true"
+          style={{
+            ...patternBackdropStyle,
+            opacity: spec.isDark ? 0.35 : 0.25,
+          }}
+          className="fixed inset-0 pointer-events-none"
+        />
+      )}
 
       {/* STAGE 1 OVERLAY: Animated Ornamental Pattern (or Optimized Custom Photo) Opening Gates */}
       {!isOpened && (
@@ -638,9 +688,20 @@ export default function WeddingInvitation() {
         )}
 
         {/* 1. BESPOKE EDITORIAL INVITATION SHEET */}
-        <section className={`relative ${spec.paperBg} border ${spec.paperBorder} p-3 sm:p-4 shadow-xl`}>
+        <section
+          className={`relative ${spec.paperBg} border ${spec.paperBorder} p-3 sm:p-4 shadow-xl overflow-hidden`}
+          style={cardSurfaceStyle}
+        >
+          {custom.hero_image_url && custom.hero_image_style === 'background' && (
+            <img
+              src={custom.hero_image_url}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-cover opacity-28 pointer-events-none"
+            />
+          )}
           {wedding.design_theme === 'military' && (
-            <div className="flex h-1 w-full mb-2">
+            <div className="relative z-10 flex h-1 w-full mb-2">
               <div className="flex-1 bg-[#D4AF63]" />
               <div className="w-16 bg-[#8D2330]" />
               <div className="flex-1 bg-[#D4AF63]" />
@@ -650,20 +711,42 @@ export default function WeddingInvitation() {
           <StationeryCornerFlourishes spec={spec} />
 
           <div
-            className={`border ${spec.paperInnerRule} px-5 py-10 sm:px-11 sm:py-14 ${
+            className={`relative z-10 border ${spec.paperInnerRule} px-5 py-10 sm:px-11 sm:py-14 ${
               isLeftAlignedEditorial ? 'text-left' : 'text-center'
             } space-y-6`}
           >
+            {custom.hero_image_url && custom.hero_image_style !== 'background' && (
+              <div className={`flex ${isLeftAlignedEditorial ? 'justify-start' : 'justify-center'}`}>
+                <img
+                  src={custom.hero_image_url}
+                  alt={wedding.couple_names}
+                  className={
+                    custom.hero_image_style === 'arch'
+                      ? 'w-52 h-64 sm:w-60 sm:h-72 object-cover rounded-t-full border border-[#C5A467]/55 shadow-md'
+                      : custom.hero_image_style === 'oval'
+                      ? 'w-44 h-56 sm:w-52 sm:h-64 object-cover rounded-full border border-[#C5A467]/55 shadow-md'
+                      : 'w-full max-h-80 object-cover rounded-lg border border-[#C5A467]/35 shadow-sm'
+                  }
+                />
+              </div>
+            )}
+
             <StationeryCrestOrnament
               kind={spec.ornament}
               className={`${isLeftAlignedEditorial ? '' : 'mx-auto'} ${spec.accentText}`}
             />
 
-            <div className={`text-[11px] font-semibold uppercase tracking-[0.28em] ${spec.accentText}`}>
-              Together With Their Families
+            <div
+              className={`text-[11px] font-semibold uppercase tracking-[0.28em] ${spec.accentText}`}
+              style={accentTextStyle}
+            >
+              {eyebrowLabel}
             </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif font-bold tracking-tight leading-[1.08]">
+            <h1
+              className={`text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.08] ${headingFontClass}`}
+              style={headingTextStyle}
+            >
               {wedding.couple_names}
             </h1>
 
@@ -702,6 +785,7 @@ export default function WeddingInvitation() {
                     ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }}
                 className={`inline-flex items-center gap-2 px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition ${spec.primaryBtn}`}
+                style={primaryBtnStyle}
               >
                 <Users size={14} />
                 <span>Find Table &amp; RSVP</span>
@@ -727,8 +811,50 @@ export default function WeddingInvitation() {
           </div>
         </section>
 
+        {/* OPTIONAL PHOTO GALLERY STRIP */}
+        {custom.show_gallery !== false && galleryImages.length > 0 && (
+          <section
+            className={`${spec.paperBg} border ${spec.paperBorder} p-6 sm:p-10 shadow-lg space-y-5`}
+            style={cardSurfaceStyle}
+          >
+            <div className="border-b border-current/15 pb-4 text-center">
+              <div
+                className={`text-[10px] font-semibold uppercase tracking-[0.26em] ${spec.accentText}`}
+                style={accentTextStyle}
+              >
+                Captured Moments
+              </div>
+              <h2 className="text-2xl font-serif font-bold mt-1" style={headingTextStyle}>
+                Our Gallery
+              </h2>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              {galleryImages.map((url, idx) => (
+                <button
+                  key={`${url}-${idx}`}
+                  type="button"
+                  onClick={() => setLightboxImage(url)}
+                  className="group relative aspect-square overflow-hidden rounded-lg border border-black/10 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#B6893B]"
+                >
+                  <img
+                    src={url}
+                    alt={`${wedding.couple_names} photo ${idx + 1}`}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* 2. ORDER OF CEREMONY & TIMELINE */}
-        <section className={`${spec.paperBg} border ${spec.paperBorder} p-6 sm:p-10 shadow-lg space-y-6`}>
+        {custom.show_schedule !== false && (
+        <section
+          className={`${spec.paperBg} border ${spec.paperBorder} p-6 sm:p-10 shadow-lg space-y-6`}
+          style={cardSurfaceStyle}
+        >
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b pb-4 border-current/15">
             <div>
               <div className={`text-[10px] font-semibold uppercase tracking-[0.26em] ${spec.accentText}`}>
@@ -780,22 +906,31 @@ export default function WeddingInvitation() {
             </div>
           )}
         </section>
+        )}
 
         {/* 3. VENUE, ATTIRE & DIRECTIONS */}
-        <section className={`${spec.paperBg} border ${spec.paperBorder} p-6 sm:p-10 shadow-lg space-y-6`}>
+        {(custom.show_venue_map !== false || custom.show_dress_code !== false) && (
+        <section
+          className={`${spec.paperBg} border ${spec.paperBorder} p-6 sm:p-10 shadow-lg space-y-6`}
+          style={cardSurfaceStyle}
+        >
           <div className="border-b border-current/15 pb-4">
-            <div className={`text-[10px] font-semibold uppercase tracking-[0.26em] ${spec.accentText}`}>
+            <div
+              className={`text-[10px] font-semibold uppercase tracking-[0.26em] ${spec.accentText}`}
+              style={accentTextStyle}
+            >
               Celebration Setting
             </div>
-            <h2 className="text-2xl font-serif font-bold mt-1">
+            <h2 className="text-2xl font-serif font-bold mt-1" style={headingTextStyle}>
               Venue &amp; Directions
             </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {custom.show_venue_map !== false && (
             <div className={`p-5 border ${spec.paperInnerRule} ${spec.accentBgSoft} space-y-2`}>
               <div className="flex items-center gap-2">
-                <MapPin size={15} className={spec.accentText} />
+                <MapPin size={15} className={spec.accentText} style={accentTextStyle} />
                 <span className="text-[11px] font-semibold uppercase tracking-[0.18em]">
                   Location
                 </span>
@@ -809,10 +944,12 @@ export default function WeddingInvitation() {
                 </p>
               )}
             </div>
+            )}
 
+            {custom.show_dress_code !== false && (
             <div className={`p-5 border ${spec.paperInnerRule} ${spec.accentBgSoft} space-y-2`}>
               <div className="flex items-center gap-2">
-                <Shirt size={15} className={spec.accentText} />
+                <Shirt size={15} className={spec.accentText} style={accentTextStyle} />
                 <span className="text-[11px] font-semibold uppercase tracking-[0.18em]">
                   Attire Guide
                 </span>
@@ -824,9 +961,10 @@ export default function WeddingInvitation() {
                 Thoughtful formal or Sri Lankan traditional attire is warmly appreciated.
               </p>
             </div>
+            )}
           </div>
 
-          {mapsEmbedUrl && (
+          {custom.show_venue_map !== false && mapsEmbedUrl && (
             <div className={`overflow-hidden border ${spec.paperInnerRule} bg-stone-100`}>
               <iframe
                 title={`Map to ${wedding.venue_name || wedding.couple_names}`}
@@ -839,7 +977,7 @@ export default function WeddingInvitation() {
             </div>
           )}
 
-          {mapsHref && (
+          {custom.show_venue_map !== false && mapsHref && (
             <div>
               <a
                 href={mapsHref}
@@ -847,13 +985,14 @@ export default function WeddingInvitation() {
                 rel="noopener noreferrer"
                 className={`inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition ${spec.secondaryBtn}`}
               >
-                <MapPin size={14} className={spec.accentText} />
+                <MapPin size={14} className={spec.accentText} style={accentTextStyle} />
                 <span>Open in Google Maps</span>
                 <ExternalLink size={13} />
               </a>
             </div>
           )}
         </section>
+        )}
 
         {/* 4. PRIVATE TABLE FINDER & INTERACTIVE RSVP */}
         <section
@@ -1120,6 +1259,31 @@ export default function WeddingInvitation() {
           )}
         </section>
       </main>
+
+      {/* Gallery Lightbox */}
+      {lightboxImage && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setLightboxImage(null)}
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+          <button
+            type="button"
+            onClick={() => setLightboxImage(null)}
+            aria-label="Close photo preview"
+            className="absolute top-4 right-4 p-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white cursor-pointer"
+          >
+            <X size={20} />
+          </button>
+          <img
+            src={lightboxImage}
+            alt="Full gallery preview"
+            onClick={(e) => e.stopPropagation()}
+            className="max-w-full max-h-[88dvh] rounded-xl object-contain shadow-2xl"
+          />
+        </div>
+      )}
     </div>
   );
 }

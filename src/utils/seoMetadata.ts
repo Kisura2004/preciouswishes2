@@ -67,6 +67,22 @@ export function formatSeoTitle(rawTitle: string): string {
     return clean;
   }
 
+  // Keep total <title> length concise (<= 68 chars) at a clean word boundary for SERP visibility
+  const maxBodyLen = 68 - SUFFIX.length;
+  if (clean.length > maxBodyLen) {
+    // Prefer splitting before a colon/em-dash if that leaves a clean meaningful phrase
+    const colonIdx = clean.indexOf(':');
+    if (colonIdx >= 18 && colonIdx <= maxBodyLen) {
+      clean = clean.slice(0, colonIdx).trim();
+    } else {
+      const sliced = clean.slice(0, maxBodyLen + 1);
+      const lastSpace = sliced.lastIndexOf(' ');
+      clean = (lastSpace >= 20 ? sliced.slice(0, lastSpace) : clean.slice(0, maxBodyLen))
+        .replace(/[,:;&–—-]+$/, '')
+        .trim();
+    }
+  }
+
   return `${clean}${SUFFIX}`;
 }
 
@@ -161,17 +177,17 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
   },
   '/weddings': {
     title: 'Digital Wedding Invitations Sri Lanka',
-    description: 'Digital wedding invitations for Kandyan, Traditional, Western & Military weddings in Sri Lanka. Private table RSVP & map—5,000 LKR per 100 guests.',
+    description: 'Custom digital wedding invitations for Kandyan, Traditional, Western & Military weddings with background photos, gallery, live preview & table RSVP.',
     exactTitle: 'Digital Wedding Invitations Sri Lanka | PreciousWeddings',
-    exactDescription: 'Digital wedding invitations for Kandyan, Traditional, Western & Military weddings in Sri Lanka. Private table RSVP & map — 5,000 per 100 entries. Book today!',
+    exactDescription: 'Custom digital wedding invitations for Kandyan, Traditional, Western & Military weddings with background photos, gallery, live preview & table RSVP.',
     siteName: 'PreciousWeddings',
-    keywords: 'Sri Lankan wedding invitations, Kandyan wedding website, Poruwa Nekath digital invitation, Sri Lanka wedding RSVP site, military sabre arch wedding invitation, Gedara Yaama homecoming invite',
+    keywords: 'Sri Lankan wedding invitations, custom digital wedding invitation, Kandyan wedding website, Poruwa Nekath digital invitation, Sri Lanka wedding RSVP site, wedding invitation with photo gallery, military sabre arch wedding invitation, Gedara Yaama homecoming invite',
     canonicalPath: '/weddings',
     ogImage: `${BASE_APEX_URL}/assets/weddings/kandyan-couple-cartoon.webp`,
     ogImageWidth: 1200,
     ogImageHeight: 896,
     ogImageType: 'image/webp',
-    ogImageAlt: 'Sri Lankan Digital Wedding Invitations — Kandyan, Traditional, Western & Military | PreciousWeddings',
+    ogImageAlt: 'Custom Sri Lankan Digital Wedding Invitations with Photo Gallery & RSVP | PreciousWeddings',
     noindex: false
   },
   '/weddings/login': {
@@ -203,6 +219,13 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
   '/birthday-card-generator': {
     title: 'Birthday Card Generator & Wish Maker',
     description: 'Design personalized birthday e-cards with cake stamps, happy birthday music chimes, and instant WhatsApp sharing. Create your custom birthday card now!'
+  },
+  '/birthday-wishes': {
+    title: 'Birthday Wishes & 3D E-Cards Maker',
+    description: 'Browse heartfelt birthday wishes and message ideas for friends, family, and partners, then turn any wish into a free 3D greeting card with music today.',
+    keywords: 'birthday wishes, birthday wishes messages, happy birthday quotes, free 3d birthday e-cards, digital birthday wishes maker, birthday wishes for whatsapp',
+    canonicalPath: '/birthday-wishes',
+    noindex: false
   },
   '/congratulations-card-generator': {
     title: 'Congratulations Card Generator Online',
@@ -251,9 +274,9 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
     keywords: 'christmas wish delivery, free christmas cards online, digital christmas wishes maker, animated christmas cards whatsapp, handwritten christmas card'
   },
   '/christmas/handwritten': {
-    title: 'Handwritten Christmas Card & Wish Delivery',
-    description: 'Write a handwritten Christmas card online or upload a photo of your real note on paper, then share instant Christmas wish delivery via WhatsApp for free.',
-    keywords: 'christmas wish delivery, handwritten christmas card online, upload handwriting christmas card, digital christmas wish delivery, personalized christmas card sri lanka, send handwritten christmas wishes, free christmas card whatsapp',
+    title: 'Hand Written Card & Wish Delivery',
+    description: 'Write a personal hand written card online, attach your own MP3 track, and share an instant reveal link that fades in smoothly with music for free.',
+    keywords: 'hand written card online, handwritten christmas card, christmas wish delivery, hand written note with music, mp3 greeting card link, personalized wish delivery sri lanka, free card whatsapp',
     canonicalPath: '/christmas/handwritten'
   },
   '/christmas-card': {
@@ -446,8 +469,8 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
     description: 'Read our terms and conditions for creating, sharing, and personalizing free digital greeting cards on PreciousWishes. Review our terms of service today!'
   },
   '/curation': {
-    title: 'Editorial Policy & Content Standards',
-    description: 'Discover our editorial guidelines, fact-checking principles, and content curation standards for digital stationery. Read our editorial policies today!',
+    title: 'Content Curation & Maintenance Log',
+    description: 'Inspect our ongoing curation updates, template additions, and maintenance standards across PreciousWishes digital stationery and greeting guides.',
     canonicalPath: '/editorial-policy',
     noindex: true
   },

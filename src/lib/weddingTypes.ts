@@ -12,6 +12,147 @@ export type WeddingRsvpStatus = 'pending' | 'attending' | 'declined';
 
 export type WeddingCoverMode = 'pattern' | 'image';
 
+export type WeddingHeroImageStyle = 'banner' | 'arch' | 'oval' | 'background';
+
+export type WeddingHeadingFont = 'serif' | 'cinzel' | 'script' | 'sans';
+
+export type WeddingBgTint = 'none' | 'ivory' | 'dark' | 'custom';
+
+export interface WeddingPageCustomization {
+  // Full-page background image
+  page_bg_image_url?: string;
+  page_bg_opacity?: number; // 10 - 100
+  page_bg_blur?: number; // 0 - 16 px
+  page_bg_tint?: WeddingBgTint;
+  page_bg_tint_color?: string; // hex
+
+  // Hero / couple featured photo on the invitation card
+  hero_image_url?: string;
+  hero_image_style?: WeddingHeroImageStyle;
+
+  // Optional photo gallery strip (up to 6 images)
+  gallery_images?: string[];
+
+  // Optional typography & color overrides
+  accent_color?: string; // hex
+  card_bg_color?: string; // hex
+  heading_color?: string; // hex
+  heading_font?: WeddingHeadingFont;
+  eyebrow_text?: string;
+
+  // Section visibility toggles
+  show_schedule?: boolean;
+  show_venue_map?: boolean;
+  show_dress_code?: boolean;
+  show_gallery?: boolean;
+}
+
+export const WEDDING_HEADING_FONTS: Array<{
+  id: WeddingHeadingFont;
+  label: string;
+  className: string;
+}> = [
+  { id: 'serif', label: 'Classic Serif', className: 'font-serif' },
+  { id: 'cinzel', label: 'Royal Display', className: 'font-cinzel tracking-wide' },
+  { id: 'script', label: 'Romantic Script', className: 'font-vibes font-normal tracking-normal' },
+  { id: 'sans', label: 'Modern Sans', className: 'font-sans tracking-tight' },
+];
+
+export const DEFAULT_WEDDING_CUSTOMIZATION: Required<WeddingPageCustomization> = {
+  page_bg_image_url: '',
+  page_bg_opacity: 85,
+  page_bg_blur: 0,
+  page_bg_tint: 'none',
+  page_bg_tint_color: '#181615',
+  hero_image_url: '',
+  hero_image_style: 'banner',
+  gallery_images: [],
+  accent_color: '',
+  card_bg_color: '',
+  heading_color: '',
+  heading_font: 'serif',
+  eyebrow_text: '',
+  show_schedule: true,
+  show_venue_map: true,
+  show_dress_code: true,
+  show_gallery: true,
+};
+
+const HEX_COLOR_RE = /^#[0-9a-fA-F]{6}$/;
+
+function cleanHexOrEmpty(raw: unknown): string {
+  if (typeof raw !== 'string') return '';
+  const trimmed = raw.trim();
+  return HEX_COLOR_RE.test(trimmed) ? trimmed.toUpperCase() : '';
+}
+
+function cleanImageUrlClient(raw: unknown): string {
+  if (typeof raw !== 'string') return '';
+  const trimmed = raw.trim().slice(0, 1000);
+  if (!trimmed) return '';
+  if (/^\/(?!\/)/.test(trimmed)) return trimmed;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.toString();
+    }
+  } catch {
+    // ignore invalid URL
+  }
+  return '';
+}
+
+export function normalizeWeddingCustomization(raw?: unknown): WeddingPageCustomization {
+  const src = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
+  const opacityNum = Number(src.page_bg_opacity);
+  const blurNum = Number(src.page_bg_blur);
+  const heroStyleRaw = String(src.hero_image_style || 'banner');
+  const fontRaw = String(src.heading_font || 'serif');
+  const tintRaw = String(src.page_bg_tint || 'none');
+
+  const gallery = Array.isArray(src.gallery_images)
+    ? src.gallery_images
+        .map((u) => cleanImageUrlClient(u))
+        .filter(Boolean)
+        .slice(0, 6)
+    : [];
+
+  return {
+    page_bg_image_url: cleanImageUrlClient(src.page_bg_image_url),
+    page_bg_opacity: Number.isFinite(opacityNum)
+      ? Math.max(10, Math.min(100, Math.round(opacityNum)))
+      : 85,
+    page_bg_blur: Number.isFinite(blurNum)
+      ? Math.max(0, Math.min(16, Math.round(blurNum)))
+      : 0,
+    page_bg_tint: (['none', 'ivory', 'dark', 'custom'].includes(tintRaw)
+      ? tintRaw
+      : 'none') as WeddingBgTint,
+    page_bg_tint_color: cleanHexOrEmpty(src.page_bg_tint_color) || '#181615',
+    hero_image_url: cleanImageUrlClient(src.hero_image_url),
+    hero_image_style: (['banner', 'arch', 'oval', 'background'].includes(heroStyleRaw)
+      ? heroStyleRaw
+      : 'banner') as WeddingHeroImageStyle,
+    gallery_images: gallery,
+    accent_color: cleanHexOrEmpty(src.accent_color),
+    card_bg_color: cleanHexOrEmpty(src.card_bg_color),
+    heading_color: cleanHexOrEmpty(src.heading_color),
+    heading_font: (['serif', 'cinzel', 'script', 'sans'].includes(fontRaw)
+      ? fontRaw
+      : 'serif') as WeddingHeadingFont,
+    eyebrow_text: typeof src.eyebrow_text === 'string' ? src.eyebrow_text.trim().slice(0, 80) : '',
+    show_schedule: src.show_schedule !== false,
+    show_venue_map: src.show_venue_map !== false,
+    show_dress_code: src.show_dress_code !== false,
+    show_gallery: src.show_gallery !== false,
+  };
+}
+
+export function getWeddingHeadingFontClass(font?: WeddingHeadingFont): string {
+  const found = WEDDING_HEADING_FONTS.find((f) => f.id === font);
+  return found ? found.className : 'font-serif';
+}
+
 export const DIETARY_OPTIONS = [
   { value: 'None', label: 'None (No Restriction)' },
   { value: 'Meat', label: 'Meat (Non-Vegetarian)' },
@@ -45,6 +186,7 @@ export interface WeddingRecord {
   cover_mode?: WeddingCoverMode;
   cover_image_url?: string;
   dietary_enabled?: boolean;
+  customization?: WeddingPageCustomization;
   is_active: boolean;
   created_at: string;
 }

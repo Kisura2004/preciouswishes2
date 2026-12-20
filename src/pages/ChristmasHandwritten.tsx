@@ -181,9 +181,9 @@ export default function ChristmasHandwritten() {
   const sharedSlug = (searchParams.get('c') || '').trim();
 
   useDocumentMetadata({
-    title: 'Hand Written Card | PreciousWishes',
+    title: 'Hand Written Card & Wish Delivery | PreciousWishes',
     description:
-      'Write a personal hand written card online, attach your own MP3 track, and share an instant reveal link that plays as your note fades in.',
+      'Write a personal hand written card online, attach your own MP3 track, and share an instant reveal link that fades in smoothly with music for free.',
     canonicalUrl: 'https://preciouswishes.com/christmas/handwritten',
     noindex: Boolean(sharedSlug),
   });

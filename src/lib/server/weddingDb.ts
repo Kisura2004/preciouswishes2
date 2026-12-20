@@ -2,10 +2,12 @@ import crypto from 'crypto';
 import { getSupabaseWeddingAdmin } from '../supabase-wedding';
 import {
   autoSlugFromCoupleNames,
+  normalizeWeddingCustomization,
   validateWeddingSlug,
   WeddingCoverMode,
   WeddingDesignTheme,
   WeddingGuestRecord,
+  WeddingPageCustomization,
   WeddingRecord,
   WeddingRsvpStatus,
   WeddingScheduleItem,
@@ -149,7 +151,28 @@ async function ensureWeddingCoverBucket(): Promise<void> {
   return coverBucketReadyPromise;
 }
 
-async function uploadWeddingCoverDataUrl(slug: string, dataUrl: string): Promise<string> {
+export async function uploadWeddingAssetDataUrl(
+  weddingId: string,
+  dataUrl: string,
+  kind = 'asset'
+): Promise<string> {
+  const supabase = getSupabaseWeddingAdmin();
+  const { data: curr, error: currErr } = await supabase
+    .from('weddings')
+    .select('slug')
+    .eq('id', weddingId)
+    .maybeSingle();
+  if (currErr) throw new WeddingApiError(500, currErr.message);
+  if (!curr) throw new WeddingApiError(404, 'Wedding not found.');
+  const safeKind = kind.replace(/[^a-z0-9_-]/gi, '').slice(0, 20) || 'asset';
+  return uploadWeddingCoverDataUrl((curr as { slug: string }).slug, dataUrl, safeKind);
+}
+
+async function uploadWeddingCoverDataUrl(
+  slug: string,
+  dataUrl: string,
+  kindPrefix = ''
+): Promise<string> {
   const match = /^data:(image\/(?:webp|jpeg|jpg|png|avif));base64,([A-Za-z0-9+/=\s]+)$/i.exec(
     (dataUrl || '').trim()
   );
@@ -187,7 +210,8 @@ async function uploadWeddingCoverDataUrl(slug: string, dataUrl: string): Promise
 
   await ensureWeddingCoverBucket();
   const supabase = getSupabaseWeddingAdmin();
-  const filePath = `${slug}/${slug}-${crypto.randomBytes(4).toString('hex')}.${ext}`;
+  const suffix = kindPrefix ? `${kindPrefix}-` : '';
+  const filePath = `${slug}/${slug}-${suffix}${crypto.randomBytes(4).toString('hex')}.${ext}`;
 
   const { error: upErr } = await supabase.storage.from(WEDDING_COVER_BUCKET).upload(filePath, buffer, {
     contentType: mime,
@@ -342,6 +366,7 @@ export async function listWeddingsWithStats(): Promise<WeddingWithStats[]> {
       design_theme: normalizeTheme(w.design_theme),
       cover_mode: normalizeCoverMode((w as any).cover_mode, cleanCoverUrl),
       cover_image_url: cleanCoverUrl,
+      customization: normalizeWeddingCustomization((w as any).customization),
       stats: statsMap.get(w.id)!,
     };
   });
@@ -531,6 +556,15 @@ export async function updateWeddingAdmin(
     cover_mode?: WeddingCoverMode;
     cover_image_url?: string;
     cover_image_data?: string;
+    couple_names?: string;
+    event_date?: string;
+    event_time?: string;
+    venue_name?: string;
+    venue_address?: string;
+    venue_map_url?: string;
+    dress_code?: string;
+    welcome_message?: string;
+    customization?: WeddingPageCustomization;
   }
 ): Promise<WeddingRecord> {
   const supabase = getSupabaseWeddingAdmin();
@@ -538,9 +572,10 @@ export async function updateWeddingAdmin(
     updates.cover_mode !== undefined ||
     updates.cover_image_url !== undefined ||
     updates.cover_image_data !== undefined;
+  const touchesCustomization = updates.customization !== undefined;
 
   let existingRow: { slug: string; cover_image_url?: string; cover_mode?: string } | null = null;
-  if (touchesCover) {
+  if (touchesCover || touchesCustomization) {
     const { data: curr, error: currErr } = await supabase
       .from('weddings')
       .select('slug, cover_mode, cover_image_url')
@@ -560,6 +595,50 @@ export async function updateWeddingAdmin(
   }
   if (updates.design_theme) {
     payload.design_theme = normalizeTheme(updates.design_theme);
+  }
+  if (typeof updates.couple_names === 'string') {
+    const cleaned = cleanText(updates.couple_names, 140);
+    if (cleaned) payload.couple_names = cleaned;
+  }
+  if (typeof updates.event_date === 'string') {
+    payload.event_date = cleanText(updates.event_date, 120);
+  }
+  if (typeof updates.event_time === 'string') {
+    payload.event_time = cleanText(updates.event_time, 80);
+  }
+  if (typeof updates.venue_name === 'string') {
+    payload.venue_name = cleanText(updates.venue_name, 160);
+  }
+  if (typeof updates.venue_address === 'string') {
+    payload.venue_address = cleanText(updates.venue_address, 300);
+  }
+  if (typeof updates.venue_map_url === 'string') {
+    payload.venue_map_url = cleanText(updates.venue_map_url, 600);
+  }
+  if (typeof updates.dress_code === 'string') {
+    payload.dress_code = cleanText(updates.dress_code, 140);
+  }
+  if (typeof updates.welcome_message === 'string') {
+    payload.welcome_message = cleanText(updates.welcome_message, 1200);
+  }
+  if (touchesCustomization && existingRow) {
+    const normalized = normalizeWeddingCustomization(updates.customization);
+    // Enforce managed storage URLs or curated /assets/weddings/ assets for security
+    const safePageBg = normalized.page_bg_image_url
+      ? validateAllowedCoverUrlForWrite(normalized.page_bg_image_url, existingRow.slug)
+      : '';
+    const safeHero = normalized.hero_image_url
+      ? validateAllowedCoverUrlForWrite(normalized.hero_image_url, existingRow.slug)
+      : '';
+    const safeGallery = (normalized.gallery_images || []).map((u) =>
+      validateAllowedCoverUrlForWrite(u, existingRow!.slug)
+    );
+    payload.customization = {
+      ...normalized,
+      page_bg_image_url: safePageBg,
+      hero_image_url: safeHero,
+      gallery_images: safeGallery.filter(Boolean).slice(0, 6),
+    };
   }
 
   let newUploadedUrl = '';
@@ -634,6 +713,7 @@ export async function updateWeddingAdmin(
     design_theme: normalizeTheme(record.design_theme),
     cover_mode: normalizeCoverMode((record as any).cover_mode, normalizedUrl),
     cover_image_url: normalizedUrl,
+    customization: normalizeWeddingCustomization((record as any).customization),
   };
 }
 
@@ -666,7 +746,7 @@ export async function getWeddingLookupBySlug(rawSlug: string): Promise<WeddingLo
   const { data, error } = await supabase
     .from('weddings')
     .select(
-      'id, slug, couple_names, event_date, event_time, venue_name, venue_address, venue_map_url, dress_code, welcome_message, schedule, design_theme, cover_mode, cover_image_url, dietary_enabled, is_active, created_at'
+      'id, slug, couple_names, event_date, event_time, venue_name, venue_address, venue_map_url, dress_code, welcome_message, schedule, design_theme, cover_mode, cover_image_url, dietary_enabled, customization, is_active, created_at'
     )
     .eq('slug', slugCheck.slug)
     .maybeSingle();
@@ -694,6 +774,7 @@ export async function getWeddingLookupBySlug(rawSlug: string): Promise<WeddingLo
       cover_mode: normalizeCoverMode((data as any).cover_mode, cleanCoverUrl),
       cover_image_url: cleanCoverUrl,
       dietary_enabled: (data as any).dietary_enabled !== false,
+      customization: normalizeWeddingCustomization((data as any).customization),
     },
   };
 }
