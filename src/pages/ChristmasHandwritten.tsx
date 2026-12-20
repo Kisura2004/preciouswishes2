@@ -16,6 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
+import { trackCustomEvent } from '../hooks/usePageTracker';
 import { createShortCard, fetchCardBySlug } from '../lib/cardApi';
 import { SnowfallAnimationLayer } from '../components/ChristmasAssets';
 
@@ -675,12 +676,14 @@ export default function ChristmasHandwritten() {
   const handleCopy = () => {
     if (!shareUrl) return;
     navigator.clipboard.writeText(shareUrl).catch(() => {});
+    trackCustomEvent('card_shared', { path: '/christmas/handwritten', channel: 'copy' });
     setCopied(true);
     window.setTimeout(() => setCopied(false), 2000);
   };
 
   const handleWhatsAppShare = () => {
     if (!shareUrl) return;
+    trackCustomEvent('card_shared', { path: '/christmas/handwritten', channel: 'whatsapp' });
     const text = `I wrote you a hand written card: ${shareUrl}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };

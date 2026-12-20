@@ -17,6 +17,7 @@ import {
   uploadWeddingAssetDataUrl,
   WeddingApiError,
 } from './weddingDb';
+import { getCardCreationAnalytics } from './cardDb';
 
 function parseBody(req: any): Record<string, any> {
   if (!req?.body) return {};
@@ -221,6 +222,24 @@ export async function handleWeddingUploadImage(req: any, res: any) {
   }
 }
 
+export async function handleCardAnalytics(req: any, res: any) {
+  setNoStoreJsonHeaders(res);
+  if (req.method === 'OPTIONS') return res.status(200).end();
+  if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
+
+  const session = getWeddingSessionFromRequest(req);
+  if (!session) {
+    return res.status(401).json({ error: 'Unauthorized: Admin session required.' });
+  }
+
+  try {
+    const analytics = await getCardCreationAnalytics();
+    return res.status(200).json({ analytics });
+  } catch (err) {
+    return handleError(res, err);
+  }
+}
+
 export async function handleWeddingAdminUnified(req: any, res: any) {
   setNoStoreJsonHeaders(res);
   if (req.method === 'OPTIONS') return res.status(200).end();
@@ -230,6 +249,7 @@ export async function handleWeddingAdminUnified(req: any, res: any) {
   if (action === 'me') return handleWeddingAdminMe(req, res);
   if (action === 'logout') return handleWeddingAdminLogout(req, res);
   if (action === 'upload-image') return handleWeddingUploadImage(req, res);
+  if (action === 'card-analytics') return handleCardAnalytics(req, res);
   if (!action || action === 'weddings') return handleWeddingAdminWeddings(req, res);
 
   return res.status(400).json({ error: 'Unknown wedding admin action.' });

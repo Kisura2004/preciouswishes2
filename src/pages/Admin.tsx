@@ -43,6 +43,7 @@ import {
 } from 'lucide-react';
 import { useSiteConfig } from '../context/SiteConfigContext';
 import { ColorAndStyleStudio } from '../components/ColorAndStyleStudio';
+import LiveAnalyticsDashboard from '../components/admin/LiveAnalyticsDashboard';
 import { OCCASIONS_LIST, FONTS_LIST } from '../constants';
 import { STICKERS_GALLERY } from '../data/bespokeStickers';
 import { db, doc, setDoc, deleteDoc, collection, getDocs, onSnapshot } from '../lib/firebase';
@@ -1601,6 +1602,8 @@ export default function Admin() {
         {/* TAB 2: SEO & TRAFFIC ANALYTICS */}
         {activeTab === 'analytics' && (
           <div className="space-y-6 animate-fadeIn">
+            <LiveAnalyticsDashboard />
+
             {/* Header with Refresh & Status */}
             <div className="bg-white border border-stone-200 rounded-3xl p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>

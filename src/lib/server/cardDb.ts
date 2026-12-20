@@ -549,6 +549,106 @@ export function cacheMemoryCard(slug: string, card: StoredCardRecord) {
   memoryCardsCache.set(slug, card);
 }
 
+export interface CardCreationAnalytics {
+  totalCards: number;
+  totalViews: number;
+  handwrittenCards: number;
+  created24h: number;
+  created7d: number;
+  created30d: number;
+  byType: Array<{ label: string; count: number }>;
+  byOccasion: Array<{ label: string; count: number }>;
+  dailyLast14: Array<{ date: string; count: number }>;
+}
+
+/**
+ * Returns strictly aggregate numeric counts only.
+ * Never reads or returns names, messages, slugs, images, or card payloads.
+ */
+export async function getCardCreationAnalytics(): Promise<CardCreationAnalytics> {
+  const supabase = getSupabaseAdmin();
+  const empty: CardCreationAnalytics = {
+    totalCards: 0,
+    totalViews: 0,
+    handwrittenCards: 0,
+    created24h: 0,
+    created7d: 0,
+    created30d: 0,
+    byType: [],
+    byOccasion: [],
+    dailyLast14: [],
+  };
+  if (!supabase) return empty;
+
+  const { data, error } = await supabase
+    .from('cards')
+    .select('card_type, theme_id, occasion, views, created_at')
+    .order('created_at', { ascending: false })
+    .limit(5000);
+
+  if (error || !Array.isArray(data)) return empty;
+
+  const now = Date.now();
+  const DAY_MS = 24 * 60 * 60 * 1000;
+  let totalViews = 0;
+  let handwrittenCards = 0;
+  let created24h = 0;
+  let created7d = 0;
+  let created30d = 0;
+  const typeCounts = new Map<string, number>();
+  const occCounts = new Map<string, number>();
+  const dailyMap = new Map<string, number>();
+
+  // Pre-seed last 14 UTC dates so chart always has a smooth 14-day axis
+  for (let i = 13; i >= 0; i--) {
+    const d = new Date(now - i * DAY_MS).toISOString().slice(0, 10);
+    dailyMap.set(d, 0);
+  }
+
+  for (const row of data) {
+    const views = Number((row as any).views) || 0;
+    totalViews += views;
+    if ((row as any).theme_id === 'christmas-handwritten') {
+      handwrittenCards += 1;
+    }
+
+    const typeKey = String((row as any).card_type || 'studio').trim() || 'studio';
+    typeCounts.set(typeKey, (typeCounts.get(typeKey) || 0) + 1);
+
+    const occKey = String((row as any).occasion || 'other').trim().toLowerCase() || 'other';
+    occCounts.set(occKey, (occCounts.get(occKey) || 0) + 1);
+
+    const createdMs = Date.parse(String((row as any).created_at || ''));
+    if (Number.isFinite(createdMs)) {
+      const age = now - createdMs;
+      if (age <= DAY_MS) created24h += 1;
+      if (age <= 7 * DAY_MS) created7d += 1;
+      if (age <= 30 * DAY_MS) created30d += 1;
+      const dayKey = new Date(createdMs).toISOString().slice(0, 10);
+      if (dailyMap.has(dayKey)) {
+        dailyMap.set(dayKey, (dailyMap.get(dayKey) || 0) + 1);
+      }
+    }
+  }
+
+  const sortDesc = (map: Map<string, number>) =>
+    Array.from(map.entries())
+      .map(([label, count]) => ({ label, count }))
+      .sort((a, b) => b.count - a.count);
+
+  return {
+    totalCards: data.length,
+    totalViews,
+    handwrittenCards,
+    created24h,
+    created7d,
+    created30d,
+    byType: sortDesc(typeCounts),
+    byOccasion: sortDesc(occCounts).slice(0, 8),
+    dailyLast14: Array.from(dailyMap.entries()).map(([date, count]) => ({ date, count })),
+  };
+}
+
 export async function incrementCardViews(slug: string): Promise<void> {
   if (!isValidSlug(slug)) return;
   const supabase = getSupabaseAdmin();

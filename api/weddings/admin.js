@@ -887,6 +887,117 @@ async function deleteWeddingAdmin(weddingId) {
   }
 }
 
+// src/lib/server/cardDb.ts
+var import_fs2 = __toESM(require("fs"), 1);
+var import_path2 = __toESM(require("path"), 1);
+var import_supabase_js2 = require("@supabase/supabase-js");
+var envLoaded2 = false;
+function ensureEnvLoaded() {
+  if (envLoaded2) return;
+  envLoaded2 = true;
+  if (process.env.VERCEL) return;
+  try {
+    const cwd = process.cwd();
+    for (const fileName of [".env.local", ".env"]) {
+      const fullPath = import_path2.default.join(cwd, fileName);
+      if (!import_fs2.default.existsSync(fullPath)) continue;
+      const lines = import_fs2.default.readFileSync(fullPath, "utf8").split(/\r?\n/);
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line || line.startsWith("#")) continue;
+        const eqIdx = line.indexOf("=");
+        if (eqIdx <= 0) continue;
+        const key = line.slice(0, eqIdx).trim();
+        let val = line.slice(eqIdx + 1).trim();
+        if (val.startsWith('"') && val.endsWith('"') || val.startsWith("'") && val.endsWith("'")) {
+          val = val.slice(1, -1);
+        }
+        if (process.env[key] === void 0) {
+          process.env[key] = val;
+        }
+      }
+    }
+  } catch {
+  }
+}
+var cachedSupabase = null;
+function getSupabaseAdmin() {
+  ensureEnvLoaded();
+  if (cachedSupabase) return cachedSupabase;
+  const supabaseUrl = process.env.VITE_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_ANON_KEY;
+  if (!supabaseUrl || !serviceKey) return null;
+  cachedSupabase = (0, import_supabase_js2.createClient)(supabaseUrl, serviceKey, {
+    auth: { persistSession: false, autoRefreshToken: false }
+  });
+  return cachedSupabase;
+}
+async function getCardCreationAnalytics() {
+  const supabase = getSupabaseAdmin();
+  const empty = {
+    totalCards: 0,
+    totalViews: 0,
+    handwrittenCards: 0,
+    created24h: 0,
+    created7d: 0,
+    created30d: 0,
+    byType: [],
+    byOccasion: [],
+    dailyLast14: []
+  };
+  if (!supabase) return empty;
+  const { data, error } = await supabase.from("cards").select("card_type, theme_id, occasion, views, created_at").order("created_at", { ascending: false }).limit(5e3);
+  if (error || !Array.isArray(data)) return empty;
+  const now = Date.now();
+  const DAY_MS = 24 * 60 * 60 * 1e3;
+  let totalViews = 0;
+  let handwrittenCards = 0;
+  let created24h = 0;
+  let created7d = 0;
+  let created30d = 0;
+  const typeCounts = /* @__PURE__ */ new Map();
+  const occCounts = /* @__PURE__ */ new Map();
+  const dailyMap = /* @__PURE__ */ new Map();
+  for (let i = 13; i >= 0; i--) {
+    const d = new Date(now - i * DAY_MS).toISOString().slice(0, 10);
+    dailyMap.set(d, 0);
+  }
+  for (const row of data) {
+    const views = Number(row.views) || 0;
+    totalViews += views;
+    if (row.theme_id === "christmas-handwritten") {
+      handwrittenCards += 1;
+    }
+    const typeKey = String(row.card_type || "studio").trim() || "studio";
+    typeCounts.set(typeKey, (typeCounts.get(typeKey) || 0) + 1);
+    const occKey = String(row.occasion || "other").trim().toLowerCase() || "other";
+    occCounts.set(occKey, (occCounts.get(occKey) || 0) + 1);
+    const createdMs = Date.parse(String(row.created_at || ""));
+    if (Number.isFinite(createdMs)) {
+      const age = now - createdMs;
+      if (age <= DAY_MS) created24h += 1;
+      if (age <= 7 * DAY_MS) created7d += 1;
+      if (age <= 30 * DAY_MS) created30d += 1;
+      const dayKey = new Date(createdMs).toISOString().slice(0, 10);
+      if (dailyMap.has(dayKey)) {
+        dailyMap.set(dayKey, (dailyMap.get(dayKey) || 0) + 1);
+      }
+    }
+  }
+  const sortDesc = (map) => Array.from(map.entries()).map(([label, count]) => ({ label, count })).sort((a, b) => b.count - a.count);
+  return {
+    totalCards: data.length,
+    totalViews,
+    handwrittenCards,
+    created24h,
+    created7d,
+    created30d,
+    byType: sortDesc(typeCounts),
+    byOccasion: sortDesc(occCounts).slice(0, 8),
+    dailyLast14: Array.from(dailyMap.entries()).map(([date, count]) => ({ date, count }))
+  };
+}
+
 // src/lib/server/weddingApiHandlers.ts
 function parseBody(req) {
   if (!req?.body) return {};
@@ -1066,6 +1177,21 @@ async function handleWeddingUploadImage(req, res) {
     return handleError(res, err);
   }
 }
+async function handleCardAnalytics(req, res) {
+  setNoStoreJsonHeaders(res);
+  if (req.method === "OPTIONS") return res.status(200).end();
+  if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
+  const session = getWeddingSessionFromRequest(req);
+  if (!session) {
+    return res.status(401).json({ error: "Unauthorized: Admin session required." });
+  }
+  try {
+    const analytics = await getCardCreationAnalytics();
+    return res.status(200).json({ analytics });
+  } catch (err) {
+    return handleError(res, err);
+  }
+}
 async function handleWeddingAdminUnified(req, res) {
   setNoStoreJsonHeaders(res);
   if (req.method === "OPTIONS") return res.status(200).end();
@@ -1074,6 +1200,7 @@ async function handleWeddingAdminUnified(req, res) {
   if (action === "me") return handleWeddingAdminMe(req, res);
   if (action === "logout") return handleWeddingAdminLogout(req, res);
   if (action === "upload-image") return handleWeddingUploadImage(req, res);
+  if (action === "card-analytics") return handleCardAnalytics(req, res);
   if (!action || action === "weddings") return handleWeddingAdminWeddings(req, res);
   return res.status(400).json({ error: "Unknown wedding admin action." });
 }

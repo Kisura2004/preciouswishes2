@@ -425,6 +425,9 @@ async function submitWeddingRsvp(input) {
   return updated;
 }
 
+// src/lib/server/cardDb.ts
+var import_supabase_js2 = require("@supabase/supabase-js");
+
 // src/lib/server/weddingApiHandlers.ts
 function parseBody(req) {
   if (!req?.body) return {};

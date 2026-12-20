@@ -216,6 +216,37 @@ export default function WeddingAdmin() {
     filter: string;
   } | null>(null);
 
+  // Privacy-Safe Aggregate Card Creation Analytics (counts only — zero messages/names/links)
+  const [cardAnalytics, setCardAnalytics] = useState<{
+    totalCards: number;
+    totalViews: number;
+    handwrittenCards: number;
+    created24h: number;
+    created7d: number;
+    created30d: number;
+    byType: Array<{ label: string; count: number }>;
+    byOccasion: Array<{ label: string; count: number }>;
+    dailyLast14: Array<{ date: string; count: number }>;
+  } | null>(null);
+  const [loadingCardAnalytics, setLoadingCardAnalytics] = useState(false);
+
+  const loadCardAnalytics = useCallback(async () => {
+    setLoadingCardAnalytics(true);
+    try {
+      const res = await fetch('/api/weddings/admin?action=card-analytics', {
+        credentials: 'include',
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data?.analytics) setCardAnalytics(data.analytics);
+      }
+    } catch {
+      // non-fatal
+    } finally {
+      setLoadingCardAnalytics(false);
+    }
+  }, []);
+
   const loadWeddings = useCallback(async () => {
     setLoadingList(true);
     try {
@@ -227,13 +258,14 @@ export default function WeddingAdmin() {
       if (res.ok) {
         const data = await res.json();
         setWeddings(Array.isArray(data.weddings) ? data.weddings : []);
+        loadCardAnalytics();
       }
     } catch (err) {
       console.error('Failed to fetch weddings:', err);
     } finally {
       setLoadingList(false);
     }
-  }, [navigate]);
+  }, [navigate, loadCardAnalytics]);
 
   useEffect(() => {
     let active = true;
@@ -812,6 +844,163 @@ export default function WeddingAdmin() {
                   {summaryStats.pending}
                 </div>
               </div>
+            </div>
+
+            {/* Privacy-Safe Card Creation Analytics (aggregate numbers only — zero saved card content) */}
+            <div className="bg-white rounded-3xl border border-stone-200/90 p-5 sm:p-6 shadow-2xs space-y-5">
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-base sm:text-lg font-serif font-bold text-stone-900">
+                    Card Creation Analytics
+                  </h2>
+                  <p className="text-[11px] text-stone-500">
+                    Aggregate totals only — private messages, names, and links are never displayed.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={loadCardAnalytics}
+                  disabled={loadingCardAnalytics}
+                  className="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 border border-stone-200 text-[11px] font-semibold text-stone-700 cursor-pointer disabled:opacity-50 shrink-0"
+                >
+                  {loadingCardAnalytics ? 'Refreshing...' : 'Refresh'}
+                </button>
+              </div>
+
+              {cardAnalytics ? (
+                <>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                    {[
+                      { label: 'Total Created', value: cardAnalytics.totalCards },
+                      { label: 'Total Opens', value: cardAnalytics.totalViews },
+                      { label: 'Hand Written', value: cardAnalytics.handwrittenCards },
+                      { label: 'Last 24h', value: cardAnalytics.created24h },
+                      { label: 'Last 7 Days', value: cardAnalytics.created7d },
+                      { label: 'Last 30 Days', value: cardAnalytics.created30d },
+                    ].map((stat) => (
+                      <div
+                        key={stat.label}
+                        className="rounded-xl border border-stone-200/80 bg-[#FAF8F4] px-3.5 py-2.5"
+                      >
+                        <div className="text-[10px] font-semibold uppercase tracking-wider text-stone-500">
+                          {stat.label}
+                        </div>
+                        <div className="text-xl font-serif font-bold text-stone-900 mt-0.5">
+                          {stat.value}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                    {/* By Card Type */}
+                    <div className="rounded-xl border border-stone-200/80 p-4 space-y-2.5">
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-stone-500">
+                        By Card Type
+                      </div>
+                      {cardAnalytics.byType.length === 0 ? (
+                        <div className="text-xs text-stone-400">No data yet.</div>
+                      ) : (
+                        cardAnalytics.byType.map((item) => {
+                          const pct = Math.max(
+                            4,
+                            Math.round((item.count / Math.max(1, cardAnalytics.totalCards)) * 100)
+                          );
+                          return (
+                            <div key={item.label} className="space-y-1">
+                              <div className="flex justify-between text-xs">
+                                <span className="capitalize text-stone-700 font-medium">
+                                  {item.label.replace(/_/g, ' ')}
+                                </span>
+                                <span className="font-mono text-stone-500">{item.count}</span>
+                              </div>
+                              <div className="h-1.5 w-full rounded-full bg-stone-100 overflow-hidden">
+                                <div
+                                  className="h-full rounded-full bg-[#0F261F]"
+                                  style={{ width: `${pct}%` }}
+                                />
+                              </div>
+                            </div>
+                          );
+                        })
+                      )}
+                    </div>
+
+                    {/* By Occasion */}
+                    <div className="rounded-xl border border-stone-200/80 p-4 space-y-2.5">
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-stone-500">
+                        Top Occasions
+                      </div>
+                      {cardAnalytics.byOccasion.length === 0 ? (
+                        <div className="text-xs text-stone-400">No data yet.</div>
+                      ) : (
+                        cardAnalytics.byOccasion.slice(0, 6).map((item) => {
+                          const pct = Math.max(
+                            4,
+                            Math.round((item.count / Math.max(1, cardAnalytics.totalCards)) * 100)
+                          );
+                          return (
+                            <div key={item.label} className="space-y-1">
+                              <div className="flex justify-between text-xs">
+                                <span className="capitalize text-stone-700 font-medium">
+                                  {item.label.replace(/[-_]/g, ' ')}
+                                </span>
+                                <span className="font-mono text-stone-500">{item.count}</span>
+                              </div>
+                              <div className="h-1.5 w-full rounded-full bg-stone-100 overflow-hidden">
+                                <div
+                                  className="h-full rounded-full bg-[#B6893B]"
+                                  style={{ width: `${pct}%` }}
+                                />
+                              </div>
+                            </div>
+                          );
+                        })
+                      )}
+                    </div>
+
+                    {/* Last 14 Days Activity */}
+                    <div className="rounded-xl border border-stone-200/80 p-4 flex flex-col justify-between gap-3">
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-stone-500">
+                        Daily Created (Last 14 Days)
+                      </div>
+                      <div className="flex items-end gap-1 h-24 pt-2">
+                        {(() => {
+                          const maxDay = Math.max(
+                            1,
+                            ...cardAnalytics.dailyLast14.map((d) => d.count)
+                          );
+                          return cardAnalytics.dailyLast14.map((d) => {
+                            const hPct = d.count > 0 ? Math.max(12, Math.round((d.count / maxDay) * 100)) : 4;
+                            return (
+                              <div
+                                key={d.date}
+                                title={`${d.date}: ${d.count} created`}
+                                className="flex-1 flex flex-col items-center justify-end h-full"
+                              >
+                                <div
+                                  className={`w-full rounded-t-sm transition-all ${
+                                    d.count > 0 ? 'bg-[#0F261F]' : 'bg-stone-100'
+                                  }`}
+                                  style={{ height: `${hPct}%` }}
+                                />
+                              </div>
+                            );
+                          });
+                        })()}
+                      </div>
+                      <div className="flex justify-between text-[10px] font-mono text-stone-400">
+                        <span>{cardAnalytics.dailyLast14[0]?.date.slice(5)}</span>
+                        <span>Today</span>
+                      </div>
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <div className="py-6 text-center text-xs text-stone-400">
+                  {loadingCardAnalytics ? 'Loading card analytics...' : 'Click Refresh to load analytics.'}
+                </div>
+              )}
             </div>
 
             {/* All Weddings Table / List */}
