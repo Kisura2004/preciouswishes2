@@ -14,6 +14,8 @@ const ENDPOINTS = [
   'share',
   'share/[id]',
   'analytics/track',
+  'rewards/init',
+  'rewards/complete',
   'weddings/admin',
   'weddings/rsvp',
 ];

@@ -291,6 +291,37 @@ async function saveCardToDb(input) {
   return { slug: fallbackSlug, card: fallbackRecord, persistedToDb: false };
 }
 
+// src/lib/server/rewardUnlocks.ts
+var INIT_RATE_WINDOW_MS = 60 * 60 * 1e3;
+function isValidDraftId(raw) {
+  return typeof raw === "string" && raw.trim().length >= 1 && raw.trim().length <= 128;
+}
+function isHandwrittenCardRequest(body) {
+  if (!body || typeof body !== "object") return false;
+  if (body.featureKey === "handwritten_card") return true;
+  if (Array.isArray(body.featureKeys) && body.featureKeys.includes("handwritten_card")) return true;
+  if (String(body.themeId || "").trim().toLowerCase() === "christmas-handwritten") return true;
+  if (String(body.payload?.mode || "").trim().toLowerCase() === "handwritten") return true;
+  if (String(body.design?.themeId || "").trim().toLowerCase() === "christmas-handwritten") return true;
+  return false;
+}
+function extractDraftIdFromCardBody(body) {
+  const raw = body?.draftId || body?.draft_id || body?.payload?.draftId || "";
+  return typeof raw === "string" ? raw.trim() : "";
+}
+async function hasUnlockedReward(draftId, featureKey = "handwritten_card") {
+  if (!isValidDraftId(draftId)) return false;
+  const supabase = getSupabaseAdmin();
+  if (!supabase) {
+    throw new Error("Supabase client is not configured.");
+  }
+  const { data, error } = await supabase.from("card_unlocks").select("id").eq("draft_id", draftId.trim()).eq("feature_key", featureKey).eq("status", "unlocked").limit(1);
+  if (error) {
+    throw new Error(`Failed to verify unlock status: ${error.message}`);
+  }
+  return Array.isArray(data) && data.length > 0;
+}
+
 // api/_src/cards.ts
 async function handler(req, res) {
   res.setHeader("Content-Type", "application/json");
@@ -305,6 +336,17 @@ async function handler(req, res) {
     const body = typeof req.body === "string" ? JSON.parse(req.body) : req.body || {};
     if (!body.design && !body.payload && !body.message && !body.senderName && !body.recipientName) {
       return res.status(400).json({ error: "Card design or message payload is required." });
+    }
+    if (isHandwrittenCardRequest(body)) {
+      const draftId = extractDraftIdFromCardBody(body);
+      const unlocked = draftId ? await hasUnlockedReward(draftId, "handwritten_card") : false;
+      if (!unlocked) {
+        return res.status(403).json({
+          error: "Unlock required: complete the rewarded video to publish a handwritten card.",
+          code: "UNLOCK_REQUIRED",
+          featureKey: "handwritten_card"
+        });
+      }
     }
     const result = await saveCardToDb({
       slug: body.slug || body.id,

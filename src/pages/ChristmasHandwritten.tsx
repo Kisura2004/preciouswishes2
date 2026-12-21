@@ -19,6 +19,26 @@ import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { trackCustomEvent } from '../hooks/usePageTracker';
 import { createShortCard, fetchCardBySlug } from '../lib/cardApi';
 import { SnowfallAnimationLayer } from '../components/ChristmasAssets';
+import RewardedAdModal from '../components/RewardedAdModal';
+
+const HW_DRAFT_KEY = 'pw_hw_draft_id';
+const hwUnlockKey = (draftId: string) => `pw_hw_unlocked_${draftId}`;
+
+function getOrCreateDraftId(): string {
+  if (typeof window === 'undefined') return 'hw_ssr';
+  try {
+    const existing = window.sessionStorage.getItem(HW_DRAFT_KEY);
+    if (existing && existing.length >= 8) return existing;
+    const generated =
+      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+        ? `hw_${crypto.randomUUID()}`
+        : `hw_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+    window.sessionStorage.setItem(HW_DRAFT_KEY, generated);
+    return generated;
+  } catch {
+    return `hw_${Date.now()}`;
+  }
+}
 
 interface StrokePoint {
   x: number;
@@ -229,6 +249,19 @@ export default function ChristmasHandwritten() {
   const [shareUrl, setShareUrl] = useState<string>('');
   const [shareError, setShareError] = useState<string>('');
   const [copied, setCopied] = useState<boolean>(false);
+
+  // Rewarded ad unlock state (persisted per draftId so users watch only once per card)
+  const [draftId] = useState<string>(() => getOrCreateDraftId());
+  const [isUnlocked, setIsUnlocked] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      return window.localStorage.getItem(hwUnlockKey(getOrCreateDraftId())) === '1';
+    } catch {
+      return false;
+    }
+  });
+  const [rewardModalOpen, setRewardModalOpen] = useState<boolean>(false);
+  const [pendingPublish, setPendingPublish] = useState<boolean>(false);
 
   // Fetch card metadata + image + audio URL, then preload & decode image before starting reveal
   useEffect(() => {
@@ -620,7 +653,7 @@ export default function ChristmasHandwritten() {
     setIsMuted(nextMuted);
   };
 
-  const handleCreateShareLink = async () => {
+  const handleCreateShareLink = async (bypassLocalCheck = false) => {
     if (!hasInk || !canvasRef.current) return;
 
     let finalTrack = audioDataOrUrl;
@@ -630,6 +663,12 @@ export default function ChristmasHandwritten() {
         setShareError('Please enter a valid direct .mp3 URL, or upload an MP3 file.');
         return;
       }
+    }
+
+    if (!bypassLocalCheck && !isUnlocked) {
+      setPendingPublish(true);
+      setRewardModalOpen(true);
+      return;
     }
 
     setSaving(true);
@@ -645,6 +684,7 @@ export default function ChristmasHandwritten() {
       const payload: Record<string, string> = {
         mode: 'handwritten',
         imageDataUrl,
+        draftId,
       };
       if (finalTrack) {
         payload.trackUrl = finalTrack;
@@ -656,8 +696,20 @@ export default function ChristmasHandwritten() {
         message: 'A hand written note for you.',
         occasion: 'christmas',
         themeId: 'christmas-handwritten',
+        draftId,
+        featureKey: 'handwritten_card',
         payload,
       });
+
+      if (result.errorCode === 'UNLOCK_REQUIRED') {
+        try {
+          window.localStorage.removeItem(hwUnlockKey(draftId));
+        } catch {}
+        setIsUnlocked(false);
+        setPendingPublish(true);
+        setRewardModalOpen(true);
+        return;
+      }
 
       if (!result.savedRemotely) {
         setShareError('Could not save your hand written card to the server. Please try again.');
@@ -672,6 +724,17 @@ export default function ChristmasHandwritten() {
       setShareError('Could not generate share link. Please try again.');
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleRewardUnlocked = (unlockedDraftId: string) => {
+    try {
+      window.localStorage.setItem(hwUnlockKey(unlockedDraftId), '1');
+    } catch {}
+    setIsUnlocked(true);
+    if (pendingPublish) {
+      setPendingPublish(false);
+      void handleCreateShareLink(true);
     }
   };
 
@@ -703,9 +766,16 @@ export default function ChristmasHandwritten() {
           <ChevronLeft size={16} />
           <span>Christmas Studio</span>
         </Link>
-        <span className="font-serif font-bold text-sm sm:text-base text-[#F5E8C7]">
-          Hand Written Card
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="font-serif font-bold text-sm sm:text-base text-[#F5E8C7]">
+            Hand Written Card
+          </span>
+          {!sharedSlug && (
+            <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider border border-[#C5A467]/40 bg-[#C5A467]/15 text-[#F5E8C7]">
+              {isUnlocked ? 'Unlocked' : 'Free • Short Ad'}
+            </span>
+          )}
+        </div>
         <div className="w-24 sm:w-28 flex justify-end gap-1.5">
           {sharedSlug && sharedImageUrl && !sharedError && (
             <button
@@ -955,12 +1025,18 @@ export default function ChristmasHandwritten() {
             {!shareUrl ? (
               <button
                 type="button"
-                onClick={handleCreateShareLink}
+                onClick={() => handleCreateShareLink(false)}
                 disabled={!hasInk || saving || compressingAudio}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-red-700 via-rose-700 to-amber-600 hover:from-red-600 hover:to-amber-500 text-white text-xs font-bold uppercase tracking-wider shadow-lg transition disabled:opacity-45 cursor-pointer"
               >
                 <Share2 size={14} />
-                <span>{saving ? 'Creating Link...' : 'Create Share Link'}</span>
+                <span>
+                  {saving
+                    ? 'Creating Link...'
+                    : isUnlocked
+                    ? 'Create Share Link'
+                    : 'Unlock & Create Share Link'}
+                </span>
               </button>
             ) : (
               <div className="w-full p-4 rounded-2xl bg-stone-900/90 border border-amber-500/30 space-y-3">
@@ -993,6 +1069,19 @@ export default function ChristmasHandwritten() {
           </>
         )}
       </main>
+
+      {!sharedSlug && (
+        <RewardedAdModal
+          isOpen={rewardModalOpen}
+          draftId={draftId}
+          featureKey="handwritten_card"
+          onClose={() => {
+            setRewardModalOpen(false);
+            setPendingPublish(false);
+          }}
+          onUnlocked={handleRewardUnlocked}
+        />
+      )}
     </div>
   );
 }

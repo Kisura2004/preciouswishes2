@@ -338,6 +338,7 @@ export default function Home() {
                   >
                     <PenTool size={14} />
                     <span>Hand Written Card</span>
+                    <span className="ml-0.5 px-2 py-0.5 rounded-full bg-[#C5A467]/20 text-[#8A6732] text-[9px] font-bold tracking-wider">Free • Short Ad</span>
                   </Link>
                 </div>
               )}
@@ -400,7 +401,10 @@ export default function Home() {
             className="group p-5 rounded-2xl bg-[#FCF8EF] border border-[#C5A467]/50 hover:border-amber-500 shadow-2xs hover:shadow-sm transition flex items-start justify-between gap-4"
           >
             <div className="space-y-1">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#8A6732]">4. Personal Note</span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#8A6732]">4. Personal Note</span>
+                <span className="px-2 py-0.5 rounded-full bg-[#C5A467]/20 border border-[#C5A467]/40 text-[#8A6732] text-[9px] font-bold uppercase tracking-wider">Free • Short Ad</span>
+              </div>
               <h2 className="text-base font-serif font-bold text-stone-900 group-hover:text-[#8A6732] transition">Hand Written Card</h2>
               <p className="text-xs text-stone-600 font-light leading-relaxed">Write in your own handwriting, attach an MP3 track, and share with a slow fade-in.</p>
             </div>

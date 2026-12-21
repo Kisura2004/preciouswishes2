@@ -12,6 +12,8 @@ export interface CreateShortCardInput {
   mediaUrls?: string[];
   design?: CardDesign | null;
   payload?: Record<string, any> | null;
+  draftId?: string;
+  featureKey?: string;
 }
 
 export interface CreateShortCardResult {
@@ -20,6 +22,8 @@ export interface CreateShortCardResult {
   ogImageUrl: string;
   savedRemotely: boolean;
   card?: StoredCardRecord;
+  errorCode?: string;
+  status?: number;
 }
 
 export function getCanonicalBaseHost(): string {
@@ -90,6 +94,18 @@ export async function createShortCard(input: CreateShortCardInput): Promise<Crea
       const data = await res.json();
       if (data?.slug) {
         return buildShortResult(baseHost, String(data.slug), input, true, data.card);
+      }
+    } else if (res.status === 403) {
+      const errData = await res.json().catch(() => ({}));
+      if (errData?.code === 'UNLOCK_REQUIRED') {
+        return {
+          slug: '',
+          url: '',
+          ogImageUrl: '',
+          savedRemotely: false,
+          errorCode: 'UNLOCK_REQUIRED',
+          status: 403,
+        };
       }
     }
   } catch (err) {

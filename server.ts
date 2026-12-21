@@ -7,6 +7,18 @@ import { generateRobotsTxt, writeRobotsToFile, CORE_KEYWORD_LANDING_PAGES } from
 import { renderHtmlWithSeo } from "./src/utils/seoRenderer";
 import { db, doc, onSnapshot } from "./src/lib/firebase";
 import { saveCardToDb, getCardBySlug, incrementCardViews } from "./src/lib/server/cardDb";
+import {
+  ALLOWED_REWARD_FEATURES,
+  checkInitRateLimit,
+  completeRewardUnlock,
+  extractDraftIdFromCardBody,
+  getClientIp,
+  hasUnlockedReward,
+  initRewardUnlock,
+  isHandwrittenCardRequest,
+  isValidClaimNonce,
+  isValidDraftId,
+} from "./src/lib/server/rewardUnlocks";
 import { renderOgImagePng, ogInputFromCard } from "./src/lib/server/ogRenderer";
 import { buildBaseOrigin, injectCardSeoHtml } from "./src/lib/server/cardMetadata";
 import {
@@ -854,12 +866,71 @@ app.delete("/api/admin/elements/:id", verifyAdminToken, (req, res) => {
 // API: Save shared card layout and get short sharing ID
 app.get("/gallery", (_req, res) => res.redirect(301, "/templates"));
 
+// REWARDED VIDEO UNLOCK API (matches Vercel serverless /api/rewards/*)
+app.post("/api/rewards/init", async (req, res) => {
+  res.setHeader("Cache-Control", "no-store, max-age=0");
+  const rate = checkInitRateLimit(getClientIp(req));
+  if (!rate.allowed) {
+    res.setHeader("Retry-After", String(rate.retryAfterSec || 3600));
+    return res.status(429).json({ error: "Too many unlock requests. Please try again later." });
+  }
+  try {
+    const body = req.body || {};
+    const draftId = body.draftId;
+    const featureKey = typeof body.featureKey === "string" ? body.featureKey.trim() : "";
+    if (!ALLOWED_REWARD_FEATURES.has(featureKey)) {
+      return res.status(400).json({ error: "Invalid or unsupported featureKey." });
+    }
+    if (!isValidDraftId(draftId)) {
+      return res.status(400).json({ error: "A valid draftId is required." });
+    }
+    const result = await initRewardUnlock(draftId, featureKey);
+    return res.status(200).json(result);
+  } catch (err: any) {
+    console.error("[/api/rewards/init] Error:", err);
+    return res.status(500).json({ error: err?.message || "Failed to initialize reward unlock." });
+  }
+});
+
+app.post("/api/rewards/complete", async (req, res) => {
+  res.setHeader("Cache-Control", "no-store, max-age=0");
+  try {
+    const body = req.body || {};
+    if (!isValidClaimNonce(body.claimNonce)) {
+      return res.status(400).json({ error: "A valid claimNonce is required." });
+    }
+    const result = await completeRewardUnlock(body.claimNonce);
+    if (!result.ok) {
+      return res.status(result.status || 400).json({
+        error: result.error || "Failed to complete reward unlock.",
+        ...(result.remainingSeconds !== undefined ? { remainingSeconds: result.remainingSeconds } : {}),
+      });
+    }
+    return res.status(200).json({ unlocked: true });
+  } catch (err: any) {
+    console.error("[/api/rewards/complete] Error:", err);
+    return res.status(500).json({ error: err?.message || "Failed to complete reward unlock." });
+  }
+});
+
 // UNIFIED SHORT-LINK CARD API (Postgres / Supabase primary + /tmp fallback)
 app.post("/api/cards", async (req, res) => {
   try {
     const body = req.body || {};
     if (!body.design && !body.payload && !body.message && !body.senderName && !body.recipientName) {
       return res.status(400).json({ error: "Card design or message payload is required." });
+    }
+
+    if (isHandwrittenCardRequest(body)) {
+      const draftId = extractDraftIdFromCardBody(body);
+      const unlocked = draftId ? await hasUnlockedReward(draftId, "handwritten_card") : false;
+      if (!unlocked) {
+        return res.status(403).json({
+          error: "Unlock required: complete the rewarded video to publish a handwritten card.",
+          code: "UNLOCK_REQUIRED",
+          featureKey: "handwritten_card",
+        });
+      }
     }
 
     const result = await saveCardToDb({

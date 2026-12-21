@@ -1,4 +1,9 @@
 import { saveCardToDb, normalizeIncomingCard } from '../../src/lib/server/cardDb';
+import {
+  extractDraftIdFromCardBody,
+  hasUnlockedReward,
+  isHandwrittenCardRequest,
+} from '../../src/lib/server/rewardUnlocks';
 
 export default async function handler(req: any, res: any) {
   res.setHeader('Content-Type', 'application/json');
@@ -16,6 +21,18 @@ export default async function handler(req: any, res: any) {
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {};
     if (!body.design && !body.payload && !body.message && !body.senderName && !body.recipientName) {
       return res.status(400).json({ error: 'Card design or message payload is required.' });
+    }
+
+    if (isHandwrittenCardRequest(body)) {
+      const draftId = extractDraftIdFromCardBody(body);
+      const unlocked = draftId ? await hasUnlockedReward(draftId, 'handwritten_card') : false;
+      if (!unlocked) {
+        return res.status(403).json({
+          error: 'Unlock required: complete the rewarded video to publish a handwritten card.',
+          code: 'UNLOCK_REQUIRED',
+          featureKey: 'handwritten_card',
+        });
+      }
     }
 
     const result = await saveCardToDb({
