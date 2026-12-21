@@ -274,9 +274,9 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
     keywords: 'christmas wish delivery, free christmas cards online, digital christmas wishes maker, animated christmas cards whatsapp, handwritten christmas card'
   },
   '/christmas/handwritten': {
-    title: 'Hand Written Card & Wish Delivery',
-    description: 'Write a personal hand written card online, attach your own MP3 track, and share an instant reveal link that fades in smoothly with music for free.',
-    keywords: 'hand written card online, handwritten christmas card, christmas wish delivery, hand written note with music, mp3 greeting card link, personalized wish delivery sri lanka, free card whatsapp',
+    title: 'Hand Written Card for Couples & Sorry Notes',
+    description: 'Write a heartfelt hand written card to say sorry to your girlfriend or send a romantic love note with your own MP3 song. Share privately on WhatsApp.',
+    keywords: 'hand written card online, sorry card for girlfriend, romantic love letter link, thoughtful apology note for her, couple greeting card with music, long distance love note, handwritten note whatsapp, preciouswishes',
     canonicalPath: '/christmas/handwritten'
   },
   '/christmas-card': {
@@ -1293,6 +1293,64 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
         ]
       });
     }
+  }
+
+  // FAQPage schema for handwritten couple & apology card route
+  if (normPath === '/christmas/handwritten') {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How can I use this to say sorry to my girlfriend?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Write a sincere apology in your own handwriting, attach a song that means something to both of you, and send the private link. It reveals slowly so your words arrive softly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What creative notes do couples write here?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Couples use it for making up after a disagreement, late night love notes, long distance reminders, morning birthday messages, anniversary letters, and quiet thank you notes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I add a personal song to the card?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Upload an MP3 file or paste a direct MP3 link. The music plays automatically as your handwriting fades in from top to bottom."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the card reveal work on any phone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Recipients open your link in any mobile or desktop browser with no app or account needed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the hand written card free to share?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Creating your card is free. Watch one short sponsor clip per card draft to unlock and generate your private share link."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I keep the note private between us?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Shared note links are marked noindex so search engines never list your personal message."
+          }
+        }
+      ]
+    });
   }
 
   // FAQPage schema for pages with FAQs

@@ -197,16 +197,80 @@ function sanitizeAudioSource(raw: string): string {
   return '';
 }
 
+const HANDWRITTEN_FAQS = [
+  {
+    q: 'How can I use this to say sorry to my girlfriend?',
+    a: 'Write a sincere apology in your own handwriting, attach a song that means something to both of you, and send the private link. It reveals slowly so your words arrive softly.',
+  },
+  {
+    q: 'What creative notes do couples write here?',
+    a: 'Couples use it for making up after a disagreement, late night love notes, long distance reminders, morning birthday messages, anniversary letters, and quiet thank you notes.',
+  },
+  {
+    q: 'Can I add a personal song to the card?',
+    a: 'Yes. Upload an MP3 file or paste a direct MP3 link. The music plays automatically as your handwriting fades in from top to bottom.',
+  },
+  {
+    q: 'Does the card reveal work on any phone?',
+    a: 'Yes. Recipients open your link in any mobile or desktop browser with no app or account needed.',
+  },
+  {
+    q: 'Is the hand written card free to share?',
+    a: 'Yes. Creating your card is free. Watch one short sponsor clip per card draft to unlock and generate your private share link.',
+  },
+  {
+    q: 'Can I keep the note private between us?',
+    a: 'Yes. Shared note links are marked noindex so search engines never list your personal message.',
+  },
+];
+
+const COUPLE_IDEAS = [
+  {
+    title: 'A softer way to say sorry',
+    text: 'When a plain text feels too cold, send your real handwriting with a song she loves.',
+  },
+  {
+    title: 'Long distance mornings',
+    text: 'Leave a quiet note before sleep so she wakes up to your words and music.',
+  },
+  {
+    title: 'Anniversaries and small promises',
+    text: 'Turn a favorite memory, inside joke, or simple promise into a note she can revisit.',
+  },
+  {
+    title: 'Birthday and holiday surprises',
+    text: 'Share a personal hand written link straight on WhatsApp with no app needed.',
+  },
+];
+
 export default function ChristmasHandwritten() {
   const [searchParams] = useSearchParams();
   const sharedSlug = (searchParams.get('c') || '').trim();
 
   useDocumentMetadata({
-    title: 'Hand Written Card & Wish Delivery | PreciousWishes',
+    title: 'Hand Written Card for Couples & Sorry Notes | PreciousWishes',
     description:
-      'Write a personal hand written card online, attach your own MP3 track, and share an instant reveal link that fades in smoothly with music for free.',
+      'Write a heartfelt hand written card to say sorry to your girlfriend or send a romantic love note with your own MP3 song. Share privately on WhatsApp.',
+    keywords:
+      'hand written card online, sorry card for girlfriend, romantic love letter link, thoughtful apology note for her, couple greeting card with music, long distance love note, handwritten note whatsapp, preciouswishes',
     canonicalUrl: 'https://preciouswishes.com/christmas/handwritten',
     noindex: Boolean(sharedSlug),
+    structuredData: sharedSlug
+      ? undefined
+      : [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: HANDWRITTEN_FAQS.map((item) => ({
+              '@type': 'Question',
+              name: item.q,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: item.a,
+              },
+            })),
+          },
+        ],
   });
 
   // Shared card viewer state
@@ -1069,6 +1133,43 @@ export default function ChristmasHandwritten() {
           </>
         )}
       </main>
+
+      {!sharedSlug && (
+        <section className="relative z-10 w-full max-w-3xl mx-auto px-4 pb-16 pt-6 space-y-10 text-stone-200">
+          <div className="space-y-4 text-center">
+            <h1 className="font-serif text-2xl sm:text-3xl font-light text-[#FCF8EF]">
+              Hand Written Card for Couples &amp; Thoughtful Apologies
+            </h1>
+            <p className="text-sm text-stone-400 max-w-xl mx-auto leading-relaxed">
+              Say sorry to your girlfriend, write a late night love note, or share a quiet promise in your own handwriting with a song that fits the moment.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {COUPLE_IDEAS.map((idea) => (
+              <div
+                key={idea.title}
+                className="rounded-2xl border border-stone-800 bg-stone-900/60 p-5 space-y-1.5"
+              >
+                <h2 className="font-serif text-lg text-[#F5E8C7]">{idea.title}</h2>
+                <p className="text-xs text-stone-400 leading-relaxed">{idea.text}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="rounded-2xl border border-stone-800 bg-stone-900/60 p-6 space-y-5">
+            <h2 className="font-serif text-xl text-[#FCF8EF]">Frequently Asked Questions</h2>
+            <div className="divide-y divide-stone-800/80">
+              {HANDWRITTEN_FAQS.map((item) => (
+                <div key={item.q} className="py-3.5 first:pt-0 last:pb-0 space-y-1">
+                  <h3 className="text-sm font-medium text-[#F5E8C7]">{item.q}</h3>
+                  <p className="text-xs text-stone-400 leading-relaxed">{item.a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {!sharedSlug && (
         <RewardedAdModal

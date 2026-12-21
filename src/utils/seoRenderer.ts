@@ -1138,30 +1138,39 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
     `;
   }
 
-  // HANDWRITTEN CHRISTMAS CARD & WISH DELIVERY ROUTE
+  // HAND WRITTEN CARD FOR COUPLES, APOLOGIES & PERSONAL NOTES
   if (p === "/christmas/handwritten") {
     return `
       ${headerHtml}
       <main style="max-width: 960px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
-        <h1 style="font-size: 36px; font-weight: 300; font-family: serif; margin-bottom: 14px;">Handwritten Christmas Card &amp; Instant Wish Delivery</h1>
-        <p style="font-size: 16px; color: #57534e; margin-bottom: 24px;">Send personal Christmas wish delivery online with your real handwriting. Draw directly on our cream cotton card canvas or upload a clear photo of a handwritten note on paper—PreciousWishes blends your ink cleanly onto a digital pull-out greeting card you can share instantly via WhatsApp, SMS, or email.</p>
+        <h1 style="font-size: 36px; font-weight: 300; font-family: serif; margin-bottom: 14px;">Hand Written Card for Couples &amp; Thoughtful Apologies</h1>
+        <p style="font-size: 16px; color: #57534e; margin-bottom: 24px;">Say sorry to your girlfriend, write a quiet love note, or surprise someone you miss with your own handwriting and a meaningful song. Every private link reveals your note slowly from top to bottom inside any browser.</p>
         <section style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px; margin-bottom: 24px;">
-          <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 10px;">How Digital Christmas Wish Delivery Works</h2>
-          <ol style="padding-left: 20px; font-size: 14px; color: #57534e;">
-            <li><strong>Write or Upload:</strong> Draw your note with charcoal, pine, crimson, or gold ink—or take a clear photo of your handwritten letter on white paper.</li>
-            <li><strong>Automatic Card Blending:</strong> Uploaded paper backgrounds blend smoothly onto the cream card so your handwriting takes center stage.</li>
-            <li><strong>Deliver Instantly:</strong> Create a private share link and deliver your handwritten pull-out Christmas card anywhere in Sri Lanka or worldwide in seconds.</li>
-          </ol>
+          <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 12px;">Creative Ways Couples Use It</h2>
+          <ul style="padding-left: 20px; font-size: 14px; color: #57534e;">
+            <li><strong>A softer way to say sorry:</strong> Send your real handwriting and her favorite song when a plain text feels too cold.</li>
+            <li><strong>Long distance notes:</strong> Write a short note before sleep so she wakes up to your words and music.</li>
+            <li><strong>Small moments and anniversaries:</strong> Turn a simple promise, inside joke, or thank you into something worth keeping.</li>
+            <li><strong>Holiday and birthday mornings:</strong> Send a warm hand written card directly on WhatsApp with no app needed.</li>
+          </ul>
         </section>
         <section style="background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px; margin-bottom: 24px;">
-          <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 10px;">Frequently Asked Questions</h2>
-          <h3 style="font-size: 15px; font-weight: bold; margin-bottom: 4px;">Can I upload a photo of my real handwriting?</h3>
-          <p style="font-size: 14px; color: #57534e; margin-bottom: 12px;">Yes. Switch to Upload Photo, pick a bright photo of your note written on paper, and PreciousWishes places it cleanly on the card ready for sharing.</p>
-          <h3 style="font-size: 15px; font-weight: bold; margin-bottom: 4px;">Is PreciousWishes Christmas wish delivery free?</h3>
-          <p style="font-size: 14px; color: #57534e; margin-bottom: 0;">Yes—creating, uploading, and sending your digital handwritten Christmas card link is completely free with no sign-up required.</p>
+          <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 12px;">Frequently Asked Questions</h2>
+          <h3 style="font-size: 15px; font-weight: bold; margin-bottom: 4px;">How can I use this to say sorry to my girlfriend?</h3>
+          <p style="font-size: 14px; color: #57534e; margin-bottom: 12px;">Write a sincere apology in your own handwriting, attach a song that means something to both of you, and send the private link. It reveals slowly so your words arrive softly.</p>
+          <h3 style="font-size: 15px; font-weight: bold; margin-bottom: 4px;">What creative notes do couples write here?</h3>
+          <p style="font-size: 14px; color: #57534e; margin-bottom: 12px;">Couples use it for making up after a disagreement, late night love notes, long distance reminders, morning birthday messages, anniversary letters, and quiet thank you notes.</p>
+          <h3 style="font-size: 15px; font-weight: bold; margin-bottom: 4px;">Can I add a personal song to the card?</h3>
+          <p style="font-size: 14px; color: #57534e; margin-bottom: 12px;">Yes. Upload an MP3 file or paste a direct MP3 link. The music plays automatically as your handwriting fades in from top to bottom.</p>
+          <h3 style="font-size: 15px; font-weight: bold; margin-bottom: 4px;">Does the card reveal work on any phone?</h3>
+          <p style="font-size: 14px; color: #57534e; margin-bottom: 12px;">Yes. Recipients open your link in any mobile or desktop browser with no app or account needed.</p>
+          <h3 style="font-size: 15px; font-weight: bold; margin-bottom: 4px;">Is the hand written card free to share?</h3>
+          <p style="font-size: 14px; color: #57534e; margin-bottom: 12px;">Yes. Creating your card is free. Watch one short sponsor clip per card draft to unlock and generate your private share link.</p>
+          <h3 style="font-size: 15px; font-weight: bold; margin-bottom: 4px;">Can I keep the note private between us?</h3>
+          <p style="font-size: 14px; color: #57534e; margin-bottom: 0;">Yes. Shared note links are marked noindex so search engines never list your personal message.</p>
           <p style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 16px;">
-            <a href="/christmas" style="color: #b91c1c; font-weight: bold;">Open 3D Christmas Card Studio →</a>
-            <a href="/holiday-cards" style="color: #44403c; font-weight: bold;">Browse Holiday E-Cards →</a>
+            <a href="/templates/anniversary" style="color: #8A6732; font-weight: bold;">Browse Anniversary Cards</a>
+            <a href="/christmas" style="color: #44403c; font-weight: bold;">Open Christmas Card Studio</a>
           </p>
         </section>
       </main>

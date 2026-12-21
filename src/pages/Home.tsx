@@ -406,7 +406,7 @@ export default function Home() {
                 <span className="px-2 py-0.5 rounded-full bg-[#C5A467]/20 border border-[#C5A467]/40 text-[#8A6732] text-[9px] font-bold uppercase tracking-wider">Free • Short Ad</span>
               </div>
               <h2 className="text-base font-serif font-bold text-stone-900 group-hover:text-[#8A6732] transition">Hand Written Card</h2>
-              <p className="text-xs text-stone-600 font-light leading-relaxed">Write in your own handwriting, attach an MP3 track, and share with a slow fade-in.</p>
+              <p className="text-xs text-stone-600 font-light leading-relaxed">Write a love note or say sorry in your own handwriting, add an MP3 song, and send a private link.</p>
             </div>
             <ArrowRight size={16} className="text-[#8A6732] mt-1 shrink-0" />
           </Link>
