@@ -18,6 +18,7 @@ export interface RobotsResult {
 export const CORE_KEYWORD_LANDING_PAGES = [
   '/quick',
   '/christmas',
+  '/christmas/handwritten',
   '/wedding-invitations',
   '/anniversary-wishes',
   '/holiday-cards',
@@ -67,6 +68,7 @@ export const DISALLOWED_ROUTES = [
   '/open',
   '/open/*',
   '/christmas/*',
+  '/christmas/handwritten?*',
   '/create?*',
   '/*?template=*',
   '/*?from=*',
@@ -115,6 +117,7 @@ Allow: /
 Allow: /api/og
 Allow: /quick
 Allow: /weddings
+Allow: /christmas/handwritten$
 Allow: /llms.txt
 Allow: /llms-full.txt
 ${privateDisallowBlock}`
@@ -132,6 +135,7 @@ Allow: /
 Allow: /api/og
 Allow: /quick
 Allow: /weddings
+Allow: /christmas/handwritten$
 Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /*.js
@@ -143,6 +147,7 @@ ${privateDisallowBlock}
 User-agent: *
 Allow: /
 Allow: /api/og
+Allow: /christmas/handwritten$
 Allow: /llms.txt
 Allow: /llms-full.txt
 ${privateDisallowBlock}

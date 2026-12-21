@@ -1237,6 +1237,7 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
     '/cheerup-a-friend': 'Cheer Up a Friend',
     '/good-luck-wishes': 'Good Luck Wishes',
     '/christmas': 'Christmas Cards',
+    '/christmas/handwritten': 'Hand Written Card',
     '/christmas-card': 'Christmas Cards',
     '/christmas-cards': 'Christmas Cards'
   };

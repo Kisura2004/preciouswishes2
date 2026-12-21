@@ -243,6 +243,12 @@ const COUPLE_IDEAS = [
   },
 ];
 
+const SHORT_STARTERS = [
+  'I am truly sorry for earlier. I listened, I care about your heart, and I love you.',
+  'No matter how far apart we are tonight, you are still my favorite thought before sleep.',
+  'Thank you for staying patient with me. I promise to keep showing up for you every day.',
+];
+
 export default function ChristmasHandwritten() {
   const [searchParams] = useSearchParams();
   const sharedSlug = (searchParams.get('c') || '').trim();
@@ -1155,6 +1161,17 @@ export default function ChristmasHandwritten() {
                 <p className="text-xs text-stone-400 leading-relaxed">{idea.text}</p>
               </div>
             ))}
+          </div>
+
+          <div className="rounded-2xl border border-stone-800 bg-stone-900/60 p-6 space-y-3">
+            <h2 className="font-serif text-xl text-[#FCF8EF]">Short words to start with</h2>
+            <div className="space-y-2.5 text-xs text-stone-300 leading-relaxed">
+              {SHORT_STARTERS.map((line) => (
+                <p key={line} className="rounded-xl bg-stone-950/60 border border-stone-800/80 px-4 py-3">
+                  {line}
+                </p>
+              ))}
+            </div>
           </div>
 
           <div className="rounded-2xl border border-stone-800 bg-stone-900/60 p-6 space-y-5">

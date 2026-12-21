@@ -393,6 +393,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
           <h4 style="color: #1c1917; font-size: 13px; font-weight: bold; margin-bottom: 8px;">Quick Links</h4>
           <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
             ${footerQuickLinks}
+            <li><a href="/christmas/handwritten" style="color: #57534e;">Hand Written Card</a></li>
           </ul>
         </div>
         <div>
