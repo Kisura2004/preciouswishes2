@@ -21,7 +21,7 @@ const DEFAULT_HILLTOP_VAST_URL =
   'https://smugtone.com/demoFazpd.GtN/vEZvG/UO/weWmx9/uAZoUMlfkZPyTkc/3/NGjRAz1_NCD/EmtcNZzXc/2bMFDLU/0iNAQU';
 const DEFAULT_HILLTOP_DIRECT_LINK_URL = 'https://joint-line.com/mOJwL6';
 const MIN_WATCH_SECONDS = 10;
-const VAST_WATCHDOG_MS = 6000;
+const VAST_WATCHDOG_MS = 10000;
 const BLANK_VIDEO_SRC = '/blank-1s.mp4';
 
 function getEnv(key: string): string {
@@ -48,6 +48,7 @@ export default function RewardedAdModal({
   const [secondsLeft, setSecondsLeft] = useState<number>(MIN_WATCH_SECONDS);
   const [isMuted, setIsMuted] = useState<boolean>(true);
   const [errorMsg, setErrorMsg] = useState<string>('');
+  const [statusText, setStatusText] = useState<string>('Status: idle');
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const videoElRef = useRef<HTMLVideoElement | null>(null);
@@ -62,6 +63,8 @@ export default function RewardedAdModal({
   const watchdogTimerRef = useRef<number | null>(null);
   const adPollTimerRef = useRef<number | null>(null);
   const mountedRef = useRef<boolean>(true);
+
+  const directLinkUrl = getDirectLinkUrl();
 
   const clearTimers = () => {
     if (watchdogTimerRef.current !== null) {
@@ -113,16 +116,20 @@ export default function RewardedAdModal({
       setSecondsLeft(MIN_WATCH_SECONDS);
       setIsMuted(true);
       setErrorMsg('');
+      setStatusText('Status: idle');
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
 
-  const switchToDirectFallback = () => {
+  const switchToDirectFallback = (reason: string) => {
     if (!mountedRef.current || completingRef.current || adEndedRef.current) return;
     destroyPlayer();
     adPlayingRef.current = false;
     setSecondsLeft(MIN_WATCH_SECONDS);
-    setPhase((prev) => (prev === 'completing' || prev === 'error' || prev === 'direct_countdown' ? prev : 'direct'));
+    setStatusText(`Status: ${reason}`);
+    setPhase((prev) =>
+      prev === 'completing' || prev === 'error' || prev === 'direct_countdown' ? prev : 'direct'
+    );
   };
 
   const finalizeUnlock = async (nonceToUse?: string) => {
@@ -131,6 +138,7 @@ export default function RewardedAdModal({
     completingRef.current = true;
     clearTimers();
     setPhase('completing');
+    setStatusText('Status: unlocking...');
     setErrorMsg('');
 
     try {
@@ -161,12 +169,15 @@ export default function RewardedAdModal({
         throw new Error(data?.error || 'Could not verify reward completion. Please try again.');
       }
 
+      setStatusText('Status: unlocked');
       destroyPlayer();
       onUnlocked(draftId);
       onClose();
     } catch (err: any) {
       completingRef.current = false;
-      setErrorMsg(err?.message || 'Verification failed. Please try again.');
+      const msg = err?.message || 'Verification failed. Please try again.';
+      setErrorMsg(msg);
+      setStatusText(`Status: error (${msg})`);
       setPhase('error');
     }
   };
@@ -217,12 +228,13 @@ export default function RewardedAdModal({
       videoElRef.current = video;
 
       try {
+        setStatusText('Status: loading VAST...');
         // @ts-expect-error fluid-player ships CSS without a .d.ts stub
         await import('fluid-player/src/css/fluidplayer.css');
         const mod = await import('fluid-player');
         const fluidPlayer = (mod as any).default || mod;
         if (cancelled || typeof fluidPlayer !== 'function') {
-          if (!cancelled) switchToDirectFallback();
+          if (!cancelled) switchToDirectFallback('fluid-player failed to load');
           return;
         }
 
@@ -252,19 +264,27 @@ export default function RewardedAdModal({
                 vastTag: vastUrl,
               },
             ],
-            adClickable: true,
+            adClickable: false,
             allowVpaid: false,
-            vastTimeout: 6000,
+            vastTimeout: 10000,
             maxAllowedVastTagRedirects: 5,
             vastAdvanced: {
-              vastError: () => {
-                if (!cancelled) switchToDirectFallback();
+              vastLoadedCallback: () => {
+                if (!cancelled && mountedRef.current) {
+                  setStatusText('Status: VAST loaded');
+                }
               },
               noVastVideoCallback: () => {
-                if (!cancelled) switchToDirectFallback();
+                if (!cancelled) switchToDirectFallback('noVastVideo');
+              },
+              vastVideoSkippedCallback: () => {
+                if (!cancelled && mountedRef.current) {
+                  setStatusText('Status: VAST skipped');
+                }
               },
               vastVideoEndedCallback: () => {
                 if (cancelled || !mountedRef.current) return;
+                setStatusText('Status: VAST ended');
                 adEndedRef.current = true;
                 clearTimers();
                 void finalizeUnlock(activeNonceRef.current);
@@ -281,13 +301,16 @@ export default function RewardedAdModal({
           } else {
             void video.play().catch(() => {});
           }
-        } catch {
-          // Watchdog timer handles playback failure
+        } catch (err: any) {
+          if (!cancelled && mountedRef.current) {
+            setStatusText(`Status: play error (${err?.message || 'unknown'})`);
+          }
         }
 
         adPollTimerRef.current = window.setInterval(() => {
           if (detectAdPlaybackStarted()) {
             adPlayingRef.current = true;
+            setStatusText('Status: VAST playing');
             if (watchdogTimerRef.current !== null) {
               window.clearTimeout(watchdogTimerRef.current);
               watchdogTimerRef.current = null;
@@ -297,9 +320,9 @@ export default function RewardedAdModal({
               adPollTimerRef.current = null;
             }
           }
-        }, 200);
-      } catch {
-        if (!cancelled) switchToDirectFallback();
+        }, 250);
+      } catch (err: any) {
+        if (!cancelled) switchToDirectFallback(`error (${err?.message || 'player init failed'})`);
       }
     };
 
@@ -315,16 +338,17 @@ export default function RewardedAdModal({
   const handleStart = async () => {
     destroyPlayer();
     setPhase('init');
+    setStatusText('Status: initializing session...');
     setErrorMsg('');
     completingRef.current = false;
     adEndedRef.current = false;
     adPlayingRef.current = false;
     setSecondsLeft(MIN_WATCH_SECONDS);
 
-    // Start the strict 6-second watchdog timer right when the user clicks "Watch Ad to Unlock"
+    // 10-second manual watchdog timer (no auto-redirects)
     watchdogTimerRef.current = window.setTimeout(() => {
       if (!adPlayingRef.current && !adEndedRef.current && !completingRef.current) {
-        switchToDirectFallback();
+        switchToDirectFallback('timeout (10s)');
       }
     }, VAST_WATCHDOG_MS);
 
@@ -343,6 +367,7 @@ export default function RewardedAdModal({
 
       if (data?.alreadyUnlocked) {
         clearTimers();
+        setStatusText('Status: already unlocked');
         onUnlocked(draftId);
         onClose();
         return;
@@ -357,28 +382,26 @@ export default function RewardedAdModal({
       activeNonceRef.current = nonce;
       serverCreatedAtRef.current = Date.now();
       countdownStartedAtRef.current = Date.now();
-
+      setStatusText('Status: loading VAST...');
       setPhase('playing');
     } catch (err: any) {
       clearTimers();
-      setErrorMsg(err?.message || 'Could not start reward session. Please try again.');
+      const msg = err?.message || 'Could not start reward session. Please try again.';
+      setErrorMsg(msg);
+      setStatusText(`Status: error (${msg})`);
       setPhase('error');
     }
   };
 
-  const handleOpenDirectSponsor = () => {
-    const directUrl = getDirectLinkUrl();
-    try {
-      window.open(directUrl, '_blank', 'noopener,noreferrer');
-    } catch {
-      // Even if popup blocked, proceed with countdown so user is never stuck
-    }
+  // Manual link click handler — browser opens <a target="_blank"> natively, no auto window.open
+  const handleManualSponsorClick = () => {
     countdownStartedAtRef.current = Date.now();
     setSecondsLeft(MIN_WATCH_SECONDS);
+    setStatusText('Status: sponsor page opened (10s countdown)');
     setPhase('direct_countdown');
   };
 
-  // Visible 10-second countdown for Direct Link unlock flow
+  // Visible 10-second countdown after user clicks the manual sponsor link
   useEffect(() => {
     if (phase !== 'direct_countdown') return;
 
@@ -526,19 +549,21 @@ export default function RewardedAdModal({
                 Sponsor Unlock
               </h2>
               <p className="text-sm text-stone-600 max-w-sm mx-auto leading-relaxed">
-                Tap below to view a quick sponsor page for 10 seconds to unlock Handwritten Cards free.
+                Video ad was unavailable. Open the sponsor page in a new tab to unlock Handwritten Cards free.
               </p>
               <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={handleOpenDirectSponsor}
-                  className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-stone-900 hover:bg-stone-800 text-[#FCF8EF] text-xs font-bold uppercase tracking-wider shadow-lg transition cursor-pointer"
+                <a
+                  href={directLinkUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={handleManualSponsorClick}
+                  className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-stone-900 hover:bg-stone-800 text-[#FCF8EF] text-xs font-bold uppercase tracking-wider shadow-lg transition"
                 >
-                  Open Sponsor Ad &amp; Unlock
-                </button>
+                  Open sponsor page in a new tab
+                </a>
               </div>
               <p className="text-[11px] text-stone-400">
-                Opens in a new tab • Your card stays saved right here
+                No automatic redirect • Your card stays saved right here
               </p>
             </div>
           )}
@@ -552,7 +577,7 @@ export default function RewardedAdModal({
                 Unlocking Your Card…
               </h2>
               <p className="text-sm text-stone-600">
-                Sponsor page opened. Your Handwritten Card unlocks in{' '}
+                Unlocking Handwritten Card in{' '}
                 <span className="font-bold text-stone-900">{secondsLeft}s</span>.
               </p>
               <div className="w-full h-2 rounded-full bg-stone-200 overflow-hidden">
@@ -587,6 +612,11 @@ export default function RewardedAdModal({
               </button>
             </div>
           )}
+        </div>
+
+        {/* Temporary diagnostic status line */}
+        <div className="px-6 py-2.5 bg-stone-900/5 border-t border-[#C5A467]/20 text-center">
+          <p className="text-[11px] font-mono text-stone-500 break-words">{statusText}</p>
         </div>
       </div>
     </div>
