@@ -11,11 +11,15 @@ export interface RewardedAdModalProps {
 
 type ModalPhase = 'intro' | 'init' | 'playing' | 'fallback' | 'completing' | 'error';
 
+const DEFAULT_HILLTOP_VAST_URL =
+  'https://smugtone.com/demoFazpd.GtN/vEZvG/UO/weWmx9/uAZoUMlfkZPyTkc/3/NGjRAz1_NCD/EmtcNZzXc/2bMFDLU/0iNAQU';
 const MIN_WATCH_SECONDS = 10;
+const FALLBACK_WAIT_MS = 5000;
+const BLANK_VIDEO_SRC = '/blank-1s.mp4';
 
 function getVastUrl(): string {
   const env = (import.meta as unknown as { env?: Record<string, string | undefined> }).env;
-  return (env?.VITE_HILLTOP_VAST_URL || '').trim();
+  return (env?.VITE_HILLTOP_VAST_URL || '').trim() || DEFAULT_HILLTOP_VAST_URL;
 }
 
 export default function RewardedAdModal({
@@ -26,20 +30,38 @@ export default function RewardedAdModal({
   onUnlocked,
 }: RewardedAdModalProps) {
   const [phase, setPhase] = useState<ModalPhase>('intro');
-  const [claimNonce, setClaimNonce] = useState<string>('');
   const [secondsLeft, setSecondsLeft] = useState<number>(MIN_WATCH_SECONDS);
   const [isMuted, setIsMuted] = useState<boolean>(true);
   const [errorMsg, setErrorMsg] = useState<string>('');
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const playerWrapperRef = useRef<HTMLDivElement | null>(null);
   const playerRef = useRef<any>(null);
-  const startedAtRef = useRef<number>(0);
-  const completingRef = useRef<boolean>(false);
-  const adEndedRef = useRef<boolean>(false);
+  const fluidFnRef = useRef<any>(null);
+
   const activeNonceRef = useRef<string>('');
-  const silentStreamRef = useRef<MediaStream | null>(null);
+  const serverCreatedAtRef = useRef<number>(0);
+  const phaseStartedAtRef = useRef<number>(0);
+  const adPlayingRef = useRef<boolean>(false);
+  const adEndedRef = useRef<boolean>(false);
+  const completingRef = useRef<boolean>(false);
+  const fallbackTimerRef = useRef<number | null>(null);
+  const adPollTimerRef = useRef<number | null>(null);
+  const mountedRef = useRef<boolean>(true);
+
+  const clearTimers = () => {
+    if (fallbackTimerRef.current !== null) {
+      window.clearTimeout(fallbackTimerRef.current);
+      fallbackTimerRef.current = null;
+    }
+    if (adPollTimerRef.current !== null) {
+      window.clearInterval(adPollTimerRef.current);
+      adPollTimerRef.current = null;
+    }
+  };
 
   const destroyPlayer = () => {
+    clearTimers();
     try {
       if (playerRef.current && typeof playerRef.current.destroy === 'function') {
         playerRef.current.destroy();
@@ -48,46 +70,70 @@ export default function RewardedAdModal({
       // Ignore Fluid Player teardown errors
     }
     playerRef.current = null;
-
-    if (silentStreamRef.current) {
-      silentStreamRef.current.getTracks().forEach((t) => {
-        try {
-          t.stop();
-        } catch {}
-      });
-      silentStreamRef.current = null;
-    }
   };
+
+  // Preload Fluid Player module & CSS when modal opens (never loaded on /weddings)
+  useEffect(() => {
+    mountedRef.current = true;
+    if (isOpen && !fluidFnRef.current) {
+      // @ts-expect-error fluid-player ships CSS without a .d.ts stub
+      import('fluid-player/src/css/fluidplayer.css').catch(() => {});
+      import('fluid-player')
+        .then((mod) => {
+          const fn = (mod as any).default || mod;
+          if (typeof fn === 'function') fluidFnRef.current = fn;
+        })
+        .catch(() => {
+          // Will fall back to Precious Weddings promo card
+        });
+    }
+    return () => {
+      mountedRef.current = false;
+    };
+  }, [isOpen]);
 
   // Reset modal state whenever opened or closed
   useEffect(() => {
     if (!isOpen) {
       destroyPlayer();
       setPhase('intro');
-      setClaimNonce('');
       activeNonceRef.current = '';
+      serverCreatedAtRef.current = 0;
+      phaseStartedAtRef.current = 0;
+      adPlayingRef.current = false;
+      adEndedRef.current = false;
+      completingRef.current = false;
       setSecondsLeft(MIN_WATCH_SECONDS);
       setIsMuted(true);
       setErrorMsg('');
-      completingRef.current = false;
-      adEndedRef.current = false;
-      startedAtRef.current = 0;
     }
     return () => {
       destroyPlayer();
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
 
+  const triggerFallbackPromo = () => {
+    if (!mountedRef.current || completingRef.current || adEndedRef.current) return;
+    destroyPlayer();
+    adPlayingRef.current = false;
+    phaseStartedAtRef.current = Date.now();
+    setSecondsLeft(MIN_WATCH_SECONDS);
+    setPhase((prev) => (prev === 'completing' || prev === 'error' ? prev : 'fallback'));
+  };
+
   const finalizeUnlock = async (nonceToUse?: string) => {
-    const nonce = (nonceToUse || activeNonceRef.current || claimNonce).trim();
+    const nonce = (nonceToUse || activeNonceRef.current).trim();
     if (!nonce || completingRef.current) return;
     completingRef.current = true;
+    clearTimers();
     setPhase('completing');
     setErrorMsg('');
 
     try {
-      // Ensure at least MIN_WATCH_SECONDS elapsed before calling server
-      const elapsedMs = Date.now() - (startedAtRef.current || Date.now());
+      // Guarantee at least 10s elapsed since reward session creation
+      const refStart = serverCreatedAtRef.current || phaseStartedAtRef.current || Date.now();
+      const elapsedMs = Date.now() - refStart;
       if (elapsedMs < MIN_WATCH_SECONDS * 1000) {
         await new Promise((r) => setTimeout(r, MIN_WATCH_SECONDS * 1000 - elapsedMs));
       }
@@ -122,18 +168,42 @@ export default function RewardedAdModal({
     }
   };
 
-  const triggerFallbackPromo = () => {
-    destroyPlayer();
-    setPhase((prev) => (prev === 'completing' || prev === 'error' ? prev : 'fallback'));
+  const detectAdPlaybackStarted = () => {
+    const container = playerWrapperRef.current;
+    if (!container) return false;
+    const videos = Array.from(container.querySelectorAll('video')) as HTMLVideoElement[];
+    for (const v of videos) {
+      const src = v.currentSrc || v.src || '';
+      const isBlank = src.includes('blank-1s.mp4');
+      // Fluid Player swaps or overlays a real ad media URL (duration > 2s or non-blank src)
+      if (!isBlank && v.readyState >= 2 && !v.paused && v.currentTime > 0) {
+        return true;
+      }
+      if (!isBlank && v.duration && Number.isFinite(v.duration) && v.duration > 2 && !v.paused) {
+        return true;
+      }
+    }
+    return false;
   };
 
   const handleStart = async () => {
+    destroyPlayer();
     setPhase('init');
     setErrorMsg('');
     completingRef.current = false;
     adEndedRef.current = false;
+    adPlayingRef.current = false;
+    setSecondsLeft(MIN_WATCH_SECONDS);
+
+    // Start the strict 5-second fallback timer right when the user clicks "Watch Ad to Unlock"
+    fallbackTimerRef.current = window.setTimeout(() => {
+      if (!adPlayingRef.current && !adEndedRef.current && !completingRef.current) {
+        triggerFallbackPromo();
+      }
+    }, FALLBACK_WAIT_MS);
 
     try {
+      // 1. Initialize server reward session
       const res = await fetch('/api/rewards/init', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -142,10 +212,12 @@ export default function RewardedAdModal({
 
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
+        clearTimers();
         throw new Error(data?.error || 'Could not start sponsor clip. Please try again.');
       }
 
       if (data?.alreadyUnlocked) {
+        clearTimers();
         onUnlocked(draftId);
         onClose();
         return;
@@ -153,32 +225,131 @@ export default function RewardedAdModal({
 
       const nonce = String(data?.claimNonce || '');
       if (!nonce) {
+        clearTimers();
         throw new Error('Missing verification token from server.');
       }
 
       activeNonceRef.current = nonce;
-      setClaimNonce(nonce);
-      startedAtRef.current = Date.now();
-      setSecondsLeft(MIN_WATCH_SECONDS);
+      serverCreatedAtRef.current = Date.now();
+      phaseStartedAtRef.current = Date.now();
+
+      // 2. Ensure Fluid Player is ready
+      let fluidPlayerFn = fluidFnRef.current;
+      if (!fluidPlayerFn) {
+        try {
+          // @ts-expect-error fluid-player ships CSS without a .d.ts stub
+          await import('fluid-player/src/css/fluidplayer.css');
+          const mod = await import('fluid-player');
+          fluidPlayerFn = (mod as any).default || mod;
+          fluidFnRef.current = fluidPlayerFn;
+        } catch {
+          triggerFallbackPromo();
+          return;
+        }
+      }
+
+      const videoEl = videoRef.current;
+      if (!videoEl || typeof fluidPlayerFn !== 'function') {
+        triggerFallbackPromo();
+        return;
+      }
+
+      // 3. Reveal video element and initialize Fluid Player directly in the click flow
+      setPhase('playing');
+      videoEl.muted = true;
+      videoEl.playsInline = true;
+      videoEl.preload = 'auto';
 
       const vastUrl = getVastUrl();
-      if (!vastUrl) {
-        setPhase('fallback');
-      } else {
-        setPhase('playing');
+      const player = fluidPlayerFn(videoEl, {
+        layoutControls: {
+          autoPlay: true,
+          mute: true,
+          fillToContainer: true,
+          playButtonShowing: false,
+          playPauseAnimation: false,
+          allowDownload: false,
+          allowTheatre: false,
+          playbackRateEnabled: false,
+          keyboardControl: false,
+          doubleclickFullscreen: false,
+          controlBar: {
+            autoHide: false,
+            autoHideTimeout: 999999,
+            animated: false,
+          },
+        },
+        vastOptions: {
+          adList: [
+            {
+              roll: 'preRoll',
+              vastTag: vastUrl,
+            },
+          ],
+          adClickable: true,
+          allowVpaid: false,
+          vastTimeout: 5000,
+          maxAllowedVastTagRedirects: 5,
+          vastAdvanced: {
+            vastError: () => {
+              triggerFallbackPromo();
+            },
+            noVastVideoCallback: () => {
+              triggerFallbackPromo();
+            },
+            vastVideoEndedCallback: () => {
+              if (!mountedRef.current) return;
+              adEndedRef.current = true;
+              clearTimers();
+              const elapsedMs = Date.now() - (serverCreatedAtRef.current || Date.now());
+              if (elapsedMs >= MIN_WATCH_SECONDS * 1000) {
+                void finalizeUnlock(activeNonceRef.current);
+              }
+            },
+          },
+        },
+      });
+
+      playerRef.current = player;
+
+      // Call play() directly inside the click handler flow to satisfy autoplay policies
+      try {
+        if (player && typeof player.play === 'function') {
+          player.play();
+        } else {
+          void videoEl.play().catch(() => {});
+        }
+      } catch {
+        // Ignore synchronous play errors; 5s fallback will handle it
       }
+
+      // Poll to confirm an actual VAST ad video started playing within the 5-second window
+      adPollTimerRef.current = window.setInterval(() => {
+        if (detectAdPlaybackStarted()) {
+          adPlayingRef.current = true;
+          if (fallbackTimerRef.current !== null) {
+            window.clearTimeout(fallbackTimerRef.current);
+            fallbackTimerRef.current = null;
+          }
+          if (adPollTimerRef.current !== null) {
+            window.clearInterval(adPollTimerRef.current);
+            adPollTimerRef.current = null;
+          }
+        }
+      }, 200);
     } catch (err: any) {
+      clearTimers();
       setErrorMsg(err?.message || 'Could not start reward session. Please try again.');
       setPhase('error');
     }
   };
 
-  // Countdown timer shared across 'playing' and 'fallback' phases
+  // Live 10-to-0 countdown timer for both 'playing' and 'fallback' phases
   useEffect(() => {
     if (phase !== 'playing' && phase !== 'fallback') return;
 
     const timer = window.setInterval(() => {
-      const elapsedSec = Math.floor((Date.now() - startedAtRef.current) / 1000);
+      const elapsedSec = Math.floor((Date.now() - (phaseStartedAtRef.current || Date.now())) / 1000);
       const remaining = Math.max(0, MIN_WATCH_SECONDS - elapsedSec);
       setSecondsLeft(remaining);
 
@@ -191,133 +362,6 @@ export default function RewardedAdModal({
     }, 250);
 
     return () => window.clearInterval(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [phase]);
-
-  // Dynamically load & mount Fluid Player ONLY when playing (never loaded on /weddings or initial bundle)
-  useEffect(() => {
-    if (phase !== 'playing') return;
-    let cancelled = false;
-    const vastUrl = getVastUrl();
-    if (!vastUrl) {
-      triggerFallbackPromo();
-      return;
-    }
-
-    // Safety net: if VAST hangs without firing callback within 12s, show Precious Weddings promo fallback
-    const hangTimeout = window.setTimeout(() => {
-      if (!cancelled && !adEndedRef.current && !completingRef.current) {
-        triggerFallbackPromo();
-      }
-    }, 12000);
-
-    const mountPlayer = async () => {
-      const videoEl = videoRef.current;
-      if (!videoEl || cancelled) return;
-
-      // Attach a silent 1-second canvas stream fallback so <video> never triggers a broken source error
-      try {
-        const silentCanvas = document.createElement('canvas');
-        silentCanvas.width = 320;
-        silentCanvas.height = 180;
-        const sctx = silentCanvas.getContext('2d');
-        if (sctx) {
-          sctx.fillStyle = '#1c1917';
-          sctx.fillRect(0, 0, 320, 180);
-        }
-        if (typeof silentCanvas.captureStream === 'function') {
-          const stream = silentCanvas.captureStream(1);
-          silentStreamRef.current = stream;
-          videoEl.srcObject = stream;
-        }
-      } catch {
-        // Ignore if captureStream is unavailable
-      }
-
-      try {
-        // @ts-expect-error fluid-player ships CSS without a .d.ts stub
-        await import('fluid-player/src/css/fluidplayer.css');
-        const mod = await import('fluid-player');
-        const fluidPlayerFn = (mod as any).default || mod;
-        if (cancelled || !videoRef.current || typeof fluidPlayerFn !== 'function') {
-          if (!cancelled) triggerFallbackPromo();
-          return;
-        }
-
-        videoRef.current.muted = true;
-        const player = fluidPlayerFn(videoRef.current, {
-          layoutControls: {
-            fillToContainer: true,
-            autoPlay: true,
-            mute: true,
-            playButtonShowing: false,
-            playPauseAnimation: false,
-            allowDownload: false,
-            allowTheatre: false,
-            playbackRateEnabled: false,
-            keyboardControl: false,
-            doubleclickFullscreen: false,
-            controlBar: {
-              autoHide: false,
-              autoHideTimeout: 999999,
-              animated: false,
-            },
-          },
-          vastOptions: {
-            adList: [
-              {
-                roll: 'preRoll',
-                vastTag: vastUrl,
-              },
-            ],
-            adClickable: true,
-            allowVpaid: false,
-            vastTimeout: 6000,
-            maxAllowedVastTagRedirects: 3,
-            vastAdvanced: {
-              vastError: () => {
-                if (!cancelled) triggerFallbackPromo();
-              },
-              noVastVideoCallback: () => {
-                if (!cancelled) triggerFallbackPromo();
-              },
-              vastVideoEndedCallback: () => {
-                if (cancelled) return;
-                adEndedRef.current = true;
-                window.clearTimeout(hangTimeout);
-                const elapsedMs = Date.now() - startedAtRef.current;
-                if (elapsedMs >= MIN_WATCH_SECONDS * 1000) {
-                  void finalizeUnlock(activeNonceRef.current);
-                }
-              },
-            },
-          },
-        });
-
-        playerRef.current = player;
-
-        if (player && typeof player.on === 'function') {
-          player.on('ended', () => {
-            if (cancelled) return;
-            adEndedRef.current = true;
-            const elapsedMs = Date.now() - startedAtRef.current;
-            if (elapsedMs >= MIN_WATCH_SECONDS * 1000) {
-              void finalizeUnlock(activeNonceRef.current);
-            }
-          });
-        }
-      } catch {
-        if (!cancelled) triggerFallbackPromo();
-      }
-    };
-
-    void mountPlayer();
-
-    return () => {
-      cancelled = true;
-      window.clearTimeout(hangTimeout);
-      destroyPlayer();
-    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase]);
 
@@ -427,13 +471,12 @@ export default function RewardedAdModal({
             </div>
           )}
 
-          {phase === 'playing' && (
-            <div className="space-y-3">
+          {/* Keep <video> always mounted with a real 1s silent MP4 so Fluid Player initializes directly inside the click handler */}
+          <div className={phase === 'playing' ? 'space-y-3' : 'sr-only'} aria-hidden={phase !== 'playing'}>
+            {phase === 'playing' && (
               <div className="flex items-center justify-between text-xs">
                 <span className="font-semibold text-stone-700">
-                  {secondsLeft > 0
-                    ? `Unlocking in ${secondsLeft}s…`
-                    : 'Finishing clip…'}
+                  {secondsLeft > 0 ? `Unlocking in ${secondsLeft}s…` : 'Finishing clip…'}
                 </span>
                 <button
                   type="button"
@@ -445,17 +488,24 @@ export default function RewardedAdModal({
                   <span>{isMuted ? 'Unmute' : 'Mute'}</span>
                 </button>
               </div>
+            )}
 
-              <div className="pw-reward-player relative w-full aspect-video rounded-2xl overflow-hidden bg-stone-950 border border-[#C5A467]/40">
-                <video
-                  ref={videoRef}
-                  playsInline
-                  autoPlay
-                  muted
-                  className="w-full h-full object-cover"
-                />
-              </div>
+            <div
+              ref={playerWrapperRef}
+              className="pw-reward-player relative w-full aspect-video rounded-2xl overflow-hidden bg-stone-950 border border-[#C5A467]/40"
+            >
+              <video
+                ref={videoRef}
+                playsInline
+                muted
+                preload="auto"
+                className="w-full h-full object-cover"
+              >
+                <source src={BLANK_VIDEO_SRC} type="video/mp4" />
+              </video>
+            </div>
 
+            {phase === 'playing' && (
               <div className="w-full h-1.5 rounded-full bg-stone-200 overflow-hidden">
                 <div
                   className="h-full bg-gradient-to-r from-[#8A6732] to-[#C5A467] transition-all duration-300"
@@ -464,8 +514,8 @@ export default function RewardedAdModal({
                   }}
                 />
               </div>
-            </div>
-          )}
+            )}
+          </div>
 
           {phase === 'fallback' && (
             <div className="space-y-4">
