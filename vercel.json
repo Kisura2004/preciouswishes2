@@ -8,7 +8,7 @@
       "includeFiles": "api/_fonts/*.woff"
     },
     "api/card-page.js": {
-      "includeFiles": "dist/{spa,404}.html"
+      "includeFiles": "dist/{spa,404,handwritten-seo}.html"
     }
   },
   "redirects": [
@@ -326,10 +326,6 @@
       "destination": "/api/card-page?slug=:slug&mode=handwritten"
     },
     {
-      "source": "/christmas/handwritten",
-      "destination": "/handwritten-seo.html"
-    },
-    {
       "source": "/c/:slug",
       "destination": "/api/card-page?slug=:slug"
     },
@@ -358,8 +354,8 @@
       "destination": "/api/card-page?mode=404"
     },
     {
-      "source": "/christmas/((?!handwritten$).+)",
-      "destination": "/api/card-page?mode=404"
+      "source": "/christmas/:sub",
+      "destination": "/api/card-page?mode=christmas&sub=:sub"
     },
     {
       "source": "/((?!api/|assets/|.*\\..*).*)",

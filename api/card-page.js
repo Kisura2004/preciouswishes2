@@ -493,7 +493,44 @@ async function handler(req, res) {
       req.headers?.["x-forwarded-host"] || req.headers?.host,
       req.headers?.["x-forwarded-proto"]
     );
-    if (mode === "404") {
+    if (mode === "christmas") {
+      const sub = String(req.query?.sub || "").trim().toLowerCase();
+      if (sub === "handwritten") {
+        let hwHtml = "";
+        const hwCandidates = [
+          import_path2.default.join(process.cwd(), "dist", "handwritten-seo.html"),
+          import_path2.default.join(process.cwd(), "handwritten-seo.html")
+        ];
+        for (const candidate of hwCandidates) {
+          try {
+            if (import_fs2.default.existsSync(candidate)) {
+              hwHtml = import_fs2.default.readFileSync(candidate, "utf8");
+              break;
+            }
+          } catch {
+          }
+        }
+        if (!hwHtml) {
+          for (const urlPath of ["/handwritten-seo.html", "/handwritten-seo"]) {
+            try {
+              const hwRes = await fetch(`${origin}${urlPath}`);
+              if (hwRes.ok) {
+                hwHtml = await hwRes.text();
+                break;
+              }
+            } catch {
+            }
+          }
+        }
+        if (!hwHtml) {
+          hwHtml = await getIndexHtmlTemplate(origin);
+        }
+        res.setHeader("Content-Type", "text/html; charset=utf-8");
+        res.setHeader("Cache-Control", "no-cache, s-maxage=300, stale-while-revalidate=600");
+        return res.status(200).send(hwHtml);
+      }
+    }
+    if (mode === "404" || mode === "christmas") {
       let notFoundHtml = "";
       const nfCandidates = [
         import_path2.default.join(process.cwd(), "dist", "404.html"),

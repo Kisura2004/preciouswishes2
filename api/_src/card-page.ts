@@ -50,7 +50,47 @@ export default async function handler(req: any, res: any) {
       req.headers?.['x-forwarded-proto']
     );
 
-    if (mode === '404') {
+    if (mode === 'christmas') {
+      const sub = String(req.query?.sub || '').trim().toLowerCase();
+      if (sub === 'handwritten') {
+        let hwHtml = '';
+        const hwCandidates = [
+          path.join(process.cwd(), 'dist', 'handwritten-seo.html'),
+          path.join(process.cwd(), 'handwritten-seo.html'),
+        ];
+        for (const candidate of hwCandidates) {
+          try {
+            if (fs.existsSync(candidate)) {
+              hwHtml = fs.readFileSync(candidate, 'utf8');
+              break;
+            }
+          } catch {
+            // ignore
+          }
+        }
+        if (!hwHtml) {
+          for (const urlPath of ['/handwritten-seo.html', '/handwritten-seo']) {
+            try {
+              const hwRes = await fetch(`${origin}${urlPath}`);
+              if (hwRes.ok) {
+                hwHtml = await hwRes.text();
+                break;
+              }
+            } catch {
+              // ignore
+            }
+          }
+        }
+        if (!hwHtml) {
+          hwHtml = await getIndexHtmlTemplate(origin);
+        }
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        res.setHeader('Cache-Control', 'no-cache, s-maxage=300, stale-while-revalidate=600');
+        return res.status(200).send(hwHtml);
+      }
+    }
+
+    if (mode === '404' || mode === 'christmas') {
       let notFoundHtml = '';
       const nfCandidates = [
         path.join(process.cwd(), 'dist', '404.html'),
