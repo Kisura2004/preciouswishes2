@@ -668,9 +668,9 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
 
         <div style="text-align: center; margin-bottom: 40px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
           ${kwKey === 'wedding-invitations'
-            ? `<a href="/weddings" style="display: inline-block; background: #1c1917; color: #fff; padding: 16px 36px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 16px;">Explore PreciousWeddings (LKR 5,000) →</a>
+        ? `<a href="/weddings" style="display: inline-block; background: #1c1917; color: #fff; padding: 16px 36px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 16px;">Explore PreciousWeddings (LKR 5,000) →</a>
                <a href="https://wa.me/94783790678?text=Hi%20PreciousWeddings!%20I%20would%20like%20to%20enquire%20about%20a%20digital%20wedding%20invitation%20package%20(LKR%205%2C000%20per%20100%20guest%20entries)." target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #25D366; color: #fff; padding: 16px 32px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 16px;">Enquire on WhatsApp</a>`
-            : `<a href="/${kwKey}" style="display: inline-block; background: #1c1917; color: #fff; padding: 16px 36px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 16px;">Launch Free ${kw.h1} Tool Now →</a>`}
+        : `<a href="/${kwKey}" style="display: inline-block; background: #1c1917; color: #fff; padding: 16px 36px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 16px;">Launch Free ${kw.h1} Tool Now →</a>`}
         </div>
       </main>
       ${footerHtml}
@@ -831,8 +831,8 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
       p === '/birthday-wishes'
         ? 'Birthday Wishes &amp; 3D E-Card Maker'
         : p === '/templates/birthday'
-        ? 'Birthday Greeting Card Templates'
-        : catData.title;
+          ? 'Birthday Greeting Card Templates'
+          : catData.title;
 
     return `
       ${headerHtml}
