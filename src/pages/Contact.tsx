@@ -12,8 +12,8 @@ export default function Contact() {
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   useDocumentMetadata({
-    title: "Contact Support & Creative Queries",
-    description: "Get in touch with the PreciousWishes team. Send custom card feedback, report issues, or inquire about enterprise greeting solutions."
+    title: "Contact Customer Support & Help",
+    description: "Have questions, feedback, or need assistance with digital cards? Contact the PreciousWishes support team today. Send us a message and we will reply soon!"
   });
 
   const handleSubmit = (e: React.FormEvent) => {

@@ -247,6 +247,7 @@ export const CardTemplatePreview: React.FC<CardTemplatePreviewProps> = ({
                     top: `${el.y}%`,
                     zIndex: el.zIndex || 1,
                     transform: `translate(-50%, -50%) rotate(${el.rotation || 0}deg)`,
+                    ...(el.type === 'text' ? { maxWidth: '94%', width: el.width && el.width > 0 ? `${el.width}px` : 'max-content' } : {}),
                   }}
                   className="p-2 select-none"
                 >
@@ -254,10 +255,12 @@ export const CardTemplatePreview: React.FC<CardTemplatePreviewProps> = ({
                     <p
                       style={{
                         ...buildTextStyle(el),
-                        width: widthStyles.width,
-                        maxWidth: widthStyles.maxWidth,
+                        width: el.width && el.width > 0 ? '100%' : 'auto',
+                        maxWidth: el.width && el.width > 0 ? '100%' : (widthStyles.maxWidth.endsWith('%') ? '100%' : widthStyles.maxWidth),
                         whiteSpace: 'pre-wrap',
-                        wordBreak: 'break-word',
+                        wordBreak: 'normal',
+                        overflowWrap: 'normal',
+                        ...(el.fontSize && el.fontSize >= 38 && (el.text || '').length <= 22 ? { fontSize: `${Math.min(el.fontSize, 46)}px` } : {}),
                       }}
                       className={`${fontClass} leading-relaxed ${el.bold ? 'font-bold' : ''} ${el.italic ? 'italic' : ''}`}
                     >

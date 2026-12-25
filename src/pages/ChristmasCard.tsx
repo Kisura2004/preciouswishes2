@@ -263,33 +263,33 @@ export default function ChristmasCard({ initialCard }: { initialCard?: StoredCar
     });
   }, [wishIdFromUrl, paramWishId, initialCard]);
 
-  if (missingWishRoute) {
-    return <NotFound />;
-  }
-
   const activeTheme = CHRISTMAS_THEMES.find(t => t.id === (loadedWish?.themeId || themeFromUrl || selectedThemeId)) || CHRISTMAS_THEMES[0];
   const activeRecipient = loadedWish?.recipientName || recipientFromUrl || recipientName.trim() || 'Someone Special';
   const activeSender = loadedWish?.senderName || nameFromUrl || senderName.trim() || 'A Dear Friend';
   const activeMessage = loadedWish?.customMessage || msgFromUrl || customMessage;
 
-  // SEO Metadata
+  // SEO Metadata (keep all hooks above any early return to avoid React error #300)
   useDocumentMetadata({
-    title: isReceiverMode
-      ? (activeRecipient && activeRecipient !== 'Someone Special'
-        ? `A special card for ${activeRecipient}${activeSender && activeSender !== 'A Dear Friend' ? ` from ${activeSender}` : ''}`
-        : activeSender && activeSender !== 'A Dear Friend'
-          ? `You received a 3D musical card from ${activeSender}`
-          : `A special card just for you`)
-      : `Christmas Card Maker Online: Quick Heartfelt 3D Holiday Wishes (${festivalYear})`,
-    description: isReceiverMode
-      ? 'Tap to break the wax seal and open your animated greeting card.'
-      : `Create handcrafted Christmas cards with Santa, reindeer, evergreen pines, and jingle bells. Features gentle snowfall, 3D envelope unboxing, and instant private shareable links. 100% free with zero sign-up.`,
-    keywords: 'christmas card maker, free christmas wishes, merry christmas ecard, send christmas card online, santa claus wish, reindeer greeting card, holiday 3d envelope with music, free xmas card generator',
+    title: missingWishRoute
+      ? 'Page Not Found (404)'
+      : isReceiverMode
+        ? (activeRecipient && activeRecipient !== 'Someone Special'
+          ? `A special card for ${activeRecipient}${activeSender && activeSender !== 'A Dear Friend' ? ` from ${activeSender}` : ''}`
+          : activeSender && activeSender !== 'A Dear Friend'
+            ? `You received a 3D musical card from ${activeSender}`
+            : `A special card just for you`)
+        : 'Christmas Cards & Wish Delivery Maker',
+    description: missingWishRoute
+      ? 'The requested page could not be found on PreciousWishes. Browse free digital greeting cards, holiday templates, and quick wishes from our homepage!'
+      : isReceiverMode
+        ? 'Tap to break the wax seal and open your animated greeting card.'
+        : 'Create free Christmas cards and instant Christmas wish delivery links with falling snow, handwritten notes, cozy carols, and 3D envelopes. No sign-up!',
+    keywords: 'christmas wish delivery, free christmas cards online, digital christmas wishes maker, animated christmas cards whatsapp, handwritten christmas card',
     ogImage: initialCard
       ? `https://preciouswishes.com/api/og?slug=${encodeURIComponent(initialCard.slug)}&r=${encodeURIComponent(activeRecipient)}&s=${encodeURIComponent(activeSender)}&occ=christmas`
       : 'https://preciouswishes.com/og-envelope.png',
-    canonicalUrl: isReceiverMode ? undefined : 'https://preciouswishes.com/christmas',
-    noindex: isReceiverMode
+    canonicalUrl: isReceiverMode || missingWishRoute ? undefined : 'https://preciouswishes.com/christmas',
+    noindex: isReceiverMode || missingWishRoute
   });
 
   // Audio cleanup on unmount
@@ -298,6 +298,10 @@ export default function ChristmasCard({ initialCard }: { initialCard?: StoredCar
       globalSynth.stop();
     };
   }, []);
+
+  if (missingWishRoute) {
+    return <NotFound />;
+  }
 
   // Play gentle holiday bells and music when opening envelope
   const handleOpenEnvelope = () => {

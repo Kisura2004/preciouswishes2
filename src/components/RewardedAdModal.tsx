@@ -21,7 +21,7 @@ const DEFAULT_HILLTOP_VAST_URL =
   'https://smugtone.com/demoFazpd.GtN/vEZvG/UO/weWmx9/uAZoUMlfkZPyTkc/3/NGjRAz1_NCD/EmtcNZzXc/2bMFDLU/0iNAQU';
 const DEFAULT_HILLTOP_DIRECT_LINK_URL = 'https://joint-line.com/mOJwL6';
 const MIN_WATCH_SECONDS = 10;
-const VAST_WATCHDOG_MS = 5000;
+const VAST_WATCHDOG_MS = 4000;
 const BLANK_VIDEO_SRC = '/blank-1s.mp4';
 
 function getEnv(key: string): string {
@@ -254,7 +254,7 @@ export default function RewardedAdModal({
       }
       watchdogTimerRef.current = window.setTimeout(() => {
         if (!cancelled && !adPlayingRef.current && !adEndedRef.current && !completingRef.current) {
-          switchToDirectFallback('timeout (5s)');
+          switchToDirectFallback('timeout (4s)');
         }
       }, VAST_WATCHDOG_MS);
 
@@ -273,6 +273,13 @@ export default function RewardedAdModal({
       source.src = BLANK_VIDEO_SRC;
       source.type = 'video/mp4';
       video.appendChild(source);
+
+      // Switch to manual sponsor link immediately if the video element hits a media/CORS error before ad playback begins
+      video.addEventListener('error', () => {
+        if (!cancelled && !adPlayingRef.current && !adEndedRef.current && !completingRef.current) {
+          switchToDirectFallback('media/CORS error');
+        }
+      });
 
       container.appendChild(video);
       videoElRef.current = video;
@@ -320,7 +327,7 @@ export default function RewardedAdModal({
             ],
             adClickable: false,
             allowVpaid: false,
-            vastTimeout: 4500,
+            vastTimeout: 3800,
             maxAllowedVastTagRedirects: 5,
             vastAdvanced: {
               vastLoadedCallback: () => {

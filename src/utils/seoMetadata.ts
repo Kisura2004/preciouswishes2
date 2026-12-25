@@ -137,9 +137,9 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
   },
   '/weddings': {
     title: 'Digital Wedding Invitations Sri Lanka',
-    description: 'Custom digital wedding invitations for Kandyan, Traditional, Western & Military weddings with background photos, gallery, live preview & table RSVP.',
+    description: 'Digital wedding invitations for Kandyan, Traditional, Western & Military weddings in Sri Lanka. Private table RSVP & map—5,000 LKR per 100 guests.',
     exactTitle: 'Digital Wedding Invitations Sri Lanka | PreciousWeddings',
-    exactDescription: 'Custom digital wedding invitations for Kandyan, Traditional, Western & Military weddings with background photos, gallery, live preview & table RSVP.',
+    exactDescription: 'Digital wedding invitations for Kandyan, Traditional, Western & Military weddings in Sri Lanka. Private table RSVP & map—5,000 LKR per 100 guests.',
     siteName: 'PreciousWeddings',
     keywords: 'Sri Lankan wedding invitations, custom digital wedding invitation, Kandyan wedding website, Poruwa Nekath digital invitation, Sri Lanka wedding RSVP site, wedding invitation with photo gallery, military sabre arch wedding invitation, Gedara Yaama homecoming invite',
     canonicalPath: '/weddings',
@@ -392,8 +392,8 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
     description: 'Browse 150+ curated greeting card messages for birthdays, weddings, milestones, and holidays. Copy any wish or launch it into a 3D card right now!'
   },
   '/pricing': {
-    title: 'Free E-Card Generator Pricing Plan',
-    description: 'PreciousWishes is 100% free with unlimited digital cards, 3D envelope animations, music, and zero subscriptions. Start creating your custom card today!',
+    title: 'Pricing: Free Cards & PreciousWeddings',
+    description: 'Standard 3D greeting cards and Quick Wish are free with no ads. Handwritten Cards use one short sponsor clip. PreciousWeddings invites are LKR 5,000.',
     noindex: true
   },
   '/about': {

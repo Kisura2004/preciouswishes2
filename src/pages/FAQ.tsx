@@ -45,8 +45,8 @@ export default function FAQ() {
   ];
 
   useDocumentMetadata({
-    title: "Frequently Asked Questions & Support Help Center",
-    description: "Read answers to common queries about digital greeting cards, 3D folding envelopes, custom musical tracks, and sharing link mechanics.",
+    title: "Frequently Asked Questions & FAQs",
+    description: "Find answers about designing custom e-cards, adding background audio, sharing short links, and privacy. Explore our FAQs and create your card today!",
     keywords: "ecard faq, digital card help, ecard questions, how to send ecard, free ecard support, preciouswishes help",
     canonicalUrl: "https://preciouswishes.com/faq",
     structuredData

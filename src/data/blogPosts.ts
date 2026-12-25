@@ -16,7 +16,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "christmas-card-wishes-what-to-write-by-recipient",
     title: "What to Write in a Christmas Card: 65+ Heartfelt, Funny & Short Wishes by Recipient",
-    description: "Stuck staring at a blank holiday card? Browse 65+ original Christmas wishes sorted by relationship—parents, partners, best friends, coworkers, neighbors, and tough years—plus a 3-sentence writing formula.",
+    description: "Browse 65+ original Christmas wishes sorted by recipient—parents, partners, friends, coworkers, and neighbors—plus a 3-sentence writing formula.",
     author: "Kisura N. Wijeweera",
     date: "November 28, 2026",
     readTime: "8 min read",
@@ -230,7 +230,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "corporate-client-holiday-christmas-card-etiquette",
     title: "Business & Client Christmas Card Etiquette: Professional Holiday Messages That Build Goodwill",
-    description: "Learn when to send business Christmas cards, how to write warm Season's Greetings for clients, remote colleagues, and vendors without sounding like a generic automated email.",
+    description: "Learn when to send business Christmas cards and write warm Season's Greetings for clients, colleagues, and vendors without sounding automated.",
     author: "Kisura N. Wijeweera",
     date: "November 26, 2026",
     readTime: "6 min read",
@@ -586,7 +586,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "national-girlfriends-day-card-writing-guide",
     title: "How to Write a Sweet Message for Your Girlfriend Without Being Cringe",
-    description: "Honest, sweet, and actually funny things to say to the girl you love on National Girlfriend's Day (or any random weekend) that sound like real life, not a movie script.",
+    description: "Honest, sweet, and funny things to say to your girlfriend on National Girlfriend's Day (or any day) that sound real, warm, and genuinely personal.",
     author: "Kisura N. Wijeweera",
     date: "August 1, 2026",
     readTime: "5 min read",

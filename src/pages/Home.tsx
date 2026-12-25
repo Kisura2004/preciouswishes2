@@ -302,8 +302,8 @@ export default function Home() {
   };
 
   useDocumentMetadata({
-    title: "Digital Greeting Cards & Celebration Wishes",
-    description: "Design digital greeting cards and celebration wishes with ambient music, 3D envelope physics, and short shareable links. Zero sign-up required.",
+    title: "Free Greeting Card & Wish Maker Online",
+    description: "Create custom birthday cards, congratulations wishes, and 3D folding greeting cards with music. Design and share your personalized digital card now!",
     keywords: "digital greeting cards, christmas cards, holiday cards, celebration wishes, e-cards with music, send birthday wishes, online greetings, wedding wishes, animated greeting cards",
     structuredData: homeSchema
   });
@@ -468,16 +468,6 @@ export default function Home() {
                   >
                     <span>Send a 10s Quick Wish</span>
                   </Link>
-                  <Link
-                    to="/christmas/handwritten"
-                    onMouseEnter={() => prefetchRoute('/christmas/handwritten')}
-                    onFocus={() => prefetchRoute('/christmas/handwritten')}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#FCF8EF] hover:bg-white text-stone-900 px-7 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer shadow-md border border-[#C5A467]/40"
-                  >
-                    <PenTool size={14} />
-                    <span>Hand Written Card</span>
-                    <span className="ml-0.5 px-2 py-0.5 rounded-full bg-[#C5A467]/20 text-[#8A6732] text-[9px] font-bold tracking-wider">Free • Short Ad</span>
-                  </Link>
                 </div>
               )}
               <div className="pt-2 flex justify-center">
@@ -569,7 +559,7 @@ export default function Home() {
             <button
               type="button"
               onClick={() => navigate('/create?mode=customize')}
-              className="text-xs font-bold text-stone-700 hover:text-stone-950 inline-flex items-center gap-1 transition shrink-0 cursor-pointer"
+              className="min-h-[44px] py-2 text-xs font-bold text-stone-700 hover:text-stone-950 inline-flex items-center gap-1 transition shrink-0 cursor-pointer"
             >
               <span>Or start with a blank card</span>
               <ArrowRight size={13} />
@@ -591,7 +581,7 @@ export default function Home() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search templates by occasion or mood (e.g. birthday, christmas, wedding, thank you)..."
+                placeholder="Search birthday, wedding, thank you..."
                 className="w-full pl-10 pr-10 py-3 bg-stone-50 border border-stone-200 rounded-2xl text-xs text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-1 focus:ring-stone-400 focus:bg-white transition"
               />
               {searchQuery && (
@@ -605,8 +595,8 @@ export default function Home() {
               )}
             </div>
 
-            {/* Occasion filter tabs */}
-            <div className="flex items-center gap-2 flex-wrap pb-1">
+            {/* Occasion filter tabs (single horizontal scroll row on mobile) */}
+            <div className="flex items-center gap-2 overflow-x-auto flex-nowrap sm:flex-wrap pb-2 -mx-1 px-1 sm:mx-0 sm:px-0">
               <span className="text-xs font-bold text-stone-400 pr-2 shrink-0 flex items-center gap-1">
                 <Filter size={12} />
                 <span>Occasion:</span>
@@ -614,7 +604,7 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => setSelectedOccasionFilter('all')}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer whitespace-nowrap ${
+                className={`min-h-[44px] sm:min-h-0 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-medium transition cursor-pointer whitespace-nowrap shrink-0 ${
                   selectedOccasionFilter === 'all'
                     ? 'bg-stone-900 text-white font-bold shadow-xs'
                     : 'bg-stone-100 hover:bg-stone-200 text-stone-600'
@@ -627,7 +617,7 @@ export default function Home() {
                   key={occ.id}
                   type="button"
                   onClick={() => setSelectedOccasionFilter(occ.id)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer whitespace-nowrap ${
+                  className={`min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-full text-xs font-medium transition cursor-pointer whitespace-nowrap shrink-0 ${
                     selectedOccasionFilter === occ.id
                       ? 'bg-stone-900 text-white font-bold shadow-xs'
                       : 'bg-stone-100 hover:bg-stone-200 text-stone-700'
@@ -641,13 +631,13 @@ export default function Home() {
 
           </div>
 
-          {/* Templates Grid with Interactive 3D Card Physics & Scroll Fade - 4 Columns */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8 pt-2">
+          {/* Templates Grid with Interactive 3D Card Physics & Scroll Fade - 2 Cols Mobile / 4 Cols Desktop */}
+          <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6 lg:gap-8 pt-2">
             {displayedTemplates.map((template, index) => (
               <ScrollFade key={template.id} delayMs={index < 4 ? 0 : (index % 4) * 60} immediate={index < 4}>
                 <Interactive3DTiltCard className="h-full">
                   <div className="flex flex-col justify-between group relative h-full bg-white rounded-2xl border border-stone-200/90 overflow-hidden hover:border-amber-400 hover:shadow-xl transition duration-300">
-                    <div className="space-y-4">
+                    <div className="space-y-2 sm:space-y-4">
                       {/* Full-bleed seamless card preview */}
                       <div className="w-full overflow-hidden bg-stone-100 border-b border-stone-100">
                         <CardTemplatePreview
@@ -664,37 +654,37 @@ export default function Home() {
                         />
                       </div>
 
-                      <div className="px-5 py-3 space-y-1.5">
-                        <div className="flex justify-between items-center gap-2">
-                          <span className="text-[11px] font-mono font-bold text-amber-900 tracking-wider">
+                      <div className="px-3 py-1.5 sm:px-5 sm:py-3 space-y-1">
+                        <div className="flex justify-between items-center gap-1 sm:gap-2">
+                          <span className="text-[10px] sm:text-[11px] font-mono font-bold text-amber-900 tracking-wider">
                             No. {String(index + 1).padStart(2, '0')}
                           </span>
-                          <span className="text-[11px] font-medium text-stone-500 uppercase tracking-wide">
+                          <span className="text-[10px] sm:text-[11px] font-medium text-stone-500 uppercase tracking-wide truncate">
                             {template.occasion}
                           </span>
                         </div>
 
-                        <h3 className="text-sm font-serif font-bold text-stone-900 group-hover:text-amber-800 transition line-clamp-1">
+                        <h3 className="text-xs sm:text-sm font-serif font-bold text-stone-900 group-hover:text-amber-800 transition line-clamp-1">
                           {template.title}
                         </h3>
                       </div>
                     </div>
 
-                    <div className="p-5 pt-3 flex items-center gap-2">
+                    <div className="p-2.5 pt-1.5 sm:p-5 sm:pt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 sm:gap-2">
                       <button
                         type="button"
                         onClick={() => {
                           navigate(`/create?template=${template.id}`);
                         }}
-                        className="flex-1 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 py-2.5 px-3 text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+                        className="flex-1 min-h-[44px] rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 py-2.5 px-2.5 sm:px-3 text-[11px] sm:text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer shadow-2xs"
                       >
                         <span>Use Template</span>
-                        <ArrowRight size={12} />
+                        <ArrowRight size={12} className="shrink-0" />
                       </button>
                       <button
                         type="button"
                         onClick={() => setPreviewTemplate(template)}
-                        className="rounded-xl border border-stone-200 bg-stone-50 hover:bg-stone-100 py-2.5 px-3 text-xs font-bold text-stone-700 transition cursor-pointer"
+                        className="min-h-[44px] rounded-xl border border-stone-200 bg-stone-50 hover:bg-stone-100 py-2.5 px-2.5 sm:px-3 text-[11px] sm:text-xs font-bold text-stone-700 transition cursor-pointer"
                       >
                         Preview
                       </button>
@@ -749,6 +739,25 @@ export default function Home() {
 
         </div>
 
+      </section>
+
+      {/* PRECIOUSWEDDINGS CALLOUT STRIP */}
+      <section className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
+        <Link
+          to="/weddings"
+          onMouseEnter={() => prefetchRoute('/weddings')}
+          onFocus={() => prefetchRoute('/weddings')}
+          className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-[#DFD8CA] bg-[#F9F7F3] hover:border-[#A6834D] px-5 py-4 sm:px-7 sm:py-5 transition shadow-2xs"
+        >
+          <p className="text-sm sm:text-base font-serif text-[#181615]">
+            Planning a wedding?{' '}
+            <strong className="font-semibold">PreciousWeddings</strong> &mdash; LKR 5,000 per 100 guests
+          </p>
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#5E6B5C] group-hover:text-[#181615] transition shrink-0">
+            <span>Explore Weddings</span>
+            <ArrowRight size={14} />
+          </span>
+        </Link>
       </section>
 
       {/* DELIVERING SENTIMENT: SIMPLE, CALM */}

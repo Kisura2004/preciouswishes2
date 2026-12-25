@@ -58,7 +58,7 @@ export default function Navbar() {
                   className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold tracking-wide transition-all duration-200 cursor-pointer border whitespace-nowrap shrink-0 ${
                     isActive(item.path)
                       ? 'bg-gradient-to-r from-red-900 via-stone-900 to-emerald-900 text-amber-200 border-amber-400/80 shadow-xs'
-                      : 'bg-gradient-to-r from-red-950 via-stone-900 to-emerald-950 text-red-100 hover:text-white border-red-500/40 hover:border-red-400'
+                      : 'bg-red-50 hover:bg-red-100 text-red-800 border-red-200/80'
                   }`}
                 >
                   <span>{item.label}</span>
@@ -119,7 +119,7 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="rounded-xl border border-stone-200 bg-white p-2 text-stone-700 hover:text-stone-900 hover:border-stone-300 transition lg:hidden cursor-pointer active:scale-95"
+          className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl border border-stone-200 bg-white text-stone-700 hover:text-stone-900 hover:border-stone-300 transition lg:hidden cursor-pointer active:scale-95"
           aria-label="Toggle Navigation Menu"
         >
           {isOpen ? <X size={18} /> : <Menu size={18} />}

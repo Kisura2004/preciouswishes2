@@ -280,56 +280,5 @@
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
 
-    <!-- Defer AdSense until user interaction or extended idle window, and never initialize on private/tool/noindex views -->
-    <script>
-      (function() {
-        var adsLoaded = false;
-        function isAdEligibleRoute() {
-          try {
-            var p = window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
-            var s = window.location.search || '';
-            if (window.__PW_DISABLE_ADSENSE__) return false;
-            if (document.querySelector('meta[name="robots"][content*="noindex"]')) return false;
-            if (/^\/(c|v|w|card|view|open|create|admin|weddings|quick|quick-wish|send-wish)(\/|$)/i.test(p)) return false;
-            if (/^\/christmas\/[^/]+/i.test(p)) return false;
-            if (/[?&](c|card|wishId|s|sender)=/i.test(s)) return false;
-            // Strictly allowlist public e-wish & editorial routes so private couple wedding pages (/[coupleSlug]) never load AdSense
-            if (p === '/' || p === '/christmas' || p === '/wishes' || p === '/mothersday' || p === '/gallery') return true;
-            if (/^\/(templates|blog)(\/|$)/i.test(p)) return true;
-            if (/^\/(greeting-card-generator|birthday-card-generator|congratulations-card-generator|wish-generator|wish-friends|cheer-people|good-luck-wishes|editorial-policy|about|contact|faq|privacy-policy|terms-of-service|pricing)$/i.test(p)) return true;
-            if (/-(cards|wishes)$/i.test(p)) return true;
-            return false;
-          } catch (e) {
-            return false;
-          }
-        }
-        function loadAdSense() {
-          if (adsLoaded || !isAdEligibleRoute()) return;
-          adsLoaded = true;
-          ['scroll', 'pointerdown', 'touchstart', 'keydown'].forEach(function(evt) {
-            window.removeEventListener(evt, loadAdSense);
-          });
-          var s = document.createElement('script');
-          s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3327472051439291';
-          s.async = true;
-          s.crossOrigin = 'anonymous';
-          document.head.appendChild(s);
-        }
-
-        function scheduleAdSense() {
-          setTimeout(loadAdSense, 1200);
-        }
-
-        if (document.readyState === 'complete') {
-          scheduleAdSense();
-        } else {
-          window.addEventListener('load', scheduleAdSense, { once: true });
-        }
-
-        ['scroll', 'pointerdown', 'touchstart', 'keydown'].forEach(function(evt) {
-          window.addEventListener(evt, loadAdSense, { once: true, passive: true });
-        });
-      })();
-    </script>
   </body>
 </html>

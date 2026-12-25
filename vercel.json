@@ -334,6 +334,10 @@
       "destination": "/api/card-page?slug=:slug"
     },
     {
+      "source": "/w/:slug",
+      "destination": "/api/card-page?slug=:slug"
+    },
+    {
       "source": "/api/site-config",
       "destination": "/api/site-config.json"
     },

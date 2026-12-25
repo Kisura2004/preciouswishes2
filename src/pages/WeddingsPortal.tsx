@@ -246,19 +246,27 @@ export default function WeddingsPortal() {
             <PreciousWeddingsWordmark variant="light" className="text-xl sm:text-[23px]" />
           </a>
 
-          <nav aria-label="Weddings Navigation" className="flex items-center gap-5 sm:gap-7 text-xs font-medium text-[#5C564E]">
-            <a href="/weddings#editions" onClick={(e) => scrollToSection(e, 'editions')} className="hidden sm:inline hover:text-[#181615] transition">
+          <nav aria-label="Weddings Navigation" className="flex items-center gap-3 sm:gap-7 text-xs font-medium text-[#5C564E] shrink-0">
+            <a href="/weddings#editions" onClick={(e) => scrollToSection(e, 'editions')} className="hover:text-[#181615] transition whitespace-nowrap py-2">
               Editions
             </a>
-            <a href="/weddings#preview" onClick={(e) => scrollToSection(e, 'preview')} className="hidden sm:inline hover:text-[#181615] transition">
+            <a href="/weddings#preview" onClick={(e) => scrollToSection(e, 'preview')} className="hidden sm:inline hover:text-[#181615] transition whitespace-nowrap">
               Live Preview
             </a>
-            <a href="/weddings#pricing" onClick={(e) => scrollToSection(e, 'pricing')} className="hover:text-[#181615] transition">
+            <a href="/weddings#pricing" onClick={(e) => scrollToSection(e, 'pricing')} className="hidden sm:inline hover:text-[#181615] transition whitespace-nowrap">
               Pricing
             </a>
             <a
-              href="mailto:hello@preciouswishes.com?subject=Wedding%20Stationery%20Booking"
-              className="px-4 py-2 rounded-full bg-[#24201C] hover:bg-[#12100E] text-[#FAF8F4] text-xs font-semibold tracking-wide transition shadow-xs"
+              href={WEDDINGS_WHATSAPP_HREF}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackCustomEvent('weddings_whatsapp_clicked', {
+                  path: '/weddings',
+                  channel: 'whatsapp_header',
+                })
+              }
+              className="px-3.5 sm:px-4 py-2 min-h-[40px] sm:min-h-0 inline-flex items-center rounded-full bg-[#24201C] hover:bg-[#12100E] text-[#FAF8F4] text-xs font-semibold tracking-wide transition shadow-xs whitespace-nowrap shrink-0"
             >
               Book Now
             </a>
@@ -268,15 +276,15 @@ export default function WeddingsPortal() {
 
       <main id="top" className="flex-1">
         {/* PINTEREST EDITORIAL SPLIT HERO */}
-        <section className="max-w-6xl mx-auto px-4 sm:px-8 pt-7 pb-12 sm:pt-14 sm:pb-20 border-b border-[#E6E0D4]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
-            {/* Left Copy */}
-            <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
+        <section className="max-w-6xl mx-auto px-4 sm:px-8 pt-4 pb-10 sm:pt-14 sm:pb-20 border-b border-[#E6E0D4]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-10 lg:gap-12 items-center">
+            {/* Left Copy (below preview on mobile so real design shows above the fold) */}
+            <div className="order-2 lg:order-1 lg:col-span-6 space-y-4 sm:space-y-6 text-center lg:text-left">
               <div className="inline-block text-[11px] font-semibold uppercase tracking-[0.26em] text-[#5E6B5C]">
                 Sri Lankan Wedding Atelier
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-serif font-bold tracking-tight text-[#181615] leading-[1.08]">
+              <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-serif font-bold tracking-tight text-[#181615] leading-[1.08]">
                 Timeless Digital Wedding Invitations
               </h1>
 
@@ -284,21 +292,7 @@ export default function WeddingsPortal() {
                 Cultural 3D openings, Nekath timings, Google Maps, and private guest table RSVPs crafted into one effortless link for your guests.
               </p>
 
-              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center lg:justify-start gap-3 pt-1">
-                <a
-                  href="/weddings#preview"
-                  onClick={(e) => scrollToSection(e, 'preview')}
-                  className="px-6 py-3.5 sm:py-3 rounded-full bg-[#24201C] hover:bg-[#12100E] text-[#FAF8F4] text-xs font-semibold uppercase tracking-[0.14em] transition shadow-sm text-center"
-                >
-                  Try Live Opening
-                </a>
-                <a
-                  href="/weddings#pricing"
-                  onClick={(e) => scrollToSection(e, 'pricing')}
-                  className="px-6 py-3.5 sm:py-3 rounded-full bg-white hover:bg-[#F1EDE5] text-[#181615] border border-[#DBD4C6] text-xs font-semibold uppercase tracking-[0.14em] transition text-center"
-                >
-                  LKR 5,000 Flat
-                </a>
+              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center lg:justify-start gap-2.5 sm:gap-3 pt-1">
                 <a
                   href={WEDDINGS_WHATSAPP_HREF}
                   target="_blank"
@@ -313,6 +307,20 @@ export default function WeddingsPortal() {
                 >
                   WhatsApp Enquiry
                 </a>
+                <a
+                  href="/weddings#preview"
+                  onClick={(e) => scrollToSection(e, 'preview')}
+                  className="px-6 py-3.5 sm:py-3 rounded-full bg-[#24201C] hover:bg-[#12100E] text-[#FAF8F4] text-xs font-semibold uppercase tracking-[0.14em] transition shadow-sm text-center"
+                >
+                  Try Live Opening
+                </a>
+                <a
+                  href="/weddings#pricing"
+                  onClick={(e) => scrollToSection(e, 'pricing')}
+                  className="px-6 py-3.5 sm:py-3 rounded-full bg-white hover:bg-[#F1EDE5] text-[#181615] border border-[#DBD4C6] text-xs font-semibold uppercase tracking-[0.14em] transition text-center"
+                >
+                  LKR 5,000 / 100 guests
+                </a>
               </div>
 
               <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 text-xs text-[#6B645B]">
@@ -324,10 +332,10 @@ export default function WeddingsPortal() {
               </div>
             </div>
 
-            {/* Right Joyful Couple Illustration Frame */}
-            <div className="lg:col-span-6">
-              <div className="relative rounded-3xl bg-[#F1EDE5] border border-[#E2DBD0] p-3 sm:p-4 shadow-[0_24px_60px_-24px_rgba(24,22,21,0.16)]">
-                <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#FAF8F4]">
+            {/* Right Joyful Couple Illustration Frame (shown first on mobile above fold, defaults to Kandyan) */}
+            <div className="order-1 lg:order-2 lg:col-span-6">
+              <div className="relative rounded-3xl bg-[#F1EDE5] border border-[#E2DBD0] p-2.5 sm:p-4 shadow-[0_24px_60px_-24px_rgba(24,22,21,0.16)]">
+                <div className="relative aspect-[16/10] sm:aspect-[4/3] rounded-2xl overflow-hidden bg-[#FAF8F4]">
                   {THEME_ORDER.map((themeKey, idx) => {
                     const disp = EDITION_DISPLAY[themeKey];
                     const isActive = idx === heroIndex;
@@ -367,7 +375,7 @@ export default function WeddingsPortal() {
                       type="button"
                       onClick={() => setHeroIndex(idx)}
                       aria-label={`View ${EDITION_DISPLAY[themeKey].shortLabel} illustration`}
-                      className="p-2 cursor-pointer flex items-center justify-center"
+                      className="min-h-[44px] min-w-[44px] p-2 cursor-pointer flex items-center justify-center"
                     >
                       <span
                         className={`block h-1.5 rounded-full transition-all ${
@@ -437,6 +445,9 @@ export default function WeddingsPortal() {
                       )}
                     </div>
                     <p className="text-xs text-[#6B645B]">{disp.tagline}</p>
+                    <span className="inline-block pt-1 text-[11px] font-semibold text-[#5E6B5C] underline underline-offset-2">
+                      View live sample
+                    </span>
                   </div>
                 </button>
               );
@@ -568,28 +579,28 @@ export default function WeddingsPortal() {
           </div>
         </section>
 
-        {/* SIMPLE 3-STEP EXPERIENCE + CONCISE PRICING */}
+        {/* 3-STEP ORDERING PROCESS + PRICING */}
         <section id="pricing" className="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-20 space-y-14">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
             <div className="p-6 rounded-2xl bg-white border border-[#E6E0D4] space-y-2">
-              <div className="text-xs font-serif italic text-[#5E6B5C]">01. Arrival</div>
-              <h3 className="font-serif font-bold text-lg text-[#181615]">3D Cultural Opening</h3>
+              <div className="text-xs font-serif italic text-[#5E6B5C]">1. Enquire</div>
+              <h3 className="font-serif font-bold text-lg text-[#181615]">Enquire on WhatsApp</h3>
               <p className="text-xs text-[#6B645B] leading-relaxed">
-                Starts fast with a Sandakada Pahana or Pahana pattern, or a custom couple photo.
+                Share your wedding date, chosen edition, and ceremony details directly on WhatsApp.
               </p>
             </div>
             <div className="p-6 rounded-2xl bg-white border border-[#E6E0D4] space-y-2">
-              <div className="text-xs font-serif italic text-[#5E6B5C]">02. Details</div>
-              <h3 className="font-serif font-bold text-lg text-[#181615]">Nekath &amp; Venue Map</h3>
+              <div className="text-xs font-serif italic text-[#5E6B5C]">2. Preview</div>
+              <h3 className="font-serif font-bold text-lg text-[#181615]">Approve your preview</h3>
               <p className="text-xs text-[#6B645B] leading-relaxed">
-                Poruwa &amp; Homecoming timings with embedded Google Maps and calendar saving.
+                Review your live opening, Nekath schedule, map pin, and guest table setup before sharing.
               </p>
             </div>
             <div className="p-6 rounded-2xl bg-white border border-[#E6E0D4] space-y-2">
-              <div className="text-xs font-serif italic text-[#5E6B5C]">03. Guests</div>
-              <h3 className="font-serif font-bold text-lg text-[#181615]">Private Table RSVP</h3>
+              <div className="text-xs font-serif italic text-[#5E6B5C]">3. Share</div>
+              <h3 className="font-serif font-bold text-lg text-[#181615]">Share your private invite link</h3>
               <p className="text-xs text-[#6B645B] leading-relaxed">
-                Guests search their own name to see only their table, seat count, and RSVP form.
+                Send one unlisted, ad-free link so guests can confirm RSVP and find their table privately.
               </p>
             </div>
           </div>
@@ -609,8 +620,16 @@ export default function WeddingsPortal() {
                 </p>
                 <div className="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-2.5">
                   <a
-                    href="mailto:hello@preciouswishes.com?subject=Wedding%20Stationery%20Booking%20(5%2C000%20%2F%20100%20Entries)"
-                    className="inline-block px-7 py-3 rounded-full bg-[#24201C] hover:bg-[#12100E] text-[#FAF8F4] text-xs font-semibold uppercase tracking-[0.16em] transition"
+                    href={WEDDINGS_WHATSAPP_HREF}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      trackCustomEvent('weddings_whatsapp_clicked', {
+                        path: '/weddings',
+                        channel: 'whatsapp_reserve',
+                      })
+                    }
+                    className="inline-block px-7 py-3 rounded-full bg-[#24201C] hover:bg-[#12100E] text-[#FAF8F4] text-xs font-semibold uppercase tracking-[0.16em] transition whitespace-nowrap"
                   >
                     Reserve Your Date
                   </a>
@@ -624,7 +643,7 @@ export default function WeddingsPortal() {
                         channel: 'whatsapp_pricing',
                       })
                     }
-                    className="inline-block px-7 py-3 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-semibold uppercase tracking-[0.16em] transition"
+                    className="inline-block px-7 py-3 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-semibold uppercase tracking-[0.16em] transition whitespace-nowrap"
                   >
                     WhatsApp Enquiry
                   </a>
@@ -653,12 +672,12 @@ export default function WeddingsPortal() {
             </h2>
             <div className="divide-y divide-[#DFD8CA] border-y border-[#DFD8CA]">
               {SRI_LANKA_FAQS.map((item) => (
-                <details key={item.q} className="group py-3.5">
-                  <summary className="flex items-center justify-between gap-4 text-sm font-serif font-semibold text-[#181615] cursor-pointer list-none">
+                <details key={item.q} className="group">
+                  <summary className="min-h-[44px] py-3.5 flex items-center justify-between gap-4 text-sm font-serif font-semibold text-[#181615] cursor-pointer list-none">
                     <span>{item.q}</span>
                     <span className="text-[#6B645B] group-open:rotate-45 transition-transform text-lg leading-none">+</span>
                   </summary>
-                  <p className="text-xs sm:text-sm text-[#5C564E] leading-relaxed pt-2.5 pr-6">
+                  <p className="text-xs sm:text-sm text-[#5C564E] leading-relaxed pb-3.5 pr-6">
                     {item.a}
                   </p>
                 </details>

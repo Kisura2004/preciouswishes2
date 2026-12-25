@@ -485,6 +485,39 @@ async function getIndexHtmlTemplate(origin) {
   cachedTemplateHtml = fetched;
   return fetched;
 }
+async function sendNotFound(res, origin) {
+  let notFoundHtml = "";
+  const nfCandidates = [
+    import_path2.default.join(process.cwd(), "dist", "404.html"),
+    import_path2.default.join(process.cwd(), "404.html")
+  ];
+  for (const candidate of nfCandidates) {
+    try {
+      if (import_fs2.default.existsSync(candidate)) {
+        notFoundHtml = import_fs2.default.readFileSync(candidate, "utf8");
+        break;
+      }
+    } catch {
+    }
+  }
+  if (!notFoundHtml) {
+    try {
+      const nfRes = await fetch(`${origin}/404.html`);
+      if (nfRes.ok) notFoundHtml = await nfRes.text();
+    } catch {
+    }
+  }
+  if (!notFoundHtml) {
+    notFoundHtml = '<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Page Not Found (404) | PreciousWishes</title></head><body><h1>Page Not Found (404)</h1><p>The page you are looking for does not exist.</p><a href="/">Return Home</a></body></html>';
+  } else if (/<meta\s+name="robots"/i.test(notFoundHtml)) {
+    notFoundHtml = notFoundHtml.replace(/<meta\s+name="robots"[^>]*>/i, '<meta name="robots" content="noindex, nofollow" />');
+  } else {
+    notFoundHtml = notFoundHtml.replace("</head>", '    <meta name="robots" content="noindex, nofollow" />\n  </head>');
+  }
+  res.setHeader("Content-Type", "text/html; charset=utf-8");
+  res.setHeader("Cache-Control", "no-cache");
+  return res.status(404).send(notFoundHtml);
+}
 async function handler(req, res) {
   try {
     const slug = String(req.query?.slug || "").trim();
@@ -531,42 +564,16 @@ async function handler(req, res) {
       }
     }
     if (mode === "404" || mode === "christmas") {
-      let notFoundHtml = "";
-      const nfCandidates = [
-        import_path2.default.join(process.cwd(), "dist", "404.html"),
-        import_path2.default.join(process.cwd(), "404.html")
-      ];
-      for (const candidate of nfCandidates) {
-        try {
-          if (import_fs2.default.existsSync(candidate)) {
-            notFoundHtml = import_fs2.default.readFileSync(candidate, "utf8");
-            break;
-          }
-        } catch {
-        }
-      }
-      if (!notFoundHtml) {
-        try {
-          const nfRes = await fetch(`${origin}/404.html`);
-          if (nfRes.ok) notFoundHtml = await nfRes.text();
-        } catch {
-        }
-      }
-      if (!notFoundHtml) {
-        notFoundHtml = '<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Page Not Found (404) | PreciousWishes</title></head><body><h1>Page Not Found (404)</h1><p>The page you are looking for does not exist.</p><a href="/">Return Home</a></body></html>';
-      } else if (/<meta\s+name="robots"/i.test(notFoundHtml)) {
-        notFoundHtml = notFoundHtml.replace(/<meta\s+name="robots"[^>]*>/i, '<meta name="robots" content="noindex, nofollow" />');
-      } else {
-        notFoundHtml = notFoundHtml.replace("</head>", '    <meta name="robots" content="noindex, nofollow" />\n  </head>');
-      }
-      res.setHeader("Content-Type", "text/html; charset=utf-8");
-      res.setHeader("Cache-Control", "no-cache");
-      return res.status(404).send(notFoundHtml);
+      return await sendNotFound(res, origin);
     }
     const [templateHtml, card] = await Promise.all([
       getIndexHtmlTemplate(origin),
       slug ? getCardBySlug(slug) : Promise.resolve(null)
     ]);
+    const hasInlineCardPayload = Boolean(req.query?.card || req.query?.s || req.query?.sender || req.query?.tid);
+    if (slug && !card && mode !== "handwritten" && !hasInlineCardPayload) {
+      return await sendNotFound(res, origin);
+    }
     let finalHtml = injectCardSeoHtml(templateHtml, slug, card, origin);
     if (mode === "handwritten") {
       if (/<meta\s+name="robots"/i.test(finalHtml)) {

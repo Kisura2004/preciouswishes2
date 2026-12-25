@@ -851,7 +851,7 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
               </span>
               <span className="flex items-center gap-1.5 bg-black/20 px-3 py-1.5 rounded-full backdrop-blur-sm">
                 <ShieldCheck size={14} className="text-emerald-300" />
-                <span>Zero Data Stored • Privacy First</span>
+                <span>Private Unlisted Links • Privacy First</span>
               </span>
               <span className="flex items-center gap-1.5 bg-black/20 px-3 py-1.5 rounded-full backdrop-blur-sm">
                 <CheckCircle2 size={14} className="text-emerald-300" />

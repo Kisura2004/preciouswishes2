@@ -101,7 +101,7 @@ export const KEYWORD_CONFIGS_SERVER: Record<string, KeywordServerConfig> = {
   "greeting-card-generator": {
     badge: "Universal Greeting Card Generator",
     h1: "Free Greeting Card Generator Online",
-    subtitle: "Create and send customized digital greeting cards for any occasion. Choose aesthetic templates, add music and wax seals, and share via short links in seconds. Free digital stationery with zero personal data stored.",
+    subtitle: "Create and send customized digital greeting cards for any occasion. Choose aesthetic templates, add music and wax seals, and share via private unlisted links in seconds.",
     lead: "PreciousWishes gives you complete creative freedom to compose, style, animate, and deliver bespoke digital greeting cards. Our skeuomorphic 3D envelope physics, procedural multi-instrument acoustic music, and Google Fonts typography make virtual cards feel as deliberate and tactile as physical paper stationery.",
     wishes: [
       "Wishing you endless moments of happiness, peaceful mornings, and joyful celebrations today and always!",
@@ -117,7 +117,7 @@ export const KEYWORD_CONFIGS_SERVER: Record<string, KeywordServerConfig> = {
     faqs: [
       { q: "Is this greeting card generator 100% free?", a: "Yes, PreciousWishes is completely free forever. You can create, customize, 3D animate, and share unlimited greeting cards with zero subscriptions, paywalls, or forced account registrations." },
       { q: "How do shareable links work for sending greeting cards?", a: "When you finalize your card, we encode your design parameters into an ultra-short link. Anyone who taps the link sees an interactive 3D unboxing envelope animation directly in their browser without installing an app." },
-      { q: "Do you store our personal messages or card data?", a: "No. PreciousWishes operates on a privacy-first architecture: your custom text, names, and design choices are stored directly in the encrypted URL payload without tracking cookies or personal profile databases." },
+      { q: "Do you store our personal messages or card data?", a: "Shared card data is stored solely to serve your private unlisted share link (marked noindex), is never sold, and is never publicly indexed. Legacy URL-encoded links also continue working directly in the browser." },
       { q: "Can I add custom background music to the card?", a: "Yes! You can choose from our ambient procedural soundscapes or upload your own favorite MP3 audio track to give your card a truly personal soundtrack." }
     ]
   },
@@ -639,7 +639,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
               </tr>
               <tr style="border-bottom: 1px solid #f5f5f4;">
                 <td style="padding: 12px 16px; font-weight: bold;">Privacy</td>
-                <td style="padding: 12px 16px; color: #16a34a; font-weight: bold;">Zero Data Stored</td>
+                <td style="padding: 12px 16px; color: #16a34a; font-weight: bold;">Private Unlisted Links</td>
                 <td style="padding: 12px 16px; color: #78716c;">Collects user emails</td>
                 <td style="padding: 12px 16px; color: #78716c;">Private mail</td>
               </tr>
@@ -823,8 +823,11 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
     `;
   }
 
-  // 4. TEMPLATE CATEGORY PAGES & GALLERY
-  const matchedCat = normalizeCategoryPath(p);
+  // 4. TEMPLATE CATEGORY PAGES & GALLERY (let /christmas render its dedicated studio HTML below)
+  const matchedCat =
+    p === '/christmas' || p === '/christmas-card' || p === '/christmas-wish' || p === '/xmas'
+      ? null
+      : normalizeCategoryPath(p);
   if (matchedCat && CATEGORY_CONTENT[matchedCat]) {
     const catData = CATEGORY_CONTENT[matchedCat];
     const resolvedH1 =
@@ -1026,7 +1029,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
     return `
       ${headerHtml}
       <main style="max-width: 800px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
-        <h1 style="font-size: 36px; font-weight: 300; text-align: center; font-family: serif; margin-bottom: 16px;">Transparent Pricing</h1>
+        <h1 style="font-size: 36px; font-weight: 300; text-align: center; font-family: serif; margin-bottom: 16px;">Transparent Pricing. Free Cards &amp; Bespoke Weddings.</h1>
         <p style="font-size: 16px; color: #57534e; text-align: center; margin-bottom: 32px;">Standard 3D greeting cards and Quick Wish are free with no ads and zero sign-up. Optional Handwritten Cards unlock via one short sponsor clip per draft. PreciousWeddings bespoke digital wedding invitations are LKR 5,000 per 100 guest entries.</p>
 
         <section style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px;">

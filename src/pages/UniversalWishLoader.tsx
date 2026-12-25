@@ -4,6 +4,7 @@ import { doc, getDoc } from 'firebase/firestore';
 import { db } from '../lib/firebase';
 import { fetchCardBySlug } from '../lib/cardApi';
 import WishCard from './WishCard';
+import NotFound from './NotFound';
 import QuickWishUnwrapExperience, { QuickWishData, QUICK_WISH_THEMES_CONFIG } from '../components/QuickWishUnwrapExperience';
 import { QUICK_BUILD_TEMPLATES } from '../constants';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
@@ -57,7 +58,7 @@ export default function UniversalWishLoader() {
     return null;
   });
 
-  const [targetType, setTargetType] = useState<'quick' | 'wish' | null>(() => {
+  const [targetType, setTargetType] = useState<'quick' | 'wish' | 'notfound' | null>(() => {
     if (quickWishData) return 'quick';
     if (!wishId) return 'wish';
     if (wishId.startsWith('qw_') || wishId.startsWith('kw_')) {
@@ -191,7 +192,7 @@ export default function UniversalWishLoader() {
           });
           setTargetType('quick');
         } else {
-          setTargetType('wish');
+          setTargetType('notfound');
         }
         setIsLoading(false);
       }
@@ -216,6 +217,10 @@ export default function UniversalWishLoader() {
         </div>
       </div>
     );
+  }
+
+  if (targetType === 'notfound') {
+    return <NotFound />;
   }
 
   if (targetType === 'quick' && quickWishData) {

@@ -236,6 +236,7 @@ export default function App() {
     return vp === 'flat' ? 'flat' : '3D';
   });
   const [customAlert, setCustomAlert] = useState<{ message: string; title?: string } | null>(null);
+  const [cardNotFound, setCardNotFound] = useState<boolean>(false);
   
   const [design, setDesign] = useState<CardDesign>(() =>
     initialPreloadedCard?.design || {
@@ -361,11 +362,8 @@ export default function App() {
             }
           }
 
-          setIsReceiverMode(true);
-          setCustomAlert({
-            title: 'Greeting Card Not Found',
-            message: 'We were unable to retrieve your customized card. The link might be expired or incomplete.'
-          });
+          setCardNotFound(true);
+          setIsReceiverMode(false);
         })
         .finally(() => {
           setIsLoadingCard(false);
@@ -474,6 +472,27 @@ export default function App() {
         setCustomAlert={setCustomAlert}
         shareId={resolvedShareId}
       />
+    );
+  }
+
+  // Show clean 404 view when /c/:slug or /v/:slug does not exist (noindex, nofollow)
+  if (cardNotFound && !isLoadingCard) {
+    return (
+      <ErrorBoundary>
+        <BrowserRouter>
+          <SiteConfigProvider>
+            <div className="min-h-screen bg-[#faf9f6] flex flex-col font-sans text-stone-850">
+              <Navbar />
+              <main id="main-content" className="flex-1">
+                <Suspense fallback={<PageFallback />}>
+                  <NotFound />
+                </Suspense>
+              </main>
+              <Footer />
+            </div>
+          </SiteConfigProvider>
+        </BrowserRouter>
+      </ErrorBoundary>
     );
   }
 

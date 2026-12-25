@@ -171,7 +171,7 @@ export default function QuickWish() {
       <section className="pt-8 pb-5 px-4 sm:px-6 text-center">
         <div className="max-w-2xl mx-auto space-y-2">
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-serif font-black text-stone-900 tracking-tight">
-            Send a Quick Wish Online
+            Send a Quick Wish Online Free
           </h1>
           <p className="text-xs sm:text-sm text-stone-500 font-light max-w-lg mx-auto leading-relaxed">
             Pick a celebration vibe, choose a design, and share an instant 3D gift-box wish with music and confetti—no sign-up needed.
