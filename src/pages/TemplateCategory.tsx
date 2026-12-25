@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { useParams, Link, useNavigate, Navigate } from 'react-router-dom';
+import NotFound from './NotFound';
 import { 
   ArrowLeft, 
   Copy, 
@@ -68,6 +69,10 @@ export default function TemplateCategory() {
     ? window.location.pathname.replace(/^\//, '').replace(/-(cards|wishes)$/, '').toLowerCase() 
     : '';
   const rawParam = (category || pathname).toLowerCase();
+  const isKnownCategory = Boolean(CANONICAL_CATEGORY_MAP[rawParam]);
+  if (category && !isKnownCategory) {
+    return <NotFound />;
+  }
   const occId = CANONICAL_CATEGORY_MAP[rawParam] || 'birthday';
 
   if (category && rawParam !== occId && CANONICAL_CATEGORY_MAP[rawParam]) {

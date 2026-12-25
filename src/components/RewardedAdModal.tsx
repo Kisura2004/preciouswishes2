@@ -21,7 +21,7 @@ const DEFAULT_HILLTOP_VAST_URL =
   'https://smugtone.com/demoFazpd.GtN/vEZvG/UO/weWmx9/uAZoUMlfkZPyTkc/3/NGjRAz1_NCD/EmtcNZzXc/2bMFDLU/0iNAQU';
 const DEFAULT_HILLTOP_DIRECT_LINK_URL = 'https://joint-line.com/mOJwL6';
 const MIN_WATCH_SECONDS = 10;
-const VAST_WATCHDOG_MS = 10000;
+const VAST_WATCHDOG_MS = 5000;
 const BLANK_VIDEO_SRC = '/blank-1s.mp4';
 
 function getEnv(key: string): string {
@@ -240,6 +240,10 @@ export default function RewardedAdModal({
 
         const vastUrl = getVastUrl();
         const player = fluidPlayer(video, {
+          // Disable credentials so VAST servers returning Access-Control-Allow-Origin: * are not blocked by CORS
+          onBeforeXMLHttpRequest: (request: XMLHttpRequest) => {
+            request.withCredentials = false;
+          },
           layoutControls: {
             fillToContainer: true,
             autoPlay: true,
@@ -266,7 +270,7 @@ export default function RewardedAdModal({
             ],
             adClickable: false,
             allowVpaid: false,
-            vastTimeout: 10000,
+            vastTimeout: 4500,
             maxAllowedVastTagRedirects: 5,
             vastAdvanced: {
               vastLoadedCallback: () => {
@@ -345,10 +349,10 @@ export default function RewardedAdModal({
     adPlayingRef.current = false;
     setSecondsLeft(MIN_WATCH_SECONDS);
 
-    // 10-second manual watchdog timer (no auto-redirects)
+    // 5-second watchdog timer (no auto-redirects)
     watchdogTimerRef.current = window.setTimeout(() => {
       if (!adPlayingRef.current && !adEndedRef.current && !completingRef.current) {
-        switchToDirectFallback('timeout (10s)');
+        switchToDirectFallback('timeout (5s)');
       }
     }, VAST_WATCHDOG_MS);
 

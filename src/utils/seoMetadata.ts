@@ -1,5 +1,6 @@
 import { CATEGORY_CONTENT } from '../data/categoryContent';
 import { BLOG_POSTS } from '../data/blogPosts';
+import { FAQ_ITEMS } from '../data/faqItems';
 import { parseHumanDateToIso } from './articleUtils';
 
 export interface RouteMetadata {
@@ -67,95 +68,54 @@ export function formatSeoTitle(rawTitle: string): string {
     return clean;
   }
 
-  // Keep total <title> length concise (<= 68 chars) at a clean word boundary for SERP visibility
-  const maxBodyLen = 68 - SUFFIX.length;
-  if (clean.length > maxBodyLen) {
-    // Prefer splitting before a colon/em-dash if that leaves a clean meaningful phrase
-    const colonIdx = clean.indexOf(':');
-    if (colonIdx >= 18 && colonIdx <= maxBodyLen) {
-      clean = clean.slice(0, colonIdx).trim();
-    } else {
-      const sliced = clean.slice(0, maxBodyLen + 1);
-      const lastSpace = sliced.lastIndexOf(' ');
-      clean = (lastSpace >= 20 ? sliced.slice(0, lastSpace) : clean.slice(0, maxBodyLen))
-        .replace(/[,:;&–—-]+$/, '')
-        .trim();
-    }
-  }
-
+  // Return full clean title without mid-phrase slicing so blog and page titles remain complete
   return `${clean}${SUFFIX}`;
 }
 
 /**
- * Format any meta description to strictly guarantee:
- * 1. 140–160 characters in total length
- * 2. Compelling tone
- * 3. Clear call to action (CTA)
+ * Format any meta description cleanly at word boundaries (<= 160 chars) with zero mid-word cuts.
  */
 export function formatSeoDescription(rawDesc: string): string {
   const MIN_LEN = 130;
-  const MAX_LEN = 155;
+  const MAX_LEN = 160;
 
-  let desc = (rawDesc || '').trim().replace(/\s+/g, ' ');
+  const desc = (rawDesc || '').trim().replace(/\s+/g, ' ');
   if (!desc) {
-    desc = 'Create personalized birthday cards, congratulations wishes, and 3D folding greeting cards with music. Design and share your digital card today!';
+    return 'Create personalized birthday cards, congratulations wishes, and 3D folding greeting cards with music and private share links.';
   }
 
-  // If already within 130-155 characters, return complete sentence as-is without chopping
+  // If already within clean target bounds, return complete sentence as-is
   if (desc.length >= MIN_LEN && desc.length <= MAX_LEN) {
     return desc;
   }
 
-  const standardCtas = [
-    'Create and send your free card now!',
-    'Design and send your custom card now!',
-    'Send your free personalized wish now!',
-    'Create your free greeting card now!',
-    'Start personalizing your card today!',
-    'Design your custom card today!',
-    'Send free wishes to loved ones today!'
-  ];
-
-  const defaultCta = 'Create your free card now!'; // 26 chars
-
-  // If too long, truncate body cleanly at word boundary and attach CTA
+  // If too long, trim cleanly at a complete sentence or word boundary (never mid-word)
   if (desc.length > MAX_LEN) {
-    const maxBody = MAX_LEN - defaultCta.length - 1;
-    let body = desc.substring(0, maxBody);
-    const lastSpace = body.lastIndexOf(' ');
-    if (lastSpace > 85) body = body.substring(0, lastSpace);
-    body = body.replace(/[,;:\-–—|/&.]+$/, '').trim();
-    const result = `${body}. ${defaultCta}`;
-    if (result.length <= MAX_LEN) return result;
-    const trimmed = desc.substring(0, MAX_LEN - 1);
-    const cut = trimmed.lastIndexOf(' ');
-    return `${cut > 90 ? trimmed.substring(0, cut) : trimmed}.`;
-  }
-
-  // If too short, pick a CTA that lands cleanly inside 130-155
-  for (const cta of standardCtas) {
-    const candidate = desc.endsWith('.') ? `${desc} ${cta}` : `${desc}. ${cta}`;
-    if (candidate.length >= MIN_LEN && candidate.length <= MAX_LEN) {
-      return candidate;
+    const slice = desc.slice(0, MAX_LEN - 1);
+    const lastPeriod = Math.max(slice.lastIndexOf('. '), slice.lastIndexOf('! '), slice.lastIndexOf('? '));
+    if (lastPeriod >= 100) {
+      return slice.slice(0, lastPeriod + 1).trim();
     }
+    const lastSpace = slice.lastIndexOf(' ');
+    const trimmed = (lastSpace >= 80 ? slice.slice(0, lastSpace) : slice)
+      .replace(/[,;:\-–—|/&]+$/, '')
+      .trim();
+    return /[.!?]$/.test(trimmed) ? trimmed : `${trimmed}.`;
   }
 
-  const extendedCtas = [
-    'Design and share your personalized card today!',
-    'Start customizing your free digital greeting card now!',
-    'Create and send your personalized digital wish card now!',
-    'Choose your favorite design and send free wishes today!'
+  // If slightly short, only append a short CTA when it fits cleanly inside 160 chars
+  const shortCtas = [
+    'Start customizing now.',
+    'Share yours today.',
+    'Try it free today.'
   ];
-
-  for (const cta of extendedCtas) {
-    const candidate = desc.endsWith('.') ? `${desc} ${cta}` : `${desc}. ${cta}`;
+  for (const cta of shortCtas) {
+    const candidate = /[.!?]$/.test(desc) ? `${desc} ${cta}` : `${desc}. ${cta}`;
     if (candidate.length >= MIN_LEN && candidate.length <= MAX_LEN) {
       return candidate;
     }
   }
 
-  const fallback = desc.endsWith('.') ? `${desc} ${defaultCta}` : `${desc}. ${defaultCta}`;
-  if (fallback.length <= MAX_LEN) return fallback;
   return desc;
 }
 
@@ -1239,7 +1199,9 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
     '/christmas': 'Christmas Cards',
     '/christmas/handwritten': 'Hand Written Card',
     '/christmas-card': 'Christmas Cards',
-    '/christmas-cards': 'Christmas Cards'
+    '/christmas-cards': 'Christmas Cards',
+    '/wedding-invitations': 'Wedding Invitations',
+    '/holiday-cards': 'Holiday Cards'
   };
 
   const pageName = pageNameMap[normPath] || 'Digital Cards';
@@ -1354,8 +1316,54 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
     });
   }
 
-  // FAQPage schema for pages with FAQs
-  if (normPath === '/faq' || normPath === '/pricing' || normPath === '/christmas' || normPath.includes('generator') || normPath.includes('wish')) {
+  // Service / Offer schema for /wedding-invitations matching PreciousWeddings pricing (LKR 5,000 / 100 guests)
+  if (normPath === '/wedding-invitations') {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "PreciousWeddings — Digital Wedding Invitations",
+      "url": `${BASE_APEX_URL}/weddings`,
+      "serviceType": "Digital Wedding Stationery & Guest Table RSVP Portal",
+      "provider": {
+        "@type": "ProfessionalService",
+        "name": "PreciousWeddings",
+        "url": `${BASE_APEX_URL}/weddings`,
+        "email": "hello@preciouswishes.com",
+        "areaServed": {
+          "@type": "Country",
+          "name": "Sri Lanka"
+        }
+      },
+      "description": "Custom 3D digital wedding invitations with WhatsApp sharing, ceremony schedules, Google Map directions, and private guest table RSVP.",
+      "offers": {
+        "@type": "Offer",
+        "price": "5000",
+        "priceCurrency": "LKR",
+        "availability": "https://schema.org/InStock",
+        "url": `${BASE_APEX_URL}/weddings`,
+        "description": "One-time commission covering up to 100 invited guest entries per wedding website"
+      }
+    });
+  }
+
+  // Exact FAQPage schema synced to the 13 visible items on /faq
+  if (normPath === '/faq') {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": FAQ_ITEMS.map(f => ({
+        "@type": "Question",
+        "name": f.q,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": f.a
+        }
+      }))
+    });
+  }
+
+  // FAQPage schema for pages with FAQs (excluding /faq which uses FAQ_ITEMS above)
+  if (normPath === '/pricing' || normPath === '/christmas' || normPath.includes('generator') || normPath.includes('wish')) {
     schemas.push({
       "@context": "https://schema.org",
       "@type": "FAQPage",

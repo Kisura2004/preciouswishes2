@@ -1305,6 +1305,19 @@ async function run() {
           const html = injectCardSeoHtml(template, slug, card, origin);
           return res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(html);
         }
+        const rawQueryC = typeof req.query?.c === "string" ? req.query.c.trim() : "";
+        if (cleanPath === "/christmas/handwritten" && rawQueryC) {
+          const card = await getCardBySlug(rawQueryC, { ...sharesCache, ...wishesCache });
+          const origin = buildBaseOrigin(
+            (req.headers["x-forwarded-host"] as string) || req.headers.host,
+            req.headers["x-forwarded-proto"] as string | undefined
+          );
+          let html = injectCardSeoHtml(template, rawQueryC, card, origin);
+          html = html
+            .replace(/<meta\s+name="robots"[^>]*>/i, '<meta name="robots" content="noindex, nofollow" />')
+            .replace(/<title>.*?<\/title>/is, '<title>Someone sent you a Hand Written Card | PreciousWishes</title>');
+          return res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(html);
+        }
         const weddingHtml = await maybeRenderWeddingHtml(cleanPath, template);
         if (weddingHtml) {
           return res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(weddingHtml);
@@ -1389,6 +1402,19 @@ async function run() {
             req.headers["x-forwarded-proto"] as string | undefined
           );
           const html = injectCardSeoHtml(template, slug, card, origin);
+          return res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(html);
+        }
+        const rawQueryC = typeof req.query?.c === "string" ? req.query.c.trim() : "";
+        if (cleanPath === "/christmas/handwritten" && rawQueryC) {
+          const card = await getCardBySlug(rawQueryC, { ...sharesCache, ...wishesCache });
+          const origin = buildBaseOrigin(
+            (req.headers["x-forwarded-host"] as string) || req.headers.host,
+            req.headers["x-forwarded-proto"] as string | undefined
+          );
+          let html = injectCardSeoHtml(template, rawQueryC, card, origin);
+          html = html
+            .replace(/<meta\s+name="robots"[^>]*>/i, '<meta name="robots" content="noindex, nofollow" />')
+            .replace(/<title>.*?<\/title>/is, '<title>Someone sent you a Hand Written Card | PreciousWishes</title>');
           return res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(html);
         }
         const weddingHtml = await maybeRenderWeddingHtml(cleanPath, template);

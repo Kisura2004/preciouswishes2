@@ -9,8 +9,8 @@ export default function Pricing() {
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      "name": "100% Free Forever Platform Guarantee | PreciousWishes",
-      "description": "PreciousWishes is completely free with no hidden fees, no subscriptions, and no paywalls. Learn how we keep digital greeting cards free for everyone.",
+      "name": "Transparent Pricing | PreciousWishes",
+      "description": "Standard 3D greeting cards and Quick Wish are free with no ads. Optional Handwritten Cards unlock via one short sponsor clip. PreciousWeddings digital wedding invitations are LKR 5,000 per 100 guest entries.",
       "url": "https://preciouswishes.com/pricing"
     },
     {
@@ -28,8 +28,8 @@ export default function Pricing() {
   ];
 
   useDocumentMetadata({
-    title: "Free Forever Platform: No Subscriptions or Paywalls",
-    description: "PreciousWishes is a free digital greeting card generator. Create unlimited custom cards with 3D envelopes, music, and instant sharing—zero fees.",
+    title: "Pricing: Free Cards & PreciousWeddings",
+    description: "Standard 3D greeting cards and Quick Wish are free with no ads. Handwritten Cards use one short sponsor clip. PreciousWeddings invites are LKR 5,000.",
     keywords: "free greeting cards, free e cards no subscription, free wish maker, no paywall ecard generator, free birthday card online",
     canonicalUrl: "https://preciouswishes.com/pricing",
     noindex: true,
@@ -39,7 +39,7 @@ export default function Pricing() {
   const comparisonRows = [
     {
       feature: "Cost Per Greeting Card",
-      precious: "100% Free Forever ($0.00)",
+      precious: "Standard cards free ($0.00); Handwritten via short sponsor clip; Weddings LKR 5,000 / 100 guests",
       competitorApp: "$4.99/month or $1.99/card",
       paperCard: "$4.50 – $8.00 per card"
     },
@@ -81,7 +81,7 @@ export default function Pricing() {
     },
     {
       feature: "Data Privacy & Tracking",
-      precious: "Zero card data stored on server",
+      precious: "Stored only for private noindex share link; never sold",
       competitorApp: "Email marketed to third parties",
       paperCard: "Private offline delivery"
     }
@@ -97,11 +97,11 @@ export default function Pricing() {
           <span>Our Transparency Commitment</span>
         </div>
         <h1 className="text-4xl sm:text-5xl font-serif font-bold text-stone-900 tracking-tight leading-tight">
-          100% Free Forever. <br />
-          <span className="italic font-light text-amber-700">Zero Hidden Fees.</span>
+          Transparent Pricing. <br />
+          <span className="italic font-light text-amber-700">Free Cards &amp; Bespoke Weddings.</span>
         </h1>
         <p className="text-sm font-light text-stone-600 leading-relaxed max-w-xl mx-auto">
-          We believe genuine human connection and thoughtful well-wishes should never be trapped behind paywalls, subscription models, or monthly billing traps.
+          Standard 3D greeting cards and Quick Wish are free with zero sign-up and no ads. Handwritten Cards unlock with a short sponsor clip per draft, and bespoke PreciousWeddings invitations are LKR 5,000 per 100 guest entries.
         </p>
       </div>
 
@@ -164,7 +164,7 @@ export default function Pricing() {
               </li>
               <li className="flex items-center gap-2">
                 <Check size={14} className="text-emerald-600 shrink-0" />
-                <span>Stateless client privacy — zero card messages saved on servers</span>
+                <span>Shared card data stored solely to render private noindex share links — never sold</span>
               </li>
             </ul>
           </div>
@@ -175,10 +175,10 @@ export default function Pricing() {
       <section className="rounded-3xl bg-amber-50/60 border border-amber-200/80 p-8 space-y-4 text-xs leading-relaxed">
         <h3 className="text-base font-serif font-bold text-stone-900 flex items-center gap-2">
           <Heart size={18} className="text-amber-700" />
-          <span>How Does PreciousWishes Stay 100% Free?</span>
+          <span>How Does PreciousWishes Support Free Cards?</span>
         </h3>
         <p className="text-stone-700 font-light">
-          Running high-performance web servers, hosting 3D graphics rendering, and maintaining procedural Web Audio pipelines costs money. Rather than charging users subscription fees or demanding credit cards for every card sent, we support our operating costs through:
+          Standard 3D greeting cards and Quick Wish are free with no ads and zero sign-up. Optional Handwritten Cards unlock via one short sponsor clip per draft, and bespoke PreciousWeddings digital wedding websites on <Link to="/weddings" className="text-amber-800 underline font-medium">/weddings</Link> are LKR 5,000 per 100 guest entries:
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
           <div className="p-4 rounded-2xl bg-white border border-amber-200/60 space-y-2">

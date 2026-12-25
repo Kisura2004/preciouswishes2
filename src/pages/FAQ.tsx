@@ -2,84 +2,13 @@ import React, { useState } from 'react';
 import { HelpCircle, Search, ChevronDown, ChevronUp } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
-
-interface FAQItem {
-  q: string;
-  a: string;
-  cat: string;
-}
+import { FAQ_ITEMS } from '../data/faqItems';
 
 export default function FAQ() {
   const [search, setSearch] = useState('');
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
 
-  const faqs: FAQItem[] = [
-    {
-      cat: "General",
-      q: "What is PreciousWishes.com?",
-      a: "PreciousWishes is a modern digital greeting card platform and free e-wish generator. We combine physical-style 3D folding card physics with customizable ambient soundscapes, allowing anyone to design and deliver heartfelt cards instantly with no app downloads. PreciousWishes is free to use and does not currently run ads on personal cards."
-    },
-    {
-      cat: "General",
-      q: "Is PreciousWishes completely free to use?",
-      a: "Yes! Creating, customizing, 3D animating, and sharing digital greeting cards on PreciousWishes is 100% free with unlimited share link generation. There are no hidden subscription fees, paywalls, or forced account registrations."
-    },
-    {
-      cat: "General",
-      q: "What occasions are supported on PreciousWishes?",
-      a: "We support National Girlfriend's Day (August 1st Special), Birthdays, Weddings, Anniversaries, Christmas & Holidays, Graduations, Get Well Soon, Thank You notes, Congratulations, and Custom personal milestones."
-    },
-    {
-      cat: "Customization",
-      q: "Can I customize the typography, stickers, and background images?",
-      a: "Yes. Our interactive editor allows you to choose from curated Google Fonts (handwriting, serif, display, and sans-serif), customize font sizes, colors, text glow effects, add emoji stickers, and pick high-resolution background wallpapers or solid colors."
-    },
-    {
-      cat: "Customization",
-      q: "Can I upload my own background songs or audio MP3s?",
-      a: "Yes! You can choose from our built-in ambient musical soundscapes or upload your own custom MP3 audio track (under 1.5MB) to give your e-card a truly personal soundtrack."
-    },
-    {
-      cat: "Customization",
-      q: "How do I edit or delete elements on the card canvas?",
-      a: "Simply tap on any text block or sticker handle on the workspace. You can drag to reposition, scale using corner anchors, adjust font properties in the styling toolbar, or tap the delete handle to remove it."
-    },
-    {
-      cat: "Delivery & Sharing",
-      q: "How do I send my finished card to a recipient?",
-      a: "Once you complete your card, click 'Make 3D & Share' or 'Copy Share Link'. This encodes your unique card design state into an ultra-short link. You can paste and send this URL via WhatsApp, SMS, iMessage, Email, or social media."
-    },
-    {
-      cat: "Delivery & Sharing",
-      q: "Does the recipient need to install an app or create an account?",
-      a: "No! The recipient simply taps the shared URL link. The card opening presentation renders instantly inside their native mobile or desktop browser with 3D envelope opening animation and sound."
-    },
-    {
-      cat: "Delivery & Sharing",
-      q: "Does PreciousWishes support 3D envelope opening animation?",
-      a: "Yes! Every shared card features a realistic 3D envelope opening experience complete with customizable wax seals, sliding letterhead paper, and unboxing physics."
-    },
-    {
-      cat: "Privacy & Security",
-      q: "How long do shared links remain active?",
-      a: "Shared links are encoded with persistent state parameters, meaning your shareable links never expire! They will load reliably today, next month, or years into the future."
-    },
-    {
-      cat: "Privacy & Security",
-      q: "Do you store personal card messages on a server database?",
-      a: "We prioritize privacy. Card designs and sentiments are stored directly in the shareable link payload using lightweight state encoding or local browser storage. We do not collect or sell personal card messages."
-    },
-    {
-      cat: "Privacy & Security",
-      q: "Is PreciousWishes compliant with GDPR and Google Safe Browsing?",
-      a: "Yes. PreciousWishes strictly complies with Google Safe Browsing, GDPR, and AdSense quality standards. We do not prompt executable downloads, run invasive trackers, or host deceptive scripts."
-    },
-    {
-      cat: "AdSense & Policy",
-      q: "Can I use PreciousWishes for corporate or event invitations?",
-      a: "Yes! PreciousWishes is free for personal, non-profit, corporate, and event use. You can design event announcements, thank you cards, and party invitations effortlessly."
-    }
-  ];
+  const faqs = FAQ_ITEMS;
 
   // Schema.org FAQPage & BreadcrumbList structured data for rich snippets in Google Search
   const structuredData = [

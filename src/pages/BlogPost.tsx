@@ -1,10 +1,11 @@
 import React, { useMemo, useState } from 'react';
-import { useParams, Link, Navigate, useNavigate } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { Calendar, Clock, ArrowLeft, ArrowRight, User, HelpCircle, ChevronDown, ChevronUp, ShieldCheck, ListOrdered, Sparkles } from 'lucide-react';
 import { BLOG_POSTS } from '../data/blogPosts';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
 import { extractAndAnchorHeadings, isChristmasArticle, parseHumanDateToIso } from '../utils/articleUtils';
+import NotFound from './NotFound';
 
 export default function BlogPost() {
   const { slug } = useParams();
@@ -14,7 +15,7 @@ export default function BlogPost() {
   const post = BLOG_POSTS.find(p => p.slug === slug);
 
   if (!post) {
-    return <Navigate to="/blog" replace />;
+    return <NotFound />;
   }
 
   const isoDate = parseHumanDateToIso(post.date);

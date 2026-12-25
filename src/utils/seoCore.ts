@@ -31,73 +31,48 @@ export function formatSeoTitle(rawTitle: string): string {
 }
 
 /**
- * Format any meta description cleanly between 140 and 160 characters with a clear CTA.
+ * Format any meta description cleanly at word boundaries (<= 160 chars) with zero mid-word cuts.
  */
 export function formatSeoDescription(rawDesc: string): string {
-  const MIN_LEN = 140;
+  const MIN_LEN = 130;
   const MAX_LEN = 160;
 
-  let desc = (rawDesc || '').trim().replace(/\s+/g, ' ');
+  const desc = (rawDesc || '').trim().replace(/\s+/g, ' ');
   if (!desc) {
-    desc =
-      'Create personalized birthday cards, congratulations wishes, and 3D folding greeting cards with music.';
+    return 'Create personalized birthday cards, congratulations wishes, and 3D folding greeting cards with music and private share links.';
   }
 
-  const standardCtas = [
-    'Create and send your free card now!',
-    'Design and send your custom card now!',
-    'Send your free personalized wish now!',
-    'Create your free greeting card now!',
-    'Start personalizing your card today!',
-    'Design your custom card today!',
-    'Send free wishes to loved ones today!',
-  ];
-
-  const hasCta =
-    /(now|today|start|send|create|browse|design|explore|customize)\s*[!.]?$/i.test(desc) ||
-    /(now!|today!|start now|send now|create now)/i.test(desc);
-
-  if (desc.length >= MIN_LEN && desc.length <= MAX_LEN && hasCta) {
+  // Already within clean target bounds — return verbatim
+  if (desc.length <= MAX_LEN && desc.length >= MIN_LEN) {
     return desc;
   }
 
-  const defaultCta = 'Create your free card now!';
-
+  // Too long: trim strictly at a complete sentence or word boundary (never mid-word)
   if (desc.length > MAX_LEN) {
-    const maxBody = MAX_LEN - defaultCta.length - 1;
-    let body = desc.substring(0, maxBody);
-    const lastSpace = body.lastIndexOf(' ');
-    if (lastSpace > 85) body = body.substring(0, lastSpace);
-    body = body.replace(/[,;:\-–—|/&.]+$/, '').trim();
-    let result = `${body}. ${defaultCta}`;
-    if (result.length > MAX_LEN) {
-      result = result.substring(0, MAX_LEN - 1) + '!';
+    const slice = desc.slice(0, MAX_LEN - 1);
+    const lastPeriod = Math.max(slice.lastIndexOf('. '), slice.lastIndexOf('! '), slice.lastIndexOf('? '));
+    if (lastPeriod >= 100) {
+      return slice.slice(0, lastPeriod + 1).trim();
     }
-    return result;
+    const lastSpace = slice.lastIndexOf(' ');
+    const trimmed = (lastSpace >= 80 ? slice.slice(0, lastSpace) : slice)
+      .replace(/[,;:\-–—|/&]+$/, '')
+      .trim();
+    return /[.!?]$/.test(trimmed) ? trimmed : `${trimmed}.`;
   }
 
-  for (const cta of standardCtas) {
-    const candidate = desc.endsWith('.') ? `${desc} ${cta}` : `${desc}. ${cta}`;
-    if (candidate.length >= MIN_LEN && candidate.length <= MAX_LEN) {
-      return candidate;
-    }
-  }
-
-  const extendedCtas = [
-    'Design and share your personalized card today!',
-    'Start customizing your free digital greeting card now!',
-    'Create and send your personalized digital wish card now!',
-    'Choose your favorite design and send free wishes today!',
+  // Slightly short: only append a concise CTA if it fits cleanly without truncation
+  const shortCtas = [
+    'Start customizing now.',
+    'Share yours today.',
+    'Try it free today.',
   ];
-
-  for (const cta of extendedCtas) {
-    const candidate = desc.endsWith('.') ? `${desc} ${cta}` : `${desc}. ${cta}`;
+  for (const cta of shortCtas) {
+    const candidate = /[.!?]$/.test(desc) ? `${desc} ${cta}` : `${desc}. ${cta}`;
     if (candidate.length >= MIN_LEN && candidate.length <= MAX_LEN) {
       return candidate;
     }
   }
 
-  let result = desc.endsWith('.') ? `${desc} ${defaultCta}` : `${desc}. ${defaultCta}`;
-  if (result.length > MAX_LEN) result = result.substring(0, MAX_LEN - 1) + '!';
-  return result;
+  return desc;
 }

@@ -60,7 +60,7 @@ export default function PrivacyPolicy() {
           <span>At a Glance: Our Privacy Commitment</span>
         </h2>
         <p className="text-xs text-stone-700 leading-relaxed font-light">
-          PreciousWishes operates on a <strong>zero-data-collection architecture</strong> for user greeting cards. We do not require accounts, we do not store recipient names or private messages in server-side databases, and we never sell your personal information. Standard card templates, wedding invitations, and opened greetings are ad-free. Third-party advertising partners are loaded only when you choose to unlock the optional Handwritten Card feature.
+          PreciousWishes requires <strong>no user accounts</strong> and never sells personal information. Standard card templates, wedding invitations, and opened greetings are ad-free. Shared card data is stored solely to render your private unlisted share link (<code>noindex</code>) and is never publicly indexed. Optional third-party advertising partners load only when you choose to unlock the Handwritten Card feature.
         </p>
       </div>
 
@@ -87,7 +87,7 @@ export default function PrivacyPolicy() {
         </p>
         <ul className="space-y-2 text-xs text-stone-600 font-light list-disc pl-5">
           <li><strong>No User Accounts:</strong> You do not need a username, password, or profile to create, customize, or send cards.</li>
-          <li><strong>No Server-Side Card Content Storage:</strong> The custom card titles, personal messages, recipient names, sender names, and sticker coordinates you compose are compressed and serialized locally in your web browser sandbox using Base64 URI fragments. They are not stored on our permanent web servers or sold to third-party data brokers.</li>
+          <li><strong>Private Unlisted Card Storage Only:</strong> When you generate a short share link, your card design and message are stored solely to render that private, unlisted share link (marked <code>noindex</code> so search engines exclude it). Shared card data is never sold and never publicly indexed. Legacy URL-encoded links continue to store state inside the URL fragment.</li>
           <li><strong>No Recipient Email Tracking:</strong> When you share a card, you transmit the direct link via your chosen messenger (WhatsApp, iMessage, SMS, or email). We do not collect or monitor who opens your card.</li>
         </ul>
         <p className="text-xs text-stone-600 font-light leading-relaxed">

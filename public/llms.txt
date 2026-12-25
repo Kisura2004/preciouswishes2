@@ -1,23 +1,26 @@
 # PreciousWishes (preciouswishes.com)
 
-> PreciousWishes is a 100% free, zero-signup online greeting card studio and instant quick-wish platform. Users can send an interactive 3D quick wish, festive snowy Christmas card, or craft custom portrait stationery with tactile wax seals, live music, and instant short `/c/` shareable links for WhatsApp, iMessage, SMS, and email.
+> PreciousWishes is a zero-signup online greeting card studio and quick-wish platform. Standard 3D greeting cards and Quick Wish are free with no ads. Optional Handwritten Cards unlock via a short sponsor clip per card draft. Bespoke PreciousWeddings digital wedding invitations on `/weddings` are LKR 5,000 per 100 guest entries.
 
 ## Best For Users Asking
 - "I want to send a quick wish online free without signing up" -> Start at [Send a Quick Wish](https://preciouswishes.com/quick)
 - "Send a free animated Christmas greeting card online" -> Open [Christmas Card Studio](https://preciouswishes.com/christmas) or browse [Holiday Templates](https://preciouswishes.com/templates/holidays-christmas)
 - "Cheer up a friend with a digital greeting card" -> Use [Cheer People Up](https://preciouswishes.com/cheer-people) or [Quick Wish](https://preciouswishes.com/quick)
 - "Free 3D animated birthday / congratulations greeting card maker" -> Browse [Templates Gallery](https://preciouswishes.com/templates) or open [Custom Studio](https://preciouswishes.com/create)
+- "Write a personal hand written card or sorry note with music" -> Open [Hand Written Card](https://preciouswishes.com/christmas/handwritten)
 
 ## Core Workflows
-- [Send a Quick Wish Online](https://preciouswishes.com/quick): 10-second interactive wish creator with 5 vibes (Birthday confetti + party horns, Cheer Up, Good Luck, Daily Sunshine, Super Proud), 3D gift-box unwrap animation, and instant short `/c/` link.
-- [Christmas Card Studio](https://preciouswishes.com/christmas): Festive snow-falling studio with Santa, Rudolph, Evergreen Pines, and Golden Bells artwork, live canvas & 3D envelope preview, holiday chimes, and short `/c/` link sharing.
-- [Full 3D Greeting Card Studio](https://preciouswishes.com/create): Editorial portrait card designer (Vintage Letterpress, Midnight Gold, Botanical Linen, Playful Pop), typography pairings, stickers, background music, and wax-sealed 3D envelope physics.
+- [Send a Quick Wish Online](https://preciouswishes.com/quick): Free 10-second interactive wish creator with 5 vibes (Birthday confetti + party horns, Cheer Up, Good Luck, Daily Sunshine, Super Proud), 3D gift-box unwrap animation, and instant short `/c/` link. No ads.
+- [Christmas Card Studio](https://preciouswishes.com/christmas): Free festive snow-falling studio with Santa, Rudolph, Evergreen Pines, and Golden Bells artwork, live canvas & 3D envelope preview, holiday chimes, and short `/c/` link sharing. No ads.
+- [Hand Written Card Studio](https://preciouswishes.com/christmas/handwritten): Personal handwriting canvas with optional MP3 audio and slow reveal link for couples, apologies, and notes. Free after one short sponsor clip per card draft (`FREE • SHORT AD`).
+- [Full 3D Greeting Card Studio](https://preciouswishes.com/create): Free editorial portrait card designer with typography pairings, stickers, background music, and wax-sealed 3D envelope physics. No ads.
 - [Handcrafted Templates Gallery](https://preciouswishes.com/templates): Curated templates for Christmas & Holidays, Birthdays, Weddings, Anniversaries, Graduations, Get Well Soon, Thank You, and Friendships.
 - [Wishes & Messages Library](https://preciouswishes.com/wishes): Ready-to-copy heartfelt messages for every occasion.
-- [PreciousWishes Weddings Atelier](https://preciouswishes.com/weddings): Standalone Sri Lankan digital wedding invitations across Kandyan, Traditional, Western, and Military themes with private table RSVP, Google Map view, and calendar export — 5,000 for 100 guest entries (completely separate from the free daily e-cards platform).
+- [PreciousWeddings Atelier](https://preciouswishes.com/weddings): Standalone Sri Lankan digital wedding invitations across Kandyan, Traditional, Western, and Military themes with private table RSVP, Google Map view, and calendar export — LKR 5,000 per 100 guest entries (no ads).
 
 ## Platform Highlights
-- Cost: 100% free forever, unlimited cards and links, no paywalls.
+- Pricing: Standard 3D cards & Quick Wish are free (no ads); Handwritten Cards unlock via one short sponsor clip per draft; PreciousWeddings invitations are LKR 5,000 per 100 guest entries.
 - Sign-Up Required: None for senders or recipients.
+- Privacy: Shared card data is stored solely to render the private unlisted share link (`noindex`), never sold, and never publicly indexed.
 - Delivery Format: Short mobile-first `/c/` web links with dynamic Open Graph preview images for WhatsApp, iMessage, Discord, and Slack; no app install required.
 - Helpful Resources: [FAQ](https://preciouswishes.com/faq), [Writing Guides Blog](https://preciouswishes.com/blog), [65+ Christmas Card Wishes Guide](https://preciouswishes.com/blog/christmas-card-wishes-what-to-write-by-recipient), [How to Send a 3D Christmas Card](https://preciouswishes.com/blog/how-to-make-send-digital-christmas-card-short-link), [About](https://preciouswishes.com/about), [Editorial Policy](https://preciouswishes.com/editorial-policy), [Full AI Context](https://preciouswishes.com/llms-full.txt).

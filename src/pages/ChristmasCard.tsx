@@ -28,6 +28,7 @@ import { trackCustomEvent } from '../hooks/usePageTracker';
 import { useSiteConfig, getResolvedFestivalYear } from '../context/SiteConfigContext';
 import { SnowfallAnimationLayer } from '../components/ChristmasAssets';
 import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
+import NotFound from './NotFound';
 
 export interface ChristmasThemeOption {
   id: string;
@@ -240,9 +241,11 @@ export default function ChristmasCard({ initialCard }: { initialCard?: StoredCar
   // Audio & Animation states
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [envelopeOpened, setEnvelopeOpened] = useState(false);
+  const [missingWishRoute, setMissingWishRoute] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    setMissingWishRoute(false);
     if (!wishIdFromUrl || initialCard) return;
     fetchCardBySlug(wishIdFromUrl).then((card) => {
       if (card) {
@@ -252,9 +255,17 @@ export default function ChristmasCard({ initialCard }: { initialCard?: StoredCar
           customMessage: card.message || card.payload?.customMessage,
           themeId: card.themeId || card.payload?.themeId,
         });
+      } else if (paramWishId) {
+        setMissingWishRoute(true);
       }
-    }).catch(() => { });
-  }, [wishIdFromUrl, initialCard]);
+    }).catch(() => {
+      if (paramWishId) setMissingWishRoute(true);
+    });
+  }, [wishIdFromUrl, paramWishId, initialCard]);
+
+  if (missingWishRoute) {
+    return <NotFound />;
+  }
 
   const activeTheme = CHRISTMAS_THEMES.find(t => t.id === (loadedWish?.themeId || themeFromUrl || selectedThemeId)) || CHRISTMAS_THEMES[0];
   const activeRecipient = loadedWish?.recipientName || recipientFromUrl || recipientName.trim() || 'Someone Special';

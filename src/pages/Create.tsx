@@ -789,12 +789,15 @@ export default function Create() {
 
           <div className="h-4 w-px bg-stone-200 hidden sm:block shrink-0" />
 
+          {/* Page-level semantic H1 (sr-only so studio toolbar layout stays untouched) */}
+          <h1 className="sr-only">Interactive 3D Greeting Card Design Studio</h1>
+
           {/* Occasion Title */}
           <div className="flex items-center gap-1.5 shrink-0" title={`Card Occasion: ${currentOccasionObj.label}`}>
-            <h1 className="text-xs sm:text-sm font-bold text-stone-900 flex items-center gap-1.5 font-serif m-0">
+            <span className="text-xs sm:text-sm font-bold text-stone-900 flex items-center gap-1.5 font-serif m-0">
               <OccasionIcon id={design.occasion || 'birthday'} size={16} strokeWidth={1.6} className="text-stone-700 shrink-0 pointer-events-none select-none" />
               <span>{currentOccasionObj.label} Card</span>
-            </h1>
+            </span>
           </div>
         </div>
 

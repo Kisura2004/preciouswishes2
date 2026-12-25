@@ -1,5 +1,6 @@
 import { CATEGORY_CONTENT } from "../data/categoryContent";
 import { BLOG_POSTS } from "../data/blogPosts";
+import { FAQ_ITEMS } from "../data/faqItems";
 import { getMetadataForPath, ROUTE_METADATA, getStructuredDataForPath } from "./seoMetadata";
 import { extractAndAnchorHeadings, isChristmasArticle } from "./articleUtils";
 
@@ -797,7 +798,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
       <main style="max-width: 1000px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.7;">
         <div style="text-align: center; margin-bottom: 32px;">
           <span style="font-size: 11px; font-family: monospace; font-weight: bold; text-transform: uppercase; color: #ea580c; background: #fff7ed; padding: 4px 14px; border-radius: 99px; border: 1px solid #ffedd5;">Editorial Publications</span>
-          <h1 style="font-size: 38px; font-weight: 300; font-family: serif; margin-top: 10px; margin-bottom: 10px;">The PreciousWishes Editorial Desk</h1>
+          <h1 style="font-size: 38px; font-weight: 300; font-family: serif; margin-top: 10px; margin-bottom: 10px;">The PreciousWishes Blog</h1>
           <p style="font-size: 16px; color: #57534e; max-width: 720px; margin: 0 auto;">Expert guides on greeting etiquette, sentiment writing, 3D envelope physics, acoustic soundscapes, and digital stationery craftsmanship.</p>
         </div>
 
@@ -951,7 +952,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
       <main style="max-width: 1400px; margin: 0 auto; padding: 40px 24px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
         <div style="text-align: center; margin-bottom: 36px;">
           <span style="font-size: 11px; font-family: monospace; font-weight: bold; text-transform: uppercase; color: #ea580c; background: #fff7ed; padding: 4px 14px; border-radius: 99px; border: 1px solid #ffedd5;">Complete Collection</span>
-          <h1 style="font-size: 40px; font-weight: 300; font-family: serif; margin-top: 10px; margin-bottom: 12px;">Digital Greeting Card Templates &amp; Wishes</h1>
+          <h1 style="font-size: 40px; font-weight: 300; font-family: serif; margin-top: 10px; margin-bottom: 12px;">Greeting Card Templates</h1>
           <p style="font-size: 16px; color: #57534e; max-width: 760px; margin: 0 auto;">Browse handcrafted 3D folding digital greeting card templates across all 12 curated categories. 100% free with ambient music, wax seals, and instant short links.</p>
         </div>
 
@@ -978,33 +979,17 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
     `;
   }
 
-  // 4. FAQ PAGE
+  // 4. FAQ PAGE (synced to exact 13 visible FAQ items via shared FAQ_ITEMS)
   if (p === "/faq") {
-    const faqList = [
-      { cat: "General", q: "What is PreciousWishes.com?", a: "PreciousWishes is a modern digital greeting card platform and free e-wish generator. We combine physical-style 3D folding card physics with customizable ambient soundscapes, allowing anyone to design and deliver heartfelt cards instantly with no app downloads. PreciousWishes is free to use and does not currently run ads on personal cards." },
-      { cat: "General", q: "Is PreciousWishes completely free to use?", a: "Yes! Creating, customizing, 3D animating, and sharing digital greeting cards on PreciousWishes is 100% free with unlimited share link generation. There are no hidden subscription fees, paywalls, or forced account registrations." },
-      { cat: "General", q: "What occasions are supported on PreciousWishes?", a: "We support National Girlfriend's Day (August 1st Special), Birthdays, Weddings, Anniversaries, Christmas & Holidays, Graduations, Get Well Soon, Thank You notes, Congratulations, and Custom personal milestones." },
-      { cat: "Customization", q: "Can I customize the typography, stickers, and background images?", a: "Yes. Our interactive editor allows you to choose from curated Google Fonts (handwriting, serif, display, and sans-serif), customize font sizes, colors, text glow effects, add emoji stickers, and pick high-resolution background wallpapers or solid colors." },
-      { cat: "Customization", q: "Can I upload my own background songs or audio MP3s?", a: "Yes! You can choose from our built-in ambient musical soundscapes or upload your own custom MP3 audio track (under 1.5MB) to give your e-card a truly personal soundtrack." },
-      { cat: "Customization", q: "How do I edit or delete elements on the card canvas?", a: "Simply tap on any text block or sticker handle on the workspace. You can drag to reposition, scale using corner anchors, adjust font properties in the styling toolbar, or tap the delete handle to remove it." },
-      { cat: "Delivery & Sharing", q: "How do I send my finished card to a recipient?", a: "Once you complete your card, click 'Make 3D & Share' or 'Copy Share Link'. This encodes your unique card design state into an ultra-short link. You can paste and send this URL via WhatsApp, SMS, iMessage, Email, or social media." },
-      { cat: "Delivery & Sharing", q: "Does the recipient need to install an app or create an account?", a: "No! The recipient simply taps the shared URL link. The card opening presentation renders instantly inside their native mobile or desktop browser with 3D envelope opening animation and sound." },
-      { cat: "Delivery & Sharing", q: "Does PreciousWishes support 3D envelope opening animation?", a: "Yes! Every shared card features a realistic 3D envelope opening experience complete with customizable wax seals, sliding letterhead paper, and unboxing physics." },
-      { cat: "Privacy & Security", q: "How long do shared links remain active?", a: "Shared links are encoded with persistent state parameters, meaning your shareable links never expire! They will load reliably today, next month, or years into the future." },
-      { cat: "Privacy & Security", q: "Do you store personal card messages on a server database?", a: "We prioritize privacy. Card designs and sentiments are stored directly in the shareable link payload using lightweight state encoding or local browser storage. We do not collect or sell personal card messages." },
-      { cat: "Privacy & Security", q: "Is PreciousWishes compliant with GDPR and Google Safe Browsing?", a: "Yes. PreciousWishes strictly complies with Google Safe Browsing, GDPR, and AdSense quality standards. We do not prompt executable downloads, run invasive trackers, or host deceptive scripts." },
-      { cat: "AdSense & Policy", q: "Can I use PreciousWishes for corporate or event invitations?", a: "Yes! PreciousWishes is free for personal, non-profit, corporate, and event use. You can design event announcements, thank you cards, and party invitations effortlessly." }
-    ];
-
     return `
       ${headerHtml}
 
       <main style="max-width: 800px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
-        <h1 style="font-size: 36px; font-weight: 300; text-align: center; font-family: serif; margin-bottom: 16px;">Support & Frequently Asked Questions</h1>
+        <h1 style="font-size: 36px; font-weight: 300; text-align: center; font-family: serif; margin-bottom: 16px;">Support Help Center</h1>
         <p style="font-size: 16px; color: #57534e; text-align: center; margin-bottom: 32px;">Find answers to common questions about digital e-cards, 3D envelope physics, custom music, and instant sharing.</p>
 
         <section style="display: flex; flex-direction: column; gap: 16px;">
-          ${faqList.map(item => `
+          ${FAQ_ITEMS.map(item => `
             <article style="border: 1px solid #e7e5e4; border-radius: 12px; padding: 18px; background: #fff;">
               <span style="font-size: 10px; font-weight: bold; color: #78716c; text-transform: uppercase;">${item.cat}</span>
               <h2 style="font-size: 16px; font-weight: bold; color: #1c1917; margin: 4px 0 8px;">${item.q}</h2>
@@ -1022,7 +1007,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
     return `
       ${headerHtml}
       <main style="max-width: 800px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
-        <h1 style="font-size: 36px; font-weight: 300; text-align: center; font-family: serif; margin-bottom: 16px;">Contact Customer Support</h1>
+        <h1 style="font-size: 36px; font-weight: 300; text-align: center; font-family: serif; margin-bottom: 16px;">Get in Touch</h1>
         <p style="font-size: 16px; color: #57534e; text-align: center; margin-bottom: 32px;">Have questions, feature suggestions, or need assistance with digital e-cards? We are here to help.</p>
 
         <section style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px;">
@@ -1041,18 +1026,16 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
     return `
       ${headerHtml}
       <main style="max-width: 800px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
-        <h1 style="font-size: 36px; font-weight: 300; text-align: center; font-family: serif; margin-bottom: 16px;">Free E-Card Maker & Wish Generator Platform</h1>
-        <p style="font-size: 16px; color: #57534e; text-align: center; margin-bottom: 32px;">PreciousWishes provides unlimited digital greeting card creation, 3D envelope opening animation, custom music uploads, and instant short links with zero subscription costs.</p>
+        <h1 style="font-size: 36px; font-weight: 300; text-align: center; font-family: serif; margin-bottom: 16px;">Transparent Pricing</h1>
+        <p style="font-size: 16px; color: #57534e; text-align: center; margin-bottom: 32px;">Standard 3D greeting cards and Quick Wish are free with no ads and zero sign-up. Optional Handwritten Cards unlock via one short sponsor clip per draft. PreciousWeddings bespoke digital wedding invitations are LKR 5,000 per 100 guest entries.</p>
 
         <section style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px;">
-          <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 12px;">Free Forever Plan Includes</h2>
+          <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 12px;">Pricing Summary</h2>
           <ul style="padding-left: 20px; line-height: 2;">
-            <li>Unlimited 3D Folding Card Creation</li>
-            <li>Custom Google Fonts, Colors, & Wallpaper Styling</li>
-            <li>Interactive Wax Seals & Virtual Envelopes</li>
-            <li>Procedural Web Audio Soundtracks & Custom MP3 Uploads</li>
-            <li>Ultra-Short Shareable Links (<50 Characters)</li>
-            <li>Zero Forced Account Registrations or App Downloads</li>
+            <li>Standard 3D Greeting Cards &amp; Quick Wish: Free ($0), no ads, zero sign-up</li>
+            <li>Hand Written Card (/christmas/handwritten): Free after one short sponsor clip per card draft</li>
+            <li>PreciousWeddings Digital Wedding Invitations (/weddings): LKR 5,000 per 100 guest entries</li>
+            <li>Shared card data is stored solely to render private unlisted share links (noindex) and never sold</li>
           </ul>
         </section>
       </main>
@@ -1070,11 +1053,11 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
 
         <div style="background: #fef3c7; border: 1px solid #fde68a; border-radius: 12px; padding: 16px; margin-bottom: 24px;">
           <strong style="color: #92400e; font-size: 13px;">Our Core Privacy Commitment:</strong>
-          <p style="font-size: 12px; color: #78350f; margin: 4px 0 0 0; line-height: 1.5;">PreciousWishes operates on a zero-data-collection architecture for greeting cards. Standard templates, wedding pages, and opened greetings are ad-free. Third-party advertising scripts apply only when you choose the optional Handwritten Card unlock feature.</p>
+          <p style="font-size: 12px; color: #78350f; margin: 4px 0 0 0; line-height: 1.5;">PreciousWishes requires no accounts and never sells personal information. Shared card data is stored solely to render your private unlisted share link (noindex) and is never publicly indexed. Standard templates, wedding pages, and opened greetings are ad-free; third-party advertising scripts apply only to the optional Handwritten Card unlock feature.</p>
         </div>
 
-        <h2 style="font-size: 18px; font-weight: bold; margin-top: 24px; color: #1c1917;">1. Zero Registration &amp; Client-Side Serialization</h2>
-        <p>PreciousWishes does not require registration, passwords, or personal profiles. Card designs, custom messages, and aesthetic parameters are compressed and encoded directly into client-side URL hash fragments without permanent server database storage. Anonymous, non-personal unlock tokens and timestamps are temporarily stored in Supabase solely to verify Handwritten Card unlocks.</p>
+        <h2 style="font-size: 18px; font-weight: bold; margin-top: 24px; color: #1c1917;">1. Zero Registration &amp; Private Share Links</h2>
+        <p>PreciousWishes does not require registration, passwords, or personal profiles. When you generate a short share link, card data is stored solely to render that private, unlisted link (marked noindex so search engines exclude it), is never sold, and is never publicly indexed. Anonymous, non-personal unlock tokens and timestamps are temporarily stored in Supabase solely to verify Handwritten Card unlocks.</p>
 
         <h2 style="font-size: 18px; font-weight: bold; margin-top: 24px; color: #1c1917;">2. Third-Party Advertising Partners (Handwritten Cards Only)</h2>
         <p>Standard greeting cards, /weddings pages, and opened shared cards have no ads. Optional third-party advertising partners (such as HilltopAds Video VAST / Direct Link) are loaded solely inside the Handwritten Card unlock feature:</p>
@@ -1099,7 +1082,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
     return `
       ${headerHtml}
       <main style="max-width: 800px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8; font-size: 14px;">
-        <h1 style="font-size: 32px; font-weight: 300; font-family: serif; margin-bottom: 16px;">Terms of Service</h1>
+        <h1 style="font-size: 32px; font-weight: 300; font-family: serif; margin-bottom: 16px;">Terms of Service &amp; User Agreement</h1>
         <p style="font-size: 12px; color: #78716c; margin-bottom: 24px;">Last Updated: December 21, 2026</p>
 
         <p>By accessing and using PreciousWishes.com, you agree to comply with these Terms of Service and applicable laws.</p>
@@ -1183,7 +1166,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
     return `
       ${headerHtml}
       <main style="max-width: 960px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
-        <h1 style="font-size: 36px; font-weight: 300; font-family: serif; margin-bottom: 14px;">Christmas Card Maker &amp; 3D Holiday Wishes</h1>
+        <h1 style="font-size: 36px; font-weight: 300; font-family: serif; margin-bottom: 14px;">Crafting Meaningful Christmas Cards &amp; 3D Winter Keepsakes</h1>
         <p style="font-size: 16px; color: #57534e; margin-bottom: 24px;">Create free animated Christmas greeting cards with Santa, Rudolph, Evergreen Pines, and Jingle Bells themes, gentle snowfall physics, soothing holiday chimes, and short /c/ links you can share via WhatsApp, SMS, or email with zero sign-up.</p>
         <section style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px; margin-bottom: 28px;">
           <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 10px;">How to Send a Heartfelt Holiday Card Across the Miles</h2>
@@ -1205,7 +1188,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
     return `
       ${headerHtml}
       <main style="max-width: 960px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
-        <h1 style="font-size: 36px; font-weight: 300; font-family: serif; margin-bottom: 14px;">Greeting Card Wishes &amp; Messages Library (200+ Examples)</h1>
+        <h1 style="font-size: 36px; font-weight: 300; font-family: serif; margin-bottom: 14px;">Greeting Card Wishes &amp; Messages</h1>
         <p style="font-size: 16px; color: #57534e; margin-bottom: 24px;">Browse thoughtfully written greeting card messages for birthdays, anniversaries, weddings, Christmas, graduations, sympathy notes, and everyday encouragement. Copy any wish verbatim or open it inside a customizable 3D card.</p>
         <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 28px;">
           <article style="background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 20px;">
@@ -1275,7 +1258,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
       <main style="max-width: 960px; margin: 0 auto; padding: 48px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
         <section>
           <p style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #6E182A; font-weight: bold;">Sri Lankan Wedding Stationery</p>
-          <h1 style="font-size: 38px; font-weight: bold; font-family: serif; margin: 8px 0 14px;">Digital Wedding Stationery for Sri Lanka</h1>
+          <h1 style="font-size: 38px; font-weight: bold; font-family: serif; margin: 8px 0 14px;">Timeless Digital Wedding Invitations</h1>
           <p style="font-size: 16px; color: #57534e; margin-bottom: 24px;">Private invitation sites tailored for Kandyan Poruwa Nekath timings, Traditional Homecomings, Western celebrations, and Military Sabre Arch weddings—bringing ceremony schedules, Google Map directions, calendar saving, and private table RSVP into one unlisted link.</p>
           <p style="margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 12px;">
             <a href="https://wa.me/94783790678?text=Hi%20PreciousWeddings!%20I%20would%20like%20to%20enquire%20about%20a%20digital%20wedding%20invitation%20package%20(LKR%205%2C000%20per%20100%20guest%20entries)." target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #25D366; color: #fff; padding: 10px 22px; border-radius: 99px; font-size: 13px; font-weight: bold; text-decoration: none;">WhatsApp Enquiry</a>
@@ -1348,7 +1331,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
       <main style="max-width: 960px; margin: 0 auto; padding: 40px 24px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
         <div style="text-align: center; margin-bottom: 28px;">
           <span style="font-size: 11px; font-family: monospace; font-weight: bold; text-transform: uppercase; color: #b45309; background: #fffbeb; padding: 4px 14px; border-radius: 99px; border: 1px solid #fde68a;">Instant 3D Gift-Box Sender</span>
-          <h1 style="font-size: 38px; font-weight: 300; font-family: serif; margin: 12px 0;">Send a Free Quick Wish Online in 10 Seconds</h1>
+          <h1 style="font-size: 38px; font-weight: 300; font-family: serif; margin: 12px 0;">Send a Quick Wish Online</h1>
           <p style="font-size: 16px; color: #57534e; max-width: 720px; margin: 0 auto;">Need a warm note fast? Choose an occasion mood (Birthday Confetti, Cheer Up Sunshine, Good Luck Victory, Heartfelt Gratitude, or Daily Encouragement), write a short personal note, and copy an interactive 3D gift-box link ready for WhatsApp or SMS.</p>
         </div>
         <section style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px; margin-bottom: 28px;">
@@ -1356,6 +1339,22 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
           <p style="font-size: 14px; color: #57534e; margin: 0 0 12px 0;">Unlike app-locked greeting platforms, Quick Wish links open immediately in Safari, Chrome, or WhatsApp in-app browsers with celebratory confetti physics and chimes.</p>
           <p style="margin: 0;"><a href="/templates" style="color: #b45309; font-weight: bold;">Or explore full multi-layer card templates →</a></p>
         </section>
+      </main>
+      ${footerHtml}
+    `;
+  }
+
+  // 404 NOT FOUND PAGE (prerendered into dist/404.html)
+  if (p === "/404") {
+    return `
+      ${headerHtml}
+      <main style="max-width: 800px; margin: 0 auto; padding: 64px 20px; font-family: sans-serif; color: #1c1917; text-align: center; line-height: 1.8;">
+        <h1 style="font-size: 36px; font-weight: 300; font-family: serif; margin-bottom: 12px;">Looks Like This Card Has Flown Away</h1>
+        <p style="font-size: 15px; color: #57534e; max-width: 520px; margin: 0 auto 28px;">We could not find the page you requested. It may have moved or no longer exists.</p>
+        <p style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
+          <a href="/" style="display: inline-block; background: #1c1917; color: #fff; padding: 12px 24px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 13px;">Return to Homepage</a>
+          <a href="/templates" style="display: inline-block; background: #f5f5f4; color: #1c1917; padding: 12px 24px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 13px; border: 1px solid #e7e5e4;">Explore Templates</a>
+        </p>
       </main>
       ${footerHtml}
     `;
@@ -1580,9 +1579,9 @@ export function renderHtmlWithSeo(reqPath: string, rawHtml: string, hostHeader?:
   // Respect canonical & noindex flags resolved per-route so crawlers never see self-referential doorway pages
   if (meta.noindex) {
     if (html.includes('name="robots"')) {
-      html = html.replace(/<meta name="robots" content=".*?" \/>/s, `<meta name="robots" content="noindex, follow" />`);
+      html = html.replace(/<meta name="robots" content=".*?" \/>/s, `<meta name="robots" content="noindex, nofollow" />`);
     } else {
-      html = html.replace('</head>', `\n    <meta name="robots" content="noindex, follow" />\n  </head>`);
+      html = html.replace('</head>', `\n    <meta name="robots" content="noindex, nofollow" />\n  </head>`);
     }
   }
 

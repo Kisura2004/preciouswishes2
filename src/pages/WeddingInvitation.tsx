@@ -19,6 +19,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
+import NotFound from './NotFound';
 import {
   DIETARY_OPTIONS,
   getWeddingHeadingFontClass,
@@ -470,31 +471,8 @@ export default function WeddingInvitation() {
 
   if (notFoundState) {
     return (
-      <div className="min-h-screen bg-[#FAF7F1] text-stone-900 flex items-center justify-center p-6 font-sans">
-        <div className="max-w-md w-full border border-stone-300 bg-white p-8 sm:p-10 text-center space-y-5">
-          <div className="w-11 h-11 rounded-full bg-[#FAF6EE] border border-[#C5A467]/45 text-[#8B6B2E] mx-auto flex items-center justify-center">
-            <Heart size={18} />
-          </div>
-          <div className="space-y-2">
-            <div className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#8B6B2E]">
-              Wedding Guest Directory
-            </div>
-            <h1 className="text-2xl font-serif font-bold text-stone-900">
-              Wedding Invitation Not Found
-            </h1>
-            <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-              We could not find an active wedding invitation at this address. Please check the private invitation URL shared by the couple.
-            </p>
-          </div>
-          <div className="pt-2">
-            <Link
-              to="/weddings"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#5A1221] hover:bg-[#420C17] text-[#F5E3B3] text-xs font-semibold tracking-wider uppercase transition"
-            >
-              Explore Weddings Studio
-            </Link>
-          </div>
-        </div>
+      <div className="min-h-screen bg-[#faf9f6]">
+        <NotFound />
       </div>
     );
   }

@@ -90,15 +90,17 @@ export function generateRobotsTxt(options: RobotsOptions = {}): string {
     '/admin',
     '/admin/*',
     '/weddings/login',
-    '/weddings/login/*',
-    '/c/',
-    '/c/*',
-    '/v/',
-    '/v/*',
-    '/w/',
-    '/w/*'
+    '/weddings/login/*'
   ]
     .map((r) => `Disallow: ${r}`)
+    .join('\n');
+  const socialPreviewAllows = [
+    '/c/',
+    '/v/',
+    '/w/',
+    '/christmas/handwritten?*'
+  ]
+    .map((r) => `Allow: ${r}`)
     .join('\n');
   const aiSearchBots = [
     'OAI-SearchBot',
@@ -159,36 +161,43 @@ ${aiSearchBots}
 User-agent: WhatsApp
 Allow: /
 Allow: /api/og
+${socialPreviewAllows}
 ${socialPrivateDisallows}
 
 User-agent: facebookexternalhit
 Allow: /
 Allow: /api/og
+${socialPreviewAllows}
 ${socialPrivateDisallows}
 
 User-agent: Twitterbot
 Allow: /
 Allow: /api/og
+${socialPreviewAllows}
 ${socialPrivateDisallows}
 
 User-agent: Slackbot
 Allow: /
 Allow: /api/og
+${socialPreviewAllows}
 ${socialPrivateDisallows}
 
 User-agent: LinkedInBot
 Allow: /
 Allow: /api/og
+${socialPreviewAllows}
 ${socialPrivateDisallows}
 
 User-agent: Discordbot
 Allow: /
 Allow: /api/og
+${socialPreviewAllows}
 ${socialPrivateDisallows}
 
 User-agent: Applebot
 Allow: /
 Allow: /api/og
+${socialPreviewAllows}
 ${socialPrivateDisallows}
 
 # Google AdSense Crawler Directives

@@ -8,7 +8,7 @@
       "includeFiles": "api/_fonts/*.woff"
     },
     "api/card-page.js": {
-      "includeFiles": "dist/spa.html"
+      "includeFiles": "dist/{spa,404}.html"
     }
   },
   "redirects": [
@@ -315,6 +315,17 @@
   ],
   "rewrites": [
     {
+      "source": "/christmas/handwritten",
+      "has": [
+        {
+          "type": "query",
+          "key": "c",
+          "value": "(?<slug>.+)"
+        }
+      ],
+      "destination": "/api/card-page?slug=:slug&mode=handwritten"
+    },
+    {
       "source": "/c/:slug",
       "destination": "/api/card-page?slug=:slug"
     },
@@ -329,6 +340,22 @@
     {
       "source": "/(.*)/assets/(.*)",
       "destination": "/assets/$2"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/api/card-page?mode=404"
+    },
+    {
+      "source": "/templates/:category",
+      "destination": "/api/card-page?mode=404"
+    },
+    {
+      "source": "/weddings/:sub",
+      "destination": "/api/card-page?mode=404"
+    },
+    {
+      "source": "/christmas/:sub",
+      "destination": "/api/card-page?mode=404"
     },
     {
       "source": "/((?!api/|assets/|.*\\..*).*)",

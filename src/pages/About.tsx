@@ -190,7 +190,7 @@ export default function About() {
               Hi, I&apos;m <strong>{CREATOR_NAME}</strong>, an independent software developer and creative designer based in Sri Lanka. I designed and engineered PreciousWishes from the ground up to solve a problem I experienced firsthand: sending an electronic greeting card shouldn&apos;t require handing over personal contacts, registering user accounts, or bombarding loved ones with full-screen ads.
             </p>
             <p>
-              To ensure complete user privacy, I engineered a <strong>client-side URL-encoded architecture</strong>. When you create a card on PreciousWishes, your message, selected background, typography, and acoustic theme are serialized and compressed into the browser URL fragment. No databases store your cards or recipient names, meaning your sentiments remain strictly peer-to-peer and mathematically private.
+              To protect personal privacy, we require no user accounts. Shared card data is stored solely to render your private, unlisted share link (marked <code>noindex</code> so search engines exclude it), is never sold, and is never publicly indexed. Legacy URL-encoded links also continue working directly in the browser.
             </p>
             <p>
               The platform is continuously maintained with modern web technologies: React, TypeScript, Tailwind CSS, Three.js 3D rendering, and native Web Audio oscillators for procedural music synthesis.

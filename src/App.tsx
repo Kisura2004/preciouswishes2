@@ -526,7 +526,7 @@ function AppRouterShell() {
         <Routes>
           <Route path="/weddings" element={<WeddingsPortal />} />
           <Route path="/weddings/login" element={<Navigate to="/admin" replace />} />
-          <Route path="/weddings/*" element={<Navigate to="/weddings" replace />} />
+          <Route path="/weddings/*" element={<NotFound />} />
         </Routes>
       </Suspense>
     );
