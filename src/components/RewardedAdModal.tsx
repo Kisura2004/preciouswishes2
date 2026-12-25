@@ -62,9 +62,12 @@ export default function RewardedAdModal({
   const completingRef = useRef<boolean>(false);
   const watchdogTimerRef = useRef<number | null>(null);
   const adPollTimerRef = useRef<number | null>(null);
+  const initAbortRef = useRef<AbortController | null>(null);
+  const initTimeoutRef = useRef<number | null>(null);
   const mountedRef = useRef<boolean>(true);
 
   const directLinkUrl = getDirectLinkUrl();
+  const canClose = phase === 'intro' || phase === 'direct' || phase === 'error';
 
   const clearTimers = () => {
     if (watchdogTimerRef.current !== null) {
@@ -75,10 +78,22 @@ export default function RewardedAdModal({
       window.clearInterval(adPollTimerRef.current);
       adPollTimerRef.current = null;
     }
+    if (initTimeoutRef.current !== null) {
+      window.clearTimeout(initTimeoutRef.current);
+      initTimeoutRef.current = null;
+    }
   };
 
   const destroyPlayer = () => {
     clearTimers();
+    if (initAbortRef.current) {
+      try {
+        initAbortRef.current.abort();
+      } catch {
+        // Ignore abort errors
+      }
+      initAbortRef.current = null;
+    }
     try {
       if (playerRef.current && typeof playerRef.current.destroy === 'function') {
         playerRef.current.destroy();
@@ -120,6 +135,31 @@ export default function RewardedAdModal({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
+
+  // Prevent Escape key from closing the modal while the ad or unlock is running
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (canClose) {
+          destroyPlayer();
+          onClose();
+        } else {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown, true);
+    return () => window.removeEventListener('keydown', onKeyDown, true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen, canClose, onClose]);
+
+  const handleClose = () => {
+    if (!canClose) return;
+    destroyPlayer();
+    onClose();
+  };
 
   const switchToDirectFallback = (reason: string) => {
     if (!mountedRef.current || completingRef.current || adEndedRef.current) return;
@@ -207,6 +247,16 @@ export default function RewardedAdModal({
     const mountFluidPlayer = async () => {
       const container = containerRef.current;
       if (!container || cancelled) return;
+
+      // Start the 5s VAST watchdog only once playback initialization begins (after /api/rewards/init returns)
+      if (watchdogTimerRef.current !== null) {
+        window.clearTimeout(watchdogTimerRef.current);
+      }
+      watchdogTimerRef.current = window.setTimeout(() => {
+        if (!cancelled && !adPlayingRef.current && !adEndedRef.current && !completingRef.current) {
+          switchToDirectFallback('timeout (5s)');
+        }
+      }, VAST_WATCHDOG_MS);
 
       container.innerHTML = '';
       const video = document.createElement('video');
@@ -349,19 +399,29 @@ export default function RewardedAdModal({
     adPlayingRef.current = false;
     setSecondsLeft(MIN_WATCH_SECONDS);
 
-    // 5-second watchdog timer (no auto-redirects)
-    watchdogTimerRef.current = window.setTimeout(() => {
-      if (!adPlayingRef.current && !adEndedRef.current && !completingRef.current) {
-        switchToDirectFallback('timeout (5s)');
-      }
-    }, VAST_WATCHDOG_MS);
+    const controller = new AbortController();
+    let timedOut = false;
+    initAbortRef.current = controller;
+    initTimeoutRef.current = window.setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, 12000);
 
     try {
       const res = await fetch('/api/rewards/init', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ draftId, featureKey }),
+        signal: controller.signal,
       });
+      if (initTimeoutRef.current !== null) {
+        window.clearTimeout(initTimeoutRef.current);
+        initTimeoutRef.current = null;
+      }
+      if (initAbortRef.current === controller) {
+        initAbortRef.current = null;
+      }
+      if (!mountedRef.current || controller.signal.aborted) return;
 
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -389,8 +449,18 @@ export default function RewardedAdModal({
       setStatusText('Status: loading VAST...');
       setPhase('playing');
     } catch (err: any) {
+      if (initTimeoutRef.current !== null) {
+        window.clearTimeout(initTimeoutRef.current);
+        initTimeoutRef.current = null;
+      }
+      if (initAbortRef.current === controller) {
+        initAbortRef.current = null;
+      }
+      if (!mountedRef.current || (err?.name === 'AbortError' && !timedOut)) return;
       clearTimers();
-      const msg = err?.message || 'Could not start reward session. Please try again.';
+      const msg = timedOut
+        ? 'Connection timed out while starting sponsor clip. Please try again.'
+        : err?.message || 'Could not start reward session. Please try again.';
       setErrorMsg(msg);
       setStatusText(`Status: error (${msg})`);
       setPhase('error');
@@ -468,17 +538,24 @@ export default function RewardedAdModal({
           <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8A6732]">
             Free • Short Ad
           </span>
-          <button
-            type="button"
-            onClick={() => {
-              destroyPlayer();
-              onClose();
-            }}
-            aria-label="Close unlock dialog"
-            className="px-2.5 py-1 rounded-full text-xs font-medium text-stone-500 hover:text-stone-900 hover:bg-stone-200/70 transition cursor-pointer"
-          >
-            Close
-          </button>
+          {canClose ? (
+            <button
+              type="button"
+              onClick={handleClose}
+              aria-label="Close unlock dialog"
+              className="px-2.5 py-1 rounded-full text-xs font-medium text-stone-500 hover:text-stone-900 hover:bg-stone-200/70 transition cursor-pointer"
+            >
+              Close
+            </button>
+          ) : (
+            <span className="px-2.5 py-1 rounded-full text-[11px] font-medium text-stone-500 select-none">
+              {phase === 'direct_countdown'
+                ? `Unlocking in ${secondsLeft}s`
+                : phase === 'completing'
+                  ? 'Unlocking…'
+                  : 'Ad in progress'}
+            </span>
+          )}
         </div>
 
         <div className="p-6 space-y-5">
@@ -503,7 +580,7 @@ export default function RewardedAdModal({
                 </button>
                 <button
                   type="button"
-                  onClick={onClose}
+                  onClick={handleClose}
                   className="text-xs font-medium text-stone-500 hover:text-stone-800 px-3 py-2 cursor-pointer"
                 >
                   Not now
