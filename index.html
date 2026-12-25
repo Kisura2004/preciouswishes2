@@ -57,7 +57,51 @@
           -webkit-font-smoothing: antialiased;
         }
       }
+      @keyframes pwBootSpin {
+        to { transform: rotate(360deg); }
+      }
+      @keyframes pwBootPulse {
+        0%, 100% { opacity: 0.55; }
+        50% { opacity: 1; }
+      }
+      #pw-boot-loader {
+        display: none;
+      }
+      html.pw-booting,
+      html.pw-booting body {
+        margin: 0;
+        background-color: #050403 !important;
+        overflow: hidden;
+      }
+      html.pw-booting #root {
+        visibility: hidden;
+      }
+      html.pw-booting #pw-boot-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(ellipse at 50% 42%, #17120c 0%, #0b0907 58%, #050403 100%);
+      }
     </style>
+    <script>
+      (function () {
+        try {
+          var p = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
+          if (p === '/' && window.sessionStorage.getItem('pw_home_loaded_v1') !== '1') {
+            document.documentElement.classList.add('pw-booting');
+            window.__pwBootTimer = window.setTimeout(function () {
+              document.documentElement.classList.remove('pw-booting');
+              var el = document.getElementById('pw-boot-loader');
+              if (el && el.parentNode) el.parentNode.removeChild(el);
+            }, 5000);
+          }
+        } catch (e) {}
+      })();
+    </script>
 
     <!-- Preload Critical Above-The-Fold Hero Logo for Instant First Paint (<2.5s Mobile LCP) -->
     <link rel="preload" as="image" href="/logo.webp" type="image/webp" fetchpriority="high" />
@@ -212,6 +256,27 @@
     </script>
   </head>
   <body>
+    <div id="pw-boot-loader" role="status" aria-live="polite" aria-label="Loading PreciousWishes">
+      <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 46%,rgba(197,164,103,0.14) 0%,transparent 46%)"></div>
+      <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:24px;padding:0 24px">
+        <div style="position:relative;display:flex;align-items:center;justify-content:center;width:112px;height:112px">
+          <div aria-hidden="true" style="position:absolute;inset:0;border-radius:9999px;border:1px solid rgba(197,164,103,0.25)"></div>
+          <div aria-hidden="true" style="position:absolute;inset:0;border-radius:9999px;border:1px solid transparent;border-top-color:rgba(197,164,103,0.85);border-right-color:rgba(197,164,103,0.3);animation:pwBootSpin 2.2s linear infinite"></div>
+          <div aria-hidden="true" style="position:absolute;inset:10px;border-radius:9999px;background:rgba(197,164,103,0.1);filter:blur(24px);animation:pwBootPulse 2s ease-in-out infinite"></div>
+          <picture style="position:relative;display:inline-block;width:68px;height:46px;flex-shrink:0">
+            <source srcset="/logo.webp" type="image/webp" />
+            <img src="/logo.png" alt="PreciousWishes Logo" width="68" height="46" decoding="sync" fetchpriority="high" style="width:68px;height:46px;object-fit:contain;display:block;user-select:none" />
+          </picture>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center">
+          <span style="font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;font-size:28px;line-height:1.2;letter-spacing:0.025em;color:#fcf8ef">PreciousWishes</span>
+          <span style="font-family:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.26em;color:rgba(197,164,103,0.8)">Preparing your stationery</span>
+        </div>
+        <div style="width:208px;height:2px;border-radius:9999px;background:rgba(255,255,255,0.1);overflow:hidden">
+          <div style="height:100%;width:12%;border-radius:9999px;background:linear-gradient(to right,#8a6732,#e5c88b,#c5a467)"></div>
+        </div>
+      </div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
 

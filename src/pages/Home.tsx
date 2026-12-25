@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useMemo, useCallback, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { 
   ArrowRight, 
@@ -89,6 +89,21 @@ export default function Home() {
   const [loadProgress, setLoadProgress] = useState<number>(() => (showLoader ? 12 : 100));
   const loaderStartRef = useRef<number>(Date.now());
   const handleStarryReady = useCallback(() => setStarryReady(true), []);
+
+  // Seamlessly hand off from the inline pre-React boot loader in index.html once React mounts
+  useLayoutEffect(() => {
+    if (typeof document === 'undefined') return;
+    const win = window as Window & { __pwBootTimer?: number };
+    if (win.__pwBootTimer) {
+      window.clearTimeout(win.__pwBootTimer);
+      win.__pwBootTimer = undefined;
+    }
+    document.documentElement.classList.remove('pw-booting');
+    const bootEl = document.getElementById('pw-boot-loader');
+    if (bootEl && bootEl.parentNode) {
+      bootEl.parentNode.removeChild(bootEl);
+    }
+  }, []);
 
   // Preload fonts, logo, hero backdrop, and first 4 visible template previews in parallel
   useEffect(() => {
