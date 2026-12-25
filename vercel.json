@@ -327,7 +327,7 @@
     },
     {
       "source": "/christmas/handwritten",
-      "destination": "/christmas/handwritten-page.html"
+      "destination": "/handwritten-seo.html"
     },
     {
       "source": "/c/:slug",
@@ -358,7 +358,7 @@
       "destination": "/api/card-page?mode=404"
     },
     {
-      "source": "/christmas/:sub",
+      "source": "/christmas/((?!handwritten$).+)",
       "destination": "/api/card-page?mode=404"
     },
     {
