@@ -81,7 +81,7 @@ export default function CookieConsentBanner() {
         </div>
 
         <p className="text-[11px] text-stone-300 font-light leading-relaxed">
-          PreciousWishes uses a zero-data card architecture. We and trusted advertising partners like Google AdSense use standard cookies to ensure security and support free greetings. We never sell your personal information or store card messages.
+          PreciousWishes uses a zero-data card architecture. Standard cards, templates, and opened greetings are ad-free. Third-party advertising cookies or scripts apply only when you choose the optional ad-supported Handwritten Card feature. We never sell your personal information or store card messages.
         </p>
 
         <div className="flex items-center justify-between gap-3 pt-1">

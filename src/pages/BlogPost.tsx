@@ -4,7 +4,6 @@ import { Calendar, Clock, ArrowLeft, ArrowRight, User, HelpCircle, ChevronDown, 
 import { BLOG_POSTS } from '../data/blogPosts';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
-import AdSenseBanner from '../components/AdSenseBanner';
 import { extractAndAnchorHeadings, isChristmasArticle, parseHumanDateToIso } from '../utils/articleUtils';
 
 export default function BlogPost() {
@@ -232,8 +231,6 @@ export default function BlogPost() {
           </Link>
         </div>
       </section>
-
-      <AdSenseBanner format="horizontal" />
 
       {/* EDITORIAL AUTHORSHIP & E-E-A-T INTEGRITY CARD */}
       <section className="p-6 sm:p-7 rounded-3xl bg-amber-50/70 border border-amber-200/80 space-y-4">

@@ -4,6 +4,7 @@ import * as THREE from 'three';
 interface StarryBackground3DProps {
   className?: string;
   intensity?: 'full' | 'subtle';
+  onReady?: () => void;
 }
 
 // Generate a soft radial glow star texture dynamically on an offscreen canvas
@@ -45,10 +46,13 @@ function createStarGlowTexture(): THREE.CanvasTexture {
 
 export default function StarryBackground3D({
   className = '',
-  intensity = 'full'
+  intensity = 'full',
+  onReady
 }: StarryBackground3DProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const onReadyRef = useRef(onReady);
+  onReadyRef.current = onReady;
 
   useEffect(() => {
     if (!containerRef.current || !canvasRef.current) return;
@@ -62,6 +66,7 @@ export default function StarryBackground3D({
 
     if (isMobile) {
       // Return early: pure CSS cosmic gradient is already rendered with 0 WebGL / 0 CPU overhead
+      onReadyRef.current?.();
       return;
     }
 
@@ -357,11 +362,16 @@ export default function StarryBackground3D({
       }
 
       renderer.render(scene, camera);
+      if (!didSignalReady) {
+        didSignalReady = true;
+        onReadyRef.current?.();
+      }
       if (isRenderLoopActive) {
         animId = requestAnimationFrame(animate);
       }
     };
 
+    let didSignalReady = false;
     let isRenderLoopActive = true;
     let observer: IntersectionObserver | null = null;
     if (typeof IntersectionObserver !== 'undefined') {

@@ -1066,23 +1066,22 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
       ${headerHtml}
       <main style="max-width: 800px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8; font-size: 14px;">
         <h1 style="font-size: 32px; font-weight: 300; font-family: serif; margin-bottom: 16px;">Privacy Policy &amp; Cookie Disclosures</h1>
-        <p style="font-size: 12px; color: #78716c; margin-bottom: 24px;">Last Updated: November 2026 • Applies to: preciouswishes.com</p>
+        <p style="font-size: 12px; color: #78716c; margin-bottom: 24px;">Last Updated: December 21, 2026 • Applies to: preciouswishes.com</p>
 
         <div style="background: #fef3c7; border: 1px solid #fde68a; border-radius: 12px; padding: 16px; margin-bottom: 24px;">
           <strong style="color: #92400e; font-size: 13px;">Our Core Privacy Commitment:</strong>
-          <p style="font-size: 12px; color: #78350f; margin: 4px 0 0 0; line-height: 1.5;">PreciousWishes operates on a strict zero-data-collection architecture. We do not require accounts, we do not store recipient names or private messages in server-side databases, and we never sell personal information.</p>
+          <p style="font-size: 12px; color: #78350f; margin: 4px 0 0 0; line-height: 1.5;">PreciousWishes operates on a zero-data-collection architecture for greeting cards. Standard templates, wedding pages, and opened greetings are ad-free. Third-party advertising scripts apply only when you choose the optional Handwritten Card unlock feature.</p>
         </div>
 
         <h2 style="font-size: 18px; font-weight: bold; margin-top: 24px; color: #1c1917;">1. Zero Registration &amp; Client-Side Serialization</h2>
-        <p>PreciousWishes does not require registration, passwords, or personal profiles. Card designs, custom messages, and aesthetic parameters are compressed and encoded directly into client-side URL hash fragments without permanent server database storage.</p>
+        <p>PreciousWishes does not require registration, passwords, or personal profiles. Card designs, custom messages, and aesthetic parameters are compressed and encoded directly into client-side URL hash fragments without permanent server database storage. Anonymous, non-personal unlock tokens and timestamps are temporarily stored in Supabase solely to verify Handwritten Card unlocks.</p>
 
-        <h2 style="font-size: 18px; font-weight: bold; margin-top: 24px; color: #1c1917;">2. Google AdSense &amp; Third-Party Cookies (AdSense Compliance)</h2>
-        <p>PreciousWishes partners with third-party advertising companies, including Google AdSense, to serve non-intrusive advertisements that keep our service 100% free:</p>
+        <h2 style="font-size: 18px; font-weight: bold; margin-top: 24px; color: #1c1917;">2. Third-Party Advertising Partners (Handwritten Cards Only)</h2>
+        <p>Standard greeting cards, /weddings pages, and opened shared cards have no ads. Optional third-party advertising partners (such as HilltopAds Video VAST / Direct Link) are loaded solely inside the Handwritten Card unlock feature:</p>
         <ul style="padding-left: 20px; line-height: 1.8;">
-          <li>Google, as a third-party vendor, uses cookies to serve ads on PreciousWishes.</li>
-          <li>Google's use of advertising cookies (such as the DART cookie) enables it and its partners to serve ads based on your visit to this site and other sites on the Internet.</li>
-          <li>Users may opt out of personalized advertising by visiting <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer" style="color: #d97706; font-weight: bold;">Google My Ad Center</a> or <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" style="color: #d97706; font-weight: bold;">Google Ads Settings</a>.</li>
-          <li>Alternatively, you can opt out of a third-party vendor's use of cookies for personalized advertising by visiting the <a href="https://optout.aboutads.info/" target="_blank" rel="noopener noreferrer" style="color: #d97706; font-weight: bold;">AboutAds.info Choices Portal</a> or the <a href="https://www.networkadvertising.org/choices/" target="_blank" rel="noopener noreferrer" style="color: #d97706; font-weight: bold;">Network Advertising Initiative (NAI)</a>.</li>
+          <li>Third-party advertising cookies or scripts load only when you choose to unlock a Handwritten Card.</li>
+          <li>When opened, the advertising partner may set cookies or receive standard technical signals such as your IP address and browser user agent.</li>
+          <li>You may control cookies in your browser settings or opt out through <a href="https://optout.aboutads.info/" target="_blank" rel="noopener noreferrer" style="color: #d97706; font-weight: bold;">AboutAds.info Choices Portal</a> or the <a href="https://www.networkadvertising.org/choices/" target="_blank" rel="noopener noreferrer" style="color: #d97706; font-weight: bold;">Network Advertising Initiative (NAI)</a>.</li>
         </ul>
 
         <h2 style="font-size: 18px; font-weight: bold; margin-top: 24px; color: #1c1917;">3. European GDPR &amp; California CCPA Rights</h2>
@@ -1101,7 +1100,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
       ${headerHtml}
       <main style="max-width: 800px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8; font-size: 14px;">
         <h1 style="font-size: 32px; font-weight: 300; font-family: serif; margin-bottom: 16px;">Terms of Service</h1>
-        <p style="font-size: 12px; color: #78716c; margin-bottom: 24px;">Last Updated: November 2026</p>
+        <p style="font-size: 12px; color: #78716c; margin-bottom: 24px;">Last Updated: December 21, 2026</p>
 
         <p>By accessing and using PreciousWishes.com, you agree to comply with these Terms of Service and applicable laws.</p>
 

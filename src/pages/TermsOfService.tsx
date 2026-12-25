@@ -3,7 +3,7 @@ import { ShieldCheck, FileCheck, Scale } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 
 export default function TermsOfService() {
-  const lastUpdated = "October 26, 2026";
+  const lastUpdated = "December 21, 2026";
   const effectiveDate = "January 1, 2026";
 
   const structuredData = [
@@ -73,10 +73,10 @@ export default function TermsOfService() {
           <span>2. 100% Free Platform &amp; Advertising Support Model</span>
         </h2>
         <p className="text-xs text-stone-700 font-light leading-relaxed">
-          PreciousWishes provides digital greeting cards, customizable templates, audio chimes, and shareable wish links <strong>100% free of charge</strong> to individual consumers worldwide. We do not require payment or credit card registration.
+          Standard card templates, audio chimes, and viewing shared cards on PreciousWishes are <strong>100% free of charge with no ads</strong>. We do not require payment or credit card registration for personal greetings. Optional Handwritten Cards are supported by a short third-party sponsor ad shown only when you choose to unlock and publish that feature.
         </p>
         <p className="text-xs text-stone-700 font-light leading-relaxed">
-          To maintain our infrastructure, server compute, procedural audio synthesis pipelines, and editorial team, our free platform is supported by non-intrusive advertisements served through trusted advertising partners (such as Google AdSense). You acknowledge and agree that our free tools are provided in consideration of your acceptance of standard, non-deceptive online advertising.
+          Standard templates, wedding invitations, and opened greeting cards remain ad-free. You acknowledge and agree that opting into the ad-supported Handwritten Card unlock flow involves loading a third-party sponsor clip or link under that partner&apos;s own terms and privacy practices.
         </p>
       </section>
 

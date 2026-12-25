@@ -182,9 +182,9 @@ export default function Pricing() {
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
           <div className="p-4 rounded-2xl bg-white border border-amber-200/60 space-y-2">
-            <h4 className="font-bold text-stone-900 text-xs">Non-Intrusive Banner Advertising</h4>
+            <h4 className="font-bold text-stone-900 text-xs">Optional Sponsor Unlock on Handwritten Cards</h4>
             <p className="text-stone-600 font-light text-[11px] leading-relaxed">
-              We partner with trusted, industry-standard ad networks like <strong>Google AdSense</strong> to display tasteful, non-intrusive advertisements on editorial articles and browsing pages. We never use popup takeovers, deceptive redirect loops, or forced video walls.
+              Standard templates, wedding pages, and opened greeting cards stay ad-free. Optional third-party sponsor ads appear only when you choose to unlock and share the Handwritten Card feature.
             </p>
           </div>
           <div className="p-4 rounded-2xl bg-white border border-amber-200/60 space-y-2">
@@ -240,7 +240,7 @@ export default function Pricing() {
           <div className="p-5 rounded-2xl bg-white border border-stone-200 space-y-1.5">
             <h4 className="font-bold text-stone-900">Will PreciousWishes ever start charging?</h4>
             <p className="text-stone-600 font-light leading-relaxed">
-              No. Our core promise is that sending thoughtful digital cards is free for personal use. We remain sustained through non-intrusive Google AdSense advertising.
+              No. Sending standard digital greeting cards is free and ad-free for personal use. Optional Handwritten Cards remain free through a short third-party sponsor unlock per card draft.
             </p>
           </div>
           <div className="p-5 rounded-2xl bg-white border border-stone-200 space-y-1.5">

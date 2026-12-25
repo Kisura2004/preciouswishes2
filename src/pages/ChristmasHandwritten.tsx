@@ -49,6 +49,7 @@ interface Stroke {
   color: string;
   size: number;
   points: StrokePoint[];
+  isEraser?: boolean;
 }
 
 const INK_COLORS = [
@@ -294,11 +295,14 @@ export default function ChristmasHandwritten() {
 
   // Drawing canvas state (fixed logical size 1000 x 1250)
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const inkLayerRef = useRef<HTMLCanvasElement | null>(null);
   const strokesRef = useRef<Stroke[]>([]);
   const activeStrokeRef = useRef<Stroke | null>(null);
   const [hasInk, setHasInk] = useState<boolean>(false);
   const [inkColor, setInkColor] = useState<string>(INK_COLORS[0].value);
   const [penSize, setPenSize] = useState<number>(PEN_SIZES[1].value);
+  const [isErasing, setIsErasing] = useState<boolean>(false);
+  const [eraserCursor, setEraserCursor] = useState<{ x: number; y: number; size: number } | null>(null);
 
   // Canvas panning state (two-finger drag on touch, right-click drag on PC)
   const [pan, setPan] = useState<StrokePoint>({ x: 0, y: 0 });
@@ -491,38 +495,55 @@ export default function ChristmasHandwritten() {
       ctx.stroke();
     }
 
-    // Draw all completed strokes + active stroke with smooth quadratic curves
-    const allStrokes = activeStrokeRef.current
-      ? [...strokesRef.current, activeStrokeRef.current]
-      : strokesRef.current;
+    // Draw all strokes onto an offscreen ink layer so erasing never wipes ruled lines or borders
+    let inkLayer = inkLayerRef.current;
+    if (!inkLayer) {
+      inkLayer = document.createElement('canvas');
+      inkLayer.width = CANVAS_WIDTH;
+      inkLayer.height = CANVAS_HEIGHT;
+      inkLayerRef.current = inkLayer;
+    }
+    const inkCtx = inkLayer.getContext('2d');
+    if (inkCtx) {
+      inkCtx.save();
+      inkCtx.setTransform(1, 0, 0, 1, 0, 0);
+      inkCtx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+      inkCtx.lineCap = 'round';
+      inkCtx.lineJoin = 'round';
 
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
+      const allStrokes = activeStrokeRef.current
+        ? [...strokesRef.current, activeStrokeRef.current]
+        : strokesRef.current;
 
-    for (const stroke of allStrokes) {
-      if (stroke.points.length === 0) continue;
-      ctx.strokeStyle = stroke.color;
-      ctx.fillStyle = stroke.color;
-      ctx.lineWidth = stroke.size;
+      for (const stroke of allStrokes) {
+        if (stroke.points.length === 0) continue;
+        inkCtx.globalCompositeOperation = stroke.isEraser ? 'destination-out' : 'source-over';
+        inkCtx.strokeStyle = stroke.isEraser ? '#000000' : stroke.color;
+        inkCtx.fillStyle = stroke.isEraser ? '#000000' : stroke.color;
+        inkCtx.lineWidth = stroke.size;
 
-      if (stroke.points.length === 1) {
-        const pt = stroke.points[0];
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, stroke.size / 2, 0, Math.PI * 2);
-        ctx.fill();
-        continue;
+        if (stroke.points.length === 1) {
+          const pt = stroke.points[0];
+          inkCtx.beginPath();
+          inkCtx.arc(pt.x, pt.y, stroke.size / 2, 0, Math.PI * 2);
+          inkCtx.fill();
+          continue;
+        }
+
+        inkCtx.beginPath();
+        inkCtx.moveTo(stroke.points[0].x, stroke.points[0].y);
+        for (let i = 1; i < stroke.points.length - 1; i++) {
+          const midX = (stroke.points[i].x + stroke.points[i + 1].x) / 2;
+          const midY = (stroke.points[i].y + stroke.points[i + 1].y) / 2;
+          inkCtx.quadraticCurveTo(stroke.points[i].x, stroke.points[i].y, midX, midY);
+        }
+        const last = stroke.points[stroke.points.length - 1];
+        inkCtx.lineTo(last.x, last.y);
+        inkCtx.stroke();
       }
 
-      ctx.beginPath();
-      ctx.moveTo(stroke.points[0].x, stroke.points[0].y);
-      for (let i = 1; i < stroke.points.length - 1; i++) {
-        const midX = (stroke.points[i].x + stroke.points[i + 1].x) / 2;
-        const midY = (stroke.points[i].y + stroke.points[i + 1].y) / 2;
-        ctx.quadraticCurveTo(stroke.points[i].x, stroke.points[i].y, midX, midY);
-      }
-      const last = stroke.points[stroke.points.length - 1];
-      ctx.lineTo(last.x, last.y);
-      ctx.stroke();
+      inkCtx.restore();
+      ctx.drawImage(inkLayer, 0, 0);
     }
 
     ctx.restore();
@@ -590,18 +611,32 @@ export default function ChristmasHandwritten() {
     }
 
     if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (isErasing && strokesRef.current.length === 0) return;
     activeStrokeRef.current = {
       color: inkColor,
-      size: penSize,
+      size: isErasing ? Math.round(penSize * 5) : penSize,
       points: [getPoint(e)],
+      ...(isErasing ? { isEraser: true } : {}),
     };
-    setHasInk(true);
+    if (!isErasing) setHasInk(true);
     setShareUrl('');
     setShareError('');
     redrawCanvas();
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (isErasing && !isPanning && canvasRef.current) {
+      const rect = canvasRef.current.getBoundingClientRect();
+      const scaledSize = Math.round(penSize * 5) * (rect.width / CANVAS_WIDTH);
+      setEraserCursor({
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top,
+        size: scaledSize,
+      });
+    } else if (eraserCursor) {
+      setEraserCursor(null);
+    }
+
     // PC right-click drag pan
     if (isRightPanningRef.current && lastPanPointRef.current) {
       const dx = e.clientX - lastPanPointRef.current.x;
@@ -941,21 +976,39 @@ export default function ChristmasHandwritten() {
 
             {/* Clean Drawing Toolbar */}
             <div className="w-full flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-stone-900/85 border border-stone-800">
-              {/* Ink Swatches */}
+              {/* Ink Swatches + Eraser */}
               <div className="flex items-center gap-2">
                 {INK_COLORS.map((c) => (
                   <button
                     key={c.id}
                     type="button"
-                    onClick={() => setInkColor(c.value)}
+                    onClick={() => {
+                      setInkColor(c.value);
+                      setIsErasing(false);
+                    }}
                     aria-label={c.label}
                     title={c.label}
                     className={`w-7 h-7 rounded-full cursor-pointer transition border-2 ${
-                      inkColor === c.value ? 'border-amber-300 scale-110' : 'border-stone-600'
+                      !isErasing && inkColor === c.value ? 'border-amber-300 scale-110' : 'border-stone-600'
                     }`}
                     style={{ backgroundColor: c.value }}
                   />
                 ))}
+                <button
+                  type="button"
+                  onClick={() => setIsErasing((prev) => !prev)}
+                  aria-pressed={isErasing}
+                  aria-label="Eraser"
+                  title="Eraser (keeps ruled lines intact)"
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer border ${
+                    isErasing
+                      ? 'bg-amber-400 text-stone-950 border-amber-300'
+                      : 'bg-stone-800 text-stone-200 border-stone-700 hover:text-white'
+                  }`}
+                >
+                  <Eraser size={13} />
+                  <span>Eraser</span>
+                </button>
               </div>
 
               {/* Pen Size */}
@@ -993,7 +1046,6 @@ export default function ChristmasHandwritten() {
                   disabled={!hasInk}
                   className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 text-[11px] font-semibold disabled:opacity-40 cursor-pointer"
                 >
-                  <Eraser size={13} />
                   <span>Clear</span>
                 </button>
               </div>
@@ -1016,7 +1068,7 @@ export default function ChristmasHandwritten() {
             {/* Fixed 1000 x 1250 Portrait Writing Sheet (movable with two fingers or right-click drag) */}
             <div className="w-full max-w-[560px] mx-auto rounded-2xl overflow-hidden border-2 border-[#C5A467]/50 shadow-2xl bg-stone-950/60">
               <div
-                className="w-full will-change-transform"
+                className="relative w-full will-change-transform"
                 style={{ transform: `translate3d(${pan.x}px, ${pan.y}px, 0)` }}
               >
                 <canvas
@@ -1027,11 +1079,25 @@ export default function ChristmasHandwritten() {
                   onPointerMove={handlePointerMove}
                   onPointerUp={handlePointerUp}
                   onPointerCancel={handlePointerUp}
+                  onPointerLeave={() => setEraserCursor(null)}
                   onContextMenu={(e) => e.preventDefault()}
                   className={`w-full h-auto block touch-none bg-[#FCF8EF] ${
-                    isPanning ? 'cursor-grabbing' : 'cursor-crosshair'
+                    isPanning ? 'cursor-grabbing' : isErasing ? 'cursor-none' : 'cursor-crosshair'
                   }`}
                 />
+                {isErasing && !isPanning && eraserCursor && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute rounded-full border border-stone-900/80 bg-white/30 shadow-[0_0_0_1px_rgba(255,255,255,0.7)]"
+                    style={{
+                      width: `${eraserCursor.size}px`,
+                      height: `${eraserCursor.size}px`,
+                      left: `${eraserCursor.x}px`,
+                      top: `${eraserCursor.y}px`,
+                      transform: 'translate(-50%, -50%)',
+                    }}
+                  />
+                )}
               </div>
             </div>
 

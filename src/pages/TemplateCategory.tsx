@@ -20,7 +20,6 @@ import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { CardTemplatePreview } from '../components/CardTemplatePreview';
 import { TemplatePreviewModal } from '../components/TemplatePreviewModal';
 import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
-import AdSenseBanner from '../components/AdSenseBanner';
 
 export default function TemplateCategory() {
   const { category } = useParams();
@@ -511,8 +510,6 @@ export default function TemplateCategory() {
           })}
         </div>
       </section>
-
-      <AdSenseBanner format="horizontal" />
 
       {/* RELATED CATEGORIES DIRECTORY (MINIMALIST) */}
       <PopularWishesDirectory

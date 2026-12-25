@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { 
   ArrowRight, 
@@ -18,10 +18,36 @@ const TemplatePreviewModal = React.lazy(() => import('../components/TemplatePrev
 const StarryBackground3D = React.lazy(() => import('../components/three/StarryBackground3D'));
 import ScrollFade from '../components/common/ScrollFade';
 import Interactive3DTiltCard from '../components/common/Interactive3DTiltCard';
-import AdSenseBanner from '../components/AdSenseBanner';
+import HomeLandingLoader from '../components/common/HomeLandingLoader';
 import { CardTemplatePreview } from '../components/CardTemplatePreview';
 import { OccasionIcon } from '../components/OccasionIcon';
 import { SnowfallAnimationLayer } from '../components/ChristmasAssets';
+
+const HOME_LOADER_SESSION_KEY = 'pw_home_loaded_v1';
+
+function resolveThumbUrl(url?: string): string | null {
+  if (!url) return null;
+  return url.replace(
+    /^(\/templates\/)(batch-\d+\/.+?)\.(webp|png|jpe?g)$/i,
+    '$1thumbs/$2.webp'
+  );
+}
+
+function preloadImage(src: string): Promise<void> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    const done = () => resolve();
+    img.onload = () => {
+      if (typeof img.decode === 'function') {
+        img.decode().then(done).catch(done);
+      } else {
+        done();
+      }
+    };
+    img.onerror = done;
+    img.src = src;
+  });
+}
 
 /**
  * Seasonal theme switch for the homepage hero.
@@ -44,6 +70,97 @@ export default function Home() {
     if (typeof window === 'undefined') return true;
     return window.innerWidth < 768;
   });
+
+  // Coordinated landing preloader (runs once per tab session; never blocks SSR/bots)
+  const [showLoader] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      return window.sessionStorage.getItem(HOME_LOADER_SESSION_KEY) !== '1';
+    } catch {
+      return false;
+    }
+  });
+  const [assetsReady, setAssetsReady] = useState<boolean>(() => !showLoader);
+  const [coreAssetsDone, setCoreAssetsDone] = useState<boolean>(() => !showLoader);
+  const [starryReady, setStarryReady] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return true;
+    return CHRISTMAS_HOME_THEME || window.innerWidth < 768;
+  });
+  const [loadProgress, setLoadProgress] = useState<number>(() => (showLoader ? 12 : 100));
+  const loaderStartRef = useRef<number>(Date.now());
+  const handleStarryReady = useCallback(() => setStarryReady(true), []);
+
+  // Preload fonts, logo, hero backdrop, and first 4 visible template previews in parallel
+  useEffect(() => {
+    if (!showLoader || assetsReady) return;
+    let cancelled = false;
+    const needsStarry = !CHRISTMAS_HOME_THEME && !isMobileViewport;
+
+    const urls = new Set<string>(['/logo.webp']);
+    if (CHRISTMAS_HOME_THEME) urls.add('/images/christmas-hero-trees.jpg');
+    for (const tpl of QUICK_BUILD_TEMPLATES.slice(0, 4)) {
+      const thumb = resolveThumbUrl(tpl.design?.backgroundImage || tpl.image);
+      if (thumb) urls.add(thumb);
+    }
+
+    const totalTasks = urls.size + 1 + (needsStarry ? 1 : 0);
+    let completed = 0;
+    const tick = () => {
+      completed += 1;
+      if (!cancelled) {
+        setLoadProgress((prev) => Math.max(prev, Math.min(94, Math.round((completed / totalTasks) * 88) + 8)));
+      }
+    };
+
+    // Safety cap so slow networks never trap the user on the loader
+    const safetyTimer = window.setTimeout(() => {
+      if (cancelled) return;
+      setCoreAssetsDone(true);
+      setStarryReady(true);
+    }, 3000);
+
+    const fontTask =
+      typeof document !== 'undefined' && document.fonts?.ready
+        ? document.fonts.ready.then(tick).catch(tick)
+        : Promise.resolve().then(tick);
+
+    const imageTasks = Array.from(urls).map((url) => preloadImage(url).then(tick));
+
+    Promise.all([fontTask, ...imageTasks]).then(() => {
+      if (!cancelled) setCoreAssetsDone(true);
+    });
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(safetyTimer);
+    };
+  }, [showLoader, assetsReady, isMobileViewport]);
+
+  // Reveal everything together once fonts, images, and desktop 3D background are all ready
+  useEffect(() => {
+    if (!showLoader || assetsReady || !coreAssetsDone || !starryReady) return;
+    const elapsed = Date.now() - loaderStartRef.current;
+    const waitMs = Math.max(0, 420 - elapsed);
+    setLoadProgress(96);
+    const t = window.setTimeout(() => {
+      setLoadProgress(100);
+      setAssetsReady(true);
+      try {
+        window.sessionStorage.setItem(HOME_LOADER_SESSION_KEY, '1');
+      } catch {}
+    }, waitMs);
+    return () => window.clearTimeout(t);
+  }, [showLoader, assetsReady, coreAssetsDone, starryReady]);
+
+  // Lock body scroll smoothly while the landing loader covers the screen
+  useEffect(() => {
+    if (!showLoader || assetsReady || typeof document === 'undefined') return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [showLoader, assetsReady]);
 
   useEffect(() => {
     const handleResize = () => {
@@ -177,7 +294,13 @@ export default function Home() {
   });
 
   return (
-    <div className="space-y-16 py-12 font-sans select-none overflow-x-hidden bg-paper-texture">
+    <>
+      {showLoader && <HomeLandingLoader ready={assetsReady} progress={loadProgress} />}
+      <div
+        className={`space-y-16 py-12 font-sans select-none overflow-x-hidden bg-paper-texture transition-opacity duration-500 ease-out ${
+          assetsReady ? 'opacity-100' : 'opacity-0'
+        }`}
+      >
       
       {/* HERO SECTION (Reversible: toggle CHRISTMAS_HOME_THEME at top of file to revert) */}
       <section className="relative w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 text-center my-4">
@@ -218,7 +341,7 @@ export default function Home() {
           ) : !isMobileViewport ? (
             /* Cosmic Background Layer: Three.js on desktop, pure CSS on mobile to eliminate CPU freeze */
             <React.Suspense fallback={<div className="absolute inset-0 bg-stone-950" />}>
-              <StarryBackground3D className="rounded-3xl" intensity="full" />
+              <StarryBackground3D className="rounded-3xl" intensity="full" onReady={handleStarryReady} />
             </React.Suspense>
           ) : (
             <div
@@ -520,7 +643,7 @@ export default function Home() {
                           image={template.image}
                           design={template.design}
                           fullPreview={true}
-                          priority={false}
+                          priority={index < 4}
                           onClick={() => setPreviewTemplate(template)}
                           className="rounded-none border-0 shadow-none hover:shadow-none"
                         />
@@ -720,7 +843,6 @@ export default function Home() {
           </div>
         </div>
 
-        <AdSenseBanner format="horizontal" />
       </section>
 
       {/* FULL TEMPLATE PREVIEW MODAL */}
@@ -738,5 +860,6 @@ export default function Home() {
       )}
 
     </div>
+    </>
   );
 }

@@ -3,7 +3,7 @@ import { Shield, Lock, Globe, FileText, ExternalLink } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 
 export default function PrivacyPolicy() {
-  const lastUpdated = "October 26, 2026";
+  const lastUpdated = "December 21, 2026";
   const effectiveDate = "January 1, 2026";
 
   const structuredData = [
@@ -11,7 +11,7 @@ export default function PrivacyPolicy() {
       "@context": "https://schema.org",
       "@type": "WebPage",
       "name": "Privacy Policy | PreciousWishes",
-      "description": "Comprehensive privacy policy for PreciousWishes, detailing zero data storage of personal cards, Google AdSense third-party cookie disclosures, GDPR, and CCPA compliance.",
+      "description": "Comprehensive privacy policy for PreciousWishes, detailing zero data storage of personal cards, optional Handwritten Card third-party ad disclosures, GDPR, and CCPA compliance.",
       "url": "https://preciouswishes.com/privacy-policy"
     },
     {
@@ -26,8 +26,8 @@ export default function PrivacyPolicy() {
 
   useDocumentMetadata({
     title: "Privacy Policy & Cookie Disclosures",
-    description: "Read the PreciousWishes Privacy Policy. Our privacy-first, zero-registration platform includes clear AdSense cookie, GDPR, CCPA, and COPPA disclosures.",
-    keywords: "privacy policy, zero data collection, google adsense cookies, dart cookies, gdpr compliant ecard, ccpa privacy, safe digital greeting cards",
+    description: "Read the PreciousWishes Privacy Policy. Standard cards are ad-free, with clear third-party disclosures for optional Handwritten Cards, GDPR, and CCPA.",
+    keywords: "privacy policy, zero data collection, third-party ad disclosures, gdpr compliant ecard, ccpa privacy, safe digital greeting cards",
     canonicalUrl: "https://preciouswishes.com/privacy-policy",
     structuredData
   });
@@ -60,7 +60,7 @@ export default function PrivacyPolicy() {
           <span>At a Glance: Our Privacy Commitment</span>
         </h2>
         <p className="text-xs text-stone-700 leading-relaxed font-light">
-          PreciousWishes operates on a <strong>zero-data-collection architecture</strong> for user greeting cards. We do not require accounts, we do not store recipient names or private messages in server-side databases, and we never sell your personal information. When you create a card, your text and visual customizations are encoded directly into the client-side URL parameters. Third-party advertising partners like Google AdSense use standard industry cookies to serve non-intrusive advertisements that keep our service 100% free forever.
+          PreciousWishes operates on a <strong>zero-data-collection architecture</strong> for user greeting cards. We do not require accounts, we do not store recipient names or private messages in server-side databases, and we never sell your personal information. Standard card templates, wedding invitations, and opened greetings are ad-free. Third-party advertising partners are loaded only when you choose to unlock the optional Handwritten Card feature.
         </p>
       </div>
 
@@ -90,6 +90,9 @@ export default function PrivacyPolicy() {
           <li><strong>No Server-Side Card Content Storage:</strong> The custom card titles, personal messages, recipient names, sender names, and sticker coordinates you compose are compressed and serialized locally in your web browser sandbox using Base64 URI fragments. They are not stored on our permanent web servers or sold to third-party data brokers.</li>
           <li><strong>No Recipient Email Tracking:</strong> When you share a card, you transmit the direct link via your chosen messenger (WhatsApp, iMessage, SMS, or email). We do not collect or monitor who opens your card.</li>
         </ul>
+        <p className="text-xs text-stone-600 font-light leading-relaxed">
+          To prevent abuse of the optional Handwritten Card unlock flow, anonymous, non-personal unlock tokens and timestamps are temporarily stored in Supabase solely to verify that a Handwritten Card unlock completed.
+        </p>
       </section>
 
       {/* SECTION 3: INFORMATION WE AUTOMATICALLY COLLECT (LOG DATA & BEACONS) */}
@@ -106,33 +109,30 @@ export default function PrivacyPolicy() {
         </ul>
       </section>
 
-      {/* SECTION 4: GOOGLE ADSENSE & THIRD-PARTY COOKIES (MANDATORY ADSENSE COMPLIANCE) */}
+      {/* SECTION 4: THIRD-PARTY ADVERTISING & HANDWRITTEN CARD UNLOCKS */}
       <section className="space-y-4 rounded-2xl bg-stone-50 p-6 border border-stone-200">
         <div className="flex items-center gap-2">
           <Globe size={18} className="text-amber-700" />
           <h2 className="text-base font-serif font-bold text-stone-900">
-            4. Google AdSense, DoubleClick DART Cookies &amp; Advertising Partners
+            4. Third-Party Advertising Partners &amp; Handwritten Card Cookies
           </h2>
         </div>
         <p className="text-xs text-stone-600 font-light leading-relaxed">
-          PreciousWishes partners with third-party advertising companies, including <strong>Google AdSense</strong>, to serve advertisements when you visit our website. To comply with Google AdSense Publisher Policies, please note the following required disclosures:
+          Standard greeting card templates, <code>/weddings</code> pages, and opened shared cards do not display ads. Optional third-party advertising scripts and cookies are used solely when you choose to watch a short sponsor clip or open a sponsor link to unlock the Handwritten Card feature (via partners such as <strong>HilltopAds Video VAST / Direct Link</strong>).
         </p>
         <ul className="space-y-2 text-xs text-stone-600 font-light list-disc pl-5">
           <li>
-            <strong>Third-Party Vendors &amp; Cookies:</strong> Google, as a third-party vendor, uses cookies to serve ads on PreciousWishes.
+            <strong>Scope of Third-Party Ads:</strong> Third-party advertising scripts load only inside the Handwritten Card unlock dialog after you choose to proceed.
           </li>
           <li>
-            <strong>The DoubleClick DART Cookie:</strong> Google&apos;s use of advertising cookies enables it and its partners to serve ads to our users based on their visits to our site and/or other sites on the Internet.
+            <strong>Cookies &amp; Technical Signals:</strong> When an optional sponsor video or Direct Link opens, the advertising partner may set cookies or receive standard technical signals such as your IP address and browser user agent to deliver and measure the ad.
           </li>
           <li>
-            <strong>Personalized Advertising Opt-Out:</strong> Users may opt out of personalized advertising by visiting the <a href="https://myadcenter.google.com/" target="_blank" rel="noreferrer" className="text-amber-700 font-semibold underline inline-flex items-center gap-1">Google My Ad Center <ExternalLink size={10} /></a> or <a href="https://adssettings.google.com" target="_blank" rel="noreferrer" className="text-amber-700 font-semibold underline inline-flex items-center gap-1">Google Ads Settings <ExternalLink size={10} /></a>.
-          </li>
-          <li>
-            <strong>Network Advertising Initiative (NAI):</strong> Alternatively, you can opt out of a third-party vendor&apos;s use of cookies for personalized advertising by visiting the <a href="https://optout.aboutads.info/" target="_blank" rel="noreferrer" className="text-amber-700 font-semibold underline inline-flex items-center gap-1">AboutAds.info Choices Portal <ExternalLink size={10} /></a> or the <a href="https://www.networkadvertising.org/choices/" target="_blank" rel="noreferrer" className="text-amber-700 font-semibold underline inline-flex items-center gap-1">Network Advertising Initiative Opt-Out Page <ExternalLink size={10} /></a>.
+            <strong>Opt-Out Choices:</strong> You may control or disable third-party cookies in your browser settings, or opt out of interest-based advertising through the <a href="https://optout.aboutads.info/" target="_blank" rel="noreferrer" className="text-amber-700 font-semibold underline inline-flex items-center gap-1">AboutAds.info Choices Portal <ExternalLink size={10} /></a> or the <a href="https://www.networkadvertising.org/choices/" target="_blank" rel="noreferrer" className="text-amber-700 font-semibold underline inline-flex items-center gap-1">Network Advertising Initiative Opt-Out Page <ExternalLink size={10} /></a>.
           </li>
         </ul>
         <p className="text-xs text-stone-600 font-light leading-relaxed">
-          These third-party ad networks use technologies like cookies, JavaScript, and Web Beacons in their respective advertisements. They automatically receive your IP address when ad units load in your browser. PreciousWishes has no access to or control over these cookies used by third-party advertisers.
+          PreciousWishes has no access to or control over cookies set by third-party advertising partners.
         </p>
       </section>
 

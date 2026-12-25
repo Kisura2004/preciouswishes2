@@ -28,7 +28,6 @@ import { trackCustomEvent } from '../hooks/usePageTracker';
 import { useSiteConfig, getResolvedFestivalYear } from '../context/SiteConfigContext';
 import { SnowfallAnimationLayer } from '../components/ChristmasAssets';
 import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
-import AdSenseBanner from '../components/AdSenseBanner';
 
 export interface ChristmasThemeOption {
   id: string;
@@ -871,7 +870,6 @@ export default function ChristmasCard({ initialCard }: { initialCard?: StoredCar
               </div>
             </div>
 
-            <AdSenseBanner format="horizontal" />
             <PopularWishesDirectory currentSlug="/christmas" limit={6} />
           </div>
         </section>
