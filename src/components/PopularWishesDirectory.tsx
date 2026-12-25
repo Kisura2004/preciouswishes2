@@ -58,7 +58,7 @@ export const POPULAR_OCCASIONS_DIRECTORY: DirectoryItem[] = [
     id: 'christmas',
     title: 'Christmas & Festive Holiday Cards',
     category: 'Seasonal Special',
-    slug: '/christmas',
+    slug: '/templates/holidays-christmas',
     anchorText: 'Send Animated Christmas Cards',
     description: 'Snowy 3D holiday envelopes, pine candlelight artwork, golden bells, and warm holiday melodies sent with short share links.',
     icon: <OccasionIcon id="christmas" size={18} strokeWidth={1.5} />,

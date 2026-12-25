@@ -52,7 +52,7 @@ export default function CookieConsentBanner() {
     >
       <div className="pointer-events-auto mx-auto max-w-4xl bg-stone-900/95 backdrop-blur-md text-white border border-stone-700/80 rounded-2xl px-3.5 py-2.5 shadow-2xl flex items-center justify-between gap-3">
         <p className="text-[11px] text-stone-200 font-light leading-snug line-clamp-2 sm:line-clamp-1">
-          Shared card data is stored solely to serve your private unlisted share link (<code className="font-mono text-[10px]">noindex</code>), is never sold, and is never publicly indexed. Optional ad scripts apply only on Handwritten Cards.{' '}
+          Shared card data is stored solely to serve your private unlisted share link (<code className="font-mono text-[10px]">noindex</code>), is never sold, and is never publicly indexed. Optional ad scripts apply only on Doodles.{' '}
           <Link
             to="/privacy-policy"
             className="text-amber-300 hover:text-amber-200 underline font-medium whitespace-nowrap"

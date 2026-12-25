@@ -33,8 +33,7 @@ const WishesLibrary = lazy(() => import('./pages/WishesLibrary'));
 const EditorialPolicy = lazy(() => import('./pages/EditorialPolicy'));
 const CurationLog = lazy(() => import('./pages/CurationLog'));
 const KeywordLanding = lazy(() => import('./pages/KeywordLanding'));
-const ChristmasCard = lazy(() => import('./pages/ChristmasCard'));
-const ChristmasHandwritten = lazy(() => import('./pages/ChristmasHandwritten'));
+const Doodles = lazy(() => import('./pages/Doodles'));
 const UniversalWishLoader = lazy(() => import('./pages/UniversalWishLoader'));
 const QuickWish = lazy(() => import('./pages/QuickWish'));
 const QuickWishUnwrapExperience = lazy(() => import('./components/QuickWishUnwrapExperience'));
@@ -201,12 +200,13 @@ export default function App() {
     : null;
 
   // Synchronous initial check to see if landing on a shared card URL
-  const isHandwrittenRoute =
+  const isDoodlesRoute =
     typeof window !== 'undefined' &&
-    window.location.pathname.startsWith('/christmas/handwritten');
+    (window.location.pathname.startsWith('/doodles') ||
+      window.location.pathname.startsWith('/christmas/handwritten'));
 
   const [isLoadingCard, setIsLoadingCard] = useState<boolean>(() => {
-    if (typeof window === 'undefined' || isHandwrittenRoute) return false;
+    if (typeof window === 'undefined' || isDoodlesRoute) return false;
     if (initialPreloadedCard && initialPreloadedCard.slug === initialPathSlug) return false;
     const searchParams = new URLSearchParams(window.location.search);
     let shareId = searchParams.get('c') || initialPathSlug;
@@ -248,19 +248,21 @@ export default function App() {
 
   // Check on load if 'card' or 'c' query parameter or hash exists (e.g. for e-card recipient view)
   useEffect(() => {
-    // Let /christmas/handwritten handle its own ?c=<slug> viewer directly so it renders the exact saved handwritten image
-    if (isHandwrittenRoute) {
+    // Let /doodles handle its own ?c=<slug> viewer directly so it renders the exact saved doodle
+    if (isDoodlesRoute) {
       setIsLoadingCard(false);
       return;
     }
 
     if (initialPreloadedCard && initialPreloadedCard.slug === initialPathSlug) {
       if (
+        initialPreloadedCard.themeId === 'doodles' ||
         initialPreloadedCard.themeId === 'christmas-handwritten' ||
+        initialPreloadedCard.payload?.mode === 'doodles' ||
         initialPreloadedCard.payload?.mode === 'handwritten' ||
         initialPreloadedCard.payload?.mode === 'handwritten-photo'
       ) {
-        window.location.replace(`/christmas/handwritten?c=${encodeURIComponent(initialPreloadedCard.slug)}`);
+        window.location.replace(`/doodles?c=${encodeURIComponent(initialPreloadedCard.slug)}`);
       }
       return;
     }
@@ -295,11 +297,13 @@ export default function App() {
         .then(async (cardRecord) => {
           if (cardRecord) {
             if (
+              cardRecord.themeId === 'doodles' ||
               cardRecord.themeId === 'christmas-handwritten' ||
+              cardRecord.payload?.mode === 'doodles' ||
               cardRecord.payload?.mode === 'handwritten' ||
               cardRecord.payload?.mode === 'handwritten-photo'
             ) {
-              window.location.replace(`/christmas/handwritten?c=${encodeURIComponent(cardRecord.slug)}`);
+              window.location.replace(`/doodles?c=${encodeURIComponent(cardRecord.slug)}`);
               return;
             }
             setLoadedCardRecord(cardRecord);
@@ -448,11 +452,9 @@ export default function App() {
                       templateBackgroundImage: loadedCardRecord.payload?.templateBackgroundImage,
                     }}
                   />
-                ) : loadedCardRecord.cardType === 'christmas' ? (
-                  <ChristmasCard initialCard={loadedCardRecord} />
                 ) : (
                   <WishCard
-                    defaultTheme="christmas"
+                    defaultTheme={loadedCardRecord.cardType === 'christmas' ? 'christmas' : undefined}
                     initialCard={loadedCardRecord}
                   />
                 )}
@@ -504,6 +506,11 @@ export default function App() {
       </BrowserRouter>
     </ErrorBoundary>
   );
+}
+
+function LegacyDoodleRedirect() {
+  const { search } = useLocation();
+  return <Navigate to={`/doodles${search || ''}`} replace />;
 }
 
 function WeddingsFallback() {
@@ -620,13 +627,9 @@ function AppRouterShell() {
               <Route path="/view/:wishId" element={<UniversalWishLoader />} />
               <Route path="/open" element={<UniversalWishLoader />} />
               <Route path="/open/:wishId" element={<UniversalWishLoader />} />
-              {/* CHRISTMAS SPECIAL EDITION CARD MAKER */}
-              <Route path="/christmas" element={<ChristmasCard />} />
-              <Route path="/christmas-card" element={<ChristmasCard />} />
-              <Route path="/christmas-wish" element={<ChristmasCard />} />
-              <Route path="/xmas" element={<ChristmasCard />} />
-              <Route path="/christmas/handwritten" element={<ChristmasHandwritten />} />
-              <Route path="/christmas/:wishId" element={<ChristmasCard />} />
+              {/* DOODLES STUDIO & LEGACY REDIRECT */}
+              <Route path="/doodles" element={<Doodles />} />
+              <Route path="/christmas/handwritten" element={<LegacyDoodleRedirect />} />
 
               {/* DEDICATED CARD TYPE SEO ROUTES (GOOGLE INDEXED) */}
               <Route path="/birthday-cards" element={<TemplateCategory />} />

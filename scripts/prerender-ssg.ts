@@ -61,9 +61,9 @@ async function prerenderSSG() {
         outFilePath = path.join(distDir, 'index.html');
       } else if (route === '/404') {
         outFilePath = path.join(distDir, '404.html');
-      } else if (route === '/christmas/handwritten') {
-        // Emit outside /christmas/ so vercel.json can match ?c=<slug> before serving static SEO HTML
-        outFilePath = path.join(distDir, 'handwritten-seo.html');
+      } else if (route === '/doodles') {
+        // Emit outside /doodles/ so vercel.json can match ?c=<slug> before serving static SEO HTML
+        outFilePath = path.join(distDir, 'doodles-seo.html');
       } else {
         // Emit flat .html files matching vercel.json cleanUrls: true (no trailing-slash redirect)
         const cleanRoute = route.replace(/^\//, '').replace(/\/+$/, '');

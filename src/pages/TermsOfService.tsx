@@ -73,10 +73,10 @@ export default function TermsOfService() {
           <span>2. 100% Free Platform &amp; Advertising Support Model</span>
         </h2>
         <p className="text-xs text-stone-700 font-light leading-relaxed">
-          Standard card templates, audio chimes, and viewing shared cards on PreciousWishes are <strong>100% free of charge with no ads</strong>. We do not require payment or credit card registration for personal greetings. Optional Handwritten Cards are supported by a short third-party sponsor ad shown only when you choose to unlock and publish that feature.
+          Standard card templates, audio chimes, and viewing shared cards on PreciousWishes are <strong>100% free of charge with no ads</strong>. We do not require payment or credit card registration for personal greetings. Optional Doodles are supported by a short third-party sponsor ad shown only when you choose to unlock and publish a doodle.
         </p>
         <p className="text-xs text-stone-700 font-light leading-relaxed">
-          Standard templates, wedding invitations, and opened greeting cards remain ad-free. You acknowledge and agree that opting into the ad-supported Handwritten Card unlock flow involves loading a third-party sponsor clip or link under that partner&apos;s own terms and privacy practices.
+          Standard templates, wedding invitations, and opened greeting cards remain ad-free. You acknowledge and agree that opting into the ad-supported Doodles unlock flow involves loading a third-party sponsor clip or link under that partner&apos;s own terms and privacy practices.
         </p>
       </section>
 

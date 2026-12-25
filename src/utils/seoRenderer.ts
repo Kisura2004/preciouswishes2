@@ -354,7 +354,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
   const headerNavLinks = [
     `<a href="/templates" style="color: #44403c; text-decoration: none;">Templates</a>`,
     `<a href="/weddings" style="color: #44403c; text-decoration: none;">Weddings</a>`,
-    `<a href="/christmas" style="color: #b91c1c; font-weight: bold; text-decoration: none;">Christmas</a>`,
+    `<a href="/doodles" style="color: #be123c; font-weight: bold; text-decoration: none;">Doodles</a>`,
     `<a href="/quick" style="color: #92400e; font-weight: bold; text-decoration: none;">Quick Wish</a>`,
     `<a href="/templates/birthday" style="color: #44403c; text-decoration: none;">Birthday</a>`,
     `<a href="/templates/wedding" style="color: #44403c; text-decoration: none;">Wedding</a>`,
@@ -375,7 +375,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
   `;
 
   const footerQuickLinks = [
-    `<li><a href="/christmas" style="color: #b91c1c; font-weight: bold;">Christmas &amp; Holiday Cards</a></li>`,
+    `<li><a href="/doodles" style="color: #be123c; font-weight: bold;">Doodles Studio</a></li>`,
     `<li><a href="/quick" style="color: #92400e; font-weight: bold;">Send a Quick Wish</a></li>`,
     `<li><a href="/templates/birthday" style="color: #57534e;">Birthday Wishes E-Cards</a></li>`,
     `<li><a href="/templates/wedding" style="color: #57534e;">Wedding & Anniversary Cards</a></li>`,
@@ -394,7 +394,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
           <h4 style="color: #1c1917; font-size: 13px; font-weight: bold; margin-bottom: 8px;">Quick Links</h4>
           <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
             ${footerQuickLinks}
-            <li><a href="/christmas/handwritten" style="color: #57534e;">Hand Written Card</a></li>
+            <li><a href="/templates/holidays-christmas" style="color: #57534e;">Holiday Card Templates</a></li>
           </ul>
         </div>
         <div>
@@ -472,7 +472,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
             <div style="background: #fff; padding: 16px; border-radius: 12px; border: 1px solid #f5f5f4;">
               <h3 style="font-size: 16px; color: #b91c1c; margin-bottom: 6px;">🎄 Christmas &amp; Holiday E-Cards</h3>
               <p style="font-size: 13px; color: #78716c;">Send animated Christmas wishes with falling snow, Santa and evergreen pine art, 3D envelopes, and short shareable links.</p>
-              <a href="/christmas" style="font-size: 12px; color: #b91c1c; font-weight: bold; text-decoration: none;">Create Christmas Cards →</a>
+              <a href="/doodles" style="font-size: 12px; color: #be123c; font-weight: bold; text-decoration: none;">Open Doodles →</a>
             </div>
           </div>
         </section>
@@ -782,7 +782,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
             ` : ''}
 
             <div style="margin-top: 36px; text-align: center;">
-              <a href="${isHolidayGuide ? '/christmas' : '/create'}" style="display: inline-block; background: #1c1917; color: #fff; padding: 14px 32px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 15px;">${isHolidayGuide ? 'Open Free Christmas Card Studio →' : 'Create a Free 3D E-Card Now →'}</a>
+              <a href="${isHolidayGuide ? '/templates/holidays-christmas' : '/create'}" style="display: inline-block; background: #1c1917; color: #fff; padding: 14px 32px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 15px;">${isHolidayGuide ? 'Browse Holiday Templates →' : 'Create a Free 3D E-Card Now →'}</a>
             </div>
           </main>
           ${footerHtml}
@@ -823,11 +823,8 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
     `;
   }
 
-  // 4. TEMPLATE CATEGORY PAGES & GALLERY (let /christmas render its dedicated studio HTML below)
-  const matchedCat =
-    p === '/christmas' || p === '/christmas-card' || p === '/christmas-wish' || p === '/xmas'
-      ? null
-      : normalizeCategoryPath(p);
+  // 4. TEMPLATE CATEGORY PAGES & GALLERY
+  const matchedCat = normalizeCategoryPath(p);
   if (matchedCat && CATEGORY_CONTENT[matchedCat]) {
     const catData = CATEGORY_CONTENT[matchedCat];
     const resolvedH1 =
@@ -1030,13 +1027,13 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
       ${headerHtml}
       <main style="max-width: 800px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
         <h1 style="font-size: 36px; font-weight: 300; text-align: center; font-family: serif; margin-bottom: 16px;">Transparent Pricing. Free Cards &amp; Bespoke Weddings.</h1>
-        <p style="font-size: 16px; color: #57534e; text-align: center; margin-bottom: 32px;">Standard 3D greeting cards and Quick Wish are free with no ads and zero sign-up. Optional Handwritten Cards unlock via one short sponsor clip per draft. PreciousWeddings bespoke digital wedding invitations are LKR 5,000 per 100 guest entries.</p>
+        <p style="font-size: 16px; color: #57534e; text-align: center; margin-bottom: 32px;">Standard 3D greeting cards and Quick Wish are free with no ads and zero sign-up. Optional Doodles unlock via one short sponsor clip per draft. PreciousWeddings bespoke digital wedding invitations are LKR 5,000 per 100 guest entries.</p>
 
         <section style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px;">
           <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 12px;">Pricing Summary</h2>
           <ul style="padding-left: 20px; line-height: 2;">
             <li>Standard 3D Greeting Cards &amp; Quick Wish: Free ($0), no ads, zero sign-up</li>
-            <li>Hand Written Card (/christmas/handwritten): Free after one short sponsor clip per card draft</li>
+            <li>Doodles (/doodles): Free after one short sponsor clip per doodle draft</li>
             <li>PreciousWeddings Digital Wedding Invitations (/weddings): LKR 5,000 per 100 guest entries</li>
             <li>Shared card data is stored solely to render private unlisted share links (noindex) and never sold</li>
           </ul>
@@ -1056,16 +1053,16 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
 
         <div style="background: #fef3c7; border: 1px solid #fde68a; border-radius: 12px; padding: 16px; margin-bottom: 24px;">
           <strong style="color: #92400e; font-size: 13px;">Our Core Privacy Commitment:</strong>
-          <p style="font-size: 12px; color: #78350f; margin: 4px 0 0 0; line-height: 1.5;">PreciousWishes requires no accounts and never sells personal information. Shared card data is stored solely to render your private unlisted share link (noindex) and is never publicly indexed. Standard templates, wedding pages, and opened greetings are ad-free; third-party advertising scripts apply only to the optional Handwritten Card unlock feature.</p>
+          <p style="font-size: 12px; color: #78350f; margin: 4px 0 0 0; line-height: 1.5;">PreciousWishes requires no accounts and never sells personal information. Shared card data is stored solely to render your private unlisted share link (noindex) and is never publicly indexed. Standard templates, wedding pages, and opened greetings are ad-free; third-party advertising scripts apply only to the optional Doodles unlock feature.</p>
         </div>
 
         <h2 style="font-size: 18px; font-weight: bold; margin-top: 24px; color: #1c1917;">1. Zero Registration &amp; Private Share Links</h2>
-        <p>PreciousWishes does not require registration, passwords, or personal profiles. When you generate a short share link, card data is stored solely to render that private, unlisted link (marked noindex so search engines exclude it), is never sold, and is never publicly indexed. Anonymous, non-personal unlock tokens and timestamps are temporarily stored in Supabase solely to verify Handwritten Card unlocks.</p>
+        <p>PreciousWishes does not require registration, passwords, or personal profiles. When you generate a short share link, card data is stored solely to render that private, unlisted link (marked noindex so search engines exclude it), is never sold, and is never publicly indexed. Anonymous, non-personal unlock tokens and timestamps are temporarily stored in Supabase solely to verify Doodles unlocks.</p>
 
-        <h2 style="font-size: 18px; font-weight: bold; margin-top: 24px; color: #1c1917;">2. Third-Party Advertising Partners (Handwritten Cards Only)</h2>
-        <p>Standard greeting cards, /weddings pages, and opened shared cards have no ads. Optional third-party advertising partners (such as HilltopAds Video VAST / Direct Link) are loaded solely inside the Handwritten Card unlock feature:</p>
+        <h2 style="font-size: 18px; font-weight: bold; margin-top: 24px; color: #1c1917;">2. Third-Party Advertising Partners (Doodles Only)</h2>
+        <p>Standard greeting cards, /weddings pages, and opened shared cards have no ads. Optional third-party advertising partners (such as HilltopAds Video VAST / Direct Link) are loaded solely inside the Doodles unlock feature:</p>
         <ul style="padding-left: 20px; line-height: 1.8;">
-          <li>Third-party advertising cookies or scripts load only when you choose to unlock a Handwritten Card.</li>
+          <li>Third-party advertising cookies or scripts load only when you choose to unlock Doodles.</li>
           <li>When opened, the advertising partner may set cookies or receive standard technical signals such as your IP address and browser user agent.</li>
           <li>You may control cookies in your browser settings or opt out through <a href="https://optout.aboutads.info/" target="_blank" rel="noopener noreferrer" style="color: #d97706; font-weight: bold;">AboutAds.info Choices Portal</a> or the <a href="https://www.networkadvertising.org/choices/" target="_blank" rel="noopener noreferrer" style="color: #d97706; font-weight: bold;">Network Advertising Initiative (NAI)</a>.</li>
         </ul>
@@ -1124,61 +1121,37 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
     `;
   }
 
-  // HAND WRITTEN CARD FOR COUPLES, APOLOGIES & PERSONAL NOTES
-  if (p === "/christmas/handwritten") {
+  // DOODLES STUDIO FOR CHEERFUL SKETCHES, LOVE NOTES & FRIENDS
+  if (p === "/doodles") {
     return `
       ${headerHtml}
       <main style="max-width: 960px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
-        <h1 style="font-size: 36px; font-weight: 300; font-family: serif; margin-bottom: 14px;">Hand Written Card for Couples &amp; Thoughtful Apologies</h1>
-        <p style="font-size: 16px; color: #57534e; margin-bottom: 24px;">Say sorry to your girlfriend, write a quiet love note, or surprise someone you miss with your own handwriting and a meaningful song. Every private link reveals your note slowly from top to bottom inside any browser.</p>
-        <section style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px; margin-bottom: 24px;">
-          <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 12px;">Creative Ways Couples Use It</h2>
+        <h1 style="font-size: 36px; font-weight: bold; font-family: serif; margin-bottom: 14px;">Draw a Cheerful Doodle</h1>
+        <p style="font-size: 16px; color: #57534e; margin-bottom: 24px;">Sketch cute smiley faces, hearts, inside jokes, or sweet notes for someone you love. Add an optional MP3 song and send a private link that reveals slowly from top to bottom inside any browser.</p>
+        <section style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 16px; padding: 24px; margin-bottom: 24px;">
+          <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 12px;">Fun Ways to Use Doodles</h2>
           <ul style="padding-left: 20px; font-size: 14px; color: #57534e;">
-            <li><strong>A softer way to say sorry:</strong> Send your real handwriting and her favorite song when a plain text feels too cold.</li>
-            <li><strong>Long distance notes:</strong> Write a short note before sleep so she wakes up to your words and music.</li>
-            <li><strong>Small moments and anniversaries:</strong> Turn a simple promise, inside joke, or thank you into something worth keeping.</li>
-            <li><strong>Holiday and birthday mornings:</strong> Send a warm hand written card directly on WhatsApp with no app needed.</li>
+            <li><strong>Sweet morning smiles:</strong> Sketch a tiny sun or heart so your favorite person wakes up smiling.</li>
+            <li><strong>Soft little apologies:</strong> Say sorry with a cute drawing and a song that means something to both of you.</li>
+            <li><strong>Inside jokes and giggles:</strong> Turn a silly memory into a shareable surprise on WhatsApp.</li>
+            <li><strong>Long distance hugs:</strong> Send a warm doodle across the miles whenever a plain text feels too small.</li>
           </ul>
         </section>
         <section style="background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px; margin-bottom: 24px;">
-          <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 12px;">Frequently Asked Questions</h2>
-          <h3 style="font-size: 15px; font-weight: bold; margin-bottom: 4px;">How can I use this to say sorry to my girlfriend?</h3>
-          <p style="font-size: 14px; color: #57534e; margin-bottom: 12px;">Write a sincere apology in your own handwriting, attach a song that means something to both of you, and send the private link. It reveals slowly so your words arrive softly.</p>
-          <h3 style="font-size: 15px; font-weight: bold; margin-bottom: 4px;">What creative notes do couples write here?</h3>
-          <p style="font-size: 14px; color: #57534e; margin-bottom: 12px;">Couples use it for making up after a disagreement, late night love notes, long distance reminders, morning birthday messages, anniversary letters, and quiet thank you notes.</p>
-          <h3 style="font-size: 15px; font-weight: bold; margin-bottom: 4px;">Can I add a personal song to the card?</h3>
-          <p style="font-size: 14px; color: #57534e; margin-bottom: 12px;">Yes. Upload an MP3 file or paste a direct MP3 link. The music plays automatically as your handwriting fades in from top to bottom.</p>
-          <h3 style="font-size: 15px; font-weight: bold; margin-bottom: 4px;">Does the card reveal work on any phone?</h3>
-          <p style="font-size: 14px; color: #57534e; margin-bottom: 12px;">Yes. Recipients open your link in any mobile or desktop browser with no app or account needed.</p>
-          <h3 style="font-size: 15px; font-weight: bold; margin-bottom: 4px;">Is the hand written card free to share?</h3>
-          <p style="font-size: 14px; color: #57534e; margin-bottom: 12px;">Yes. Creating your card is free. Watch one short sponsor clip per card draft to unlock and generate your private share link.</p>
-          <h3 style="font-size: 15px; font-weight: bold; margin-bottom: 4px;">Can I keep the note private between us?</h3>
-          <p style="font-size: 14px; color: #57534e; margin-bottom: 0;">Yes. Shared note links are marked noindex so search engines never list your personal message.</p>
+          <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 12px;">Quick Questions</h2>
+          <h3 style="font-size: 15px; font-weight: bold; margin-bottom: 4px;">What can I draw and send with Doodles?</h3>
+          <p style="font-size: 14px; color: #57534e; margin-bottom: 12px;">Sketch silly smiley faces, little hearts, flowers, inside jokes, quick apologies, or sweet love notes and send them as a cheerful private link.</p>
+          <h3 style="font-size: 15px; font-weight: bold; margin-bottom: 4px;">Can I attach a song to my doodle?</h3>
+          <p style="font-size: 14px; color: #57534e; margin-bottom: 12px;">Yes. Upload an MP3 file or paste a direct MP3 link. Your song plays as the doodle slowly reveals from top to bottom.</p>
+          <h3 style="font-size: 15px; font-weight: bold; margin-bottom: 4px;">Does it work smoothly on phones and computers?</h3>
+          <p style="font-size: 14px; color: #57534e; margin-bottom: 12px;">Yes. Draw with a finger, stylus, or mouse, and recipients open your doodle right inside any browser with no app or account needed.</p>
+          <h3 style="font-size: 15px; font-weight: bold; margin-bottom: 4px;">Is Doodles free to share?</h3>
+          <p style="font-size: 14px; color: #57534e; margin-bottom: 12px;">Yes. Drawing is free. Watch one short sponsor clip per doodle draft to unlock and generate your private share link.</p>
+          <h3 style="font-size: 15px; font-weight: bold; margin-bottom: 4px;">Are shared doodle links private?</h3>
+          <p style="font-size: 14px; color: #57534e; margin-bottom: 0;">Yes. Shared doodle links carry noindex tags so search engines exclude your personal drawings.</p>
           <p style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 16px;">
-            <a href="/templates/anniversary" style="color: #8A6732; font-weight: bold;">Browse Anniversary Cards</a>
-            <a href="/christmas" style="color: #44403c; font-weight: bold;">Open Christmas Card Studio</a>
-          </p>
-        </section>
-      </main>
-      ${footerHtml}
-    `;
-  }
-
-  // CHRISTMAS SPECIAL EDITION ROUTE
-  if (p === "/christmas" || p === "/christmas-card" || p === "/christmas-wish" || p === "/xmas") {
-    return `
-      ${headerHtml}
-      <main style="max-width: 960px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
-        <h1 style="font-size: 36px; font-weight: 300; font-family: serif; margin-bottom: 14px;">Crafting Meaningful Christmas Cards &amp; 3D Winter Keepsakes</h1>
-        <p style="font-size: 16px; color: #57534e; margin-bottom: 24px;">Create free animated Christmas greeting cards with Santa, Rudolph, Evergreen Pines, and Jingle Bells themes, gentle snowfall physics, soothing holiday chimes, and short /c/ links you can share via WhatsApp, SMS, or email with zero sign-up.</p>
-        <section style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px; margin-bottom: 28px;">
-          <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 10px;">How to Send a Heartfelt Holiday Card Across the Miles</h2>
-          <p style="font-size: 14px; color: #57534e;">Recall a concrete shared memory from the year, choose a matching holiday artwork mood, and copy your instant 3D gift envelope link that opens directly inside any mobile or desktop browser.</p>
-          <p style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 16px;">
-            <a href="/christmas/handwritten" style="color: #b91c1c; font-weight: bold;">Handwritten Christmas Card &amp; Wish Delivery →</a>
-            <a href="/blog/christmas-card-wishes-what-to-write-by-recipient" style="color: #44403c; font-weight: bold;">What to Write in a Christmas Card (65+ Wishes) →</a>
-            <a href="/blog/how-to-make-send-digital-christmas-card-short-link" style="color: #44403c; font-weight: bold;">How to Send a 3D Short-Link Card →</a>
-            <a href="/blog/the-evolution-of-christmas-cards-and-holiday-gifting" style="color: #44403c; font-weight: bold;">History of Christmas Cards →</a>
+            <a href="/templates" style="color: #be123c; font-weight: bold;">Browse Card Templates</a>
+            <a href="/quick" style="color: #44403c; font-weight: bold;">Send a 10s Quick Wish</a>
           </p>
         </section>
       </main>
@@ -1207,7 +1180,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
           <article style="background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 20px;">
             <h2 style="font-size: 18px; font-weight: bold; font-family: serif; margin-bottom: 8px;">Christmas &amp; Holiday Warmth</h2>
             <p style="font-size: 14px; color: #57534e;">"Wishing your home quiet peace, bright candlelight, and joyful gatherings this Christmas season and all throughout the coming year."</p>
-            <a href="/christmas" style="font-size: 12px; color: #b91c1c; font-weight: bold;">Open Christmas Studio →</a>
+            <a href="/templates/holidays-christmas" style="font-size: 12px; color: #b91c1c; font-weight: bold;">Browse Holiday Templates →</a>
           </article>
           <article style="background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 20px;">
             <h2 style="font-size: 18px; font-weight: bold; font-family: serif; margin-bottom: 8px;">Encouragement &amp; Comfort</h2>

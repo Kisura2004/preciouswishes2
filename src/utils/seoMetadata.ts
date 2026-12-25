@@ -228,22 +228,11 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
     description: 'Send free 3D holiday e-cards and digital seasonal greeting cards with falling snow, festive acoustic carols, and instant WhatsApp short links today.',
     keywords: 'free 3D holiday e-cards, digital seasonal greeting cards, animated Christmas e-cards, winter holiday wishes, free online seasonal cards'
   },
-  '/christmas': {
-    title: 'Christmas Cards & Wish Delivery Maker',
-    description: 'Create free Christmas cards and instant Christmas wish delivery links with falling snow, handwritten notes, cozy carols, and 3D envelopes. No sign-up!',
-    keywords: 'christmas wish delivery, free christmas cards online, digital christmas wishes maker, animated christmas cards whatsapp, handwritten christmas card'
-  },
-  '/christmas/handwritten': {
-    title: 'Hand Written Card for Couples & Sorry Notes',
-    description: 'Write a heartfelt hand written card to say sorry to your girlfriend or send a romantic love note with your own MP3 song. Share privately on WhatsApp.',
-    keywords: 'hand written card online, sorry card for girlfriend, romantic love letter link, thoughtful apology note for her, couple greeting card with music, long distance love note, handwritten note whatsapp, preciouswishes',
-    canonicalPath: '/christmas/handwritten'
-  },
-  '/christmas-card': {
-    title: 'Christmas Cards & Holiday Greetings',
-    description: 'Send festive Christmas greeting cards with falling snow, cozy ambient music, wax seals, and instant short links. Create your free holiday e-card today!',
-    canonicalPath: '/christmas',
-    noindex: true
+  '/doodles': {
+    title: 'Send Cheerful Doodles to Loved Ones',
+    description: 'Draw cheerful doodles, cute sketches, and sweet notes for someone you love. Add an optional MP3 song and send a private reveal link on WhatsApp.',
+    keywords: 'send doodles online, cute doodle maker, draw a note for girlfriend, cheerful doodle card, love doodle link, drawing card with music, private doodle share, preciouswishes',
+    canonicalPath: '/doodles'
   },
   '/christmas-cards': {
     title: 'Christmas Cards & Holiday Greetings',

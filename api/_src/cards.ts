@@ -2,7 +2,7 @@ import { saveCardToDb, normalizeIncomingCard } from '../../src/lib/server/cardDb
 import {
   extractDraftIdFromCardBody,
   hasUnlockedReward,
-  isHandwrittenCardRequest,
+  isDoodleCardRequest,
 } from '../../src/lib/server/rewardUnlocks';
 
 export default async function handler(req: any, res: any) {
@@ -23,14 +23,14 @@ export default async function handler(req: any, res: any) {
       return res.status(400).json({ error: 'Card design or message payload is required.' });
     }
 
-    if (isHandwrittenCardRequest(body)) {
+    if (isDoodleCardRequest(body)) {
       const draftId = extractDraftIdFromCardBody(body);
-      const unlocked = draftId ? await hasUnlockedReward(draftId, 'handwritten_card') : false;
+      const unlocked = draftId ? await hasUnlockedReward(draftId, 'doodles') : false;
       if (!unlocked) {
         return res.status(403).json({
-          error: 'Unlock required: complete the rewarded video to publish a handwritten card.',
+          error: 'Unlock required: complete the sponsor unlock to publish a doodle.',
           code: 'UNLOCK_REQUIRED',
-          featureKey: 'handwritten_card',
+          featureKey: 'doodles',
         });
       }
     }

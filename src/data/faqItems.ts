@@ -8,12 +8,12 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     cat: 'General',
     q: 'What is PreciousWishes.com?',
-    a: 'PreciousWishes is a digital greeting card studio and quick wish sender. Standard 3D cards and Quick Wish are free with no ads and no sign-up required. Optional Handwritten Cards unlock via a short sponsor clip, and bespoke PreciousWeddings digital wedding invitations are LKR 5,000 per 100 guest entries.',
+    a: 'PreciousWishes is a digital greeting card studio and quick wish sender. Standard 3D cards and Quick Wish are free with no ads and no sign-up required. Optional Doodles unlock via a short sponsor clip, and bespoke PreciousWeddings digital wedding invitations are LKR 5,000 per 100 guest entries.',
   },
   {
     cat: 'General',
     q: 'Is PreciousWishes completely free to use?',
-    a: 'Standard 3D greeting card templates and Quick Wish are 100% free with unlimited share links and no ads. Optional Handwritten Cards are free after one short sponsor clip per draft. Bespoke PreciousWeddings digital wedding websites on /weddings are LKR 5,000 per 100 guest entries.',
+    a: 'Standard 3D greeting card templates and Quick Wish are 100% free with unlimited share links and no ads. Optional Doodles are free after one short sponsor clip per draft. Bespoke PreciousWeddings digital wedding websites on /weddings are LKR 5,000 per 100 guest entries.',
   },
   {
     cat: 'General',

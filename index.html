@@ -90,6 +90,11 @@
     <script>
       (function () {
         try {
+          if (window.localStorage.getItem('pw_theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+        try {
           var p = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
           if (p === '/' && window.sessionStorage.getItem('pw_home_loaded_v1') !== '1') {
             document.documentElement.classList.add('pw-booting');

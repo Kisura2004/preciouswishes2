@@ -9,7 +9,7 @@ const ROUTE_LOADERS: Array<[prefix: string, loader: () => Promise<unknown>]> = [
   ['/create', () => import('../pages/Create')],
   ['/templates', () => import('../pages/Templates')],
   ['/weddings', () => import('../pages/WeddingsPortal')],
-  ['/christmas', () => import('../pages/ChristmasCard')],
+  ['/doodles', () => import('../pages/Doodles')],
   ['/quick', () => import('../pages/QuickWish')],
   ['/wishes', () => import('../pages/WishesLibrary')],
   ['/faq', () => import('../pages/FAQ')],

@@ -1,7 +1,7 @@
 import crypto from 'crypto';
 import { getSupabaseAdmin } from './cardDb';
 
-export const ALLOWED_REWARD_FEATURES = new Set(['handwritten_card']);
+export const ALLOWED_REWARD_FEATURES = new Set(['doodles', 'handwritten_card']);
 export const MIN_REWARD_WATCH_MS = 9000;
 export const MAX_INIT_REQUESTS_PER_HOUR = 15;
 export const INIT_RATE_WINDOW_MS = 60 * 60 * 1000;
@@ -59,15 +59,25 @@ export function isValidClaimNonce(raw: unknown): raw is string {
   return typeof raw === 'string' && /^[0-9a-f]{32}$/i.test(raw.trim());
 }
 
-export function isHandwrittenCardRequest(body: any): boolean {
+export function isDoodleCardRequest(body: any): boolean {
   if (!body || typeof body !== 'object') return false;
-  if (body.featureKey === 'handwritten_card') return true;
-  if (Array.isArray(body.featureKeys) && body.featureKeys.includes('handwritten_card')) return true;
-  if (String(body.themeId || '').trim().toLowerCase() === 'christmas-handwritten') return true;
-  if (String(body.payload?.mode || '').trim().toLowerCase() === 'handwritten') return true;
-  if (String(body.design?.themeId || '').trim().toLowerCase() === 'christmas-handwritten') return true;
+  if (body.featureKey === 'doodles' || body.featureKey === 'handwritten_card') return true;
+  if (
+    Array.isArray(body.featureKeys) &&
+    (body.featureKeys.includes('doodles') || body.featureKeys.includes('handwritten_card'))
+  ) {
+    return true;
+  }
+  const theme = String(body.themeId || '').trim().toLowerCase();
+  if (theme === 'doodles' || theme === 'christmas-handwritten') return true;
+  const mode = String(body.payload?.mode || '').trim().toLowerCase();
+  if (mode === 'doodles' || mode === 'handwritten') return true;
+  const designTheme = String(body.design?.themeId || '').trim().toLowerCase();
+  if (designTheme === 'doodles' || designTheme === 'christmas-handwritten') return true;
   return false;
 }
+
+export const isHandwrittenCardRequest = isDoodleCardRequest;
 
 export function extractDraftIdFromCardBody(body: any): string {
   const raw = body?.draftId || body?.draft_id || body?.payload?.draftId || '';
@@ -76,7 +86,7 @@ export function extractDraftIdFromCardBody(body: any): string {
 
 export async function hasUnlockedReward(
   draftId: string,
-  featureKey = 'handwritten_card'
+  featureKey = 'doodles'
 ): Promise<boolean> {
   if (!isValidDraftId(draftId)) return false;
   const supabase = getSupabaseAdmin();
@@ -84,11 +94,16 @@ export async function hasUnlockedReward(
     throw new Error('Supabase client is not configured.');
   }
 
+  const keys =
+    featureKey === 'doodles' || featureKey === 'handwritten_card'
+      ? ['doodles', 'handwritten_card']
+      : [featureKey];
+
   const { data, error } = await supabase
     .from('card_unlocks')
     .select('id')
     .eq('draft_id', draftId.trim())
-    .eq('feature_key', featureKey)
+    .in('feature_key', keys)
     .eq('status', 'unlocked')
     .limit(1);
 

@@ -8,7 +8,6 @@ import {
   Music,
   Upload,
   Settings,
-  Gift,
   Disc,
   Heart,
   Download,
@@ -548,22 +547,38 @@ export default function CardOpeningSimulation({
 
   const currentCoverTitle = design.coverTitle || 'A Special Gift For You';
   const currentCoverSubtitle = design.coverSubtitle || 'Tap the wax seal to open';
+  const hasCustomFullPhoto = Boolean(design.coverImage && design.coverImageFull);
   const hasCuratedOrDefaultCover =
     !design.coverColor ||
     design.coverColor.toLowerCase() === activeTheme.coverBgColor.toLowerCase();
+  const coverTextureUrl =
+    !hasCustomFullPhoto && hasCuratedOrDefaultCover ? activeTheme.coverTextureUrl : undefined;
+  const hasDeckleEnvelopePhoto =
+    coverTextureUrl === '/assets/envelope/cover-ivory-linen.webp' ||
+    coverTextureUrl === '/assets/envelope/cover-midnight-obsidian.webp' ||
+    coverTextureUrl === '/assets/envelope/cover-blush-chamomile.webp';
   const isLightCoverInk =
-    hasCuratedOrDefaultCover
-      ? (activeTheme.isDarkPaper || activeTheme.id === 'terracotta-atelier')
-      : true;
+    hasCustomFullPhoto
+      ? true
+      : hasCuratedOrDefaultCover
+        ? (activeTheme.isDarkPaper || activeTheme.id === 'terracotta-atelier')
+        : true;
   const coverBgColor = design.coverColor || activeTheme.coverBgColor;
   const coverBgGradient = design.coverGradient || activeTheme.coverGradient;
-  const coverInkColor = hasCuratedOrDefaultCover ? activeTheme.coverInkColor : '#FFFFFF';
+  const coverInkColor = hasCustomFullPhoto
+    ? '#FAF7F0'
+    : hasCuratedOrDefaultCover
+      ? activeTheme.coverInkColor
+      : '#FFFFFF';
   const coverSubInkColor = isLightCoverInk
-    ? 'rgba(255, 250, 242, 0.84)'
-    : 'rgba(37, 24, 18, 0.72)';
+    ? 'rgba(255, 250, 242, 0.88)'
+    : 'rgba(38, 26, 19, 0.76)';
   const coverHairlineColor = isLightCoverInk
-    ? 'rgba(255, 245, 224, 0.32)'
-    : 'rgba(37, 24, 18, 0.16)';
+    ? 'rgba(255, 244, 222, 0.34)'
+    : 'rgba(38, 26, 19, 0.18)';
+  const coverTextShadow = isLightCoverInk
+    ? '0 1px 10px rgba(0, 0, 0, 0.32)'
+    : '0 1px 0 rgba(255, 255, 255, 0.45)';
 
   const currentRatio = 'portrait' as const;
   const profile = RATIO_PROFILES.portrait;
@@ -1000,7 +1015,7 @@ export default function CardOpeningSimulation({
                   zIndex: isOpen ? 15 : 40,
                 }}
               >
-                {/* FRONT COVER CARD FACE */}
+                {/* FRONT COVER CARD FACE — Authentic Pinterest Flat-Lay Cotton & Botanical Photography */}
                 <div
                   className="absolute inset-0 rounded-r-xl p-6 flex flex-col justify-between overflow-hidden shadow-xl"
                   style={{
@@ -1008,78 +1023,108 @@ export default function CardOpeningSimulation({
                     WebkitBackfaceVisibility: 'hidden',
                     pointerEvents: isOpen ? 'none' : 'auto',
                     color: coverInkColor,
-                    background: design.coverImage && design.coverImageFull ? `url(${design.coverImage}) center center / cover no-repeat` : coverBgColor,
-                    backgroundImage: design.coverImage && design.coverImageFull ? undefined : coverBgGradient,
-                    boxShadow: isOpen ? 'none' : '-8px 18px 36px rgba(24,18,14,0.22), 0 4px 12px rgba(0,0,0,0.08)',
+                    backgroundColor: coverBgColor,
+                    backgroundImage: hasCustomFullPhoto
+                      ? `url('${design.coverImage}')`
+                      : coverTextureUrl
+                        ? `url('${coverTextureUrl}')`
+                        : coverBgGradient,
+                    backgroundSize: 'cover',
+                    backgroundPosition: 'center center',
+                    backgroundRepeat: 'no-repeat',
+                    boxShadow: isOpen ? 'none' : '-10px 22px 44px rgba(24,18,14,0.24), 0 4px 12px rgba(0,0,0,0.08)',
                   }}
                 >
-                  {/* Tactile paper grain & linen weave on envelope cover */}
-                  <div className={`absolute inset-0 pointer-events-none ${activeTheme.paperGrainClass}`} />
+                  {/* Whisper-soft lighting scrim for effortless ink contrast on real photos (no fake SVG flaps) */}
+                  {(hasCustomFullPhoto || activeTheme.id === 'terracotta-atelier') && (
+                    <div
+                      className="absolute inset-0 pointer-events-none"
+                      style={{
+                        background: hasCustomFullPhoto
+                          ? 'linear-gradient(180deg, rgba(16,12,10,0.28) 0%, rgba(16,12,10,0.16) 45%, rgba(16,12,10,0.38) 100%)'
+                          : 'radial-gradient(ellipse at 50% 52%, rgba(84,36,22,0.22) 0%, rgba(84,36,22,0.08) 65%, rgba(62,24,14,0.24) 100%)',
+                      }}
+                      aria-hidden="true"
+                    />
+                  )}
+                  {!coverTextureUrl && !hasCustomFullPhoto && (
+                    <div className={`absolute inset-0 pointer-events-none ${activeTheme.paperGrainClass}`} />
+                  )}
 
-                  {/* Subtle Envelope Flap Pocket Crease SVG */}
-                  <svg
-                    viewBox="0 0 420 600"
-                    preserveAspectRatio="none"
-                    className="absolute inset-0 w-full h-full pointer-events-none opacity-80"
+                  {/* Subtle spine hinge depth along left binding edge */}
+                  <div
+                    className="pointer-events-none absolute inset-y-0 left-0 w-4 z-[4]"
+                    style={{
+                      background: isLightCoverInk
+                        ? 'linear-gradient(90deg, rgba(0,0,0,0.28) 0%, transparent 100%)'
+                        : 'linear-gradient(90deg, rgba(38,26,18,0.12) 0%, transparent 100%)',
+                    }}
                     aria-hidden="true"
+                  />
+
+                  {/* Pattern overlays (only on non-photographic color coats) */}
+                  {!hasCustomFullPhoto && design.coverPattern === 'stars' && (
+                    <div className="absolute inset-0 opacity-12 pointer-events-none rounded-r-xl" style={{ backgroundImage: 'radial-gradient(circle, white 10%, transparent 11%)', backgroundSize: '26px 26px' }} />
+                  )}
+                  {!hasCustomFullPhoto && design.coverPattern === 'stripes' && (
+                    <div className="absolute inset-0 opacity-10 pointer-events-none rounded-r-xl" style={{ backgroundImage: 'linear-gradient(45deg, white 25%, transparent 25%, transparent 75%, white 75%, white)', backgroundSize: '30px 30px' }} />
+                  )}
+
+                  {/* Subtle inset hairline frame ONLY on flat/non-envelope card stocks */}
+                  {!hasDeckleEnvelopePhoto && (
+                    <div
+                      className="absolute inset-3.5 rounded-[3px] border pointer-events-none"
+                      style={{ borderColor: coverHairlineColor, opacity: 0.55 }}
+                      aria-hidden="true"
+                    />
+                  )}
+
+                  {/* Quiet Top Salutation centered inside upper flap / margin */}
+                  <div
+                    className={`flex flex-col items-center justify-center relative z-10 text-center ${coverTextureUrl === '/assets/envelope/cover-midnight-obsidian.webp'
+                      ? 'pt-9'
+                      : hasDeckleEnvelopePhoto
+                        ? 'pt-3'
+                        : 'pt-4'
+                      }`}
                   >
-                    <path
-                      d="M 0 0 L 210 165 L 420 0"
-                      fill="none"
-                      stroke={coverHairlineColor}
-                      strokeWidth="1.5"
-                    />
-                    <path
-                      d="M 0 600 L 165 445 M 420 600 L 255 445"
-                      fill="none"
-                      stroke={coverHairlineColor}
-                      strokeWidth="1"
-                      opacity="0.65"
-                    />
-                  </svg>
-
-                  {/* Pattern overlays */}
-                  {(!design.coverImageFull || !design.coverImage) && design.coverPattern === 'stars' && (
-                    <div className="absolute inset-0 opacity-15 pointer-events-none rounded-r-xl" style={{ backgroundImage: 'radial-gradient(circle, white 10%, transparent 11%)', backgroundSize: '24px 24px' }} />
-                  )}
-                  {(!design.coverImageFull || !design.coverImage) && design.coverPattern === 'stripes' && (
-                    <div className="absolute inset-0 opacity-15 pointer-events-none rounded-r-xl" style={{ backgroundImage: 'linear-gradient(45deg, white 25%, transparent 25%, transparent 75%, white 75%, white)', backgroundSize: '30px 30px' }} />
-                  )}
-
-                  {/* Envelope Corners */}
-                  <div className="absolute top-3 left-3 w-3.5 h-3.5 border-t border-l pointer-events-none" style={{ borderColor: coverHairlineColor }} />
-                  <div className="absolute bottom-3 right-3 w-3.5 h-3.5 border-b border-r pointer-events-none" style={{ borderColor: coverHairlineColor }} />
-
-                  <div className="flex justify-between items-center relative z-10 gap-2">
-                    <span
-                      className="text-[8px] font-mono uppercase tracking-[0.18em] font-semibold truncate"
-                      style={{ color: coverSubInkColor }}
-                    >
-                      {activeTheme.name}
-                    </span>
                     {design.recipientName ? (
-                      <span
-                        className="text-[9px] font-medium px-2 py-0.5 rounded-full border truncate max-w-[125px]"
-                        style={{
-                          color: coverInkColor,
-                          borderColor: coverHairlineColor,
-                          backgroundColor: isLightCoverInk
-                            ? 'rgba(255,255,255,0.14)'
-                            : 'rgba(255,255,255,0.48)',
-                        }}
-                      >
-                        For {design.recipientName}
-                      </span>
+                      <>
+                        <span
+                          className="text-[9px] uppercase tracking-[0.28em] font-serif italic"
+                          style={{ color: coverSubInkColor, textShadow: coverTextShadow }}
+                        >
+                          For
+                        </span>
+                        <span
+                          className={`text-base sm:text-lg tracking-wide leading-tight truncate max-w-[85%] ${activePairing.headlineFontClass}`}
+                          style={{ color: coverInkColor, textShadow: coverTextShadow }}
+                        >
+                          {design.recipientName}
+                        </span>
+                      </>
                     ) : (
-                      <Gift size={13} style={{ color: coverSubInkColor }} />
+                      <span
+                        className="text-[10px] font-serif italic tracking-[0.24em]"
+                        style={{ color: coverSubInkColor, textShadow: coverTextShadow }}
+                      >
+                        {activeTheme.name}
+                      </span>
                     )}
                   </div>
 
-                  {/* Decorative core box */}
-                  <div className="flex-1 flex flex-col items-center justify-center gap-2.5 text-center py-2 relative z-20">
+                  {/* Decorative core box — seal aligns cleanly over the photographed flap apex when present */}
+                  <div
+                    className={`flex-1 flex flex-col items-center gap-3 text-center relative z-20 ${coverTextureUrl === '/assets/envelope/cover-midnight-obsidian.webp'
+                      ? 'justify-start pt-10'
+                      : hasDeckleEnvelopePhoto
+                        ? 'justify-start pt-8'
+                        : 'justify-center py-2'
+                      }`}
+                  >
                     {/* 1. Optional Framed Cover Photo */}
                     {design.coverImage && !design.coverImageFull && (
-                      <div className="h-24 w-20 rounded-lg border-2 border-white/90 shadow overflow-hidden bg-rose-50/20 rotate-[-1deg] relative group cursor-pointer mb-0.5 shrink-0">
+                      <div className="h-24 w-20 rounded-sm border-[3px] border-[#FCF9F3] shadow-[0_8px_20px_rgba(0,0,0,0.18)] overflow-hidden bg-stone-100 rotate-[-1.5deg] relative group cursor-pointer mb-0.5 shrink-0">
                         <img
                           src={design.coverImage}
                           alt="Cover keepsake photograph"
@@ -1128,7 +1173,7 @@ export default function CardOpeningSimulation({
                       </div>
                     )}
 
-                    {/* 2. Interactive Sculpted Wax Seal Trigger + Editable Cover Stamp */}
+                    {/* 2. Organic Hand-Pressed Wax Seal Trigger + Editable Cover Stamp */}
                     <div className="flex flex-col items-center gap-1.5 shrink-0 relative z-40">
                       <motion.button
                         type="button"
@@ -1136,21 +1181,27 @@ export default function CardOpeningSimulation({
                           e.stopPropagation();
                           handleOpenCardToggle();
                         }}
-                        whileHover={{ scale: 1.07 }}
-                        whileTap={{ scale: 0.93 }}
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.94 }}
                         aria-label="Tap the wax seal to open"
-                        className="relative h-14 w-14 rounded-full flex items-center justify-center animate-wax-pulse cursor-pointer select-none transition-shadow z-40"
+                        className="relative h-[62px] w-[62px] flex items-center justify-center cursor-pointer select-none transition-transform z-40"
                         style={{
                           transform: 'translateZ(6px)',
-                          background: `radial-gradient(circle at 32% 28%, ${activeTheme.waxColor} 0%, ${activeTheme.waxEdgeColor} 100%)`,
-                          border: `2px solid ${activeTheme.waxRimColor}`,
+                          borderRadius: '52% 48% 55% 45% / 46% 54% 48% 52%',
+                          background: `radial-gradient(circle at 32% 28%, rgba(255,255,255,0.12) 0%, transparent 44%), radial-gradient(circle at 46% 42%, ${activeTheme.waxColor} 0%, ${activeTheme.waxEdgeColor} 100%)`,
                           color: activeTheme.waxTextColor,
+                          boxShadow: '5px 10px 18px -4px rgba(24, 16, 10, 0.38), 1px 2px 5px rgba(0, 0, 0, 0.2), inset 0 1px 2px rgba(255, 255, 255, 0.14), inset -2px -4px 7px rgba(0, 0, 0, 0.32)',
                         }}
                         title="Tap the wax seal to open this card"
                       >
+                        {/* Recessed inner brass-stamp impression ring */}
                         <span
-                          className="absolute inset-1.5 rounded-full border pointer-events-none opacity-45"
-                          style={{ borderColor: activeTheme.waxTextColor }}
+                          className="absolute inset-[7px] rounded-full pointer-events-none"
+                          style={{
+                            border: `1px solid ${activeTheme.waxRimColor}`,
+                            opacity: 0.58,
+                            boxShadow: 'inset 0 1.5px 3px rgba(0,0,0,0.34), 0 1px 0 rgba(255,255,255,0.18)',
+                          }}
                         />
                         {design.coverStampImage ? (
                           <BlurUpImage
@@ -1162,8 +1213,8 @@ export default function CardOpeningSimulation({
                         ) : design.coverEmoji && design.coverEmoji !== 'none' ? (
                           <EmojiImage emoji={design.coverEmoji} className="h-7 w-7 pointer-events-none" />
                         ) : (
-                          <span className={`text-lg font-bold tracking-tight pointer-events-none ${activePairing.headlineFontClass}`}>
-                            {design.senderName?.[0]?.toUpperCase() || design.recipientName?.[0]?.toUpperCase() || '✦'}
+                          <span className={`text-xl font-serif font-semibold tracking-tight pointer-events-none ${activePairing.headlineFontClass}`}>
+                            {design.senderName?.[0]?.toUpperCase() || design.recipientName?.[0]?.toUpperCase() || 'W'}
                           </span>
                         )}
                       </motion.button>
@@ -1175,13 +1226,13 @@ export default function CardOpeningSimulation({
                             e.stopPropagation();
                             setIsEmojiPickerOpen(true);
                           }}
-                          className="px-2 py-0.5 rounded-full text-[9px] font-bold border transition cursor-pointer"
+                          className="px-2 py-0.5 rounded-full text-[9px] font-bold border transition cursor-pointer backdrop-blur-[2px]"
                           style={{
                             color: coverInkColor,
                             borderColor: coverHairlineColor,
                             backgroundColor: isLightCoverInk
-                              ? 'rgba(255,255,255,0.14)'
-                              : 'rgba(255,255,255,0.48)',
+                              ? 'rgba(20,18,16,0.34)'
+                              : 'rgba(255,252,246,0.68)',
                           }}
                           title="Customize wax emblem or cover photo stamp"
                         >
@@ -1190,18 +1241,21 @@ export default function CardOpeningSimulation({
                       )}
                     </div>
 
-                    <div className="space-y-1 w-full relative z-30" onClick={(e) => e.stopPropagation()}>
+                    <div
+                      className={`space-y-1.5 w-full relative z-30 ${hasDeckleEnvelopePhoto ? 'mt-5' : 'mt-1'}`}
+                      onClick={(e) => e.stopPropagation()}
+                    >
                       {readOnly ? (
                         <>
                           <h2
-                            className={`text-base font-bold tracking-wide leading-tight ${activePairing.headlineFontClass}`}
-                            style={{ color: coverInkColor }}
+                            className={`text-[19px] font-bold tracking-[0.01em] leading-snug px-2 ${activePairing.headlineFontClass}`}
+                            style={{ color: coverInkColor, textShadow: coverTextShadow }}
                           >
                             {currentCoverTitle}
                           </h2>
                           <p
-                            className={`text-[10px] tracking-wide ${activePairing.bodyFontClass}`}
-                            style={{ color: coverSubInkColor }}
+                            className={`text-[11px] italic tracking-wide px-2 ${activePairing.bodyFontClass}`}
+                            style={{ color: coverSubInkColor, textShadow: coverTextShadow }}
                           >
                             {currentCoverSubtitle}
                           </p>
@@ -1216,10 +1270,10 @@ export default function CardOpeningSimulation({
                             onChange={(e) => {
                               updateDesignField('coverTitle', e.target.value);
                             }}
-                            style={{ color: coverInkColor }}
-                            className={`w-full text-center text-xs font-bold tracking-wide border border-transparent rounded-md px-1 py-0.5 focus:outline-none ${activePairing.headlineFontClass} ${isLightCoverInk
-                              ? 'bg-white/15 hover:bg-white/25 focus:bg-black/35 focus:border-white/40 placeholder-white/65'
-                              : 'bg-black/5 hover:bg-black/10 focus:bg-white/75 focus:border-stone-400/50 placeholder-stone-500'
+                            style={{ color: coverInkColor, textShadow: coverTextShadow }}
+                            className={`w-full text-center text-sm font-bold tracking-wide border border-transparent rounded-md px-1.5 py-0.5 focus:outline-none ${activePairing.headlineFontClass} ${isLightCoverInk
+                              ? 'bg-black/20 hover:bg-black/30 focus:bg-black/45 focus:border-white/40 placeholder-white/70'
+                              : 'bg-white/35 hover:bg-white/55 focus:bg-white/80 focus:border-stone-400/50 placeholder-stone-500'
                               }`}
                           />
                           <input
@@ -1230,10 +1284,10 @@ export default function CardOpeningSimulation({
                             onChange={(e) => {
                               updateDesignField('coverSubtitle', e.target.value);
                             }}
-                            style={{ color: coverSubInkColor }}
-                            className={`w-full text-center text-[10px] tracking-wide italic border border-transparent rounded-md px-1 py-0.5 focus:outline-none ${activePairing.bodyFontClass} ${isLightCoverInk
-                              ? 'bg-white/15 hover:bg-white/25 focus:bg-black/35 focus:border-white/40 placeholder-white/65'
-                              : 'bg-black/5 hover:bg-black/10 focus:bg-white/75 focus:border-stone-400/50 placeholder-stone-500'
+                            style={{ color: coverSubInkColor, textShadow: coverTextShadow }}
+                            className={`w-full text-center text-[10px] tracking-wide italic border border-transparent rounded-md px-1.5 py-0.5 focus:outline-none ${activePairing.bodyFontClass} ${isLightCoverInk
+                              ? 'bg-black/20 hover:bg-black/30 focus:bg-black/45 focus:border-white/40 placeholder-white/65'
+                              : 'bg-white/35 hover:bg-white/55 focus:bg-white/80 focus:border-stone-400/50 placeholder-stone-500'
                               }`}
                           />
                         </div>
@@ -1241,15 +1295,15 @@ export default function CardOpeningSimulation({
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-center relative z-10 gap-2.5">
-                    <div className="h-[1px] flex-1" style={{ backgroundColor: coverHairlineColor }} />
+                  <div className="flex items-center justify-center relative z-10 gap-2.5 pb-1.5">
+                    <div className="h-px w-7" style={{ backgroundColor: coverHairlineColor }} />
                     <span
-                      className="text-[8px] uppercase tracking-[0.16em] font-mono font-bold whitespace-nowrap"
-                      style={{ color: coverInkColor }}
+                      className="text-[10px] font-serif italic tracking-[0.14em] whitespace-nowrap"
+                      style={{ color: coverSubInkColor, textShadow: coverTextShadow }}
                     >
-                      Tap the wax seal to open
+                      Break the seal to open
                     </span>
-                    <div className="h-[1px] flex-1" style={{ backgroundColor: coverHairlineColor }} />
+                    <div className="h-px w-7" style={{ backgroundColor: coverHairlineColor }} />
                   </div>
                 </div>
 

@@ -206,7 +206,7 @@ export default function About() {
           <span>Publishing &amp; Commercial Ethics Disclosure</span>
         </h3>
         <p className="text-stone-700 font-light leading-relaxed">
-          Standard card templates, <code>/weddings</code> pages, and greeting unboxing stay ad-free. Optional third-party sponsor ads appear only inside the Handwritten Card studio when you choose to unlock and share a handwritten card. We enforce strict ad standards and never mislead our visitors. For direct brand partnerships or advertising inquiries, contact our advertising team at <a href={`tel:${AD_CONTACT_PHONE.replace(/\s+/g, '')}`} className="text-amber-800 font-semibold underline font-mono">{AD_CONTACT_PHONE}</a>.
+          Standard card templates, <code>/weddings</code> pages, and greeting unboxing stay ad-free. Optional third-party sponsor ads appear only inside the Doodles studio when you choose to unlock and share a doodle. We enforce strict ad standards and never mislead our visitors. For direct brand partnerships or advertising inquiries, contact our advertising team at <a href={`tel:${AD_CONTACT_PHONE.replace(/\s+/g, '')}`} className="text-amber-800 font-semibold underline font-mono">{AD_CONTACT_PHONE}</a>.
         </p>
       </section>
 

@@ -1,21 +1,37 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Mail } from 'lucide-react';
+import { Menu, Moon, Sun, X, Mail } from 'lucide-react';
 import { CatHeartLogo } from './CatHeartLogo';
 import { useSiteConfig } from '../context/SiteConfigContext';
 import { prefetchRoute } from '../utils/prefetchRoutes';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isDark, setIsDark] = useState<boolean>(() => {
+    if (typeof document === 'undefined') return false;
+    return document.documentElement.classList.contains('dark');
+  });
   const location = useLocation();
   const { siteConfig } = useSiteConfig();
   const siteName = siteConfig?.branding?.siteName || 'PreciousWishes';
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    document.documentElement.classList.toggle('dark', isDark);
+    try {
+      window.localStorage.setItem('pw_theme', isDark ? 'dark' : 'light');
+    } catch {
+      // ignore storage errors
+    }
+  }, [isDark]);
+
+  const toggleTheme = () => setIsDark((prev) => !prev);
 
   const navItems = [
     { label: 'Home', path: '/' },
     { label: 'Templates', path: '/templates' },
     { label: 'Weddings', path: '/weddings' },
-    { label: 'Christmas', path: '/christmas', isFestive: true },
+    { label: 'Doodles', path: '/doodles', isDoodles: true },
     { label: 'Quick Wish', path: '/quick', isQuick: true },
     { label: 'Wishes', path: '/wishes' },
     { label: 'FAQ', path: '/faq' },
@@ -48,7 +64,7 @@ export default function Navbar() {
         {/* DESKTOP NAV */}
         <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-1 bg-stone-200/55 p-1 rounded-full border border-stone-200/70 shrink-0">
           {navItems.map((item) => {
-            if (item.isFestive) {
+            if (item.isDoodles) {
               return (
                 <Link
                   key={item.path}
@@ -57,8 +73,8 @@ export default function Navbar() {
                   onFocus={() => prefetchRoute(item.path)}
                   className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold tracking-wide transition-all duration-200 cursor-pointer border whitespace-nowrap shrink-0 ${
                     isActive(item.path)
-                      ? 'bg-gradient-to-r from-red-900 via-stone-900 to-emerald-900 text-amber-200 border-amber-400/80 shadow-xs'
-                      : 'bg-red-50 hover:bg-red-100 text-red-800 border-red-200/80'
+                      ? 'bg-gradient-to-r from-amber-400 to-rose-400 text-stone-950 border-amber-400 shadow-xs'
+                      : 'bg-rose-50 hover:bg-rose-100 text-rose-800 border-rose-200/80'
                   }`}
                 >
                   <span>{item.label}</span>
@@ -102,33 +118,53 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* PRIMARY DESKTOP CTA */}
-        <div className="hidden lg:flex items-center gap-3 shrink-0">
+        {/* PRIMARY DESKTOP CTA + THEME TOGGLE */}
+        <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={isDark ? 'Light mode' : 'Dark mode'}
+            className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-full border border-stone-200 bg-white text-stone-700 hover:text-stone-950 hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900 dark:text-amber-300 dark:hover:bg-stone-800 transition cursor-pointer active:scale-95"
+          >
+            {isDark ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
           <Link
             to="/create"
             onMouseEnter={() => prefetchRoute('/create')}
             onFocus={() => prefetchRoute('/create')}
-            className="inline-flex items-center gap-2 rounded-full bg-stone-900 px-5 py-2 text-xs font-semibold text-stone-50 hover:bg-stone-800 transition-all duration-150 cursor-pointer shadow-xs active:scale-95 border border-stone-800 whitespace-nowrap"
+            className="inline-flex items-center gap-2 rounded-full bg-stone-900 px-5 py-2 text-xs font-semibold text-stone-50 hover:bg-stone-800 dark:bg-amber-400 dark:text-stone-950 dark:hover:bg-amber-300 transition-all duration-150 cursor-pointer shadow-xs active:scale-95 border border-stone-800 dark:border-amber-300 whitespace-nowrap"
           >
-            <Mail size={13} className="text-amber-400 shrink-0" />
+            <Mail size={13} className="text-amber-400 dark:text-stone-950 shrink-0" />
             <span>Design a Card</span>
           </Link>
         </div>
 
-        {/* MOBILE / TABLET TRIGGER */}
-        <button
-          type="button"
-          onClick={() => setIsOpen(!isOpen)}
-          className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl border border-stone-200 bg-white text-stone-700 hover:text-stone-900 hover:border-stone-300 transition lg:hidden cursor-pointer active:scale-95"
-          aria-label="Toggle Navigation Menu"
-        >
-          {isOpen ? <X size={18} /> : <Menu size={18} />}
-        </button>
+        {/* MOBILE / TABLET ACTIONS */}
+        <div className="flex items-center gap-2 lg:hidden shrink-0">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={isDark ? 'Light mode' : 'Dark mode'}
+            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl border border-stone-200 bg-white text-stone-700 hover:text-stone-900 dark:border-stone-700 dark:bg-stone-900 dark:text-amber-300 transition cursor-pointer active:scale-95"
+          >
+            {isDark ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+          <button
+            type="button"
+            onClick={() => setIsOpen(!isOpen)}
+            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl border border-stone-200 bg-white text-stone-700 hover:text-stone-900 hover:border-stone-300 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 transition cursor-pointer active:scale-95"
+            aria-label="Toggle Navigation Menu"
+          >
+            {isOpen ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
       </div>
 
       {/* MOBILE DRAWER */}
       {isOpen && (
-        <div className="lg:hidden border-t border-stone-200 bg-stone-50 px-4 py-4 space-y-4 animate-fadeIn shadow-lg">
+        <div className="lg:hidden border-t border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950 px-4 py-4 space-y-4 animate-fadeIn shadow-lg">
           <div className="space-y-2">
             <span className="px-1 text-[10px] font-mono font-bold uppercase tracking-wider text-stone-500 block">
               Start Creating
@@ -150,11 +186,11 @@ export default function Navbar() {
                 10s Quick Wish
               </Link>
               <Link
-                to="/christmas"
+                to="/doodles"
                 onClick={() => setIsOpen(false)}
-                className="flex items-center justify-center rounded-xl px-3 py-2.5 text-xs font-bold text-red-100 bg-gradient-to-r from-red-950 to-emerald-950 border border-red-500/50"
+                className="flex items-center justify-center rounded-xl px-3 py-2.5 text-xs font-bold text-rose-900 bg-rose-50 border border-rose-200/80"
               >
-                <span>Christmas Card</span>
+                <span>Doodles</span>
               </Link>
             </div>
           </div>

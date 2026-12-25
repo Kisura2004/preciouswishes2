@@ -346,6 +346,8 @@ export const RESERVED_WEDDING_SLUGS = new Set<string>([
   'create',
   'curation',
   'curation-log',
+  'doodle',
+  'doodles',
   'editorial-policy',
   'faq',
   'father-day',

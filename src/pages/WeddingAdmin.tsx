@@ -873,7 +873,7 @@ export default function WeddingAdmin() {
                     {[
                       { label: 'Total Created', value: cardAnalytics.totalCards },
                       { label: 'Total Opens', value: cardAnalytics.totalViews },
-                      { label: 'Hand Written', value: cardAnalytics.handwrittenCards },
+                      { label: 'Doodles', value: cardAnalytics.handwrittenCards },
                       { label: 'Last 24h', value: cardAnalytics.created24h },
                       { label: 'Last 7 Days', value: cardAnalytics.created7d },
                       { label: 'Last 30 Days', value: cardAnalytics.created30d },

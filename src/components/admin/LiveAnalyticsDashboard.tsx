@@ -281,7 +281,7 @@ export default function LiveAnalyticsDashboard() {
             tone: 'bg-rose-50 text-rose-700',
           },
           {
-            label: 'Hand Written',
+            label: 'Doodles',
             value: summary?.cards.handwrittenCards ?? '—',
             sub: 'Personal note cards',
             icon: PenTool,

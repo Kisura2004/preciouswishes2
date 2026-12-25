@@ -10,8 +10,7 @@ export default function Footer() {
 
   const exploreLinks = [
     { label: 'Templates Gallery', path: '/templates' },
-    { label: 'Christmas Cards', path: '/christmas' },
-    { label: 'Hand Written Card', path: '/christmas/handwritten' },
+    { label: 'Doodles', path: '/doodles' },
     { label: 'Quick Wish Maker', path: '/quick' },
     { label: 'Card Design Studio', path: '/create' },
     { label: 'Wishes Library', path: '/wishes' },

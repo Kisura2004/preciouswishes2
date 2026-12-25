@@ -11,7 +11,7 @@ export default function PrivacyPolicy() {
       "@context": "https://schema.org",
       "@type": "WebPage",
       "name": "Privacy Policy | PreciousWishes",
-      "description": "Comprehensive privacy policy for PreciousWishes, detailing zero data storage of personal cards, optional Handwritten Card third-party ad disclosures, GDPR, and CCPA compliance.",
+      "description": "Comprehensive privacy policy for PreciousWishes, detailing private non-indexed share links, optional Doodles third-party ad disclosures, GDPR, and CCPA compliance.",
       "url": "https://preciouswishes.com/privacy-policy"
     },
     {
@@ -26,7 +26,7 @@ export default function PrivacyPolicy() {
 
   useDocumentMetadata({
     title: "Privacy Policy & Cookie Disclosures",
-    description: "Read the PreciousWishes Privacy Policy. Standard cards are ad-free, with clear third-party disclosures for optional Handwritten Cards, GDPR, and CCPA.",
+    description: "Read the PreciousWishes Privacy Policy. Standard cards are ad-free, with clear third-party disclosures for optional Doodles, GDPR, and CCPA.",
     keywords: "privacy policy, zero data collection, third-party ad disclosures, gdpr compliant ecard, ccpa privacy, safe digital greeting cards",
     canonicalUrl: "https://preciouswishes.com/privacy-policy",
     structuredData
@@ -60,7 +60,7 @@ export default function PrivacyPolicy() {
           <span>At a Glance: Our Privacy Commitment</span>
         </h2>
         <p className="text-xs text-stone-700 leading-relaxed font-light">
-          PreciousWishes requires <strong>no user accounts</strong> and never sells personal information. Standard card templates, wedding invitations, and opened greetings are ad-free. Shared card data is stored solely to render your private unlisted share link (<code>noindex</code>) and is never publicly indexed. Optional third-party advertising partners load only when you choose to unlock the Handwritten Card feature.
+          PreciousWishes requires <strong>no user accounts</strong> and never sells personal information. Standard card templates, wedding invitations, and opened greetings are ad-free. Shared card data is stored solely to render your private unlisted share link (<code>noindex</code>) and is never publicly indexed. Optional third-party advertising partners load only when you choose to unlock Doodles.
         </p>
       </div>
 
@@ -91,7 +91,7 @@ export default function PrivacyPolicy() {
           <li><strong>No Recipient Email Tracking:</strong> When you share a card, you transmit the direct link via your chosen messenger (WhatsApp, iMessage, SMS, or email). We do not collect or monitor who opens your card.</li>
         </ul>
         <p className="text-xs text-stone-600 font-light leading-relaxed">
-          To prevent abuse of the optional Handwritten Card unlock flow, anonymous, non-personal unlock tokens and timestamps are temporarily stored in Supabase solely to verify that a Handwritten Card unlock completed.
+          To prevent abuse of the optional Doodles unlock flow, anonymous, non-personal unlock tokens and timestamps are temporarily stored in Supabase solely to verify that a Doodles unlock completed.
         </p>
       </section>
 
@@ -109,20 +109,20 @@ export default function PrivacyPolicy() {
         </ul>
       </section>
 
-      {/* SECTION 4: THIRD-PARTY ADVERTISING & HANDWRITTEN CARD UNLOCKS */}
+      {/* SECTION 4: THIRD-PARTY ADVERTISING & DOODLES UNLOCKS */}
       <section className="space-y-4 rounded-2xl bg-stone-50 p-6 border border-stone-200">
         <div className="flex items-center gap-2">
           <Globe size={18} className="text-amber-700" />
           <h2 className="text-base font-serif font-bold text-stone-900">
-            4. Third-Party Advertising Partners &amp; Handwritten Card Cookies
+            4. Third-Party Advertising Partners &amp; Doodles Cookies
           </h2>
         </div>
         <p className="text-xs text-stone-600 font-light leading-relaxed">
-          Standard greeting card templates, <code>/weddings</code> pages, and opened shared cards do not display ads. Optional third-party advertising scripts and cookies are used solely when you choose to watch a short sponsor clip or open a sponsor link to unlock the Handwritten Card feature (via partners such as <strong>HilltopAds Video VAST / Direct Link</strong>).
+          Standard greeting card templates, <code>/weddings</code> pages, and opened shared cards do not display ads. Optional third-party advertising scripts and cookies are used solely when you choose to watch a short sponsor clip or open a sponsor link to unlock Doodles (via partners such as <strong>HilltopAds Video VAST / Direct Link</strong>).
         </p>
         <ul className="space-y-2 text-xs text-stone-600 font-light list-disc pl-5">
           <li>
-            <strong>Scope of Third-Party Ads:</strong> Third-party advertising scripts load only inside the Handwritten Card unlock dialog after you choose to proceed.
+            <strong>Scope of Third-Party Ads:</strong> Third-party advertising scripts load only inside the Doodles unlock dialog after you choose to proceed.
           </li>
           <li>
             <strong>Cookies &amp; Technical Signals:</strong> When an optional sponsor video or Direct Link opens, the advertising partner may set cookies or receive standard technical signals such as your IP address and browser user agent to deliver and measure the ad.

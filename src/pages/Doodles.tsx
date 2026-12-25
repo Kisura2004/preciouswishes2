@@ -18,25 +18,24 @@ import {
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { trackCustomEvent } from '../hooks/usePageTracker';
 import { createShortCard, fetchCardBySlug } from '../lib/cardApi';
-import { SnowfallAnimationLayer } from '../components/ChristmasAssets';
 import RewardedAdModal from '../components/RewardedAdModal';
 
-const HW_DRAFT_KEY = 'pw_hw_draft_id';
-const hwUnlockKey = (draftId: string) => `pw_hw_unlocked_${draftId}`;
+const DOODLE_DRAFT_KEY = 'pw_doodle_draft_id';
+const doodleUnlockKey = (draftId: string) => `pw_doodle_unlocked_${draftId}`;
 
 function getOrCreateDraftId(): string {
-  if (typeof window === 'undefined') return 'hw_ssr';
+  if (typeof window === 'undefined') return 'doodle_ssr';
   try {
-    const existing = window.sessionStorage.getItem(HW_DRAFT_KEY);
+    const existing = window.sessionStorage.getItem(DOODLE_DRAFT_KEY);
     if (existing && existing.length >= 8) return existing;
     const generated =
       typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
-        ? `hw_${crypto.randomUUID()}`
-        : `hw_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
-    window.sessionStorage.setItem(HW_DRAFT_KEY, generated);
+        ? `doodle_${crypto.randomUUID()}`
+        : `doodle_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+    window.sessionStorage.setItem(DOODLE_DRAFT_KEY, generated);
     return generated;
   } catch {
-    return `hw_${Date.now()}`;
+    return `doodle_${Date.now()}`;
   }
 }
 
@@ -53,28 +52,30 @@ interface Stroke {
 }
 
 const INK_COLORS = [
-  { id: 'charcoal', label: 'Charcoal Ink', value: '#1C1917' },
-  { id: 'pine', label: 'Deep Pine', value: '#1B4332' },
-  { id: 'crimson', label: 'Crimson', value: '#8B1E2E' },
-  { id: 'gold', label: 'Antique Gold', value: '#9A6E28' },
+  { id: 'charcoal', label: 'Charcoal', value: '#1C1917' },
+  { id: 'coral', label: 'Coral Pink', value: '#E11D48' },
+  { id: 'amber', label: 'Sunny Amber', value: '#D97706' },
+  { id: 'sky', label: 'Sky Blue', value: '#0284C7' },
+  { id: 'meadow', label: 'Meadow Green', value: '#059669' },
+  { id: 'berry', label: 'Berry Purple', value: '#7C3AED' },
 ] as const;
 
 const PEN_SIZES = [
-  { id: 'fine', label: 'Fine', value: 3 },
-  { id: 'medium', label: 'Medium', value: 5.5 },
-  { id: 'bold', label: 'Bold', value: 9.5 },
+  { id: 'thin', label: 'Thin', value: 3 },
+  { id: 'medium', label: 'Medium', value: 6 },
+  { id: 'bold', label: 'Bold', value: 11 },
 ] as const;
 
-// Fixed logical stationery dimensions — consistent across every phone, tablet & desktop browser
+// Fixed logical sketchbook dimensions so every phone, tablet & desktop matches
 const CANVAS_WIDTH = 1000;
 const CANVAS_HEIGHT = 1250;
-const CARD_BG = '#FCF8EF';
+const CARD_BG = '#FFFDF9';
 
 // Audio compression limits for fast loading & universal browser playback
-const MAX_UPLOAD_MP3_BYTES = 15 * 1024 * 1024; // Accept up to 15 MB input and compress automatically
-const KEEP_RAW_MP3_BYTES = 1.2 * 1024 * 1024; // Keep small MP3s untouched (already compact & fast)
-const TARGET_SAMPLE_RATE = 16000; // Clean voice/music clarity at compact size
-const MAX_COMPRESSED_SECONDS = 45; // Trims oversized tracks with smooth fade-out so links load fast
+const MAX_UPLOAD_MP3_BYTES = 15 * 1024 * 1024;
+const KEEP_RAW_MP3_BYTES = 1.2 * 1024 * 1024;
+const TARGET_SAMPLE_RATE = 16000;
+const MAX_COMPRESSED_SECONDS = 45;
 
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
@@ -84,7 +85,7 @@ function formatBytes(bytes: number): string {
 
 function encodeMonoWavDataUrl(buffer: AudioBuffer): string {
   const numSamples = buffer.length;
-  const dataSize = numSamples * 2; // 16-bit mono PCM
+  const dataSize = numSamples * 2;
   const arrayBuffer = new ArrayBuffer(44 + dataSize);
   const view = new DataView(arrayBuffer);
 
@@ -98,13 +99,13 @@ function encodeMonoWavDataUrl(buffer: AudioBuffer): string {
   view.setUint32(4, 36 + dataSize, true);
   writeStr(8, 'WAVE');
   writeStr(12, 'fmt ');
-  view.setUint32(16, 16, true); // PCM chunk size
-  view.setUint16(20, 1, true); // PCM format
-  view.setUint16(22, 1, true); // Mono
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true);
   view.setUint32(24, buffer.sampleRate, true);
-  view.setUint32(28, buffer.sampleRate * 2, true); // Byte rate
-  view.setUint16(32, 2, true); // Block align
-  view.setUint16(34, 16, true); // Bits per sample
+  view.setUint32(28, buffer.sampleRate * 2, true);
+  view.setUint16(32, 2, true);
+  view.setUint16(34, 16, true);
   writeStr(36, 'data');
   view.setUint32(40, dataSize, true);
 
@@ -116,7 +117,6 @@ function encodeMonoWavDataUrl(buffer: AudioBuffer): string {
     offset += 2;
   }
 
-  // Convert ArrayBuffer to base64 in chunks to avoid call-stack limits
   const bytes = new Uint8Array(arrayBuffer);
   let binary = '';
   const chunk = 0x8000;
@@ -127,7 +127,6 @@ function encodeMonoWavDataUrl(buffer: AudioBuffer): string {
 }
 
 async function compressAudioForFastLoad(file: File): Promise<{ dataUrl: string; sizeLabel: string }> {
-  // Small MP3s are already smaller than PCM WAV — keep them directly
   if (file.size <= KEEP_RAW_MP3_BYTES) {
     const dataUrl = await new Promise<string>((resolve, reject) => {
       const reader = new FileReader();
@@ -138,8 +137,6 @@ async function compressAudioForFastLoad(file: File): Promise<{ dataUrl: string; 
     return { dataUrl, sizeLabel: formatBytes(file.size) };
   }
 
-  // Larger files: decode & downsample to mono 16 kHz (capped at 45s with smooth fade-out)
-  // WAV plays natively in 100% of browsers (Chrome, Safari/iOS, Firefox, Edge).
   const rawBuffer = await file.arrayBuffer();
   const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
   const decodeCtx = new AudioCtx();
@@ -157,7 +154,6 @@ async function compressAudioForFastLoad(file: File): Promise<{ dataUrl: string; 
   const src = offline.createBufferSource();
   src.buffer = decoded;
 
-  // Apply gentle 1.5s fade-out if track was trimmed
   const gain = offline.createGain();
   gain.gain.setValueAtTime(1, 0);
   if (decoded.duration > MAX_COMPRESSED_SECONDS && durationSec > 2) {
@@ -198,69 +194,59 @@ function sanitizeAudioSource(raw: string): string {
   return '';
 }
 
-const HANDWRITTEN_FAQS = [
+const DOODLE_FAQS = [
   {
-    q: 'How can I use this to say sorry to my girlfriend?',
-    a: 'Write a sincere apology in your own handwriting, attach a song that means something to both of you, and send the private link. It reveals slowly so your words arrive softly.',
+    q: 'What can I draw and send with Doodles?',
+    a: 'Sketch silly smiley faces, little hearts, flowers, inside jokes, quick apologies, or sweet love notes and send them as a cheerful private link.',
   },
   {
-    q: 'What creative notes do couples write here?',
-    a: 'Couples use it for making up after a disagreement, late night love notes, long distance reminders, morning birthday messages, anniversary letters, and quiet thank you notes.',
+    q: 'Can I attach a song to my doodle?',
+    a: 'Yes. Upload an MP3 file or paste a direct MP3 link. Your song plays as the doodle slowly reveals from top to bottom.',
   },
   {
-    q: 'Can I add a personal song to the card?',
-    a: 'Yes. Upload an MP3 file or paste a direct MP3 link. The music plays automatically as your handwriting fades in from top to bottom.',
+    q: 'Does it work smoothly on phones and computers?',
+    a: 'Yes. Draw with a finger, stylus, or mouse, and recipients open your doodle right inside any browser with no app or account needed.',
   },
   {
-    q: 'Does the card reveal work on any phone?',
-    a: 'Yes. Recipients open your link in any mobile or desktop browser with no app or account needed.',
+    q: 'Is Doodles free to share?',
+    a: 'Yes. Drawing is free. Watch one short sponsor clip per doodle draft to unlock and generate your private share link.',
   },
   {
-    q: 'Is the hand written card free to share?',
-    a: 'Yes. Creating your card is free. Watch one short sponsor clip per card draft to unlock and generate your private share link.',
-  },
-  {
-    q: 'Can I keep the note private between us?',
-    a: 'Yes. Shared note links are marked noindex so search engines never list your personal message.',
+    q: 'Are shared doodle links private?',
+    a: 'Yes. Shared doodle links carry noindex tags so search engines exclude your personal drawings.',
   },
 ];
 
-const COUPLE_IDEAS = [
+const DOODLE_IDEAS = [
   {
-    title: 'A softer way to say sorry',
-    text: 'When a plain text feels too cold, send your real handwriting with a song she loves.',
+    title: 'Sweet morning smiles',
+    text: 'Sketch a tiny sun, coffee cup, or goofy heart so your favorite person wakes up smiling.',
   },
   {
-    title: 'Long distance mornings',
-    text: 'Leave a quiet note before sleep so she wakes up to your words and music.',
+    title: 'Soft little apologies',
+    text: 'Say sorry with a cute drawing and a song that means something to both of you.',
   },
   {
-    title: 'Anniversaries and small promises',
-    text: 'Turn a favorite memory, inside joke, or simple promise into a note she can revisit.',
+    title: 'Inside jokes & giggles',
+    text: 'Turn a silly memory or stick figure moment into a shareable surprise on WhatsApp.',
   },
   {
-    title: 'Birthday and holiday surprises',
-    text: 'Share a personal hand written link straight on WhatsApp with no app needed.',
+    title: 'Long distance hugs',
+    text: 'Send a quick warm doodle across the miles whenever a plain text feels too small.',
   },
 ];
 
-const SHORT_STARTERS = [
-  'I am truly sorry for earlier. I listened, I care about your heart, and I love you.',
-  'No matter how far apart we are tonight, you are still my favorite thought before sleep.',
-  'Thank you for staying patient with me. I promise to keep showing up for you every day.',
-];
-
-export default function ChristmasHandwritten() {
+export default function Doodles() {
   const [searchParams] = useSearchParams();
   const sharedSlug = (searchParams.get('c') || '').trim();
 
   useDocumentMetadata({
-    title: 'Hand Written Card for Couples & Sorry Notes | PreciousWishes',
+    title: 'Send Cheerful Doodles to Loved Ones | PreciousWishes',
     description:
-      'Write a heartfelt hand written card to say sorry to your girlfriend or send a romantic love note with your own MP3 song. Share privately on WhatsApp.',
+      'Draw cheerful doodles, cute sketches, and sweet notes for someone you love. Add an optional MP3 song and send a private reveal link on WhatsApp.',
     keywords:
-      'hand written card online, sorry card for girlfriend, romantic love letter link, thoughtful apology note for her, couple greeting card with music, long distance love note, handwritten note whatsapp, preciouswishes',
-    canonicalUrl: 'https://preciouswishes.com/christmas/handwritten',
+      'send doodles online, cute doodle maker, draw a note for girlfriend, cheerful doodle card, love doodle link, drawing card with music, private doodle share, preciouswishes',
+    canonicalUrl: 'https://preciouswishes.com/doodles',
     noindex: Boolean(sharedSlug),
     structuredData: sharedSlug
       ? undefined
@@ -268,7 +254,7 @@ export default function ChristmasHandwritten() {
           {
             '@context': 'https://schema.org',
             '@type': 'FAQPage',
-            mainEntity: HANDWRITTEN_FAQS.map((item) => ({
+            mainEntity: DOODLE_FAQS.map((item) => ({
               '@type': 'Question',
               name: item.q,
               acceptedAnswer: {
@@ -280,7 +266,7 @@ export default function ChristmasHandwritten() {
         ],
   });
 
-  // Shared card viewer state
+  // Shared doodle viewer state
   const [loadingShared, setLoadingShared] = useState<boolean>(Boolean(sharedSlug));
   const [sharedImageUrl, setSharedImageUrl] = useState<string>('');
   const [sharedAudioSrc, setSharedAudioSrc] = useState<string>('');
@@ -299,7 +285,7 @@ export default function ChristmasHandwritten() {
   const strokesRef = useRef<Stroke[]>([]);
   const activeStrokeRef = useRef<Stroke | null>(null);
   const [hasInk, setHasInk] = useState<boolean>(false);
-  const [inkColor, setInkColor] = useState<string>(INK_COLORS[0].value);
+  const [inkColor, setInkColor] = useState<string>(INK_COLORS[1].value);
   const [penSize, setPenSize] = useState<number>(PEN_SIZES[1].value);
   const [isErasing, setIsErasing] = useState<boolean>(false);
   const [eraserCursor, setEraserCursor] = useState<{ x: number; y: number; size: number } | null>(null);
@@ -311,7 +297,7 @@ export default function ChristmasHandwritten() {
   const isRightPanningRef = useRef<boolean>(false);
   const lastPanPointRef = useRef<StrokePoint | null>(null);
 
-  // Optional custom MP3 track (upload .mp3 with automatic compression OR paste direct .mp3 URL)
+  // Optional custom MP3 track
   const mp3InputRef = useRef<HTMLInputElement | null>(null);
   const [audioDataOrUrl, setAudioDataOrUrl] = useState<string>('');
   const [audioFileLabel, setAudioFileLabel] = useState<string>('');
@@ -324,12 +310,12 @@ export default function ChristmasHandwritten() {
   const [shareError, setShareError] = useState<string>('');
   const [copied, setCopied] = useState<boolean>(false);
 
-  // Rewarded ad unlock state (persisted per draftId so users watch only once per card)
+  // Rewarded ad unlock state (persisted per draftId so users watch only once per doodle)
   const [draftId] = useState<string>(() => getOrCreateDraftId());
   const [isUnlocked, setIsUnlocked] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     try {
-      return window.localStorage.getItem(hwUnlockKey(getOrCreateDraftId())) === '1';
+      return window.localStorage.getItem(doodleUnlockKey(getOrCreateDraftId())) === '1';
     } catch {
       return false;
     }
@@ -337,7 +323,7 @@ export default function ChristmasHandwritten() {
   const [rewardModalOpen, setRewardModalOpen] = useState<boolean>(false);
   const [pendingPublish, setPendingPublish] = useState<boolean>(false);
 
-  // Fetch card metadata + image + audio URL, then preload & decode image before starting reveal
+  // Fetch shared doodle metadata + image + audio, then pre-decode before reveal
   useEffect(() => {
     if (!sharedSlug) {
       setLoadingShared(false);
@@ -378,7 +364,6 @@ export default function ChristmasHandwritten() {
             setAudioReady(true);
           }
 
-          // Pre-decode image in memory so it renders instantaneously on frame 1
           const preloadImg = new Image();
           preloadImg.decoding = 'sync';
           preloadImg.src = imgUrl;
@@ -392,11 +377,11 @@ export default function ChristmasHandwritten() {
             preloadImg.onerror = markDecoded;
           }
         } else {
-          setSharedError('This hand written card could not be found.');
+          setSharedError('This doodle could not be found.');
         }
       })
       .catch(() => {
-        if (!cancelled) setSharedError('Could not load this hand written card.');
+        if (!cancelled) setSharedError('Could not load this doodle.');
       })
       .finally(() => {
         if (!cancelled) setLoadingShared(false);
@@ -407,7 +392,7 @@ export default function ChristmasHandwritten() {
     };
   }, [sharedSlug]);
 
-  // Wait for audio to buffer enough to play smoothly with fast safety timeout
+  // Wait for audio to buffer with a fast safety timeout
   useEffect(() => {
     if (!sharedSlug || !sharedAudioSrc || loadingShared) return;
     const audio = audioRef.current;
@@ -432,7 +417,7 @@ export default function ChristmasHandwritten() {
     };
   }, [sharedSlug, sharedAudioSrc, loadingShared]);
 
-  // Start audio playback AND 8s top-to-bottom fade-in on the exact same frame once ready
+  // Sync audio playback with the 8s top-to-bottom doodle reveal
   useEffect(() => {
     if (!sharedSlug || !sharedImageUrl || loadingShared || startedRef.current) return;
     if (!imageReady || !audioReady) return;
@@ -466,7 +451,7 @@ export default function ChristmasHandwritten() {
     };
   }, [sharedSlug, sharedImageUrl, sharedAudioSrc, loadingShared, imageReady, audioReady]);
 
-  // Draw the entire fixed 1000x1250 stationery sheet cleanly
+  // Draw the cheerful cream dot-grid sketchbook sheet + offscreen ink layer
   const redrawCanvas = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -476,26 +461,26 @@ export default function ChristmasHandwritten() {
     ctx.save();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
 
-    // Warm cream cotton stationery background
+    // Warm cheerful paper background
     ctx.fillStyle = CARD_BG;
     ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 
-    // Subtle hairline stationery border
-    ctx.strokeStyle = 'rgba(154, 110, 40, 0.28)';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(24, 24, CANVAS_WIDTH - 48, CANVAS_HEIGHT - 48);
+    // Soft sunny rounded sketchbook frame
+    ctx.strokeStyle = 'rgba(244, 114, 182, 0.28)';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(20, 20, CANVAS_WIDTH - 40, CANVAS_HEIGHT - 40);
 
-    // Subtle ruled writing lines
-    ctx.strokeStyle = 'rgba(120, 108, 92, 0.14)';
-    ctx.lineWidth = 1.5;
-    for (let y = 130; y < CANVAS_HEIGHT - 60; y += 72) {
-      ctx.beginPath();
-      ctx.moveTo(56, y);
-      ctx.lineTo(CANVAS_WIDTH - 56, y);
-      ctx.stroke();
+    // Gentle pastel dot grid so erasing never wipes the paper guide
+    ctx.fillStyle = 'rgba(217, 119, 6, 0.16)';
+    for (let y = 76; y < CANVAS_HEIGHT - 44; y += 52) {
+      for (let x = 64; x < CANVAS_WIDTH - 44; x += 52) {
+        ctx.beginPath();
+        ctx.arc(x, y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
 
-    // Draw all strokes onto an offscreen ink layer so erasing never wipes ruled lines or borders
+    // Offscreen ink layer so erasing cleanly restores dots and paper
     let inkLayer = inkLayerRef.current;
     if (!inkLayer) {
       inkLayer = document.createElement('canvas');
@@ -549,7 +534,6 @@ export default function ChristmasHandwritten() {
     ctx.restore();
   }, []);
 
-  // Initialize fixed 1000x1250 buffer once (never cropped or wiped on window resize)
   useEffect(() => {
     if (sharedSlug) return;
     const canvas = canvasRef.current;
@@ -561,7 +545,6 @@ export default function ChristmasHandwritten() {
     redrawCanvas();
   }, [sharedSlug, redrawCanvas]);
 
-  // Map pointer coordinates accurately from display size onto fixed 1000x1250 logical canvas
   const getPoint = (e: React.PointerEvent<HTMLCanvasElement>): StrokePoint => {
     const canvas = canvasRef.current!;
     const rect = canvas.getBoundingClientRect();
@@ -586,7 +569,6 @@ export default function ChristmasHandwritten() {
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);
 
-    // Right-click drag on PC -> pan canvas
     if (e.pointerType === 'mouse' && e.button === 2) {
       isRightPanningRef.current = true;
       lastPanPointRef.current = { x: e.clientX, y: e.clientY };
@@ -594,11 +576,9 @@ export default function ChristmasHandwritten() {
       return;
     }
 
-    // Track touch pointers for two-finger panning
     if (e.pointerType === 'touch') {
       activePointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (activePointersRef.current.size >= 2) {
-        // Cancel any accidental single-finger stroke when second finger lands
         if (activeStrokeRef.current) {
           activeStrokeRef.current = null;
           setHasInk(strokesRef.current.length > 0);
@@ -637,7 +617,6 @@ export default function ChristmasHandwritten() {
       setEraserCursor(null);
     }
 
-    // PC right-click drag pan
     if (isRightPanningRef.current && lastPanPointRef.current) {
       const dx = e.clientX - lastPanPointRef.current.x;
       const dy = e.clientY - lastPanPointRef.current.y;
@@ -646,7 +625,6 @@ export default function ChristmasHandwritten() {
       return;
     }
 
-    // Touch two-finger pan
     if (e.pointerType === 'touch' && activePointersRef.current.has(e.pointerId)) {
       activePointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (activePointersRef.current.size >= 2) {
@@ -780,14 +758,13 @@ export default function ChristmasHandwritten() {
     setShareError('');
 
     try {
-      // Export compact WebP image of the full fixed 1000x1250 canvas
       let imageDataUrl = canvasRef.current.toDataURL('image/webp', 0.76);
       if (!imageDataUrl.startsWith('data:image/webp')) {
         imageDataUrl = canvasRef.current.toDataURL('image/jpeg', 0.76);
       }
 
       const payload: Record<string, string> = {
-        mode: 'handwritten',
+        mode: 'doodles',
         imageDataUrl,
         draftId,
       };
@@ -796,19 +773,19 @@ export default function ChristmasHandwritten() {
       }
 
       const result = await createShortCard({
-        cardType: 'christmas',
-        title: 'Hand Written Card',
-        message: 'A hand written note for you.',
-        occasion: 'christmas',
-        themeId: 'christmas-handwritten',
+        cardType: 'doodles',
+        title: 'Doodle',
+        message: 'Someone drew a cheerful doodle for you.',
+        occasion: 'doodles',
+        themeId: 'doodles',
         draftId,
-        featureKey: 'handwritten_card',
+        featureKey: 'doodles',
         payload,
       });
 
       if (result.errorCode === 'UNLOCK_REQUIRED') {
         try {
-          window.localStorage.removeItem(hwUnlockKey(draftId));
+          window.localStorage.removeItem(doodleUnlockKey(draftId));
         } catch {}
         setIsUnlocked(false);
         setPendingPublish(true);
@@ -817,14 +794,14 @@ export default function ChristmasHandwritten() {
       }
 
       if (!result.savedRemotely) {
-        setShareError('Could not save your hand written card to the server. Please try again.');
+        setShareError('Could not save your doodle right now. Please try again.');
         return;
       }
 
-      trackCustomEvent('card_created', { path: '/christmas/handwritten', cardId: result.slug, channel: 'handwritten' });
+      trackCustomEvent('card_created', { path: '/doodles', cardId: result.slug, channel: 'doodles' });
 
       const baseOrigin = window.location.origin;
-      setShareUrl(`${baseOrigin}/christmas/handwritten?c=${encodeURIComponent(result.slug)}`);
+      setShareUrl(`${baseOrigin}/doodles?c=${encodeURIComponent(result.slug)}`);
     } catch {
       setShareError('Could not generate share link. Please try again.');
     } finally {
@@ -834,7 +811,7 @@ export default function ChristmasHandwritten() {
 
   const handleRewardUnlocked = (unlockedDraftId: string) => {
     try {
-      window.localStorage.setItem(hwUnlockKey(unlockedDraftId), '1');
+      window.localStorage.setItem(doodleUnlockKey(unlockedDraftId), '1');
     } catch {}
     setIsUnlocked(true);
     if (pendingPublish) {
@@ -846,49 +823,53 @@ export default function ChristmasHandwritten() {
   const handleCopy = () => {
     if (!shareUrl) return;
     navigator.clipboard.writeText(shareUrl).catch(() => {});
-    trackCustomEvent('card_shared', { path: '/christmas/handwritten', channel: 'copy' });
+    trackCustomEvent('card_shared', { path: '/doodles', channel: 'copy' });
     setCopied(true);
     window.setTimeout(() => setCopied(false), 2000);
   };
 
   const handleWhatsAppShare = () => {
     if (!shareUrl) return;
-    trackCustomEvent('card_shared', { path: '/christmas/handwritten', channel: 'whatsapp' });
-    const text = `I wrote you a hand written card: ${shareUrl}`;
+    trackCustomEvent('card_shared', { path: '/doodles', channel: 'whatsapp' });
+    const text = `I drew you a doodle: ${shareUrl}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };
 
   return (
-    <div className="min-h-[calc(100dvh-4rem)] flex flex-col bg-[#070b12] text-stone-100 font-sans relative overflow-x-clip">
-      <SnowfallAnimationLayer intensity="light" className="fixed inset-0 pointer-events-none z-0" />
-
-      {/* Minimal Header */}
-      <header className="relative z-10 px-4 sm:px-6 py-3 bg-stone-900/85 backdrop-blur-md border-b border-stone-800 flex items-center justify-between gap-3">
+    <div
+      className="min-h-[calc(100dvh-4rem)] flex flex-col text-stone-900 font-sans relative overflow-x-clip"
+      style={{
+        background:
+          'radial-gradient(circle at 12% 18%, rgba(254, 243, 199, 0.85) 0%, transparent 45%), radial-gradient(circle at 88% 12%, rgba(255, 228, 230, 0.85) 0%, transparent 42%), radial-gradient(circle at 80% 82%, rgba(224, 242, 254, 0.78) 0%, transparent 46%), #FFFDF7',
+      }}
+    >
+      {/* Clean Cheerful Header */}
+      <header className="relative z-10 px-4 sm:px-6 py-3 bg-white/80 backdrop-blur-md border-b border-amber-200/70 flex items-center justify-between gap-3">
         <Link
-          to="/christmas"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-300 hover:text-white transition"
+          to="/"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-700 hover:text-stone-950 transition min-h-[40px]"
         >
           <ChevronLeft size={16} />
-          <span>Christmas Studio</span>
+          <span>Home</span>
         </Link>
         <div className="flex items-center gap-2">
-          <span className="font-serif font-bold text-sm sm:text-base text-[#F5E8C7]">
-            Hand Written Card
+          <span className="font-serif font-bold text-base sm:text-lg text-stone-900">
+            Doodles
           </span>
           {!sharedSlug && (
-            <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider border border-[#C5A467]/40 bg-[#C5A467]/15 text-[#F5E8C7]">
+            <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border border-amber-300 bg-amber-100 text-amber-900">
               {isUnlocked ? 'Unlocked' : 'Free • Short Ad'}
             </span>
           )}
         </div>
-        <div className="w-24 sm:w-28 flex justify-end gap-1.5">
+        <div className="w-20 sm:w-24 flex justify-end gap-1.5">
           {sharedSlug && sharedImageUrl && !sharedError && (
             <button
               type="button"
               onClick={() => setIsZoomed((z) => !z)}
-              aria-label={isZoomed ? 'Fit entire card' : 'Zoom and pan card'}
-              title={isZoomed ? 'Fit entire card' : 'Zoom and pan'}
-              className="p-1.5 rounded-lg bg-stone-800 border border-stone-700 text-[#F5E8C7] hover:text-white transition cursor-pointer"
+              aria-label={isZoomed ? 'Fit entire doodle' : 'Zoom and pan doodle'}
+              title={isZoomed ? 'Fit entire doodle' : 'Zoom and pan'}
+              className="min-h-[36px] min-w-[36px] inline-flex items-center justify-center rounded-xl bg-amber-100 border border-amber-200 text-stone-800 hover:bg-amber-200 transition cursor-pointer"
             >
               {isZoomed ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
             </button>
@@ -898,7 +879,7 @@ export default function ChristmasHandwritten() {
               type="button"
               onClick={handleToggleMute}
               aria-label={isMuted ? 'Unmute track' : 'Mute track'}
-              className="p-1.5 rounded-lg bg-stone-800 border border-stone-700 text-[#F5E8C7] hover:text-white transition cursor-pointer"
+              className="min-h-[36px] min-w-[36px] inline-flex items-center justify-center rounded-xl bg-amber-100 border border-amber-200 text-stone-800 hover:bg-amber-200 transition cursor-pointer"
             >
               {isMuted ? <VolumeX size={15} /> : <Volume2 size={15} />}
             </button>
@@ -908,18 +889,18 @@ export default function ChristmasHandwritten() {
 
       <main className="relative z-10 flex-1 w-full max-w-3xl mx-auto px-4 py-6 sm:py-8 flex flex-col items-center justify-center gap-4">
         {sharedSlug ? (
-          /* SHARED VIEW MODE — Full fixed card, scrollable/pannable, audio + 8s reveal synced */
+          /* SHARED VIEW MODE */
           <div className="w-full space-y-4 text-center">
             {loadingShared ? (
-              <div className="py-20 text-sm text-stone-300">Opening hand written card...</div>
+              <div className="py-20 text-sm font-medium text-stone-600">Opening your doodle...</div>
             ) : sharedError ? (
-              <div className="p-8 rounded-2xl bg-stone-900/80 border border-stone-800 space-y-4">
-                <p className="text-sm text-stone-200">{sharedError}</p>
+              <div className="p-8 rounded-3xl bg-white border border-rose-200 shadow-sm space-y-4">
+                <p className="text-sm text-stone-700">{sharedError}</p>
                 <Link
-                  to="/christmas/handwritten"
-                  className="inline-flex items-center px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-bold transition"
+                  to="/doodles"
+                  className="inline-flex items-center px-6 py-3 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold transition shadow-sm"
                 >
-                  Write a Hand Written Card
+                  Draw a Doodle
                 </Link>
               </div>
             ) : (
@@ -928,22 +909,21 @@ export default function ChristmasHandwritten() {
                   <audio ref={audioRef} src={sharedAudioSrc} preload="auto" loop playsInline className="hidden" />
                 )}
 
-                <p className="text-[11px] text-stone-400">
+                <p className="text-xs text-stone-600">
                   {isZoomed
-                    ? 'Scroll or drag to read every part of the note.'
+                    ? 'Scroll or drag to view the whole doodle.'
                     : 'Tap the expand icon in the top-right to zoom and pan.'}
                 </p>
 
-                {/* Scrollable/pannable frame showing 100% of the fixed 1000x1250 writing sheet */}
-                <div className="relative w-full max-h-[74dvh] overflow-auto rounded-2xl border-2 border-[#C5A467]/60 shadow-2xl bg-[#FCF8EF] touch-pan-x touch-pan-y">
+                <div className="relative w-full max-h-[74dvh] overflow-auto rounded-3xl border-2 border-amber-200 shadow-xl bg-[#FFFDF9] touch-pan-x touch-pan-y">
                   {(!imageReady || !audioReady) && (
-                    <div className="sticky top-0 inset-x-0 z-10 min-h-[320px] flex items-center justify-center bg-[#FCF8EF] text-xs font-medium text-stone-500">
-                      Preparing your card...
+                    <div className="sticky top-0 inset-x-0 z-10 min-h-[320px] flex items-center justify-center bg-[#FFFDF9] text-xs font-medium text-stone-500">
+                      Preparing your doodle...
                     </div>
                   )}
                   <img
                     src={sharedImageUrl}
-                    alt="Hand written card"
+                    alt="Doodle drawing"
                     decoding="sync"
                     fetchPriority="high"
                     className={`block h-auto mx-auto will-change-[clip-path,opacity] ${
@@ -952,32 +932,36 @@ export default function ChristmasHandwritten() {
                     style={{
                       clipPath: revealed ? 'inset(0 0 0% 0)' : 'inset(0 0 100% 0)',
                       opacity: revealed ? 1 : 0.12,
-                      transition:
-                        'clip-path 8000ms linear, opacity 2400ms ease-out',
+                      transition: 'clip-path 8000ms linear, opacity 2400ms ease-out',
                     }}
                   />
                 </div>
 
                 <Link
-                  to="/christmas/handwritten"
-                  className="inline-flex items-center px-6 py-3 rounded-full bg-[#FCF8EF] hover:bg-white text-stone-900 text-xs font-bold transition shadow-md"
+                  to="/doodles"
+                  className="inline-flex items-center px-6 py-3 rounded-full bg-gradient-to-r from-amber-400 to-rose-400 hover:from-amber-300 hover:to-rose-300 text-stone-950 text-xs font-bold transition shadow-md"
                 >
-                  Write Your Own Card
+                  Draw One Back
                 </Link>
               </>
             )}
           </div>
         ) : (
-          /* WRITING CANVAS MODE ONLY (Fixed 1000 x 1250 portrait stationery) */
+          /* DOODLE CANVAS STUDIO */
           <>
-            <p className="text-xs sm:text-sm text-stone-300 text-center">
-              Write on the full card below, optionally attach an MP3 track, then share.
-            </p>
+            <div className="text-center space-y-1">
+              <h1 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900">
+                Draw a Cheerful Doodle
+              </h1>
+              <p className="text-xs sm:text-sm text-stone-600">
+                Sketch something sweet, add an optional song, and share a private link.
+              </p>
+            </div>
 
-            {/* Clean Drawing Toolbar */}
-            <div className="w-full flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-stone-900/85 border border-stone-800">
-              {/* Ink Swatches + Eraser */}
-              <div className="flex items-center gap-2">
+            {/* Playful Simple Toolbar */}
+            <div className="w-full flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-white/90 border border-amber-200/80 shadow-xs">
+              {/* Color Swatches + Eraser */}
+              <div className="flex flex-wrap items-center gap-2">
                 {INK_COLORS.map((c) => (
                   <button
                     key={c.id}
@@ -988,8 +972,10 @@ export default function ChristmasHandwritten() {
                     }}
                     aria-label={c.label}
                     title={c.label}
-                    className={`w-7 h-7 rounded-full cursor-pointer transition border-2 ${
-                      !isErasing && inkColor === c.value ? 'border-amber-300 scale-110' : 'border-stone-600'
+                    className={`w-8 h-8 rounded-full cursor-pointer transition border-2 ${
+                      !isErasing && inkColor === c.value
+                        ? 'border-stone-900 scale-110 ring-2 ring-amber-300'
+                        : 'border-white shadow-xs hover:scale-105'
                     }`}
                     style={{ backgroundColor: c.value }}
                   />
@@ -999,14 +985,14 @@ export default function ChristmasHandwritten() {
                   onClick={() => setIsErasing((prev) => !prev)}
                   aria-pressed={isErasing}
                   aria-label="Eraser"
-                  title="Eraser (keeps ruled lines intact)"
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer border ${
+                  title="Eraser (keeps paper dots intact)"
+                  className={`min-h-[36px] inline-flex items-center gap-1 px-3 py-1 rounded-xl text-xs font-semibold transition cursor-pointer border ${
                     isErasing
-                      ? 'bg-amber-400 text-stone-950 border-amber-300'
-                      : 'bg-stone-800 text-stone-200 border-stone-700 hover:text-white'
+                      ? 'bg-amber-400 text-stone-950 border-amber-500 shadow-xs'
+                      : 'bg-stone-100 text-stone-700 border-stone-200 hover:bg-stone-200'
                   }`}
                 >
-                  <Eraser size={13} />
+                  <Eraser size={14} />
                   <span>Eraser</span>
                 </button>
               </div>
@@ -1018,10 +1004,10 @@ export default function ChristmasHandwritten() {
                     key={p.id}
                     type="button"
                     onClick={() => setPenSize(p.value)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer ${
+                    className={`min-h-[36px] px-3 py-1 rounded-xl text-xs font-semibold transition cursor-pointer ${
                       penSize === p.value
-                        ? 'bg-amber-400 text-stone-950'
-                        : 'bg-stone-800 text-stone-300 hover:text-white'
+                        ? 'bg-stone-900 text-white'
+                        : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
                     }`}
                   >
                     {p.label}
@@ -1035,38 +1021,38 @@ export default function ChristmasHandwritten() {
                   type="button"
                   onClick={handleUndo}
                   disabled={!hasInk}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 text-[11px] font-semibold disabled:opacity-40 cursor-pointer"
+                  className="min-h-[36px] inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold disabled:opacity-40 cursor-pointer"
                 >
-                  <Undo2 size={13} />
+                  <Undo2 size={14} />
                   <span>Undo</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleClear}
                   disabled={!hasInk}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 text-[11px] font-semibold disabled:opacity-40 cursor-pointer"
+                  className="min-h-[36px] inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold disabled:opacity-40 cursor-pointer"
                 >
                   <span>Clear</span>
                 </button>
               </div>
             </div>
 
-            {/* Pan hint + optional reset */}
-            <div className="flex items-center justify-center gap-3 text-[11px] text-stone-400">
+            {/* Pan hint */}
+            <div className="flex items-center justify-center gap-3 text-[11px] text-stone-500">
               <span>Move canvas: two fingers on mobile • right-click &amp; drag on PC</span>
               {(pan.x !== 0 || pan.y !== 0) && (
                 <button
                   type="button"
                   onClick={() => setPan({ x: 0, y: 0 })}
-                  className="text-amber-300 hover:text-amber-200 underline underline-offset-2 cursor-pointer"
+                  className="text-rose-600 font-semibold hover:text-rose-700 underline underline-offset-2 cursor-pointer"
                 >
                   Center
                 </button>
               )}
             </div>
 
-            {/* Fixed 1000 x 1250 Portrait Writing Sheet (movable with two fingers or right-click drag) */}
-            <div className="w-full max-w-[560px] mx-auto rounded-2xl overflow-hidden border-2 border-[#C5A467]/50 shadow-2xl bg-stone-950/60">
+            {/* Fixed 1000 x 1250 Cheerful Sketchbook Canvas */}
+            <div className="w-full max-w-[560px] mx-auto rounded-3xl overflow-hidden border-2 border-amber-200 shadow-xl bg-amber-50/40">
               <div
                 className="relative w-full will-change-transform"
                 style={{ transform: `translate3d(${pan.x}px, ${pan.y}px, 0)` }}
@@ -1081,14 +1067,14 @@ export default function ChristmasHandwritten() {
                   onPointerCancel={handlePointerUp}
                   onPointerLeave={() => setEraserCursor(null)}
                   onContextMenu={(e) => e.preventDefault()}
-                  className={`w-full h-auto block touch-none bg-[#FCF8EF] ${
+                  className={`w-full h-auto block touch-none bg-[#FFFDF9] ${
                     isPanning ? 'cursor-grabbing' : isErasing ? 'cursor-none' : 'cursor-crosshair'
                   }`}
                 />
                 {isErasing && !isPanning && eraserCursor && (
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute rounded-full border border-stone-900/80 bg-white/30 shadow-[0_0_0_1px_rgba(255,255,255,0.7)]"
+                    className="pointer-events-none absolute rounded-full border-2 border-stone-800/80 bg-white/40 shadow-xs"
                     style={{
                       width: `${eraserCursor.size}px`,
                       height: `${eraserCursor.size}px`,
@@ -1101,9 +1087,9 @@ export default function ChristmasHandwritten() {
               </div>
             </div>
 
-            {/* Optional Custom MP3 Track (automatically compresses large files for fast loading) */}
-            <div className="w-full flex flex-wrap items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-stone-900/85 border border-stone-800">
-              <Music size={15} className="text-[#F5E8C7] shrink-0" />
+            {/* Optional Custom MP3 Track */}
+            <div className="w-full flex flex-wrap items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white/90 border border-amber-200/80 shadow-xs">
+              <Music size={15} className="text-rose-500 shrink-0" />
               <input
                 ref={mp3InputRef}
                 type="file"
@@ -1113,16 +1099,16 @@ export default function ChristmasHandwritten() {
               />
 
               {compressingAudio ? (
-                <span className="flex-1 text-xs text-[#F5E8C7]">
+                <span className="flex-1 text-xs text-stone-700">
                   Compressing audio for fast playback...
                 </span>
               ) : audioFileLabel ? (
-                <div className="flex-1 flex items-center justify-between gap-2 text-xs text-stone-100">
+                <div className="flex-1 flex items-center justify-between gap-2 text-xs text-stone-800">
                   <span className="truncate">{audioFileLabel}</span>
                   <button
                     type="button"
                     onClick={handleClearAudio}
-                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 text-[11px] cursor-pointer shrink-0"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-[11px] font-medium cursor-pointer shrink-0"
                   >
                     <X size={12} />
                     <span>Remove</span>
@@ -1140,12 +1126,12 @@ export default function ChristmasHandwritten() {
                     }}
                     placeholder="Optional: paste direct .mp3 link"
                     aria-label="Optional MP3 track link"
-                    className="flex-1 min-w-[160px] bg-transparent text-xs text-stone-100 placeholder:text-stone-500 focus:outline-none"
+                    className="flex-1 min-w-[160px] bg-transparent text-xs text-stone-900 placeholder:text-stone-400 focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => mp3InputRef.current?.click()}
-                    className="px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-700 border border-stone-700 text-[#F5E8C7] text-[11px] font-semibold transition cursor-pointer shrink-0"
+                    className="min-h-[36px] px-3.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-200 text-amber-950 text-xs font-semibold transition cursor-pointer shrink-0"
                   >
                     Upload MP3
                   </button>
@@ -1154,7 +1140,7 @@ export default function ChristmasHandwritten() {
             </div>
 
             {shareError && (
-              <p className="text-xs text-rose-300 text-center">{shareError}</p>
+              <p className="text-xs text-rose-600 font-medium text-center">{shareError}</p>
             )}
 
             {/* Primary Share Action */}
@@ -1163,9 +1149,9 @@ export default function ChristmasHandwritten() {
                 type="button"
                 onClick={() => handleCreateShareLink(false)}
                 disabled={!hasInk || saving || compressingAudio}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-red-700 via-rose-700 to-amber-600 hover:from-red-600 hover:to-amber-500 text-white text-xs font-bold uppercase tracking-wider shadow-lg transition disabled:opacity-45 cursor-pointer"
+                className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 hover:from-amber-300 hover:to-rose-300 text-stone-950 text-xs font-extrabold uppercase tracking-wider shadow-lg transition disabled:opacity-45 cursor-pointer"
               >
-                <Share2 size={14} />
+                <Share2 size={15} />
                 <span>
                   {saving
                     ? 'Creating Link...'
@@ -1175,18 +1161,18 @@ export default function ChristmasHandwritten() {
                 </span>
               </button>
             ) : (
-              <div className="w-full p-4 rounded-2xl bg-stone-900/90 border border-amber-500/30 space-y-3">
+              <div className="w-full p-4 rounded-2xl bg-white border border-amber-200 shadow-sm space-y-3">
                 <div className="flex items-center gap-2">
                   <input
                     type="text"
                     readOnly
                     value={shareUrl}
-                    className="flex-1 px-3.5 py-2.5 rounded-xl bg-stone-950 border border-stone-700 text-xs text-stone-100 select-all"
+                    className="flex-1 px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-xs text-stone-900 select-all"
                   />
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-bold cursor-pointer shrink-0"
+                    className="min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-bold cursor-pointer shrink-0"
                   >
                     {copied ? <Check size={14} /> : <Copy size={14} />}
                     <span>{copied ? 'Copied' : 'Copy'}</span>
@@ -1195,7 +1181,7 @@ export default function ChristmasHandwritten() {
                 <button
                   type="button"
                   onClick={handleWhatsAppShare}
-                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs font-bold transition cursor-pointer"
+                  className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs font-bold transition cursor-pointer"
                 >
                   <MessageCircle size={15} />
                   <span>Share on WhatsApp</span>
@@ -1207,46 +1193,26 @@ export default function ChristmasHandwritten() {
       </main>
 
       {!sharedSlug && (
-        <section className="relative z-10 w-full max-w-3xl mx-auto px-4 pb-16 pt-6 space-y-10 text-stone-200">
-          <div className="space-y-4 text-center">
-            <h1 className="font-serif text-2xl sm:text-3xl font-light text-[#FCF8EF]">
-              Hand Written Card for Couples &amp; Thoughtful Apologies
-            </h1>
-            <p className="text-sm text-stone-400 max-w-xl mx-auto leading-relaxed">
-              Say sorry to your girlfriend, write a late night love note, or share a quiet promise in your own handwriting with a song that fits the moment.
-            </p>
-          </div>
-
+        <section className="relative z-10 w-full max-w-3xl mx-auto px-4 pb-16 pt-6 space-y-8 text-stone-800">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {COUPLE_IDEAS.map((idea) => (
+            {DOODLE_IDEAS.map((idea) => (
               <div
                 key={idea.title}
-                className="rounded-2xl border border-stone-800 bg-stone-900/60 p-5 space-y-1.5"
+                className="rounded-2xl border border-amber-200/80 bg-white/85 p-5 space-y-1 shadow-2xs"
               >
-                <h2 className="font-serif text-lg text-[#F5E8C7]">{idea.title}</h2>
-                <p className="text-xs text-stone-400 leading-relaxed">{idea.text}</p>
+                <h2 className="font-serif text-lg font-bold text-stone-900">{idea.title}</h2>
+                <p className="text-xs text-stone-600 leading-relaxed">{idea.text}</p>
               </div>
             ))}
           </div>
 
-          <div className="rounded-2xl border border-stone-800 bg-stone-900/60 p-6 space-y-3">
-            <h2 className="font-serif text-xl text-[#FCF8EF]">Short words to start with</h2>
-            <div className="space-y-2.5 text-xs text-stone-300 leading-relaxed">
-              {SHORT_STARTERS.map((line) => (
-                <p key={line} className="rounded-xl bg-stone-950/60 border border-stone-800/80 px-4 py-3">
-                  {line}
-                </p>
-              ))}
-            </div>
-          </div>
-
-          <div className="rounded-2xl border border-stone-800 bg-stone-900/60 p-6 space-y-5">
-            <h2 className="font-serif text-xl text-[#FCF8EF]">Frequently Asked Questions</h2>
-            <div className="divide-y divide-stone-800/80">
-              {HANDWRITTEN_FAQS.map((item) => (
-                <div key={item.q} className="py-3.5 first:pt-0 last:pb-0 space-y-1">
-                  <h3 className="text-sm font-medium text-[#F5E8C7]">{item.q}</h3>
-                  <p className="text-xs text-stone-400 leading-relaxed">{item.a}</p>
+          <div className="rounded-2xl border border-amber-200/80 bg-white/85 p-6 space-y-4 shadow-2xs">
+            <h2 className="font-serif text-xl font-bold text-stone-900">Quick Questions</h2>
+            <div className="divide-y divide-amber-100">
+              {DOODLE_FAQS.map((item) => (
+                <div key={item.q} className="py-3 first:pt-0 last:pb-0 space-y-1">
+                  <h3 className="text-sm font-semibold text-stone-900">{item.q}</h3>
+                  <p className="text-xs text-stone-600 leading-relaxed">{item.a}</p>
                 </div>
               ))}
             </div>
@@ -1258,7 +1224,7 @@ export default function ChristmasHandwritten() {
         <RewardedAdModal
           isOpen={rewardModalOpen}
           draftId={draftId}
-          featureKey="handwritten_card"
+          featureKey="doodles"
           onClose={() => {
             setRewardModalOpen(false);
             setPendingPublish(false);

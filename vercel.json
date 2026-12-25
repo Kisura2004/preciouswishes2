@@ -5,10 +5,10 @@
   "trailingSlash": false,
   "functions": {
     "api/og.js": {
-      "includeFiles": "api/_fonts/*.woff"
+      "includeFiles": "{api/_fonts/*.woff,api/_assets/*.jpg}"
     },
     "api/card-page.js": {
-      "includeFiles": "dist/{spa,404,handwritten-seo}.html"
+      "includeFiles": "dist/{spa,404,doodles-seo}.html"
     }
   },
   "redirects": [
@@ -59,18 +59,8 @@
       "permanent": true
     },
     {
-      "source": "/christmas-card",
-      "destination": "/christmas",
-      "permanent": true
-    },
-    {
-      "source": "/christmas-wish",
-      "destination": "/christmas",
-      "permanent": true
-    },
-    {
-      "source": "/xmas",
-      "destination": "/christmas",
+      "source": "/christmas/handwritten",
+      "destination": "/doodles",
       "permanent": true
     },
     {
@@ -315,7 +305,7 @@
   ],
   "rewrites": [
     {
-      "source": "/christmas/handwritten",
+      "source": "/doodles",
       "has": [
         {
           "type": "query",
@@ -323,7 +313,11 @@
           "value": "(?<slug>.+)"
         }
       ],
-      "destination": "/api/card-page?slug=:slug&mode=handwritten"
+      "destination": "/api/card-page?slug=:slug&mode=doodles"
+    },
+    {
+      "source": "/doodles",
+      "destination": "/api/card-page?mode=doodles-seo"
     },
     {
       "source": "/c/:slug",
@@ -358,8 +352,12 @@
       "destination": "/api/card-page?mode=404"
     },
     {
+      "source": "/christmas",
+      "destination": "/api/card-page?mode=404"
+    },
+    {
       "source": "/christmas/:sub",
-      "destination": "/api/card-page?mode=christmas&sub=:sub"
+      "destination": "/api/card-page?mode=404"
     },
     {
       "source": "/((?!api/|assets/|.*\\..*).*)",

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-serif: "Cormorant Garamond", "Instrument Serif", Georgia, serif;
@@ -526,6 +527,124 @@ button, a, [role="button"], input, select, textarea {
   animation: rataSpinCcw 26s linear infinite;
   will-change: transform;
 }
+
+/* Warm Obsidian Dark Mode (triggered via Navbar toggle -> html.dark) */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #0e0d0c;
+  color: #f4efe6;
+}
+
+html.dark .bg-paper-texture {
+  background-color: #0e0d0c;
+  background-image: radial-gradient(rgba(214, 196, 168, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+html.dark .min-h-screen.bg-\[\#faf9f6\] {
+  background-color: #0e0d0c;
+  color: #f4efe6;
+}
+
+html.dark header.sticky {
+  background-color: rgba(14, 13, 12, 0.92);
+  border-color: #2a2520;
+}
+
+html.dark footer {
+  background-color: #12100e;
+  border-color: #2a2520;
+  color: #b8afa3;
+}
+
+html.dark nav[aria-label="Main navigation"] {
+  background-color: rgba(28, 25, 22, 0.85);
+  border-color: #2e2924;
+}
+
+html.dark nav[aria-label="Main navigation"] a.text-stone-700 {
+  color: #d6cec2;
+}
+
+html.dark nav[aria-label="Main navigation"] a.text-stone-700:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+html.dark nav[aria-label="Main navigation"] a.bg-stone-900 {
+  background-color: #f59e0b;
+  color: #14110f;
+}
+
+html.dark header a span.text-stone-900,
+html.dark footer h3.text-stone-900,
+html.dark footer .text-stone-900 {
+  color: #f4efe6;
+}
+
+html.dark main .bg-white,
+html.dark main .bg-white\/90,
+html.dark main .bg-white\/95,
+html.dark main .bg-white\/85 {
+  background-color: #171512;
+}
+
+html.dark main .bg-stone-50,
+html.dark main .bg-stone-50\/80,
+html.dark main .bg-\[\#faf9f6\] {
+  background-color: #1d1a16;
+}
+
+html.dark main .bg-stone-100 {
+  background-color: #26221d;
+}
+
+html.dark main .border-stone-200,
+html.dark main .border-stone-200\/80,
+html.dark main .border-stone-200\/90,
+html.dark main .border-stone-200\/60,
+html.dark main .border-stone-100,
+html.dark main .border-stone-300 {
+  border-color: #2e2924;
+}
+
+html.dark main .divide-stone-100 > :not(:first-child),
+html.dark main .divide-stone-200 > :not(:first-child) {
+  border-color: #2e2924;
+}
+
+html.dark main .text-stone-950,
+html.dark main .text-stone-900,
+html.dark main .text-stone-800 {
+  color: #f4efe6;
+}
+
+html.dark main .text-stone-700,
+html.dark main .text-stone-600 {
+  color: #c7beb2;
+}
+
+html.dark main .text-stone-500 {
+  color: #9e958a;
+}
+
+html.dark main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html.dark main textarea,
+html.dark main select {
+  background-color: #1d1a16;
+  border-color: #352f28;
+  color: #f4efe6;
+}
+
+/* Preserve light preview canvas cards inside dark mode so typography/artwork stay faithful */
+html.dark main canvas,
+html.dark #preciouswishes-fold-card-container {
+  color-scheme: light;
+}
+
 
 
 

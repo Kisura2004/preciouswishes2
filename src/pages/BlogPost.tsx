@@ -218,7 +218,7 @@ export default function BlogPost() {
         </div>
         <div className="flex flex-wrap gap-2.5 shrink-0">
           <Link
-            to={isHolidayGuide ? '/christmas' : '/create'}
+            to={isHolidayGuide ? '/templates/holidays-christmas' : '/create'}
             className="inline-flex items-center gap-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-stone-950 px-5 py-2.5 text-xs font-bold transition shadow-md"
           >
             <span>{isHolidayGuide ? 'Open Christmas Studio' : 'Open Card Studio'}</span>

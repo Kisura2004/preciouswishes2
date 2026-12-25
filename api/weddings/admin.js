@@ -273,6 +273,8 @@ var RESERVED_WEDDING_SLUGS = /* @__PURE__ */ new Set([
   "create",
   "curation",
   "curation-log",
+  "doodle",
+  "doodles",
   "editorial-policy",
   "faq",
   "father-day",
@@ -967,7 +969,7 @@ async function getCardCreationAnalytics() {
   for (const row of data) {
     const views = Number(row.views) || 0;
     totalViews += views;
-    if (row.theme_id === "christmas-handwritten") {
+    if (row.theme_id === "doodles" || row.theme_id === "christmas-handwritten" || row.card_type === "doodles") {
       handwrittenCards += 1;
     }
     const typeKey = String(row.card_type || "studio").trim() || "studio";

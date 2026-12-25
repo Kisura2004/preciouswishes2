@@ -17,8 +17,7 @@ export interface RobotsResult {
 
 export const CORE_KEYWORD_LANDING_PAGES = [
   '/quick',
-  '/christmas',
-  '/christmas/handwritten',
+  '/doodles',
   '/wedding-invitations',
   '/anniversary-wishes',
   '/holiday-cards',
@@ -68,7 +67,7 @@ export const DISALLOWED_ROUTES = [
   '/open',
   '/open/*',
   '/christmas/*',
-  '/christmas/handwritten?*',
+  '/doodles?*',
   '/create?*',
   '/*?template=*',
   '/*?from=*',
@@ -98,7 +97,7 @@ export function generateRobotsTxt(options: RobotsOptions = {}): string {
     '/c/',
     '/v/',
     '/w/',
-    '/christmas/handwritten?*'
+    '/doodles?*'
   ]
     .map((r) => `Allow: ${r}`)
     .join('\n');
@@ -119,7 +118,7 @@ Allow: /
 Allow: /api/og
 Allow: /quick
 Allow: /weddings
-Allow: /christmas/handwritten$
+Allow: /doodles$
 Allow: /llms.txt
 Allow: /llms-full.txt
 ${privateDisallowBlock}`
@@ -137,7 +136,7 @@ Allow: /
 Allow: /api/og
 Allow: /quick
 Allow: /weddings
-Allow: /christmas/handwritten$
+Allow: /doodles$
 Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /*.js
@@ -149,7 +148,7 @@ ${privateDisallowBlock}
 User-agent: *
 Allow: /
 Allow: /api/og
-Allow: /christmas/handwritten$
+Allow: /doodles$
 Allow: /llms.txt
 Allow: /llms-full.txt
 ${privateDisallowBlock}

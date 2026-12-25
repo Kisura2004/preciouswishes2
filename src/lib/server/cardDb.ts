@@ -608,7 +608,11 @@ export async function getCardCreationAnalytics(): Promise<CardCreationAnalytics>
   for (const row of data) {
     const views = Number((row as any).views) || 0;
     totalViews += views;
-    if ((row as any).theme_id === 'christmas-handwritten') {
+    if (
+      (row as any).theme_id === 'doodles' ||
+      (row as any).theme_id === 'christmas-handwritten' ||
+      (row as any).card_type === 'doodles'
+    ) {
       handwrittenCards += 1;
     }
 

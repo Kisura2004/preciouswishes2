@@ -86,47 +86,44 @@ export default async function handler(req: any, res: any) {
       req.headers?.['x-forwarded-proto']
     );
 
-    if (mode === 'christmas') {
-      const sub = String(req.query?.sub || '').trim().toLowerCase();
-      if (sub === 'handwritten') {
-        let hwHtml = '';
-        const hwCandidates = [
-          path.join(process.cwd(), 'dist', 'handwritten-seo.html'),
-          path.join(process.cwd(), 'handwritten-seo.html'),
-        ];
-        for (const candidate of hwCandidates) {
+    if (mode === 'doodles-seo') {
+      let doodleHtml = '';
+      const doodleCandidates = [
+        path.join(process.cwd(), 'dist', 'doodles-seo.html'),
+        path.join(process.cwd(), 'doodles-seo.html'),
+      ];
+      for (const candidate of doodleCandidates) {
+        try {
+          if (fs.existsSync(candidate)) {
+            doodleHtml = fs.readFileSync(candidate, 'utf8');
+            break;
+          }
+        } catch {
+          // ignore
+        }
+      }
+      if (!doodleHtml) {
+        for (const urlPath of ['/doodles-seo.html', '/doodles-seo']) {
           try {
-            if (fs.existsSync(candidate)) {
-              hwHtml = fs.readFileSync(candidate, 'utf8');
+            const dRes = await fetch(`${origin}${urlPath}`);
+            if (dRes.ok) {
+              doodleHtml = await dRes.text();
               break;
             }
           } catch {
             // ignore
           }
         }
-        if (!hwHtml) {
-          for (const urlPath of ['/handwritten-seo.html', '/handwritten-seo']) {
-            try {
-              const hwRes = await fetch(`${origin}${urlPath}`);
-              if (hwRes.ok) {
-                hwHtml = await hwRes.text();
-                break;
-              }
-            } catch {
-              // ignore
-            }
-          }
-        }
-        if (!hwHtml) {
-          hwHtml = await getIndexHtmlTemplate(origin);
-        }
-        res.setHeader('Content-Type', 'text/html; charset=utf-8');
-        res.setHeader('Cache-Control', 'no-cache, s-maxage=300, stale-while-revalidate=600');
-        return res.status(200).send(hwHtml);
       }
+      if (!doodleHtml) {
+        doodleHtml = await getIndexHtmlTemplate(origin);
+      }
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.setHeader('Cache-Control', 'no-cache, s-maxage=300, stale-while-revalidate=600');
+      return res.status(200).send(doodleHtml);
     }
 
-    if (mode === '404' || mode === 'christmas') {
+    if (mode === '404') {
       return await sendNotFound(res, origin);
     }
 
@@ -136,13 +133,13 @@ export default async function handler(req: any, res: any) {
     ]);
 
     const hasInlineCardPayload = Boolean(req.query?.card || req.query?.s || req.query?.sender || req.query?.tid);
-    if (slug && !card && mode !== 'handwritten' && !hasInlineCardPayload) {
+    if (slug && !card && mode !== 'doodles' && mode !== 'handwritten' && !hasInlineCardPayload) {
       return await sendNotFound(res, origin);
     }
 
     let finalHtml = injectCardSeoHtml(templateHtml, slug, card, origin);
-    if (mode === 'handwritten') {
-      // Guarantee private handwritten share links return noindex, nofollow in raw HTML
+    if (mode === 'doodles' || mode === 'handwritten') {
+      // Guarantee private doodle share links return noindex, nofollow in raw HTML
       if (/<meta\s+name="robots"/i.test(finalHtml)) {
         finalHtml = finalHtml.replace(
           /<meta\s+name="robots"[^>]*>/i,
@@ -155,14 +152,14 @@ export default async function handler(req: any, res: any) {
         );
       }
       finalHtml = finalHtml
-        .replace(/<title>.*?<\/title>/is, '<title>Someone sent you a Hand Written Card | PreciousWishes</title>')
+        .replace(/<title>.*?<\/title>/is, '<title>Someone sent you a Doodle | PreciousWishes</title>')
         .replace(
           /<meta\s+property="og:title"[^>]*>/i,
-          '<meta property="og:title" content="Someone sent you a Hand Written Card | PreciousWishes" />'
+          '<meta property="og:title" content="Someone sent you a Doodle | PreciousWishes" />'
         )
         .replace(
           /<meta\s+property="og:description"[^>]*>/i,
-          '<meta property="og:description" content="Tap to reveal this private hand written note and song." />'
+          '<meta property="og:description" content="Tap to reveal this cheerful doodle and song." />'
         );
     }
 

@@ -9,7 +9,7 @@ Allow: /
 Allow: /api/og
 Allow: /quick
 Allow: /weddings
-Allow: /christmas/handwritten$
+Allow: /doodles$
 Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /*.js
@@ -33,7 +33,7 @@ Disallow: /view/*
 Disallow: /open
 Disallow: /open/*
 Disallow: /christmas/*
-Disallow: /christmas/handwritten?*
+Disallow: /doodles?*
 Disallow: /create?*
 Disallow: /*?template=*
 Disallow: /*?from=*
@@ -44,7 +44,7 @@ Disallow: /*.json$
 User-agent: *
 Allow: /
 Allow: /api/og
-Allow: /christmas/handwritten$
+Allow: /doodles$
 Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /api/
@@ -65,7 +65,7 @@ Disallow: /view/*
 Disallow: /open
 Disallow: /open/*
 Disallow: /christmas/*
-Disallow: /christmas/handwritten?*
+Disallow: /doodles?*
 Disallow: /create?*
 Disallow: /*?template=*
 Disallow: /*?from=*
@@ -78,7 +78,7 @@ Allow: /
 Allow: /api/og
 Allow: /quick
 Allow: /weddings
-Allow: /christmas/handwritten$
+Allow: /doodles$
 Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /api/
@@ -99,7 +99,7 @@ Disallow: /view/*
 Disallow: /open
 Disallow: /open/*
 Disallow: /christmas/*
-Disallow: /christmas/handwritten?*
+Disallow: /doodles?*
 Disallow: /create?*
 Disallow: /*?template=*
 Disallow: /*?from=*
@@ -111,7 +111,7 @@ Allow: /
 Allow: /api/og
 Allow: /quick
 Allow: /weddings
-Allow: /christmas/handwritten$
+Allow: /doodles$
 Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /api/
@@ -132,7 +132,7 @@ Disallow: /view/*
 Disallow: /open
 Disallow: /open/*
 Disallow: /christmas/*
-Disallow: /christmas/handwritten?*
+Disallow: /doodles?*
 Disallow: /create?*
 Disallow: /*?template=*
 Disallow: /*?from=*
@@ -144,7 +144,7 @@ Allow: /
 Allow: /api/og
 Allow: /quick
 Allow: /weddings
-Allow: /christmas/handwritten$
+Allow: /doodles$
 Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /api/
@@ -165,7 +165,7 @@ Disallow: /view/*
 Disallow: /open
 Disallow: /open/*
 Disallow: /christmas/*
-Disallow: /christmas/handwritten?*
+Disallow: /doodles?*
 Disallow: /create?*
 Disallow: /*?template=*
 Disallow: /*?from=*
@@ -177,7 +177,7 @@ Allow: /
 Allow: /api/og
 Allow: /quick
 Allow: /weddings
-Allow: /christmas/handwritten$
+Allow: /doodles$
 Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /api/
@@ -198,7 +198,7 @@ Disallow: /view/*
 Disallow: /open
 Disallow: /open/*
 Disallow: /christmas/*
-Disallow: /christmas/handwritten?*
+Disallow: /doodles?*
 Disallow: /create?*
 Disallow: /*?template=*
 Disallow: /*?from=*
@@ -210,7 +210,7 @@ Allow: /
 Allow: /api/og
 Allow: /quick
 Allow: /weddings
-Allow: /christmas/handwritten$
+Allow: /doodles$
 Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /api/
@@ -231,7 +231,7 @@ Disallow: /view/*
 Disallow: /open
 Disallow: /open/*
 Disallow: /christmas/*
-Disallow: /christmas/handwritten?*
+Disallow: /doodles?*
 Disallow: /create?*
 Disallow: /*?template=*
 Disallow: /*?from=*
@@ -243,7 +243,7 @@ Allow: /
 Allow: /api/og
 Allow: /quick
 Allow: /weddings
-Allow: /christmas/handwritten$
+Allow: /doodles$
 Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /api/
@@ -264,7 +264,7 @@ Disallow: /view/*
 Disallow: /open
 Disallow: /open/*
 Disallow: /christmas/*
-Disallow: /christmas/handwritten?*
+Disallow: /doodles?*
 Disallow: /create?*
 Disallow: /*?template=*
 Disallow: /*?from=*
@@ -276,7 +276,7 @@ Allow: /
 Allow: /api/og
 Allow: /quick
 Allow: /weddings
-Allow: /christmas/handwritten$
+Allow: /doodles$
 Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /api/
@@ -297,7 +297,7 @@ Disallow: /view/*
 Disallow: /open
 Disallow: /open/*
 Disallow: /christmas/*
-Disallow: /christmas/handwritten?*
+Disallow: /doodles?*
 Disallow: /create?*
 Disallow: /*?template=*
 Disallow: /*?from=*
@@ -309,7 +309,7 @@ Allow: /
 Allow: /api/og
 Allow: /quick
 Allow: /weddings
-Allow: /christmas/handwritten$
+Allow: /doodles$
 Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /api/
@@ -330,7 +330,7 @@ Disallow: /view/*
 Disallow: /open
 Disallow: /open/*
 Disallow: /christmas/*
-Disallow: /christmas/handwritten?*
+Disallow: /doodles?*
 Disallow: /create?*
 Disallow: /*?template=*
 Disallow: /*?from=*
@@ -342,7 +342,7 @@ Allow: /
 Allow: /api/og
 Allow: /quick
 Allow: /weddings
-Allow: /christmas/handwritten$
+Allow: /doodles$
 Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /api/
@@ -363,7 +363,7 @@ Disallow: /view/*
 Disallow: /open
 Disallow: /open/*
 Disallow: /christmas/*
-Disallow: /christmas/handwritten?*
+Disallow: /doodles?*
 Disallow: /create?*
 Disallow: /*?template=*
 Disallow: /*?from=*
@@ -377,7 +377,7 @@ Allow: /api/og
 Allow: /c/
 Allow: /v/
 Allow: /w/
-Allow: /christmas/handwritten?*
+Allow: /doodles?*
 Disallow: /api/
 Disallow: /admin
 Disallow: /admin/*
@@ -390,7 +390,7 @@ Allow: /api/og
 Allow: /c/
 Allow: /v/
 Allow: /w/
-Allow: /christmas/handwritten?*
+Allow: /doodles?*
 Disallow: /api/
 Disallow: /admin
 Disallow: /admin/*
@@ -403,7 +403,7 @@ Allow: /api/og
 Allow: /c/
 Allow: /v/
 Allow: /w/
-Allow: /christmas/handwritten?*
+Allow: /doodles?*
 Disallow: /api/
 Disallow: /admin
 Disallow: /admin/*
@@ -416,7 +416,7 @@ Allow: /api/og
 Allow: /c/
 Allow: /v/
 Allow: /w/
-Allow: /christmas/handwritten?*
+Allow: /doodles?*
 Disallow: /api/
 Disallow: /admin
 Disallow: /admin/*
@@ -429,7 +429,7 @@ Allow: /api/og
 Allow: /c/
 Allow: /v/
 Allow: /w/
-Allow: /christmas/handwritten?*
+Allow: /doodles?*
 Disallow: /api/
 Disallow: /admin
 Disallow: /admin/*
@@ -442,7 +442,7 @@ Allow: /api/og
 Allow: /c/
 Allow: /v/
 Allow: /w/
-Allow: /christmas/handwritten?*
+Allow: /doodles?*
 Disallow: /api/
 Disallow: /admin
 Disallow: /admin/*
@@ -455,7 +455,7 @@ Allow: /api/og
 Allow: /c/
 Allow: /v/
 Allow: /w/
-Allow: /christmas/handwritten?*
+Allow: /doodles?*
 Disallow: /api/
 Disallow: /admin
 Disallow: /admin/*

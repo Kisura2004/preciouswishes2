@@ -64,7 +64,7 @@ export default function NotFound() {
     },
     {
       title: 'Christmas & Holiday Cards',
-      slug: '/christmas',
+      slug: '/doodles',
       description: 'Festive Santa, reindeer, pine candlelight artwork, falling snow, and cozy holiday chimes.',
       icon: <Gift size={20} className="text-red-600" />
     },

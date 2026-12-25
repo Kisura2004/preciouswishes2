@@ -146,6 +146,7 @@ export type CardParticleEffect = 'confetti' | 'petals' | 'sparks' | 'fireflies' 
 export type StoredCardType =
   | 'studio'
   | 'quick_wish'
+  | 'doodles'
   | 'christmas'
   | 'holiday';
 

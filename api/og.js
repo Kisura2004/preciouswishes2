@@ -542,6 +542,53 @@ function ogInputFromCard(card) {
     message: card.message
   };
 }
+var cachedPhotos = {};
+function loadPhotoDataUrl(kind) {
+  if (cachedPhotos[kind]) return cachedPhotos[kind];
+  const file = kind === "charcoal" ? "og-flatlay-charcoal.jpg" : "og-flatlay-ivory.jpg";
+  const candidates = [
+    import_path2.default.join(process.cwd(), "api/_assets", file),
+    import_path2.default.join(process.cwd(), "public/assets/envelope", file)
+  ];
+  for (const full of candidates) {
+    if (import_fs2.default.existsSync(full)) {
+      const buf = import_fs2.default.readFileSync(full);
+      const url = `data:image/jpeg;base64,${buf.toString("base64")}`;
+      cachedPhotos[kind] = url;
+      return url;
+    }
+  }
+  return null;
+}
+function buildOrganicWaxSealSvg(waxMain, waxDark, rimColor, highlightColor, size) {
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="${size}" height="${size}">
+      <defs>
+        <radialGradient id="wg" cx="38%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="${highlightColor}" stop-opacity="0.95" />
+          <stop offset="46%" stop-color="${waxMain}" stop-opacity="1" />
+          <stop offset="100%" stop-color="${waxDark}" stop-opacity="1" />
+        </radialGradient>
+        <radialGradient id="wi" cx="50%" cy="56%" r="52%">
+          <stop offset="0%" stop-color="${waxMain}" stop-opacity="0.18" />
+          <stop offset="78%" stop-color="${waxDark}" stop-opacity="0.42" />
+          <stop offset="100%" stop-color="${waxDark}" stop-opacity="0.58" />
+        </radialGradient>
+        <filter id="ws" x="-28%" y="-28%" width="160%" height="160%">
+          <feDropShadow dx="5" dy="8" stdDeviation="6.5" flood-color="#1a110a" flood-opacity="0.38" />
+        </filter>
+      </defs>
+      <path
+        filter="url(#ws)"
+        d="M59 8 C75 7 90 12 100 24 C110 36 114 52 111 67 C108 82 100 96 86 105 C72 114 54 114 39 109 C24 104 13 92 9 76 C5 60 8 42 18 28 C28 14 43 9 59 8 Z"
+        fill="url(#wg)"
+      />
+      <circle cx="60" cy="60" r="39" fill="url(#wi)" stroke="${waxDark}" stroke-width="2" opacity="0.72" />
+      <circle cx="60" cy="60" r="35.5" fill="none" stroke="${rimColor}" stroke-width="1.1" opacity="0.52" />
+    </svg>
+  `.trim();
+  return `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
+}
 async function renderOgImagePng(input) {
   const fonts = loadFonts();
   const theme = resolveOgTheme(input.themeId, input.occasion, input.cardType);
@@ -549,236 +596,376 @@ async function renderOgImagePng(input) {
   const sender = (input.senderName || "").trim();
   const occasionKey = (input.occasion || "birthday").toLowerCase();
   const occasionLabel = OCCASION_LABELS[occasionKey] || theme.label;
-  const mainTitle = recipient ? `A special card for ${recipient}` : "A special card just for you";
-  const titleFontSize = mainTitle.length > 44 ? 42 : mainTitle.length > 32 ? 50 : mainTitle.length > 24 ? 56 : 62;
-  const subLine = sender ? `Sent with love from ${sender}` : "Tap to break the wax seal & read your message";
-  const tree = {
-    type: "div",
-    props: {
-      style: {
-        width: "1200px",
-        height: "630px",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        backgroundColor: theme.outerBg,
-        fontFamily: "Plus Jakarta Sans"
-      },
-      children: [
-        // Outer Stationery Frame (exact explicit pixel dimensions so nothing clips)
-        {
-          type: "div",
-          props: {
-            style: {
-              width: "1116px",
-              height: "546px",
-              backgroundColor: theme.cardBg,
-              border: `3px solid ${theme.cardBorder}`,
-              borderRadius: "28px",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-              padding: "40px 52px",
-              boxSizing: "border-box",
-              boxShadow: theme.isDark ? "0 24px 60px rgba(0, 0, 0, 0.5)" : "0 24px 60px rgba(40, 28, 20, 0.12)"
-            },
-            children: [
-              // Top bar: Occasion pill + Decorative Wax Seal
-              {
-                type: "div",
-                props: {
-                  style: {
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    width: "1008px"
-                  },
-                  children: [
-                    {
-                      type: "div",
-                      props: {
-                        style: {
-                          display: "flex",
-                          alignItems: "center",
-                          backgroundColor: theme.pillBg,
-                          color: theme.pillText,
-                          padding: "10px 22px",
-                          borderRadius: "999px",
-                          fontSize: "18px",
-                          fontWeight: 700,
-                          letterSpacing: "2px",
-                          textTransform: "uppercase"
-                        },
-                        children: occasionLabel
-                      }
-                    },
-                    // Wax Seal Emblem
-                    {
-                      type: "div",
-                      props: {
-                        style: {
-                          width: "72px",
-                          height: "72px",
-                          borderRadius: "999px",
-                          backgroundColor: theme.sealColor,
-                          border: `3px solid ${theme.accentColor}`,
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          color: theme.sealTextColor,
-                          fontFamily: "Cormorant Garamond",
-                          fontWeight: 700,
-                          fontSize: "28px",
-                          boxShadow: "0 8px 20px rgba(0,0,0,0.18)"
-                        },
-                        children: "PW"
-                      }
-                    }
-                  ]
-                }
-              },
-              // Center Hero Copy
-              {
-                type: "div",
-                props: {
-                  style: {
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "center",
-                    gap: "16px",
-                    width: "1008px"
-                  },
-                  children: [
-                    {
-                      type: "div",
-                      props: {
-                        style: {
-                          width: "72px",
-                          height: "4px",
-                          backgroundColor: theme.accentColor,
-                          borderRadius: "4px",
-                          display: "flex"
-                        }
-                      }
-                    },
-                    {
-                      type: "div",
-                      props: {
-                        style: {
-                          fontFamily: "Cormorant Garamond",
-                          fontSize: `${titleFontSize}px`,
-                          fontWeight: 700,
-                          lineHeight: 1.12,
-                          color: theme.headlineColor,
-                          display: "flex"
-                        },
-                        children: mainTitle
-                      }
-                    },
-                    {
-                      type: "div",
-                      props: {
-                        style: {
-                          fontFamily: "Cormorant Garamond",
-                          fontStyle: "italic",
-                          fontSize: "30px",
-                          fontWeight: 400,
-                          color: theme.subtextColor,
-                          display: "flex"
-                        },
-                        children: subLine
-                      }
-                    }
-                  ]
-                }
-              },
-              // Bottom Signature Bar
-              {
-                type: "div",
-                props: {
-                  style: {
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    borderTop: `1px solid ${theme.cardBorder}`,
-                    paddingTop: "20px",
-                    width: "1008px"
-                  },
-                  children: [
-                    {
-                      type: "div",
-                      props: {
-                        style: {
-                          display: "flex",
-                          alignItems: "center"
-                        },
-                        children: [
-                          {
-                            type: "div",
-                            props: {
-                              style: {
-                                width: "12px",
-                                height: "12px",
-                                borderRadius: "999px",
-                                backgroundColor: theme.accentColor,
-                                display: "flex",
-                                marginRight: "14px"
-                              }
-                            }
-                          },
-                          {
-                            type: "div",
-                            props: {
-                              style: {
-                                fontFamily: "Cormorant Garamond",
-                                fontWeight: 700,
-                                fontSize: "26px",
-                                color: theme.headlineColor,
-                                display: "flex"
-                              },
-                              children: "PreciousWishes"
-                            }
-                          },
-                          {
-                            type: "div",
-                            props: {
-                              style: {
-                                fontSize: "18px",
-                                color: theme.subtextColor,
-                                display: "flex",
-                                marginLeft: "14px"
-                              },
-                              children: "\u2022 Interactive 3D Keepsake Card"
-                            }
-                          }
-                        ]
-                      }
-                    },
-                    {
-                      type: "div",
-                      props: {
-                        style: {
-                          display: "flex",
-                          alignItems: "center",
-                          backgroundColor: theme.accentColor,
-                          color: theme.sealTextColor,
-                          padding: "10px 26px",
-                          borderRadius: "999px",
-                          fontSize: "18px",
-                          fontWeight: 700
-                        },
-                        children: "Tap to Open"
-                      }
-                    }
-                  ]
+  const sealInitial = (sender[0] || recipient[0] || "PW").toUpperCase();
+  const mainTitle = recipient ? `For ${recipient}` : "A note just for you";
+  const subLine = sender ? `With warm wishes from ${sender}` : "Tap to break the wax seal";
+  const isDarkPhoto = theme.isDark;
+  const photoUrl = loadPhotoDataUrl(isDarkPhoto ? "charcoal" : "ivory");
+  const tree = isDarkPhoto ? (() => {
+    const titleFontSize = mainTitle.length > 34 ? 44 : mainTitle.length > 26 ? 52 : mainTitle.length > 18 ? 60 : 68;
+    const sealSize = 96;
+    const sealSvgUrl = buildOrganicWaxSealSvg(
+      theme.sealColor,
+      "#5C4415",
+      "#F6DF98",
+      "#DEC06D",
+      sealSize
+    );
+    return {
+      type: "div",
+      props: {
+        style: {
+          position: "relative",
+          width: "1200px",
+          height: "630px",
+          display: "flex",
+          backgroundColor: "#191817",
+          fontFamily: "Plus Jakarta Sans",
+          overflow: "hidden"
+        },
+        children: [
+          ...photoUrl ? [
+            {
+              type: "img",
+              props: {
+                src: photoUrl,
+                width: 1200,
+                height: 630,
+                style: {
+                  position: "absolute",
+                  top: "0px",
+                  left: "0px",
+                  width: "1200px",
+                  height: "630px",
+                  objectFit: "cover"
                 }
               }
-            ]
+            }
+          ] : [],
+          // Subtle dark vignette for effortless champagne ink legibility
+          {
+            type: "div",
+            props: {
+              style: {
+                position: "absolute",
+                top: "0px",
+                left: "0px",
+                width: "1200px",
+                height: "630px",
+                background: "radial-gradient(ellipse at 50% 45%, rgba(16,14,12,0.18) 0%, rgba(12,11,10,0.48) 100%)",
+                display: "flex"
+              }
+            }
+          },
+          // Upper occasion whisper centered on charcoal flap
+          {
+            type: "div",
+            props: {
+              style: {
+                position: "absolute",
+                top: "76px",
+                left: "0px",
+                width: "1200px",
+                display: "flex",
+                justifyContent: "center",
+                fontFamily: "Cormorant Garamond",
+                fontStyle: "italic",
+                fontSize: "26px",
+                letterSpacing: "2.5px",
+                color: "#DFC78B"
+              },
+              children: occasionLabel
+            }
+          },
+          // Main recipient calligraphy centered cleanly above the charcoal deckle edge
+          {
+            type: "div",
+            props: {
+              style: {
+                position: "absolute",
+                top: "132px",
+                left: "120px",
+                width: "960px",
+                display: "flex",
+                justifyContent: "center",
+                textAlign: "center",
+                fontFamily: "Cormorant Garamond",
+                fontWeight: 700,
+                fontSize: `${titleFontSize}px`,
+                lineHeight: 1.08,
+                color: "#FAF4E8",
+                textShadow: "0 2px 18px rgba(0,0,0,0.45)"
+              },
+              children: mainTitle
+            }
+          },
+          // Organic hand-poured gold wax seal directly on the photographed flap apex (x=600, y=354)
+          {
+            type: "div",
+            props: {
+              style: {
+                position: "absolute",
+                top: `${354 - sealSize / 2}px`,
+                left: `${600 - sealSize / 2}px`,
+                width: `${sealSize}px`,
+                height: `${sealSize}px`,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center"
+              },
+              children: [
+                {
+                  type: "img",
+                  props: {
+                    src: sealSvgUrl,
+                    width: sealSize,
+                    height: sealSize,
+                    style: {
+                      position: "absolute",
+                      top: "0px",
+                      left: "0px",
+                      width: `${sealSize}px`,
+                      height: `${sealSize}px`
+                    }
+                  }
+                },
+                {
+                  type: "div",
+                  props: {
+                    style: {
+                      position: "relative",
+                      display: "flex",
+                      fontFamily: "Cormorant Garamond",
+                      fontWeight: 700,
+                      fontSize: sealInitial.length > 1 ? "30px" : "40px",
+                      color: theme.sealTextColor
+                    },
+                    children: sealInitial
+                  }
+                }
+              ]
+            }
+          },
+          // Sender whisper centered gracefully beneath the seal
+          {
+            type: "div",
+            props: {
+              style: {
+                position: "absolute",
+                top: "434px",
+                left: "140px",
+                width: "920px",
+                display: "flex",
+                justifyContent: "center",
+                textAlign: "center",
+                fontFamily: "Cormorant Garamond",
+                fontStyle: "italic",
+                fontSize: "28px",
+                color: "#E6DCC8",
+                textShadow: "0 1px 12px rgba(0,0,0,0.5)"
+              },
+              children: subLine
+            }
+          },
+          // Quiet domain mark
+          {
+            type: "div",
+            props: {
+              style: {
+                position: "absolute",
+                top: "554px",
+                left: "0px",
+                width: "1200px",
+                display: "flex",
+                justifyContent: "center",
+                fontSize: "13px",
+                letterSpacing: "3.5px",
+                textTransform: "uppercase",
+                color: "#C7B898"
+              },
+              children: "preciouswishes.com"
+            }
           }
-        }
-      ]
-    }
-  };
+        ]
+      }
+    };
+  })() : (() => {
+    const titleFontSize = mainTitle.length > 34 ? 32 : mainTitle.length > 26 ? 38 : mainTitle.length > 18 ? 44 : 50;
+    const waxMain = theme.id === "botanical-linen" ? "#4A6E54" : theme.id === "terracotta-atelier" ? "#B65235" : "#8E1B2B";
+    const waxDark = theme.id === "botanical-linen" ? "#2E4735" : theme.id === "terracotta-atelier" ? "#7C321D" : "#5C0E18";
+    const waxRim = theme.id === "botanical-linen" ? "#D2DFCC" : theme.id === "terracotta-atelier" ? "#F3D2AE" : "#DFBE7E";
+    const waxHighlight = theme.id === "botanical-linen" ? "#64896D" : theme.id === "terracotta-atelier" ? "#CF6F51" : "#A83242";
+    const sealSize = 72;
+    const sealSvgUrl = buildOrganicWaxSealSvg(waxMain, waxDark, waxRim, waxHighlight, sealSize);
+    return {
+      type: "div",
+      props: {
+        style: {
+          position: "relative",
+          width: "1200px",
+          height: "630px",
+          display: "flex",
+          backgroundColor: "#E5DDD0",
+          fontFamily: "Plus Jakarta Sans",
+          overflow: "hidden"
+        },
+        children: [
+          ...photoUrl ? [
+            {
+              type: "img",
+              props: {
+                src: photoUrl,
+                width: 1200,
+                height: 630,
+                style: {
+                  position: "absolute",
+                  top: "0px",
+                  left: "0px",
+                  width: "1200px",
+                  height: "630px",
+                  objectFit: "cover"
+                }
+              }
+            }
+          ] : [],
+          // Subtle italic occasion mark printed inside the bright upper cotton flap
+          {
+            type: "div",
+            props: {
+              style: {
+                position: "absolute",
+                top: "188px",
+                left: "360px",
+                width: "480px",
+                display: "flex",
+                justifyContent: "center",
+                fontFamily: "Cormorant Garamond",
+                fontStyle: "italic",
+                fontSize: "21px",
+                letterSpacing: "1.8px",
+                color: "#6B584A"
+              },
+              children: occasionLabel
+            }
+          },
+          // Hand-poured organic wax seal placed right on the tip of the photographed deckle flap (x=598, y=296)
+          {
+            type: "div",
+            props: {
+              style: {
+                position: "absolute",
+                top: `${296 - sealSize / 2}px`,
+                left: `${598 - sealSize / 2}px`,
+                width: `${sealSize}px`,
+                height: `${sealSize}px`,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center"
+              },
+              children: [
+                {
+                  type: "img",
+                  props: {
+                    src: sealSvgUrl,
+                    width: sealSize,
+                    height: sealSize,
+                    style: {
+                      position: "absolute",
+                      top: "0px",
+                      left: "0px",
+                      width: `${sealSize}px`,
+                      height: `${sealSize}px`
+                    }
+                  }
+                },
+                {
+                  type: "div",
+                  props: {
+                    style: {
+                      position: "relative",
+                      display: "flex",
+                      fontFamily: "Cormorant Garamond",
+                      fontWeight: 700,
+                      fontSize: sealInitial.length > 1 ? "22px" : "29px",
+                      color: "#FCF7EE"
+                    },
+                    children: sealInitial
+                  }
+                }
+              ]
+            }
+          },
+          // Letterpress recipient calligraphy centered cleanly on the lower cotton envelope body
+          {
+            type: "div",
+            props: {
+              style: {
+                position: "absolute",
+                top: "356px",
+                left: "340px",
+                width: "520px",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "8px"
+              },
+              children: [
+                {
+                  type: "div",
+                  props: {
+                    style: {
+                      fontFamily: "Cormorant Garamond",
+                      fontWeight: 700,
+                      fontSize: `${titleFontSize}px`,
+                      lineHeight: 1.06,
+                      color: "#251B14",
+                      display: "flex",
+                      textAlign: "center"
+                    },
+                    children: mainTitle
+                  }
+                },
+                {
+                  type: "div",
+                  props: {
+                    style: {
+                      fontFamily: "Cormorant Garamond",
+                      fontStyle: "italic",
+                      fontSize: "21px",
+                      color: "#5C4A3C",
+                      display: "flex",
+                      textAlign: "center"
+                    },
+                    children: subLine
+                  }
+                }
+              ]
+            }
+          },
+          // Ultra-quiet domain signature resting on the raw linen table right below the envelope
+          {
+            type: "div",
+            props: {
+              style: {
+                position: "absolute",
+                top: "544px",
+                left: "320px",
+                width: "560px",
+                display: "flex",
+                justifyContent: "center",
+                fontSize: "13px",
+                letterSpacing: "3.2px",
+                textTransform: "uppercase",
+                color: "#4F4236"
+              },
+              children: "preciouswishes.com"
+            }
+          }
+        ]
+      }
+    };
+  })();
   const satoriFn = typeof import_satori.default === "function" ? import_satori.default : typeof import_satori.default?.default === "function" ? import_satori.default.default : import_satori.default?.default?.default;
   const svg = await satoriFn(tree, {
     width: 1200,

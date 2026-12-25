@@ -21,6 +21,7 @@ export interface CuratedThemeConfig {
   accentColor: string;
   coverBgColor: string;
   coverGradient: string;
+  coverTextureUrl?: string;
   coverInkColor: string;
   waxColor: string;
   waxEdgeColor: string;
@@ -89,6 +90,7 @@ export const CURATED_THEMES: Record<CuratedThemeId, CuratedThemeConfig> = {
     accentColor: '#8E1B2B',
     coverBgColor: '#F1E5D1',
     coverGradient: 'linear-gradient(145deg, #F5ECDC 0%, #E7D6BC 100%)',
+    coverTextureUrl: '/assets/envelope/cover-ivory-linen.webp',
     coverInkColor: '#2B1B14',
     waxColor: '#9B1C2E',
     waxEdgeColor: '#69101D',
@@ -113,6 +115,7 @@ export const CURATED_THEMES: Record<CuratedThemeId, CuratedThemeConfig> = {
     accentColor: '#E3BE62',
     coverBgColor: '#161821',
     coverGradient: 'linear-gradient(145deg, #1E202B 0%, #0E1016 100%)',
+    coverTextureUrl: '/assets/envelope/cover-midnight-obsidian.webp',
     coverInkColor: '#FAF5E8',
     waxColor: '#C9A243',
     waxEdgeColor: '#85651D',
@@ -137,6 +140,7 @@ export const CURATED_THEMES: Record<CuratedThemeId, CuratedThemeConfig> = {
     accentColor: '#3E6449',
     coverBgColor: '#DCE6D7',
     coverGradient: 'linear-gradient(145deg, #E5EDE0 0%, #CEDAC8 100%)',
+    coverTextureUrl: '/assets/envelope/cover-botanical-sage.webp',
     coverInkColor: '#1F3025',
     waxColor: '#486F54',
     waxEdgeColor: '#2D4835',
@@ -161,6 +165,7 @@ export const CURATED_THEMES: Record<CuratedThemeId, CuratedThemeConfig> = {
     accentColor: '#E11D48',
     coverBgColor: '#FFECE4',
     coverGradient: 'linear-gradient(145deg, #FFF1EA 0%, #FFD6C8 100%)',
+    coverTextureUrl: '/assets/envelope/cover-blush-chamomile.webp',
     coverInkColor: '#18181B',
     waxColor: '#E11D48',
     waxEdgeColor: '#9F1239',
@@ -185,6 +190,7 @@ export const CURATED_THEMES: Record<CuratedThemeId, CuratedThemeConfig> = {
     accentColor: '#B54B2E',
     coverBgColor: '#B85335',
     coverGradient: 'linear-gradient(145deg, #C75D3D 0%, #963B22 100%)',
+    coverTextureUrl: '/assets/envelope/cover-terracotta-blush.webp',
     coverInkColor: '#FDF6EE',
     waxColor: '#D4A359',
     waxEdgeColor: '#9A6F30',

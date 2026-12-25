@@ -83,7 +83,7 @@ function getSupabaseAdmin() {
 }
 
 // src/lib/server/rewardUnlocks.ts
-var ALLOWED_REWARD_FEATURES = /* @__PURE__ */ new Set(["handwritten_card"]);
+var ALLOWED_REWARD_FEATURES = /* @__PURE__ */ new Set(["doodles", "handwritten_card"]);
 var MAX_INIT_REQUESTS_PER_HOUR = 15;
 var INIT_RATE_WINDOW_MS = 60 * 60 * 1e3;
 var initRateBuckets = /* @__PURE__ */ new Map();
@@ -126,13 +126,14 @@ function generateClaimNonce() {
 function isValidDraftId(raw) {
   return typeof raw === "string" && raw.trim().length >= 1 && raw.trim().length <= 128;
 }
-async function hasUnlockedReward(draftId, featureKey = "handwritten_card") {
+async function hasUnlockedReward(draftId, featureKey = "doodles") {
   if (!isValidDraftId(draftId)) return false;
   const supabase = getSupabaseAdmin();
   if (!supabase) {
     throw new Error("Supabase client is not configured.");
   }
-  const { data, error } = await supabase.from("card_unlocks").select("id").eq("draft_id", draftId.trim()).eq("feature_key", featureKey).eq("status", "unlocked").limit(1);
+  const keys = featureKey === "doodles" || featureKey === "handwritten_card" ? ["doodles", "handwritten_card"] : [featureKey];
+  const { data, error } = await supabase.from("card_unlocks").select("id").eq("draft_id", draftId.trim()).in("feature_key", keys).eq("status", "unlocked").limit(1);
   if (error) {
     throw new Error(`Failed to verify unlock status: ${error.message}`);
   }

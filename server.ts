@@ -15,7 +15,7 @@ import {
   getClientIp,
   hasUnlockedReward,
   initRewardUnlock,
-  isHandwrittenCardRequest,
+  isDoodleCardRequest,
   isValidClaimNonce,
   isValidDraftId,
 } from "./src/lib/server/rewardUnlocks";
@@ -921,14 +921,14 @@ app.post("/api/cards", async (req, res) => {
       return res.status(400).json({ error: "Card design or message payload is required." });
     }
 
-    if (isHandwrittenCardRequest(body)) {
+    if (isDoodleCardRequest(body)) {
       const draftId = extractDraftIdFromCardBody(body);
-      const unlocked = draftId ? await hasUnlockedReward(draftId, "handwritten_card") : false;
+      const unlocked = draftId ? await hasUnlockedReward(draftId, "doodles") : false;
       if (!unlocked) {
         return res.status(403).json({
-          error: "Unlock required: complete the rewarded video to publish a handwritten card.",
+          error: "Unlock required: complete the sponsor unlock to publish a doodle.",
           code: "UNLOCK_REQUIRED",
-          featureKey: "handwritten_card",
+          featureKey: "doodles",
         });
       }
     }
@@ -1306,7 +1306,11 @@ async function run() {
           return res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(html);
         }
         const rawQueryC = typeof req.query?.c === "string" ? req.query.c.trim() : "";
-        if (cleanPath === "/christmas/handwritten" && rawQueryC) {
+        if (cleanPath === "/christmas/handwritten") {
+          const qs = req.url.includes("?") ? req.url.slice(req.url.indexOf("?")) : "";
+          return res.redirect(301, `/doodles${qs}`);
+        }
+        if (cleanPath === "/doodles" && rawQueryC) {
           const card = await getCardBySlug(rawQueryC, { ...sharesCache, ...wishesCache });
           const origin = buildBaseOrigin(
             (req.headers["x-forwarded-host"] as string) || req.headers.host,
@@ -1315,7 +1319,7 @@ async function run() {
           let html = injectCardSeoHtml(template, rawQueryC, card, origin);
           html = html
             .replace(/<meta\s+name="robots"[^>]*>/i, '<meta name="robots" content="noindex, nofollow" />')
-            .replace(/<title>.*?<\/title>/is, '<title>Someone sent you a Hand Written Card | PreciousWishes</title>');
+            .replace(/<title>.*?<\/title>/is, '<title>Someone sent you a Doodle | PreciousWishes</title>');
           return res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(html);
         }
         const weddingHtml = await maybeRenderWeddingHtml(cleanPath, template);
@@ -1405,7 +1409,11 @@ async function run() {
           return res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(html);
         }
         const rawQueryC = typeof req.query?.c === "string" ? req.query.c.trim() : "";
-        if (cleanPath === "/christmas/handwritten" && rawQueryC) {
+        if (cleanPath === "/christmas/handwritten") {
+          const qs = req.url.includes("?") ? req.url.slice(req.url.indexOf("?")) : "";
+          return res.redirect(301, `/doodles${qs}`);
+        }
+        if (cleanPath === "/doodles" && rawQueryC) {
           const card = await getCardBySlug(rawQueryC, { ...sharesCache, ...wishesCache });
           const origin = buildBaseOrigin(
             (req.headers["x-forwarded-host"] as string) || req.headers.host,
@@ -1414,7 +1422,7 @@ async function run() {
           let html = injectCardSeoHtml(template, rawQueryC, card, origin);
           html = html
             .replace(/<meta\s+name="robots"[^>]*>/i, '<meta name="robots" content="noindex, nofollow" />')
-            .replace(/<title>.*?<\/title>/is, '<title>Someone sent you a Hand Written Card | PreciousWishes</title>');
+            .replace(/<title>.*?<\/title>/is, '<title>Someone sent you a Doodle | PreciousWishes</title>');
           return res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(html);
         }
         const weddingHtml = await maybeRenderWeddingHtml(cleanPath, template);

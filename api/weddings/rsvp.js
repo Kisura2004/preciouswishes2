@@ -169,6 +169,8 @@ var RESERVED_WEDDING_SLUGS = /* @__PURE__ */ new Set([
   "create",
   "curation",
   "curation-log",
+  "doodle",
+  "doodles",
   "editorial-policy",
   "faq",
   "father-day",

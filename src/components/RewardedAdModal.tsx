@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 export interface RewardedAdModalProps {
   isOpen: boolean;
   draftId: string;
-  featureKey?: 'handwritten_card';
+  featureKey?: 'doodles' | 'handwritten_card';
   onClose: () => void;
   onUnlocked: (draftId: string) => void;
 }
@@ -40,7 +40,7 @@ function getDirectLinkUrl(): string {
 export default function RewardedAdModal({
   isOpen,
   draftId,
-  featureKey = 'handwritten_card',
+  featureKey = 'doodles',
   onClose,
   onUnlocked,
 }: RewardedAdModalProps) {
@@ -572,10 +572,10 @@ export default function RewardedAdModal({
                 id="reward-modal-title"
                 className="font-serif text-2xl sm:text-3xl text-stone-900 leading-snug"
               >
-                Unlock Handwritten Card
+                Unlock Doodles
               </h2>
               <p className="text-sm text-stone-600 max-w-sm mx-auto leading-relaxed">
-                Watch a short sponsor clip to unlock Handwritten Cards for free.
+                Watch a short sponsor clip to unlock Doodles for free.
               </p>
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <button
@@ -594,7 +594,7 @@ export default function RewardedAdModal({
                 </button>
               </div>
               <p className="text-[11px] text-stone-400">
-                Only once per card draft • Instant publish after the clip
+                Only once per doodle • Instant share link after the clip
               </p>
             </div>
           )}
@@ -637,7 +637,7 @@ export default function RewardedAdModal({
                 Sponsor Unlock
               </h2>
               <p className="text-sm text-stone-600 max-w-sm mx-auto leading-relaxed">
-                Video ad was unavailable. Open the sponsor page in a new tab to unlock Handwritten Cards free.
+                Video ad was unavailable. Open the sponsor page in a new tab to unlock Doodles free.
               </p>
               <div className="pt-2">
                 <a
@@ -665,7 +665,7 @@ export default function RewardedAdModal({
                 Unlocking Your Card…
               </h2>
               <p className="text-sm text-stone-600">
-                Unlocking Handwritten Card in{' '}
+                Unlocking Doodles in{' '}
                 <span className="font-bold text-stone-900">{secondsLeft}s</span>.
               </p>
               <div className="w-full h-2 rounded-full bg-stone-200 overflow-hidden">

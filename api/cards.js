@@ -296,26 +296,32 @@ var INIT_RATE_WINDOW_MS = 60 * 60 * 1e3;
 function isValidDraftId(raw) {
   return typeof raw === "string" && raw.trim().length >= 1 && raw.trim().length <= 128;
 }
-function isHandwrittenCardRequest(body) {
+function isDoodleCardRequest(body) {
   if (!body || typeof body !== "object") return false;
-  if (body.featureKey === "handwritten_card") return true;
-  if (Array.isArray(body.featureKeys) && body.featureKeys.includes("handwritten_card")) return true;
-  if (String(body.themeId || "").trim().toLowerCase() === "christmas-handwritten") return true;
-  if (String(body.payload?.mode || "").trim().toLowerCase() === "handwritten") return true;
-  if (String(body.design?.themeId || "").trim().toLowerCase() === "christmas-handwritten") return true;
+  if (body.featureKey === "doodles" || body.featureKey === "handwritten_card") return true;
+  if (Array.isArray(body.featureKeys) && (body.featureKeys.includes("doodles") || body.featureKeys.includes("handwritten_card"))) {
+    return true;
+  }
+  const theme = String(body.themeId || "").trim().toLowerCase();
+  if (theme === "doodles" || theme === "christmas-handwritten") return true;
+  const mode = String(body.payload?.mode || "").trim().toLowerCase();
+  if (mode === "doodles" || mode === "handwritten") return true;
+  const designTheme = String(body.design?.themeId || "").trim().toLowerCase();
+  if (designTheme === "doodles" || designTheme === "christmas-handwritten") return true;
   return false;
 }
 function extractDraftIdFromCardBody(body) {
   const raw = body?.draftId || body?.draft_id || body?.payload?.draftId || "";
   return typeof raw === "string" ? raw.trim() : "";
 }
-async function hasUnlockedReward(draftId, featureKey = "handwritten_card") {
+async function hasUnlockedReward(draftId, featureKey = "doodles") {
   if (!isValidDraftId(draftId)) return false;
   const supabase = getSupabaseAdmin();
   if (!supabase) {
     throw new Error("Supabase client is not configured.");
   }
-  const { data, error } = await supabase.from("card_unlocks").select("id").eq("draft_id", draftId.trim()).eq("feature_key", featureKey).eq("status", "unlocked").limit(1);
+  const keys = featureKey === "doodles" || featureKey === "handwritten_card" ? ["doodles", "handwritten_card"] : [featureKey];
+  const { data, error } = await supabase.from("card_unlocks").select("id").eq("draft_id", draftId.trim()).in("feature_key", keys).eq("status", "unlocked").limit(1);
   if (error) {
     throw new Error(`Failed to verify unlock status: ${error.message}`);
   }
@@ -337,14 +343,14 @@ async function handler(req, res) {
     if (!body.design && !body.payload && !body.message && !body.senderName && !body.recipientName) {
       return res.status(400).json({ error: "Card design or message payload is required." });
     }
-    if (isHandwrittenCardRequest(body)) {
+    if (isDoodleCardRequest(body)) {
       const draftId = extractDraftIdFromCardBody(body);
-      const unlocked = draftId ? await hasUnlockedReward(draftId, "handwritten_card") : false;
+      const unlocked = draftId ? await hasUnlockedReward(draftId, "doodles") : false;
       if (!unlocked) {
         return res.status(403).json({
-          error: "Unlock required: complete the rewarded video to publish a handwritten card.",
+          error: "Unlock required: complete the sponsor unlock to publish a doodle.",
           code: "UNLOCK_REQUIRED",
-          featureKey: "handwritten_card"
+          featureKey: "doodles"
         });
       }
     }

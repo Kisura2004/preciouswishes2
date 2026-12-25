@@ -43,8 +43,7 @@ export const STATIC_SITE_ROUTES = [
   '/create',
   '/templates',
   '/weddings',
-  '/christmas',
-  '/christmas/handwritten',
+  '/doodles',
   '/quick',
   '/greeting-card-generator',
   '/birthday-card-generator',
@@ -90,9 +89,7 @@ export function getRouteMetadata(routePath: string): {
     routePath === '/wedding-invitations' ||
     routePath === '/anniversary-wishes' ||
     routePath === '/holiday-cards' ||
-    routePath === '/christmas' ||
-    routePath === '/christmas/handwritten' ||
-    routePath === '/christmas-card'
+    routePath === '/doodles'
   ) {
     return { priority: 0.98, changefreq: 'daily', category: 'e-card-generators' };
   }
@@ -210,7 +207,8 @@ export function buildIndexableRoutes(
     /^\/quick-wish$/,             // Synonym of /quick
     /^\/send-wish$/,              // Synonym of /quick
     /^\/cheerup-a-friend$/,       // Synonym of /cheer-people
-    /^\/xmas$/,                   // Synonym of /christmas
+    /^\/xmas$/,
+    /^\/christmas(\/.*)?$/,
     /^\/christmas-(card|cards|wish)$/,
     /^\/.+-cards$/,               // Canonicalized to /templates/:category
     /^\/.+-wishes$/,              // Canonicalized to /templates/:category

@@ -116,7 +116,7 @@ export default function EditorialPolicy() {
           5. Advertising Independence &amp; Commercial Ethics
         </h2>
         <p className="text-xs text-stone-600 font-light leading-relaxed">
-          Optional third-party sponsor ads appear only inside the Handwritten Card unlock feature. Standard card templates, wedding pages, and opened greeting cards remain ad-free. Our editorial team operates independently from any advertising partners; advertisers have zero influence over our card designs, etiquette advice, or article conclusions. We never accept payment in exchange for positive reviews or deceptive sponsored links.
+          Optional third-party sponsor ads appear only inside the Doodles unlock feature. Standard card templates, wedding pages, and opened greeting cards remain ad-free. Our editorial team operates independently from any advertising partners; advertisers have zero influence over our card designs, etiquette advice, or article conclusions. We never accept payment in exchange for positive reviews or deceptive sponsored links.
         </p>
       </section>
 
