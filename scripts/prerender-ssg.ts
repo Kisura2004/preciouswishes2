@@ -100,7 +100,8 @@ async function prerenderSSG() {
     'logo.png',
     'logo.svg',
     'preview-banner.png',
-    'og-envelope.png'
+    'og-envelope.png',
+    'og-doodles.png'
   ];
   for (const file of filesToCopy) {
     const src = path.join(publicDir, file);

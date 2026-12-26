@@ -109,6 +109,12 @@ app.use((req, res, next) => {
     return res.redirect(301, targetCategoryRedirect + query);
   }
 
+  // Redirect /christmas and /christmas/ directly with HTTP 308 before trailing-slash normalization
+  if (req.path.toLowerCase() === '/christmas' || req.path.toLowerCase() === '/christmas/') {
+    const query = req.url.slice(req.path.length);
+    return res.redirect(308, '/templates/holidays-christmas' + query);
+  }
+
   // 4. Trailing slash normalization for non-root paths (e.g. /about/ -> /about)
   if (req.path.length > 1 && req.path.endsWith('/')) {
     const query = req.url.slice(req.path.length);

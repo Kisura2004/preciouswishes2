@@ -247,10 +247,60 @@ export default function Doodles() {
     keywords:
       'send doodles online, cute doodle maker, draw a note for girlfriend, cheerful doodle card, love doodle link, drawing card with music, private doodle share, preciouswishes',
     canonicalUrl: 'https://preciouswishes.com/doodles',
+    ogImage: 'https://preciouswishes.com/og-doodles.png',
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
+    ogImageType: 'image/png',
+    ogImageAlt: 'Draw and send cheerful doodles with music on PreciousWishes',
     noindex: Boolean(sharedSlug),
     structuredData: sharedSlug
       ? undefined
       : [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              {
+                '@type': 'ListItem',
+                position: 1,
+                name: 'Home',
+                item: 'https://preciouswishes.com/',
+              },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: 'Doodles',
+                item: 'https://preciouswishes.com/doodles',
+              },
+            ],
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'WebApplication',
+            '@id': 'https://preciouswishes.com/doodles#webapp',
+            name: 'PreciousWishes Doodles — Cheerful Drawing Card Maker',
+            url: 'https://preciouswishes.com/doodles',
+            image: 'https://preciouswishes.com/og-doodles.png',
+            description:
+              'Draw cheerful doodles, cute sketches, and sweet notes with an optional MP3 song, then share a private reveal link on WhatsApp after a short sponsor clip unlock.',
+            applicationCategory: 'DesignApplication',
+            operatingSystem: 'Web Browser',
+            isAccessibleForFree: true,
+            browserRequirements: 'Requires JavaScript. Requires HTML5 Canvas.',
+            provider: {
+              '@type': 'Organization',
+              name: 'PreciousWishes',
+              url: 'https://preciouswishes.com',
+            },
+            offers: {
+              '@type': 'Offer',
+              price: '0',
+              priceCurrency: 'USD',
+              availability: 'https://schema.org/InStock',
+              description:
+                'Free to draw; private share link unlocked via a short sponsor clip per doodle draft.',
+            },
+          },
           {
             '@context': 'https://schema.org',
             '@type': 'FAQPage',

@@ -54,6 +54,16 @@
       "permanent": true
     },
     {
+      "source": "/christmas",
+      "destination": "/templates/holidays-christmas",
+      "permanent": true
+    },
+    {
+      "source": "/christmas/",
+      "destination": "/templates/holidays-christmas",
+      "permanent": true
+    },
+    {
       "source": "/christmas-cards",
       "destination": "/templates/holidays-christmas",
       "permanent": true
@@ -349,10 +359,6 @@
     },
     {
       "source": "/weddings/:sub",
-      "destination": "/api/card-page?mode=404"
-    },
-    {
-      "source": "/christmas",
       "destination": "/api/card-page?mode=404"
     },
     {

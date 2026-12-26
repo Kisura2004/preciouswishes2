@@ -232,7 +232,12 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
     title: 'Send Cheerful Doodles to Loved Ones',
     description: 'Draw cheerful doodles, cute sketches, and sweet notes for someone you love. Add an optional MP3 song and send a private reveal link on WhatsApp.',
     keywords: 'send doodles online, cute doodle maker, draw a note for girlfriend, cheerful doodle card, love doodle link, drawing card with music, private doodle share, preciouswishes',
-    canonicalPath: '/doodles'
+    canonicalPath: '/doodles',
+    ogImage: `${BASE_APEX_URL}/og-doodles.png`,
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
+    ogImageType: 'image/png',
+    ogImageAlt: 'Draw and send cheerful doodles with music on PreciousWishes'
   },
   '/christmas-cards': {
     title: 'Christmas Cards & Holiday Greetings',
@@ -667,7 +672,7 @@ const COMMON_FAQS = [
   },
   {
     q: "Is PreciousWishes completely free to use?",
-    a: "Yes! PreciousWishes is 100% free forever. You can create, customize, 3D animate, and share unlimited greeting cards and quick wishes with zero subscriptions or paywalls."
+    a: "Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles are unlocked via a short sponsor clip. PreciousWeddings (/weddings) offers bespoke digital wedding invitations at LKR 5,000 per 100 guest entries."
   },
   {
     q: "How do recipients open their 3D greeting cards?",
@@ -711,7 +716,7 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
           "height": 96
         },
         "image": `${BASE_APEX_URL}/preview-banner.png`,
-        "description": "PreciousWishes is a 100% free online greeting card maker and instant quick-wish platform featuring 3D folding envelopes, acoustic music, and private short share links.",
+        "description": "PreciousWishes offers free 3D greeting cards and Quick Wish with zero sign-up, Doodles unlocked via a short sponsor clip, and PreciousWeddings digital wedding invitations at LKR 5,000 per 100 guest entries.",
         "knowsAbout": [
           "Free Online Greeting Cards",
           "Quick Wish Sender",
@@ -1186,6 +1191,7 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
     '/cheerup-a-friend': 'Cheer Up a Friend',
     '/good-luck-wishes': 'Good Luck Wishes',
     '/christmas': 'Christmas Cards',
+    '/doodles': 'Doodles',
     '/christmas/handwritten': 'Hand Written Card',
     '/christmas-card': 'Christmas Cards',
     '/christmas-cards': 'Christmas Cards',
@@ -1245,6 +1251,77 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
         ]
       });
     }
+  }
+
+  // WebApplication + FAQPage schema for Doodles sketchbook studio
+  if (normPath === '/doodles') {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "@id": `${BASE_APEX_URL}/doodles#webapp`,
+      "name": "PreciousWishes Doodles — Cheerful Drawing Card Maker",
+      "url": `${BASE_APEX_URL}/doodles`,
+      "image": `${BASE_APEX_URL}/og-doodles.png`,
+      "description": "Draw cheerful doodles, cute sketches, and sweet notes with an optional MP3 song, then share a private reveal link on WhatsApp after a short sponsor clip unlock.",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Web Browser",
+      "isAccessibleForFree": true,
+      "browserRequirements": "Requires JavaScript. Requires HTML5 Canvas.",
+      "provider": { "@type": "Organization", "name": SEO_BRAND_NAME, "url": BASE_APEX_URL },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "description": "Free to draw; private share link unlocked via a short sponsor clip per doodle draft."
+      }
+    });
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What can I draw and send with Doodles?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sketch silly smiley faces, little hearts, flowers, inside jokes, quick apologies, or sweet love notes and send them as a cheerful private link."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I attach a song to my doodle?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Upload an MP3 file or paste a direct MP3 link. Your song plays as the doodle slowly reveals from top to bottom."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work smoothly on phones and computers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Draw with a finger, stylus, or mouse, and recipients open your doodle right inside any browser with no app or account needed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Doodles free to share?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Drawing is free. Watch one short sponsor clip per doodle draft to unlock and generate your private share link."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are shared doodle links private?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Shared doodle links carry noindex tags so search engines exclude your personal drawings."
+          }
+        }
+      ]
+    });
   }
 
   // FAQPage schema for handwritten couple & apology card route

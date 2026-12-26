@@ -237,7 +237,8 @@ export default function Home() {
         "provider": {
           "@type": "Organization",
           "name": "PreciousWishes",
-          "url": window.location.origin
+          "url": window.location.origin,
+          "description": "PreciousWishes offers free 3D greeting cards and Quick Wish with zero sign-up, Doodles unlocked via a short sponsor clip, and PreciousWeddings digital wedding invitations at LKR 5,000 per 100 guest entries."
         },
         "offers": {
           "@type": "Offer",
@@ -268,6 +269,14 @@ export default function Home() {
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "PreciousWishes is a free digital greeting card studio and quick-wish platform combining tactile 3D folding envelopes, curated stationery typography, and soothing acoustic soundscapes without forced app installs or user accounts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is PreciousWishes completely free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles are unlocked via a short sponsor clip. PreciousWeddings (/weddings) offers bespoke digital wedding invitations at LKR 5,000 per 100 guest entries."
             }
           },
           {
