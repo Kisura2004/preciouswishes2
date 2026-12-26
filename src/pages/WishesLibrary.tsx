@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import {
   Search,
   Copy,
@@ -361,8 +361,8 @@ export default function WishesLibrary() {
   ];
 
   useDocumentMetadata({
-    title: "Greeting Card Wishes & Message Library: 150+ Inspiring Messages",
-    description: "Find the perfect words for any greeting card. Browse curated birthday wishes, wedding congratulations, thank you notes, and sympathy messages.",
+    title: "Greeting Card Wishes & Messages",
+    description: "Browse 150+ curated greeting card messages for birthdays, weddings, milestones, and holidays. Copy any wish or launch it into a 3D card right now!",
     keywords: "greeting card wishes, birthday message quotes, what to write in birthday card, wedding wishes etiquette, free wish library, congratulations card message",
     canonicalUrl: "https://preciouswishes.com/wishes",
     structuredData
@@ -652,6 +652,16 @@ export default function WishesLibrary() {
         subtitle="Turn any message above into a tactile 3D folding envelope card with soothing melodies and instant sharing."
         limit={8}
       />
+
+      <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-2 text-xs text-stone-600">
+        <span className="font-mono text-[10px] uppercase tracking-wider text-stone-400">Card Generators:</span>
+        <Link to="/greeting-card-generator" className="hover:text-stone-950 underline underline-offset-2">Greeting Card Generator</Link>
+        <Link to="/birthday-card-generator" className="hover:text-stone-950 underline underline-offset-2">Birthday Card Generator</Link>
+        <Link to="/congratulations-card-generator" className="hover:text-stone-950 underline underline-offset-2">Congratulations Card Generator</Link>
+        <Link to="/wish-generator" className="hover:text-stone-950 underline underline-offset-2">Wish Generator</Link>
+        <Link to="/wish-friends" className="hover:text-stone-950 underline underline-offset-2">Wish Friends</Link>
+        <Link to="/good-luck-wishes" className="hover:text-stone-950 underline underline-offset-2">Good Luck Wishes</Link>
+      </div>
 
     </div>
   );

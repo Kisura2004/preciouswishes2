@@ -63,7 +63,7 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
     type: 'greeting-card-generator',
     badge: 'Universal Greeting Card Generator',
     h1: 'Free Greeting Card Generator Online',
-    subtitle: 'Create and send customized digital greeting cards for any life milestone. Choose artisanal templates, personalize typography and acoustics, and share via encrypted short links in seconds. Free digital stationery with zero personal data stored.',
+    subtitle: 'Create and send customized digital greeting cards for any life milestone. Choose artisanal templates, personalize typography and acoustics, and share via private short links in seconds.',
     metaTitle: 'Free Greeting Card Generator: Custom E-Cards Online',
     metaDescription: 'Free greeting card generator with customizable editor, multi-instrument music, and instant shareable links. Design personalized digital cards for any occasion with zero fees or sign-up.',
     keywords: 'greeting card generator, free greeting card generator, card generator online, make cards online, digital card generator, free e-card maker, shareable greeting cards',
@@ -100,8 +100,8 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
     ],
     faqs: [
       {
-        q: 'Is this greeting card generator 100% free to use?',
-        a: 'Yes, PreciousWishes is completely free forever. You can create, customize, 3D animate, and share unlimited greeting cards with zero subscriptions, paywalls, or forced account registrations.'
+        q: 'Is this greeting card generator free to use?',
+        a: 'Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles unlock via a short sponsor clip, and PreciousWeddings (/weddings) offers bespoke wedding invitations at LKR 5,000 per 100 guest entries.'
       },
       {
         q: 'How do shareable links work for greeting cards?',
@@ -457,7 +457,7 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
       },
       {
         q: 'Is it completely free with no hidden charges or subscriptions?',
-        a: 'Yes, 100% free forever. No credit cards, no trial periods, and no watermarks.'
+        a: 'Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles unlock via a short sponsor clip per draft, and PreciousWeddings (/weddings) invites are LKR 5,000 per 100 guest entries.'
       }
     ]
   },
@@ -689,17 +689,31 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
   const canonicalUrl = `https://preciouswishes.com/${config.type}`;
 
   // SEO Schema with WebApplication, BreadcrumbList, and FAQPage
-  const structuredSchema = [
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": `PreciousWishes - ${config.h1}`,
-      "description": config.metaDescription,
-      "url": canonicalUrl,
-      "applicationCategory": "DesignApplication",
-      "operatingSystem": "All",
-      "offers": config.type === 'wedding-invitations'
-        ? {
+  const structuredSchema = config.type === 'wedding-invitations'
+    ? [
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://preciouswishes.com/" },
+            { "@type": "ListItem", "position": 2, "name": "Wedding Invitations", "item": canonicalUrl }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "name": "PreciousWeddings — Digital Wedding Invitations",
+          "url": "https://preciouswishes.com/weddings",
+          "serviceType": "Digital Wedding Stationery & Guest Table RSVP Portal",
+          "provider": {
+            "@type": "ProfessionalService",
+            "name": "PreciousWeddings",
+            "url": "https://preciouswishes.com/weddings",
+            "email": "hello@preciouswishes.com",
+            "areaServed": { "@type": "Country", "name": "Sri Lanka" }
+          },
+          "description": "Custom 3D digital wedding invitations with WhatsApp sharing, ceremony schedules, Google Map directions, and private guest table RSVP.",
+          "offers": {
             "@type": "Offer",
             "price": "5000",
             "priceCurrency": "LKR",
@@ -707,18 +721,36 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
             "url": "https://preciouswishes.com/weddings",
             "description": "One-time commission covering up to 100 invited guest entries per wedding website"
           }
-        : {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD"
-          },
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": config.faqs.map(faq => ({
+            "@type": "Question",
+            "name": faq.q,
+            "acceptedAnswer": { "@type": "Answer", "text": faq.a }
+          }))
+        }
+      ]
+    : [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": `PreciousWishes - ${config.h1}`,
+      "description": config.metaDescription,
+      "url": canonicalUrl,
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
       "featureList": [
         config.h1,
-        config.type === 'wedding-invitations'
-          ? 'Free Greeting Cards • Paid Invitations (LKR 5,000 / 100 Entries)'
-          : '100% Free Forever',
+        "Free Standard Greeting Cards",
         "Instant Shareable Links",
-        "Zero Personal Data Stored",
+        "Private Unlisted Share Links",
         "3D Folding Animation",
         "Custom Synthesized Music"
       ]
@@ -842,7 +874,7 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
                 <span>
                   {config.type === 'wedding-invitations'
                     ? 'Free Cards • Paid Invites LKR 5,000 / 100 Guests'
-                    : '100% Free Forever'}
+                    : 'Free Standard Greeting Cards'}
                 </span>
               </span>
               <span className="flex items-center gap-1.5 bg-black/20 px-3 py-1.5 rounded-full backdrop-blur-sm">
@@ -1011,7 +1043,7 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
               )}
               {config.type === 'holiday-cards' && (
                 <Link
-                  to="/christmas"
+                  to="/templates/holidays-christmas"
                   className="text-xs text-red-800 hover:underline font-bold inline-flex items-center gap-1"
                 >
                   <span>Open Christmas 3D Studio</span>

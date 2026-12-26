@@ -1,10 +1,11 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { Calendar, Clock, ArrowLeft, ArrowRight, User, HelpCircle, ChevronDown, ChevronUp, ShieldCheck, ListOrdered, Sparkles } from 'lucide-react';
 import { BLOG_POSTS } from '../data/blogPosts';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
 import { extractAndAnchorHeadings, isChristmasArticle, parseHumanDateToIso } from '../utils/articleUtils';
+import { getBlogSeoTitle } from '../utils/seoMetadata';
 import NotFound from './NotFound';
 
 export default function BlogPost() {
@@ -105,8 +106,20 @@ export default function BlogPost() {
 
   const structuredData = [articleSchema, breadcrumbSchema, ...(faqSchema ? [faqSchema] : [])];
 
+  useEffect(() => {
+    const sel = 'link[rel="alternate"][type="application/rss+xml"]';
+    if (!document.querySelector(sel)) {
+      const link = document.createElement('link');
+      link.rel = 'alternate';
+      link.type = 'application/rss+xml';
+      link.title = 'PreciousWishes Blog';
+      link.href = 'https://preciouswishes.com/rss.xml';
+      document.head.appendChild(link);
+    }
+  }, []);
+
   useDocumentMetadata({
-    title: post.title,
+    title: getBlogSeoTitle(post.slug, post.title),
     description: post.description,
     keywords: post.keywords || `${post.category.toLowerCase()}, ${post.title.toLowerCase()}, ecard blog, digital cards, wish messages, preciouswishes guide`,
     canonicalUrl: `https://preciouswishes.com/blog/${post.slug}`,

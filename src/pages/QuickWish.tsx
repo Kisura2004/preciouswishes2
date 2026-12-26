@@ -531,10 +531,10 @@ export default function QuickWish() {
           <div className="space-y-3">
             <div className="p-4 rounded-2xl bg-white border border-stone-200/80 space-y-1">
               <h4 className="text-xs font-bold text-stone-900">
-                Is PreciousWishes really 100% free to send wishes?
+                Is Quick Wish free to send?
               </h4>
               <p className="text-xs text-stone-600 leading-relaxed">
-                Yes. PreciousWishes was founded to make thoughtful connection accessible to everyone worldwide. You can create and share unlimited wishes with zero subscriptions, paywalls, or hidden charges.
+                Yes. Quick Wish and standard 3D greeting cards are free with zero sign-up. Optional Doodles unlock via a short sponsor clip per draft, and PreciousWeddings (/weddings) invites are LKR 5,000 per 100 guest entries.
               </p>
             </div>
 

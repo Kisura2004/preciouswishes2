@@ -143,10 +143,10 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
     siteName: 'PreciousWeddings',
     keywords: 'Sri Lankan wedding invitations, custom digital wedding invitation, Kandyan wedding website, Poruwa Nekath digital invitation, Sri Lanka wedding RSVP site, wedding invitation with photo gallery, military sabre arch wedding invitation, Gedara Yaama homecoming invite',
     canonicalPath: '/weddings',
-    ogImage: `${BASE_APEX_URL}/assets/weddings/kandyan-couple-cartoon.webp`,
+    ogImage: `${BASE_APEX_URL}/og-weddings.jpg`,
     ogImageWidth: 1200,
-    ogImageHeight: 896,
-    ogImageType: 'image/webp',
+    ogImageHeight: 630,
+    ogImageType: 'image/jpeg',
     ogImageAlt: 'Custom Sri Lankan Digital Wedding Invitations with Photo Gallery & RSVP | PreciousWeddings',
     noindex: false
   },
@@ -306,7 +306,7 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
     noindex: true
   },
   '/templates/birthday': {
-    title: '3D Birthday Card Templates – Free Online E-Cards',
+    title: '3D Birthday Card Templates',
     description: 'Browse 3D birthday card templates with envelope unboxing, cheerful chimes, and cake stamps. Customize any design and share free online.'
   },
   '/templates/wedding': {
@@ -387,7 +387,7 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
   },
   '/pricing': {
     title: 'Pricing: Free Cards & PreciousWeddings',
-    description: 'Standard 3D greeting cards and Quick Wish are free with no ads. Handwritten Cards use one short sponsor clip. PreciousWeddings invites are LKR 5,000.',
+    description: 'Standard 3D greeting cards and Quick Wish are free with no ads. Doodles use one short sponsor clip. PreciousWeddings invites are LKR 5,000.',
     noindex: true
   },
   '/about': {
@@ -404,13 +404,13 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
   },
   '/privacy': {
     title: 'Privacy Policy & Data Protection',
-    description: 'Review how PreciousWishes protects your privacy with zero tracking, encrypted URL parameters, and safe sharing. Read our privacy policy to learn more!',
+    description: 'Review how PreciousWishes handles privacy: no accounts, private unlisted share links, and third-party cookies only on optional Doodles. Read our policy.',
     canonicalPath: '/privacy-policy',
     noindex: true
   },
   '/privacy-policy': {
     title: 'Privacy Policy & Data Protection',
-    description: 'Review how PreciousWishes protects your privacy with zero tracking, encrypted URL parameters, and safe sharing. Read our privacy policy to learn more!'
+    description: 'Review how PreciousWishes handles privacy: no accounts, private unlisted share links, and third-party cookies only on optional Doodles. Read our policy.'
   },
   '/terms': {
     title: 'Terms of Service & Usage Policy',
@@ -569,7 +569,7 @@ export function getMetadataForPath(rawPath: string): ResolvedMetadata {
     const post = BLOG_POSTS.find(b => b.slug === slug);
     if (post) {
       return {
-        title: formatSeoTitle(post.title),
+        title: formatSeoTitle(getBlogSeoTitle(slug, post.title)),
         description: formatSeoDescription(post.description),
         keywords: post.keywords || DEFAULT_KEYWORDS,
         canonicalUrl,
@@ -662,29 +662,51 @@ export function getMetadataForPath(rawPath: string): ResolvedMetadata {
   };
 }
 
+export const BLOG_SEO_TITLES: Record<string, string> = {
+  'christmas-card-wishes-what-to-write-by-recipient': '65+ Christmas Card Wishes by Recipient',
+  'how-to-make-send-digital-christmas-card-short-link': 'Make & Send a 3D Christmas Card Online',
+  'corporate-client-holiday-christmas-card-etiquette': 'Corporate & Client Holiday Card Guide',
+  'long-distance-christmas-traditions-virtual-celebrations': 'Celebrating Christmas Across Time Zones',
+  'christmas-card-photo-design-color-typography-guide': '2026 Holiday Card Design & Type Guide',
+  'the-evolution-of-keepsakes-from-paper-to-digital-ecards': 'Why We Still Keep Old Notes & Cards',
+  'how-to-write-touching-birthday-wishes': 'Write Better Birthday Card Messages',
+  'the-art-of-modern-digital-greeting-cards': '5-Minute Habit for Stronger Friendships',
+  'choosing-ambient-soundscapes-for-greetings': 'Songs, Memory & Greeting Card Music',
+  'national-girlfriends-day-card-writing-guide': 'Sweet Notes for Your Girlfriend Guide',
+  'digital-wedding-wishes-anniversary-etiquette': 'What to Write in a Wedding Card Guide',
+  'comforting-get-well-soon-wishes-sympathy-guide': 'Comforting Words for Get Well & Grief',
+  'complete-guide-to-free-greeting-card-generator': 'Make a Thoughtful Card in 5 Minutes',
+  '100-best-birthday-wishes-messages-guide': '100+ Real Birthday Wishes & Messages',
+  'congratulations-card-wishes-etiquette': 'Celebrate Big Wins With Better Words',
+  'digital-ecards-vs-traditional-paper-cards': 'Paper Cards vs Digital E-Cards Guide',
+  'how-to-send-digital-greeting-card-instantly': 'Send a Last-Minute Birthday Card Fast',
+  'the-ultimate-greeting-card-etiquette-guide': 'Simple Rules of Thoughtful Greeting',
+  'milestone-birthday-wishes-encyclopedia': 'Milestone Birthday Wishes: 30, 40, 50+',
+  'why-virtual-keepsakes-beat-text-messages': 'Why E-Cards Beat Plain Text Messages',
+  'professional-and-workplace-greeting-card-etiquette': 'Workplace & Coworker Card Etiquette',
+  'the-environmental-cost-of-paper-cards-vs-zero-waste-ecards': 'Eco-Friendly Holiday Card Ideas',
+  'the-evolution-of-christmas-cards-and-holiday-gifting': 'History of Christmas Cards & Gifting',
+};
+
+export function getBlogSeoTitle(slug: string, fallbackTitle: string): string {
+  return BLOG_SEO_TITLES[slug] || fallbackTitle;
+}
+
 /**
  * Common FAQs for general fallback & keyword landing pages
  */
 const COMMON_FAQS = [
   {
-    q: "What is the fastest way to send a free quick wish online without signing up?",
-    a: "Open PreciousWishes.com/quick, pick a celebratory vibe (birthday confetti, cheer up, good luck, daily sunshine, or super proud), personalize your short note, and copy an instant 3D gift-box link in seconds with zero registration."
-  },
-  {
-    q: "Is PreciousWishes completely free to use?",
+    q: "Is PreciousWishes free to use?",
     a: "Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles are unlocked via a short sponsor clip. PreciousWeddings (/weddings) offers bespoke digital wedding invitations at LKR 5,000 per 100 guest entries."
   },
   {
-    q: "How do recipients open their 3D greeting cards?",
-    a: "Cards open instantly in any mobile or desktop web browser via a short shareable link with interactive 3D envelope unboxing, wax seals, music, and confetti without installing any app."
+    q: "Do recipients need an app or account?",
+    a: "No. Recipients simply tap your short link on WhatsApp, iMessage, SMS, or email to open the interactive 3D card directly in their browser."
   },
   {
-    q: "Do I need an account or login to create or open a wish card?",
-    a: "No account or sign-up is ever required. Short share links save only the card design you choose to send, while legacy URL-encoded links also continue working with zero personal tracking."
-  },
-  {
-    q: "Can I add background music and songs to my cards?",
-    a: "Yes! You can choose from our ambient procedural soundscapes or upload your own MP3 audio track to give your card a personal soundtrack."
+    q: "How is card privacy handled?",
+    a: "Personal shared card links require no accounts, store card data solely to render your private unlisted link (marked noindex), and are never sold or publicly indexed."
   }
 ];
 
@@ -711,12 +733,17 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
         "url": BASE_APEX_URL,
         "logo": {
           "@type": "ImageObject",
-          "url": `${BASE_APEX_URL}/favicon-96x96.png`,
-          "width": 96,
-          "height": 96
+          "url": `${BASE_APEX_URL}/android-chrome-192x192.png`,
+          "width": 192,
+          "height": 192
         },
         "image": `${BASE_APEX_URL}/preview-banner.png`,
         "description": "PreciousWishes offers free 3D greeting cards and Quick Wish with zero sign-up, Doodles unlocked via a short sponsor clip, and PreciousWeddings digital wedding invitations at LKR 5,000 per 100 guest entries.",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "hello@preciouswishes.com",
+          "contactType": "customer support"
+        },
         "knowsAbout": [
           "Free Online Greeting Cards",
           "Quick Wish Sender",
@@ -724,8 +751,7 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
           "Animated Christmas Cards",
           "3D Folding Digital Envelopes",
           "Editorial Stationery & Wax Seals"
-        ],
-        "sameAs": [BASE_APEX_URL]
+        ]
       },
       {
         "@context": "https://schema.org",
@@ -813,6 +839,14 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
     const weddingsUrl = `${BASE_APEX_URL}/weddings`;
     schemas.push({
       "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": `${BASE_APEX_URL}/` },
+        { "@type": "ListItem", "position": 2, "name": "PreciousWeddings", "item": weddingsUrl }
+      ]
+    });
+    schemas.push({
+      "@context": "https://schema.org",
       "@type": "WebSite",
       "@id": `${weddingsUrl}#website`,
       "name": "PreciousWeddings",
@@ -820,7 +854,7 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
       "url": weddingsUrl,
       "inLanguage": "en-LK",
       "description": "Standalone Sri Lankan digital wedding invitation house offering Kandyan, Traditional, Western, and Military ceremony stationery with private table lookup and RSVP.",
-      "image": `${BASE_APEX_URL}/assets/weddings/kandyan-couple-cartoon.webp`
+      "image": `${BASE_APEX_URL}/og-weddings.jpg`
     });
     schemas.push({
       "@context": "https://schema.org",
@@ -832,9 +866,9 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
       "inLanguage": "en-LK",
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": `${BASE_APEX_URL}/assets/weddings/kandyan-couple-cartoon.webp`,
+        "url": `${BASE_APEX_URL}/og-weddings.jpg`,
         "width": 1200,
-        "height": 896
+        "height": 630
       },
       "speakable": {
         "@type": "SpeakableSpecification",
@@ -852,7 +886,7 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
         "@type": "ProfessionalService",
         "name": "PreciousWeddings",
         "url": weddingsUrl,
-        "logo": `${BASE_APEX_URL}/favicon.png`,
+        "logo": `${BASE_APEX_URL}/android-chrome-192x192.png`,
         "email": "hello@preciouswishes.com",
         "areaServed": {
           "@type": "Country",
@@ -863,7 +897,7 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
         "@type": "Country",
         "name": "Sri Lanka"
       },
-      "image": `${BASE_APEX_URL}/assets/weddings/kandyan-couple-cartoon.webp`,
+      "image": `${BASE_APEX_URL}/og-weddings.jpg`,
       "description": "Custom Sri Lankan digital wedding websites across Kandyan Heritage, Traditional Classic, Western Elegance, and Military Honour themes featuring a parting pattern or cover photo opening, ceremony schedule, Google Map directions, calendar saving, and private table RSVP.",
       "offers": {
         "@type": "Offer",
@@ -916,34 +950,34 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How does the 5,000 pricing work?",
+          "name": "How does the LKR 5,000 pricing work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Every bespoke wedding website is LKR 5,000 as a one-time fee covering up to 100 invited guest entries, ceremony schedules, Google Map directions, calendar saving, and private RSVP collection. Larger guest lists scale at 5,000 per additional 100 entries."
+            "text": "One flat LKR 5,000 commission includes your unlisted couple URL, 3D opening, ceremony schedule, Google Map, and up to 100 guest entries (+LKR 5,000 per extra 100 entries)."
           }
         },
         {
           "@type": "Question",
-          "name": "Can we replace the default pattern opening with our own photograph?",
+          "name": "Can we use our own couple photo instead of the pattern cover?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. By default, every couple URL opens smoothly with your edition's ornamental cultural pattern so it renders instantaneously on any connection. If preferred, we can switch it to your couple portrait automatically optimized to WebP and edge-cached."
+            "text": "Yes. Every URL defaults to a fast Sri Lankan cultural pattern opening, and you can switch anytime to a WebP-optimized couple portrait."
           }
         },
         {
           "@type": "Question",
-          "name": "Can one invitation cover both Poruwa timings and Homecoming?",
+          "name": "Can one link cover both Poruwa and Homecoming?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Each itinerary accommodates exact Nekath times, morning Poruwa rituals, Magul Bera arrivals, Sabre Arch entrances, cocktail hours, and Homecoming (Gedara Yaama) details cleanly in one private link."
+            "text": "Yes. Include Nekath timings, Poruwa, Sabre Arch, and Gedara Yaama Homecoming details cleanly in one private schedule."
           }
         },
         {
           "@type": "Question",
-          "name": "How is our guest list kept strictly private?",
+          "name": "How is our guest list kept private?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Every couple receives an unlisted private address excluded from search engines and free from advertising. Invited guests enter their own name to view only their reserved seats, assigned table number, and RSVP form."
+            "text": "Your invitation URL is unlisted and ad-free. Guests enter only their name to view their own assigned table, seat count, and RSVP form."
           }
         }
       ]
@@ -1428,8 +1462,42 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
     });
   }
 
-  // FAQPage schema for pages with FAQs (excluding /faq which uses FAQ_ITEMS above)
-  if (normPath === '/pricing' || normPath === '/christmas' || normPath.includes('generator') || normPath.includes('wish')) {
+  // Exact FAQPage schema synced to pricing page
+  if (normPath === '/pricing') {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does PreciousWishes cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Standard 3D greeting cards and Quick Wish are free with no ads and zero sign-up. Doodles unlock via one short sponsor clip per draft. PreciousWeddings digital wedding invitations on /weddings are LKR 5,000 per 100 guest entries."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does my recipient have to pay to open a card?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Recipients open your shared 3D greeting card link directly in any mobile or desktop browser with zero fees, ads, or downloads."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are there limits on how many standard greeting cards I can send?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. You can create and send unlimited standard 3D greeting cards and Quick Wishes for free."
+          }
+        }
+      ]
+    });
+  }
+
+  // FAQPage schema for pages with FAQs (excluding /faq and /pricing which use dedicated FAQs above)
+  if (normPath === '/christmas' || normPath.includes('generator') || normPath.includes('wish')) {
     schemas.push({
       "@context": "https://schema.org",
       "@type": "FAQPage",

@@ -2,6 +2,47 @@ import fs from 'fs';
 import path from 'path';
 import { generateSitemap } from '../src/utils/sitemapGenerator';
 import { renderHtmlWithSeo } from '../src/utils/seoRenderer';
+import { BLOG_POSTS } from '../src/data/blogPosts';
+import { parseHumanDateToIso } from '../src/utils/articleUtils';
+
+function escapeXml(value: string): string {
+  return String(value || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function buildBlogRssXml(): string {
+  const baseUrl = 'https://preciouswishes.com';
+  const items = BLOG_POSTS.map((post) => {
+    const link = `${baseUrl}/blog/${post.slug}`;
+    const iso = parseHumanDateToIso(post.date, '2026-12-01');
+    const pubDate = new Date(`${iso}T09:00:00Z`).toUTCString();
+    return `    <item>
+      <title>${escapeXml(post.title)}</title>
+      <link>${escapeXml(link)}</link>
+      <guid isPermaLink="true">${escapeXml(link)}</guid>
+      <description>${escapeXml(post.description)}</description>
+      <pubDate>${pubDate}</pubDate>
+    </item>`;
+  }).join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>PreciousWishes Blog</title>
+    <link>${baseUrl}/blog</link>
+    <description>Greeting card wording guides, holiday wishes, and digital stationery inspiration from PreciousWishes.</description>
+    <language>en-us</language>
+    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+    <atom:link href="${baseUrl}/rss.xml" rel="self" type="application/rss+xml" />
+${items}
+  </channel>
+</rss>
+`;
+}
 
 async function prerenderSSG() {
   console.log('🚀 Starting Static Site Generation (SSG) Pre-rendering...');
@@ -101,7 +142,8 @@ async function prerenderSSG() {
     'logo.svg',
     'preview-banner.png',
     'og-envelope.png',
-    'og-doodles.png'
+    'og-doodles.png',
+    'og-weddings.jpg'
   ];
   for (const file of filesToCopy) {
     const src = path.join(publicDir, file);
@@ -111,10 +153,13 @@ async function prerenderSSG() {
     }
   }
 
-  // Always write freshly generated sitemap.xml to public/ and dist/ so removed seasonal URLs never persist
+  // Always write freshly generated sitemap.xml and rss.xml to public/ and dist/
   fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapResult.xml, 'utf8');
   fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapResult.xml, 'utf8');
-  console.log(`🗺️ Synced dynamic sitemap.xml (${sitemapResult.urlCount} URLs) to public/ and dist/`);
+  const rssXml = buildBlogRssXml();
+  fs.writeFileSync(path.join(publicDir, 'rss.xml'), rssXml, 'utf8');
+  fs.writeFileSync(path.join(distDir, 'rss.xml'), rssXml, 'utf8');
+  console.log(`🗺️ Synced dynamic sitemap.xml (${sitemapResult.urlCount} URLs) & rss.xml (${BLOG_POSTS.length} items) to public/ and dist/`);
   console.log(`📋 Verified all critical assets (favicons, manifest, preview-banner, sitemap, robots) in dist/`);
 
   const duration = Date.now() - startTime;

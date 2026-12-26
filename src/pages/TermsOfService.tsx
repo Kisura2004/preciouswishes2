@@ -25,8 +25,8 @@ export default function TermsOfService() {
   ];
 
   useDocumentMetadata({
-    title: "Terms of Service & User Agreement",
-    description: "Read the official PreciousWishes Terms of Service covering permitted use, free card sharing, content standards, and intellectual property rights.",
+    title: "Terms of Service & Usage Policy",
+    description: "Read our terms and conditions for creating, sharing, and personalizing free digital greeting cards on PreciousWishes. Review our terms of service today!",
     keywords: "terms of service, user agreement, ecard fair use, acceptable use policy, preciouswishes terms",
     canonicalUrl: "https://preciouswishes.com/terms-of-service",
     structuredData
@@ -70,7 +70,7 @@ export default function TermsOfService() {
       <section className="space-y-3 rounded-2xl bg-amber-50/60 p-6 border border-amber-200/70">
         <h2 className="text-base font-serif font-bold text-stone-900 flex items-center gap-2">
           <ShieldCheck size={18} className="text-amber-700" />
-          <span>2. 100% Free Platform &amp; Advertising Support Model</span>
+          <span>2. Pricing &amp; Advertising Support Model</span>
         </h2>
         <p className="text-xs text-stone-700 font-light leading-relaxed">
           Standard card templates, audio chimes, and viewing shared cards on PreciousWishes are <strong>100% free of charge with no ads</strong>. We do not require payment or credit card registration for personal greetings. Optional Doodles are supported by a short third-party sponsor ad shown only when you choose to unlock and publish a doodle.

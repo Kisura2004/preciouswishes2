@@ -221,25 +221,58 @@ export default function Home() {
 
   const displayedTemplates = useMemo(() => filteredTemplates.slice(0, visibleCount), [filteredTemplates, visibleCount]);
 
-  // SEO Structured Schema with Rich WebApplication & FAQPage Graph for Top Search Indexing
+  // SEO Structured Schema with Organization, WebSite, WebApplication & FAQPage matching raw SSR HTML 100%
   const homeSchema = {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "Organization",
+        "@id": "https://preciouswishes.com/#organization",
+        "name": "PreciousWishes",
+        "alternateName": ["Precious Wishes", "PreciousWishes Greeting Cards"],
+        "url": "https://preciouswishes.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://preciouswishes.com/android-chrome-192x192.png",
+          "width": 192,
+          "height": 192
+        },
+        "image": "https://preciouswishes.com/preview-banner.png",
+        "description": "PreciousWishes offers free 3D greeting cards and Quick Wish with zero sign-up, Doodles unlocked via a short sponsor clip, and PreciousWeddings digital wedding invitations at LKR 5,000 per 100 guest entries.",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "hello@preciouswishes.com",
+          "contactType": "customer support"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://preciouswishes.com/#website",
+        "name": "PreciousWishes",
+        "alternateName": ["Precious Wishes"],
+        "url": "https://preciouswishes.com",
+        "inLanguage": "en-US",
+        "publisher": { "@id": "https://preciouswishes.com/#organization" },
+        "image": "https://preciouswishes.com/preview-banner.png",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://preciouswishes.com/templates?q={search_term_string}"
+          },
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
         "@type": "WebApplication",
-        "@id": `${window.location.origin}/#webapp`,
-        "name": "PreciousWishes - Digital Greeting Cards & Celebration Wishes",
+        "@id": "https://preciouswishes.com/#webapp",
+        "name": "PreciousWishes Greeting Card & Wish Maker",
         "description": "Design custom digital greeting cards, celebratory wishes, and seasonal greetings with gentle music, 3D envelope unboxing, and instant shareable links.",
-        "url": window.location.origin,
+        "url": "https://preciouswishes.com",
         "applicationCategory": "DesignApplication",
         "operatingSystem": "Web Browser",
         "isAccessibleForFree": true,
-        "provider": {
-          "@type": "Organization",
-          "name": "PreciousWishes",
-          "url": window.location.origin,
-          "description": "PreciousWishes offers free 3D greeting cards and Quick Wish with zero sign-up, Doodles unlocked via a short sponsor clip, and PreciousWeddings digital wedding invitations at LKR 5,000 per 100 guest entries."
-        },
+        "provider": { "@id": "https://preciouswishes.com/#organization" },
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -250,30 +283,21 @@ export default function Home() {
           "Ambient Procedural Soundscapes",
           "3D Envelope Unboxing Animations",
           "Instant Short Shareable Links",
-          "Zero Account Sign-Up Required",
-          "No Hidden Fees or Subscriptions"
+          "Zero Account Sign-Up Required"
         ],
         "potentialAction": {
           "@type": "CreateAction",
           "name": "Create a Greeting Card",
-          "target": `${window.location.origin}/create`
+          "target": "https://preciouswishes.com/create"
         }
       },
       {
         "@type": "FAQPage",
-        "@id": `${window.location.origin}/#faq`,
+        "@id": "https://preciouswishes.com/#faq",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What is PreciousWishes?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "PreciousWishes is a free digital greeting card studio and quick-wish platform combining tactile 3D folding envelopes, curated stationery typography, and soothing acoustic soundscapes without forced app installs or user accounts."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is PreciousWishes completely free to use?",
+            "name": "Is PreciousWishes free to use?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles are unlocked via a short sponsor clip. PreciousWeddings (/weddings) offers bespoke digital wedding invitations at LKR 5,000 per 100 guest entries."
@@ -281,18 +305,18 @@ export default function Home() {
           },
           {
             "@type": "Question",
-            "name": "Do recipients need an app or account to open cards?",
+            "name": "Do recipients need an app or account?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Recipients tap your short shareable link to watch the 3D wax-seal envelope open with animated particles and gentle background music directly in any phone or desktop browser."
+              "text": "No. Recipients simply tap your short link on WhatsApp, iMessage, SMS, or email to open the interactive 3D card directly in their browser."
             }
           },
           {
             "@type": "Question",
-            "name": "How does PreciousWishes protect card privacy?",
+            "name": "How is card privacy handled?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No account registration or email signup is ever needed. Short links (/c/slug) save only the card design you choose to send and are excluded from search engines via noindex and robots.txt, while legacy URL links continue working seamlessly."
+              "text": "Personal shared card links require no accounts, store card data solely to render your private unlisted link (marked noindex), and are never sold or publicly indexed."
             }
           }
         ]
@@ -730,16 +754,24 @@ export default function Home() {
                 Editorial Standards &rarr;
               </Link>
             </div>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 text-[11px] font-medium text-stone-600">
+              <Link to="/greeting-card-generator" className="hover:text-stone-950 underline underline-offset-2">Greeting Card Generator</Link>
+              <Link to="/birthday-card-generator" className="hover:text-stone-950 underline underline-offset-2">Birthday Card Generator</Link>
+              <Link to="/congratulations-card-generator" className="hover:text-stone-950 underline underline-offset-2">Congratulations Card Generator</Link>
+              <Link to="/wish-generator" className="hover:text-stone-950 underline underline-offset-2">Wish Generator</Link>
+              <Link to="/wish-friends" className="hover:text-stone-950 underline underline-offset-2">Wish Friends</Link>
+              <Link to="/good-luck-wishes" className="hover:text-stone-950 underline underline-offset-2">Good Luck Wishes</Link>
+            </div>
           </div>
 
           <div className="lg:col-span-5 divide-y divide-stone-100 border-t lg:border-t-0 lg:border-l border-stone-100 pt-4 lg:pt-0 lg:pl-8">
             <details className="group py-2.5">
               <summary className="flex items-center justify-between gap-3 text-xs sm:text-sm font-serif font-semibold text-stone-900 cursor-pointer list-none">
-                <span>Is PreciousWishes completely free?</span>
+                <span>Is PreciousWishes free to use?</span>
                 <span className="text-stone-400 group-open:rotate-180 transition-transform text-xs">&#9662;</span>
               </summary>
               <p className="text-xs text-stone-600 font-light leading-relaxed pt-2">
-                Yes&mdash;designing templates, adding music, downloading PNGs, and sharing 3D greeting links are 100% free with zero sign-ups or subscriptions.
+                Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles are unlocked via a short sponsor clip. PreciousWeddings (/weddings) offers bespoke digital wedding invitations at LKR 5,000 per 100 guest entries.
               </p>
             </details>
 
@@ -759,7 +791,7 @@ export default function Home() {
                 <span className="text-stone-400 group-open:rotate-180 transition-transform text-xs">&#9662;</span>
               </summary>
               <p className="text-xs text-stone-600 font-light leading-relaxed pt-2">
-                Personal shared card links require no accounts and carry strict <code className="font-mono text-[11px]">noindex</code> tags so private notes stay strictly between you and your recipient.
+                Personal shared card links require no accounts, store card data solely to render your private unlisted link (marked noindex), and are never sold or publicly indexed.
               </p>
             </details>
           </div>

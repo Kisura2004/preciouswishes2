@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BookOpen, Calendar, Clock, ArrowRight, Sparkles } from 'lucide-react';
 import { BLOG_POSTS, BlogPost } from '../data/blogPosts';
@@ -30,6 +30,17 @@ const BLOG_FILTERS: { key: BlogFilterKey; label: string; matches: (p: BlogPost) 
 
 export default function Blog() {
   const [activeFilter, setActiveFilter] = useState<BlogFilterKey>('all');
+  useEffect(() => {
+    const sel = 'link[rel="alternate"][type="application/rss+xml"]';
+    if (!document.querySelector(sel)) {
+      const link = document.createElement('link');
+      link.rel = 'alternate';
+      link.type = 'application/rss+xml';
+      link.title = 'PreciousWishes Blog';
+      link.href = 'https://preciouswishes.com/rss.xml';
+      document.head.appendChild(link);
+    }
+  }, []);
   const activeMatcher = BLOG_FILTERS.find((f) => f.key === activeFilter)?.matches || (() => true);
   const visibleBlogPosts = BLOG_POSTS.filter(activeMatcher);
 
@@ -73,8 +84,8 @@ export default function Blog() {
   ];
 
   useDocumentMetadata({
-    title: "Christmas Wishes, Greeting Card Etiquette & Design Blog",
-    description: "Explore handcrafted Christmas card wishes, digital keepsake guides, birthday wording tips, and greeting card etiquette by Kisura N. Wijeweera.",
+    title: "PreciousWishes Blog: Wishes & Stories",
+    description: "Read stories, seasonal writing inspiration, birthday messages, and digital card etiquette on the PreciousWishes blog. Explore our latest guides today!",
     keywords: "christmas card wishes guide, ecard blog, holiday greeting card etiquette, birthday wishes guide, how to write card wish, digital ecard tips",
     canonicalUrl: "https://preciouswishes.com/blog",
     structuredData

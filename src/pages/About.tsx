@@ -78,8 +78,8 @@ export default function About() {
     },
     {
       icon: <Heart size={20} className="text-rose-600" />,
-      title: "100% Free Forever",
-      desc: "No monthly paywalls, no trial expirations, and no locked VIP fonts. We believe sending love across miles should always be open, instant, and accessible to everyone."
+      title: "Transparent 3-Tier Access",
+      desc: "Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles unlock via a short sponsor clip per draft. PreciousWeddings offers bespoke digital wedding invitations at LKR 5,000 per 100 guest entries."
     }
   ];
 

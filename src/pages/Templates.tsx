@@ -18,8 +18,8 @@ export default function Templates() {
   const [previewTemplate, setPreviewTemplate] = useState<(typeof QUICK_BUILD_TEMPLATES)[0] | null>(null);
 
   useDocumentMetadata({
-    title: "Free E-Card Generator & Wish Templates | Birthday Wishes & Greeting Cards",
-    description: "Explore free e-card templates for birthdays, anniversaries, thank you notes, and holidays on PreciousWishes. Pick a design and customize it.",
+    title: "Free Greeting Card Templates Gallery",
+    description: "Browse curated digital greeting card templates for birthdays, weddings, anniversaries, and holidays with music. Choose your template and send wishes now!",
     keywords: "free E card generator, free wish sender, free e card, free e wish, birthday wishes, greeting card templates, free e-cards",
     structuredData: [
       {
@@ -27,7 +27,7 @@ export default function Templates() {
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://preciouswishes.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Templates", "item": "https://preciouswishes.com/templates" }
+          { "@type": "ListItem", "position": 2, "name": "Templates Gallery", "item": "https://preciouswishes.com/templates" }
         ]
       },
       {
@@ -39,16 +39,49 @@ export default function Templates() {
       },
       {
         "@context": "https://schema.org",
-        "@type": "Product",
-        "name": "Free Digital Greeting Card Templates",
+        "@type": "SoftwareApplication",
+        "name": "PreciousWishes Free Digital Greeting Card Templates Studio",
         "image": "https://preciouswishes.com/preview-banner.png",
-        "brand": { "@type": "Brand", "name": "PreciousWishes" },
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web Browser",
+        "isAccessibleForFree": true,
+        "provider": { "@type": "Organization", "name": "PreciousWishes", "url": "https://preciouswishes.com" },
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD",
           "availability": "https://schema.org/InStock"
         }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is PreciousWishes free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles are unlocked via a short sponsor clip. PreciousWeddings (/weddings) offers bespoke digital wedding invitations at LKR 5,000 per 100 guest entries."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do recipients open their 3D greeting cards?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cards open instantly in any mobile or desktop web browser via a short shareable link with interactive 3D envelope unboxing, wax seals, music, and confetti without installing any app."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I add background music and songs to my cards?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes! You can choose from our ambient procedural soundscapes or upload your own MP3 audio track to give your card a personal soundtrack."
+            }
+          }
+        ]
       },
       {
         "@context": "https://schema.org",
@@ -385,6 +418,15 @@ export default function Templates() {
               </Link>
             );
           })}
+        </div>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-3 border-t border-stone-100 text-xs text-stone-600">
+          <span className="font-mono text-[10px] uppercase tracking-wider text-stone-400">Generators:</span>
+          <Link to="/greeting-card-generator" className="hover:text-stone-950 underline underline-offset-2">Greeting Card Generator</Link>
+          <Link to="/birthday-card-generator" className="hover:text-stone-950 underline underline-offset-2">Birthday Card Generator</Link>
+          <Link to="/congratulations-card-generator" className="hover:text-stone-950 underline underline-offset-2">Congratulations Card Generator</Link>
+          <Link to="/wish-generator" className="hover:text-stone-950 underline underline-offset-2">Wish Generator</Link>
+          <Link to="/wish-friends" className="hover:text-stone-950 underline underline-offset-2">Wish Friends</Link>
+          <Link to="/good-luck-wishes" className="hover:text-stone-950 underline underline-offset-2">Good Luck Wishes</Link>
         </div>
       </div>
 

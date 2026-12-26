@@ -43,14 +43,14 @@ export const BATCH_10_CHRISTMAS_TEMPLATES: Batch10ChristmasTemplate[] = [
     ],
     description:
       'Ivory cotton cardstock framed with hand-painted frosted cedar sprigs, crimson winter berries, and antique-gold satin ribbon bows.',
-    image: '/templates/christmas-2026/nordic-evergreen.jpg',
+    image: '/templates/christmas-2026/nordic-evergreen.webp',
     design: {
       occasion: 'holidays-christmas',
       layoutVariant: 'editorial-frame',
       tone: 'warm',
       particleEffect: 'fireflies',
       backgroundColor: '#FAF6EE',
-      backgroundImage: '/templates/christmas-2026/nordic-evergreen.jpg',
+      backgroundImage: '/templates/christmas-2026/nordic-evergreen.webp',
       backgroundImageOpacity: 100,
       backgroundImageBlur: 0,
       backgroundImageFit: 'cover',
@@ -147,14 +147,14 @@ export const BATCH_10_CHRISTMAS_TEMPLATES: Batch10ChristmasTemplate[] = [
     ],
     description:
       'Vibrant frosted Christmas trees wrapped in ruby velvet ribbons and glowing fairy lights framing warm candlelight and cream serif typography.',
-    image: '/images/christmas-hero-trees.jpg',
+    image: '/images/christmas-hero-trees.webp',
     design: {
       occasion: 'holidays-christmas',
       layoutVariant: 'editorial-frame',
       tone: 'formal',
       particleEffect: 'sparks',
       backgroundColor: '#0A1D17',
-      backgroundImage: '/images/christmas-hero-trees.jpg',
+      backgroundImage: '/images/christmas-hero-trees.webp',
       backgroundImageOpacity: 100,
       backgroundImageBlur: 0,
       backgroundImageFit: 'cover',

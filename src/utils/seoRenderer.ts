@@ -402,6 +402,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
           <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
             <li><a href="/about" style="color: #57534e;">About Us</a></li>
             <li><a href="/blog" style="color: #57534e;">Editorial Blog</a></li>
+            <li><a href="/editorial-policy" style="color: #57534e;">Editorial Policy</a></li>
             <li><a href="/faq" style="color: #57534e;">Support FAQ</a></li>
             <li><a href="/contact" style="color: #57534e;">Contact Support</a></li>
             <li><a href="/privacy-policy" style="color: #57534e;">Privacy Policy</a></li>
@@ -410,7 +411,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
         </div>
       </div>
       <div style="max-width: 1000px; margin: 24px auto 0; padding-top: 16px; border-top: 1px solid #e7e5e4; text-align: center; font-size: 11px; color: #a8a29e;">
-        © 2026 PreciousWishes.com. All rights reserved. 100% Free Digital E-Card Creator & Wish Sender.
+        © 2026 PreciousWishes.com. All rights reserved. Free 3D greeting cards, Doodles, and PreciousWeddings.
       </div>
     </footer>
   `;
@@ -424,7 +425,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
           Handcrafted Digital Greeting Cards
         </h1>
         <p style="font-size: 17px; color: #57534e; text-align: center; max-width: 800px; margin: 0 auto 36px; font-weight: 300;">
-          PreciousWishes is the ultimate free greeting card generator and online wish maker. Design personalized 3D folding cards, birthday wishes, congratulations cards, and holiday greetings with gentle ambient music and instant short links. Free with no hidden fees and zero personal data stored.
+          PreciousWishes is a greeting card generator and online wish maker. Design personalized 3D folding cards, birthday wishes, congratulations cards, and holiday greetings with gentle ambient music and instant short links. Standard cards are free with zero sign-up; Doodles unlock via a short sponsor clip; PreciousWeddings invites are LKR 5,000 per 100 guest entries.
         </p>
 
         <!-- TOP KEYWORD LANDING SHORTCUTS -->
@@ -448,6 +449,14 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
           <a href="/wish-generator" style="display: block; padding: 20px; background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; text-decoration: none; color: inherit;">
             <h2 style="font-size: 17px; font-weight: bold; color: #9333ea; margin-bottom: 6px;">✨ Free Online Wish Maker</h2>
             <p style="font-size: 13px; color: #78716c;">Make wishes online with 5-second unboxing envelopes and instant WhatsApp sharing.</p>
+          </a>
+          <a href="/wish-friends" style="display: block; padding: 20px; background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; text-decoration: none; color: inherit;">
+            <h2 style="font-size: 17px; font-weight: bold; color: #059669; margin-bottom: 6px;">💚 Wish Friends Online</h2>
+            <p style="font-size: 13px; color: #78716c;">Send warm friendship cards and daily smiles with confetti and acoustic music.</p>
+          </a>
+          <a href="/good-luck-wishes" style="display: block; padding: 20px; background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; text-decoration: none; color: inherit;">
+            <h2 style="font-size: 17px; font-weight: bold; color: #ca8a04; margin-bottom: 6px;">🍀 Good Luck Wishes</h2>
+            <p style="font-size: 13px; color: #78716c;">Celebrate exams, interviews, and bold new beginnings with encouraging 3D cards.</p>
           </a>
         </section>
 
@@ -494,16 +503,16 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
           <h2 style="font-size: 22px; font-weight: bold; color: #1c1917; margin-bottom: 16px; font-family: serif;">Frequently Asked Questions</h2>
           <div style="display: flex; flex-direction: column; gap: 14px; font-size: 14px; color: #44403c;">
             <div>
-              <h3 style="font-size: 16px; font-weight: bold; color: #1c1917; margin: 0 0 4px 0;">What is PreciousWishes?</h3>
-              <p style="margin: 0;">PreciousWishes is a free digital greeting card studio and quick-wish platform combining tactile 3D folding envelopes, curated stationery typography, and soothing acoustic soundscapes without forced app installs or user accounts.</p>
+              <h3 style="font-size: 16px; font-weight: bold; color: #1c1917; margin: 0 0 4px 0;">Is PreciousWishes free to use?</h3>
+              <p style="margin: 0;">Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles are unlocked via a short sponsor clip. PreciousWeddings (/weddings) offers bespoke digital wedding invitations at LKR 5,000 per 100 guest entries.</p>
             </div>
             <div>
-              <h3 style="font-size: 16px; font-weight: bold; color: #1c1917; margin: 0 0 4px 0;">Do recipients need an app or account to open cards?</h3>
-              <p style="margin: 0;">No. Recipients tap your short shareable link to watch the 3D wax-seal envelope open with animated particles and gentle background music directly in any phone or desktop browser.</p>
+              <h3 style="font-size: 16px; font-weight: bold; color: #1c1917; margin: 0 0 4px 0;">Do recipients need an app or account?</h3>
+              <p style="margin: 0;">No. Recipients simply tap your short link on WhatsApp, iMessage, SMS, or email to open the interactive 3D card directly in their browser.</p>
             </div>
             <div>
-              <h3 style="font-size: 16px; font-weight: bold; color: #1c1917; margin: 0 0 4px 0;">How does PreciousWishes protect card privacy?</h3>
-              <p style="margin: 0;">No account registration or email signup is ever needed. Short links (/c/slug) save only the card design you choose to send and are excluded from search engines via noindex and robots.txt, while legacy URL links continue working seamlessly.</p>
+              <h3 style="font-size: 16px; font-weight: bold; color: #1c1917; margin: 0 0 4px 0;">How is card privacy handled?</h3>
+              <p style="margin: 0;">Personal shared card links require no accounts, store card data solely to render your private unlisted link (marked noindex), and are never sold or publicly indexed.</p>
             </div>
           </div>
         </section>
@@ -541,9 +550,9 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
 
         <!-- TRUST MARKERS -->
         <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 36px; font-size: 12px; font-weight: bold; color: #15803d;">
-          <span style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 4px 14px; border-radius: 99px;">${kwKey === 'wedding-invitations' ? '✓ LKR 5,000 / 100 guests' : '✓ 100% Free Forever'}</span>
+          <span style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 4px 14px; border-radius: 99px;">${kwKey === 'wedding-invitations' ? '✓ LKR 5,000 / 100 guests' : '✓ Free Standard Cards'}</span>
           <span style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 4px 14px; border-radius: 99px;">✓ Instant Shareable Links</span>
-          <span style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 4px 14px; border-radius: 99px;">✓ Zero Personal Data Stored</span>
+          <span style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 4px 14px; border-radius: 99px;">✓ Private Unlisted Links</span>
           <span style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 4px 14px; border-radius: 99px;">✓ No Apps or Sign-Up Needed</span>
         </div>
 
@@ -627,7 +636,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
             <tbody>
               <tr style="border-bottom: 1px solid #f5f5f4;">
                 <td style="padding: 12px 16px; font-weight: bold;">Cost</td>
-                <td style="padding: 12px 16px; color: #16a34a; font-weight: bold;">${kwKey === 'wedding-invitations' ? 'LKR 5,000 / 100 guests' : '100% Free Forever'}</td>
+                <td style="padding: 12px 16px; color: #16a34a; font-weight: bold;">${kwKey === 'wedding-invitations' ? 'LKR 5,000 / 100 guests' : 'Free Standard Cards'}</td>
                 <td style="padding: 12px 16px; color: #78716c;">$4.99/mo subscription</td>
                 <td style="padding: 12px 16px; color: #78716c;">$5.00–$8.50 per card</td>
               </tr>
@@ -694,7 +703,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
         <section style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px; margin-bottom: 32px;">
           <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 16px;">Our Core Pillars</h2>
           <ul style="padding-left: 20px; line-height: 2;">
-            <li><strong>Privacy First:</strong> Zero forced registration, zero tracking databases. Card states are packaged directly inside share links.</li>
+            <li><strong>Privacy First:</strong> Zero forced registration, private unlisted share links (noindex), and third-party cookies only on optional Doodles.</li>
             <li><strong>No Aggressive Ads:</strong> Clean, high-contrast layouts that honor the emotional dignity of your written wishes.</li>
             <li><strong>Procedural Web Audio Soundscapes:</strong> Dynamic ambient chimes and piano chords that encourage unhurried focus.</li>
             <li><strong>Universal Device Support:</strong> Native WebGL and HTML5 execution across iOS, Android, macOS, Windows, and Linux.</li>
@@ -853,7 +862,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
 
         <!-- TRUST MARKERS -->
         <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 40px; font-size: 12px; font-weight: bold; color: #15803d;">
-          <span style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 4px 14px; border-radius: 99px;">✓ 100% Free Forever</span>
+          <span style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 4px 14px; border-radius: 99px;">✓ Free Standard Cards</span>
           <span style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 4px 14px; border-radius: 99px;">✓ 3D Unboxing Envelopes</span>
           <span style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 4px 14px; border-radius: 99px;">✓ Procedural Acoustic Music</span>
           <span style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 4px 14px; border-radius: 99px;">✓ Zero Sign-Up Required</span>
@@ -973,6 +982,14 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
             </div>
           `;
     }).join('')}
+        </div>
+        <div style="margin-top: 24px; text-align: center; font-size: 13px; color: #57534e; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;">
+          <a href="/greeting-card-generator" style="color: #44403c;">Greeting Card Generator</a>
+          <a href="/birthday-card-generator" style="color: #44403c;">Birthday Card Generator</a>
+          <a href="/congratulations-card-generator" style="color: #44403c;">Congratulations Card Generator</a>
+          <a href="/wish-generator" style="color: #44403c;">Wish Generator</a>
+          <a href="/wish-friends" style="color: #44403c;">Wish Friends</a>
+          <a href="/good-luck-wishes" style="color: #44403c;">Good Luck Wishes</a>
         </div>
       </main>
       ${footerHtml}
@@ -1188,6 +1205,14 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
             <a href="/templates/get-well" style="font-size: 12px; color: #047857; font-weight: bold;">Browse Get Well Cards →</a>
           </article>
         </section>
+        <div style="text-align: center; font-size: 13px; color: #57534e; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-bottom: 16px;">
+          <a href="/greeting-card-generator" style="color: #44403c;">Greeting Card Generator</a>
+          <a href="/birthday-card-generator" style="color: #44403c;">Birthday Card Generator</a>
+          <a href="/congratulations-card-generator" style="color: #44403c;">Congratulations Card Generator</a>
+          <a href="/wish-generator" style="color: #44403c;">Wish Generator</a>
+          <a href="/wish-friends" style="color: #44403c;">Wish Friends</a>
+          <a href="/good-luck-wishes" style="color: #44403c;">Good Luck Wishes</a>
+        </div>
       </main>
       ${footerHtml}
     `;
@@ -1273,15 +1298,15 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
         </section>
 
         <section id="faq" style="margin-top: 36px;">
-          <h2 style="font-size: 26px; font-weight: bold; font-family: serif; margin-bottom: 12px;">Common Questions</h2>
-          <h3>How does the 5,000 pricing work?</h3>
-          <p>Every bespoke wedding website is LKR 5,000 as a one-time fee covering up to 100 invited guest entries, ceremony schedules, Google Map directions, calendar saving, and private RSVP collection. Larger guest lists scale at 5,000 per additional 100 entries.</p>
-          <h3>Can we replace the default pattern opening with our own photograph?</h3>
-          <p>Yes. By default, every couple URL opens smoothly with your edition's ornamental cultural pattern so it renders instantaneously on any connection. If preferred, we can switch it to your couple portrait automatically optimized to WebP and edge-cached.</p>
-          <h3>Can one invitation cover both Poruwa timings and Homecoming?</h3>
-          <p>Yes. Each itinerary accommodates exact Nekath times, morning Poruwa rituals, Magul Bera arrivals, Sabre Arch entrances, cocktail hours, and Homecoming (Gedara Yaama) details cleanly in one private link.</p>
-          <h3>How is our guest list kept strictly private?</h3>
-          <p>Every couple receives an unlisted private address excluded from search engines and free from advertising. Invited guests enter their own name to view only their reserved seats, assigned table number, and RSVP form.</p>
+          <h2 style="font-size: 26px; font-weight: bold; font-family: serif; margin-bottom: 12px;">Quick Questions</h2>
+          <h3>How does the LKR 5,000 pricing work?</h3>
+          <p>One flat LKR 5,000 commission includes your unlisted couple URL, 3D opening, ceremony schedule, Google Map, and up to 100 guest entries (+LKR 5,000 per extra 100 entries).</p>
+          <h3>Can we use our own couple photo instead of the pattern cover?</h3>
+          <p>Yes. Every URL defaults to a fast Sri Lankan cultural pattern opening, and you can switch anytime to a WebP-optimized couple portrait.</p>
+          <h3>Can one link cover both Poruwa and Homecoming?</h3>
+          <p>Yes. Include Nekath timings, Poruwa, Sabre Arch, and Gedara Yaama Homecoming details cleanly in one private schedule.</p>
+          <h3>How is our guest list kept private?</h3>
+          <p>Your invitation URL is unlisted and ad-free. Guests enter only their name to view their own assigned table, seat count, and RSVP form.</p>
         </section>
       </main>
       <footer style="border-top: 1px solid #dfd7c8; padding: 24px; background: #fbf9f4; text-align: center; font-size: 12px; color: #57534e; font-family: sans-serif;">
@@ -1561,7 +1586,7 @@ export function renderHtmlWithSeo(reqPath: string, rawHtml: string, hostHeader?:
     }
   }
 
-  // Standalone SEO isolation for /weddings: remove free-card/ad-network head tags & swap preloads
+  // Standalone SEO isolation for /weddings: remove free-card/ad-network head tags, add hreflang & swap preloads
   if ((cleanPath || "/") === "/weddings") {
     html = html
       .replace('href="/logo.webp"', 'href="/assets/weddings/kandyan-couple-cartoon.webp"')
@@ -1570,7 +1595,15 @@ export function renderHtmlWithSeo(reqPath: string, rawHtml: string, hostHeader?:
       .replace(/<meta name="google-adsense-account"[^>]*>\s*/i, '')
       .replace(/<meta name="apple-mobile-web-app-title" content="[^"]*"\s*\/>/i, '<meta name="apple-mobile-web-app-title" content="PreciousWeddings" />')
       .replace(/<meta name="author" content="[^"]*"\s*\/>/i, '<meta name="author" content="PreciousWeddings" />')
-      .replace(/<meta name="developer" content="[^"]*"\s*\/>/i, '');
+      .replace(/<meta name="developer" content="[^"]*"\s*\/>/i, '')
+      .replace('</head>', `\n    <link rel="alternate" hreflang="en-LK" href="https://preciouswishes.com/weddings" />\n    <link rel="alternate" hreflang="x-default" href="https://preciouswishes.com/weddings" />\n  </head>`);
+  }
+
+  // RSS autodiscovery link on /blog and /blog/*
+  if ((cleanPath || "/") === "/blog" || (cleanPath || "").startsWith("/blog/")) {
+    if (!html.includes('application/rss+xml')) {
+      html = html.replace('</head>', `\n    <link rel="alternate" type="application/rss+xml" title="PreciousWishes Blog" href="https://preciouswishes.com/rss.xml" />\n  </head>`);
+    }
   }
 
   // Pre-render HTML body into <div id="root"> using balanced tag matching so nested <div>s never leak outside #root

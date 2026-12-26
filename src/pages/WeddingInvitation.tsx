@@ -278,6 +278,17 @@ export default function WeddingInvitation() {
       return;
     }
 
+    if (
+      typeof window !== 'undefined' &&
+      ((window as any).__PW_IS_404__ ||
+        (window as any).__PW_NOT_FOUND_SLUG__ === check.slug ||
+        /page not found\s*\(404\)/i.test(document.title || ''))
+    ) {
+      setNotFoundState(true);
+      setLoading(false);
+      return;
+    }
+
     let active = true;
     setLoading(true);
     setNotFoundState(false);

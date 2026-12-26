@@ -112,6 +112,14 @@ const SUITE_INCLUSIONS = [
 const WEDDINGS_STRUCTURED_DATA: Array<Record<string, any>> = [
   {
     '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://preciouswishes.com/' },
+      { '@type': 'ListItem', position: 2, name: 'PreciousWeddings', item: 'https://preciouswishes.com/weddings' },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
     '@type': 'WebSite',
     '@id': 'https://preciouswishes.com/weddings#website',
     name: 'PreciousWeddings',
@@ -120,7 +128,26 @@ const WEDDINGS_STRUCTURED_DATA: Array<Record<string, any>> = [
     inLanguage: 'en-LK',
     description:
       'Standalone Sri Lankan digital wedding invitation house offering Kandyan, Traditional, Western, and Military ceremony stationery with private table lookup and RSVP.',
-    image: 'https://preciouswishes.com/assets/weddings/kandyan-couple-cartoon.webp',
+    image: 'https://preciouswishes.com/og-weddings.jpg',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': 'https://preciouswishes.com/weddings#webpage',
+    url: 'https://preciouswishes.com/weddings',
+    name: 'Digital Wedding Invitations Sri Lanka | PreciousWeddings',
+    isPartOf: { '@id': 'https://preciouswishes.com/weddings#website' },
+    inLanguage: 'en-LK',
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: 'https://preciouswishes.com/og-weddings.jpg',
+      width: 1200,
+      height: 630,
+    },
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['h1', "meta[name='description']"],
+    },
   },
   {
     '@context': 'https://schema.org',
@@ -133,11 +160,14 @@ const WEDDINGS_STRUCTURED_DATA: Array<Record<string, any>> = [
       '@type': 'ProfessionalService',
       name: 'PreciousWeddings',
       url: 'https://preciouswishes.com/weddings',
-      logo: 'https://preciouswishes.com/favicon.png',
+      logo: 'https://preciouswishes.com/android-chrome-192x192.png',
       email: 'hello@preciouswishes.com',
       areaServed: { '@type': 'Country', name: 'Sri Lanka' },
     },
     areaServed: { '@type': 'Country', name: 'Sri Lanka' },
+    image: 'https://preciouswishes.com/og-weddings.jpg',
+    description:
+      'Custom Sri Lankan digital wedding websites across Kandyan Heritage, Traditional Classic, Western Elegance, and Military Honour themes featuring a parting pattern or cover photo opening, ceremony schedule, Google Map directions, calendar saving, and private table RSVP.',
     offers: {
       '@type': 'Offer',
       price: '5000',
@@ -146,6 +176,42 @@ const WEDDINGS_STRUCTURED_DATA: Array<Record<string, any>> = [
       url: 'https://preciouswishes.com/weddings',
       description: 'One-time commission covering up to 100 invited guest entries per wedding website',
     },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': 'https://preciouswishes.com/weddings#editions',
+    name: 'Sri Lankan Wedding Stationery Editions',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Kandyan Heritage',
+        image: 'https://preciouswishes.com/assets/weddings/kandyan-couple-cartoon.webp',
+        description: 'Deep crimson velvet, antique gold hairlines, Liya Wela lotus crest, and Poruwa Nekath timing.',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Traditional Classic',
+        image: 'https://preciouswishes.com/assets/weddings/traditional-couple-cartoon.webp',
+        description: 'Sandalwood ivory parchment, Karthu Pahana brass oil lamp motif, and Gedara Yaama Homecoming itinerary.',
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: 'Western Elegance',
+        image: 'https://preciouswishes.com/assets/weddings/western-couple-cartoon.webp',
+        description: 'Cotton vellum stationery, white rose and olive crest, and cathedral or garden cocktail itinerary.',
+      },
+      {
+        '@type': 'ListItem',
+        position: 4,
+        name: 'Military Honour',
+        image: 'https://preciouswishes.com/assets/weddings/military-couple-cartoon.webp',
+        description: 'Midnight regimental navy, bullion gold trim, crossed sabres emblem, and Guard of Honour Sabre Arch timing.',
+      },
+    ],
   },
   {
     '@context': 'https://schema.org',
@@ -182,6 +248,20 @@ export default function WeddingsPortal() {
       setHeroIndex((prev) => (prev + 1) % THEME_ORDER.length);
     }, 4500);
 
+    // Ensure hreflang tags exist on client navigation
+    const ensureHreflang = (lang: string) => {
+      const sel = `link[rel="alternate"][hreflang="${lang}"]`;
+      if (!document.querySelector(sel)) {
+        const link = document.createElement('link');
+        link.rel = 'alternate';
+        link.hreflang = lang;
+        link.href = 'https://preciouswishes.com/weddings';
+        document.head.appendChild(link);
+      }
+    };
+    ensureHreflang('en-LK');
+    ensureHreflang('x-default');
+
     return () => window.clearInterval(interval);
   }, []);
 
@@ -206,10 +286,10 @@ export default function WeddingsPortal() {
     keywords:
       'Sri Lankan wedding invitations, Kandyan wedding website, Poruwa Nekath digital invitation, Sri Lanka wedding RSVP site, military sabre arch wedding invitation',
     canonicalUrl: 'https://preciouswishes.com/weddings',
-    ogImage: 'https://preciouswishes.com/assets/weddings/kandyan-couple-cartoon.webp',
+    ogImage: 'https://preciouswishes.com/og-weddings.jpg',
     ogImageWidth: 1200,
-    ogImageHeight: 896,
-    ogImageType: 'image/webp',
+    ogImageHeight: 630,
+    ogImageType: 'image/jpeg',
     ogImageAlt: 'Sri Lankan Digital Wedding Invitations — Kandyan, Traditional, Western & Military | PreciousWeddings',
     siteName: 'PreciousWeddings',
     author: 'PreciousWeddings',
@@ -343,11 +423,14 @@ export default function WeddingsPortal() {
                       <img
                         key={themeKey}
                         src={disp.imageSrc}
+                        srcSet={`${disp.imageSrc.replace(/\.webp$/, '-480w.webp')} 480w, ${disp.imageSrc.replace(/\.webp$/, '-800w.webp')} 800w, ${disp.imageSrc} 1200w`}
+                        sizes="(max-width: 640px) 92vw, (max-width: 1024px) 80vw, 540px"
                         alt={disp.imageAlt}
                         width={1200}
                         height={896}
                         loading={idx === 0 ? 'eager' : 'lazy'}
                         decoding="async"
+                        fetchPriority={idx === 0 ? 'high' : 'low'}
                         className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-700 animate-wedding-float ${
                           isActive ? 'opacity-100' : 'opacity-0 pointer-events-none'
                         }`}
@@ -426,8 +509,12 @@ export default function WeddingsPortal() {
                 >
                   <div className="aspect-[4/3] bg-[#FAF8F4] overflow-hidden relative">
                     <img
-                      src={disp.imageSrc}
+                      src={disp.imageSrc.replace(/\.webp$/, '-480w.webp')}
+                      srcSet={`${disp.imageSrc.replace(/\.webp$/, '-480w.webp')} 480w, ${disp.imageSrc.replace(/\.webp$/, '-800w.webp')} 800w`}
+                      sizes="(max-width: 640px) 46vw, (max-width: 1024px) 44vw, 260px"
                       alt={disp.imageAlt}
+                      width={1200}
+                      height={896}
                       loading="lazy"
                       decoding="async"
                       className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500"

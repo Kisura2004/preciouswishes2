@@ -171,8 +171,19 @@ export const CardTemplatePreview: React.FC<CardTemplatePreviewProps> = ({
             ) : (
               <img
                 src={activeBgImage}
-                alt=""
-                aria-hidden="true"
+                srcSet={
+                  !fullResolution && /\/(christmas-hero-trees|nordic-evergreen)\.webp$/i.test(activeBgImage)
+                    ? `${activeBgImage.replace(/\.webp$/i, '-520w.webp')} 520w, ${activeBgImage} 900w`
+                    : undefined
+                }
+                sizes={
+                  !fullResolution && /\/(christmas-hero-trees|nordic-evergreen)\.webp$/i.test(activeBgImage)
+                    ? '(max-width: 640px) 48vw, (max-width: 1024px) 32vw, 24vw'
+                    : undefined
+                }
+                alt={title ? `${title} greeting card template background` : 'Greeting card background artwork'}
+                width={PORTRAIT_BASE_WIDTH}
+                height={PORTRAIT_BASE_HEIGHT}
                 loading={priority ? 'eager' : 'lazy'}
                 decoding="async"
                 fetchPriority={priority ? 'high' : 'low'}

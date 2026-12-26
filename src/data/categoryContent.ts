@@ -31,7 +31,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     id: "birthday",
     title: "Birthday Greeting Cards & Heartfelt Wishes",
     tagline: "Celebrate life's precious milestones with bespoke digital stationery and melodic chimes",
-    metaTitle: "Free Birthday Cards Online: 3D E-Cards & Wishes Maker",
+    metaTitle: "3D Birthday Card Templates",
     metaDescription: "Design custom birthday cards with 3D envelope unboxing, cake stamps, and ambient chimes. Explore 30+ curated birthday wishes for friends and family.",
     keywords: "free birthday cards, birthday card maker, online birthday wishes, birthday ecard with music, happy birthday card generator, milestone birthday wishes",
     editorialIntro: [
@@ -176,7 +176,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       },
       {
         question: "Is there any cost to create or send a digital birthday card?",
-        answer: "No, PreciousWishes is 100% free forever. You can create unlimited cards with full 3D envelope physics, procedural audio, and custom photo uploads with no subscription, paywalls, or hidden fees."
+        answer: "Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles unlock via a short sponsor clip, and PreciousWeddings invites on /weddings are LKR 5,000 per 100 guest entries."
       },
       {
         question: "Can I customize the birthday music that plays when the card opens?",
@@ -673,7 +673,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     id: "mothersday",
     title: "Mother's Day Cards & Heartfelt Mom Wishes",
     tagline: "Honor maternal grace, selfless sacrifice, and unconditional love with floral stationery",
-    metaTitle: "Free Mother's Day Cards Online: E-Cards for Mom",
+    metaTitle: "Mother's Day & Family Cards",
     metaDescription: "Design touching Mother's Day cards with blush floral botanicals, gentle harp melodies, and 20+ heartfelt messages honoring moms, grandmothers, and mentors.",
     keywords: "mothers day cards, free mothers day ecard, mom cards online, mothers day wishes, send mothers day card, card maker for mom",
     editorialIntro: [

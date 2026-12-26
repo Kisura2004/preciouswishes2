@@ -152,8 +152,8 @@ export function getRouteMetadata(routePath: string): {
   return { priority: 0.80, changefreq: 'weekly', category: 'general' };
 }
 
-// Static baseline release date for core routes (conforms to real content dates)
-export const STATIC_CONTENT_RELEASE_DATE = '2026-12-07';
+// Accurate release/modification date for core routes
+export const STATIC_CONTENT_RELEASE_DATE = '2026-12-26';
 
 function parsePostDateToIso(dateStr: string): string {
   try {
@@ -334,8 +334,6 @@ export function buildSitemapXml(routes: SitemapRouteEntry[]): string {
       return `  <url>
     <loc>${r.loc}</loc>
     <lastmod>${r.lastmod}</lastmod>
-    <changefreq>${r.changefreq}</changefreq>
-    <priority>${r.priority.toFixed(2)}</priority>
   </url>`;
     })
     .join('\n');

@@ -541,8 +541,11 @@ function AppRouterShell() {
   const isUnifiedAdmin =
     pathname === '/admin' || (pathname.startsWith('/admin/') && !isWeddingsAdmin);
   const singleSegMatch = /^\/([A-Za-z0-9][A-Za-z0-9-]{1,62}[A-Za-z0-9])$/.exec(pathname);
+  const isServer404 =
+    typeof window !== 'undefined' &&
+    Boolean((window as any).__PW_IS_404__ || /page not found\s*\(404\)/i.test(document.title || ''));
   const isCandidateCoupleSlug = Boolean(
-    singleSegMatch && validateWeddingSlug(singleSegMatch[1]).valid
+    !isServer404 && singleSegMatch && validateWeddingSlug(singleSegMatch[1]).valid
   );
 
   // Completely isolated Weddings Portal (/weddings) — login routes straight to unified /admin
@@ -608,7 +611,7 @@ function AppRouterShell() {
         <Navbar />
 
         {/* ACTIVE SUBPAGE COMPONENT CONTENT */}
-        <main id="main-content" className="flex-1">
+        <main id="main-content" className="flex-1 min-h-[75vh]">
           <Suspense fallback={<PageFallback />}>
             <Routes>
               <Route path="/" element={<Home />} />
