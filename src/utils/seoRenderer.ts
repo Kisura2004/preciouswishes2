@@ -1573,12 +1573,33 @@ export function renderHtmlWithSeo(reqPath: string, rawHtml: string, hostHeader?:
       .replace(/<meta name="developer" content="[^"]*"\s*\/>/i, '');
   }
 
-  // Pre-render HTML body into <div id="root">
+  // Pre-render HTML body into <div id="root"> using balanced tag matching so nested <div>s never leak outside #root
   const preRenderedBody = getPreRenderedBodyHtml(cleanPath || "/", config?.features as any);
-  if (html.includes('<div id="root"></div>')) {
-    html = html.replace('<div id="root"></div>', `<div id="root">${preRenderedBody}</div>`);
-  } else if (html.includes('<div id="root">')) {
-    html = html.replace(/<div id="root">.*?<\/div>/s, `<div id="root">${preRenderedBody}</div>`);
+  const rootOpen = '<div id="root">';
+  const rootStart = html.indexOf(rootOpen);
+  if (rootStart !== -1) {
+    const contentStart = rootStart + rootOpen.length;
+    let depth = 1;
+    let cursor = contentStart;
+    const divTagRe = /<\/?div\b[^>]*>/gi;
+    divTagRe.lastIndex = contentStart;
+    let match: RegExpExecArray | null;
+    let rootCloseStart = -1;
+    while ((match = divTagRe.exec(html)) !== null) {
+      if (match[0].startsWith('</')) {
+        depth--;
+        if (depth === 0) {
+          rootCloseStart = match.index;
+          cursor = divTagRe.lastIndex;
+          break;
+        }
+      } else if (!match[0].endsWith('/>')) {
+        depth++;
+      }
+    }
+    if (rootCloseStart !== -1) {
+      html = `${html.slice(0, rootStart)}${rootOpen}${preRenderedBody}</div>${html.slice(cursor)}`;
+    }
   }
 
   return html;

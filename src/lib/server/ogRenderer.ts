@@ -326,400 +326,400 @@ export async function renderOgImagePng(input: OgRenderInput): Promise<Buffer> {
   // Measured exact envelope geometry on 1200x630 photos
   const tree: any = isDarkPhoto
     ? (() => {
-        const titleFontSize =
-          mainTitle.length > 34 ? 44 : mainTitle.length > 26 ? 52 : mainTitle.length > 18 ? 60 : 68;
-        const sealSize = 96;
-        const sealSvgUrl = buildOrganicWaxSealSvg(
-          theme.sealColor,
-          '#5C4415',
-          '#F6DF98',
-          '#DEC06D',
-          sealSize
-        );
-        return {
-          type: 'div',
-          props: {
-            style: {
-              position: 'relative',
-              width: '1200px',
-              height: '630px',
-              display: 'flex',
-              backgroundColor: '#191817',
-              fontFamily: 'Plus Jakarta Sans',
-              overflow: 'hidden',
-            },
-            children: [
-              ...(photoUrl
-                ? [
-                    {
-                      type: 'img',
-                      props: {
-                        src: photoUrl,
-                        width: 1200,
-                        height: 630,
-                        style: {
-                          position: 'absolute',
-                          top: '0px',
-                          left: '0px',
-                          width: '1200px',
-                          height: '630px',
-                          objectFit: 'cover',
-                        },
-                      },
-                    },
-                  ]
-                : []),
-              // Subtle dark vignette for effortless champagne ink legibility
-              {
-                type: 'div',
-                props: {
-                  style: {
-                    position: 'absolute',
-                    top: '0px',
-                    left: '0px',
-                    width: '1200px',
-                    height: '630px',
-                    background:
-                      'radial-gradient(ellipse at 50% 45%, rgba(16,14,12,0.18) 0%, rgba(12,11,10,0.48) 100%)',
-                    display: 'flex',
-                  },
-                },
-              },
-              // Upper occasion whisper centered on charcoal flap
-              {
-                type: 'div',
-                props: {
-                  style: {
-                    position: 'absolute',
-                    top: '76px',
-                    left: '0px',
-                    width: '1200px',
-                    display: 'flex',
-                    justifyContent: 'center',
-                    fontFamily: 'Cormorant Garamond',
-                    fontStyle: 'italic',
-                    fontSize: '26px',
-                    letterSpacing: '2.5px',
-                    color: '#DFC78B',
-                  },
-                  children: occasionLabel,
-                },
-              },
-              // Main recipient calligraphy centered cleanly above the charcoal deckle edge
-              {
-                type: 'div',
-                props: {
-                  style: {
-                    position: 'absolute',
-                    top: '132px',
-                    left: '120px',
-                    width: '960px',
-                    display: 'flex',
-                    justifyContent: 'center',
-                    textAlign: 'center',
-                    fontFamily: 'Cormorant Garamond',
-                    fontWeight: 700,
-                    fontSize: `${titleFontSize}px`,
-                    lineHeight: 1.08,
-                    color: '#FAF4E8',
-                    textShadow: '0 2px 18px rgba(0,0,0,0.45)',
-                  },
-                  children: mainTitle,
-                },
-              },
-              // Organic hand-poured gold wax seal directly on the photographed flap apex (x=600, y=354)
-              {
-                type: 'div',
-                props: {
-                  style: {
-                    position: 'absolute',
-                    top: `${354 - sealSize / 2}px`,
-                    left: `${600 - sealSize / 2}px`,
-                    width: `${sealSize}px`,
-                    height: `${sealSize}px`,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  },
-                  children: [
-                    {
-                      type: 'img',
-                      props: {
-                        src: sealSvgUrl,
-                        width: sealSize,
-                        height: sealSize,
-                        style: {
-                          position: 'absolute',
-                          top: '0px',
-                          left: '0px',
-                          width: `${sealSize}px`,
-                          height: `${sealSize}px`,
-                        },
-                      },
-                    },
-                    {
-                      type: 'div',
-                      props: {
-                        style: {
-                          position: 'relative',
-                          display: 'flex',
-                          fontFamily: 'Cormorant Garamond',
-                          fontWeight: 700,
-                          fontSize: sealInitial.length > 1 ? '30px' : '40px',
-                          color: theme.sealTextColor,
-                        },
-                        children: sealInitial,
-                      },
-                    },
-                  ],
-                },
-              },
-              // Sender whisper centered gracefully beneath the seal
-              {
-                type: 'div',
-                props: {
-                  style: {
-                    position: 'absolute',
-                    top: '434px',
-                    left: '140px',
-                    width: '920px',
-                    display: 'flex',
-                    justifyContent: 'center',
-                    textAlign: 'center',
-                    fontFamily: 'Cormorant Garamond',
-                    fontStyle: 'italic',
-                    fontSize: '28px',
-                    color: '#E6DCC8',
-                    textShadow: '0 1px 12px rgba(0,0,0,0.5)',
-                  },
-                  children: subLine,
-                },
-              },
-              // Quiet domain mark
-              {
-                type: 'div',
-                props: {
-                  style: {
-                    position: 'absolute',
-                    top: '554px',
-                    left: '0px',
-                    width: '1200px',
-                    display: 'flex',
-                    justifyContent: 'center',
-                    fontSize: '13px',
-                    letterSpacing: '3.5px',
-                    textTransform: 'uppercase',
-                    color: '#C7B898',
-                  },
-                  children: 'preciouswishes.com',
-                },
-              },
-            ],
+      const titleFontSize =
+        mainTitle.length > 34 ? 44 : mainTitle.length > 26 ? 52 : mainTitle.length > 18 ? 60 : 68;
+      const sealSize = 96;
+      const sealSvgUrl = buildOrganicWaxSealSvg(
+        theme.sealColor,
+        '#5C4415',
+        '#F6DF98',
+        '#DEC06D',
+        sealSize
+      );
+      return {
+        type: 'div',
+        props: {
+          style: {
+            position: 'relative',
+            width: '1200px',
+            height: '630px',
+            display: 'flex',
+            backgroundColor: '#191817',
+            fontFamily: 'Plus Jakarta Sans',
+            overflow: 'hidden',
           },
-        };
-      })()
+          children: [
+            ...(photoUrl
+              ? [
+                {
+                  type: 'img',
+                  props: {
+                    src: photoUrl,
+                    width: 1200,
+                    height: 630,
+                    style: {
+                      position: 'absolute',
+                      top: '0px',
+                      left: '0px',
+                      width: '1200px',
+                      height: '630px',
+                      objectFit: 'cover',
+                    },
+                  },
+                },
+              ]
+              : []),
+            // Subtle dark vignette for effortless champagne ink legibility
+            {
+              type: 'div',
+              props: {
+                style: {
+                  position: 'absolute',
+                  top: '0px',
+                  left: '0px',
+                  width: '1200px',
+                  height: '630px',
+                  background:
+                    'radial-gradient(ellipse at 50% 45%, rgba(16,14,12,0.18) 0%, rgba(12,11,10,0.48) 100%)',
+                  display: 'flex',
+                },
+              },
+            },
+            // Upper occasion whisper centered on charcoal flap
+            {
+              type: 'div',
+              props: {
+                style: {
+                  position: 'absolute',
+                  top: '76px',
+                  left: '0px',
+                  width: '1200px',
+                  display: 'flex',
+                  justifyContent: 'center',
+                  fontFamily: 'Cormorant Garamond',
+                  fontStyle: 'italic',
+                  fontSize: '26px',
+                  letterSpacing: '2.5px',
+                  color: '#DFC78B',
+                },
+                children: occasionLabel,
+              },
+            },
+            // Main recipient calligraphy centered cleanly above the charcoal deckle edge
+            {
+              type: 'div',
+              props: {
+                style: {
+                  position: 'absolute',
+                  top: '132px',
+                  left: '120px',
+                  width: '960px',
+                  display: 'flex',
+                  justifyContent: 'center',
+                  textAlign: 'center',
+                  fontFamily: 'Cormorant Garamond',
+                  fontWeight: 700,
+                  fontSize: `${titleFontSize}px`,
+                  lineHeight: 1.08,
+                  color: '#FAF4E8',
+                  textShadow: '0 2px 18px rgba(0,0,0,0.45)',
+                },
+                children: mainTitle,
+              },
+            },
+            // Organic hand-poured gold wax seal directly on the photographed flap apex (x=600, y=354)
+            {
+              type: 'div',
+              props: {
+                style: {
+                  position: 'absolute',
+                  top: `${354 - sealSize / 2}px`,
+                  left: `${600 - sealSize / 2}px`,
+                  width: `${sealSize}px`,
+                  height: `${sealSize}px`,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                },
+                children: [
+                  {
+                    type: 'img',
+                    props: {
+                      src: sealSvgUrl,
+                      width: sealSize,
+                      height: sealSize,
+                      style: {
+                        position: 'absolute',
+                        top: '0px',
+                        left: '0px',
+                        width: `${sealSize}px`,
+                        height: `${sealSize}px`,
+                      },
+                    },
+                  },
+                  {
+                    type: 'div',
+                    props: {
+                      style: {
+                        position: 'relative',
+                        display: 'flex',
+                        fontFamily: 'Cormorant Garamond',
+                        fontWeight: 700,
+                        fontSize: sealInitial.length > 1 ? '30px' : '40px',
+                        color: theme.sealTextColor,
+                      },
+                      children: sealInitial,
+                    },
+                  },
+                ],
+              },
+            },
+            // Sender whisper centered gracefully beneath the seal
+            {
+              type: 'div',
+              props: {
+                style: {
+                  position: 'absolute',
+                  top: '434px',
+                  left: '140px',
+                  width: '920px',
+                  display: 'flex',
+                  justifyContent: 'center',
+                  textAlign: 'center',
+                  fontFamily: 'Cormorant Garamond',
+                  fontStyle: 'italic',
+                  fontSize: '28px',
+                  color: '#E6DCC8',
+                  textShadow: '0 1px 12px rgba(0,0,0,0.5)',
+                },
+                children: subLine,
+              },
+            },
+            // Quiet domain mark
+            {
+              type: 'div',
+              props: {
+                style: {
+                  position: 'absolute',
+                  top: '554px',
+                  left: '0px',
+                  width: '1200px',
+                  display: 'flex',
+                  justifyContent: 'center',
+                  fontSize: '13px',
+                  letterSpacing: '3.5px',
+                  textTransform: 'uppercase',
+                  color: '#C7B898',
+                },
+                children: 'preciouswishes.com',
+              },
+            },
+          ],
+        },
+      };
+    })()
     : (() => {
-        // Real overhead Kinfolk/Pinterest flat-lay on raw linen tablecloth (envelope body x=321..882, center x=600)
-        const titleFontSize =
-          mainTitle.length > 34 ? 32 : mainTitle.length > 26 ? 38 : mainTitle.length > 18 ? 44 : 50;
-        const waxMain =
-          theme.id === 'botanical-linen'
-            ? '#4A6E54'
-            : theme.id === 'terracotta-atelier'
-              ? '#B65235'
-              : '#8E1B2B';
-        const waxDark =
-          theme.id === 'botanical-linen'
-            ? '#2E4735'
-            : theme.id === 'terracotta-atelier'
-              ? '#7C321D'
-              : '#5C0E18';
-        const waxRim =
-          theme.id === 'botanical-linen'
-            ? '#D2DFCC'
-            : theme.id === 'terracotta-atelier'
-              ? '#F3D2AE'
-              : '#DFBE7E';
-        const waxHighlight =
-          theme.id === 'botanical-linen'
-            ? '#64896D'
-            : theme.id === 'terracotta-atelier'
-              ? '#CF6F51'
-              : '#A83242';
-        const sealSize = 72;
-        const sealSvgUrl = buildOrganicWaxSealSvg(waxMain, waxDark, waxRim, waxHighlight, sealSize);
+      // Real overhead Kinfolk/Pinterest flat-lay on raw linen tablecloth (envelope body x=321..882, center x=600)
+      const titleFontSize =
+        mainTitle.length > 34 ? 32 : mainTitle.length > 26 ? 38 : mainTitle.length > 18 ? 44 : 50;
+      const waxMain =
+        theme.id === 'botanical-linen'
+          ? '#4A6E54'
+          : theme.id === 'terracotta-atelier'
+            ? '#B65235'
+            : '#8E1B2B';
+      const waxDark =
+        theme.id === 'botanical-linen'
+          ? '#2E4735'
+          : theme.id === 'terracotta-atelier'
+            ? '#7C321D'
+            : '#5C0E18';
+      const waxRim =
+        theme.id === 'botanical-linen'
+          ? '#D2DFCC'
+          : theme.id === 'terracotta-atelier'
+            ? '#F3D2AE'
+            : '#DFBE7E';
+      const waxHighlight =
+        theme.id === 'botanical-linen'
+          ? '#64896D'
+          : theme.id === 'terracotta-atelier'
+            ? '#CF6F51'
+            : '#A83242';
+      const sealSize = 72;
+      const sealSvgUrl = buildOrganicWaxSealSvg(waxMain, waxDark, waxRim, waxHighlight, sealSize);
 
-        return {
-          type: 'div',
-          props: {
-            style: {
-              position: 'relative',
-              width: '1200px',
-              height: '630px',
-              display: 'flex',
-              backgroundColor: '#E5DDD0',
-              fontFamily: 'Plus Jakarta Sans',
-              overflow: 'hidden',
-            },
-            children: [
-              ...(photoUrl
-                ? [
-                    {
-                      type: 'img',
-                      props: {
-                        src: photoUrl,
-                        width: 1200,
-                        height: 630,
-                        style: {
-                          position: 'absolute',
-                          top: '0px',
-                          left: '0px',
-                          width: '1200px',
-                          height: '630px',
-                          objectFit: 'cover',
-                        },
-                      },
-                    },
-                  ]
-                : []),
-              // Subtle italic occasion mark printed inside the bright upper cotton flap
-              {
-                type: 'div',
-                props: {
-                  style: {
-                    position: 'absolute',
-                    top: '188px',
-                    left: '360px',
-                    width: '480px',
-                    display: 'flex',
-                    justifyContent: 'center',
-                    fontFamily: 'Cormorant Garamond',
-                    fontStyle: 'italic',
-                    fontSize: '21px',
-                    letterSpacing: '1.8px',
-                    color: '#6B584A',
-                  },
-                  children: occasionLabel,
-                },
-              },
-              // Hand-poured organic wax seal placed right on the tip of the photographed deckle flap (x=598, y=296)
-              {
-                type: 'div',
-                props: {
-                  style: {
-                    position: 'absolute',
-                    top: `${296 - sealSize / 2}px`,
-                    left: `${598 - sealSize / 2}px`,
-                    width: `${sealSize}px`,
-                    height: `${sealSize}px`,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  },
-                  children: [
-                    {
-                      type: 'img',
-                      props: {
-                        src: sealSvgUrl,
-                        width: sealSize,
-                        height: sealSize,
-                        style: {
-                          position: 'absolute',
-                          top: '0px',
-                          left: '0px',
-                          width: `${sealSize}px`,
-                          height: `${sealSize}px`,
-                        },
-                      },
-                    },
-                    {
-                      type: 'div',
-                      props: {
-                        style: {
-                          position: 'relative',
-                          display: 'flex',
-                          fontFamily: 'Cormorant Garamond',
-                          fontWeight: 700,
-                          fontSize: sealInitial.length > 1 ? '22px' : '29px',
-                          color: '#FCF7EE',
-                        },
-                        children: sealInitial,
-                      },
-                    },
-                  ],
-                },
-              },
-              // Letterpress recipient calligraphy centered cleanly on the lower cotton envelope body
-              {
-                type: 'div',
-                props: {
-                  style: {
-                    position: 'absolute',
-                    top: '356px',
-                    left: '340px',
-                    width: '520px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '8px',
-                  },
-                  children: [
-                    {
-                      type: 'div',
-                      props: {
-                        style: {
-                          fontFamily: 'Cormorant Garamond',
-                          fontWeight: 700,
-                          fontSize: `${titleFontSize}px`,
-                          lineHeight: 1.06,
-                          color: '#251B14',
-                          display: 'flex',
-                          textAlign: 'center',
-                        },
-                        children: mainTitle,
-                      },
-                    },
-                    {
-                      type: 'div',
-                      props: {
-                        style: {
-                          fontFamily: 'Cormorant Garamond',
-                          fontStyle: 'italic',
-                          fontSize: '21px',
-                          color: '#5C4A3C',
-                          display: 'flex',
-                          textAlign: 'center',
-                        },
-                        children: subLine,
-                      },
-                    },
-                  ],
-                },
-              },
-              // Ultra-quiet domain signature resting on the raw linen table right below the envelope
-              {
-                type: 'div',
-                props: {
-                  style: {
-                    position: 'absolute',
-                    top: '544px',
-                    left: '320px',
-                    width: '560px',
-                    display: 'flex',
-                    justifyContent: 'center',
-                    fontSize: '13px',
-                    letterSpacing: '3.2px',
-                    textTransform: 'uppercase',
-                    color: '#4F4236',
-                  },
-                  children: 'preciouswishes.com',
-                },
-              },
-            ],
+      return {
+        type: 'div',
+        props: {
+          style: {
+            position: 'relative',
+            width: '1200px',
+            height: '630px',
+            display: 'flex',
+            backgroundColor: '#E5DDD0',
+            fontFamily: 'Plus Jakarta Sans',
+            overflow: 'hidden',
           },
-        };
-      })();
+          children: [
+            ...(photoUrl
+              ? [
+                {
+                  type: 'img',
+                  props: {
+                    src: photoUrl,
+                    width: 1200,
+                    height: 630,
+                    style: {
+                      position: 'absolute',
+                      top: '0px',
+                      left: '0px',
+                      width: '1200px',
+                      height: '630px',
+                      objectFit: 'cover',
+                    },
+                  },
+                },
+              ]
+              : []),
+            // Subtle italic occasion mark printed inside the bright upper cotton flap
+            {
+              type: 'div',
+              props: {
+                style: {
+                  position: 'absolute',
+                  top: '188px',
+                  left: '360px',
+                  width: '480px',
+                  display: 'flex',
+                  justifyContent: 'center',
+                  fontFamily: 'Cormorant Garamond',
+                  fontStyle: 'italic',
+                  fontSize: '21px',
+                  letterSpacing: '1.8px',
+                  color: '#6B584A',
+                },
+                children: occasionLabel,
+              },
+            },
+            // Hand-poured organic wax seal placed right on the tip of the photographed deckle flap (x=598, y=296)
+            {
+              type: 'div',
+              props: {
+                style: {
+                  position: 'absolute',
+                  top: `${296 - sealSize / 2}px`,
+                  left: `${598 - sealSize / 2}px`,
+                  width: `${sealSize}px`,
+                  height: `${sealSize}px`,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                },
+                children: [
+                  {
+                    type: 'img',
+                    props: {
+                      src: sealSvgUrl,
+                      width: sealSize,
+                      height: sealSize,
+                      style: {
+                        position: 'absolute',
+                        top: '0px',
+                        left: '0px',
+                        width: `${sealSize}px`,
+                        height: `${sealSize}px`,
+                      },
+                    },
+                  },
+                  {
+                    type: 'div',
+                    props: {
+                      style: {
+                        position: 'relative',
+                        display: 'flex',
+                        fontFamily: 'Cormorant Garamond',
+                        fontWeight: 700,
+                        fontSize: sealInitial.length > 1 ? '22px' : '29px',
+                        color: '#FCF7EE',
+                      },
+                      children: sealInitial,
+                    },
+                  },
+                ],
+              },
+            },
+            // Letterpress recipient calligraphy centered cleanly on the lower cotton envelope body
+            {
+              type: 'div',
+              props: {
+                style: {
+                  position: 'absolute',
+                  top: '356px',
+                  left: '340px',
+                  width: '520px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '8px',
+                },
+                children: [
+                  {
+                    type: 'div',
+                    props: {
+                      style: {
+                        fontFamily: 'Cormorant Garamond',
+                        fontWeight: 700,
+                        fontSize: `${titleFontSize}px`,
+                        lineHeight: 1.06,
+                        color: '#251B14',
+                        display: 'flex',
+                        textAlign: 'center',
+                      },
+                      children: mainTitle,
+                    },
+                  },
+                  {
+                    type: 'div',
+                    props: {
+                      style: {
+                        fontFamily: 'Cormorant Garamond',
+                        fontStyle: 'italic',
+                        fontSize: '21px',
+                        color: '#5C4A3C',
+                        display: 'flex',
+                        textAlign: 'center',
+                      },
+                      children: subLine,
+                    },
+                  },
+                ],
+              },
+            },
+            // Ultra-quiet domain signature resting on the raw linen table right below the envelope
+            {
+              type: 'div',
+              props: {
+                style: {
+                  position: 'absolute',
+                  top: '544px',
+                  left: '320px',
+                  width: '560px',
+                  display: 'flex',
+                  justifyContent: 'center',
+                  fontSize: '13px',
+                  letterSpacing: '3.2px',
+                  textTransform: 'uppercase',
+                  color: '#4F4236',
+                },
+                children: 'preciouswishes.com',
+              },
+            },
+          ],
+        },
+      };
+    })();
 
   const satoriFn: typeof satori =
     typeof satori === 'function'

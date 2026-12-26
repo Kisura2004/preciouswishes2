@@ -1381,7 +1381,8 @@ async function run() {
     }
 
     let cachedProdIndexHtml: string | null = null;
-    const prodIndexPath = path.join(distPath, "index.html");
+    const prodSpaPath = path.join(distPath, "spa.html");
+    const prodIndexPath = fs.existsSync(prodSpaPath) ? prodSpaPath : path.join(distPath, "index.html");
     if (fs.existsSync(prodIndexPath)) {
       cachedProdIndexHtml = fs.readFileSync(prodIndexPath, "utf8");
     }
