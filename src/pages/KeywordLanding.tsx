@@ -557,7 +557,7 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
       },
       {
         q: 'Can I customize 3D wedding greeting cards for free too?',
-        a: 'Yes! Standard 3D wedding wishes and congratulations greeting cards in the PreciousWishes Studio are 100% free. The full PreciousWeddings digital invitation suite—with private RSVP, table seating, and venue maps—is a paid service priced at LKR 5,000 per 100 guest entries on /weddings.'
+        a: 'Yes! Standard 3D wedding wishes and congratulations greeting cards in the PreciousWishes Studio are free with zero sign-up. The full PreciousWeddings digital invitation suite—with private RSVP, table seating, and venue maps—is a paid service priced at LKR 5,000 per 100 guest entries on /weddings.'
       },
       {
         q: 'Do guests need an app to view the digital wedding invitation?',

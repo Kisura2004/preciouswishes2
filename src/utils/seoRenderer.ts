@@ -115,7 +115,7 @@ export const KEYWORD_CONFIGS_SERVER: Record<string, KeywordServerConfig> = {
       { title: "Keep Mobile Reading Comfortable", desc: "Aim for 25 to 70 words of focused, meaningful sentiment so your message can be enjoyed in a single unhurried view on smartphone screens." }
     ],
     faqs: [
-      { q: "Is this greeting card generator 100% free?", a: "Yes, PreciousWishes is completely free forever. You can create, customize, 3D animate, and share unlimited greeting cards with zero subscriptions, paywalls, or forced account registrations." },
+      { q: "Is this greeting card generator free?", a: "Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles unlock via a short sponsor clip, and PreciousWeddings offers bespoke digital wedding invitations at LKR 5,000 per 100 guest entries." },
       { q: "How do shareable links work for sending greeting cards?", a: "When you finalize your card, we encode your design parameters into an ultra-short link. Anyone who taps the link sees an interactive 3D unboxing envelope animation directly in their browser without installing an app." },
       { q: "Do you store our personal messages or card data?", a: "Shared card data is stored solely to serve your private unlisted share link (marked noindex), is never sold, and is never publicly indexed. Legacy URL-encoded links also continue working directly in the browser." },
       { q: "Can I add custom background music to the card?", a: "Yes! You can choose from our ambient procedural soundscapes or upload your own favorite MP3 audio track to give your card a truly personal soundtrack." }
@@ -303,7 +303,7 @@ export const KEYWORD_CONFIGS_SERVER: Record<string, KeywordServerConfig> = {
     ],
     faqs: [
       { q: "How does the WhatsApp wedding invitation with RSVP work?", a: "PreciousWeddings generates a clean short link you can paste into WhatsApp. Guests open your 3D animated invitation in any browser and submit their RSVP instantly. PreciousWeddings is a paid service at LKR 5,000 per 100 guest entries (see /weddings)." },
-      { q: "Can I also design free 3D wedding greeting cards?", a: "Yes! Wedding greeting cards and congratulations cards in the PreciousWishes Studio are 100% free, while the full PreciousWeddings invitation, table seating, and RSVP management service on /weddings is LKR 5,000 per 100 guest entries." }
+      { q: "Can I also design free 3D wedding greeting cards?", a: "Yes! Wedding greeting cards and congratulations cards in the PreciousWishes Studio are free with zero sign-up, while the full PreciousWeddings invitation, table seating, and RSVP management service on /weddings is LKR 5,000 per 100 guest entries." }
     ]
   },
   "anniversary-wishes": {
@@ -388,7 +388,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
       <div style="max-width: 1000px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px;">
         <div>
           <h3 style="color: #1c1917; font-size: 16px; font-weight: bold; margin-bottom: 8px;">PreciousWishes</h3>
-          <p style="max-width: 320px; font-size: 12px; line-height: 1.6;">The premier free digital e-card generator & e-wish sender. Create interactive 3D folding greeting cards with gentle ambient music and instant share links.</p>
+          <p style="max-width: 320px; font-size: 12px; line-height: 1.6;">Standard 3D digital greeting cards and Quick Wish are free with zero sign-up. Doodles unlock via a short sponsor clip, and PreciousWeddings offers bespoke digital wedding invitations.</p>
         </div>
         <div>
           <h4 style="color: #1c1917; font-size: 13px; font-weight: bold; margin-bottom: 8px;">Quick Links</h4>
@@ -457,6 +457,10 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
           <a href="/good-luck-wishes" style="display: block; padding: 20px; background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; text-decoration: none; color: inherit;">
             <h2 style="font-size: 17px; font-weight: bold; color: #ca8a04; margin-bottom: 6px;">🍀 Good Luck Wishes</h2>
             <p style="font-size: 13px; color: #78716c;">Celebrate exams, interviews, and bold new beginnings with encouraging 3D cards.</p>
+          </a>
+          <a href="/cheer-people" style="display: block; padding: 20px; background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; text-decoration: none; color: inherit;">
+            <h2 style="font-size: 17px; font-weight: bold; color: #e11d48; margin-bottom: 6px;">☀️ Cheer Someone Up</h2>
+            <p style="font-size: 13px; color: #78716c;">Brighten a friend&apos;s day with uplifting notes, warm melodies, and cheerful 3D cards.</p>
           </a>
         </section>
 
@@ -534,7 +538,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
       
       
       
-      <main style="max-width: 1400px; margin: 0 auto; padding: 40px 24px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
+      <main style="min-height: 75vh; max-width: 1400px; margin: 0 auto; padding: 40px 24px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
         
         <div style="text-align: center; margin-bottom: 20px;">
           <span style="display: inline-block; background: #fef3c7; color: #92400e; border: 1px solid #fde68a; font-size: 11px; font-weight: bold; padding: 6px 18px; border-radius: 99px; text-transform: uppercase; letter-spacing: 0.08em;">${kw.badge}</span>
@@ -846,7 +850,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
     return `
       ${headerHtml}
 
-      <main style="max-width: 1400px; margin: 0 auto; padding: 40px 24px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
+      <main style="min-height: 75vh; max-width: 1400px; margin: 0 auto; padding: 40px 24px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
         
         <div style="text-align: center; margin-bottom: 20px;">
           <span style="display: inline-block; background: #fff7ed; color: #ea580c; border: 1px solid #ffedd5; font-size: 11px; font-weight: bold; padding: 6px 18px; border-radius: 99px; text-transform: uppercase; letter-spacing: 0.08em;">Handcrafted Digital Stationery</span>
@@ -958,11 +962,11 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
     });
     return `
       ${headerHtml}
-      <main style="max-width: 1400px; margin: 0 auto; padding: 40px 24px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
+      <main style="min-height: 75vh; max-width: 1400px; margin: 0 auto; padding: 40px 24px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
         <div style="text-align: center; margin-bottom: 36px;">
           <span style="font-size: 11px; font-family: monospace; font-weight: bold; text-transform: uppercase; color: #ea580c; background: #fff7ed; padding: 4px 14px; border-radius: 99px; border: 1px solid #ffedd5;">Complete Collection</span>
           <h1 style="font-size: 40px; font-weight: 300; font-family: serif; margin-top: 10px; margin-bottom: 12px;">Greeting Card Templates</h1>
-          <p style="font-size: 16px; color: #57534e; max-width: 760px; margin: 0 auto;">Browse handcrafted 3D folding digital greeting card templates across all 12 curated categories. 100% free with ambient music, wax seals, and instant short links.</p>
+          <p style="font-size: 16px; color: #57534e; max-width: 760px; margin: 0 auto;">Browse handcrafted 3D folding digital greeting card templates across all 12 curated categories. Free with ambient music, wax seals, and instant short links.</p>
         </div>
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
@@ -990,6 +994,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
           <a href="/wish-generator" style="color: #44403c;">Wish Generator</a>
           <a href="/wish-friends" style="color: #44403c;">Wish Friends</a>
           <a href="/good-luck-wishes" style="color: #44403c;">Good Luck Wishes</a>
+          <a href="/cheer-people" style="color: #44403c;">Cheer People Up</a>
         </div>
       </main>
       ${footerHtml}
@@ -1098,16 +1103,17 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
   if (p === "/terms-of-service" || p === "/terms") {
     return `
       ${headerHtml}
-      <main style="max-width: 800px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8; font-size: 14px;">
+      <main style="min-height: 75vh; max-width: 800px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8; font-size: 14px;">
         <h1 style="font-size: 32px; font-weight: 300; font-family: serif; margin-bottom: 16px;">Terms of Service &amp; User Agreement</h1>
         <p style="font-size: 12px; color: #78716c; margin-bottom: 24px;">Last Updated: December 21, 2026</p>
 
-        <p>By accessing and using PreciousWishes.com, you agree to comply with these Terms of Service and applicable laws.</p>
+        <h2 style="font-size: 18px; font-weight: bold; margin-top: 20px;">1. Agreement to Terms</h2>
+        <p>By accessing and using PreciousWishes.com, you agree to comply with these Terms of Service and applicable laws. PreciousWishes provides digital e-card creation tools for personal, non-commercial, non-profit, and celebratory communications.</p>
 
-        <h2 style="font-size: 18px; font-weight: bold; margin-top: 20px;">1. Acceptable Use</h2>
-        <p>PreciousWishes provides digital e-card creation tools for personal, non-commercial, non-profit, and celebratory communications. Users agree not to use the service for illegal, harassing, or spam communications.</p>
+        <h2 style="font-size: 18px; font-weight: bold; margin-top: 20px;">2. Pricing &amp; Advertising Support Model</h2>
+        <p>Standard card templates, audio chimes, and viewing shared cards on PreciousWishes are free of charge with no ads. Optional Doodles are supported by a short third-party sponsor ad shown only when you choose to unlock and publish a doodle. PreciousWeddings digital wedding invitations are LKR 5,000 per 100 guest entries.</p>
 
-        <h2 style="font-size: 18px; font-weight: bold; margin-top: 20px;">2. Intellectual Property</h2>
+        <h2 style="font-size: 18px; font-weight: bold; margin-top: 20px;">3. Intellectual Property Rights &amp; Limited License</h2>
         <p>All template designs, 3D envelope physics engines, and Web Audio synthesizers are proprietary property of PreciousWishes. User-authored messages remain the intellectual property of the author.</p>
       </main>
       ${footerHtml}
@@ -1142,7 +1148,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
   if (p === "/doodles") {
     return `
       ${headerHtml}
-      <main style="max-width: 960px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
+      <main style="min-height: 75vh; max-width: 960px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
         <h1 style="font-size: 36px; font-weight: bold; font-family: serif; margin-bottom: 14px;">Draw a Cheerful Doodle</h1>
         <p style="font-size: 16px; color: #57534e; margin-bottom: 24px;">Sketch cute smiley faces, hearts, inside jokes, or sweet notes for someone you love. Add an optional MP3 song and send a private link that reveals slowly from top to bottom inside any browser.</p>
         <section style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 16px; padding: 24px; margin-bottom: 24px;">
@@ -1212,6 +1218,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
           <a href="/wish-generator" style="color: #44403c;">Wish Generator</a>
           <a href="/wish-friends" style="color: #44403c;">Wish Friends</a>
           <a href="/good-luck-wishes" style="color: #44403c;">Good Luck Wishes</a>
+          <a href="/cheer-people" style="color: #44403c;">Cheer People Up</a>
         </div>
       </main>
       ${footerHtml}
@@ -1589,7 +1596,7 @@ export function renderHtmlWithSeo(reqPath: string, rawHtml: string, hostHeader?:
   // Standalone SEO isolation for /weddings: remove free-card/ad-network head tags, add hreflang & swap preloads
   if ((cleanPath || "/") === "/weddings") {
     html = html
-      .replace('href="/logo.webp"', 'href="/assets/weddings/kandyan-couple-cartoon.webp"')
+      .replace('href="/logo.webp"', 'imagesrcset="/assets/weddings/kandyan-couple-cartoon-480w.webp 480w, /assets/weddings/kandyan-couple-cartoon-800w.webp 800w, /assets/weddings/kandyan-couple-cartoon.webp 1200w" imagesizes="(max-width: 640px) 92vw, (max-width: 1024px) 80vw, 540px" fetchpriority="high"')
       .replace(/<meta property="og:locale" content="[^"]*"\s*\/>/i, '<meta property="og:locale" content="en_LK" />')
       .replace(/<link rel="alternate"[^>]*llms\.txt[^>]*>\s*/i, '')
       .replace(/<meta name="google-adsense-account"[^>]*>\s*/i, '')

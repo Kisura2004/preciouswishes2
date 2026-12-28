@@ -20,10 +20,10 @@ import QuickWishUnwrapExperience from '../components/QuickWishUnwrapExperience';
 
 const VIBE_OCCASIONS: Record<QuickWishData['quickWishType'], string[]> = {
   birthday_energetic: ['birthday'],
-  cheer_up: ['getwell', 'sympathy'],
-  good_luck: ['goodluck', 'graduation'],
-  daily_sunshine: ['thankyou', 'mothersday'],
-  super_proud: ['congratulations'],
+  cheer_up: ['get-well', 'thank-you'],
+  good_luck: ['good-luck', 'graduation'],
+  daily_sunshine: ['thank-you', 'family-days', 'get-well'],
+  super_proud: ['congratulations', 'graduation'],
 };
 
 export default function QuickWish() {

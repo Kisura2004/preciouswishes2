@@ -44,6 +44,7 @@ export default defineConfig(() => {
     base: '/',
     plugins: [react(), tailwindcss(), nonBlockingCssPlugin()],
     resolve: {
+      dedupe: ['three'],
       alias: {
         '@': path.resolve(__dirname, '.'),
       },

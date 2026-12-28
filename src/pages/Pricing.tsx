@@ -105,27 +105,27 @@ export default function Pricing() {
         </p>
       </div>
 
-      {/* CORE 100% FREE CARD SHOWCASE */}
+      {/* 3-TIER MODEL SHOWCASE */}
       <div className="rounded-3xl border-2 border-stone-900 bg-[#fffdfa] p-8 sm:p-12 shadow-md relative overflow-hidden">
         <div className="absolute top-0 right-0 bg-stone-900 text-amber-300 px-6 py-1.5 rounded-bl-2xl text-[10px] font-mono font-bold uppercase tracking-widest flex items-center gap-1.5">
           <Gift size={12} />
-          <span>Forever Free Guarantee</span>
+          <span>3-Tier Model</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
           <div className="space-y-4">
             <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900">
-              The Complete PreciousWishes Studio
+              Free Cards, Doodles &amp; PreciousWeddings
             </h2>
             <div className="flex items-baseline gap-2">
               <span className="text-5xl font-extralight tracking-tight text-stone-950 font-serif">$0</span>
-              <span className="text-xs text-stone-500 font-mono font-bold uppercase">/ Unlimited Use Always</span>
+              <span className="text-xs text-stone-500 font-mono font-bold uppercase">/ Standard 3D Cards &amp; Quick Wish</span>
             </div>
             <p className="text-xs text-stone-600 leading-relaxed font-light">
-              Every tool, template, sticker, synthesized soundtrack, and 3D folding physics mode is unlocked for all users. No tier restrictions. No trial expirations.
+              Standard 3D greeting cards and Quick Wish are free with zero sign-up and no ads. Doodles unlock via a short sponsor clip per draft. Bespoke PreciousWeddings digital wedding invitations are LKR 5,000 per 100 guest entries.
             </p>
 
-            <div className="pt-2">
+            <div className="pt-2 flex flex-wrap gap-2">
               <Link
                 to="/create"
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-stone-950 hover:bg-stone-850 text-white text-xs font-bold transition shadow-sm active:scale-98 cursor-pointer"
@@ -134,21 +134,31 @@ export default function Pricing() {
                 <span>Open Card Studio Now</span>
                 <ArrowRight size={13} />
               </Link>
+              <Link
+                to="/weddings"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-stone-300 bg-white hover:bg-stone-50 text-stone-900 text-xs font-bold transition cursor-pointer"
+              >
+                <span>PreciousWeddings (LKR 5,000)</span>
+              </Link>
             </div>
           </div>
 
           <div className="space-y-3 bg-white p-6 rounded-2xl border border-stone-200">
             <h3 className="text-xs font-bold text-stone-900 uppercase font-mono tracking-wider">
-              Everything Included Without Cost:
+              Clear Plan Breakdown:
             </h3>
             <ul className="space-y-2.5 text-xs text-stone-700 font-light">
               <li className="flex items-center gap-2">
                 <Check size={14} className="text-emerald-600 shrink-0" />
-                <span>Unlimited personalized greeting cards &amp; wishes</span>
+                <span><strong>Standard 3D Cards &amp; Quick Wish:</strong> Free with zero sign-up and no ads</span>
               </li>
               <li className="flex items-center gap-2">
                 <Check size={14} className="text-emerald-600 shrink-0" />
-                <span>Full access to all occasions (Birthday, Christmas, Weddings, Thank You)</span>
+                <span><strong>Doodles:</strong> Free to draw, unlocked via a short sponsor clip per draft</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Check size={14} className="text-emerald-600 shrink-0" />
+                <span><strong>PreciousWeddings:</strong> LKR 5,000 per 100 guest entries (RSVP &amp; custom domain-free links)</span>
               </li>
               <li className="flex items-center gap-2">
                 <Check size={14} className="text-emerald-600 shrink-0" />
@@ -156,11 +166,7 @@ export default function Pricing() {
               </li>
               <li className="flex items-center gap-2">
                 <Check size={14} className="text-emerald-600 shrink-0" />
-                <span>Procedural audio chimes + custom MP3 music uploads</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <Check size={14} className="text-emerald-600 shrink-0" />
-                <span>Instant shareable links via WhatsApp, SMS, or Social Media</span>
+                <span>Procedural audio chimes + instant shareable links via WhatsApp &amp; SMS</span>
               </li>
               <li className="flex items-center gap-2">
                 <Check size={14} className="text-emerald-600 shrink-0" />

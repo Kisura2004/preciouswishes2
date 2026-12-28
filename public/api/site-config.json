@@ -12,11 +12,5 @@
     "festivalYear": "auto"
   },
   "templates": [],
-  "elements": [],
-  "stats": {
-    "totalSharedCards": 0,
-    "customTemplatesCount": 0,
-    "customElementsCount": 0,
-    "adminUsersCount": 1
-  }
+  "elements": []
 }

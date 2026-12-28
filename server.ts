@@ -286,13 +286,7 @@ app.get("/api/site-config", (req, res) => {
     branding: siteConfig.branding,
     features: siteConfig.features,
     templates: siteConfig.templates,
-    elements: siteConfig.elements,
-    stats: {
-      totalSharedCards: Object.keys(sharesCache).length,
-      customTemplatesCount: siteConfig.templates.length,
-      customElementsCount: siteConfig.elements.length,
-      adminUsersCount: siteConfig.adminUsers.length
-    }
+    elements: siteConfig.elements
   });
 });
 

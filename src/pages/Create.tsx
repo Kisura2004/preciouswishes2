@@ -307,8 +307,8 @@ export default function Create() {
   // SEO Setup: Card Studio Editor (Parameterized customization states should not be indexed)
   const isParameterized = searchParams.has('template') || searchParams.has('occasion') || searchParams.has('cat');
   useDocumentMetadata({
-    title: "Card Design Studio - Professional E-Card Editor",
-    description: "Design customized digital greeting cards with interactive preview, typography, custom colors, photo assets, and high-resolution export.",
+    title: "Create Digital Greeting Cards & Wishes",
+    description: "Design personalized digital greeting cards with 3D envelope unboxing, custom text, stickers, and music. Start creating your free custom e-card today!",
     keywords: "card editor, greeting card studio, custom ecard designer, birthday card maker",
     canonicalUrl: "https://preciouswishes.com/create",
     noindex: isParameterized,
@@ -1882,12 +1882,22 @@ export default function Create() {
 
                       {(() => {
                         const textEls = design.elements.filter((e) => e.type === 'text');
+                        const isMetaText = (e: { id?: string }) =>
+                          /eyebrow|label|badge|kicker|caption|sign|sub|date|year|footer/i.test(e.id || '');
+                        const nonMetaEls = textEls.filter((e) => !isMetaText(e));
                         const headlineEl =
-                          textEls.find((e) => /headline|title/i.test(e.id || '')) || textEls[0];
+                          textEls.find((e) => /headline|title/i.test(e.id || '')) ||
+                          nonMetaEls[0] ||
+                          textEls[0];
+                        const remainingEls = nonMetaEls.filter((e) => e.id !== headlineEl?.id);
                         const msgEl =
                           textEls.find(
-                            (e) => e.id !== headlineEl?.id && /msg|message/i.test(e.id || '')
-                          ) || textEls.find((e) => e.id !== headlineEl?.id);
+                            (e) => e.id !== headlineEl?.id && /body|msg|message/i.test(e.id || '')
+                          ) ||
+                          remainingEls.sort(
+                            (a, b) => ((b.text || '').length) - ((a.text || '').length)
+                          )[0] ||
+                          textEls.find((e) => e.id !== headlineEl?.id);
                         return (
                           <div className="space-y-2.5">
                             {headlineEl && (

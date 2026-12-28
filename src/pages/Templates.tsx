@@ -67,18 +67,18 @@ export default function Templates() {
           },
           {
             "@type": "Question",
-            "name": "How do recipients open their 3D greeting cards?",
+            "name": "Do recipients need an app or account?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cards open instantly in any mobile or desktop web browser via a short shareable link with interactive 3D envelope unboxing, wax seals, music, and confetti without installing any app."
+              "text": "No. Recipients simply tap your short link on WhatsApp, iMessage, SMS, or email to open the interactive 3D card directly in their browser."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I add background music and songs to my cards?",
+            "name": "How is card privacy handled?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes! You can choose from our ambient procedural soundscapes or upload your own MP3 audio track to give your card a personal soundtrack."
+              "text": "Personal shared card links require no accounts, store card data solely to render your private unlisted link (marked noindex), and are never sold or publicly indexed."
             }
           }
         ]
