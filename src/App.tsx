@@ -28,6 +28,8 @@ const Admin = lazy(() => import('./pages/Admin'));
 const WeddingsPortal = lazy(() => import('./pages/WeddingsPortal'));
 const WeddingAdmin = lazy(() => import('./pages/WeddingAdmin'));
 const WeddingInvitation = lazy(() => import('./pages/WeddingInvitation'));
+const BellevueAdmin = lazy(() => import('./pages/BellevueAdmin'));
+const BellevueGuestCard = lazy(() => import('./pages/BellevueGuestCard'));
 const WishCard = lazy(() => import('./pages/WishCard'));
 const WishesLibrary = lazy(() => import('./pages/WishesLibrary'));
 const EditorialPolicy = lazy(() => import('./pages/EditorialPolicy'));
@@ -538,8 +540,14 @@ function AppRouterShell() {
     pathname === '/weddings' || pathname.startsWith('/weddings/');
   const isWeddingsAdmin =
     pathname === '/admin/weddings' || pathname.startsWith('/admin/weddings/');
+  const isBellevueAdmin =
+    pathname === '/admin/bellevuechaletsbypushella' ||
+    pathname.startsWith('/admin/bellevuechaletsbypushella/');
+  const isBellevueGuest =
+    pathname === '/bellevuechalets' || pathname.startsWith('/bellevuechalets/');
   const isUnifiedAdmin =
-    pathname === '/admin' || (pathname.startsWith('/admin/') && !isWeddingsAdmin);
+    pathname === '/admin' ||
+    (pathname.startsWith('/admin/') && !isWeddingsAdmin && !isBellevueAdmin);
   const singleSegMatch = /^\/([A-Za-z0-9][A-Za-z0-9-]{1,62}[A-Za-z0-9])$/.exec(pathname);
   const isServer404 =
     typeof window !== 'undefined' &&
@@ -568,6 +576,31 @@ function AppRouterShell() {
         <Routes>
           <Route path="/admin/weddings" element={<WeddingAdmin />} />
           <Route path="/admin/weddings/*" element={<WeddingAdmin />} />
+        </Routes>
+      </Suspense>
+    );
+  }
+
+  // Completely isolated Bellevue Chalets by Pushella Admin Studio (private, auth-gated)
+  if (isBellevueAdmin) {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-[#0F1412]" />}>
+        <Routes>
+          <Route path="/admin/bellevuechaletsbypushella" element={<BellevueAdmin />} />
+          <Route path="/admin/bellevuechaletsbypushella/*" element={<BellevueAdmin />} />
+        </Routes>
+      </Suspense>
+    );
+  }
+
+  // Completely isolated Bellevue Chalets Guest Card View (/bellevuechalets/:guestSlug)
+  if (isBellevueGuest) {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-[#0F1412]" />}>
+        <Routes>
+          <Route path="/bellevuechalets/:guestSlug" element={<BellevueGuestCard />} />
+          <Route path="/bellevuechalets" element={<Navigate to="/admin" replace />} />
+          <Route path="/bellevuechalets/*" element={<NotFound />} />
         </Routes>
       </Suspense>
     );

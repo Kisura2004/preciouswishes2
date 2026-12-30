@@ -551,7 +551,7 @@ function ogInputFromCard(card) {
 var cachedPhotos = {};
 function loadPhotoDataUrl(kind) {
   if (cachedPhotos[kind]) return cachedPhotos[kind];
-  const file = kind === "charcoal" ? "og-flatlay-charcoal.jpg" : "og-flatlay-ivory.jpg";
+  const file = kind === "bellevue" ? "bellevue-og.jpg" : kind === "charcoal" ? "og-flatlay-charcoal.jpg" : "og-flatlay-ivory.jpg";
   const candidates = [
     import_path2.default.join(process.cwd(), "api/_assets", file),
     import_path2.default.join(process.cwd(), "public/assets/envelope", file)
@@ -605,6 +605,163 @@ async function renderOgImagePng(input) {
   const sealInitial = (sender[0] || recipient[0] || "PW").toUpperCase();
   const mainTitle = recipient ? `For ${recipient}` : "A note just for you";
   const subLine = sender ? `With warm wishes from ${sender}` : "Tap to break the wax seal";
+  const isBellevue = (input.brand || "").toLowerCase() === "bellevue" || (input.themeId || "").toLowerCase().startsWith("bellevue_") || (input.occasion || "").toLowerCase().startsWith("bellevue-");
+  if (isBellevue) {
+    const blvPhoto = loadPhotoDataUrl("bellevue");
+    const blvOcc = (input.occasion || "").replace(/^bellevue-/i, "").toLowerCase();
+    const blvLabelMap = {
+      birthday: "Birthday Wishes",
+      honeymoon: "Honeymoon Retreat",
+      anniversary: "Anniversary Wishes",
+      welcome: "Welcome to Ambewela",
+      "thank-you": "Warm Gratitude",
+      family: "Special Celebration"
+    };
+    const blvOccLabel = blvLabelMap[blvOcc] || "A Private Note";
+    const blvTree = {
+      type: "div",
+      props: {
+        style: {
+          position: "relative",
+          width: "1200px",
+          height: "630px",
+          display: "flex",
+          backgroundColor: "#0F1412",
+          fontFamily: "Plus Jakarta Sans",
+          overflow: "hidden"
+        },
+        children: [
+          ...blvPhoto ? [
+            {
+              type: "img",
+              props: {
+                src: blvPhoto,
+                width: 1200,
+                height: 630,
+                style: {
+                  position: "absolute",
+                  top: "0px",
+                  left: "0px",
+                  width: "1200px",
+                  height: "630px",
+                  objectFit: "cover"
+                }
+              }
+            }
+          ] : [],
+          {
+            type: "div",
+            props: {
+              style: {
+                position: "absolute",
+                inset: "0px",
+                background: "linear-gradient(180deg, rgba(10,15,13,0.68) 0%, rgba(10,15,13,0.48) 50%, rgba(10,15,13,0.82) 100%)",
+                display: "flex"
+              }
+            }
+          },
+          {
+            type: "div",
+            props: {
+              style: {
+                position: "absolute",
+                top: "28px",
+                left: "28px",
+                right: "28px",
+                bottom: "28px",
+                border: "1px solid rgba(200,155,60,0.55)",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                padding: "48px"
+              },
+              children: [
+                {
+                  type: "div",
+                  props: {
+                    style: {
+                      fontSize: "15px",
+                      letterSpacing: "5px",
+                      textTransform: "uppercase",
+                      color: "#DFBA62",
+                      marginBottom: "12px"
+                    },
+                    children: "BELLEVUE CHALETS BY PUSHELLA"
+                  }
+                },
+                {
+                  type: "div",
+                  props: {
+                    style: {
+                      width: "90px",
+                      height: "1px",
+                      backgroundColor: "#C89B3C",
+                      marginBottom: "28px"
+                    }
+                  }
+                },
+                {
+                  type: "div",
+                  props: {
+                    style: {
+                      fontFamily: "Cormorant Garamond",
+                      fontStyle: "italic",
+                      fontSize: "28px",
+                      color: "#EFE5CE",
+                      marginBottom: "10px"
+                    },
+                    children: blvOccLabel
+                  }
+                },
+                {
+                  type: "div",
+                  props: {
+                    style: {
+                      fontFamily: "Cormorant Garamond",
+                      fontWeight: 700,
+                      fontSize: mainTitle.length > 26 ? "54px" : "68px",
+                      color: "#FFFFFF",
+                      textAlign: "center",
+                      lineHeight: 1.08,
+                      textShadow: "0 2px 18px rgba(0,0,0,0.55)"
+                    },
+                    children: recipient ? `For ${recipient}` : "A Private Note for You"
+                  }
+                },
+                {
+                  type: "div",
+                  props: {
+                    style: {
+                      fontSize: "16px",
+                      letterSpacing: "2px",
+                      color: "#D5CBB8",
+                      marginTop: "24px",
+                      textTransform: "uppercase"
+                    },
+                    children: "Ambewela \xB7 Sri Lanka"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    };
+    const satoriFnBlv = typeof import_satori.default === "function" ? import_satori.default : typeof import_satori.default?.default === "function" ? import_satori.default.default : import_satori.default?.default?.default;
+    const svgBlv = await satoriFnBlv(blvTree, {
+      width: 1200,
+      height: 630,
+      fonts: [
+        { name: "Cormorant Garamond", data: fonts.serifBold, weight: 700, style: "normal" },
+        { name: "Cormorant Garamond", data: fonts.serifItalic, weight: 400, style: "italic" },
+        { name: "Plus Jakarta Sans", data: fonts.sansRegular, weight: 400, style: "normal" },
+        { name: "Plus Jakarta Sans", data: fonts.sansBold, weight: 700, style: "normal" }
+      ]
+    });
+    const resvgBlv = new import_resvg_js.Resvg(svgBlv, { fitTo: { mode: "width", value: 1200 } });
+    return (0, import_sharp.default)(resvgBlv.render().asPng()).jpeg({ quality: 82, mozjpeg: true }).toBuffer();
+  }
   const isDarkPhoto = theme.isDark;
   const photoUrl = loadPhotoDataUrl(isDarkPhoto ? "charcoal" : "ivory");
   const tree = isDarkPhoto ? (() => {
@@ -998,11 +1155,13 @@ async function handler(req, res) {
     const s = typeof req.query?.s === "string" ? req.query.s : "";
     const theme = typeof req.query?.theme === "string" ? req.query.theme : "";
     const occ = typeof req.query?.occ === "string" ? req.query.occ : "";
+    const brand = typeof req.query?.brand === "string" ? req.query.brand : "";
     let renderInput = {
       recipientName: r,
       senderName: s,
       themeId: theme,
-      occasion: occ
+      occasion: occ,
+      brand
     };
     if (slug) {
       const card = await getCardBySlug(slug);

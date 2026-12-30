@@ -37,7 +37,11 @@ export function extractRoutesFromAppTsx(appFilePath?: string): string[] {
 
   while ((match = routeRegex.exec(content)) !== null) {
     const route = match[1].trim();
-    if (route && !rawRoutes.includes(route)) {
+    if (
+      route &&
+      !route.includes('bellevuechalets') &&
+      !rawRoutes.includes(route)
+    ) {
       rawRoutes.push(route);
     }
   }

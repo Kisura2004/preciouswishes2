@@ -350,6 +350,56 @@ async function getCardBySlug(slug, extraFallbackMap) {
   return null;
 }
 
+// src/lib/server/bellevueApiHandlers.ts
+var SESSION_TTL_SECONDS = 60 * 60 * 12;
+var BELLEVUE_OCCASIONS = {
+  birthday: { label: "Birthday Wishes", ogLabel: "Birthday Wishes", accent: "#C89B3C" },
+  honeymoon: { label: "Honeymoon & Romance", ogLabel: "Honeymoon Retreat", accent: "#B88B4A" },
+  anniversary: { label: "Anniversary Celebration", ogLabel: "Anniversary Wishes", accent: "#C89B3C" },
+  welcome: { label: "Welcome to Bellevue Chalets", ogLabel: "Welcome to Ambewela", accent: "#5D7A5C" },
+  "thank-you": { label: "Thank You / Safe Travels", ogLabel: "Warm Gratitude", accent: "#8E9B7F" },
+  family: { label: "Family Getaway", ogLabel: "Special Celebration", accent: "#C89B3C" }
+};
+var memoryBellevueCards = /* @__PURE__ */ new Map();
+function slugifyGuestName(raw) {
+  const base = String(raw || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48);
+  return base || `guest-${Date.now().toString(36)}`;
+}
+function rowToBellevueCard(row) {
+  if (!row || typeof row.slug !== "string") return null;
+  return {
+    slug: row.slug,
+    dbSlug: row.slug,
+    guestName: row.guest_name || "Our Guest",
+    occasion: row.occasion || "welcome",
+    headline: row.headline || "Warm Wishes from Bellevue Chalets",
+    message: row.message || "",
+    chaletNote: row.chalet_note || "",
+    signOff: row.sign_off || "Bellevue Chalets by Pushella",
+    musicTrack: row.music_track || "anniversary",
+    createdAt: row.created_at || (/* @__PURE__ */ new Date()).toISOString()
+  };
+}
+async function getBellevueCardBySlug(rawGuestSlug) {
+  const cleanSlug = slugifyGuestName(rawGuestSlug);
+  const supabase = getSupabaseAdmin();
+  if (supabase) {
+    try {
+      const { data, error } = await supabase.from("bellevue_cards").select("*").eq("slug", cleanSlug).maybeSingle();
+      if (!error && data) {
+        const rec = rowToBellevueCard(data);
+        if (rec) {
+          memoryBellevueCards.set(cleanSlug, rec);
+          return rec;
+        }
+      }
+    } catch (err) {
+      console.warn("[bellevue] Supabase lookup error:", err);
+    }
+  }
+  return memoryBellevueCards.get(cleanSlug) || null;
+}
+
 // src/lib/server/cardMetadata.ts
 function escapeHtmlAttr(str) {
   return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -563,6 +613,46 @@ async function handler(req, res) {
     }
     if (mode === "404") {
       return await sendNotFound(res, origin);
+    }
+    if (mode === "bellevue") {
+      const [templateHtml2, blvCard] = await Promise.all([
+        getIndexHtmlTemplate(origin),
+        slug ? getBellevueCardBySlug(slug) : Promise.resolve(null)
+      ]);
+      if (!blvCard) {
+        return await sendNotFound(res, origin);
+      }
+      const occMeta = BELLEVUE_OCCASIONS[blvCard.occasion] || BELLEVUE_OCCASIONS.welcome;
+      const safeGuest = blvCard.guestName.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+      const pageTitle = `For ${safeGuest} | Bellevue Chalets by Pushella`;
+      const pageDesc = `${occMeta.ogLabel} from Bellevue Chalets by Pushella, Ambewela. Tap to open your personal greeting card.`;
+      const ogImg = `${origin}/api/og?brand=bellevue&r=${encodeURIComponent(blvCard.guestName)}&occ=bellevue-${encodeURIComponent(blvCard.occasion)}`;
+      const canonical = `${origin}/bellevuechalets/${encodeURIComponent(blvCard.slug)}`;
+      const safeJson = JSON.stringify(blvCard).replace(/</g, "\\u003c");
+      let html = templateHtml2;
+      if (!html.includes('<base href="')) {
+        html = html.replace("<head>", '<head>\n    <base href="/" />');
+      }
+      html = html.replace(/<meta name="google-adsense-account"[^>]*>\s*/i, "").replace(/<title>.*?<\/title>/is, `<title>${pageTitle}</title>`).replace(/<meta\s+name="robots"[^>]*>/i, '<meta name="robots" content="noindex, nofollow" />').replace(/<meta\s+name="description"[^>]*>/i, `<meta name="description" content="${pageDesc}" />`).replace(/<link rel="canonical"[^>]*>/i, `<link rel="canonical" href="${canonical}" />`).replace("</head>", `
+    <meta property="og:site_name" content="Bellevue Chalets by Pushella" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="${canonical}" />
+    <meta property="og:title" content="${pageTitle}" />
+    <meta property="og:description" content="${pageDesc}" />
+    <meta property="og:image" content="${ogImg}" />
+    <meta property="og:image:secure_url" content="${ogImg}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content="${pageTitle}" />
+    <meta property="twitter:description" content="${pageDesc}" />
+    <meta property="twitter:image" content="${ogImg}" />
+    <script id="__PW_INITIAL_BELLEVUE__">window.__INITIAL_BELLEVUE_CARD__ = ${safeJson};</script>
+  </head>`);
+      res.setHeader("Content-Type", "text/html; charset=utf-8");
+      res.setHeader("Cache-Control", "no-cache");
+      return res.status(200).send(html);
     }
     const [templateHtml, card] = await Promise.all([
       getIndexHtmlTemplate(origin),

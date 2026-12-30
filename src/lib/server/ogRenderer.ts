@@ -238,6 +238,7 @@ export interface OgRenderInput {
   themeId?: string;
   cardType?: string;
   message?: string;
+  brand?: string;
 }
 
 export function ogInputFromCard(card?: StoredCardRecord | null): OgRenderInput {
@@ -255,13 +256,19 @@ export function ogInputFromCard(card?: StoredCardRecord | null): OgRenderInput {
 type OgPhotoCache = {
   ivory?: string;
   charcoal?: string;
+  bellevue?: string;
 };
 
 let cachedPhotos: OgPhotoCache = {};
 
-function loadPhotoDataUrl(kind: 'ivory' | 'charcoal'): string | null {
+function loadPhotoDataUrl(kind: 'ivory' | 'charcoal' | 'bellevue'): string | null {
   if (cachedPhotos[kind]) return cachedPhotos[kind]!;
-  const file = kind === 'charcoal' ? 'og-flatlay-charcoal.jpg' : 'og-flatlay-ivory.jpg';
+  const file =
+    kind === 'bellevue'
+      ? 'bellevue-og.jpg'
+      : kind === 'charcoal'
+        ? 'og-flatlay-charcoal.jpg'
+        : 'og-flatlay-ivory.jpg';
   const candidates = [
     path.join(process.cwd(), 'api/_assets', file),
     path.join(process.cwd(), 'public/assets/envelope', file),
@@ -331,6 +338,175 @@ export async function renderOgImagePng(input: OgRenderInput): Promise<Buffer> {
   const subLine = sender
     ? `With warm wishes from ${sender}`
     : 'Tap to break the wax seal';
+
+  const isBellevue =
+    (input.brand || '').toLowerCase() === 'bellevue' ||
+    (input.themeId || '').toLowerCase().startsWith('bellevue_') ||
+    (input.occasion || '').toLowerCase().startsWith('bellevue-');
+
+  if (isBellevue) {
+    const blvPhoto = loadPhotoDataUrl('bellevue');
+    const blvOcc = (input.occasion || '').replace(/^bellevue-/i, '').toLowerCase();
+    const blvLabelMap: Record<string, string> = {
+      birthday: 'Birthday Wishes',
+      honeymoon: 'Honeymoon Retreat',
+      anniversary: 'Anniversary Wishes',
+      welcome: 'Welcome to Ambewela',
+      'thank-you': 'Warm Gratitude',
+      family: 'Special Celebration',
+    };
+    const blvOccLabel = blvLabelMap[blvOcc] || 'A Private Note';
+    const blvTree: any = {
+      type: 'div',
+      props: {
+        style: {
+          position: 'relative',
+          width: '1200px',
+          height: '630px',
+          display: 'flex',
+          backgroundColor: '#0F1412',
+          fontFamily: 'Plus Jakarta Sans',
+          overflow: 'hidden',
+        },
+        children: [
+          ...(blvPhoto
+            ? [
+                {
+                  type: 'img',
+                  props: {
+                    src: blvPhoto,
+                    width: 1200,
+                    height: 630,
+                    style: {
+                      position: 'absolute',
+                      top: '0px',
+                      left: '0px',
+                      width: '1200px',
+                      height: '630px',
+                      objectFit: 'cover',
+                    },
+                  },
+                },
+              ]
+            : []),
+          {
+            type: 'div',
+            props: {
+              style: {
+                position: 'absolute',
+                inset: '0px',
+                background: 'linear-gradient(180deg, rgba(10,15,13,0.68) 0%, rgba(10,15,13,0.48) 50%, rgba(10,15,13,0.82) 100%)',
+                display: 'flex',
+              },
+            },
+          },
+          {
+            type: 'div',
+            props: {
+              style: {
+                position: 'absolute',
+                top: '28px',
+                left: '28px',
+                right: '28px',
+                bottom: '28px',
+                border: '1px solid rgba(200,155,60,0.55)',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: '48px',
+              },
+              children: [
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      fontSize: '15px',
+                      letterSpacing: '5px',
+                      textTransform: 'uppercase',
+                      color: '#DFBA62',
+                      marginBottom: '12px',
+                    },
+                    children: 'BELLEVUE CHALETS BY PUSHELLA',
+                  },
+                },
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      width: '90px',
+                      height: '1px',
+                      backgroundColor: '#C89B3C',
+                      marginBottom: '28px',
+                    },
+                  },
+                },
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      fontFamily: 'Cormorant Garamond',
+                      fontStyle: 'italic',
+                      fontSize: '28px',
+                      color: '#EFE5CE',
+                      marginBottom: '10px',
+                    },
+                    children: blvOccLabel,
+                  },
+                },
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      fontFamily: 'Cormorant Garamond',
+                      fontWeight: 700,
+                      fontSize: mainTitle.length > 26 ? '54px' : '68px',
+                      color: '#FFFFFF',
+                      textAlign: 'center',
+                      lineHeight: 1.08,
+                      textShadow: '0 2px 18px rgba(0,0,0,0.55)',
+                    },
+                    children: recipient ? `For ${recipient}` : 'A Private Note for You',
+                  },
+                },
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      fontSize: '16px',
+                      letterSpacing: '2px',
+                      color: '#D5CBB8',
+                      marginTop: '24px',
+                      textTransform: 'uppercase',
+                    },
+                    children: 'Ambewela · Sri Lanka',
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    };
+    const satoriFnBlv: typeof satori =
+      typeof satori === 'function'
+        ? satori
+        : typeof (satori as any)?.default === 'function'
+          ? (satori as any).default
+          : (satori as any)?.default?.default;
+    const svgBlv = await satoriFnBlv(blvTree, {
+      width: 1200,
+      height: 630,
+      fonts: [
+        { name: 'Cormorant Garamond', data: fonts.serifBold, weight: 700, style: 'normal' },
+        { name: 'Cormorant Garamond', data: fonts.serifItalic, weight: 400, style: 'italic' },
+        { name: 'Plus Jakarta Sans', data: fonts.sansRegular, weight: 400, style: 'normal' },
+        { name: 'Plus Jakarta Sans', data: fonts.sansBold, weight: 700, style: 'normal' },
+      ],
+    });
+    const resvgBlv = new Resvg(svgBlv, { fitTo: { mode: 'width', value: 1200 } });
+    return sharp(resvgBlv.render().asPng()).jpeg({ quality: 82, mozjpeg: true }).toBuffer();
+  }
 
   const isDarkPhoto = theme.isDark;
   const photoUrl = loadPhotoDataUrl(isDarkPhoto ? 'charcoal' : 'ivory');

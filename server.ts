@@ -32,6 +32,12 @@ import {
 } from "./src/lib/server/weddingApiHandlers";
 import { getWeddingSessionFromRequest } from "./src/lib/server/weddingAuth";
 import { maybeRenderWeddingHtml } from "./src/lib/server/weddingSeo";
+import {
+  BELLEVUE_OCCASIONS,
+  getBellevueCardBySlug,
+  handleBellevueAdmin,
+  handleBellevueCards,
+} from "./src/lib/server/bellevueApiHandlers";
 
 dotenv.config({ path: ".env.local" });
 dotenv.config();
@@ -994,6 +1000,69 @@ app.all("/api/weddings/admin/weddings", handleWeddingAdminWeddings);
 app.all("/api/weddings/by-slug", handlePublicWeddingBySlug);
 app.all("/api/weddings/rsvp", handleWeddingRsvp);
 
+// BELLEVUE CHALETS BY PUSHELLA — Private Boutique Hotel Studio APIs
+app.all("/api/bellevue/admin", (req, res) => handleBellevueAdmin(req, res));
+app.all("/api/bellevue/cards", (req, res) => handleBellevueCards(req, res));
+
+// Server-side OG metadata for /bellevuechalets/:slug (WhatsApp & iMessage link previews, noindex)
+app.get("/bellevuechalets/:slug", async (req, res) => {
+  try {
+    const slug = String(req.params.slug || "").trim();
+    const blvCard = await getBellevueCardBySlug(slug);
+    const spaPath = path.join(process.cwd(), "dist", "spa.html");
+    const indexPath = path.join(process.cwd(), "dist", "index.html");
+    const tplPath = fs.existsSync(spaPath) ? spaPath : indexPath;
+    if (!blvCard || !fs.existsSync(tplPath)) {
+      const nfPath = path.join(process.cwd(), "dist", "404.html");
+      res.setHeader("Content-Type", "text/html; charset=utf-8");
+      if (fs.existsSync(nfPath)) return res.status(404).send(fs.readFileSync(nfPath, "utf8"));
+      return res.status(404).send("<!doctype html><html><head><meta name=\"robots\" content=\"noindex, nofollow\"><title>Not Found</title></head><body><h1>Not Found</h1></body></html>");
+    }
+    const origin = buildBaseOrigin(
+      (req.headers["x-forwarded-host"] as string) || (req.headers.host as string),
+      req.headers["x-forwarded-proto"] as string
+    );
+    const occMeta = BELLEVUE_OCCASIONS[blvCard.occasion] || BELLEVUE_OCCASIONS.welcome;
+    const safeGuest = blvCard.guestName.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    const pageTitle = `For ${safeGuest} | Bellevue Chalets by Pushella`;
+    const pageDesc = `${occMeta.ogLabel} from Bellevue Chalets by Pushella, Ambewela. Tap to open your personal greeting card.`;
+    const ogImg = `${origin}/api/og?brand=bellevue&r=${encodeURIComponent(blvCard.guestName)}&occ=bellevue-${encodeURIComponent(blvCard.occasion)}`;
+    const canonical = `${origin}/bellevuechalets/${encodeURIComponent(blvCard.slug)}`;
+    const safeJson = JSON.stringify(blvCard).replace(/</g, "\\u003c");
+    const html = fs
+      .readFileSync(tplPath, "utf8")
+      .replace(/<meta name="google-adsense-account"[^>]*>\s*/i, "")
+      .replace(/<title>.*?<\/title>/is, `<title>${pageTitle}</title>`)
+      .replace(/<meta\s+name="robots"[^>]*>/i, `<meta name="robots" content="noindex, nofollow" />`)
+      .replace(/<meta\s+name="description"[^>]*>/i, `<meta name="description" content="${pageDesc}" />`)
+      .replace(/<link rel="canonical"[^>]*>/i, `<link rel="canonical" href="${canonical}" />`)
+      .replace(
+        "</head>",
+        `    <meta property="og:site_name" content="Bellevue Chalets by Pushella" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="${canonical}" />
+    <meta property="og:title" content="${pageTitle}" />
+    <meta property="og:description" content="${pageDesc}" />
+    <meta property="og:image" content="${ogImg}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content="${pageTitle}" />
+    <meta property="twitter:description" content="${pageDesc}" />
+    <meta property="twitter:image" content="${ogImg}" />
+    <script id="__PW_INITIAL_BELLEVUE__">window.__INITIAL_BELLEVUE_CARD__ = ${safeJson};</script>
+  </head>`
+      );
+    res.setHeader("Content-Type", "text/html; charset=utf-8");
+    res.setHeader("Cache-Control", "no-cache");
+    return res.status(200).send(html);
+  } catch (err) {
+    console.error("[/bellevuechalets] Error:", err);
+    return res.status(500).send("Error loading guest card.");
+  }
+});
+
 // DYNAMIC OPEN GRAPH PREVIEW IMAGE GENERATOR (/api/og)
 app.get("/api/og", async (req, res) => {
   try {
@@ -1002,12 +1071,14 @@ app.get("/api/og", async (req, res) => {
     const s = typeof req.query.s === "string" ? req.query.s : "";
     const theme = typeof req.query.theme === "string" ? req.query.theme : "";
     const occ = typeof req.query.occ === "string" ? req.query.occ : "";
+    const brand = typeof req.query.brand === "string" ? req.query.brand : "";
 
     let renderInput: any = {
       recipientName: r,
       senderName: s,
       themeId: theme,
       occasion: occ,
+      brand,
     };
 
     if (slug) {

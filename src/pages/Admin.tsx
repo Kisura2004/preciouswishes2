@@ -177,6 +177,13 @@ export default function Admin() {
           }
         })
         .catch(() => {});
+      fetch('/api/bellevue/admin?action=me', { credentials: 'include' })
+        .then((res) => {
+          if (res.ok) {
+            navigate('/admin/bellevuechaletsbypushella', { replace: true });
+          }
+        })
+        .catch(() => {});
       fetchAdmins();
     }
 
@@ -428,6 +435,27 @@ export default function Admin() {
             setAuthSuccess('Signed in to Weddings Admin Studio. Redirecting...');
             setAuthLoading(false);
             navigate('/admin/weddings', { replace: true });
+            return;
+          }
+        }
+      } catch {
+        // Fall through to standard E-Wish Admin authentication
+      }
+
+      // Check Bellevue Chalets isolated boutique hotel admin login
+      try {
+        const blvRes = await fetch('/api/bellevue/admin?action=login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ username: inputUser, password: inputPass })
+        });
+        if (blvRes.ok) {
+          const blvData = await blvRes.json();
+          if (blvData?.authenticated && blvData?.role === 'bellevue') {
+            setAuthSuccess('Signed in to Bellevue Chalets Studio. Redirecting...');
+            setAuthLoading(false);
+            navigate('/admin/bellevuechaletsbypushella', { replace: true });
             return;
           }
         }

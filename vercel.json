@@ -330,6 +330,10 @@
       "destination": "/api/card-page?mode=doodles-seo"
     },
     {
+      "source": "/bellevuechalets/:slug",
+      "destination": "/api/card-page?slug=:slug&mode=bellevue"
+    },
+    {
       "source": "/c/:slug",
       "destination": "/api/card-page?slug=:slug"
     },

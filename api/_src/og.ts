@@ -8,12 +8,14 @@ export default async function handler(req: any, res: any) {
     const s = typeof req.query?.s === 'string' ? req.query.s : '';
     const theme = typeof req.query?.theme === 'string' ? req.query.theme : '';
     const occ = typeof req.query?.occ === 'string' ? req.query.occ : '';
+    const brand = typeof req.query?.brand === 'string' ? req.query.brand : '';
 
-    let renderInput = {
+    let renderInput: any = {
       recipientName: r,
       senderName: s,
       themeId: theme,
       occasion: occ,
+      brand,
     };
 
     if (slug) {
