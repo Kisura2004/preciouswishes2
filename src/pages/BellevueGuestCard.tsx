@@ -1,9 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { RotateCcw } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import {
-  BELLEVUE_OCCASION_LIST,
   BellevueWordmark,
   IMessageIcon,
   WhatsAppIcon,
@@ -30,7 +28,6 @@ export default function BellevueGuestCard() {
 
   const [card, setCard] = useState<BellevueCard | null>(initialCard);
   const [loading, setLoading] = useState(!initialCard);
-  const [opened, setOpened] = useState(false);
 
   useDocumentMetadata({
     title: card
@@ -66,10 +63,6 @@ export default function BellevueGuestCard() {
     };
   }, [guestSlug, initialCard]);
 
-  const handleOpenCard = () => {
-    setOpened(true);
-  };
-
   if (loading) {
     return (
       <div className="min-h-screen bg-[#0F1412] flex flex-col items-center justify-center gap-4 px-6">
@@ -91,7 +84,6 @@ export default function BellevueGuestCard() {
     );
   }
 
-  const occCfg = BELLEVUE_OCCASION_LIST.find((o) => o.id === card.occasion) || BELLEVUE_OCCASION_LIST[0];
   const currentUrl =
     typeof window !== 'undefined'
       ? window.location.href
@@ -123,107 +115,61 @@ export default function BellevueGuestCard() {
       {/* Top Bar with Exact Bellevue Logo */}
       <header className="relative z-10 px-5 sm:px-8 py-4 flex items-center justify-between gap-4 border-b border-[#C89B3C]/20 bg-[#0F1412]/80 backdrop-blur-sm">
         <BellevueWordmark variant="gold" className="h-12 sm:h-14 w-auto shrink-0" />
-        <div className="flex items-center gap-3 shrink-0">
-          <span className="hidden sm:inline text-[10px] uppercase tracking-[0.26em] text-[#DFBA62]">
-            Ambewela · Sri Lanka
-          </span>
-        </div>
       </header>
 
       <main className="relative z-10 flex-1 flex items-center justify-center px-4 sm:px-6 py-8 sm:py-12">
-        {!opened ? (
-          /* Sealed Luxury Envelope Cover */
-          <button
-            type="button"
-            onClick={handleOpenCard}
-            className="group w-full max-w-md bg-[#111714]/95 border border-[#C89B3C]/65 p-8 sm:p-12 text-center space-y-8 shadow-2xl cursor-pointer transition hover:border-[#DFBA62]"
-          >
-            <div className="space-y-2">
-              <p className="text-[11px] uppercase tracking-[0.26em] text-[#DFBA62]">
-                {occCfg.label}
-              </p>
-              <h1 className="text-3xl sm:text-4xl font-serif font-normal text-[#F9F5EB]">
-                For {card.guestName}
+        <div className="w-full max-w-xl space-y-6 animate-fadeIn">
+          <article className="bg-[#FAF7F0] text-[#1C1A17] border border-[#D4C4A2] p-2.5 sm:p-3 shadow-2xl">
+            <div className="border border-[#C89B3C]/50 px-6 sm:px-10 py-10 sm:py-12 text-center space-y-5">
+              <h1 className="text-3xl sm:text-5xl font-serif font-normal text-[#1C1A17] leading-tight">
+                Dear {card.guestName}
               </h1>
-            </div>
 
-            {/* Brushed Gold Seal Button */}
-            <div className="pt-2 flex flex-col items-center gap-4">
-              <span className="w-16 h-16 rounded-full bg-gradient-to-br from-[#DFBA62] via-[#C89B3C] to-[#8C6821] text-[#0F1412] font-serif font-bold text-xl flex items-center justify-center shadow-lg border border-[#F5E0A0]/60 group-hover:scale-105 transition">
-                BC
-              </span>
-              <span className="text-[11px] uppercase tracking-[0.22em] text-[#E6D6AE] underline underline-offset-4 decoration-[#C89B3C]">
-                Tap to Open Your Card
-              </span>
-            </div>
-          </button>
-        ) : (
-          /* Revealed Warm Ivory Cotton Card */
-          <div className="w-full max-w-xl space-y-6 animate-fadeIn">
-            <article className="bg-[#FAF7F0] text-[#1C1A17] border border-[#D4C4A2] p-2.5 sm:p-3 shadow-2xl">
-              <div className="border border-[#C89B3C]/50 px-6 sm:px-10 py-10 sm:py-12 text-center space-y-5">
-                <p className="text-[11px] uppercase tracking-[0.24em] text-[#6B5A3A]">
-                  {occCfg.label}
+              <div className="w-14 h-px bg-[#C89B3C] mx-auto" />
+
+              <h2 className="text-xl sm:text-2xl font-serif italic text-[#4D3F2A]">
+                {card.headline}
+              </h2>
+
+              <p className="text-[15px] sm:text-base text-[#4A453E] leading-[1.75] max-w-md mx-auto whitespace-pre-line">
+                {card.message}
+              </p>
+
+              {card.chaletNote && (
+                <p className="text-[11px] uppercase tracking-[0.22em] text-[#6F5C3B] pt-1">
+                  {card.chaletNote}
                 </p>
+              )}
 
-                <h1 className="text-3xl sm:text-5xl font-serif font-normal text-[#1C1A17] leading-tight">
-                  Dear {card.guestName}
-                </h1>
-
-                <div className="w-14 h-px bg-[#C89B3C] mx-auto" />
-
-                <h2 className="text-xl sm:text-2xl font-serif italic text-[#4D3F2A]">
-                  {card.headline}
-                </h2>
-
-                <p className="text-[15px] sm:text-base text-[#4A453E] leading-[1.75] max-w-md mx-auto whitespace-pre-line">
-                  {card.message}
+              <div className="pt-6 border-t border-[#E4DAC4] space-y-1">
+                <p className="text-xs font-serif italic text-[#5C5346]">With warm regards,</p>
+                <p className="text-xs uppercase tracking-[0.2em] text-[#1C1A17] font-semibold">
+                  {card.signOff}
                 </p>
-
-                {card.chaletNote && (
-                  <p className="text-[11px] uppercase tracking-[0.22em] text-[#6F5C3B] pt-1">
-                    {card.chaletNote}
-                  </p>
-                )}
-
-                <div className="pt-6 border-t border-[#E4DAC4] space-y-1">
-                  <p className="text-xs font-serif italic text-[#5C5346]">With warm regards,</p>
-                  <p className="text-xs uppercase tracking-[0.2em] text-[#1C1A17] font-semibold">
-                    {card.signOff}
-                  </p>
-                </div>
               </div>
-            </article>
-
-            {/* Dedicated WhatsApp & iMessage Share Actions */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
-              <a
-                href={`https://wa.me/?text=${encodeURIComponent(shareMessage)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="min-h-[46px] px-5 bg-[#25D366] hover:bg-[#1FBA59] text-white text-xs font-bold uppercase tracking-[0.14em] flex items-center justify-center gap-2 transition"
-              >
-                <WhatsAppIcon size={18} />
-                <span>Share on WhatsApp</span>
-              </a>
-              <a
-                href={`sms:&body=${encodeURIComponent(shareMessage)}`}
-                className="min-h-[46px] px-5 bg-[#0A84FF] hover:bg-[#0071E3] text-white text-xs font-bold uppercase tracking-[0.14em] flex items-center justify-center gap-2 transition"
-              >
-                <IMessageIcon size={18} />
-                <span>Share via iMessage</span>
-              </a>
-              <button
-                type="button"
-                onClick={() => setOpened(false)}
-                className="min-h-[46px] px-4 border border-[#C89B3C]/50 bg-[#0F1412]/70 text-[#E6D6AE] text-xs uppercase tracking-[0.14em] inline-flex items-center justify-center gap-1.5 cursor-pointer"
-              >
-                <RotateCcw size={13} />
-                <span>Replay</span>
-              </button>
             </div>
+          </article>
+
+          {/* Dedicated WhatsApp & iMessage Share Actions */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+            <a
+              href={`https://wa.me/?text=${encodeURIComponent(shareMessage)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[46px] px-5 bg-[#25D366] hover:bg-[#1FBA59] text-white text-xs font-bold uppercase tracking-[0.14em] flex items-center justify-center gap-2 transition"
+            >
+              <WhatsAppIcon size={18} />
+              <span>Share on WhatsApp</span>
+            </a>
+            <a
+              href={`sms:&body=${encodeURIComponent(shareMessage)}`}
+              className="min-h-[46px] px-5 bg-[#0A84FF] hover:bg-[#0071E3] text-white text-xs font-bold uppercase tracking-[0.14em] flex items-center justify-center gap-2 transition"
+            >
+              <IMessageIcon size={18} />
+              <span>Share via iMessage</span>
+            </a>
           </div>
-        )}
+        </div>
       </main>
     </div>
   );

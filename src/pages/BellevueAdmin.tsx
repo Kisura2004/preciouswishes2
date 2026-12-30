@@ -422,9 +422,6 @@ export default function BellevueAdmin() {
               <div className="px-5 sm:px-8 pb-8 -mt-10 relative z-10">
                 <div className="bg-[#FAF7F0] text-[#1C1A17] border border-[#D4C4A2] p-2">
                   <div className="border border-[#C89B3C]/45 px-6 py-8 text-center space-y-4">
-                    <p className="text-[11px] uppercase tracking-[0.24em] text-[#6B5A3A]">
-                      {activeOccasion.label}
-                    </p>
                     <h2 className="text-3xl sm:text-4xl font-serif font-normal text-[#1C1A17] leading-tight">
                       Dear {guestName.trim() || 'Our Valued Guest'}
                     </h2>
