@@ -384,7 +384,7 @@ export default function Home() {
             
             {/* Hero Actions */}
             <div className="pt-2 space-y-4">
-              <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 max-w-2xl mx-auto">
+              <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 max-w-3xl mx-auto">
                 <Link
                   to="/create"
                   onMouseEnter={() => prefetchRoute('/create')}
@@ -393,6 +393,14 @@ export default function Home() {
                 >
                   <span>Design a Card</span>
                   <ArrowRight size={14} />
+                </Link>
+                <Link
+                  to="/doodles"
+                  onMouseEnter={() => prefetchRoute('/doodles')}
+                  onFocus={() => prefetchRoute('/doodles')}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-rose-500 hover:bg-rose-400 text-white px-7 py-3.5 text-xs font-extrabold uppercase tracking-wider transition active:scale-97 cursor-pointer shadow-lg hover:shadow-rose-500/25 border border-rose-300/40"
+                >
+                  <span>Send a Doodle</span>
                 </Link>
                 <Link
                   to="/quick"
