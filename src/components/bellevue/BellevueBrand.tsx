@@ -76,89 +76,18 @@ export const BELLEVUE_MUSIC_OPTIONS = [
 ];
 
 export function BellevueWordmark({
-  variant = 'gold',
   className = '',
 }: {
   variant?: 'gold' | 'light';
   className?: string;
 }) {
-  const isGold = variant === 'gold';
-  const mainText = isGold ? '#C89B3C' : '#1A1A1A';
-  const roofFill = isGold ? '#C89B3C' : '#6F4E37';
-  const treeFill = isGold ? '#C89B3C' : '#5F8D3E';
-  const lineColor = isGold ? '#C89B3C' : '#1A1A1A';
-
   return (
-    <svg
-      viewBox="0 0 360 110"
-      role="img"
-      aria-label="Bellevue Chalets by Pushella"
-      className={className}
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      {/* Left pine tree */}
-      <path d="M116 49 L112 49 L116 36 L120 49 Z" fill={treeFill} />
-      <path d="M116 42 L113 42 L116 31 L119 42 Z" fill={treeFill} />
-      {/* Right pine tree */}
-      <path d="M196 49 L192 49 L196 36 L200 49 Z" fill={treeFill} />
-      <path d="M196 42 L193 42 L196 31 L199 42 Z" fill={treeFill} />
-      {/* A-frame chalet roof mark */}
-      <path
-        d="M126 54 L147 16 L186 38 L178 44 L147 26 L133 54 Z"
-        fill={roofFill}
-      />
-      <path
-        d="M137 54 L152 28 L174 44 L166 54 Z"
-        fill={roofFill}
-        opacity="0.78"
-      />
-      <line x1="141" y1="45" x2="167" y2="45" stroke={isGold ? '#0F1412' : '#FFFFFF'} strokeWidth="1.2" />
-      <line x1="146" y1="45" x2="146" y2="54" stroke={isGold ? '#0F1412' : '#FFFFFF'} strokeWidth="1.1" />
-      <line x1="154" y1="45" x2="154" y2="54" stroke={isGold ? '#0F1412' : '#FFFFFF'} strokeWidth="1.1" />
-      <line x1="162" y1="45" x2="162" y2="54" stroke={isGold ? '#0F1412' : '#FFFFFF'} strokeWidth="1.1" />
-
-      {/* BELLEVUE serif/sans caps */}
-      <text
-        x="18"
-        y="71"
-        fill={mainText}
-        fontFamily="'Plus Jakarta Sans', sans-serif"
-        fontSize="24"
-        fontWeight="600"
-        letterSpacing="4.5"
-      >
-        BELLEVUE
-      </text>
-
-      {/* Hairline rule */}
-      <line x1="18" y1="78" x2="296" y2="78" stroke={lineColor} strokeWidth="1.6" />
-
-      {/* Script Chalets */}
-      <text
-        x="184"
-        y="74"
-        fill={mainText}
-        fontFamily="'Great Vibes', 'Cormorant Garamond', Georgia, serif"
-        fontSize="44"
-        fontStyle="italic"
-      >
-        Chalets
-      </text>
-
-      {/* BY PUSHELLA */}
-      <text
-        x="196"
-        y="94"
-        fill={mainText}
-        fontFamily="'Plus Jakarta Sans', sans-serif"
-        fontSize="11.5"
-        fontWeight="500"
-        letterSpacing="4"
-      >
-        BY PUSHELLA
-      </text>
-    </svg>
+    <img
+      src="/assets/bellevue/bellevue-logo.png"
+      alt="Bellevue Chalets by Pushella"
+      className={`object-contain select-none ${className}`}
+      draggable={false}
+    />
   );
 }
 
