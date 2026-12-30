@@ -148,6 +148,7 @@ export type StoredCardType =
   | 'quick_wish'
   | 'doodles'
   | 'christmas'
+  | 'new-year'
   | 'holiday';
 
 export type FontPairingId = 'editorial-serif' | 'modern-sans' | 'handwritten';

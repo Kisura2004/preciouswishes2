@@ -33,8 +33,13 @@ export function buildCardOgMetadata(
   const sender = (card?.senderName || '').trim();
   const occasion = (card?.occasion || '').trim();
 
+  const rawOcc = occasion.toLowerCase();
+  const isNewYearTitle = rawOcc === 'newyear' || rawOcc === 'new-year';
+
   let title = 'A special card just for you | PreciousWishes';
-  if (recipient && sender) {
+  if (isNewYearTitle) {
+    title = `Happy New Year 2027${recipient ? ` for ${recipient}` : ''}${sender ? ` from ${sender}` : ''} | PreciousWishes`;
+  } else if (recipient && sender) {
     title = `A special card for ${recipient} from ${sender} | PreciousWishes`;
   } else if (recipient) {
     title = `A special card for ${recipient} | PreciousWishes`;
@@ -42,7 +47,6 @@ export function buildCardOgMetadata(
     title = `${sender} sent you a special card | PreciousWishes`;
   }
 
-  const rawOcc = occasion.toLowerCase();
   const occasionNoun =
     rawOcc === 'newyear' || rawOcc === 'new-year'
       ? 'New Year'

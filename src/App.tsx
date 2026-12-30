@@ -87,13 +87,17 @@ function RecipientReceiverView({
 }) {
   const recipientName = ((design?.recipientName || '') as string).trim();
   const senderName = (((design as any)?.senderName || (design as any)?.title || '') as string).trim();
-  const receiverTitle = recipientName && senderName
-    ? `A special card for ${recipientName} from ${senderName}`
-    : recipientName
-      ? `A special card for ${recipientName}`
-      : senderName && senderName !== 'Someone' && senderName !== 'Untitled Card'
-        ? `You received a 3D musical card from ${senderName}`
-        : `A special card just for you`;
+  const occLower = String(design?.occasion || '').toLowerCase();
+  const isNewYearCard = occLower === 'new-year' || occLower === 'newyear';
+  const receiverTitle = isNewYearCard
+    ? `Happy New Year 2027${recipientName ? ` for ${recipientName}` : ''}${senderName && senderName !== 'Someone' && senderName !== 'Untitled Card' ? ` from ${senderName}` : ''}`
+    : recipientName && senderName
+      ? `A special card for ${recipientName} from ${senderName}`
+      : recipientName
+        ? `A special card for ${recipientName}`
+        : senderName && senderName !== 'Someone' && senderName !== 'Untitled Card'
+          ? `You received a 3D musical card from ${senderName}`
+          : `A special card just for you`;
 
   const ogParams = new URLSearchParams();
   if (shareId) ogParams.set('slug', shareId);
@@ -107,7 +111,9 @@ function RecipientReceiverView({
 
   useDocumentMetadata({
     title: receiverTitle,
-    description: 'Tap to break the wax seal and open your animated greeting card with music.',
+    description: isNewYearCard
+      ? `Tap to open this Happy New Year 2027 wish from ${senderName && senderName !== 'Someone' && senderName !== 'Untitled Card' ? senderName : 'someone special'}.`
+      : 'Tap to break the wax seal and open your animated greeting card with music.',
     ogImage: dynamicOgImage,
     noindex: true
   });

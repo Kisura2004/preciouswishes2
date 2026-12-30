@@ -42,7 +42,7 @@ export default function QuickWish() {
   // SEO Document Metadata
   useDocumentMetadata({
     title: 'Send a Quick Wish Online Free',
-    description: 'Want to send a quick wish? Pick a celebratory vibe, add a note, and share an instant 3D gift-box link on WhatsApp or SMS—100% free, no sign-up required!',
+    description: 'Send a quick wish with a celebratory vibe, short note, and instant 3D gift-box link on WhatsApp or SMS. Standard cards & Quick Wish are free with no sign-up; Doodles unlock after one short sponsor clip; PreciousWeddings is paid.',
     keywords: 'send a quick wish, quick wish online, wish friends, cheer people, cheerup a friend, free daily wishes, preciouswishes.com, birthday wish generator, good luck wish, online gift box unboxing'
   });
 
@@ -534,7 +534,7 @@ export default function QuickWish() {
                 Is Quick Wish free to send?
               </h4>
               <p className="text-xs text-stone-600 leading-relaxed">
-                Yes. Quick Wish and standard 3D greeting cards are free with zero sign-up. Optional Doodles unlock via a short sponsor clip per draft, and PreciousWeddings (/weddings) invites are LKR 5,000 per 100 guest entries.
+                Yes. Quick Wish and standard 3D greeting cards are free with zero sign-up. Optional Doodles unlock after one short sponsor clip per draft, and PreciousWeddings (/weddings) invites are LKR 5,000 for up to 100 guests (more than 100 is negotiable).
               </p>
             </div>
 

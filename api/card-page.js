@@ -448,15 +448,18 @@ function buildCardOgMetadata(slug, card, origin) {
   const recipient = (card?.recipientName || "").trim();
   const sender = (card?.senderName || "").trim();
   const occasion = (card?.occasion || "").trim();
+  const rawOcc = occasion.toLowerCase();
+  const isNewYearTitle = rawOcc === "newyear" || rawOcc === "new-year";
   let title = "A special card just for you | PreciousWishes";
-  if (recipient && sender) {
+  if (isNewYearTitle) {
+    title = `Happy New Year 2027${recipient ? ` for ${recipient}` : ""}${sender ? ` from ${sender}` : ""} | PreciousWishes`;
+  } else if (recipient && sender) {
     title = `A special card for ${recipient} from ${sender} | PreciousWishes`;
   } else if (recipient) {
     title = `A special card for ${recipient} | PreciousWishes`;
   } else if (sender) {
     title = `${sender} sent you a special card | PreciousWishes`;
   }
-  const rawOcc = occasion.toLowerCase();
   const occasionNoun = rawOcc === "newyear" || rawOcc === "new-year" ? "New Year" : occasion && occasion !== "general" && occasion !== "custom" ? occasion.replace(/-/g, " ") : "greeting";
   const isNewYear = rawOcc === "newyear" || rawOcc === "new-year";
   const description = isNewYear ? `Tap to open this Happy New Year 2027 wish from ${sender || "someone special"}.` : recipient ? `Tap to break the wax seal and open this personalized ${occasionNoun} card crafted for ${recipient}${sender ? ` by ${sender}` : ""}.` : "Tap to break the wax seal, open your animated greeting card, and read the message waiting inside.";

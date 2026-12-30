@@ -49,7 +49,7 @@ interface PublicGuestMatch {
 }
 
 const EMPTY_WEDDING_SCHEMA: Array<Record<string, any>> = [];
-const DEFAULT_WEDDING_OG_IMAGE = 'https://preciouswishes.com/assets/weddings/kandyan-couple-cartoon.webp';
+const DEFAULT_WEDDING_OG_IMAGE = 'https://preciouswishes.com/assets/weddings/weddings-hero-kandyan-suite.webp';
 
 function safeHttpUrl(raw?: string | null): string {
   const trimmed = (raw || '').trim();

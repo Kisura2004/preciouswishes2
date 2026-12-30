@@ -197,28 +197,28 @@ const WEDDINGS_STRUCTURED_DATA: Array<Record<string, any>> = [
         '@type': 'ListItem',
         position: 1,
         name: 'Kandyan Heritage',
-        image: 'https://preciouswishes.com/assets/weddings/kandyan-couple-cartoon.webp',
+        image: 'https://preciouswishes.com/assets/weddings/edition-kandyan-stationery.webp',
         description: 'Deep crimson velvet, antique gold hairlines, Liya Wela lotus crest, and Poruwa Nekath timing.',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Traditional Classic',
-        image: 'https://preciouswishes.com/assets/weddings/traditional-couple-cartoon.webp',
+        image: 'https://preciouswishes.com/assets/weddings/edition-traditional-stationery.webp',
         description: 'Sandalwood ivory parchment, Karthu Pahana brass oil lamp motif, and Gedara Yaama Homecoming itinerary.',
       },
       {
         '@type': 'ListItem',
         position: 3,
         name: 'Western Elegance',
-        image: 'https://preciouswishes.com/assets/weddings/western-couple-cartoon.webp',
+        image: 'https://preciouswishes.com/assets/weddings/edition-western-stationery.webp',
         description: 'Cotton vellum stationery, white rose and olive crest, and cathedral or garden cocktail itinerary.',
       },
       {
         '@type': 'ListItem',
         position: 4,
         name: 'Military Honour',
-        image: 'https://preciouswishes.com/assets/weddings/military-couple-cartoon.webp',
+        image: 'https://preciouswishes.com/assets/weddings/edition-military-stationery.webp',
         description: 'Midnight regimental navy, bullion gold trim, crossed sabres emblem, and Guard of Honour Sabre Arch timing.',
       },
     ],
@@ -460,7 +460,7 @@ export default function WeddingsPortal() {
                   type="button"
                   onClick={() => {
                     handleSelectTheme(themeKey);
-                    document.getElementById('preview')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    document.getElementById('preview')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                   }}
                   className={`text-left bg-[#F7F3EC] border border-[#DDD5C7] transition-colors cursor-pointer ${
                     isSelected ? 'border-b-[#9A7B45] border-b' : 'hover:border-[#9A7B45]'
@@ -495,7 +495,7 @@ export default function WeddingsPortal() {
         </section>
 
         {/* INTERACTIVE LIVE 3D GATE PREVIEW */}
-        <section id="preview" className="bg-[#EFE9DF] border-b border-[#DDD5C7] py-[72px] sm:py-[112px]">
+        <section id="preview" className="scroll-mt-16 bg-[#EFE9DF] border-b border-[#DDD5C7] py-[72px] sm:py-[112px]">
           <div className="max-w-6xl mx-auto px-5 sm:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               <div className="lg:col-span-5 space-y-6">

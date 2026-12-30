@@ -627,9 +627,9 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
     icon: <Star size={24} className="text-amber-300" />,
     heroGradient: 'from-emerald-950 via-red-950 to-stone-900',
     sampleWishes: [
+      'Happy New Year 2027 — wishing you fresh beginnings, good health, and joyful days worth remembering.',
       'Wishing your home warmth, peaceful winter evenings, and joyful moments with everyone you hold dear this holiday season.',
       'May your holidays sparkle with laughter, heartfelt gratitude, and bright hopes for the New Year ahead.',
-      'Sending cozy seasonal greetings across the miles—may peace, health, and happiness fill your coming year.',
       'Warmest holiday wishes to you and your family! Thank you for making this past year so memorable.'
     ],
     etiquetteTips: [

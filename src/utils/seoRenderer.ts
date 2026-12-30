@@ -187,7 +187,7 @@ export const KEYWORD_CONFIGS_SERVER: Record<string, KeywordServerConfig> = {
   "quick": {
     badge: "Instant Quick Wish Sender • Zero Sign-Up",
     h1: "Send a Quick Wish Online Free",
-    subtitle: "Want to send a quick wish in 10 seconds? Pick a celebratory vibe, add a short note, and get an instant 3D gift-box link for WhatsApp, iMessage, or SMS—100% free with no account needed.",
+    subtitle: "Want to send a quick wish in 10 seconds? Pick a celebratory vibe, add a short note, and get an instant 3D gift-box link for WhatsApp, iMessage, or SMS. Standard cards and Quick Wish are free with no sign-up; Doodles unlock after one short sponsor clip; PreciousWeddings is paid.",
     lead: "PreciousWishes Quick Wish is built for spontaneous kindness. Celebrate birthdays with party horns, send good-luck confetti, or brighten a friend's afternoon with a 3D unwrapping gift box they can open right in their mobile browser.",
     wishes: [
       "Sending you a quick wish full of positive energy, sunshine, and smiles today!",
@@ -201,7 +201,7 @@ export const KEYWORD_CONFIGS_SERVER: Record<string, KeywordServerConfig> = {
     ],
     faqs: [
       { q: "How do I send a quick wish online on PreciousWishes?", a: "Go to PreciousWishes.com/quick, pick a vibe (Birthday, Cheer Up, Good Luck, Daily Sunshine, or Super Proud), customize your message, and copy your instant 3D wish link." },
-      { q: "Is PreciousWishes Quick Wish free and without sign-up?", a: "Yes! It is 100% free with unlimited wishes and zero registration required for senders or recipients." }
+      { q: "Is PreciousWishes Quick Wish free and without sign-up?", a: "Yes. Standard cards and Quick Wish are free with no sign-up; Doodles unlock after one short sponsor clip; PreciousWeddings is paid (LKR 5,000 for up to 100 guests, more than 100 is negotiable)." }
     ]
   },
   "wish-friends": {
@@ -1253,24 +1253,28 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
   // STANDALONE WEDDINGS DIGITAL STATIONERY SITE (100% independent UI & SEO — zero e-card or admin links)
   if (p === "/weddings") {
     return `
-      <header style="height: 64px; border-bottom: 1px solid #DDD5C7; padding: 0 24px; background: #F7F3EC; display: flex; justify-content: space-between; align-items: center; font-family: sans-serif;">
-        <a href="/weddings#top" aria-label="PreciousWeddings Home" style="display: inline-flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 600; text-decoration: none; font-family: Georgia, 'Times New Roman', serif; letter-spacing: -0.028em; line-height: 1;"><span style="width: 32px; height: 32px; border-radius: 2px; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; background: #1F1B18; border: 1px solid #DDD5C7; flex-shrink: 0;"><img src="/favicon.png" alt="PreciousWeddings logo" width="32" height="32" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.37);" /></span><span style="display: inline-flex; align-items: baseline;"><span style="color: #1D1B18;">Precious</span><span style="color: #A87239; margin-left: -0.045em;">Weddings</span></span></a>
-        <nav aria-label="Weddings Navigation" style="display: flex; gap: 20px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; align-items: center;">
-          <a href="/weddings#editions" style="color: #5C564E; text-decoration: none;">Editions</a>
-          <a href="/weddings#preview" style="color: #5C564E; text-decoration: none;">Preview</a>
-          <a href="/weddings#pricing" style="color: #5C564E; text-decoration: none;">Pricing</a>
-          <a href="https://wa.me/94783790678?text=Hi%20PreciousWeddings!%20I%20would%20like%20to%20enquire%20about%20a%20digital%20wedding%20invitation%20package%20(LKR%205%2C000%20for%20up%20to%20100%20guests)." target="_blank" rel="noopener noreferrer" style="color: #fff; background: #25D366; padding: 8px 16px; border-radius: 2px; font-weight: 600; text-decoration: none;">Book Now</a>
+      <header style="height: 64px; border-bottom: 1px solid #DDD5C7; padding: 0 12px; background: #F7F3EC; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: sans-serif; box-sizing: border-box;">
+        <a href="/weddings#top" aria-label="PreciousWeddings Home" style="display: inline-flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; text-decoration: none; font-family: Georgia, 'Times New Roman', serif; letter-spacing: -0.028em; line-height: 1; white-space: nowrap; flex-shrink: 0;"><span style="width: 28px; height: 28px; border-radius: 2px; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; background: #1F1B18; border: 1px solid #DDD5C7; flex-shrink: 0;"><img src="/favicon.png" alt="PreciousWeddings logo" width="28" height="28" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.37);" /></span><span style="display: inline-flex; align-items: baseline;"><span style="color: #1D1B18;">Precious</span><span style="color: #A87239; margin-left: -0.045em;">Weddings</span></span></a>
+        <nav aria-label="Weddings Navigation" style="display: flex; gap: 10px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; align-items: center; flex-shrink: 0;">
+          <a href="/weddings#editions" style="color: #5C564E; text-decoration: none; white-space: nowrap;">Editions</a>
+          <a href="https://wa.me/94783790678?text=Hi%20PreciousWeddings!%20I%20would%20like%20to%20enquire%20about%20a%20digital%20wedding%20invitation%20package%20(LKR%205%2C000%20for%20up%20to%20100%20guests)." target="_blank" rel="noopener noreferrer" style="color: #fff; background: #25D366; padding: 8px 10px; border-radius: 2px; font-weight: 600; text-decoration: none; white-space: nowrap; flex-shrink: 0;">Book Now</a>
         </nav>
       </header>
-      <main id="top" style="max-width: 1152px; margin: 0 auto; padding: 72px 24px; font-family: sans-serif; color: #1F1B18; line-height: 1.65; background: #F7F3EC;">
+      <main id="top" style="max-width: 1152px; margin: 0 auto; padding: 48px 20px; font-family: sans-serif; color: #1F1B18; line-height: 1.65; background: #F7F3EC; box-sizing: border-box;">
         <section>
           <p style="font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: #5C564E; font-weight: 600;">Sri Lankan Wedding Invitations</p>
-          <h1 style="font-size: 48px; font-weight: 400; font-family: Georgia, 'Times New Roman', serif; margin: 16px 0 24px; line-height: 1.05; letter-spacing: -0.01em;">Digital Wedding Invitations for Sri Lankan Ceremonies</h1>
+          <h1 style="font-size: 38px; font-weight: 400; font-family: Georgia, 'Times New Roman', serif; margin: 16px 0 24px; line-height: 1.05; letter-spacing: -0.01em;">Digital Wedding Invitations for Sri Lankan Ceremonies</h1>
           <p style="font-size: 17px; color: #5C564E; margin-bottom: 24px;">One private link with your chosen edition opening, Nekath schedule, Google Map directions, and name-only guest table RSVP.</p>
-          <p style="margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center;">
+          <p style="margin-bottom: 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center;">
             <a href="https://wa.me/94783790678?text=Hi%20PreciousWeddings!%20I%20would%20like%20to%20enquire%20about%20a%20digital%20wedding%20invitation%20package%20(LKR%205%2C000%20for%20up%20to%20100%20guests)." target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #25D366; color: #fff; padding: 12px 18px; border-radius: 2px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; text-decoration: none;">WhatsApp Enquiry</a>
             <a href="/weddings#preview" style="color: #1F1B18; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; text-decoration: underline;">Try Live Opening</a>
-            <a href="/weddings#pricing" style="color: #1F1B18; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; text-decoration: underline;">LKR 5,000 · Up to 100 Guests</a>
+          </p>
+          <p style="margin-bottom: 28px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 12px; color: #5C564E;">
+            <a href="/weddings#pricing" style="color: #1F1B18; text-transform: uppercase; letter-spacing: 0.12em; text-decoration: underline; font-weight: 500;">LKR 5,000 &middot; Up to 100 Guests</a>
+            <span style="color: #9A7B45;">&middot;</span>
+            <span>Venue Maps &amp; Nekath</span>
+            <span style="color: #9A7B45;">&middot;</span>
+            <span>Private &amp; Ad-Free</span>
           </p>
           <div style="border: 1px solid #DDD5C7; background: #F7F3EC; padding: 12px; max-width: 540px;">
             <img src="/assets/weddings/weddings-hero-kandyan-suite.webp" srcset="/assets/weddings/weddings-hero-kandyan-suite-480w.webp 480w, /assets/weddings/weddings-hero-kandyan-suite-800w.webp 800w, /assets/weddings/weddings-hero-kandyan-suite.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 80vw, 540px" alt="PreciousWeddings Kandyan invitation suite with envelope, wax seal and digital invite on a phone" width="1200" height="1200" style="width: 100%; height: auto; display: block;" />
@@ -1279,34 +1283,72 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
 
         <section id="editions" style="margin-top: 72px;">
           <p style="font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: #5C564E; font-weight: 600;">Editions</p>
-          <h2 style="font-size: 36px; font-weight: 400; font-family: Georgia, 'Times New Roman', serif; margin: 12px 0 24px;">Four Ceremony Editions</h2>
+          <h2 style="font-size: 32px; font-weight: 400; font-family: Georgia, 'Times New Roman', serif; margin: 12px 0 24px;">Four Ceremony Editions</h2>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
             <div style="border: 1px solid #DDD5C7; background: #F7F3EC;">
               <img src="/assets/weddings/edition-kandyan-stationery-480w.webp" srcset="/assets/weddings/edition-kandyan-stationery-480w.webp 480w, /assets/weddings/edition-kandyan-stationery.webp 800w" sizes="(max-width: 640px) 92vw, 260px" alt="Kandyan Heritage wedding stationery suite with deep crimson and antique gold trim" width="800" height="600" loading="lazy" style="width: 100%; height: auto; display: block;" />
-              <div style="padding: 16px;"><strong>Kandyan Heritage</strong><br /><span style="font-size: 14px; color: #5C564E;">Poruwa Nekath &amp; Crimson Gold</span></div>
+              <div style="padding: 16px;"><strong>Kandyan Heritage</strong><br /><span style="font-size: 14px; color: #5C564E;">Poruwa Nekath &amp; Crimson Gold</span><br /><a href="/weddings#preview" style="display: inline-block; margin-top: 8px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: #1F1B18; text-decoration: underline;">View live sample</a></div>
             </div>
             <div style="border: 1px solid #DDD5C7; background: #F7F3EC;">
               <img src="/assets/weddings/edition-traditional-stationery-480w.webp" srcset="/assets/weddings/edition-traditional-stationery-480w.webp 480w, /assets/weddings/edition-traditional-stationery.webp 800w" sizes="(max-width: 640px) 92vw, 260px" alt="Traditional Classic wedding stationery suite on warm ivory parchment with oil lamp motif" width="800" height="600" loading="lazy" style="width: 100%; height: auto; display: block;" />
-              <div style="padding: 16px;"><strong>Traditional Classic</strong><br /><span style="font-size: 14px; color: #5C564E;">Karthu Pahana &amp; Homecoming</span></div>
+              <div style="padding: 16px;"><strong>Traditional Classic</strong><br /><span style="font-size: 14px; color: #5C564E;">Karthu Pahana &amp; Homecoming</span><br /><a href="/weddings#preview" style="display: inline-block; margin-top: 8px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: #1F1B18; text-decoration: underline;">View live sample</a></div>
             </div>
             <div style="border: 1px solid #DDD5C7; background: #F7F3EC;">
               <img src="/assets/weddings/edition-western-stationery-480w.webp" srcset="/assets/weddings/edition-western-stationery-480w.webp 480w, /assets/weddings/edition-western-stationery.webp 800w" sizes="(max-width: 640px) 92vw, 260px" alt="Western Elegance wedding stationery suite with white botanical vellum and olive crest" width="800" height="600" loading="lazy" style="width: 100%; height: auto; display: block;" />
-              <div style="padding: 16px;"><strong>Western Elegance</strong><br /><span style="font-size: 14px; color: #5C564E;">Botanical Ivory &amp; Garden Vows</span></div>
+              <div style="padding: 16px;"><strong>Western Elegance</strong><br /><span style="font-size: 14px; color: #5C564E;">Botanical Ivory &amp; Garden Vows</span><br /><a href="/weddings#preview" style="display: inline-block; margin-top: 8px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: #1F1B18; text-decoration: underline;">View live sample</a></div>
             </div>
             <div style="border: 1px solid #DDD5C7; background: #F7F3EC;">
               <img src="/assets/weddings/edition-military-stationery-480w.webp" srcset="/assets/weddings/edition-military-stationery-480w.webp 480w, /assets/weddings/edition-military-stationery.webp 800w" sizes="(max-width: 640px) 92vw, 260px" alt="Military Honour wedding stationery suite in midnight navy with gold regimental trim" width="800" height="600" loading="lazy" style="width: 100%; height: auto; display: block;" />
-              <div style="padding: 16px;"><strong>Military Honour</strong><br /><span style="font-size: 14px; color: #5C564E;">Guard of Honour &amp; Sabre Arch</span></div>
+              <div style="padding: 16px;"><strong>Military Honour</strong><br /><span style="font-size: 14px; color: #5C564E;">Guard of Honour &amp; Sabre Arch</span><br /><a href="/weddings#preview" style="display: inline-block; margin-top: 8px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: #1F1B18; text-decoration: underline;">View live sample</a></div>
             </div>
           </div>
         </section>
 
-        <section id="pricing" style="margin-top: 72px; background: #F7F3EC; border: 1px solid #DDD5C7; padding: 32px;">
-          <h2 style="font-size: 36px; font-weight: 400; font-family: Georgia, 'Times New Roman', serif; margin-bottom: 12px;">LKR 5,000</h2>
-          <p style="font-size: 17px; color: #5C564E;">One price for up to 100 guests. More than 100? Message us on WhatsApp and we'll agree a price.</p>
-          <p style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px;">
-            <a href="https://wa.me/94783790678?text=Hi%20PreciousWeddings!%20I%20would%20like%20to%20enquire%20about%20a%20digital%20wedding%20invitation%20package%20(LKR%205%2C000%20for%20up%20to%20100%20guests)." target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #25D366; color: #fff; padding: 12px 18px; border-radius: 2px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; text-decoration: none;">Reserve Your Date</a>
-            <a href="https://wa.me/94783790678?text=Hi%20PreciousWeddings!%20I%20would%20like%20to%20enquire%20about%20a%20digital%20wedding%20invitation%20package%20(LKR%205%2C000%20for%20up%20to%20100%20guests)." target="_blank" rel="noopener noreferrer" style="display: inline-block; border: 2px solid #25D366; color: #1A8D48; padding: 10px 18px; border-radius: 2px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; text-decoration: none;">WhatsApp Enquiry</a>
-          </p>
+        <section id="preview" style="margin-top: 72px; background: #EFE9DF; border: 1px solid #DDD5C7; padding: 32px 24px;">
+          <p style="font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: #5C564E; font-weight: 600;">Interactive Preview</p>
+          <h2 style="font-size: 32px; font-weight: 400; font-family: Georgia, 'Times New Roman', serif; margin: 12px 0 12px;">Kandyan Heritage</h2>
+          <p style="font-size: 16px; color: #5C564E; margin-bottom: 20px;">Choose Sri Lankan Pattern or Custom Portrait cover styling and preview the opening directly inside your browser.</p>
+          <div style="border: 1px solid #DDD5C7; background: #FFFDF8; padding: 28px; text-align: center; max-width: 480px;">
+            <p style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: #5A1221;">Kasun &amp; Dilhani &middot; Kandyan</p>
+            <h3 style="font-size: 26px; font-weight: 400; font-family: Georgia, 'Times New Roman', serif; margin: 8px 0;">Kasun &amp; Dilhani</h3>
+            <p style="font-size: 12px; color: #5C564E;">Subha Nekath &bull; 9:18 AM &middot; The Grand Ballroom, Kandy</p>
+            <p style="font-size: 14px; color: #4A453E; margin-top: 10px;">Together with our families, we joyfully invite you to celebrate our Poruwa ceremony and evening banquet.</p>
+          </div>
+        </section>
+
+        <section id="pricing" style="margin-top: 72px;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); border-top: 1px solid #DDD5C7; border-bottom: 1px solid #DDD5C7; gap: 24px; padding: 28px 0; margin-bottom: 40px;">
+            <div>
+              <div style="font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 28px; color: #5A1221;">01</div>
+              <h3 style="font-family: Georgia, 'Times New Roman', serif; font-size: 20px; margin: 6px 0;">Enquire on WhatsApp</h3>
+              <p style="font-size: 14px; color: #5C564E; margin: 0;">Share your wedding date, chosen edition, and ceremony details directly on WhatsApp.</p>
+            </div>
+            <div>
+              <div style="font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 28px; color: #5A1221;">02</div>
+              <h3 style="font-family: Georgia, 'Times New Roman', serif; font-size: 20px; margin: 6px 0;">Approve your preview</h3>
+              <p style="font-size: 14px; color: #5C564E; margin: 0;">Review your live opening, Nekath schedule, map pin, and guest table setup before sharing.</p>
+            </div>
+            <div>
+              <div style="font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 28px; color: #5A1221;">03</div>
+              <h3 style="font-family: Georgia, 'Times New Roman', serif; font-size: 20px; margin: 6px 0;">Share your private invite link</h3>
+              <p style="font-size: 14px; color: #5C564E; margin: 0;">Send one unlisted, ad-free link so guests can confirm RSVP and find their table privately.</p>
+            </div>
+          </div>
+
+          <div style="background: #F7F3EC; border: 1px solid #DDD5C7; padding: 32px;">
+            <h2 style="font-size: 36px; font-weight: 400; font-family: Georgia, 'Times New Roman', serif; margin-bottom: 12px;">LKR 5,000</h2>
+            <p style="font-size: 17px; color: #5C564E;">One price for up to 100 guests. More than 100? Message us on WhatsApp and we'll agree a price.</p>
+            <ul style="list-style: none; padding: 0; margin: 20px 0; font-size: 15px; color: #1F1B18; line-height: 2;">
+              <li>&mdash; Custom unlisted link (preciouswishes.com/yourname)</li>
+              <li>&mdash; Up to 100 guest entries from your Excel list</li>
+              <li>&mdash; Nekath schedule, Google Map &amp; calendar export</li>
+              <li>&mdash; Private name-only Table Finder &amp; RSVP sheet</li>
+            </ul>
+            <p style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px;">
+              <a href="https://wa.me/94783790678?text=Hi%20PreciousWeddings!%20I%20would%20like%20to%20enquire%20about%20a%20digital%20wedding%20invitation%20package%20(LKR%205%2C000%20for%20up%20to%20100%20guests)." target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #25D366; color: #fff; padding: 12px 18px; border-radius: 2px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; text-decoration: none;">Reserve Your Date</a>
+              <a href="https://wa.me/94783790678?text=Hi%20PreciousWeddings!%20I%20would%20like%20to%20enquire%20about%20a%20digital%20wedding%20invitation%20package%20(LKR%205%2C000%20for%20up%20to%20100%20guests)." target="_blank" rel="noopener noreferrer" style="display: inline-block; border: 2px solid #25D366; color: #1A8D48; padding: 10px 18px; border-radius: 2px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; text-decoration: none;">WhatsApp Enquiry</a>
+            </p>
+          </div>
         </section>
 
         <section id="faq" style="margin-top: 72px;">

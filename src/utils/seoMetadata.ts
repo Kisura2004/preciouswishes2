@@ -158,17 +158,17 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
   },
   '/quick': {
     title: 'Send a Quick Wish Online Free',
-    description: 'Want to send a quick wish? Pick a celebratory vibe, add a note, and share an instant 3D gift-box link on WhatsApp or SMS—100% free, no sign-up required!'
+    description: 'Send a quick wish with a celebratory vibe, short note, and instant 3D gift-box link on WhatsApp or SMS. Standard cards & Quick Wish are free with no sign-up; Doodles unlock after one short sponsor clip; PreciousWeddings is paid.'
   },
   '/quick-wish': {
     title: 'Send a Quick Wish Online Free',
-    description: 'Want to send a quick wish? Pick a celebratory vibe, add a note, and share an instant 3D gift-box link on WhatsApp or SMS—100% free, no sign-up required!',
+    description: 'Send a quick wish with a celebratory vibe, short note, and instant 3D gift-box link on WhatsApp or SMS. Standard cards & Quick Wish are free with no sign-up; Doodles unlock after one short sponsor clip; PreciousWeddings is paid.',
     canonicalPath: '/quick',
     noindex: true
   },
   '/send-wish': {
     title: 'Send a Quick Wish Online Free',
-    description: 'Want to send a quick wish? Pick a celebratory vibe, add a note, and share an instant 3D gift-box link on WhatsApp or SMS—100% free, no sign-up required!',
+    description: 'Send a quick wish with a celebratory vibe, short note, and instant 3D gift-box link on WhatsApp or SMS. Standard cards & Quick Wish are free with no sign-up; Doodles unlock after one short sponsor clip; PreciousWeddings is paid.',
     canonicalPath: '/quick',
     noindex: true
   },
@@ -918,28 +918,28 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
           "@type": "ListItem",
           "position": 1,
           "name": "Kandyan Heritage",
-          "image": `${BASE_APEX_URL}/assets/weddings/kandyan-couple-cartoon.webp`,
+          "image": `${BASE_APEX_URL}/assets/weddings/edition-kandyan-stationery.webp`,
           "description": "Deep crimson velvet, antique gold hairlines, Liya Wela lotus crest, and Poruwa Nekath timing."
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Traditional Classic",
-          "image": `${BASE_APEX_URL}/assets/weddings/traditional-couple-cartoon.webp`,
+          "image": `${BASE_APEX_URL}/assets/weddings/edition-traditional-stationery.webp`,
           "description": "Sandalwood ivory parchment, Karthu Pahana brass oil lamp motif, and Gedara Yaama Homecoming itinerary."
         },
         {
           "@type": "ListItem",
           "position": 3,
           "name": "Western Elegance",
-          "image": `${BASE_APEX_URL}/assets/weddings/western-couple-cartoon.webp`,
+          "image": `${BASE_APEX_URL}/assets/weddings/edition-western-stationery.webp`,
           "description": "Cotton vellum stationery, white rose and olive crest, and cathedral or garden cocktail itinerary."
         },
         {
           "@type": "ListItem",
           "position": 4,
           "name": "Military Honour",
-          "image": `${BASE_APEX_URL}/assets/weddings/military-couple-cartoon.webp`,
+          "image": `${BASE_APEX_URL}/assets/weddings/edition-military-stationery.webp`,
           "description": "Midnight regimental navy, bullion gold trim, crossed sabres emblem, and Guard of Honour Sabre Arch timing."
         }
       ]

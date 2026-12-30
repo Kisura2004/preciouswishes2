@@ -232,7 +232,7 @@ export default function WishCard({ defaultTheme, initialCard }: WishCardProps = 
     };
 
     const result = await createShortCard({
-      cardType: 'christmas',
+      cardType: selectedTheme === 'newyear' ? 'new-year' : 'christmas',
       senderName: cleanName,
       message: customWishMessage.trim() || undefined,
       occasion: selectedTheme,
@@ -473,7 +473,7 @@ export default function WishCard({ defaultTheme, initialCard }: WishCardProps = 
             title={isMusicPlaying ? 'Pause background melody' : 'Play background melody'}
           >
             {isMusicPlaying ? <Volume2 size={14} /> : <VolumeX size={14} />}
-            <span className="hidden sm:inline">{isMusicPlaying ? 'Holiday Chimes Playing' : 'Play Ambient Music'}</span>
+            <span className="hidden sm:inline">{isMusicPlaying ? (selectedTheme === 'newyear' ? 'New Year Chimes Playing' : 'Holiday Chimes Playing') : 'Play Ambient Music'}</span>
           </button>
 
           {/* Quick link to main card editor */}
@@ -744,7 +744,7 @@ export default function WishCard({ defaultTheme, initialCard }: WishCardProps = 
                       <span>Instant Wish Creator</span>
                     </div>
                     <h2 className="text-2xl font-serif font-bold text-white tracking-tight">
-                      Make Your Own Holiday Wish
+                      {selectedTheme === 'newyear' ? 'Make Your Own New Year Wish' : 'Make Your Own Holiday Wish'}
                     </h2>
                     <p className="text-xs text-stone-300 font-light leading-relaxed">
                       Enter your name, pick a theme, and generate your own link to share with loved ones immediately!

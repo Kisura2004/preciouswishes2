@@ -10,7 +10,7 @@ export default function Pricing() {
       "@context": "https://schema.org",
       "@type": "WebPage",
       "name": "Transparent Pricing | PreciousWishes",
-      "description": "Standard 3D greeting cards and Quick Wish are free with no ads. Optional Doodles unlock via one short sponsor clip. PreciousWeddings digital wedding invitations are LKR 5,000 per 100 guest entries.",
+      "description": "Standard 3D greeting cards and Quick Wish are free with no ads. Optional Doodles unlock via one short sponsor clip. PreciousWeddings digital wedding invitations are LKR 5,000 for up to 100 guests (more than 100 is negotiable).",
       "url": "https://preciouswishes.com/pricing"
     },
     {
@@ -101,7 +101,7 @@ export default function Pricing() {
           <span className="italic font-light text-amber-700">Free Cards &amp; Bespoke Weddings.</span>
         </h1>
         <p className="text-sm font-light text-stone-600 leading-relaxed max-w-xl mx-auto">
-          Standard 3D greeting cards and Quick Wish are free with zero sign-up and no ads. Doodles unlock with a short sponsor clip per draft, and bespoke PreciousWeddings invitations are LKR 5,000 per 100 guest entries.
+          Standard 3D greeting cards and Quick Wish are free with zero sign-up and no ads. Doodles unlock with a short sponsor clip per draft, and bespoke PreciousWeddings invitations are LKR 5,000 for up to 100 guests (more than 100 is negotiable).
         </p>
       </div>
 
@@ -122,7 +122,7 @@ export default function Pricing() {
               <span className="text-xs text-stone-500 font-mono font-bold uppercase">/ Standard 3D Cards &amp; Quick Wish</span>
             </div>
             <p className="text-xs text-stone-600 leading-relaxed font-light">
-              Standard 3D greeting cards and Quick Wish are free with zero sign-up and no ads. Doodles unlock via a short sponsor clip per draft. Bespoke PreciousWeddings digital wedding invitations are LKR 5,000 per 100 guest entries.
+              Standard 3D greeting cards and Quick Wish are free with zero sign-up and no ads. Doodles unlock via a short sponsor clip per draft. Bespoke PreciousWeddings digital wedding invitations are LKR 5,000 for up to 100 guests (more than 100 is negotiable).
             </p>
 
             <div className="pt-2 flex flex-wrap gap-2">
@@ -158,7 +158,7 @@ export default function Pricing() {
               </li>
               <li className="flex items-center gap-2">
                 <Check size={14} className="text-emerald-600 shrink-0" />
-                <span><strong>PreciousWeddings:</strong> LKR 5,000 per 100 guest entries (RSVP &amp; custom domain-free links)</span>
+                <span><strong>PreciousWeddings:</strong> LKR 5,000 for up to 100 guests (more than 100 is negotiable) (RSVP &amp; custom domain-free links)</span>
               </li>
               <li className="flex items-center gap-2">
                 <Check size={14} className="text-emerald-600 shrink-0" />
@@ -184,7 +184,7 @@ export default function Pricing() {
           <span>How Does PreciousWishes Support Free Cards?</span>
         </h3>
         <p className="text-stone-700 font-light">
-          Standard 3D greeting cards and Quick Wish are free with no ads and zero sign-up. Optional Doodles unlock via one short sponsor clip per draft, and bespoke PreciousWeddings digital wedding websites on <Link to="/weddings" className="text-amber-800 underline font-medium">/weddings</Link> are LKR 5,000 per 100 guest entries:
+          Standard 3D greeting cards and Quick Wish are free with no ads and zero sign-up. Optional Doodles unlock via one short sponsor clip per draft, and bespoke PreciousWeddings digital wedding websites on <Link to="/weddings" className="text-amber-800 underline font-medium">/weddings</Link> are LKR 5,000 for up to 100 guests (more than 100 is negotiable):
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
           <div className="p-4 rounded-2xl bg-white border border-amber-200/60 space-y-2">
