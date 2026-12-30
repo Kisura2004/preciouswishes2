@@ -1025,10 +1025,10 @@ app.get("/api/og", async (req, res) => {
       }
     }
 
-    const png = await renderOgImagePng(renderInput);
-    res.setHeader("Content-Type", "image/png");
+    const jpeg = await renderOgImagePng(renderInput);
+    res.setHeader("Content-Type", "image/jpeg");
     res.setHeader("Cache-Control", "public, max-age=3600, s-maxage=86400");
-    return res.status(200).send(png);
+    return res.status(200).send(jpeg);
   } catch (err: any) {
     console.error("[/api/og] Render error:", err);
     return res.status(500).json({ error: "Failed to render OG image." });

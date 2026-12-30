@@ -431,7 +431,7 @@ function injectCardSeoHtml(rawHtml, slug, card, origin) {
   html = replaceOrInsertMeta(html, "property", "og:image:secure_url", meta.ogImage);
   html = replaceOrInsertMeta(html, "property", "og:image:width", "1200");
   html = replaceOrInsertMeta(html, "property", "og:image:height", "630");
-  html = replaceOrInsertMeta(html, "property", "og:image:type", "image/png");
+  html = replaceOrInsertMeta(html, "property", "og:image:type", "image/jpeg");
   html = replaceOrInsertMeta(html, "property", "og:image:alt", meta.title);
   html = replaceOrInsertMeta(html, "property", "twitter:card", "summary_large_image");
   html = replaceOrInsertMeta(html, "property", "twitter:url", meta.canonicalUrl);

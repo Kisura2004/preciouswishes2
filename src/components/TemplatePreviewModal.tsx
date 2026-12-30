@@ -131,10 +131,12 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
           <div className="space-y-0.5 pr-2 sm:pr-3 min-w-0">
             <div className="flex items-center gap-1.5 sm:gap-2">
               <span className="text-[9px] sm:text-[10px] font-mono font-bold text-amber-800 uppercase tracking-wider bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200/60 shrink-0">
-                {template.tag || template.occasion}
+                {template.id === 'newyear-2027-coupe' || template.occasion === 'new-year'
+                  ? 'New Year 2027'
+                  : (template.tag || template.occasion)}
               </span>
               <span className="text-[10px] sm:text-[11px] text-stone-400 capitalize truncate">
-                • {template.occasion}
+                • {template.occasion === 'new-year' ? 'New Year' : template.occasion}
               </span>
             </div>
             <h3 className="text-sm sm:text-base md:text-lg font-bold font-serif text-stone-900 leading-snug truncate">

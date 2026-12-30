@@ -327,10 +327,10 @@ export const KEYWORD_CONFIGS_SERVER: Record<string, KeywordServerConfig> = {
     ]
   },
   "holiday-cards": {
-    badge: "Seasonal & Christmas 3D E-Cards",
+    badge: "Seasonal, Christmas & New Year 3D E-Cards",
     h1: "Free 3D Holiday E-Cards & Seasonal Cards",
-    subtitle: "Send free 3D holiday e-cards and digital seasonal greeting cards featuring falling snow, cozy festive artwork, acoustic carols, and instant WhatsApp short links—100% free.",
-    lead: "Bridge distances across cities and time zones with handcrafted 3D holiday e-cards. Choose winter candlelight, evergreen wreaths, and falling snow animations paired with festive acoustic melodies—crafted in seconds and shared via one clean link with zero login required.",
+    subtitle: "Send 3D holiday and New Year e-cards featuring falling snow, festive artwork, acoustic carols, and instant WhatsApp short links. Standard 3D cards and Quick Wish are free with zero sign-up; Doodles unlock via a short sponsor clip; PreciousWeddings invites are LKR 5,000 per 100 guest entries.",
+    lead: "Bridge distances across cities and time zones with handcrafted 3D holiday and New Year e-cards. Choose winter candlelight, evergreen wreaths, champagne 2027 designs, and falling snow animations paired with festive acoustic melodies.",
     wishes: [
       "Wishing your home warmth, peaceful winter evenings, and joyful moments with everyone you hold dear this holiday season.",
       "May your holidays sparkle with laughter, heartfelt gratitude, and bright hopes for the New Year ahead.",
@@ -339,7 +339,7 @@ export const KEYWORD_CONFIGS_SERVER: Record<string, KeywordServerConfig> = {
     ],
     etiquette: [
       { title: "Send Across Time Zones Without Delays", desc: "Digital seasonal greeting cards arrive immediately on WhatsApp, iMessage, or email with zero postage delays." },
-      { title: "Explore the Christmas 3D Card Studio", desc: "Customize Santa, reindeer, pine tree, and cozy hearth scenes with falling snow and carols in our dedicated holiday studio." }
+      { title: "Try the Dedicated Christmas & New Year Studio", desc: "Customize New Year 2027 champagne keepsakes, pine tree, and cozy hearth scenes with falling snow and festive chimes." }
     ],
     faqs: [
       { q: "Are your 3D holiday and Christmas e-cards free?", a: "Yes! Design and share unlimited 3D holiday e-cards and digital seasonal greeting cards for free with zero sign-up." },

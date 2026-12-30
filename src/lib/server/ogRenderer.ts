@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
+import sharp from 'sharp';
 import type { StoredCardRecord } from '../../types';
 
 export interface OgThemeStyle {
@@ -108,6 +109,8 @@ const OCCASION_LABELS: Record<string, string> = {
   graduation: 'Graduation Keepsake',
   christmas: 'Holiday Greeting',
   'holidays-christmas': 'Holiday Greeting',
+  'new-year': 'New Year 2027',
+  newyear: 'New Year 2027',
   'get-well': 'Thinking of You',
   getwell: 'Thinking of You',
   'good-luck': 'Good Luck Wish',
@@ -124,6 +127,15 @@ export function resolveOgTheme(
   const key = (themeId || '').toLowerCase();
   const occ = (occasion || '').toLowerCase();
   const type = (cardType || '').toLowerCase();
+
+  if (
+    occ === 'new-year' ||
+    occ === 'newyear' ||
+    key.includes('newyear') ||
+    key.includes('2027')
+  ) {
+    return THEME_PALETTES['midnight-gold'];
+  }
 
   if (type === 'christmas' || occ === 'christmas' || occ === 'holidays-christmas') {
     return {
@@ -742,5 +754,8 @@ export async function renderOgImagePng(input: OgRenderInput): Promise<Buffer> {
   const resvg = new Resvg(svg, {
     fitTo: { mode: 'width', value: 1200 },
   });
-  return resvg.render().asPng();
+  const pngBuffer = resvg.render().asPng();
+  return sharp(pngBuffer)
+    .jpeg({ quality: 82, mozjpeg: true })
+    .toBuffer();
 }

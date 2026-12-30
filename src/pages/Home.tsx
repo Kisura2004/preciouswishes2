@@ -188,36 +188,49 @@ export default function Home() {
     }
   }, [location.hash]);
 
-  // Optimized Search & Filter matching
-  const filteredTemplates = useMemo(() => QUICK_BUILD_TEMPLATES.filter((tpl) => {
-    const matchesOccasion = 
-      selectedOccasionFilter === 'all' || 
-      tpl.occasion === selectedOccasionFilter || 
-      tpl.category === selectedOccasionFilter;
-    
-    if (!searchQuery.trim()) {
-      return matchesOccasion;
+  // Optimized Search & Filter matching (highlight New Year 2027 in default grid near top)
+  const filteredTemplates = useMemo(() => {
+    const matches = QUICK_BUILD_TEMPLATES.filter((tpl) => {
+      const matchesOccasion = 
+        selectedOccasionFilter === 'all' || 
+        tpl.occasion === selectedOccasionFilter || 
+        tpl.category === selectedOccasionFilter;
+      
+      if (!searchQuery.trim()) {
+        return matchesOccasion;
+      }
+
+      const rawQuery = searchQuery.toLowerCase().trim();
+      const stopwords = ['a', 'an', 'the', 'for', 'to', 'my', 'our', 'is', 'and'];
+      const tokens = rawQuery.split(/\s+/).filter(w => !stopwords.includes(w));
+      const effectiveTokens = tokens.length > 0 ? tokens : [rawQuery];
+
+      const searchableText = [
+        tpl.title || '',
+        tpl.category || '',
+        tpl.occasion || '',
+        tpl.tag || '',
+        (tpl.tags || []).join(' '),
+        (tpl.keywords || []).join(' '),
+        tpl.defaultMessage || '',
+        tpl.description || ''
+      ].join(' ').toLowerCase();
+
+      const matchesSearch = effectiveTokens.every(token => searchableText.includes(token));
+      return matchesOccasion && matchesSearch;
+    });
+
+    if (selectedOccasionFilter === 'all' && !searchQuery.trim()) {
+      const nyIdx = matches.findIndex((t) => t.id === 'newyear-2027-coupe');
+      if (nyIdx > 0) {
+        const copy = matches.slice();
+        const [nyCard] = copy.splice(nyIdx, 1);
+        copy.unshift(nyCard);
+        return copy;
+      }
     }
-
-    const rawQuery = searchQuery.toLowerCase().trim();
-    const stopwords = ['a', 'an', 'the', 'for', 'to', 'my', 'our', 'is', 'and'];
-    const tokens = rawQuery.split(/\s+/).filter(w => !stopwords.includes(w));
-    const effectiveTokens = tokens.length > 0 ? tokens : [rawQuery];
-
-    const searchableText = [
-      tpl.title || '',
-      tpl.category || '',
-      tpl.occasion || '',
-      tpl.tag || '',
-      (tpl.tags || []).join(' '),
-      (tpl.keywords || []).join(' '),
-      tpl.defaultMessage || '',
-      tpl.description || ''
-    ].join(' ').toLowerCase();
-
-    const matchesSearch = effectiveTokens.every(token => searchableText.includes(token));
-    return matchesOccasion && matchesSearch;
-  }), [selectedOccasionFilter, searchQuery]);
+    return matches;
+  }, [selectedOccasionFilter, searchQuery]);
 
   const displayedTemplates = useMemo(() => filteredTemplates.slice(0, visibleCount), [filteredTemplates, visibleCount]);
 
@@ -590,7 +603,9 @@ export default function Home() {
                             No. {String(index + 1).padStart(2, '0')}
                           </span>
                           <span className="text-[10px] sm:text-[11px] font-medium text-stone-500 uppercase tracking-wide truncate">
-                            {template.occasion}
+                            {template.id === 'newyear-2027-coupe' || template.occasion === 'new-year'
+                              ? 'Happy New Year 2027'
+                              : template.occasion}
                           </span>
                         </div>
 

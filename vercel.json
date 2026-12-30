@@ -277,7 +277,7 @@
       "headers": [
         {
           "key": "Content-Type",
-          "value": "image/png"
+          "value": "image/jpeg"
         },
         {
           "key": "Cache-Control",

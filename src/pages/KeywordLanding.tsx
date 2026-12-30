@@ -617,11 +617,11 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
   },
   'holiday-cards': {
     type: 'holiday-cards',
-    badge: 'Seasonal & Christmas 3D E-Cards',
+    badge: 'Seasonal, Christmas & New Year 3D E-Cards',
     h1: 'Free 3D Holiday E-Cards & Seasonal Cards',
-    subtitle: 'Send free 3D holiday e-cards and digital seasonal greeting cards featuring falling snow, cozy festive artwork, acoustic carols, and instant WhatsApp short links—100% free.',
+    subtitle: 'Send 3D holiday and New Year e-cards featuring falling snow, festive artwork, acoustic carols, and instant WhatsApp short links. Standard 3D cards and Quick Wish are free with zero sign-up; Doodles unlock via a short sponsor clip; PreciousWeddings invites are LKR 5,000 per 100 guest entries.',
     metaTitle: 'Free 3D Holiday E-Cards & Seasonal Cards | PreciousWishes',
-    metaDescription: 'Send free 3D holiday e-cards and digital seasonal greeting cards with falling snow, festive acoustic carols, and instant WhatsApp short links today.',
+    metaDescription: 'Send 3D holiday and New Year e-cards with falling snow, festive acoustic carols, and instant WhatsApp short links.',
     keywords: 'free 3D holiday e-cards, digital seasonal greeting cards, animated Christmas e-cards, winter holiday wishes, free online seasonal cards',
     occasionFilter: 'holidays-christmas',
     icon: <Star size={24} className="text-amber-300" />,
@@ -646,8 +646,8 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
         advice: 'For colleagues and diverse friend groups, focus on warmth, rest, gratitude, and bright wishes for the New Year.'
       },
       {
-        title: 'Try the Dedicated Christmas Studio',
-        advice: 'Visit our festive Christmas Card Studio for interactive Santa, reindeer, pine tree, and golden bell 3D keepsakes.'
+        title: 'Try the Dedicated Christmas & New Year Studio',
+        advice: 'Visit our festive Christmas & New Year 3D Card Studio for New Year 2027 champagne keepsakes, pine tree, and golden bell cards.'
       }
     ],
     faqs: [
@@ -681,10 +681,25 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [previewTemplate, setPreviewTemplate] = useState<(typeof QUICK_BUILD_TEMPLATES)[0] | null>(null);
 
-  // Filter templates
+  // Filter templates (put New Year 2027 first on /holiday-cards)
   const matchingTemplates = config.occasionFilter === 'all'
     ? QUICK_BUILD_TEMPLATES.slice(0, 8)
-    : QUICK_BUILD_TEMPLATES.filter(t => t.occasion === config.occasionFilter || t.occasion === 'birthday').slice(0, 8);
+    : (() => {
+        const list = QUICK_BUILD_TEMPLATES.filter(
+          (t) =>
+            t.occasion === config.occasionFilter ||
+            t.category === config.occasionFilter ||
+            t.occasion === 'birthday'
+        );
+        if (config.type === 'holiday-cards') {
+          const nyIdx = list.findIndex((t) => t.id === 'newyear-2027-coupe');
+          if (nyIdx > 0) {
+            const [ny] = list.splice(nyIdx, 1);
+            list.unshift(ny);
+          }
+        }
+        return list.slice(0, 8);
+      })();
 
   const canonicalUrl = `https://preciouswishes.com/${config.type}`;
 
@@ -792,27 +807,67 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
     setIsGenerating(true);
     const cleanSender = senderName.trim();
     const cleanRecipient = recipientName.trim() || 'My Friend';
-    const wishType = config.type === 'birthday-card-generator' ? 'birthday_energetic' : (config.type === 'good-luck-wishes' ? 'good_luck' : 'cheer_up');
 
-    const payload = {
-      id: 'pending',
-      senderName: cleanSender,
-      recipientName: cleanRecipient,
-      quickWishType: wishType,
-      customMessage: selectedWishMessage,
-      createdAt: new Date().toISOString()
-    };
+    let result;
+    if (config.type === 'holiday-cards') {
+      const nyTemplate = QUICK_BUILD_TEMPLATES.find((t) => t.id === 'newyear-2027-coupe');
+      const baseDesign = nyTemplate?.design;
+      const elements = (baseDesign?.elements || []).map((el) => {
+        if (el.id === 'newyear-coupe-headline') {
+          return { ...el, text: 'Happy New Year\n2027' };
+        }
+        if (el.id === 'newyear-coupe-message') {
+          return { ...el, text: selectedWishMessage };
+        }
+        return { ...el };
+      });
+      const nyDesign = baseDesign
+        ? {
+            ...baseDesign,
+            occasion: 'new-year',
+            themeId: 'newyear-2027-coupe',
+            musicTrack: 'festive',
+            coverTitle: '2027',
+            coverSubtitle: 'Happy New Year',
+            recipientName: cleanRecipient,
+            senderName: cleanSender,
+            elements,
+          }
+        : null;
 
-    const result = await createShortCard({
-      cardType: 'quick_wish',
-      recipientName: cleanRecipient,
-      senderName: cleanSender,
-      title: config.badge,
-      message: selectedWishMessage,
-      occasion: config.occasionFilter === 'all' ? 'birthday' : config.occasionFilter,
-      themeId: wishType,
-      payload,
-    });
+      result = await createShortCard({
+        cardType: 'studio',
+        recipientName: cleanRecipient,
+        senderName: cleanSender,
+        title: 'Happy New Year 2027',
+        message: selectedWishMessage,
+        occasion: 'new-year',
+        themeId: 'newyear-2027-coupe',
+        design: nyDesign,
+      });
+    } else {
+      const wishType = config.type === 'birthday-card-generator' ? 'birthday_energetic' : (config.type === 'good-luck-wishes' ? 'good_luck' : 'cheer_up');
+
+      const payload = {
+        id: 'pending',
+        senderName: cleanSender,
+        recipientName: cleanRecipient,
+        quickWishType: wishType,
+        customMessage: selectedWishMessage,
+        createdAt: new Date().toISOString()
+      };
+
+      result = await createShortCard({
+        cardType: 'quick_wish',
+        recipientName: cleanRecipient,
+        senderName: cleanSender,
+        title: config.badge,
+        message: selectedWishMessage,
+        occasion: config.occasionFilter === 'all' ? 'birthday' : config.occasionFilter,
+        themeId: wishType,
+        payload,
+      });
+    }
 
     const link = result.url;
     setGeneratedLink(link);
@@ -1046,7 +1101,7 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
                   to="/templates/holidays-christmas"
                   className="text-xs text-red-800 hover:underline font-bold inline-flex items-center gap-1"
                 >
-                  <span>Open Christmas 3D Studio</span>
+                  <span>Open Christmas &amp; New Year 3D Studio</span>
                   <ArrowRight size={12} />
                 </Link>
               )}
@@ -1109,7 +1164,11 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
                         <span className="font-mono font-bold text-amber-900">
                           No. {String(matchingTemplates.indexOf(template) + 1).padStart(2, '0')}
                         </span>
-                        <span className="text-stone-400 capitalize">{template.occasion}</span>
+                        <span className="text-stone-400 capitalize">
+                          {template.id === 'newyear-2027-coupe' || template.occasion === 'new-year'
+                            ? 'Happy New Year 2027'
+                            : template.occasion}
+                        </span>
                       </div>
 
                       <h4 className="text-xs font-serif font-bold text-stone-900 group-hover:text-amber-800 transition line-clamp-1">
@@ -1124,7 +1183,7 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
                       onClick={() => navigate(`/create?template=${template.id}`)}
                       className="w-full py-2 bg-amber-400 hover:bg-amber-300 text-stone-950 rounded-xl text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5 shadow-2xs"
                     >
-                      <span>Customize This Card</span>
+                      <span>{template.id === 'newyear-2027-coupe' ? 'Use Template' : 'Customize This Card'}</span>
                       <ArrowRight size={12} />
                     </button>
                   </div>

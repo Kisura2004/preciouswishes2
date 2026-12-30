@@ -767,7 +767,10 @@ export default function Create() {
   const selectedElement = design.elements.find(el => el.id === selectedElementId);
 
   // Occasion info
-  const currentOccasionObj = OCCASIONS_LIST.find(o => o.id === design.occasion) || OCCASIONS_LIST[0];
+  const currentOccasionObj =
+    design.occasion === 'new-year'
+      ? { id: 'new-year', label: 'New Year', icon: 'christmas', description: 'Cheers to fresh beginnings & New Year 2027' }
+      : OCCASIONS_LIST.find(o => o.id === design.occasion) || OCCASIONS_LIST[0];
 
   return (
     <div className="h-[100dvh] w-full max-w-full flex flex-col font-sans select-none overflow-hidden bg-stone-100 text-stone-900">

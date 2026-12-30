@@ -353,6 +353,7 @@ var import_fs2 = __toESM(require("fs"), 1);
 var import_path2 = __toESM(require("path"), 1);
 var import_satori = __toESM(require("satori"), 1);
 var import_resvg_js = require("@resvg/resvg-js");
+var import_sharp = __toESM(require("sharp"), 1);
 var THEME_PALETTES = {
   "vintage-letterpress": {
     id: "vintage-letterpress",
@@ -440,6 +441,8 @@ var OCCASION_LABELS = {
   graduation: "Graduation Keepsake",
   christmas: "Holiday Greeting",
   "holidays-christmas": "Holiday Greeting",
+  "new-year": "New Year 2027",
+  newyear: "New Year 2027",
   "get-well": "Thinking of You",
   getwell: "Thinking of You",
   "good-luck": "Good Luck Wish",
@@ -451,6 +454,9 @@ function resolveOgTheme(themeId, occasion, cardType) {
   const key = (themeId || "").toLowerCase();
   const occ = (occasion || "").toLowerCase();
   const type = (cardType || "").toLowerCase();
+  if (occ === "new-year" || occ === "newyear" || key.includes("newyear") || key.includes("2027")) {
+    return THEME_PALETTES["midnight-gold"];
+  }
   if (type === "christmas" || occ === "christmas" || occ === "holidays-christmas") {
     return {
       ...THEME_PALETTES["vintage-letterpress"],
@@ -980,7 +986,8 @@ async function renderOgImagePng(input) {
   const resvg = new import_resvg_js.Resvg(svg, {
     fitTo: { mode: "width", value: 1200 }
   });
-  return resvg.render().asPng();
+  const pngBuffer = resvg.render().asPng();
+  return (0, import_sharp.default)(pngBuffer).jpeg({ quality: 82, mozjpeg: true }).toBuffer();
 }
 
 // api/_src/og.ts
@@ -1011,10 +1018,10 @@ async function handler(req, res) {
         };
       }
     }
-    const pngBuffer = await renderOgImagePng(renderInput);
-    res.setHeader("Content-Type", "image/png");
+    const jpegBuffer = await renderOgImagePng(renderInput);
+    res.setHeader("Content-Type", "image/jpeg");
     res.setHeader("Cache-Control", "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800");
-    return res.status(200).send(pngBuffer);
+    return res.status(200).send(jpegBuffer);
   } catch (err) {
     console.error("[api/og] Render error:", err);
     return res.status(500).json({ error: "Failed to render OG image" });

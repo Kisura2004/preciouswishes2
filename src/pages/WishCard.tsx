@@ -685,7 +685,7 @@ export default function WishCard({ defaultTheme, initialCard }: WishCardProps = 
                       <div className="grid grid-cols-2 gap-2">
                         {[
                           { id: 'christmas', label: 'Christmas', desc: 'Merry Christmas' },
-                          { id: 'newyear', label: 'New Year', desc: 'Happy 2026' },
+                          { id: 'newyear', label: 'New Year', desc: 'Happy 2027' },
                           { id: 'holiday', label: 'Winter Joy', desc: 'Warm Holidays' },
                         ].map((t) => (
                           <button

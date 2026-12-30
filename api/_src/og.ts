@@ -31,10 +31,10 @@ export default async function handler(req: any, res: any) {
       }
     }
 
-    const pngBuffer = await renderOgImagePng(renderInput);
-    res.setHeader('Content-Type', 'image/png');
+    const jpegBuffer = await renderOgImagePng(renderInput);
+    res.setHeader('Content-Type', 'image/jpeg');
     res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800');
-    return res.status(200).send(pngBuffer);
+    return res.status(200).send(jpegBuffer);
   } catch (err: any) {
     console.error('[api/og] Render error:', err);
     return res.status(500).json({ error: 'Failed to render OG image' });
