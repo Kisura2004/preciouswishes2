@@ -619,7 +619,7 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
     type: 'holiday-cards',
     badge: 'Seasonal, Christmas & New Year 3D E-Cards',
     h1: 'Free 3D Holiday E-Cards & Seasonal Cards',
-    subtitle: 'Send 3D holiday and New Year e-cards featuring falling snow, festive artwork, acoustic carols, and instant WhatsApp short links. Standard 3D cards and Quick Wish are free with zero sign-up; Doodles unlock via a short sponsor clip; PreciousWeddings invites are LKR 5,000 per 100 guest entries.',
+    subtitle: 'Send 3D holiday and New Year e-cards featuring falling snow, festive artwork, acoustic carols, and instant WhatsApp short links. Standard 3D cards and Quick Wish are free with zero sign-up; Doodles unlock via a short sponsor clip; PreciousWeddings invites are LKR 5,000 for up to 100 guests (more than 100 is negotiable).',
     metaTitle: 'Free 3D Holiday E-Cards & Seasonal Cards | PreciousWishes',
     metaDescription: 'Send 3D holiday and New Year e-cards with falling snow, festive acoustic carols, and instant WhatsApp short links.',
     keywords: 'free 3D holiday e-cards, digital seasonal greeting cards, animated Christmas e-cards, winter holiday wishes, free online seasonal cards',
@@ -814,7 +814,7 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
       const baseDesign = nyTemplate?.design;
       const elements = (baseDesign?.elements || []).map((el) => {
         if (el.id === 'newyear-coupe-headline') {
-          return { ...el, text: 'Happy New Year\n2027' };
+          return { ...el, text: '2027' };
         }
         if (el.id === 'newyear-coupe-message') {
           return { ...el, text: selectedWishMessage };

@@ -42,9 +42,13 @@ export function buildCardOgMetadata(
     title = `${sender} sent you a special card | PreciousWishes`;
   }
 
-  const occasionNoun = occasion && occasion !== 'general' && occasion !== 'custom'
-    ? occasion.replace(/-/g, ' ')
-    : 'greeting';
+  const rawOcc = occasion.toLowerCase();
+  const occasionNoun =
+    rawOcc === 'newyear' || rawOcc === 'new-year'
+      ? 'New Year'
+      : occasion && occasion !== 'general' && occasion !== 'custom'
+        ? occasion.replace(/-/g, ' ')
+        : 'greeting';
 
   const description = recipient
     ? `Tap to break the wax seal and open this personalized ${occasionNoun} card crafted for ${recipient}${sender ? ` by ${sender}` : ''}.`

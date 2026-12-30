@@ -21,7 +21,7 @@ const WEDDINGS_WHATSAPP_NUMBER = (
     ?.VITE_WEDDINGS_WHATSAPP_NUMBER) || '94783790678'
 ).replace(/[^\d]/g, '');
 const WEDDINGS_WHATSAPP_HREF = `https://wa.me/${WEDDINGS_WHATSAPP_NUMBER}?text=${encodeURIComponent(
-  'Hi PreciousWeddings! I would like to enquire about a digital wedding invitation package (LKR 5,000 per 100 guest entries).'
+  'Hi PreciousWeddings! I would like to enquire about a digital wedding invitation package (LKR 5,000 for up to 100 guests).'
 )}`;
 
 interface EditionDisplay {
@@ -45,7 +45,7 @@ const EDITION_DISPLAY: Record<string, EditionDisplay> = {
     tagline: 'Poruwa Nekath & Crimson Gold',
     imageSrc: '/assets/weddings/edition-kandyan-stationery.webp',
     imageAlt: 'Kandyan Heritage wedding stationery suite with deep crimson and antique gold trim',
-    previewImageSrc: '/assets/weddings/kandyan-couple-cartoon.webp',
+    previewImageSrc: '/assets/weddings/edition-kandyan-stationery.webp',
     sampleCouple: 'Kasun & Dilhani',
     sampleDate: 'Subha Nekath • 9:18 AM',
     sampleVenue: 'The Grand Ballroom, Kandy',
@@ -58,7 +58,7 @@ const EDITION_DISPLAY: Record<string, EditionDisplay> = {
     tagline: 'Karthu Pahana & Homecoming',
     imageSrc: '/assets/weddings/edition-traditional-stationery.webp',
     imageAlt: 'Traditional Classic wedding stationery suite on warm ivory parchment with oil lamp motif',
-    previewImageSrc: '/assets/weddings/traditional-couple-cartoon.webp',
+    previewImageSrc: '/assets/weddings/edition-traditional-stationery.webp',
     sampleCouple: 'Nuwan & Tharushi',
     sampleDate: '8:45 AM Poruwa • Homecoming',
     sampleVenue: 'Cinnamon Courtyard, Colombo',
@@ -71,7 +71,7 @@ const EDITION_DISPLAY: Record<string, EditionDisplay> = {
     tagline: 'Botanical Ivory & Garden Vows',
     imageSrc: '/assets/weddings/edition-western-stationery.webp',
     imageAlt: 'Western Elegance wedding stationery suite with white botanical vellum and olive crest',
-    previewImageSrc: '/assets/weddings/western-couple-cartoon.webp',
+    previewImageSrc: '/assets/weddings/edition-western-stationery.webp',
     sampleCouple: 'Shehan & Natalie',
     sampleDate: '5:00 PM Garden Vows',
     sampleVenue: 'Galle Face Terrace, Colombo',
@@ -84,7 +84,7 @@ const EDITION_DISPLAY: Record<string, EditionDisplay> = {
     tagline: 'Guard of Honour & Sabre Arch',
     imageSrc: '/assets/weddings/edition-military-stationery.webp',
     imageAlt: 'Military Honour wedding stationery suite in midnight navy with gold regimental trim',
-    previewImageSrc: '/assets/weddings/military-couple-cartoon.webp',
+    previewImageSrc: '/assets/weddings/edition-military-stationery.webp',
     sampleCouple: 'Capt. Ashan & Pavithra',
     sampleDate: 'Sabre Arch • 6:30 PM',
     sampleVenue: 'Galle Face Hotel Regency Hall',
@@ -308,14 +308,14 @@ export default function WeddingsPortal() {
     <div className="min-h-screen bg-[#F7F3EC] text-[#1F1B18] font-sans flex flex-col overflow-x-clip">
       {/* Standalone Editorial Masthead */}
       <header className="sticky top-0 z-30 bg-[#F7F3EC]/95 backdrop-blur-sm border-b border-[#DDD5C7]">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+        <div className="max-w-6xl mx-auto px-3 sm:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
           <a
             href="/weddings#top"
             onClick={(e) => scrollToSection(e, 'top')}
             aria-label="PreciousWeddings Home"
-            className="flex items-center gap-3 shrink-0"
+            className="flex items-center gap-2 sm:gap-3 shrink-0 min-w-0"
           >
-            <span className="w-8 h-8 rounded-[2px] overflow-hidden bg-[#1F1B18] inline-flex items-center justify-center shrink-0 border border-[#DDD5C7]">
+            <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-[2px] overflow-hidden bg-[#1F1B18] inline-flex items-center justify-center shrink-0 border border-[#DDD5C7]">
               <img
                 src="/favicon.png"
                 alt="PreciousWeddings logo"
@@ -324,10 +324,10 @@ export default function WeddingsPortal() {
                 className="w-full h-full object-cover scale-[1.37]"
               />
             </span>
-            <PreciousWeddingsWordmark variant="light" className="text-xl sm:text-[23px]" />
+            <PreciousWeddingsWordmark variant="light" className="text-[17px] sm:text-[23px]" />
           </a>
 
-          <nav aria-label="Weddings Navigation" className="flex items-center gap-4 sm:gap-7 text-[12px] uppercase tracking-[0.12em] font-medium text-[#5C564E] shrink-0">
+          <nav aria-label="Weddings Navigation" className="flex items-center gap-2.5 sm:gap-7 text-[11px] sm:text-[12px] uppercase tracking-[0.1em] sm:tracking-[0.12em] font-medium text-[#5C564E] shrink-0">
             <a href="/weddings#editions" onClick={(e) => scrollToSection(e, 'editions')} className="hover:text-[#1F1B18] transition whitespace-nowrap py-2">
               Editions
             </a>
@@ -347,7 +347,7 @@ export default function WeddingsPortal() {
                   channel: 'whatsapp_header',
                 })
               }
-              className="min-h-[40px] sm:min-h-[40px] px-4 py-2 inline-flex items-center justify-center rounded-[2px] bg-[#25D366] hover:bg-[#20bd5a] text-white text-[12px] font-semibold uppercase tracking-[0.12em] transition whitespace-nowrap shrink-0"
+              className="min-h-[38px] sm:min-h-[40px] px-2.5 sm:px-4 py-2 inline-flex items-center justify-center rounded-[2px] bg-[#25D366] hover:bg-[#20bd5a] text-white text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.08em] sm:tracking-[0.12em] transition whitespace-nowrap shrink-0"
             >
               Book Now
             </a>

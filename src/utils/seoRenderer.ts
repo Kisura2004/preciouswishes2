@@ -329,7 +329,7 @@ export const KEYWORD_CONFIGS_SERVER: Record<string, KeywordServerConfig> = {
   "holiday-cards": {
     badge: "Seasonal, Christmas & New Year 3D E-Cards",
     h1: "Free 3D Holiday E-Cards & Seasonal Cards",
-    subtitle: "Send 3D holiday and New Year e-cards featuring falling snow, festive artwork, acoustic carols, and instant WhatsApp short links. Standard 3D cards and Quick Wish are free with zero sign-up; Doodles unlock via a short sponsor clip; PreciousWeddings invites are LKR 5,000 per 100 guest entries.",
+    subtitle: "Send 3D holiday and New Year e-cards featuring falling snow, festive artwork, acoustic carols, and instant WhatsApp short links. Standard 3D cards and Quick Wish are free with zero sign-up; Doodles unlock via a short sponsor clip; PreciousWeddings invites are LKR 5,000 for up to 100 guests (more than 100 is negotiable).",
     lead: "Bridge distances across cities and time zones with handcrafted 3D holiday and New Year e-cards. Choose winter candlelight, evergreen wreaths, champagne 2027 designs, and falling snow animations paired with festive acoustic melodies.",
     wishes: [
       "Wishing your home warmth, peaceful winter evenings, and joyful moments with everyone you hold dear this holiday season.",
@@ -1253,59 +1253,64 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
   // STANDALONE WEDDINGS DIGITAL STATIONERY SITE (100% independent UI & SEO — zero e-card or admin links)
   if (p === "/weddings") {
     return `
-      <header style="height: 64px; border-bottom: 1px solid #dfd7c8; padding: 0 24px; background: #fbf9f4; display: flex; justify-content: space-between; align-items: center; font-family: sans-serif;">
-        <a href="/weddings" aria-label="PreciousWeddings Home" style="display: inline-flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 600; text-decoration: none; font-family: Georgia, 'Times New Roman', serif; letter-spacing: -0.028em; line-height: 1;"><span style="width: 36px; height: 36px; border-radius: 8px; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; background: #131214; border: 1px solid #dfd7c8; flex-shrink: 0;"><img src="/favicon.png" alt="PreciousWeddings logo" width="36" height="36" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.37);" /></span><span style="display: inline-flex; align-items: baseline;"><span style="color: #1D1B18;">Precious</span><span style="color: #A87239; margin-left: -0.045em;">Weddings</span></span></a>
-        <nav aria-label="Weddings Navigation" style="display: flex; gap: 20px; font-size: 13px; align-items: center;">
-          <a href="/weddings#themes" style="color: #44403c; text-decoration: none;">Editions</a>
-          <a href="/weddings#experience" style="color: #44403c; text-decoration: none;">Guest Experience</a>
-          <a href="/weddings#pricing" style="color: #44403c; text-decoration: none;">Pricing</a>
-          <a href="/weddings#faq" style="color: #44403c; text-decoration: none;">Questions</a>
-          <a href="mailto:hello@preciouswishes.com" style="color: #fffdf8; background: #5A1221; padding: 8px 16px; font-weight: 600; text-decoration: none;">Inquire</a>
+      <header style="height: 64px; border-bottom: 1px solid #DDD5C7; padding: 0 24px; background: #F7F3EC; display: flex; justify-content: space-between; align-items: center; font-family: sans-serif;">
+        <a href="/weddings#top" aria-label="PreciousWeddings Home" style="display: inline-flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 600; text-decoration: none; font-family: Georgia, 'Times New Roman', serif; letter-spacing: -0.028em; line-height: 1;"><span style="width: 32px; height: 32px; border-radius: 2px; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; background: #1F1B18; border: 1px solid #DDD5C7; flex-shrink: 0;"><img src="/favicon.png" alt="PreciousWeddings logo" width="32" height="32" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.37);" /></span><span style="display: inline-flex; align-items: baseline;"><span style="color: #1D1B18;">Precious</span><span style="color: #A87239; margin-left: -0.045em;">Weddings</span></span></a>
+        <nav aria-label="Weddings Navigation" style="display: flex; gap: 20px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; align-items: center;">
+          <a href="/weddings#editions" style="color: #5C564E; text-decoration: none;">Editions</a>
+          <a href="/weddings#preview" style="color: #5C564E; text-decoration: none;">Preview</a>
+          <a href="/weddings#pricing" style="color: #5C564E; text-decoration: none;">Pricing</a>
+          <a href="https://wa.me/94783790678?text=Hi%20PreciousWeddings!%20I%20would%20like%20to%20enquire%20about%20a%20digital%20wedding%20invitation%20package%20(LKR%205%2C000%20for%20up%20to%20100%20guests)." target="_blank" rel="noopener noreferrer" style="color: #fff; background: #25D366; padding: 8px 16px; border-radius: 2px; font-weight: 600; text-decoration: none;">Book Now</a>
         </nav>
       </header>
-      <main style="max-width: 960px; margin: 0 auto; padding: 48px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
+      <main id="top" style="max-width: 1152px; margin: 0 auto; padding: 72px 24px; font-family: sans-serif; color: #1F1B18; line-height: 1.65; background: #F7F3EC;">
         <section>
-          <p style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #6E182A; font-weight: bold;">Sri Lankan Wedding Stationery</p>
-          <h1 style="font-size: 38px; font-weight: bold; font-family: serif; margin: 8px 0 14px;">Timeless Digital Wedding Invitations</h1>
-          <p style="font-size: 16px; color: #57534e; margin-bottom: 24px;">Private invitation sites tailored for Kandyan Poruwa Nekath timings, Traditional Homecomings, Western celebrations, and Military Sabre Arch weddings—bringing ceremony schedules, Google Map directions, calendar saving, and private table RSVP into one unlisted link.</p>
-          <p style="margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 12px;">
-            <a href="https://wa.me/94783790678?text=Hi%20PreciousWeddings!%20I%20would%20like%20to%20enquire%20about%20a%20digital%20wedding%20invitation%20package%20(LKR%205%2C000%20per%20100%20guest%20entries)." target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #25D366; color: #fff; padding: 10px 22px; border-radius: 99px; font-size: 13px; font-weight: bold; text-decoration: none;">WhatsApp Enquiry</a>
-            <a href="mailto:hello@preciouswishes.com?subject=Wedding%20Stationery%20Booking" style="display: inline-block; background: #24201C; color: #FAF8F4; padding: 10px 22px; border-radius: 99px; font-size: 13px; font-weight: bold; text-decoration: none;">Book via Email</a>
+          <p style="font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: #5C564E; font-weight: 600;">Sri Lankan Wedding Invitations</p>
+          <h1 style="font-size: 48px; font-weight: 400; font-family: Georgia, 'Times New Roman', serif; margin: 16px 0 24px; line-height: 1.05; letter-spacing: -0.01em;">Digital Wedding Invitations for Sri Lankan Ceremonies</h1>
+          <p style="font-size: 17px; color: #5C564E; margin-bottom: 24px;">One private link with your chosen edition opening, Nekath schedule, Google Map directions, and name-only guest table RSVP.</p>
+          <p style="margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center;">
+            <a href="https://wa.me/94783790678?text=Hi%20PreciousWeddings!%20I%20would%20like%20to%20enquire%20about%20a%20digital%20wedding%20invitation%20package%20(LKR%205%2C000%20for%20up%20to%20100%20guests)." target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #25D366; color: #fff; padding: 12px 18px; border-radius: 2px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; text-decoration: none;">WhatsApp Enquiry</a>
+            <a href="/weddings#preview" style="color: #1F1B18; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; text-decoration: underline;">Try Live Opening</a>
+            <a href="/weddings#pricing" style="color: #1F1B18; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; text-decoration: underline;">LKR 5,000 / 100 guests</a>
           </p>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
-            <img src="/assets/weddings/kandyan-couple-cartoon.webp" alt="Illustrated Kandyan wedding couple in Nilame and Osariya attire framed under a Poruwa arch" width="1200" height="896" style="max-width: 100%; height: auto; border: 1px solid #d6c5a3;" />
-            <img src="/assets/weddings/traditional-couple-cartoon.webp" alt="Illustrated Traditional Sri Lankan wedding couple standing beside a lit brass Karthu Pahana oil lamp" width="1200" height="896" style="max-width: 100%; height: auto; border: 1px solid #d6c5a3;" />
-            <img src="/assets/weddings/western-couple-cartoon.webp" alt="Illustrated Western elegance wedding couple beneath a white rose and eucalyptus arch" width="1200" height="896" style="max-width: 100%; height: auto; border: 1px solid #d6c5a3;" />
-            <img src="/assets/weddings/military-couple-cartoon.webp" alt="Illustrated Sri Lankan Military wedding couple passing beneath an officer Guard of Honour Sabre Arch" width="1200" height="896" style="max-width: 100%; height: auto; border: 1px solid #d6c5a3;" />
+          <div style="border: 1px solid #DDD5C7; background: #F7F3EC; padding: 12px; max-width: 540px;">
+            <img src="/assets/weddings/weddings-hero-kandyan-suite.webp" srcset="/assets/weddings/weddings-hero-kandyan-suite-480w.webp 480w, /assets/weddings/weddings-hero-kandyan-suite-800w.webp 800w, /assets/weddings/weddings-hero-kandyan-suite.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 80vw, 540px" alt="PreciousWeddings Kandyan invitation suite with envelope, wax seal and digital invite on a phone" width="1200" height="1200" style="width: 100%; height: auto; display: block;" />
           </div>
         </section>
 
-        <section id="themes" style="margin-top: 40px;">
-          <h2 style="font-size: 26px; font-weight: bold; font-family: serif; margin-bottom: 12px;">Four Distinct Stationery Traditions</h2>
-          <ul>
-            <li><strong>Kandyan Heritage:</strong> Deep crimson silk, antique gold hairlines, Liya Wela lotus filigree, and auspicious Poruwa Nekath milestones with Magul Bera arrivals. Attire: Kandyan Osariya / Nilame Mulunduma or National Dress.</li>
-            <li><strong>Traditional Classic:</strong> Sandalwood ivory parchment, Karthu Pahana brass oil lamp crest, and chronological ceremony timelines covering Kiribath hospitality and Gedara Yaama Homecoming. Attire: Traditional Saree, National Dress, Verti or Formal.</li>
-            <li><strong>Western Elegance:</strong> Cotton vellum white cardstock framed by botanical olive and white rose linework for Colombo churches, estates, and garden cocktail receptions. Attire: Gowns, Tailored Suits, Lounge Wear.</li>
-            <li><strong>Military Honour:</strong> Midnight regimental navy with crimson and bullion gold dress stripes, crossed sabres emblem, and Guard of Honour Sabre Arch banquet schedules. Attire: No. 1 Ceremonial Uniform, Lounge Suit, Evening Saree.</li>
-          </ul>
+        <section id="editions" style="margin-top: 72px;">
+          <p style="font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: #5C564E; font-weight: 600;">Editions</p>
+          <h2 style="font-size: 36px; font-weight: 400; font-family: Georgia, 'Times New Roman', serif; margin: 12px 0 24px;">Four Ceremony Editions</h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
+            <div style="border: 1px solid #DDD5C7; background: #F7F3EC;">
+              <img src="/assets/weddings/edition-kandyan-stationery-480w.webp" srcset="/assets/weddings/edition-kandyan-stationery-480w.webp 480w, /assets/weddings/edition-kandyan-stationery.webp 800w" sizes="(max-width: 640px) 92vw, 260px" alt="Kandyan Heritage wedding stationery suite with deep crimson and antique gold trim" width="800" height="600" loading="lazy" style="width: 100%; height: auto; display: block;" />
+              <div style="padding: 16px;"><strong>Kandyan Heritage</strong><br /><span style="font-size: 14px; color: #5C564E;">Poruwa Nekath &amp; Crimson Gold</span></div>
+            </div>
+            <div style="border: 1px solid #DDD5C7; background: #F7F3EC;">
+              <img src="/assets/weddings/edition-traditional-stationery-480w.webp" srcset="/assets/weddings/edition-traditional-stationery-480w.webp 480w, /assets/weddings/edition-traditional-stationery.webp 800w" sizes="(max-width: 640px) 92vw, 260px" alt="Traditional Classic wedding stationery suite on warm ivory parchment with oil lamp motif" width="800" height="600" loading="lazy" style="width: 100%; height: auto; display: block;" />
+              <div style="padding: 16px;"><strong>Traditional Classic</strong><br /><span style="font-size: 14px; color: #5C564E;">Karthu Pahana &amp; Homecoming</span></div>
+            </div>
+            <div style="border: 1px solid #DDD5C7; background: #F7F3EC;">
+              <img src="/assets/weddings/edition-western-stationery-480w.webp" srcset="/assets/weddings/edition-western-stationery-480w.webp 480w, /assets/weddings/edition-western-stationery.webp 800w" sizes="(max-width: 640px) 92vw, 260px" alt="Western Elegance wedding stationery suite with white botanical vellum and olive crest" width="800" height="600" loading="lazy" style="width: 100%; height: auto; display: block;" />
+              <div style="padding: 16px;"><strong>Western Elegance</strong><br /><span style="font-size: 14px; color: #5C564E;">Botanical Ivory &amp; Garden Vows</span></div>
+            </div>
+            <div style="border: 1px solid #DDD5C7; background: #F7F3EC;">
+              <img src="/assets/weddings/edition-military-stationery-480w.webp" srcset="/assets/weddings/edition-military-stationery-480w.webp 480w, /assets/weddings/edition-military-stationery.webp 800w" sizes="(max-width: 640px) 92vw, 260px" alt="Military Honour wedding stationery suite in midnight navy with gold regimental trim" width="800" height="600" loading="lazy" style="width: 100%; height: auto; display: block;" />
+              <div style="padding: 16px;"><strong>Military Honour</strong><br /><span style="font-size: 14px; color: #5C564E;">Guard of Honour &amp; Sabre Arch</span></div>
+            </div>
+          </div>
         </section>
 
-        <section id="experience" style="margin-top: 36px;">
-          <h2 style="font-size: 26px; font-weight: bold; font-family: serif; margin-bottom: 12px;">Designed Around Real Sri Lankan Hospitality</h2>
-          <ol>
-            <li><strong>Parting Pattern or Custom Portrait:</strong> Couple invitations open gracefully through each edition's cultural pattern by default for instant speed, or seamlessly switch to an edge-cached WebP couple photo.</li>
-            <li><strong>Ceremony Timeline, Map &amp; Calendar:</strong> Highlight exact Nekath times, embed interactive Google Maps for effortless venue arrivals, and provide one-tap Save to Calendar (.ics and Google Calendar).</li>
-            <li><strong>Private Name-Only Table RSVP:</strong> Invited relatives and friends enter their name to view only their own table number and reserved seats while submitting attendance, headcount, and dietary preferences privately.</li>
-          </ol>
+        <section id="pricing" style="margin-top: 72px; background: #F7F3EC; border: 1px solid #DDD5C7; padding: 32px;">
+          <h2 style="font-size: 36px; font-weight: 400; font-family: Georgia, 'Times New Roman', serif; margin-bottom: 12px;">LKR 5,000</h2>
+          <p style="font-size: 17px; color: #5C564E;">One price for up to 100 guests. More than 100? Message us on WhatsApp and we'll agree a price.</p>
+          <p style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px;">
+            <a href="https://wa.me/94783790678?text=Hi%20PreciousWeddings!%20I%20would%20like%20to%20enquire%20about%20a%20digital%20wedding%20invitation%20package%20(LKR%205%2C000%20for%20up%20to%20100%20guests)." target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #25D366; color: #fff; padding: 12px 18px; border-radius: 2px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; text-decoration: none;">Reserve Your Date</a>
+            <a href="https://wa.me/94783790678?text=Hi%20PreciousWeddings!%20I%20would%20like%20to%20enquire%20about%20a%20digital%20wedding%20invitation%20package%20(LKR%205%2C000%20for%20up%20to%20100%20guests)." target="_blank" rel="noopener noreferrer" style="display: inline-block; border: 2px solid #25D366; color: #1A8D48; padding: 10px 18px; border-radius: 2px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; text-decoration: none;">WhatsApp Enquiry</a>
+          </p>
         </section>
 
-        <section id="pricing" style="margin-top: 36px; background: #fffdf8; border: 1px solid #b6893b; padding: 28px;">
-          <h2 style="font-size: 26px; font-weight: bold; font-family: serif; margin-bottom: 8px;">Commission: 5,000 for up to 100 Guest Entries</h2>
-          <p style="font-size: 14px; color: #57534e;">One-time commission per celebration covering up to 100 invited guest entries imported from your seating spreadsheet, your private URL (preciouswishes.com/yourname), default parting pattern or custom photo opening, Google Map view, calendar saving, live RSVP spreadsheet export, and completely ad-free search-excluded privacy. More than 100 guests? Message us on WhatsApp and we'll agree a price.</p>
-        </section>
-
-        <section id="faq" style="margin-top: 36px;">
-          <h2 style="font-size: 26px; font-weight: bold; font-family: serif; margin-bottom: 12px;">Quick Questions</h2>
+        <section id="faq" style="margin-top: 72px;">
+          <h2 style="font-size: 36px; font-weight: 400; font-family: Georgia, 'Times New Roman', serif; margin-bottom: 16px;">Quick Questions</h2>
           <h3>How does the LKR 5,000 pricing work?</h3>
           <p>LKR 5,000 covers up to 100 guests, including your unlisted couple URL, 3D opening, ceremony schedule, and Google Map. For more than 100 guests, we agree the price with you on WhatsApp.</p>
           <h3>Can we use our own couple photo instead of the pattern cover?</h3>

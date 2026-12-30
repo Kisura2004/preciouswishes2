@@ -602,7 +602,13 @@ export default function Home() {
                           <span className="text-[10px] sm:text-[11px] font-mono font-bold text-amber-900 tracking-wider">
                             No. {String(index + 1).padStart(2, '0')}
                           </span>
-                          <span className="text-[10px] sm:text-[11px] font-medium text-stone-500 uppercase tracking-wide truncate">
+                          <span
+                            className={`text-[10px] sm:text-[11px] font-medium text-stone-500 uppercase tracking-wide ${
+                              template.id === 'newyear-2027-coupe' || template.occasion === 'new-year'
+                                ? 'leading-tight text-right'
+                                : 'truncate'
+                            }`}
+                          >
                             {template.id === 'newyear-2027-coupe' || template.occasion === 'new-year'
                               ? 'Happy New Year 2027'
                               : template.occasion}

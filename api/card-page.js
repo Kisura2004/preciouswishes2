@@ -376,7 +376,8 @@ function buildCardOgMetadata(slug, card, origin) {
   } else if (sender) {
     title = `${sender} sent you a special card | PreciousWishes`;
   }
-  const occasionNoun = occasion && occasion !== "general" && occasion !== "custom" ? occasion.replace(/-/g, " ") : "greeting";
+  const rawOcc = occasion.toLowerCase();
+  const occasionNoun = rawOcc === "newyear" || rawOcc === "new-year" ? "New Year" : occasion && occasion !== "general" && occasion !== "custom" ? occasion.replace(/-/g, " ") : "greeting";
   const description = recipient ? `Tap to break the wax seal and open this personalized ${occasionNoun} card crafted for ${recipient}${sender ? ` by ${sender}` : ""}.` : "Tap to break the wax seal, open your animated greeting card, and read the message waiting inside.";
   const ogParams = new URLSearchParams();
   ogParams.set("slug", slug);

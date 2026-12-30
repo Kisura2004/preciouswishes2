@@ -379,7 +379,7 @@ export default function WishCard({ defaultTheme, initialCard }: WishCardProps = 
             PreciousWishes
           </span>
           <span className="ml-1 text-[10px] bg-red-600/80 border-red-400/40 text-white font-extrabold px-2.5 py-0.5 rounded-full border uppercase tracking-widest">
-            Holiday Greetings
+            {selectedTheme === 'newyear' ? 'New Year 2027' : 'Holiday Greetings'}
           </span>
         </Link>
 
@@ -424,14 +424,20 @@ export default function WishCard({ defaultTheme, initialCard }: WishCardProps = 
                 <span className="text-amber-300">{currentDisplayName}</span>
                 <br />
                 <span className="bg-gradient-to-r from-red-400 via-amber-200 to-green-300 bg-clip-text text-transparent">
-                  Wished You Merry Christmas!
+                  {selectedTheme === 'newyear'
+                    ? 'Wished You a Happy New Year 2027!'
+                    : 'Wished You Merry Christmas!'}
                 </span>
               </h1>
               
               <p className="text-xs sm:text-sm text-stone-300 font-light max-w-lg mx-auto">
                 {!isOpened 
-                  ? 'A personalized seasonal greeting is waiting inside this festive card. Tap the envelope to unwrap your wish!'
-                  : 'Warm blessings, holiday peace, and festive cheer sent specially to you!'}
+                  ? (selectedTheme === 'newyear'
+                      ? 'A personalized New Year 2027 greeting is waiting inside this card. Tap the envelope to unwrap your wish!'
+                      : 'A personalized seasonal greeting is waiting inside this festive card. Tap the envelope to unwrap your wish!')
+                  : (selectedTheme === 'newyear'
+                      ? 'Warm wishes for fresh beginnings and bright days in 2027!'
+                      : 'Warm blessings, holiday peace, and festive cheer sent specially to you!')}
               </p>
             </div>
 
@@ -475,7 +481,9 @@ export default function WishCard({ defaultTheme, initialCard }: WishCardProps = 
 
                       <div className="space-y-1">
                         <span className="text-[11px] uppercase tracking-widest text-amber-300 font-bold block">
-                          Special Holiday Delivery {festivalYear}
+                          {selectedTheme === 'newyear'
+                            ? 'Special New Year Delivery 2027'
+                            : `Special Holiday Delivery ${festivalYear}`}
                         </span>
                         <h2 className="text-xl sm:text-2xl font-serif text-white font-semibold">
                           From: <span className="underline decoration-amber-400 decoration-2">{currentDisplayName}</span>
@@ -509,7 +517,7 @@ export default function WishCard({ defaultTheme, initialCard }: WishCardProps = 
                       </div>
                       <div className="flex items-center gap-1.5">
                         <span className="text-[11px] font-mono tracking-widest text-amber-300 uppercase font-bold flex items-center gap-1.5">
-                          <span>Holiday Blessing {festivalYear}</span>
+                          <span>{selectedTheme === 'newyear' ? 'New Year Blessing 2027' : `Holiday Blessing ${festivalYear}`}</span>
                         </span>
                       </div>
                       <div className="flex items-center gap-2 cursor-pointer hover:scale-110 transition">
@@ -529,11 +537,15 @@ export default function WishCard({ defaultTheme, initialCard }: WishCardProps = 
                       </p>
                       
                       <h3 className="text-2xl sm:text-3xl font-serif text-white font-bold leading-snug">
-                        "{currentDisplayName} wished you a warm, joyful & blessed Merry Christmas!"
+                        {selectedTheme === 'newyear'
+                          ? `"${currentDisplayName} wished you a joyful, bright & blessed Happy New Year 2027!"`
+                          : `"${currentDisplayName} wished you a warm, joyful & blessed Merry Christmas!"`}
                       </h3>
 
                       <p className="text-xs sm:text-sm text-stone-200 font-light leading-relaxed max-w-md mx-auto pt-1">
-                        {activeWish?.customMessage || 'May your holidays sparkle with moments of love, laughter, and goodwill. Wishing you warmth in your home, joy in your heart, and peace throughout the coming New Year.'}
+                        {activeWish?.customMessage || (selectedTheme === 'newyear'
+                          ? 'Here’s to fresh beginnings, good health, and joyful days worth remembering throughout 2027.'
+                          : 'May your holidays sparkle with moments of love, laughter, and goodwill. Wishing you warmth in your home, joy in your heart, and peace throughout the coming New Year.')}
                       </p>
                     </div>
 

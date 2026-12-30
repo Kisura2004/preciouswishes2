@@ -1003,9 +1003,7 @@ export function WeddingOpeningCurtain({
             alt=""
             decoding="async"
             fetchPriority="high"
-            className={`absolute inset-y-0 left-0 w-[200%] max-w-none h-full ${
-              embeddedPreview ? 'object-contain bg-[#F7F3EC] object-center' : 'object-cover object-center'
-            } transition-opacity duration-300 ${
+            className={`absolute inset-y-0 left-0 w-[200%] max-w-none h-full object-cover object-center transition-opacity duration-300 ${
               imageReady ? 'opacity-100' : 'opacity-0'
             }`}
           />
@@ -1041,9 +1039,7 @@ export function WeddingOpeningCurtain({
             alt=""
             decoding="async"
             fetchPriority="high"
-            className={`absolute inset-y-0 -left-full w-[200%] max-w-none h-full ${
-              embeddedPreview ? 'object-contain bg-[#F7F3EC] object-center' : 'object-cover object-center'
-            } transition-opacity duration-300 ${
+            className={`absolute inset-y-0 -left-full w-[200%] max-w-none h-full object-cover object-center transition-opacity duration-300 ${
               imageReady ? 'opacity-100' : 'opacity-0'
             }`}
           />
