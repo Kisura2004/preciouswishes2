@@ -427,9 +427,6 @@ export default function BellevueAdmin() {
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0C110F] via-[#0C110F]/30 to-[#0C110F]/45" />
-                <div className="absolute inset-x-0 top-5 flex justify-center">
-                  <BellevueWordmark variant="gold" className="h-14 w-auto drop-shadow" />
-                </div>
               </div>
 
               {/* Ivory Stationery Card */}

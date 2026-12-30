@@ -136,21 +136,24 @@ export default function BellevueGuestCard() {
       />
       <div className="fixed inset-0 bg-gradient-to-b from-[#0C110F]/80 via-[#0C110F]/65 to-[#0C110F]/92 pointer-events-none" />
 
-      {/* Minimal Top Bar */}
-      <header className="relative z-10 px-5 sm:px-8 h-16 flex items-center justify-between">
-        <span className="text-[10px] uppercase tracking-[0.26em] text-[#DFBA62]">
-          Ambewela · Sri Lanka
-        </span>
-        {card.musicTrack && card.musicTrack !== 'none' && opened && (
-          <button
-            type="button"
-            onClick={toggleAudio}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#C89B3C]/50 bg-[#0F1412]/70 text-[#DFBA62] text-[11px] uppercase tracking-[0.14em] cursor-pointer"
-          >
-            {playing ? <Volume2 size={14} /> : <VolumeX size={14} />}
-            <span>{playing ? 'Sound On' : 'Sound Off'}</span>
-          </button>
-        )}
+      {/* Top Bar with Exact Bellevue Logo */}
+      <header className="relative z-10 px-5 sm:px-8 py-4 flex items-center justify-between gap-4 border-b border-[#C89B3C]/20 bg-[#0F1412]/80 backdrop-blur-sm">
+        <BellevueWordmark variant="gold" className="h-12 sm:h-14 w-auto shrink-0" />
+        <div className="flex items-center gap-3 shrink-0">
+          <span className="hidden sm:inline text-[10px] uppercase tracking-[0.26em] text-[#DFBA62]">
+            Ambewela · Sri Lanka
+          </span>
+          {card.musicTrack && card.musicTrack !== 'none' && opened && (
+            <button
+              type="button"
+              onClick={toggleAudio}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#C89B3C]/50 bg-[#0F1412]/70 text-[#DFBA62] text-[11px] uppercase tracking-[0.14em] cursor-pointer"
+            >
+              {playing ? <Volume2 size={14} /> : <VolumeX size={14} />}
+              <span>{playing ? 'Sound On' : 'Sound Off'}</span>
+            </button>
+          )}
+        </div>
       </header>
 
       <main className="relative z-10 flex-1 flex items-center justify-center px-4 sm:px-6 py-8 sm:py-12">
@@ -161,10 +164,6 @@ export default function BellevueGuestCard() {
             onClick={handleOpenCard}
             className="group w-full max-w-md bg-[#111714]/95 border border-[#C89B3C]/65 p-8 sm:p-12 text-center space-y-8 shadow-2xl cursor-pointer transition hover:border-[#DFBA62]"
           >
-            <div className="flex justify-center">
-              <BellevueWordmark variant="gold" className="h-16 sm:h-20 w-auto" />
-            </div>
-
             <div className="space-y-2">
               <p className="text-[11px] uppercase tracking-[0.26em] text-[#DFBA62]">
                 {occCfg.label}
@@ -187,10 +186,6 @@ export default function BellevueGuestCard() {
         ) : (
           /* Revealed Warm Ivory Cotton Card */
           <div className="w-full max-w-xl space-y-6 animate-fadeIn">
-            <div className="flex justify-center">
-              <BellevueWordmark variant="gold" className="h-14 w-auto" />
-            </div>
-
             <article className="bg-[#FAF7F0] text-[#1C1A17] border border-[#D4C4A2] p-2.5 sm:p-3 shadow-2xl">
               <div className="border border-[#C89B3C]/50 px-6 sm:px-10 py-10 sm:py-12 text-center space-y-5">
                 <p className="text-[11px] uppercase tracking-[0.24em] text-[#6B5A3A]">
