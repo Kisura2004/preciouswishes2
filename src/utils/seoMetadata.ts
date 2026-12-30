@@ -953,7 +953,7 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
           "name": "How does the LKR 5,000 pricing work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "One flat LKR 5,000 commission includes your unlisted couple URL, 3D opening, ceremony schedule, Google Map, and up to 100 guest entries (+LKR 5,000 per extra 100 entries)."
+            "text": "LKR 5,000 covers up to 100 guests, including your unlisted couple URL, 3D opening, ceremony schedule, and Google Map. For more than 100 guests, we agree the price with you on WhatsApp."
           }
         },
         {

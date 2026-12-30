@@ -1301,13 +1301,13 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
 
         <section id="pricing" style="margin-top: 36px; background: #fffdf8; border: 1px solid #b6893b; padding: 28px;">
           <h2 style="font-size: 26px; font-weight: bold; font-family: serif; margin-bottom: 8px;">Commission: 5,000 for up to 100 Guest Entries</h2>
-          <p style="font-size: 14px; color: #57534e;">One-time commission per celebration covering up to 100 invited guest entries imported from your seating spreadsheet, your private URL (preciouswishes.com/yourname), default parting pattern or custom photo opening, Google Map view, calendar saving, live RSVP spreadsheet export, and completely ad-free search-excluded privacy. Larger celebrations scale cleanly at 5,000 per additional 100 entries.</p>
+          <p style="font-size: 14px; color: #57534e;">One-time commission per celebration covering up to 100 invited guest entries imported from your seating spreadsheet, your private URL (preciouswishes.com/yourname), default parting pattern or custom photo opening, Google Map view, calendar saving, live RSVP spreadsheet export, and completely ad-free search-excluded privacy. More than 100 guests? Message us on WhatsApp and we'll agree a price.</p>
         </section>
 
         <section id="faq" style="margin-top: 36px;">
           <h2 style="font-size: 26px; font-weight: bold; font-family: serif; margin-bottom: 12px;">Quick Questions</h2>
           <h3>How does the LKR 5,000 pricing work?</h3>
-          <p>One flat LKR 5,000 commission includes your unlisted couple URL, 3D opening, ceremony schedule, Google Map, and up to 100 guest entries (+LKR 5,000 per extra 100 entries).</p>
+          <p>LKR 5,000 covers up to 100 guests, including your unlisted couple URL, 3D opening, ceremony schedule, and Google Map. For more than 100 guests, we agree the price with you on WhatsApp.</p>
           <h3>Can we use our own couple photo instead of the pattern cover?</h3>
           <p>Yes. Every URL defaults to a fast Sri Lankan cultural pattern opening, and you can switch anytime to a WebP-optimized couple portrait.</p>
           <h3>Can one link cover both Poruwa and Homecoming?</h3>
@@ -1596,7 +1596,7 @@ export function renderHtmlWithSeo(reqPath: string, rawHtml: string, hostHeader?:
   // Standalone SEO isolation for /weddings: remove free-card/ad-network head tags, add hreflang & swap preloads
   if ((cleanPath || "/") === "/weddings") {
     html = html
-      .replace('href="/logo.webp"', 'imagesrcset="/assets/weddings/kandyan-couple-cartoon-480w.webp 480w, /assets/weddings/kandyan-couple-cartoon-800w.webp 800w, /assets/weddings/kandyan-couple-cartoon.webp 1200w" imagesizes="(max-width: 640px) 92vw, (max-width: 1024px) 80vw, 540px" fetchpriority="high"')
+      .replace('href="/logo.webp"', 'imagesrcset="/assets/weddings/weddings-hero-kandyan-suite-480w.webp 480w, /assets/weddings/weddings-hero-kandyan-suite-800w.webp 800w, /assets/weddings/weddings-hero-kandyan-suite.webp 1200w" imagesizes="(max-width: 640px) 92vw, (max-width: 1024px) 80vw, 540px" fetchpriority="high"')
       .replace(/<meta property="og:locale" content="[^"]*"\s*\/>/i, '<meta property="og:locale" content="en_LK" />')
       .replace(/<link rel="alternate"[^>]*llms\.txt[^>]*>\s*/i, '')
       .replace(/<meta name="google-adsense-account"[^>]*>\s*/i, '')
