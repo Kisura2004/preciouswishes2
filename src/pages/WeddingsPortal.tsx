@@ -284,7 +284,7 @@ export default function WeddingsPortal() {
     title: 'Digital Wedding Invitations Sri Lanka | PreciousWeddings',
     rawTitle: true,
     description:
-      'Digital wedding invitations for Kandyan, Traditional, Western & Military weddings in Sri Lanka. Private table RSVP & map—5,000 LKR per 100 guests.',
+      'Digital wedding invitations for Kandyan, Traditional, Western & Military weddings in Sri Lanka. Private table RSVP & map—LKR 5,000 for up to 100 guests (more than 100 is negotiable).',
     rawDescription: true,
     keywords:
       'Sri Lankan wedding invitations, Kandyan wedding website, Poruwa Nekath digital invitation, Sri Lanka wedding RSVP site, military sabre arch wedding invitation',
@@ -402,7 +402,7 @@ export default function WeddingsPortal() {
                   onClick={(e) => scrollToSection(e, 'pricing')}
                   className="uppercase tracking-[0.12em] font-medium text-[#1F1B18] hover:text-[#5A1221] underline underline-offset-4 decoration-1 decoration-[#9A7B45] transition whitespace-nowrap"
                 >
-                  LKR 5,000 / 100 guests
+                  LKR 5,000 · Up to 100 Guests
                 </a>
                 <span aria-hidden="true" className="text-[#9A7B45]">·</span>
                 <span>Venue Maps &amp; Nekath</span>

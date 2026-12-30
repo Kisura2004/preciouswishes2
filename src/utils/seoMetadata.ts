@@ -137,9 +137,9 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
   },
   '/weddings': {
     title: 'Digital Wedding Invitations Sri Lanka',
-    description: 'Digital wedding invitations for Kandyan, Traditional, Western & Military weddings in Sri Lanka. Private table RSVP & map—5,000 LKR per 100 guests.',
+    description: 'Digital wedding invitations for Kandyan, Traditional, Western & Military weddings in Sri Lanka. Private table RSVP & map—LKR 5,000 for up to 100 guests (more than 100 is negotiable).',
     exactTitle: 'Digital Wedding Invitations Sri Lanka | PreciousWeddings',
-    exactDescription: 'Digital wedding invitations for Kandyan, Traditional, Western & Military weddings in Sri Lanka. Private table RSVP & map—5,000 LKR per 100 guests.',
+    exactDescription: 'Digital wedding invitations for Kandyan, Traditional, Western & Military weddings in Sri Lanka. Private table RSVP & map—LKR 5,000 for up to 100 guests (more than 100 is negotiable).',
     siteName: 'PreciousWeddings',
     keywords: 'Sri Lankan wedding invitations, custom digital wedding invitation, Kandyan wedding website, Poruwa Nekath digital invitation, Sri Lanka wedding RSVP site, wedding invitation with photo gallery, military sabre arch wedding invitation, Gedara Yaama homecoming invite',
     canonicalPath: '/weddings',
@@ -698,7 +698,7 @@ export function getBlogSeoTitle(slug: string, fallbackTitle: string): string {
 const COMMON_FAQS = [
   {
     q: "Is PreciousWishes free to use?",
-    a: "Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles are unlocked via a short sponsor clip. PreciousWeddings (/weddings) offers bespoke digital wedding invitations at LKR 5,000 per 100 guest entries."
+    a: "Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles are unlocked via a short sponsor clip. PreciousWeddings (/weddings) offers bespoke digital wedding invitations at LKR 5,000 for up to 100 guests (more than 100 is negotiable)."
   },
   {
     q: "Do recipients need an app or account?",
@@ -738,7 +738,7 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
           "height": 192
         },
         "image": `${BASE_APEX_URL}/preview-banner.png`,
-        "description": "PreciousWishes offers free 3D greeting cards and Quick Wish with zero sign-up, Doodles unlocked via a short sponsor clip, and PreciousWeddings digital wedding invitations at LKR 5,000 per 100 guest entries.",
+        "description": "PreciousWishes offers free 3D greeting cards and Quick Wish with zero sign-up, Doodles unlocked via a short sponsor clip, and PreciousWeddings digital wedding invitations at LKR 5,000 for up to 100 guests (more than 100 is negotiable).",
         "contactPoint": {
           "@type": "ContactPoint",
           "email": "hello@preciouswishes.com",
@@ -1473,7 +1473,7 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
           "name": "How much does PreciousWishes cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Standard 3D greeting cards and Quick Wish are free with no ads and zero sign-up. Doodles unlock via one short sponsor clip per draft. PreciousWeddings digital wedding invitations on /weddings are LKR 5,000 per 100 guest entries."
+            "text": "Standard 3D greeting cards and Quick Wish are free with no ads and zero sign-up. Doodles unlock via one short sponsor clip per draft. PreciousWeddings digital wedding invitations on /weddings are LKR 5,000 for up to 100 guests (more than 100 is negotiable)."
           }
         },
         {

@@ -205,7 +205,7 @@ export default function WishCard({ defaultTheme, initialCard }: WishCardProps = 
       // 3. Default state
       setActiveWish({
         id: 'default',
-        senderName: 'Santa & PreciousWishes',
+        senderName: selectedTheme === 'newyear' ? 'PreciousWishes' : 'Santa & PreciousWishes',
         theme: 'christmas'
       });
       setSelectedTheme(computedInitialTheme);
@@ -278,42 +278,119 @@ export default function WishCard({ defaultTheme, initialCard }: WishCardProps = 
     window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
   };
 
-  const currentDisplayName = activeWish?.senderName || 'Someone special';
+  const currentDisplayName =
+    selectedTheme === 'newyear' && activeWish?.senderName === 'Santa & PreciousWishes'
+      ? 'PreciousWishes'
+      : activeWish?.senderName || 'Someone special';
 
   const isSharedRecipientCard = Boolean(activeWish && activeWish.id !== 'default');
 
   useDocumentMetadata({
     title: isSharedRecipientCard
-      ? (currentRecipient
-          ? `A special card for ${currentRecipient}${currentDisplayName && currentDisplayName !== 'Someone special' ? ` from ${currentDisplayName}` : ''}`
-          : currentDisplayName && currentDisplayName !== 'A Caring Friend'
-            ? `You received a 3D musical card from ${currentDisplayName}`
-            : `A special card just for you`)
-      : "Free Holiday Cards & Celebration Wishes",
+      ? (selectedTheme === 'newyear'
+          ? `Happy New Year 2027${currentRecipient ? ` for ${currentRecipient}` : ''}${currentDisplayName && currentDisplayName !== 'Someone special' ? ` from ${currentDisplayName}` : ''}`
+          : currentRecipient
+            ? `A special card for ${currentRecipient}${currentDisplayName && currentDisplayName !== 'Someone special' ? ` from ${currentDisplayName}` : ''}`
+            : currentDisplayName && currentDisplayName !== 'A Caring Friend'
+              ? `You received a 3D musical card from ${currentDisplayName}`
+              : `A special card just for you`)
+      : (selectedTheme === 'newyear' ? "Happy New Year 2027 Wishes & Cards" : "Free Holiday Cards & Celebration Wishes"),
     description: isSharedRecipientCard
-      ? "Tap to break the wax seal and open your animated greeting card."
-      : "Create and send warm, interactive celebration greeting wish cards. Tap to open the envelope and send your own wish!",
-    keywords: "christmas wish card, merry christmas wish, interactive christmas card, free wish sender, holiday greeting",
+      ? (selectedTheme === 'newyear'
+          ? `Tap to open this Happy New Year 2027 wish from ${currentDisplayName}.`
+          : "Tap to break the wax seal and open your animated greeting card.")
+      : (selectedTheme === 'newyear'
+          ? "Create and send Happy New Year 2027 digital greeting cards with instant share links."
+          : "Create and send warm, interactive celebration greeting wish cards. Tap to open the envelope and send your own wish!"),
+    keywords: "christmas wish card, merry christmas wish, new year 2027 card, interactive holiday card, free wish sender",
     ogImage: initialCard
-      ? `https://preciouswishes.com/api/og?slug=${encodeURIComponent(initialCard.slug)}&r=${encodeURIComponent(currentRecipient || '')}&s=${encodeURIComponent(currentDisplayName || '')}&occ=christmas`
+      ? `https://preciouswishes.com/api/og?slug=${encodeURIComponent(initialCard.slug)}&r=${encodeURIComponent(currentRecipient || '')}&s=${encodeURIComponent(currentDisplayName || '')}&theme=${selectedTheme === 'newyear' ? 'newyear' : 'christmas'}&occ=${selectedTheme === 'newyear' ? 'newyear' : 'christmas'}`
       : 'https://preciouswishes.com/og-envelope.png',
     noindex: isSharedRecipientCard
   });
 
   // Render Theme Centerpiece Graphic using pristine vector artwork
-  const renderCenterpieceIllustration = () => (
-    <div className="relative flex flex-col items-center justify-center py-2 animate-fadeIn">
-      {/* High-Quality Christmas Tree Centerpiece with Glowing Baubles and Star */}
-      <HighQualityChristmasTreeSvg size={156} twinkle={true} />
-      <div className="flex items-center justify-center gap-3 pt-3">
-        <ChristmasHollySvg size={24} />
-        <span className="text-[11px] font-mono tracking-widest text-amber-300 uppercase font-bold">
-          Warm Season's Blessings {festivalYear}
-        </span>
-        <ChristmasHollySvg size={24} />
+  const renderCenterpieceIllustration = () => {
+    if (selectedTheme === 'newyear') {
+      return (
+        <div className="relative flex flex-col items-center justify-center py-2 animate-fadeIn">
+          {/* Champagne Coupes & Fireworks New Year 2027 SVG */}
+          <svg
+            width="160"
+            height="140"
+            viewBox="0 0 160 140"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-label="New Year 2027 fireworks and champagne toast"
+          >
+            {/* Fireworks bursts */}
+            <g stroke="#FBBF24" strokeWidth="1.8" strokeLinecap="round" opacity="0.9">
+              <line x1="34" y1="22" x2="34" y2="10" />
+              <line x1="34" y1="46" x2="34" y2="58" />
+              <line x1="16" y1="34" x2="8" y2="34" />
+              <line x1="52" y1="34" x2="60" y2="34" />
+              <line x1="21" y1="21" x2="14" y2="14" />
+              <line x1="47" y1="21" x2="54" y2="14" />
+              <line x1="21" y1="47" x2="14" y2="54" />
+              <line x1="47" y1="47" x2="54" y2="54" />
+            </g>
+            <g stroke="#FDE68A" strokeWidth="1.6" strokeLinecap="round" opacity="0.85">
+              <line x1="126" y1="20" x2="126" y2="10" />
+              <line x1="126" y1="42" x2="126" y2="52" />
+              <line x1="110" y1="31" x2="102" y2="31" />
+              <line x1="142" y1="31" x2="150" y2="31" />
+              <line x1="115" y1="20" x2="109" y2="14" />
+              <line x1="137" y1="20" x2="143" y2="14" />
+              <line x1="115" y1="42" x2="109" y2="48" />
+              <line x1="137" y1="42" x2="143" y2="48" />
+            </g>
+            <circle cx="80" cy="22" r="2.5" fill="#FDE68A" />
+            <circle cx="68" cy="36" r="1.8" fill="#F59E0B" />
+            <circle cx="92" cy="34" r="1.8" fill="#F59E0B" />
+            {/* Left champagne flute */}
+            <g transform="rotate(-12 66 96)">
+              <path d="M56 54 H76 L72 86 C71.5 91 60.5 91 60 86 Z" fill="#FDE68A" fillOpacity="0.22" stroke="#FBBF24" strokeWidth="2" />
+              <path d="M58 68 H74 L72 84 C71.5 89 60.5 89 60 84 Z" fill="#F59E0B" fillOpacity="0.72" />
+              <line x1="66" y1="90" x2="66" y2="120" stroke="#FBBF24" strokeWidth="2.2" />
+              <line x1="54" y1="120" x2="78" y2="120" stroke="#FBBF24" strokeWidth="2.4" strokeLinecap="round" />
+            </g>
+            {/* Right champagne flute */}
+            <g transform="rotate(12 94 96)">
+              <path d="M84 54 H104 L100 86 C99.5 91 88.5 91 88 86 Z" fill="#FDE68A" fillOpacity="0.22" stroke="#FBBF24" strokeWidth="2" />
+              <path d="M86 68 H102 L100 84 C99.5 89 88.5 89 88 84 Z" fill="#F59E0B" fillOpacity="0.72" />
+              <line x1="94" y1="90" x2="94" y2="120" stroke="#FBBF24" strokeWidth="2.2" />
+              <line x1="82" y1="120" x2="106" y2="120" stroke="#FBBF24" strokeWidth="2.4" strokeLinecap="round" />
+            </g>
+            {/* Sparkles & bubbles */}
+            <circle cx="80" cy="48" r="2.2" fill="#FEF3C7" />
+            <circle cx="74" cy="40" r="1.5" fill="#FDE68A" />
+            <circle cx="86" cy="41" r="1.5" fill="#FDE68A" />
+          </svg>
+          <div className="flex items-center justify-center gap-3 pt-2">
+            <span className="w-6 h-px bg-amber-300/60" />
+            <span className="text-[11px] font-mono tracking-widest text-amber-300 uppercase font-bold">
+              Happy New Year 2027
+            </span>
+            <span className="w-6 h-px bg-amber-300/60" />
+          </div>
+        </div>
+      );
+    }
+
+    return (
+      <div className="relative flex flex-col items-center justify-center py-2 animate-fadeIn">
+        {/* High-Quality Christmas Tree Centerpiece with Glowing Baubles and Star */}
+        <HighQualityChristmasTreeSvg size={156} twinkle={true} />
+        <div className="flex items-center justify-center gap-3 pt-3">
+          <ChristmasHollySvg size={24} />
+          <span className="text-[11px] font-mono tracking-widest text-amber-300 uppercase font-bold">
+            Warm Season's Blessings {festivalYear}
+          </span>
+          <ChristmasHollySvg size={24} />
+        </div>
       </div>
-    </div>
-  );
+    );
+  };
 
   return (
     <div className="min-h-screen bg-[#0c121c] text-stone-100 font-sans selection:bg-orange-500 selection:text-white relative overflow-x-hidden">
@@ -463,10 +540,21 @@ export default function WishCard({ defaultTheme, initialCard }: WishCardProps = 
                   {/* Envelope Body */}
                   <div className="relative bg-gradient-to-b from-[#851818] via-[#630f14] to-[#40080c] border-amber-400/50 border-2 rounded-3xl p-8 sm:p-12 shadow-2xl overflow-hidden flex flex-col items-center justify-center min-h-[380px] text-center">
                     
-                    <div className="absolute top-4 left-4 select-none opacity-90"><GoldenBellClusterSvg size={28} /></div>
-                    <div className="absolute top-4 right-4 select-none opacity-90"><ChristmasHollySvg size={26} /></div>
-                    <div className="absolute bottom-4 left-6 select-none opacity-90"><HighQualityChristmasTreeSvg size={44} twinkle={false} /></div>
-                    <div className="absolute bottom-4 right-6 select-none opacity-90"><GoldenBellClusterSvg size={28} /></div>
+                    {selectedTheme === 'newyear' ? (
+                      <>
+                        <div className="absolute top-5 left-5 w-2 h-2 rounded-full bg-amber-300/80" />
+                        <div className="absolute top-5 right-5 w-2 h-2 rounded-full bg-amber-300/80" />
+                        <div className="absolute bottom-5 left-6 w-2 h-2 rounded-full bg-amber-300/60" />
+                        <div className="absolute bottom-5 right-6 w-2 h-2 rounded-full bg-amber-300/60" />
+                      </>
+                    ) : (
+                      <>
+                        <div className="absolute top-4 left-4 select-none opacity-90"><GoldenBellClusterSvg size={28} /></div>
+                        <div className="absolute top-4 right-4 select-none opacity-90"><ChristmasHollySvg size={26} /></div>
+                        <div className="absolute bottom-4 left-6 select-none opacity-90"><HighQualityChristmasTreeSvg size={44} twinkle={false} /></div>
+                        <div className="absolute bottom-4 right-6 select-none opacity-90"><GoldenBellClusterSvg size={28} /></div>
+                      </>
+                    )}
 
                     {/* Ribbon Stripe */}
                     <div className="absolute top-0 bottom-0 left-1/2 w-8 -translate-x-1/2 bg-gradient-to-r from-amber-500 via-yellow-300 to-amber-600 opacity-20 pointer-events-none" />
@@ -513,7 +601,7 @@ export default function WishCard({ defaultTheme, initialCard }: WishCardProps = 
                     {/* Decorative Header */}
                     <div className="relative z-10 flex items-center justify-between border-b border-amber-400/20 pb-4">
                       <div className="flex items-center gap-2 cursor-pointer hover:scale-110 transition">
-                        <GoldenBellClusterSvg size={24} />
+                        {selectedTheme === 'newyear' ? <span className="text-amber-300 font-serif text-lg">✦</span> : <GoldenBellClusterSvg size={24} />}
                       </div>
                       <div className="flex items-center gap-1.5">
                         <span className="text-[11px] font-mono tracking-widest text-amber-300 uppercase font-bold flex items-center gap-1.5">
@@ -521,7 +609,7 @@ export default function WishCard({ defaultTheme, initialCard }: WishCardProps = 
                         </span>
                       </div>
                       <div className="flex items-center gap-2 cursor-pointer hover:scale-110 transition">
-                        <ChristmasHollySvg size={22} />
+                        {selectedTheme === 'newyear' ? <span className="text-amber-300 font-serif text-lg">✦</span> : <ChristmasHollySvg size={22} />}
                       </div>
                     </div>
 

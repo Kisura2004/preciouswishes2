@@ -115,7 +115,7 @@ export const KEYWORD_CONFIGS_SERVER: Record<string, KeywordServerConfig> = {
       { title: "Keep Mobile Reading Comfortable", desc: "Aim for 25 to 70 words of focused, meaningful sentiment so your message can be enjoyed in a single unhurried view on smartphone screens." }
     ],
     faqs: [
-      { q: "Is this greeting card generator free?", a: "Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles unlock via a short sponsor clip, and PreciousWeddings offers bespoke digital wedding invitations at LKR 5,000 per 100 guest entries." },
+      { q: "Is this greeting card generator free?", a: "Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles unlock via a short sponsor clip, and PreciousWeddings offers bespoke digital wedding invitations at LKR 5,000 for up to 100 guests (more than 100 is negotiable)." },
       { q: "How do shareable links work for sending greeting cards?", a: "When you finalize your card, we encode your design parameters into an ultra-short link. Anyone who taps the link sees an interactive 3D unboxing envelope animation directly in their browser without installing an app." },
       { q: "Do you store our personal messages or card data?", a: "Shared card data is stored solely to serve your private unlisted share link (marked noindex), is never sold, and is never publicly indexed. Legacy URL-encoded links also continue working directly in the browser." },
       { q: "Can I add custom background music to the card?", a: "Yes! You can choose from our ambient procedural soundscapes or upload your own favorite MP3 audio track to give your card a truly personal soundtrack." }
@@ -302,8 +302,8 @@ export const KEYWORD_CONFIGS_SERVER: Record<string, KeywordServerConfig> = {
       { title: "Match Theme to Your Ceremony", desc: "Choose Kandyan, Traditional, Western, or Military aesthetics inside PreciousWeddings, or customize free 3D wedding cards in our Studio." }
     ],
     faqs: [
-      { q: "How does the WhatsApp wedding invitation with RSVP work?", a: "PreciousWeddings generates a clean short link you can paste into WhatsApp. Guests open your 3D animated invitation in any browser and submit their RSVP instantly. PreciousWeddings is a paid service at LKR 5,000 per 100 guest entries (see /weddings)." },
-      { q: "Can I also design free 3D wedding greeting cards?", a: "Yes! Wedding greeting cards and congratulations cards in the PreciousWishes Studio are free with zero sign-up, while the full PreciousWeddings invitation, table seating, and RSVP management service on /weddings is LKR 5,000 per 100 guest entries." }
+      { q: "How does the WhatsApp wedding invitation with RSVP work?", a: "PreciousWeddings generates a clean short link you can paste into WhatsApp. Guests open your 3D animated invitation in any browser and submit their RSVP instantly. PreciousWeddings is a paid service at LKR 5,000 for up to 100 guests (more than 100 is negotiable) (see /weddings)." },
+      { q: "Can I also design free 3D wedding greeting cards?", a: "Yes! Wedding greeting cards and congratulations cards in the PreciousWishes Studio are free with zero sign-up, while the full PreciousWeddings invitation, table seating, and RSVP management service on /weddings is LKR 5,000 for up to 100 guests (more than 100 is negotiable)." }
     ]
   },
   "anniversary-wishes": {
@@ -425,7 +425,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
           Handcrafted Digital Greeting Cards
         </h1>
         <p style="font-size: 17px; color: #57534e; text-align: center; max-width: 800px; margin: 0 auto 36px; font-weight: 300;">
-          PreciousWishes is a greeting card generator and online wish maker. Design personalized 3D folding cards, birthday wishes, congratulations cards, and holiday greetings with gentle ambient music and instant short links. Standard cards are free with zero sign-up; Doodles unlock via a short sponsor clip; PreciousWeddings invites are LKR 5,000 per 100 guest entries.
+          PreciousWishes is a greeting card generator and online wish maker. Design personalized 3D folding cards, birthday wishes, congratulations cards, and holiday greetings with gentle ambient music and instant short links. Standard cards are free with zero sign-up; Doodles unlock via a short sponsor clip; PreciousWeddings invites are LKR 5,000 for up to 100 guests (more than 100 is negotiable).
         </p>
 
         <!-- TOP KEYWORD LANDING SHORTCUTS -->
@@ -508,7 +508,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
           <div style="display: flex; flex-direction: column; gap: 14px; font-size: 14px; color: #44403c;">
             <div>
               <h3 style="font-size: 16px; font-weight: bold; color: #1c1917; margin: 0 0 4px 0;">Is PreciousWishes free to use?</h3>
-              <p style="margin: 0;">Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles are unlocked via a short sponsor clip. PreciousWeddings (/weddings) offers bespoke digital wedding invitations at LKR 5,000 per 100 guest entries.</p>
+              <p style="margin: 0;">Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles are unlocked via a short sponsor clip. PreciousWeddings (/weddings) offers bespoke digital wedding invitations at LKR 5,000 for up to 100 guests (more than 100 is negotiable).</p>
             </div>
             <div>
               <h3 style="font-size: 16px; font-weight: bold; color: #1c1917; margin: 0 0 4px 0;">Do recipients need an app or account?</h3>
@@ -1049,14 +1049,14 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
       ${headerHtml}
       <main style="max-width: 800px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
         <h1 style="font-size: 36px; font-weight: 300; text-align: center; font-family: serif; margin-bottom: 16px;">Transparent Pricing. Free Cards &amp; Bespoke Weddings.</h1>
-        <p style="font-size: 16px; color: #57534e; text-align: center; margin-bottom: 32px;">Standard 3D greeting cards and Quick Wish are free with no ads and zero sign-up. Optional Doodles unlock via one short sponsor clip per draft. PreciousWeddings bespoke digital wedding invitations are LKR 5,000 per 100 guest entries.</p>
+        <p style="font-size: 16px; color: #57534e; text-align: center; margin-bottom: 32px;">Standard 3D greeting cards and Quick Wish are free with no ads and zero sign-up. Optional Doodles unlock via one short sponsor clip per draft. PreciousWeddings bespoke digital wedding invitations are LKR 5,000 for up to 100 guests (more than 100 is negotiable).</p>
 
         <section style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px;">
           <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 12px;">Pricing Summary</h2>
           <ul style="padding-left: 20px; line-height: 2;">
             <li>Standard 3D Greeting Cards &amp; Quick Wish: Free ($0), no ads, zero sign-up</li>
             <li>Doodles (/doodles): Free after one short sponsor clip per doodle draft</li>
-            <li>PreciousWeddings Digital Wedding Invitations (/weddings): LKR 5,000 per 100 guest entries</li>
+            <li>PreciousWeddings Digital Wedding Invitations (/weddings): LKR 5,000 for up to 100 guests (more than 100 is negotiable)</li>
             <li>Shared card data is stored solely to render private unlisted share links (noindex) and never sold</li>
           </ul>
         </section>
@@ -1111,7 +1111,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
         <p>By accessing and using PreciousWishes.com, you agree to comply with these Terms of Service and applicable laws. PreciousWishes provides digital e-card creation tools for personal, non-commercial, non-profit, and celebratory communications.</p>
 
         <h2 style="font-size: 18px; font-weight: bold; margin-top: 20px;">2. Pricing &amp; Advertising Support Model</h2>
-        <p>Standard card templates, audio chimes, and viewing shared cards on PreciousWishes are free of charge with no ads. Optional Doodles are supported by a short third-party sponsor ad shown only when you choose to unlock and publish a doodle. PreciousWeddings digital wedding invitations are LKR 5,000 per 100 guest entries.</p>
+        <p>Standard card templates, audio chimes, and viewing shared cards on PreciousWishes are free of charge with no ads. Optional Doodles are supported by a short third-party sponsor ad shown only when you choose to unlock and publish a doodle. PreciousWeddings digital wedding invitations are LKR 5,000 for up to 100 guests (more than 100 is negotiable).</p>
 
         <h2 style="font-size: 18px; font-weight: bold; margin-top: 20px;">3. Intellectual Property Rights &amp; Limited License</h2>
         <p>All template designs, 3D envelope physics engines, and Web Audio synthesizers are proprietary property of PreciousWishes. User-authored messages remain the intellectual property of the author.</p>
@@ -1270,7 +1270,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
           <p style="margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center;">
             <a href="https://wa.me/94783790678?text=Hi%20PreciousWeddings!%20I%20would%20like%20to%20enquire%20about%20a%20digital%20wedding%20invitation%20package%20(LKR%205%2C000%20for%20up%20to%20100%20guests)." target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #25D366; color: #fff; padding: 12px 18px; border-radius: 2px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; text-decoration: none;">WhatsApp Enquiry</a>
             <a href="/weddings#preview" style="color: #1F1B18; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; text-decoration: underline;">Try Live Opening</a>
-            <a href="/weddings#pricing" style="color: #1F1B18; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; text-decoration: underline;">LKR 5,000 / 100 guests</a>
+            <a href="/weddings#pricing" style="color: #1F1B18; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; text-decoration: underline;">LKR 5,000 · Up to 100 Guests</a>
           </p>
           <div style="border: 1px solid #DDD5C7; background: #F7F3EC; padding: 12px; max-width: 540px;">
             <img src="/assets/weddings/weddings-hero-kandyan-suite.webp" srcset="/assets/weddings/weddings-hero-kandyan-suite-480w.webp 480w, /assets/weddings/weddings-hero-kandyan-suite-800w.webp 800w, /assets/weddings/weddings-hero-kandyan-suite.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 80vw, 540px" alt="PreciousWeddings Kandyan invitation suite with envelope, wax seal and digital invite on a phone" width="1200" height="1200" style="width: 100%; height: auto; display: block;" />

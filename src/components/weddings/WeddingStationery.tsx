@@ -997,7 +997,7 @@ export function WeddingOpeningCurtain({
         }}
         className={`absolute inset-y-0 left-0 w-1/2 overflow-hidden border-r ${spec.gateSeamColor} will-change-transform shadow-[inset_-18px_0_32px_rgba(0,0,0,0.18)]`}
       >
-        {showImageCover && (
+        {showImageCover && !embeddedPreview && (
           <img
             src={coverImageUrl}
             alt=""
@@ -1010,7 +1010,7 @@ export function WeddingOpeningCurtain({
         )}
         <div
           className={`absolute inset-0 pointer-events-none ${
-            showImageCover
+            showImageCover && !embeddedPreview
               ? 'bg-gradient-to-l from-black/40 via-black/25 to-black/35'
               : spec.isDark
               ? 'bg-gradient-to-r from-black/30 via-transparent to-black/10'
@@ -1033,7 +1033,7 @@ export function WeddingOpeningCurtain({
         }}
         className={`absolute inset-y-0 right-0 w-1/2 overflow-hidden border-l ${spec.gateSeamColor} will-change-transform shadow-[inset_18px_0_32px_rgba(0,0,0,0.18)]`}
       >
-        {showImageCover && (
+        {showImageCover && !embeddedPreview && (
           <img
             src={coverImageUrl}
             alt=""
@@ -1046,7 +1046,7 @@ export function WeddingOpeningCurtain({
         )}
         <div
           className={`absolute inset-0 pointer-events-none ${
-            showImageCover
+            showImageCover && !embeddedPreview
               ? 'bg-gradient-to-r from-black/40 via-black/25 to-black/35'
               : spec.isDark
               ? 'bg-gradient-to-l from-black/30 via-transparent to-black/10'

@@ -458,13 +458,14 @@ function buildCardOgMetadata(slug, card, origin) {
   }
   const rawOcc = occasion.toLowerCase();
   const occasionNoun = rawOcc === "newyear" || rawOcc === "new-year" ? "New Year" : occasion && occasion !== "general" && occasion !== "custom" ? occasion.replace(/-/g, " ") : "greeting";
-  const description = recipient ? `Tap to break the wax seal and open this personalized ${occasionNoun} card crafted for ${recipient}${sender ? ` by ${sender}` : ""}.` : "Tap to break the wax seal, open your animated greeting card, and read the message waiting inside.";
+  const isNewYear = rawOcc === "newyear" || rawOcc === "new-year";
+  const description = isNewYear ? `Tap to open this Happy New Year 2027 wish from ${sender || "someone special"}.` : recipient ? `Tap to break the wax seal and open this personalized ${occasionNoun} card crafted for ${recipient}${sender ? ` by ${sender}` : ""}.` : "Tap to break the wax seal, open your animated greeting card, and read the message waiting inside.";
   const ogParams = new URLSearchParams();
   ogParams.set("slug", slug);
   if (recipient) ogParams.set("r", recipient);
   if (sender) ogParams.set("s", sender);
   if (card?.themeId) ogParams.set("theme", card.themeId);
-  if (occasion) ogParams.set("occ", occasion);
+  if (occasion) ogParams.set("occ", isNewYear ? "newyear" : occasion);
   return {
     title,
     description,
