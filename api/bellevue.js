@@ -26,12 +26,12 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 ));
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-// api/_src/bellevue/cards.ts
-var cards_exports = {};
-__export(cards_exports, {
-  default: () => cards_default
+// api/_src/bellevue.ts
+var bellevue_exports = {};
+__export(bellevue_exports, {
+  default: () => handler
 });
-module.exports = __toCommonJS(cards_exports);
+module.exports = __toCommonJS(bellevue_exports);
 
 // src/lib/server/bellevueApiHandlers.ts
 var import_crypto = __toESM(require("crypto"), 1);
@@ -97,11 +97,23 @@ var memoryBellevueCards = /* @__PURE__ */ new Map();
 function getSecret() {
   return process.env.BELLEVUE_SESSION_SECRET || process.env.WEDDINGS_SESSION_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY || "pw-bellevue-ambewela-dev-secret";
 }
+function getExpectedCredentials() {
+  return {
+    username: (process.env.BELLEVUE_ADMIN_USER || "bellevueambewela").trim(),
+    password: process.env.BELLEVUE_ADMIN_PASSWORD || "bellevue1234"
+  };
+}
 function safeEqual(a, b) {
   const bufA = Buffer.from(a);
   const bufB = Buffer.from(b);
   if (bufA.length !== bufB.length) return false;
   return import_crypto.default.timingSafeEqual(bufA, bufB);
+}
+function signToken(username) {
+  const exp = Math.floor(Date.now() / 1e3) + SESSION_TTL_SECONDS;
+  const payload = Buffer.from(JSON.stringify({ role: "bellevue", username, exp })).toString("base64url");
+  const sig = import_crypto.default.createHmac("sha256", getSecret()).update(payload).digest("base64url");
+  return `${payload}.${sig}`;
 }
 function verifyToken(token) {
   if (!token || !token.includes(".")) return null;
@@ -133,6 +145,22 @@ function parseCookies(cookieHeader) {
 function isBellevueAuthenticated(req) {
   const cookies = parseCookies(req.headers?.cookie);
   return verifyToken(cookies[BELLEVUE_COOKIE]);
+}
+function setSessionCookie(res, token) {
+  const isProd = Boolean(process.env.VERCEL || process.env.NODE_ENV === "production");
+  const cookie = [
+    `${BELLEVUE_COOKIE}=${encodeURIComponent(token)}`,
+    "HttpOnly",
+    "Path=/",
+    "SameSite=Lax",
+    `Max-Age=${SESSION_TTL_SECONDS}`,
+    ...isProd && process.env.VERCEL ? ["Secure"] : []
+  ].join("; ");
+  res.setHeader("Set-Cookie", cookie);
+}
+function clearSessionCookie(res) {
+  const cookie = [`${BELLEVUE_COOKIE}=`, "HttpOnly", "Path=/", "SameSite=Lax", "Max-Age=0"].join("; ");
+  res.setHeader("Set-Cookie", cookie);
 }
 function slugifyGuestName(raw) {
   const base = String(raw || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48);
@@ -182,6 +210,38 @@ function readJsonBody(req) {
     }
   }
   return {};
+}
+async function handleBellevueAdmin(req, res) {
+  res.setHeader("Cache-Control", "no-store, max-age=0");
+  const action = String(req.query?.action || "").toLowerCase();
+  if (action === "me") {
+    const session = isBellevueAuthenticated(req);
+    if (!session) {
+      return res.status(401).json({ authenticated: false });
+    }
+    return res.status(200).json({ authenticated: true, role: "bellevue", username: session.username });
+  }
+  if (action === "logout" && req.method === "POST") {
+    clearSessionCookie(res);
+    return res.status(200).json({ ok: true });
+  }
+  if (action === "login" && req.method === "POST") {
+    const body = readJsonBody(req);
+    const username = String(body.username || "").trim();
+    const password = String(body.password || "");
+    const expected = getExpectedCredentials();
+    if (safeEqual(username, expected.username) && safeEqual(password, expected.password)) {
+      const token = signToken(expected.username);
+      setSessionCookie(res, token);
+      return res.status(200).json({
+        authenticated: true,
+        role: "bellevue",
+        username: expected.username
+      });
+    }
+    return res.status(401).json({ authenticated: false, error: "Invalid credentials." });
+  }
+  return res.status(400).json({ error: "Unknown action." });
 }
 async function handleBellevueCards(req, res) {
   res.setHeader("Cache-Control", "no-store, max-age=0");
@@ -289,6 +349,15 @@ async function handleBellevueCards(req, res) {
   return res.status(405).json({ error: "Method not allowed." });
 }
 
-// api/_src/bellevue/cards.ts
-var cards_default = handleBellevueCards;
+// api/_src/bellevue.ts
+async function handler(req, res) {
+  const resource = String(req.query?.resource || "").toLowerCase();
+  if (resource === "admin") {
+    return handleBellevueAdmin(req, res);
+  }
+  if (resource === "cards") {
+    return handleBellevueCards(req, res);
+  }
+  return res.status(404).json({ error: "Unknown Bellevue resource." });
+}
 if(module.exports&&typeof module.exports.default==='function'){const _d=module.exports.default;Object.assign(_d,module.exports);module.exports=_d;}
