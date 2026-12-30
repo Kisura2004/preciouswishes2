@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { Volume2, VolumeX, RotateCcw } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
-import { globalSynth } from '../utils/audioSynth';
 import {
   BELLEVUE_OCCASION_LIST,
   BellevueWordmark,
@@ -32,7 +31,6 @@ export default function BellevueGuestCard() {
   const [card, setCard] = useState<BellevueCard | null>(initialCard);
   const [loading, setLoading] = useState(!initialCard);
   const [opened, setOpened] = useState(false);
-  const [playing, setPlaying] = useState(false);
 
   useDocumentMetadata({
     title: card
@@ -65,35 +63,11 @@ export default function BellevueGuestCard() {
       });
     return () => {
       active = false;
-      globalSynth.stop();
     };
   }, [guestSlug, initialCard]);
 
   const handleOpenCard = () => {
     setOpened(true);
-    if (card?.musicTrack && card.musicTrack !== 'none' && !playing) {
-      try {
-        globalSynth.playMelody(card.musicTrack, 'chime');
-        setPlaying(true);
-      } catch {
-        // ignore audio errors
-      }
-    }
-  };
-
-  const toggleAudio = () => {
-    if (!card?.musicTrack || card.musicTrack === 'none') return;
-    if (playing) {
-      globalSynth.stop();
-      setPlaying(false);
-    } else {
-      try {
-        globalSynth.playMelody(card.musicTrack, 'chime');
-        setPlaying(true);
-      } catch {
-        // ignore
-      }
-    }
   };
 
   if (loading) {
@@ -122,7 +96,17 @@ export default function BellevueGuestCard() {
     typeof window !== 'undefined'
       ? window.location.href
       : `https://preciouswishes.com/bellevuechalets/${card.slug}`;
-  const shareMessage = `A personal note for ${card.guestName} from Bellevue Chalets by Pushella, Ambewela: ${currentUrl}`;
+  const shareMsgs: Record<string, string> = {
+    birthday: `Happy Birthday ${card.guestName}! Bellevue Chalets by Pushella sent you a birthday card: ${currentUrl}`,
+    honeymoon: `Congratulations ${card.guestName}! Warm honeymoon wishes from Bellevue Chalets by Pushella: ${currentUrl}`,
+    anniversary: `Happy Anniversary ${card.guestName}! A special note from Bellevue Chalets by Pushella: ${currentUrl}`,
+    welcome: `Welcome to Bellevue Chalets, ${card.guestName}! Open your personal welcome card: ${currentUrl}`,
+    'thank-you': `Thank you for staying with us, ${card.guestName}! A warm note from Bellevue Chalets by Pushella: ${currentUrl}`,
+    family: `Warm wishes for your stay, ${card.guestName}! Open your card from Bellevue Chalets by Pushella: ${currentUrl}`,
+  };
+  const shareMessage =
+    shareMsgs[card.occasion] ||
+    `A personal note for ${card.guestName} from Bellevue Chalets by Pushella, Ambewela: ${currentUrl}`;
 
   return (
     <div className="min-h-screen relative bg-[#0F1412] text-[#F4EFE4] font-sans overflow-x-clip flex flex-col">
@@ -143,16 +127,6 @@ export default function BellevueGuestCard() {
           <span className="hidden sm:inline text-[10px] uppercase tracking-[0.26em] text-[#DFBA62]">
             Ambewela · Sri Lanka
           </span>
-          {card.musicTrack && card.musicTrack !== 'none' && opened && (
-            <button
-              type="button"
-              onClick={toggleAudio}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#C89B3C]/50 bg-[#0F1412]/70 text-[#DFBA62] text-[11px] uppercase tracking-[0.14em] cursor-pointer"
-            >
-              {playing ? <Volume2 size={14} /> : <VolumeX size={14} />}
-              <span>{playing ? 'Sound On' : 'Sound Off'}</span>
-            </button>
-          )}
         </div>
       </header>
 

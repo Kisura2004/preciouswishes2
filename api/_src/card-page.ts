@@ -138,9 +138,9 @@ export default async function handler(req: any, res: any) {
       }
       const occMeta = BELLEVUE_OCCASIONS[blvCard.occasion] || BELLEVUE_OCCASIONS.welcome;
       const safeGuest = blvCard.guestName.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-      const pageTitle = `For ${safeGuest} | Bellevue Chalets by Pushella`;
-      const pageDesc = `${occMeta.ogLabel} from Bellevue Chalets by Pushella, Ambewela. Tap to open your personal greeting card.`;
-      const ogImg = `${origin}/api/og?brand=bellevue&r=${encodeURIComponent(blvCard.guestName)}&occ=bellevue-${encodeURIComponent(blvCard.occasion)}`;
+      const pageTitle = `${occMeta.ogLabel} for ${safeGuest} | Bellevue Chalets by Pushella`;
+      const pageDesc = occMeta.previewMsg(blvCard.guestName).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+      const ogImg = `${origin}/assets/bellevue/bellevue-link-preview.jpg`;
       const canonical = `${origin}/bellevuechalets/${encodeURIComponent(blvCard.slug)}`;
       const safeJson = JSON.stringify(blvCard).replace(/</g, '\\u003c');
 

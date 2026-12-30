@@ -86,12 +86,42 @@ function getSupabaseAdmin() {
 var BELLEVUE_COOKIE = "pw_bellevue_session";
 var SESSION_TTL_SECONDS = 60 * 60 * 12;
 var BELLEVUE_OCCASIONS = {
-  birthday: { label: "Birthday Wishes", ogLabel: "Birthday Wishes", accent: "#C89B3C" },
-  honeymoon: { label: "Honeymoon & Romance", ogLabel: "Honeymoon Retreat", accent: "#B88B4A" },
-  anniversary: { label: "Anniversary Celebration", ogLabel: "Anniversary Wishes", accent: "#C89B3C" },
-  welcome: { label: "Welcome to Bellevue Chalets", ogLabel: "Welcome to Ambewela", accent: "#5D7A5C" },
-  "thank-you": { label: "Thank You / Safe Travels", ogLabel: "Warm Gratitude", accent: "#8E9B7F" },
-  family: { label: "Family Getaway", ogLabel: "Special Celebration", accent: "#C89B3C" }
+  birthday: {
+    label: "Birthday Wishes",
+    ogLabel: "Birthday Wishes",
+    accent: "#C89B3C",
+    previewMsg: (g) => `Happy Birthday ${g}! Bellevue Chalets by Pushella sent you a birthday card. Tap to open it.`
+  },
+  honeymoon: {
+    label: "Honeymoon & Romance",
+    ogLabel: "Honeymoon Retreat",
+    accent: "#B88B4A",
+    previewMsg: (g) => `Congratulations ${g}! Warm honeymoon wishes from Bellevue Chalets by Pushella. Tap to open your card.`
+  },
+  anniversary: {
+    label: "Anniversary Celebration",
+    ogLabel: "Anniversary Wishes",
+    accent: "#C89B3C",
+    previewMsg: (g) => `Happy Anniversary ${g}! A special anniversary note from Bellevue Chalets by Pushella. Tap to open it.`
+  },
+  welcome: {
+    label: "Welcome to Bellevue Chalets",
+    ogLabel: "Welcome to Ambewela",
+    accent: "#5D7A5C",
+    previewMsg: (g) => `Welcome to Bellevue Chalets, ${g}! Open your personal welcome card from our Ambewela team.`
+  },
+  "thank-you": {
+    label: "Thank You / Safe Travels",
+    ogLabel: "Warm Gratitude",
+    accent: "#8E9B7F",
+    previewMsg: (g) => `Thank you for staying with us, ${g}! A warm note from Bellevue Chalets by Pushella. Tap to open it.`
+  },
+  family: {
+    label: "Family Getaway",
+    ogLabel: "Special Celebration",
+    accent: "#C89B3C",
+    previewMsg: (g) => `Warm wishes for your stay, ${g}! Open your personal card from Bellevue Chalets by Pushella.`
+  }
 };
 var memoryBellevueCards = /* @__PURE__ */ new Map();
 function getSecret() {
@@ -286,7 +316,7 @@ async function handleBellevueCards(req, res) {
     const message = String(body.message || "").trim().slice(0, 1e3);
     const chaletNote = String(body.chaletNote || "").trim().slice(0, 100);
     const signOff = String(body.signOff || "").trim().slice(0, 80) || "Bellevue Chalets by Pushella";
-    const musicTrack = String(body.musicTrack || "anniversary").trim().slice(0, 32);
+    const musicTrack = "none";
     const baseSlug = slugifyGuestName(guestName);
     let slug = baseSlug;
     let attempt = 1;

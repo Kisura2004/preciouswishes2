@@ -4,7 +4,6 @@ import { Copy, Check, ExternalLink, LogOut, Trash2, Send } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import {
   BELLEVUE_OCCASION_LIST,
-  BELLEVUE_MUSIC_OPTIONS,
   BellevueWordmark,
   IMessageIcon,
   WhatsAppIcon,
@@ -46,7 +45,6 @@ export default function BellevueAdmin() {
   const [message, setMessage] = useState(BELLEVUE_OCCASION_LIST[0].defaultMessage);
   const [chaletNote, setChaletNote] = useState('');
   const [signOff, setSignOff] = useState('Bellevue Chalets by Pushella');
-  const [musicTrack, setMusicTrack] = useState(BELLEVUE_OCCASION_LIST[0].defaultMusic);
 
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -102,7 +100,6 @@ export default function BellevueAdmin() {
     if (cfg) {
       setHeadline(cfg.defaultHeadline);
       setMessage(cfg.defaultMessage);
-      setMusicTrack(cfg.defaultMusic);
     }
   };
 
@@ -126,7 +123,7 @@ export default function BellevueAdmin() {
           message: message.trim(),
           chaletNote: chaletNote.trim(),
           signOff: signOff.trim(),
-          musicTrack,
+          musicTrack: 'none',
         }),
       });
       const data = await res.json();
@@ -168,8 +165,18 @@ export default function BellevueAdmin() {
     return `${origin}/bellevuechalets/${slug}`;
   };
 
-  const shareText = (card: BellevueCard) =>
-    `Dear ${card.guestName}, warm wishes from Bellevue Chalets by Pushella, Ambewela. Open your personal card here: ${getFullUrl(card.slug)}`;
+  const shareText = (card: BellevueCard) => {
+    const url = getFullUrl(card.slug);
+    const msgs: Record<string, string> = {
+      birthday: `Happy Birthday ${card.guestName}! Bellevue Chalets by Pushella sent you a birthday card: ${url}`,
+      honeymoon: `Congratulations ${card.guestName}! Warm honeymoon wishes from Bellevue Chalets by Pushella: ${url}`,
+      anniversary: `Happy Anniversary ${card.guestName}! A special note from Bellevue Chalets by Pushella: ${url}`,
+      welcome: `Welcome to Bellevue Chalets, ${card.guestName}! Open your personal welcome card: ${url}`,
+      'thank-you': `Thank you for staying with us, ${card.guestName}! A warm note from Bellevue Chalets by Pushella: ${url}`,
+      family: `Warm wishes for your stay, ${card.guestName}! Open your card from Bellevue Chalets by Pushella: ${url}`,
+    };
+    return msgs[card.occasion] || `Warm wishes for ${card.guestName} from Bellevue Chalets by Pushella, Ambewela: ${url}`;
+  };
 
   const handleCopy = (slug: string) => {
     navigator.clipboard?.writeText(getFullUrl(slug)).then(() => {
@@ -292,36 +299,18 @@ export default function BellevueAdmin() {
                 />
               </div>
 
-              {/* Chalet / Date & Music */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="space-y-1.5">
-                  <label className="block text-[11px] uppercase tracking-[0.18em] text-[#B8B1A2]">
-                    Chalet / Date (Optional)
-                  </label>
-                  <input
-                    type="text"
-                    value={chaletNote}
-                    onChange={(e) => setChaletNote(e.target.value)}
-                    placeholder="e.g. Chalet 02 · 30 Dec"
-                    className="w-full px-3.5 py-2.5 bg-[#0F1412] border border-[#2E3833] focus:border-[#C89B3C] text-[#F7F3EA] text-sm outline-none transition"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <label className="block text-[11px] uppercase tracking-[0.18em] text-[#B8B1A2]">
-                    Background Melody
-                  </label>
-                  <select
-                    value={musicTrack}
-                    onChange={(e) => setMusicTrack(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-[#0F1412] border border-[#2E3833] focus:border-[#C89B3C] text-[#F7F3EA] text-sm outline-none transition"
-                  >
-                    {BELLEVUE_MUSIC_OPTIONS.map((m) => (
-                      <option key={m.id} value={m.id}>
-                        {m.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+              {/* Chalet / Date */}
+              <div className="space-y-1.5">
+                <label className="block text-[11px] uppercase tracking-[0.18em] text-[#B8B1A2]">
+                  Chalet / Date (Optional)
+                </label>
+                <input
+                  type="text"
+                  value={chaletNote}
+                  onChange={(e) => setChaletNote(e.target.value)}
+                  placeholder="e.g. Chalet 02 · 30 Dec"
+                  className="w-full px-3.5 py-2.5 bg-[#0F1412] border border-[#2E3833] focus:border-[#C89B3C] text-[#F7F3EA] text-sm outline-none transition"
+                />
               </div>
 
               {/* Sign-off */}
