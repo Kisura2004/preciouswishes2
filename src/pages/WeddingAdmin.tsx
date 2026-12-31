@@ -164,6 +164,7 @@ export default function WeddingAdmin() {
 
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [adminUsername, setAdminUsername] = useState('Studio Admin');
+  const [adminRole, setAdminRole] = useState<string>('');
   const [weddings, setWeddings] = useState<WeddingWithStats[]>([]);
   const [loadingList, setLoadingList] = useState(false);
   const [activeView, setActiveView] = useState<'overview' | 'create'>('overview');
@@ -233,7 +234,7 @@ export default function WeddingAdmin() {
   const loadCardAnalytics = useCallback(async () => {
     setLoadingCardAnalytics(true);
     try {
-      const res = await fetch('/api/weddings/admin?action=card-analytics', {
+      const res = await fetch('/api/admin/analytics/cards', {
         credentials: 'include',
       });
       if (res.ok) {
@@ -247,7 +248,7 @@ export default function WeddingAdmin() {
     }
   }, []);
 
-  const loadWeddings = useCallback(async () => {
+  const loadWeddings = useCallback(async (roleOverride?: string) => {
     setLoadingList(true);
     try {
       const res = await fetch('/api/weddings/admin', { credentials: 'include' });
@@ -258,18 +259,21 @@ export default function WeddingAdmin() {
       if (res.ok) {
         const data = await res.json();
         setWeddings(Array.isArray(data.weddings) ? data.weddings : []);
-        loadCardAnalytics();
+        const effectiveRole = roleOverride || adminRole;
+        if (effectiveRole === 'main_admin') {
+          loadCardAnalytics();
+        }
       }
     } catch (err) {
       console.error('Failed to fetch weddings:', err);
     } finally {
       setLoadingList(false);
     }
-  }, [navigate, loadCardAnalytics]);
+  }, [navigate, loadCardAnalytics, adminRole]);
 
   useEffect(() => {
     let active = true;
-    fetch('/api/weddings/admin?action=me', { credentials: 'include' })
+    fetch('/api/admin/me', { credentials: 'include' })
       .then(async (res) => {
         if (!active) return;
         if (!res.ok) {
@@ -277,9 +281,15 @@ export default function WeddingAdmin() {
           return;
         }
         const data = await res.json();
+        const role = data?.role || data?.user?.role || '';
+        if (role !== 'weddings_admin' && role !== 'main_admin') {
+          navigate('/admin', { replace: true });
+          return;
+        }
         setAdminUsername(data.username || 'Studio Admin');
+        setAdminRole(role);
         setCheckingAuth(false);
-        await loadWeddings();
+        await loadWeddings(role);
       })
       .catch(() => {
         if (active) navigate('/admin', { replace: true });
@@ -291,7 +301,7 @@ export default function WeddingAdmin() {
 
   const handleSignOut = async () => {
     try {
-      await fetch('/api/weddings/admin?action=logout', {
+      await fetch('/api/admin/logout', {
         method: 'POST',
         credentials: 'include',
       });
@@ -846,7 +856,8 @@ export default function WeddingAdmin() {
               </div>
             </div>
 
-            {/* Privacy-Safe Card Creation Analytics (aggregate numbers only — zero saved card content) */}
+            {/* Privacy-Safe Card Creation Analytics — main_admin only */}
+            {adminRole === 'main_admin' && (
             <div className="bg-white rounded-3xl border border-stone-200/90 p-5 sm:p-6 shadow-2xs space-y-5">
               <div className="flex items-center justify-between gap-3">
                 <div>
@@ -1002,6 +1013,7 @@ export default function WeddingAdmin() {
                 </div>
               )}
             </div>
+            )}
 
             {/* All Weddings Table / List */}
             <div className="bg-white rounded-3xl border border-stone-200/90 shadow-xs overflow-hidden">

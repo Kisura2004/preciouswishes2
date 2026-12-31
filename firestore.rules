@@ -1,8 +1,91 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Explicitly deny all browser access to admin accounts, sessions, analytics,
+    // wedding orders/guests, and Bellevue guest data. Server uses Admin SDK / Supabase service role.
+    match /admin_users/{docId=**} {
+      allow read, write: if false;
+    }
+
+    match /sessions/{docId=**} {
+      allow read, write: if false;
+    }
+
+    match /admin_sessions/{docId=**} {
+      allow read, write: if false;
+    }
+
+    match /analytics/{docId=**} {
+      allow read, write: if false;
+    }
+
+    match /analytics_events/{docId=**} {
+      allow read, write: if false;
+    }
+
+    match /weddings/{docId=**} {
+      allow read, write: if false;
+    }
+
+    match /wedding_orders/{docId=**} {
+      allow read, write: if false;
+    }
+
+    match /wedding_guests/{docId=**} {
+      allow read, write: if false;
+    }
+
+    match /bellevue/{docId=**} {
+      allow read, write: if false;
+    }
+
+    match /bellevue_cards/{docId=**} {
+      allow read, write: if false;
+    }
+
+    match /bellevue_guests/{docId=**} {
+      allow read, write: if false;
+    }
+
+    // Public card creation and /c/ viewing only (direct document get + create; no listing, update, or delete)
+    match /shared_cards/{cardId} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if request.resource.data.keys().size() <= 32;
+      allow update, delete: if false;
+    }
+
+    match /interactive_wishes/{wishId} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if request.resource.data.keys().size() <= 32;
+      allow update, delete: if false;
+    }
+
+    // Public read-only site config, templates, gallery, and elements (no browser writes)
+    match /site_config/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /templates/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /gallery_cards/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /elements/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Default deny everything else
     match /{document=**} {
-      allow read, write: if true;
+      allow read, write: if false;
     }
   }
 }

@@ -33,7 +33,7 @@ __export(card_page_exports, {
 });
 module.exports = __toCommonJS(card_page_exports);
 var import_fs2 = __toESM(require("fs"));
-var import_path2 = __toESM(require("path"));
+var import_path3 = __toESM(require("path"));
 
 // src/lib/server/cardDb.ts
 var import_fs = __toESM(require("fs"), 1);
@@ -350,8 +350,16 @@ async function getCardBySlug(slug, extraFallbackMap) {
   return null;
 }
 
+// src/lib/server/adminSession.ts
+var import_os = __toESM(require("os"), 1);
+var import_path2 = __toESM(require("path"), 1);
+var ADMIN_SESSION_TTL_MS = 8 * 60 * 60 * 1e3;
+var ADMIN_SESSION_TTL_SECONDS = 8 * 60 * 60;
+var LOCKOUT_DURATION_MS = 15 * 60 * 1e3;
+var SCRYPT_MAX_MEM = 64 * 1024 * 1024;
+var SESSIONS_FILE = import_path2.default.join(import_os.default.tmpdir(), "pw_admin_sessions_v2.json");
+
 // src/lib/server/bellevueApiHandlers.ts
-var SESSION_TTL_SECONDS = 60 * 60 * 12;
 var BELLEVUE_OCCASIONS = {
   birthday: {
     label: "Birthday Wishes",
@@ -543,9 +551,9 @@ var cachedTemplateHtml = null;
 async function getIndexHtmlTemplate(origin) {
   if (cachedTemplateHtml) return cachedTemplateHtml;
   const candidates = [
-    import_path2.default.join(process.cwd(), "dist", "spa.html"),
-    import_path2.default.join(process.cwd(), "dist", "index.html"),
-    import_path2.default.join(process.cwd(), "index.html")
+    import_path3.default.join(process.cwd(), "dist", "spa.html"),
+    import_path3.default.join(process.cwd(), "dist", "index.html"),
+    import_path3.default.join(process.cwd(), "index.html")
   ];
   for (const candidate of candidates) {
     try {
@@ -573,8 +581,8 @@ async function getIndexHtmlTemplate(origin) {
 async function sendNotFound(res, origin) {
   let notFoundHtml = "";
   const nfCandidates = [
-    import_path2.default.join(process.cwd(), "dist", "404.html"),
-    import_path2.default.join(process.cwd(), "404.html")
+    import_path3.default.join(process.cwd(), "dist", "404.html"),
+    import_path3.default.join(process.cwd(), "404.html")
   ];
   for (const candidate of nfCandidates) {
     try {
@@ -614,8 +622,8 @@ async function handler(req, res) {
     if (mode === "doodles-seo") {
       let doodleHtml = "";
       const doodleCandidates = [
-        import_path2.default.join(process.cwd(), "dist", "doodles-seo.html"),
-        import_path2.default.join(process.cwd(), "doodles-seo.html")
+        import_path3.default.join(process.cwd(), "dist", "doodles-seo.html"),
+        import_path3.default.join(process.cwd(), "doodles-seo.html")
       ];
       for (const candidate of doodleCandidates) {
         try {

@@ -62,15 +62,16 @@ export default function BellevueAdmin() {
   useEffect(() => {
     (window as any).__PW_DISABLE_ADSENSE__ = true;
     let active = true;
-    fetch('/api/bellevue/admin?action=me', { credentials: 'include' })
+    fetch('/api/admin/me', { credentials: 'include' })
       .then(async (res) => {
         if (!res.ok) {
           navigate('/admin', { replace: true });
           return;
         }
         const data = await res.json();
-        if (active && data?.authenticated && data?.role === 'bellevue') {
-          setUsername(data.username || 'bellevueambewela');
+        const allowed = data?.role === 'bellevue_admin' || data?.role === 'main_admin';
+        if (active && data?.authenticated && allowed) {
+          setUsername(data.username || '');
           setAuthChecked(true);
           loadCards();
         } else {
@@ -153,7 +154,7 @@ export default function BellevueAdmin() {
   };
 
   const handleLogout = async () => {
-    await fetch('/api/bellevue/admin?action=logout', { method: 'POST', credentials: 'include' });
+    await fetch('/api/admin/logout', { method: 'POST', credentials: 'include' });
     navigate('/admin', { replace: true });
   };
 

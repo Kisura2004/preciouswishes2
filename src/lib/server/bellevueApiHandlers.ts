@@ -1,8 +1,12 @@
-import crypto from 'crypto';
 import { getSupabaseAdmin } from './cardDb';
-
-const BELLEVUE_COOKIE = 'pw_bellevue_session';
-const SESSION_TTL_SECONDS = 60 * 60 * 12; // 12 hours
+import {
+  clearAdminSessionCookie,
+  destroyAdminSession,
+  getAdminSessionFromRequest,
+  hasAllowedRole,
+  parseCookies,
+  ADMIN_SESSION_COOKIE,
+} from './adminSession';
 
 export const BELLEVUE_OCCASIONS: Record<string, { label: string; ogLabel: string; accent: string; previewMsg: (guest: string) => string }> = {
   birthday: {
@@ -59,86 +63,10 @@ export interface BellevueCardRecord {
   createdAt: string;
 }
 
-function getSecret(): string {
-  return (
-    process.env.BELLEVUE_SESSION_SECRET ||
-    process.env.WEDDINGS_SESSION_SECRET ||
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    'pw-bellevue-ambewela-dev-secret'
-  );
-}
-
-function getExpectedCredentials(): { username: string; password: string } {
-  return {
-    username: (process.env.BELLEVUE_ADMIN_USER || 'bellevueambewela').trim(),
-    password: process.env.BELLEVUE_ADMIN_PASSWORD || 'bellevue1234',
-  };
-}
-
-function safeEqual(a: string, b: string): boolean {
-  const bufA = Buffer.from(a);
-  const bufB = Buffer.from(b);
-  if (bufA.length !== bufB.length) return false;
-  return crypto.timingSafeEqual(bufA, bufB);
-}
-
-function signToken(username: string): string {
-  const exp = Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS;
-  const payload = Buffer.from(JSON.stringify({ role: 'bellevue', username, exp })).toString('base64url');
-  const sig = crypto.createHmac('sha256', getSecret()).update(payload).digest('base64url');
-  return `${payload}.${sig}`;
-}
-
-function verifyToken(token: string | undefined): { username: string } | null {
-  if (!token || !token.includes('.')) return null;
-  const [payload, sig] = token.split('.');
-  if (!payload || !sig) return null;
-  const expected = crypto.createHmac('sha256', getSecret()).update(payload).digest('base64url');
-  if (!safeEqual(sig, expected)) return null;
-  try {
-    const parsed = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
-    if (parsed?.role !== 'bellevue' || typeof parsed?.username !== 'string') return null;
-    if (typeof parsed?.exp !== 'number' || parsed.exp < Math.floor(Date.now() / 1000)) return null;
-    return { username: parsed.username };
-  } catch {
-    return null;
-  }
-}
-
-function parseCookies(cookieHeader: string | undefined): Record<string, string> {
-  const out: Record<string, string> = {};
-  if (!cookieHeader) return out;
-  for (const part of cookieHeader.split(';')) {
-    const idx = part.indexOf('=');
-    if (idx <= 0) continue;
-    const k = part.slice(0, idx).trim();
-    const v = part.slice(idx + 1).trim();
-    out[k] = decodeURIComponent(v);
-  }
-  return out;
-}
-
-export function isBellevueAuthenticated(req: any): { username: string } | null {
-  const cookies = parseCookies(req.headers?.cookie);
-  return verifyToken(cookies[BELLEVUE_COOKIE]);
-}
-
-function setSessionCookie(res: any, token: string) {
-  const isProd = Boolean(process.env.VERCEL || process.env.NODE_ENV === 'production');
-  const cookie = [
-    `${BELLEVUE_COOKIE}=${encodeURIComponent(token)}`,
-    'HttpOnly',
-    'Path=/',
-    'SameSite=Lax',
-    `Max-Age=${SESSION_TTL_SECONDS}`,
-    ...(isProd && process.env.VERCEL ? ['Secure'] : []),
-  ].join('; ');
-  res.setHeader('Set-Cookie', cookie);
-}
-
-function clearSessionCookie(res: any) {
-  const cookie = [`${BELLEVUE_COOKIE}=`, 'HttpOnly', 'Path=/', 'SameSite=Lax', 'Max-Age=0'].join('; ');
-  res.setHeader('Set-Cookie', cookie);
+export function isBellevueAuthenticated(req: any): { username: string; role: string } | null {
+  const session = getAdminSessionFromRequest(req);
+  if (!session || !hasAllowedRole(session, ['bellevue_admin'])) return null;
+  return { username: session.username, role: session.role };
 }
 
 export function slugifyGuestName(raw: string): string {
@@ -211,34 +139,25 @@ export async function handleBellevueAdmin(req: any, res: any) {
   const action = String(req.query?.action || '').toLowerCase();
 
   if (action === 'me') {
-    const session = isBellevueAuthenticated(req);
+    const session = getAdminSessionFromRequest(req);
     if (!session) {
       return res.status(401).json({ authenticated: false });
     }
-    return res.status(200).json({ authenticated: true, role: 'bellevue', username: session.username });
+    if (!hasAllowedRole(session, ['bellevue_admin'])) {
+      return res.status(403).json({ authenticated: false, error: 'Forbidden' });
+    }
+    return res.status(200).json({ authenticated: true, role: session.role, username: session.username });
   }
 
   if (action === 'logout' && req.method === 'POST') {
-    clearSessionCookie(res);
+    const cookies = parseCookies(req?.headers?.cookie);
+    destroyAdminSession(cookies[ADMIN_SESSION_COOKIE]);
+    clearAdminSessionCookie(res, req);
     return res.status(200).json({ ok: true });
   }
 
   if (action === 'login' && req.method === 'POST') {
-    const body = readJsonBody(req);
-    const username = String(body.username || '').trim();
-    const password = String(body.password || '');
-    const expected = getExpectedCredentials();
-
-    if (safeEqual(username, expected.username) && safeEqual(password, expected.password)) {
-      const token = signToken(expected.username);
-      setSessionCookie(res, token);
-      return res.status(200).json({
-        authenticated: true,
-        role: 'bellevue',
-        username: expected.username,
-      });
-    }
-    return res.status(401).json({ authenticated: false, error: 'Invalid credentials.' });
+    return res.status(410).json({ authenticated: false, error: 'Use POST /api/admin/login.' });
   }
 
   return res.status(400).json({ error: 'Unknown action.' });
@@ -256,10 +175,13 @@ export async function handleBellevueCards(req: any, res: any) {
     return res.status(200).json({ card });
   }
 
-  // All other operations require Bellevue admin session
-  const session = isBellevueAuthenticated(req);
-  if (!session) {
+  // All other operations require Bellevue admin (or main_admin) session
+  const rawSession = getAdminSessionFromRequest(req);
+  if (!rawSession) {
     return res.status(401).json({ error: 'Unauthorized.' });
+  }
+  if (!hasAllowedRole(rawSession, ['bellevue_admin'])) {
+    return res.status(403).json({ error: 'Forbidden.' });
   }
 
   const supabase = getSupabaseAdmin();

@@ -476,12 +476,11 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         })(),
         (async () => {
           try {
-            const token = localStorage.getItem('preciouswishes_admin_token') || '';
             await fetch('/api/admin/features', {
               method: 'PUT',
+              credentials: 'include',
               headers: {
                 'Content-Type': 'application/json',
-                ...(token ? { Authorization: `Bearer ${token}` } : {})
               },
               body: JSON.stringify({ features: updatedFeatures })
             });

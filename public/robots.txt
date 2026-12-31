@@ -16,6 +16,8 @@ Allow: /*.js
 Allow: /*.css
 Allow: /assets/
 Disallow: /api/
+Disallow: /api/admin
+Disallow: /api/admin/*
 Disallow: /admin
 Disallow: /admin/*
 Disallow: /weddings/login
@@ -48,6 +50,8 @@ Allow: /doodles$
 Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /api/
+Disallow: /api/admin
+Disallow: /api/admin/*
 Disallow: /admin
 Disallow: /admin/*
 Disallow: /weddings/login
@@ -82,6 +86,8 @@ Allow: /doodles$
 Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /api/
+Disallow: /api/admin
+Disallow: /api/admin/*
 Disallow: /admin
 Disallow: /admin/*
 Disallow: /weddings/login
@@ -115,6 +121,8 @@ Allow: /doodles$
 Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /api/
+Disallow: /api/admin
+Disallow: /api/admin/*
 Disallow: /admin
 Disallow: /admin/*
 Disallow: /weddings/login
@@ -148,6 +156,8 @@ Allow: /doodles$
 Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /api/
+Disallow: /api/admin
+Disallow: /api/admin/*
 Disallow: /admin
 Disallow: /admin/*
 Disallow: /weddings/login
@@ -181,6 +191,8 @@ Allow: /doodles$
 Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /api/
+Disallow: /api/admin
+Disallow: /api/admin/*
 Disallow: /admin
 Disallow: /admin/*
 Disallow: /weddings/login
@@ -214,6 +226,8 @@ Allow: /doodles$
 Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /api/
+Disallow: /api/admin
+Disallow: /api/admin/*
 Disallow: /admin
 Disallow: /admin/*
 Disallow: /weddings/login
@@ -247,6 +261,8 @@ Allow: /doodles$
 Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /api/
+Disallow: /api/admin
+Disallow: /api/admin/*
 Disallow: /admin
 Disallow: /admin/*
 Disallow: /weddings/login
@@ -280,6 +296,8 @@ Allow: /doodles$
 Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /api/
+Disallow: /api/admin
+Disallow: /api/admin/*
 Disallow: /admin
 Disallow: /admin/*
 Disallow: /weddings/login
@@ -313,6 +331,8 @@ Allow: /doodles$
 Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /api/
+Disallow: /api/admin
+Disallow: /api/admin/*
 Disallow: /admin
 Disallow: /admin/*
 Disallow: /weddings/login
@@ -346,6 +366,8 @@ Allow: /doodles$
 Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /api/
+Disallow: /api/admin
+Disallow: /api/admin/*
 Disallow: /admin
 Disallow: /admin/*
 Disallow: /weddings/login
@@ -379,6 +401,8 @@ Allow: /v/
 Allow: /w/
 Allow: /doodles?*
 Disallow: /api/
+Disallow: /api/admin
+Disallow: /api/admin/*
 Disallow: /admin
 Disallow: /admin/*
 Disallow: /weddings/login
@@ -392,6 +416,8 @@ Allow: /v/
 Allow: /w/
 Allow: /doodles?*
 Disallow: /api/
+Disallow: /api/admin
+Disallow: /api/admin/*
 Disallow: /admin
 Disallow: /admin/*
 Disallow: /weddings/login
@@ -405,6 +431,8 @@ Allow: /v/
 Allow: /w/
 Allow: /doodles?*
 Disallow: /api/
+Disallow: /api/admin
+Disallow: /api/admin/*
 Disallow: /admin
 Disallow: /admin/*
 Disallow: /weddings/login
@@ -418,6 +446,8 @@ Allow: /v/
 Allow: /w/
 Allow: /doodles?*
 Disallow: /api/
+Disallow: /api/admin
+Disallow: /api/admin/*
 Disallow: /admin
 Disallow: /admin/*
 Disallow: /weddings/login
@@ -431,6 +461,8 @@ Allow: /v/
 Allow: /w/
 Allow: /doodles?*
 Disallow: /api/
+Disallow: /api/admin
+Disallow: /api/admin/*
 Disallow: /admin
 Disallow: /admin/*
 Disallow: /weddings/login
@@ -444,6 +476,8 @@ Allow: /v/
 Allow: /w/
 Allow: /doodles?*
 Disallow: /api/
+Disallow: /api/admin
+Disallow: /api/admin/*
 Disallow: /admin
 Disallow: /admin/*
 Disallow: /weddings/login
@@ -457,6 +491,8 @@ Allow: /v/
 Allow: /w/
 Allow: /doodles?*
 Disallow: /api/
+Disallow: /api/admin
+Disallow: /api/admin/*
 Disallow: /admin
 Disallow: /admin/*
 Disallow: /weddings/login

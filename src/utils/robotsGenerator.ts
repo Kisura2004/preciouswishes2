@@ -50,6 +50,8 @@ export const CORE_KEYWORD_LANDING_PAGES = [
  */
 export const DISALLOWED_ROUTES = [
   '/api/',
+  '/api/admin',
+  '/api/admin/*',
   '/admin',
   '/admin/*',
   '/weddings/login',
@@ -86,6 +88,8 @@ export function generateRobotsTxt(options: RobotsOptions = {}): string {
   const privateDisallowBlock = DISALLOWED_ROUTES.map((r) => `Disallow: ${r}`).join('\n');
   const socialPrivateDisallows = [
     '/api/',
+    '/api/admin',
+    '/api/admin/*',
     '/admin',
     '/admin/*',
     '/weddings/login',

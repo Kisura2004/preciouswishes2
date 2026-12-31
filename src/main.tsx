@@ -10,6 +10,9 @@ import '@fontsource/plus-jakarta-sans/latin-600.css';
 import '@fontsource/plus-jakarta-sans/latin-700.css';
 import App from './App.tsx';
 import './index.css';
+import { cleanupLegacyAdminStorage } from './utils/cleanupLegacyAuth';
+
+cleanupLegacyAdminStorage();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -38,6 +38,25 @@ import {
   handleBellevueAdmin,
   handleBellevueCards,
 } from "./src/lib/server/bellevueApiHandlers";
+import { ADMIN_ACCOUNTS } from "./server/adminAccounts";
+import {
+  ADMIN_SESSION_COOKIE,
+  clearAdminSessionCookie,
+  clearFailedLogins,
+  createAdminSession,
+  destroyAdminSession,
+  getAdminSessionFromRequest,
+  getRequestClientIp,
+  isLoginLocked,
+  parseCookies,
+  recordFailedLogin,
+  requireAdminAuth,
+  safeEqualString,
+  setAdminSessionCookie,
+  verifyScryptHash,
+} from "./src/lib/server/adminSession";
+import { getLiveAnalyticsSummary } from "./src/lib/server/analyticsSummary";
+import { getCardCreationAnalytics } from "./src/lib/server/cardDb";
 
 dotenv.config({ path: ".env.local" });
 dotenv.config();
@@ -141,17 +160,7 @@ const CONFIG_FILE = path.join(os.tmpdir(), "preciouswishes_config.json");
 // In-memory cache to guarantee 100% availability even on stateless/read-only systems
 const sharesCache: Record<string, any> = {};
 
-// Site & Admin Configuration state
-interface AdminUser {
-  id: string;
-  username: string;
-  passwordHash: string;
-  password?: string;
-  isSuperAdmin?: boolean;
-  canCreateAdmins?: boolean;
-  createdAt: string;
-}
-
+// Site Configuration state (admin accounts live exclusively in server/adminAccounts.ts)
 interface SiteConfig {
   branding: {
     siteName: string;
@@ -165,7 +174,6 @@ interface SiteConfig {
   };
   templates: any[];
   elements: any[];
-  adminUsers: AdminUser[];
 }
 
 const DEFAULT_CONFIG: SiteConfig = {
@@ -181,34 +189,26 @@ const DEFAULT_CONFIG: SiteConfig = {
   },
   templates: [],
   elements: [],
-  adminUsers: [
-    {
-      id: "admin_root",
-      username: "admin",
-      passwordHash: "E25215656e1B",
-      createdAt: new Date().toISOString()
-    }
-  ]
 };
 
 let siteConfig: SiteConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
 
-// Active session token mapping: token -> username
-const activeAdminSessions: Record<string, string> = {};
-
-// Load config from disk on startup
+// Load config from disk on startup (strip any legacy adminUsers field if present)
 try {
   if (fs.existsSync(CONFIG_FILE)) {
     const raw = fs.readFileSync(CONFIG_FILE, "utf8");
     const parsed = JSON.parse(raw || "{}");
+    const hadLegacyAdmins = "adminUsers" in parsed;
     siteConfig = {
       branding: { ...DEFAULT_CONFIG.branding, ...(parsed.branding || {}) },
       features: { ...DEFAULT_CONFIG.features, ...(parsed.features || {}) },
       templates: parsed.templates || [],
       elements: parsed.elements || [],
-      adminUsers: (parsed.adminUsers && parsed.adminUsers.length > 0) ? parsed.adminUsers : DEFAULT_CONFIG.adminUsers
     };
-    console.log(`Loaded site configuration with ${siteConfig.adminUsers.length} admin accounts, ${siteConfig.templates.length} custom templates, and ${siteConfig.elements.length} custom elements.`);
+    if (hadLegacyAdmins) {
+      fs.writeFileSync(CONFIG_FILE, JSON.stringify(siteConfig, null, 2), "utf8");
+    }
+    console.log(`Loaded site configuration with ${siteConfig.templates.length} custom templates and ${siteConfig.elements.length} custom elements.`);
   } else {
     fs.writeFileSync(CONFIG_FILE, JSON.stringify(DEFAULT_CONFIG, null, 2), "utf8");
   }
@@ -270,18 +270,14 @@ function writeShares(shares: Record<string, any>) {
   }
 }
 
-// Auth Middleware helper
-function verifyAdminToken(req: express.Request, res: express.Response, next: express.NextFunction) {
-  const authHeader = req.headers.authorization || "";
-  const token = authHeader.replace(/^Bearer\s+/i, "").trim();
+// Role-based Admin Auth Middleware (HttpOnly server-side session cookie)
+const requireMainAdmin = requireAdminAuth(["main_admin"]);
+const requireBellevueAdmin = requireAdminAuth(["bellevue_admin"]);
+const requireWeddingsAdmin = requireAdminAuth(["weddings_admin"]);
 
-  if (!token || (!activeAdminSessions[token] && !token.startsWith("adm_token_"))) {
-    return res.status(401).json({ error: "Unauthorized: Invalid or expired admin session token." });
-  }
-
-  (req as any).adminUsername = activeAdminSessions[token] || "admin";
-  next();
-}
+// Dummy scrypt hash used for constant-time delay when username does not exist
+const DUMMY_SCRYPT_HASH =
+  "scrypt$32768$8$1$00000000000000000000000000000000$" + "00".repeat(64);
 
 // PUBLIC API: Get dynamic site config (Branding, Features, Custom Templates, Custom Elements)
 app.get("/api/site-config", (req, res) => {
@@ -296,153 +292,88 @@ app.get("/api/site-config", (req, res) => {
   });
 });
 
-// ADMIN API: Login
-app.post("/api/admin/login", (req, res) => {
-  const { username, password } = req.body;
-  if (!username || !password) {
-    return res.status(400).json({ error: "Username and password are required." });
+// ADMIN API: Unified Server-Side Login (scrypt + timingSafeEqual + IP lockout)
+app.post("/api/admin/login", async (req, res) => {
+  res.setHeader("Cache-Control", "no-store, max-age=0");
+  const ip = getRequestClientIp(req);
+  const lock = isLoginLocked(ip);
+  if (lock.locked) {
+    if (lock.retryAfterSec) {
+      res.setHeader("Retry-After", String(lock.retryAfterSec));
+    }
+    return res.status(429).json({ error: "Too many failed login attempts. Try again later." });
   }
 
-  const user = siteConfig.adminUsers.find(
-    (u) => u.username.trim() === username.trim() && (u.passwordHash === password || u.password === password)
-  );
+  const rawUser = typeof req.body?.username === "string" ? req.body.username.trim() : "";
+  const rawPass = typeof req.body?.password === "string" ? req.body.password : "";
 
-  if (!user) {
-    return res.status(401).json({ error: "Invalid admin username or password." });
+  if (!rawUser || !rawPass) {
+    recordFailedLogin(ip);
+    return res.status(401).json({ error: "Invalid login" });
   }
 
-  // Generate session token
-  const token = "adm_token_" + Math.random().toString(36).substring(2) + Date.now().toString(36);
-  activeAdminSessions[token] = user.username;
+  let matchedAccount = null as (typeof ADMIN_ACCOUNTS)[number] | null;
+  for (const acct of ADMIN_ACCOUNTS) {
+    if (safeEqualString(rawUser, acct.username)) {
+      matchedAccount = acct;
+    }
+  }
 
-  return res.json({
-    message: "Admin login successful.",
-    token,
+  const hashToVerify = matchedAccount?.passwordHash || DUMMY_SCRYPT_HASH;
+  const passwordValid = await verifyScryptHash(rawPass, hashToVerify);
+
+  if (!matchedAccount || !matchedAccount.passwordHash || !passwordValid) {
+    const outcome = recordFailedLogin(ip);
+    if (outcome.locked) {
+      return res.status(429).json({ error: "Too many failed login attempts. Try again later." });
+    }
+    return res.status(401).json({ error: "Invalid login" });
+  }
+
+  clearFailedLogins(ip);
+  const session = createAdminSession(matchedAccount.username, matchedAccount.role);
+  setAdminSessionCookie(res, session.id, req);
+
+  return res.status(200).json({
+    authenticated: true,
+    role: session.role,
+    username: session.username,
     user: {
-      id: user.id,
-      username: user.username,
-      createdAt: user.createdAt
-    }
+      username: session.username,
+      role: session.role,
+    },
   });
 });
 
-// ADMIN API: Verify current session
-app.get("/api/admin/me", verifyAdminToken, (req, res) => {
-  const username = (req as any).adminUsername;
-  const user = siteConfig.adminUsers.find((u) => u.username === username);
-  return res.json({
-    user: user ? { id: user.id, username: user.username, createdAt: user.createdAt } : { username }
-  });
+// ADMIN API: Logout (destroy server-side session and clear cookie)
+app.post("/api/admin/logout", (req, res) => {
+  res.setHeader("Cache-Control", "no-store, max-age=0");
+  const cookies = parseCookies(req.headers.cookie);
+  destroyAdminSession(cookies[ADMIN_SESSION_COOKIE]);
+  clearAdminSessionCookie(res, req);
+  return res.status(200).json({ ok: true });
 });
 
-// ADMIN API: List Admin Accounts
-app.get("/api/admin/users", verifyAdminToken, (req, res) => {
-  const users = siteConfig.adminUsers.map((u) => ({
-    id: u.id,
-    username: u.username,
-    createdAt: u.createdAt
-  }));
-  return res.json({ users });
-});
-
-// ADMIN API: Add New Admin Account
-app.post("/api/admin/add-admin", verifyAdminToken, (req, res) => {
-  const { username, password } = req.body;
-  if (!username || !password) {
-    return res.status(400).json({ error: "Username and password are required for the new admin." });
+// ADMIN API: Verify current server-side session
+app.get("/api/admin/me", (req, res) => {
+  res.setHeader("Cache-Control", "no-store, max-age=0");
+  const session = getAdminSessionFromRequest(req);
+  if (!session) {
+    return res.status(401).json({ authenticated: false, error: "Unauthorized: Please sign in." });
   }
-
-  const trimmedUser = username.trim();
-  if (trimmedUser.length < 3) {
-    return res.status(400).json({ error: "Admin username must be at least 3 characters long." });
-  }
-
-  const existing = siteConfig.adminUsers.find((u) => u.username.trim() === trimmedUser);
-  if (existing) {
-    return res.status(400).json({ error: `An admin user with username '${trimmedUser}' already exists.` });
-  }
-
-  const newUser: AdminUser = {
-    id: "admin_" + Date.now().toString(36),
-    username: trimmedUser,
-    passwordHash: password,
-    createdAt: new Date().toISOString()
-  };
-
-  siteConfig.adminUsers.push(newUser);
-  saveConfigToDisk();
-
-  return res.json({
-    message: `Admin user '${trimmedUser}' created successfully.`,
-    user: { id: newUser.id, username: newUser.username, createdAt: newUser.createdAt }
-  });
-});
-
-// ADMIN API: Change Current Admin Password/Username
-app.post("/api/admin/change-password", verifyAdminToken, (req, res) => {
-  const currentUsername = (req as any).adminUsername;
-  const { newUsername, newPassword } = req.body;
-
-  if (!newPassword || newPassword.length < 3) {
-    return res.status(400).json({ error: "New password must be at least 3 characters long." });
-  }
-
-  let userIndex = siteConfig.adminUsers.findIndex((u) => u.username === currentUsername);
-  if (userIndex === -1) {
-    userIndex = 0;
-  }
-
-  let finalUsername = currentUsername;
-  if (newUsername && newUsername.trim() && newUsername.trim().toLowerCase() !== currentUsername.toLowerCase()) {
-    const trimmed = newUsername.trim();
-    const clash = siteConfig.adminUsers.find((u) => u.username.toLowerCase() === trimmed.toLowerCase());
-    if (clash) {
-      return res.status(400).json({ error: `Username '${trimmed}' is already taken.` });
-    }
-    finalUsername = trimmed;
-  }
-
-  siteConfig.adminUsers[userIndex].username = finalUsername;
-  siteConfig.adminUsers[userIndex].passwordHash = newPassword;
-  saveConfigToDisk();
-
-  // Update session mapping
-  const authHeader = req.headers.authorization || "";
-  const token = authHeader.replace(/^Bearer\s+/i, "").trim();
-  if (token) {
-    activeAdminSessions[token] = finalUsername;
-  }
-
-  return res.json({
-    message: "Admin credentials updated successfully.",
+  return res.status(200).json({
+    authenticated: true,
+    role: session.role,
+    username: session.username,
     user: {
-      id: siteConfig.adminUsers[userIndex].id,
-      username: finalUsername,
-      createdAt: siteConfig.adminUsers[userIndex].createdAt
-    }
+      username: session.username,
+      role: session.role,
+    },
   });
 });
 
-// ADMIN API: Delete Admin Account
-app.delete("/api/admin/users/:id", verifyAdminToken, (req, res) => {
-  const { id } = req.params;
-  if (siteConfig.adminUsers.length <= 1) {
-    return res.status(400).json({ error: "Cannot delete the only remaining admin account." });
-  }
-
-  const index = siteConfig.adminUsers.findIndex((u) => u.id === id);
-  if (index === -1) {
-    return res.status(404).json({ error: "Admin user not found." });
-  }
-
-  const deletedUser = siteConfig.adminUsers.splice(index, 1)[0];
-  saveConfigToDisk();
-
-  return res.json({ message: `Admin account '${deletedUser.username}' deleted successfully.` });
-});
-
-// ADMIN API: Update Site Branding (Logo & Favicon)
-app.put("/api/admin/branding", verifyAdminToken, (req, res) => {
+// ADMIN API: Update Site Branding (Logo & Favicon) — main_admin only
+app.put("/api/admin/branding", requireMainAdmin, (req, res) => {
   const { siteName, tagline, logoSvg, faviconSvg } = req.body;
 
   if (siteName !== undefined) siteConfig.branding.siteName = siteName;
@@ -458,8 +389,8 @@ app.put("/api/admin/branding", verifyAdminToken, (req, res) => {
   });
 });
 
-// ADMIN API: Update Feature Toggles
-app.put("/api/admin/features", verifyAdminToken, (req, res) => {
+// ADMIN API: Update Feature Toggles — main_admin only
+app.put("/api/admin/features", requireMainAdmin, (req, res) => {
   const { features } = req.body;
   if (features && typeof features === "object") {
     siteConfig.features = {
@@ -474,6 +405,10 @@ app.put("/api/admin/features", verifyAdminToken, (req, res) => {
     features: siteConfig.features
   });
 });
+
+// ADMIN API: Role-scoped data aliases
+app.all("/api/admin/bellevue/cards", requireBellevueAdmin, (req, res) => handleBellevueCards(req, res));
+app.all("/api/admin/weddings", requireWeddingsAdmin, (req, res) => handleWeddingAdminWeddings(req, res));
 
 // ==========================================
 // SITE ANALYTICS ENGINE & GOOGLE QUERY TRACKER
@@ -734,14 +669,43 @@ app.post("/api/analytics/track", (req, res) => {
   }
 });
 
-// ADMIN API: Get Full Analytics
-app.get("/api/admin/analytics", verifyAdminToken, (req, res) => {
+// GET /api/analytics/track is always blocked; all admin analytics reads go through /api/admin/analytics/* (main_admin only)
+app.get("/api/analytics/track", (_req, res) => {
+  res.setHeader("Cache-Control", "no-store, max-age=0");
+  return res.status(401).json({ error: "Unauthorized: Use GET /api/admin/analytics/* with main_admin session." });
+});
+
+// ADMIN API: Get Full Analytics (main_admin only)
+app.get("/api/admin/analytics", requireMainAdmin, (req, res) => {
+  res.setHeader("Cache-Control", "no-store, max-age=0");
   const analytics = readAnalytics();
   return res.json({ analytics });
 });
 
-// ADMIN API: Update Target Query Metrics (From Search Console)
-app.post("/api/admin/analytics/update-query", verifyAdminToken, (req, res) => {
+// ADMIN API: Live Anonymized Analytics Summary (main_admin only)
+app.get("/api/admin/analytics/summary", requireMainAdmin, async (_req, res) => {
+  res.setHeader("Cache-Control", "no-store, max-age=0");
+  try {
+    const summary = await getLiveAnalyticsSummary();
+    return res.status(200).json(summary);
+  } catch (err: any) {
+    return res.status(500).json({ error: err?.message || "Failed to compute analytics." });
+  }
+});
+
+// ADMIN API: Card Creation Aggregate Analytics (main_admin only)
+app.get("/api/admin/analytics/cards", requireMainAdmin, async (_req, res) => {
+  res.setHeader("Cache-Control", "no-store, max-age=0");
+  try {
+    const analytics = await getCardCreationAnalytics();
+    return res.status(200).json({ analytics });
+  } catch (err: any) {
+    return res.status(500).json({ error: err?.message || "Failed to compute card analytics." });
+  }
+});
+
+// ADMIN API: Update Target Query Metrics (From Search Console) — main_admin only
+app.post("/api/admin/analytics/update-query", requireMainAdmin, (req, res) => {
   const { query, impressions, clicks, avgPosition } = req.body;
   if (!query) {
     return res.status(400).json({ error: "Query name is required." });
@@ -762,8 +726,13 @@ app.post("/api/admin/analytics/update-query", verifyAdminToken, (req, res) => {
   return res.json({ message: "Search Console metrics updated.", analytics });
 });
 
-// ADMIN API: Create New Card Template
-app.post("/api/admin/templates", verifyAdminToken, (req, res) => {
+// Catch-all for any other /api/admin/analytics/* route — main_admin only
+app.all("/api/admin/analytics/*", requireMainAdmin, (_req, res) => {
+  return res.status(404).json({ error: "Analytics endpoint not found." });
+});
+
+// ADMIN API: Create New Card Template — main_admin only
+app.post("/api/admin/templates", requireMainAdmin, (req, res) => {
   const { title, occasion, description, tag, keywords, design } = req.body;
 
   if (!title || !design) {
@@ -790,8 +759,8 @@ app.post("/api/admin/templates", verifyAdminToken, (req, res) => {
   });
 });
 
-// ADMIN API: Update Template
-app.put("/api/admin/templates/:id", verifyAdminToken, (req, res) => {
+// ADMIN API: Update Template — main_admin only
+app.put("/api/admin/templates/:id", requireMainAdmin, (req, res) => {
   const { id } = req.params;
   const index = siteConfig.templates.findIndex((t) => t.id === id);
 
@@ -813,8 +782,8 @@ app.put("/api/admin/templates/:id", verifyAdminToken, (req, res) => {
   });
 });
 
-// ADMIN API: Delete Template
-app.delete("/api/admin/templates/:id", verifyAdminToken, (req, res) => {
+// ADMIN API: Delete Template — main_admin only
+app.delete("/api/admin/templates/:id", requireMainAdmin, (req, res) => {
   const { id } = req.params;
   const index = siteConfig.templates.findIndex((t) => t.id === id);
 
@@ -828,8 +797,8 @@ app.delete("/api/admin/templates/:id", verifyAdminToken, (req, res) => {
   return res.json({ message: "Template deleted successfully." });
 });
 
-// ADMIN API: Create New Decorative Element / Sticker
-app.post("/api/admin/elements", verifyAdminToken, (req, res) => {
+// ADMIN API: Create New Decorative Element / Sticker — main_admin only
+app.post("/api/admin/elements", requireMainAdmin, (req, res) => {
   const { label, emoji, category, imageSrc } = req.body;
 
   if (!label || (!emoji && !imageSrc)) {
@@ -854,8 +823,8 @@ app.post("/api/admin/elements", verifyAdminToken, (req, res) => {
   });
 });
 
-// ADMIN API: Delete Element
-app.delete("/api/admin/elements/:id", verifyAdminToken, (req, res) => {
+// ADMIN API: Delete Element — main_admin only
+app.delete("/api/admin/elements/:id", requireMainAdmin, (req, res) => {
   const { id } = req.params;
   const index = siteConfig.elements.findIndex((e) => e.id === id);
 
@@ -1286,8 +1255,8 @@ app.get("/api/sitemap/stats", (req, res) => {
   }
 });
 
-// SITEMAP & ROBOTS API: Trigger full re-scan & regeneration on disk
-app.post("/api/admin/generate-sitemap", verifyAdminToken, async (req, res) => {
+// SITEMAP & ROBOTS API: Trigger full re-scan & regeneration on disk — main_admin only
+app.post("/api/admin/generate-sitemap", requireMainAdmin, async (req, res) => {
   try {
     const startTime = Date.now();
     const writeResult = await writeSitemapToFile();
@@ -1307,6 +1276,11 @@ app.post("/api/admin/generate-sitemap", verifyAdminToken, async (req, res) => {
   } catch (err: any) {
     return res.status(500).json({ error: err.message || "Failed to regenerate SEO crawling files" });
   }
+});
+
+// Catch-all guard: any other /api/admin/* route requires main_admin authentication
+app.all("/api/admin/*", requireMainAdmin, (_req, res) => {
+  return res.status(404).json({ error: "Admin endpoint not found." });
 });
 
 // SERVE FAVICON & LOGO ENDPOINTS FOR SEARCH ENGINE CRAWLERS (Google, Bing, DuckDuckGo)
@@ -1359,6 +1333,9 @@ async function run() {
         return next();
       }
       try {
+        if (cleanPath === "/admin" || cleanPath.startsWith("/admin/")) {
+          res.setHeader("X-Robots-Tag", "noindex, nofollow");
+        }
         if ((cleanPath === "/admin/weddings" || cleanPath.startsWith("/admin/weddings/")) && !getWeddingSessionFromRequest(req)) {
           return res.redirect(302, "/admin");
         }
@@ -1463,6 +1440,9 @@ async function run() {
         return res.status(404).type("text/plain").send("Not Found");
       }
 
+      if (cleanPath === "/admin" || cleanPath.startsWith("/admin/")) {
+        res.setHeader("X-Robots-Tag", "noindex, nofollow");
+      }
       if ((cleanPath === "/admin/weddings" || cleanPath.startsWith("/admin/weddings/")) && !getWeddingSessionFromRequest(req)) {
         return res.redirect(302, "/admin");
       }

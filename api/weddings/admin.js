@@ -33,12 +33,133 @@ __export(admin_exports, {
 });
 module.exports = __toCommonJS(admin_exports);
 
+// src/lib/server/adminSession.ts
+var import_fs = __toESM(require("fs"), 1);
+var import_os = __toESM(require("os"), 1);
+var import_path = __toESM(require("path"), 1);
+var ADMIN_SESSION_COOKIE = "pw_admin_session";
+var ADMIN_SESSION_TTL_MS = 8 * 60 * 60 * 1e3;
+var ADMIN_SESSION_TTL_SECONDS = 8 * 60 * 60;
+var LOCKOUT_DURATION_MS = 15 * 60 * 1e3;
+var SCRYPT_MAX_MEM = 64 * 1024 * 1024;
+var SESSIONS_FILE = import_path.default.join(import_os.default.tmpdir(), "pw_admin_sessions_v2.json");
+var sessions = /* @__PURE__ */ new Map();
+var sessionsLoaded = false;
+function loadSessionsOnce() {
+  if (sessionsLoaded) return;
+  sessionsLoaded = true;
+  try {
+    if (import_fs.default.existsSync(SESSIONS_FILE)) {
+      const raw = import_fs.default.readFileSync(SESSIONS_FILE, "utf8");
+      const parsed = JSON.parse(raw || "{}");
+      const now = Date.now();
+      for (const [id, sess] of Object.entries(parsed)) {
+        const s = sess;
+        if (s && typeof s.id === "string" && typeof s.expiresAt === "number" && s.expiresAt > now) {
+          sessions.set(id, s);
+        }
+      }
+    }
+  } catch {
+  }
+}
+function persistSessions() {
+  try {
+    const obj = {};
+    const now = Date.now();
+    for (const [id, s] of sessions.entries()) {
+      if (s.expiresAt > now) {
+        obj[id] = s;
+      } else {
+        sessions.delete(id);
+      }
+    }
+    import_fs.default.writeFileSync(SESSIONS_FILE, JSON.stringify(obj), { encoding: "utf8", mode: 384 });
+  } catch {
+  }
+}
+function getAdminSessionById(sessionId) {
+  if (!sessionId || typeof sessionId !== "string" || !/^[a-f0-9]{64}$/.test(sessionId)) {
+    return null;
+  }
+  loadSessionsOnce();
+  const session = sessions.get(sessionId);
+  if (!session) return null;
+  if (session.expiresAt <= Date.now()) {
+    sessions.delete(sessionId);
+    persistSessions();
+    return null;
+  }
+  return session;
+}
+function destroyAdminSession(sessionId) {
+  if (!sessionId) return;
+  loadSessionsOnce();
+  if (sessions.delete(sessionId)) {
+    persistSessions();
+  }
+}
+function parseCookies(cookieHeader) {
+  const out = {};
+  if (!cookieHeader || typeof cookieHeader !== "string") return out;
+  for (const part of cookieHeader.split(";")) {
+    const idx = part.indexOf("=");
+    if (idx <= 0) continue;
+    const key = part.slice(0, idx).trim();
+    const rawVal = part.slice(idx + 1).trim();
+    try {
+      out[key] = decodeURIComponent(rawVal);
+    } catch {
+      out[key] = rawVal;
+    }
+  }
+  return out;
+}
+function getAdminSessionFromRequest(req) {
+  const cookies = parseCookies(req?.headers?.cookie);
+  return getAdminSessionById(cookies[ADMIN_SESSION_COOKIE]);
+}
+function shouldSetSecureCookie(req) {
+  const proto = String(req?.headers?.["x-forwarded-proto"] || "").toLowerCase();
+  const host = String(req?.headers?.host || "").toLowerCase();
+  const isProd = process.env.NODE_ENV === "production" || Boolean(process.env.VERCEL);
+  const isLocal = host.includes("localhost") || host.includes("127.0.0.1");
+  if (proto === "https" || Boolean(req?.secure)) return true;
+  if (isProd && !isLocal) return true;
+  return false;
+}
+function clearAdminSessionCookie(res, req) {
+  const parts = [
+    `${ADMIN_SESSION_COOKIE}=`,
+    "HttpOnly",
+    "Path=/",
+    "SameSite=Strict",
+    "Max-Age=0"
+  ];
+  if (shouldSetSecureCookie(req)) {
+    parts.push("Secure");
+  }
+  res.setHeader("Set-Cookie", parts.join("; "));
+}
+function hasAllowedRole(session, allowedRoles) {
+  if (!session) return false;
+  if (session.role === "main_admin") return true;
+  return allowedRoles.includes(session.role);
+}
+
 // src/lib/server/weddingAuth.ts
+function clearWeddingSession(req, res) {
+  const cookies = parseCookies(req?.headers?.cookie);
+  destroyAdminSession(cookies[ADMIN_SESSION_COOKIE]);
+  clearAdminSessionCookie(res, req);
+}
+
+// src/lib/server/weddingDb.ts
 var import_crypto = __toESM(require("crypto"), 1);
 
 // src/lib/supabase-wedding.ts
-var import_fs = __toESM(require("fs"), 1);
-var import_path = __toESM(require("path"), 1);
+var import_fs2 = __toESM(require("fs"), 1);
+var import_path2 = __toESM(require("path"), 1);
 var import_supabase_js = require("@supabase/supabase-js");
 var envLoaded = false;
 function ensureWeddingEnvLoaded() {
@@ -48,9 +169,9 @@ function ensureWeddingEnvLoaded() {
   try {
     const cwd = process.cwd();
     for (const fileName of [".env.local", ".env"]) {
-      const fullPath = import_path.default.join(cwd, fileName);
-      if (!import_fs.default.existsSync(fullPath)) continue;
-      const lines = import_fs.default.readFileSync(fullPath, "utf8").split(/\r?\n/);
+      const fullPath = import_path2.default.join(cwd, fileName);
+      if (!import_fs2.default.existsSync(fullPath)) continue;
+      const lines = import_fs2.default.readFileSync(fullPath, "utf8").split(/\r?\n/);
       for (const rawLine of lines) {
         const line = rawLine.trim();
         if (!line || line.startsWith("#")) continue;
@@ -85,110 +206,6 @@ function getSupabaseWeddingAdmin() {
   });
   return cachedWeddingSupabase;
 }
-
-// src/lib/server/weddingAuth.ts
-var WEDDING_SESSION_COOKIE = "pw_wedding_session";
-var SESSION_TTL_SECONDS = 60 * 60 * 12;
-function getSigningSecret() {
-  ensureWeddingEnvLoaded();
-  const secret = process.env.WEDDING_SESSION_SECRET || process.env.SUPABASE_JWT_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || process.env.WEDDING_ADMIN_PASSWORD || "";
-  if (!secret) {
-    throw new Error("Missing server signing secret for wedding admin session.");
-  }
-  return secret;
-}
-function safeEqualText(a, b) {
-  const digestA = import_crypto.default.createHash("sha256").update(a, "utf8").digest();
-  const digestB = import_crypto.default.createHash("sha256").update(b, "utf8").digest();
-  return import_crypto.default.timingSafeEqual(digestA, digestB);
-}
-function verifyWeddingCredentials(username, password) {
-  ensureWeddingEnvLoaded();
-  const envUser = (process.env.WEDDING_ADMIN_USERNAME || "").trim();
-  const envPass = process.env.WEDDING_ADMIN_PASSWORD || "";
-  if (!envUser || !envPass) {
-    return false;
-  }
-  const cleanUser = (username || "").trim();
-  if (!cleanUser || !password) {
-    return false;
-  }
-  return safeEqualText(cleanUser, envUser) && safeEqualText(password, envPass);
-}
-function createWeddingSessionToken(username) {
-  const nowSec = Math.floor(Date.now() / 1e3);
-  const payload = {
-    role: "weddings",
-    username,
-    iat: nowSec,
-    exp: nowSec + SESSION_TTL_SECONDS
-  };
-  const encodedPayload = Buffer.from(JSON.stringify(payload), "utf8").toString("base64url");
-  const sig = import_crypto.default.createHmac("sha256", getSigningSecret()).update(encodedPayload, "utf8").digest("base64url");
-  return `${encodedPayload}.${sig}`;
-}
-function verifyWeddingSessionToken(token) {
-  if (!token || typeof token !== "string") return null;
-  const parts = token.split(".");
-  if (parts.length !== 2) return null;
-  const [encodedPayload, sig] = parts;
-  if (!encodedPayload || !sig) return null;
-  try {
-    const expectedSig = import_crypto.default.createHmac("sha256", getSigningSecret()).update(encodedPayload, "utf8").digest("base64url");
-    if (!safeEqualText(sig, expectedSig)) return null;
-    const decoded = JSON.parse(Buffer.from(encodedPayload, "base64url").toString("utf8"));
-    if (!decoded || decoded.role !== "weddings" || typeof decoded.exp !== "number") {
-      return null;
-    }
-    const nowSec = Math.floor(Date.now() / 1e3);
-    if (decoded.exp <= nowSec) {
-      return null;
-    }
-    return decoded;
-  } catch {
-    return null;
-  }
-}
-function parseCookieHeader(cookieHeader) {
-  const map = {};
-  if (!cookieHeader) return map;
-  for (const part of cookieHeader.split(";")) {
-    const idx = part.indexOf("=");
-    if (idx <= 0) continue;
-    const key = part.slice(0, idx).trim();
-    const val = part.slice(idx + 1).trim();
-    try {
-      map[key] = decodeURIComponent(val);
-    } catch {
-      map[key] = val;
-    }
-  }
-  return map;
-}
-function getWeddingSessionFromRequest(req) {
-  const cookies = parseCookieHeader(req?.headers?.cookie);
-  return verifyWeddingSessionToken(cookies[WEDDING_SESSION_COOKIE]);
-}
-function isHttpsRequest(req) {
-  const proto = String(req?.headers?.["x-forwarded-proto"] || "").toLowerCase();
-  const host = String(req?.headers?.host || "").toLowerCase();
-  if (proto === "https") return true;
-  if (process.env.VERCEL && host && !host.includes("localhost") && !host.includes("127.0.0.1")) {
-    return true;
-  }
-  return false;
-}
-function buildWeddingSessionCookie(token, req) {
-  const base = `${WEDDING_SESSION_COOKIE}=${encodeURIComponent(token)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${SESSION_TTL_SECONDS}`;
-  return isHttpsRequest(req) ? `${base}; Secure` : base;
-}
-function buildClearWeddingSessionCookie(req) {
-  const base = `${WEDDING_SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`;
-  return isHttpsRequest(req) ? `${base}; Secure` : base;
-}
-
-// src/lib/server/weddingDb.ts
-var import_crypto2 = __toESM(require("crypto"), 1);
 
 // src/lib/weddingTypes.ts
 var HEX_COLOR_RE = /^#[0-9a-fA-F]{6}$/;
@@ -529,7 +546,7 @@ async function uploadWeddingCoverDataUrl(slug, dataUrl, kindPrefix = "") {
   await ensureWeddingCoverBucket();
   const supabase = getSupabaseWeddingAdmin();
   const suffix = kindPrefix ? `${kindPrefix}-` : "";
-  const filePath = `${slug}/${slug}-${suffix}${import_crypto2.default.randomBytes(4).toString("hex")}.${ext}`;
+  const filePath = `${slug}/${slug}-${suffix}${import_crypto.default.randomBytes(4).toString("hex")}.${ext}`;
   const { error: upErr } = await supabase.storage.from(WEDDING_COVER_BUCKET).upload(filePath, buffer, {
     contentType: mime,
     cacheControl: "31536000",
@@ -892,8 +909,8 @@ async function deleteWeddingAdmin(weddingId) {
 }
 
 // src/lib/server/cardDb.ts
-var import_fs2 = __toESM(require("fs"), 1);
-var import_path2 = __toESM(require("path"), 1);
+var import_fs3 = __toESM(require("fs"), 1);
+var import_path3 = __toESM(require("path"), 1);
 var import_supabase_js2 = require("@supabase/supabase-js");
 var envLoaded2 = false;
 function ensureEnvLoaded() {
@@ -903,9 +920,9 @@ function ensureEnvLoaded() {
   try {
     const cwd = process.cwd();
     for (const fileName of [".env.local", ".env"]) {
-      const fullPath = import_path2.default.join(cwd, fileName);
-      if (!import_fs2.default.existsSync(fullPath)) continue;
-      const lines = import_fs2.default.readFileSync(fullPath, "utf8").split(/\r?\n/);
+      const fullPath = import_path3.default.join(cwd, fileName);
+      if (!import_fs3.default.existsSync(fullPath)) continue;
+      const lines = import_fs3.default.readFileSync(fullPath, "utf8").split(/\r?\n/);
       for (const rawLine of lines) {
         const line = rawLine.trim();
         if (!line || line.startsWith("#")) continue;
@@ -1043,31 +1060,18 @@ async function handleWeddingAdminLogin(req, res) {
   setNoStoreJsonHeaders(res);
   if (req.method === "OPTIONS") return res.status(200).end();
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
-  try {
-    const body = parseBody(req);
-    const username = typeof body.username === "string" ? body.username.trim() : "";
-    const password = typeof body.password === "string" ? body.password : "";
-    if (!verifyWeddingCredentials(username, password)) {
-      return res.status(401).json({ error: "Invalid credentials." });
-    }
-    const token = createWeddingSessionToken(username);
-    res.setHeader("Set-Cookie", buildWeddingSessionCookie(token, req));
-    return res.status(200).json({
-      authenticated: true,
-      role: "weddings",
-      username
-    });
-  } catch (err) {
-    return handleError(res, err);
-  }
+  return res.status(410).json({ error: "Use POST /api/admin/login." });
 }
 async function handleWeddingAdminMe(req, res) {
   setNoStoreJsonHeaders(res);
   if (req.method === "OPTIONS") return res.status(200).end();
   if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
-  const session = getWeddingSessionFromRequest(req);
+  const session = getAdminSessionFromRequest(req);
   if (!session) {
     return res.status(401).json({ authenticated: false, error: "Unauthorized" });
+  }
+  if (!hasAllowedRole(session, ["weddings_admin"])) {
+    return res.status(403).json({ authenticated: false, error: "Forbidden" });
   }
   return res.status(200).json({
     authenticated: true,
@@ -1079,15 +1083,18 @@ async function handleWeddingAdminLogout(req, res) {
   setNoStoreJsonHeaders(res);
   if (req.method === "OPTIONS") return res.status(200).end();
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
-  res.setHeader("Set-Cookie", buildClearWeddingSessionCookie(req));
+  clearWeddingSession(req, res);
   return res.status(200).json({ success: true });
 }
 async function handleWeddingAdminWeddings(req, res) {
   setNoStoreJsonHeaders(res);
   if (req.method === "OPTIONS") return res.status(200).end();
-  const session = getWeddingSessionFromRequest(req);
+  const session = getAdminSessionFromRequest(req);
   if (!session) {
     return res.status(401).json({ error: "Unauthorized: Wedding admin session required." });
+  }
+  if (!hasAllowedRole(session, ["weddings_admin"])) {
+    return res.status(403).json({ error: "Forbidden: Insufficient permissions." });
   }
   try {
     if (req.method === "GET") {
@@ -1163,9 +1170,12 @@ async function handleWeddingUploadImage(req, res) {
   setNoStoreJsonHeaders(res);
   if (req.method === "OPTIONS") return res.status(200).end();
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
-  const session = getWeddingSessionFromRequest(req);
+  const session = getAdminSessionFromRequest(req);
   if (!session) {
     return res.status(401).json({ error: "Unauthorized: Wedding admin session required." });
+  }
+  if (!hasAllowedRole(session, ["weddings_admin"])) {
+    return res.status(403).json({ error: "Forbidden: Insufficient permissions." });
   }
   try {
     const body = parseBody(req);
@@ -1185,9 +1195,12 @@ async function handleCardAnalytics(req, res) {
   setNoStoreJsonHeaders(res);
   if (req.method === "OPTIONS") return res.status(200).end();
   if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
-  const session = getWeddingSessionFromRequest(req);
+  const session = getAdminSessionFromRequest(req);
   if (!session) {
     return res.status(401).json({ error: "Unauthorized: Admin session required." });
+  }
+  if (session.role !== "main_admin") {
+    return res.status(403).json({ error: "Forbidden: Main admin access required for analytics." });
   }
   try {
     const analytics = await getCardCreationAnalytics();

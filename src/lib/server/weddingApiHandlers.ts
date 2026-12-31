@@ -1,10 +1,7 @@
 import {
-  buildClearWeddingSessionCookie,
-  buildWeddingSessionCookie,
-  createWeddingSessionToken,
-  getWeddingSessionFromRequest,
-  verifyWeddingCredentials,
+  clearWeddingSession,
 } from './weddingAuth';
+import { getAdminSessionFromRequest, hasAllowedRole } from './adminSession';
 import {
   createWeddingWithGuests,
   deleteWeddingAdmin,
@@ -64,26 +61,7 @@ export async function handleWeddingAdminLogin(req: any, res: any) {
   setNoStoreJsonHeaders(res);
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
-
-  try {
-    const body = parseBody(req);
-    const username = typeof body.username === 'string' ? body.username.trim() : '';
-    const password = typeof body.password === 'string' ? body.password : '';
-
-    if (!verifyWeddingCredentials(username, password)) {
-      return res.status(401).json({ error: 'Invalid credentials.' });
-    }
-
-    const token = createWeddingSessionToken(username);
-    res.setHeader('Set-Cookie', buildWeddingSessionCookie(token, req));
-    return res.status(200).json({
-      authenticated: true,
-      role: 'weddings',
-      username,
-    });
-  } catch (err) {
-    return handleError(res, err);
-  }
+  return res.status(410).json({ error: 'Use POST /api/admin/login.' });
 }
 
 export async function handleWeddingAdminMe(req: any, res: any) {
@@ -91,9 +69,12 @@ export async function handleWeddingAdminMe(req: any, res: any) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
 
-  const session = getWeddingSessionFromRequest(req);
+  const session = getAdminSessionFromRequest(req);
   if (!session) {
     return res.status(401).json({ authenticated: false, error: 'Unauthorized' });
+  }
+  if (!hasAllowedRole(session, ['weddings_admin'])) {
+    return res.status(403).json({ authenticated: false, error: 'Forbidden' });
   }
 
   return res.status(200).json({
@@ -108,7 +89,7 @@ export async function handleWeddingAdminLogout(req: any, res: any) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
-  res.setHeader('Set-Cookie', buildClearWeddingSessionCookie(req));
+  clearWeddingSession(req, res);
   return res.status(200).json({ success: true });
 }
 
@@ -116,9 +97,12 @@ export async function handleWeddingAdminWeddings(req: any, res: any) {
   setNoStoreJsonHeaders(res);
   if (req.method === 'OPTIONS') return res.status(200).end();
 
-  const session = getWeddingSessionFromRequest(req);
+  const session = getAdminSessionFromRequest(req);
   if (!session) {
     return res.status(401).json({ error: 'Unauthorized: Wedding admin session required.' });
+  }
+  if (!hasAllowedRole(session, ['weddings_admin'])) {
+    return res.status(403).json({ error: 'Forbidden: Insufficient permissions.' });
   }
 
   try {
@@ -202,9 +186,12 @@ export async function handleWeddingUploadImage(req: any, res: any) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
-  const session = getWeddingSessionFromRequest(req);
+  const session = getAdminSessionFromRequest(req);
   if (!session) {
     return res.status(401).json({ error: 'Unauthorized: Wedding admin session required.' });
+  }
+  if (!hasAllowedRole(session, ['weddings_admin'])) {
+    return res.status(403).json({ error: 'Forbidden: Insufficient permissions.' });
   }
 
   try {
@@ -227,9 +214,12 @@ export async function handleCardAnalytics(req: any, res: any) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
 
-  const session = getWeddingSessionFromRequest(req);
+  const session = getAdminSessionFromRequest(req);
   if (!session) {
     return res.status(401).json({ error: 'Unauthorized: Admin session required.' });
+  }
+  if (session.role !== 'main_admin') {
+    return res.status(403).json({ error: 'Forbidden: Main admin access required for analytics.' });
   }
 
   try {

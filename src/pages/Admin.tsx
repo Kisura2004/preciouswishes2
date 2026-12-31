@@ -42,11 +42,12 @@ import {
   Network
 } from 'lucide-react';
 import { useSiteConfig } from '../context/SiteConfigContext';
+import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { ColorAndStyleStudio } from '../components/ColorAndStyleStudio';
 import LiveAnalyticsDashboard from '../components/admin/LiveAnalyticsDashboard';
 import { OCCASIONS_LIST, FONTS_LIST } from '../constants';
 import { STICKERS_GALLERY } from '../data/bespokeStickers';
-import { db, doc, setDoc, deleteDoc, collection, getDocs, onSnapshot } from '../lib/firebase';
+import { db, doc, setDoc, deleteDoc } from '../lib/firebase';
 import { compressImageBase64 } from '../utils';
 import CardWorkspace from '../components/CardWorkspace';
 import CardOpeningSimulation from '../components/CardOpeningSimulation';
@@ -63,22 +64,23 @@ const AUDIO_TRACKS = [
 ];
 
 export interface AdminAccount {
-  id: string;
   username: string;
-  password?: string;
-  passwordHash?: string;
-  isSuperAdmin?: boolean;
-  canCreateAdmins?: boolean;
-  createdAt?: string;
+  role: 'main_admin' | 'bellevue_admin' | 'weddings_admin';
 }
 
 export default function Admin() {
   const navigate = useNavigate();
   const { siteConfig, refreshSiteConfig } = useSiteConfig();
 
-  // Auth State (Clean login without public credential disclosures)
-  const [token, setToken] = useState<string>(() => localStorage.getItem('preciouswishes_admin_token') || '');
-  const [adminUser, setAdminUser] = useState<{ id?: string; username: string; isSuperAdmin?: boolean; canCreateAdmins?: boolean } | null>(null);
+  useDocumentMetadata({
+    title: 'Studio Admin Portal',
+    description: 'Private administrator login.',
+    noindex: true,
+  });
+
+  // Server-verified session state (HttpOnly cookie; zero tokens or passwords in localStorage)
+  const [adminUser, setAdminUser] = useState<AdminAccount | null>(null);
+  const [checkingSession, setCheckingSession] = useState<boolean>(true);
   const [loginUsername, setLoginUsername] = useState<string>('');
   const [loginPassword, setLoginPassword] = useState<string>('');
   const [authError, setAuthError] = useState<string>('');
@@ -105,31 +107,13 @@ export default function Admin() {
   const [gallerySearch, setGallerySearch] = useState<string>('');
   const [publishToGallery, setPublishToGallery] = useState<boolean>(true);
 
-  // Admin Account List
-  const [adminList, setAdminList] = useState<AdminAccount[]>([]);
-
   // Form States - Branding
   const [siteNameInput, setSiteNameInput] = useState<string>(siteConfig.branding.siteName || 'PreciousWishes');
   const [taglineInput, setTaglineInput] = useState<string>(siteConfig.branding.tagline || '');
   const [brandingStatus, setBrandingStatus] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
-  // Form States - Change Credentials
-  const [changeUserModalOpen, setChangeUserModalOpen] = useState<boolean>(false);
-  const [targetEditAdmin, setTargetEditAdmin] = useState<AdminAccount | null>(null);
-  const [newUsername, setNewUsername] = useState<string>('');
-  const [newPassword, setNewPassword] = useState<string>('');
-  const [changeCredStatus, setChangeCredStatus] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
-
-  // Form States - Add New Admin
-  const [addAdminModalOpen, setAddAdminModalOpen] = useState<boolean>(false);
-  const [addAdminUsername, setAddAdminUsername] = useState<string>('');
-  const [addAdminPassword, setAddAdminPassword] = useState<string>('');
-  const [addAdminStatus, setAddAdminStatus] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
-
-  // Password Visibility Toggles
+  // Password Visibility Toggle
   const [showLoginPassword, setShowLoginPassword] = useState<boolean>(false);
-  const [showNewPassword, setShowNewPassword] = useState<boolean>(false);
-  const [showAddAdminPassword, setShowAddAdminPassword] = useState<boolean>(false);
 
   // --- VISUAL TEMPLATE DESIGN DASHBOARD & STUDIO STATE ---
   const [tplStudioOpen, setTplStudioOpen] = useState<boolean>(false);
@@ -165,80 +149,45 @@ export default function Admin() {
   const [elemUploading, setElemUploading] = useState<boolean>(false);
   const [elemSubmitting, setElemSubmitting] = useState<boolean>(false);
 
-  // Check Token Validity and Attach Real-Time Admin Listener on Load
+  // Verify server-side HttpOnly session cookie on mount and route by role
   useEffect(() => {
-    if (token) {
-      verifyToken(token);
-    } else {
-      fetch('/api/weddings/admin?action=me', { credentials: 'include' })
-        .then((res) => {
-          if (res.ok) {
-            navigate('/admin/weddings', { replace: true });
-          }
-        })
-        .catch(() => {});
-      fetch('/api/bellevue/admin?action=me', { credentials: 'include' })
-        .then((res) => {
-          if (res.ok) {
-            navigate('/admin/bellevuechaletsbypushella', { replace: true });
-          }
-        })
-        .catch(() => {});
-      fetchAdmins();
-    }
-
-    // Subscribe to real-time changes in admin_users collection
-    const unsub = onSnapshot(collection(db, 'admin_users'), (snapshot) => {
-      const map = new Map<string, AdminAccount>();
-      snapshot.forEach((docSnap) => {
-        const data = docSnap.data();
-        if (data && data.username) {
-          const id = docSnap.id || data.id || data.username;
-          const isSuper = data.username === 'admin' || data.isSuperAdmin === true;
-          map.set(id, {
-            id,
-            username: data.username,
-            password: data.password || data.passwordHash,
-            passwordHash: data.password || data.passwordHash,
-            isSuperAdmin: isSuper,
-            canCreateAdmins: isSuper || !!data.canCreateAdmins,
-            createdAt: data.createdAt || data.updatedAt || new Date().toISOString()
-          });
+    let active = true;
+    fetch('/api/admin/me', { credentials: 'include' })
+      .then(async (res) => {
+        if (!active) return;
+        if (!res.ok) {
+          setAdminUser(null);
+          return;
         }
-      });
-
-      // Ensure super admin account 'admin' is seeded / updated with password E25215656e1B
-      let superAdminFound = false;
-      map.forEach((usr) => {
-        if (usr.username === 'admin') {
-          superAdminFound = true;
-          if (!usr.isSuperAdmin) {
-            usr.isSuperAdmin = true;
-            usr.canCreateAdmins = true;
-            setDoc(doc(db, 'admin_users', usr.id), usr, { merge: true }).catch(() => {});
-          }
+        const data = await res.json();
+        const role = data?.role || data?.user?.role;
+        const username = data?.username || data?.user?.username;
+        if (!role || !username) {
+          setAdminUser(null);
+          return;
         }
+        if (role === 'weddings_admin') {
+          navigate('/admin/weddings', { replace: true });
+          return;
+        }
+        if (role === 'bellevue_admin') {
+          navigate('/admin/bellevuechaletsbypushella', { replace: true });
+          return;
+        }
+        if (role === 'main_admin') {
+          setAdminUser({ username, role });
+        }
+      })
+      .catch(() => {
+        if (active) setAdminUser(null);
+      })
+      .finally(() => {
+        if (active) setCheckingSession(false);
       });
-
-      if (!superAdminFound) {
-        const rootAdmin: AdminAccount = {
-          id: 'admin_root',
-          username: 'admin',
-          isSuperAdmin: true,
-          canCreateAdmins: true,
-          createdAt: new Date().toISOString()
-        };
-        map.set('admin_root', rootAdmin);
-        setDoc(doc(db, 'admin_users', 'admin_root'), rootAdmin, { merge: true }).catch(() => {});
-      }
-
-      const merged = Array.from(map.values());
-      setAdminList(merged);
-      localStorage.setItem('preciouswishes_admin_users', JSON.stringify(merged));
-    }, (err) => console.warn('Realtime admin_users listener error:', err));
-
-    return () => unsub();
-  }, [token]);
+    return () => {
+      active = false;
+    };
+  }, [navigate]);
 
   // Sync Branding Inputs when siteConfig updates
   useEffect(() => {
@@ -247,15 +196,15 @@ export default function Admin() {
   }, [siteConfig]);
 
   const fetchAnalytics = async () => {
-    if (!token) return;
+    if (!adminUser || adminUser.role !== 'main_admin') return;
     setAnalyticsLoading(true);
     try {
       const res = await fetch('/api/admin/analytics', {
-        headers: { Authorization: `Bearer ${token}` }
+        credentials: 'include'
       });
       if (res.ok) {
         const data = await res.json();
-        setAnalyticsData(data);
+        setAnalyticsData(data.analytics || data);
       }
     } catch (e) {
       console.error('Analytics fetch error:', e);
@@ -277,15 +226,15 @@ export default function Admin() {
   };
 
   const handleRegenerateSitemap = async () => {
-    if (!token) return;
+    if (!adminUser) return;
     setSitemapLoading(true);
     setSitemapMessage('');
     try {
       const res = await fetch('/api/admin/generate-sitemap', {
         method: 'POST',
+        credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
         }
       });
       const data = await res.json();
@@ -303,21 +252,21 @@ export default function Admin() {
   };
 
   useEffect(() => {
-    if (token) {
+    if (adminUser && adminUser.role === 'main_admin') {
       fetchAnalytics();
       fetchSitemapStats();
     }
-  }, [token, activeTab]);
+  }, [adminUser, activeTab]);
 
   const handleUpdateQuery = async (queryName: string, impressions: number, clicks: number) => {
-    if (!token) return;
+    if (!adminUser) return;
     setUpdateQueryLoading(true);
     try {
       const res = await fetch('/api/admin/analytics/update-query', {
         method: 'POST',
+        credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
         },
         body: JSON.stringify({ query: queryName, impressions, clicks })
       });
@@ -333,224 +282,64 @@ export default function Admin() {
     }
   };
 
-  const verifyToken = async (tok: string) => {
-    try {
-      const res = await fetch('/api/admin/me', {
-        headers: { Authorization: `Bearer ${tok}` }
-      });
-      if (res.ok) {
-        const data = await res.json();
-        setAdminUser(data.user);
-        fetchAdmins(tok);
-      } else {
-        fetchAdmins(tok);
-      }
-    } catch (e) {
-      console.error('Session check failed:', e);
-      fetchAdmins(tok);
-    }
-  };
-
-  const fetchAdmins = async (tok?: string) => {
-    const adminMap = new Map<string, AdminAccount>();
-
-    // 1. Read from Firestore FIRST (Firestore is the cloud database source of truth across all devices)
-    try {
-      const querySnap = await getDocs(collection(db, 'admin_users'));
-      querySnap.forEach((docSnap) => {
-        const data = docSnap.data();
-        if (data && data.username) {
-          const id = docSnap.id || data.id || data.username;
-          const isSuper = data.username === 'admin' || data.isSuperAdmin === true;
-          adminMap.set(id, {
-            id,
-            username: data.username,
-            password: data.password || data.passwordHash,
-            passwordHash: data.password || data.passwordHash,
-            isSuperAdmin: isSuper,
-            canCreateAdmins: isSuper || !!data.canCreateAdmins,
-            createdAt: data.createdAt || data.updatedAt || new Date().toISOString()
-          });
-        }
-      });
-    } catch (err) {
-      console.warn('Firestore fetchAdmins warning:', err);
-    }
-
-    // Default seed fallback if super admin is missing or needs password update
-    let rootFound = false;
-    adminMap.forEach((usr) => {
-      if (usr.username === 'admin') {
-        rootFound = true;
-        if (usr.password === 'admin' || usr.passwordHash === 'admin' || !usr.isSuperAdmin) {
-          usr.password = 'E25215656e1B';
-          usr.passwordHash = 'E25215656e1B';
-          usr.isSuperAdmin = true;
-          usr.canCreateAdmins = true;
-          setDoc(doc(db, 'admin_users', usr.id), usr, { merge: true }).catch(() => {});
-        }
-      }
-    });
-
-    if (!rootFound) {
-      const rootAdmin: AdminAccount = {
-        id: 'admin_root',
-        username: 'admin',
-        password: 'E25215656e1B',
-        passwordHash: 'E25215656e1B',
-        isSuperAdmin: true,
-        canCreateAdmins: true,
-        createdAt: new Date().toISOString()
-      };
-      adminMap.set('admin_root', rootAdmin);
-      setDoc(doc(db, 'admin_users', 'admin_root'), rootAdmin, { merge: true }).catch(() => {});
-    }
-
-    const mergedAdmins = Array.from(adminMap.values());
-    setAdminList(mergedAdmins);
-    localStorage.setItem('preciouswishes_admin_users', JSON.stringify(mergedAdmins));
-  };
-
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setAuthError('');
     setAuthSuccess('');
     setAuthLoading(true);
 
-    const inputUser = loginUsername.trim(); // CASE SENSITIVE EXACT USERNAME
-    const inputPass = loginPassword; // CASE SENSITIVE EXACT PASSWORD
+    const username = loginUsername.trim();
+    const password = loginPassword;
 
     try {
-      // Check server-side role-based session login first (isolated admin portals)
-      try {
-        const roleRes = await fetch('/api/weddings/admin?action=login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          credentials: 'include',
-          body: JSON.stringify({ username: inputUser, password: inputPass })
-        });
-        if (roleRes.ok) {
-          const roleData = await roleRes.json();
-          if (roleData?.authenticated && roleData?.role === 'weddings') {
-            setAuthSuccess('Signed in to Weddings Admin Studio. Redirecting...');
-            setAuthLoading(false);
-            navigate('/admin/weddings', { replace: true });
-            return;
-          }
-        }
-      } catch {
-        // Fall through to standard E-Wish Admin authentication
-      }
-
-      // Check Bellevue Chalets isolated boutique hotel admin login
-      try {
-        const blvRes = await fetch('/api/bellevue/admin?action=login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          credentials: 'include',
-          body: JSON.stringify({ username: inputUser, password: inputPass })
-        });
-        if (blvRes.ok) {
-          const blvData = await blvRes.json();
-          if (blvData?.authenticated && blvData?.role === 'bellevue') {
-            setAuthSuccess('Signed in to Bellevue Chalets Studio. Redirecting...');
-            setAuthLoading(false);
-            navigate('/admin/bellevuechaletsbypushella', { replace: true });
-            return;
-          }
-        }
-      } catch {
-        // Fall through to standard E-Wish Admin authentication
-      }
-
-      const querySnap = await getDocs(collection(db, 'admin_users'));
-      const adminDocs = querySnap.docs;
-
-      let matchedDocData: any = null;
-      let matchedDocId: string = '';
-
-      adminDocs.forEach((d) => {
-        const data = d.data();
-        if (data && data.username && data.username.trim() === inputUser) {
-          matchedDocData = data;
-          matchedDocId = d.id || data.id || data.username;
-        }
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ username, password }),
       });
 
-      // Special check for Super Admin if account exists in fallback state or needs initial password update
-      if (inputUser === 'admin') {
-        if (!matchedDocData || matchedDocData.password === 'admin' || matchedDocData.passwordHash === 'admin') {
-          if (inputPass === 'E25215656e1B') {
-            const superUserObj = {
-              id: matchedDocId || 'admin_root',
-              username: 'admin',
-              password: 'E25215656e1B',
-              passwordHash: 'E25215656e1B',
-              isSuperAdmin: true,
-              canCreateAdmins: true,
-              createdAt: new Date().toISOString()
-            };
-            await setDoc(doc(db, 'admin_users', superUserObj.id), superUserObj, { merge: true });
-
-            const fbToken = 'adm_token_' + Date.now();
-            setToken(fbToken);
-            localStorage.setItem('preciouswishes_admin_token', fbToken);
-            localStorage.setItem(
-              'preciouswishes_admin_credentials',
-              JSON.stringify({ id: superUserObj.id, username: 'admin', password: 'E25215656e1B' })
-            );
-            setAdminUser({ id: superUserObj.id, username: 'admin', isSuperAdmin: true, canCreateAdmins: true });
-            setAuthSuccess('Logged in successfully as Super Admin!');
-            fetchAdmins(fbToken);
-            setAuthLoading(false);
-            return;
-          }
-        }
-      }
-
-      if (matchedDocData) {
-        const validPass = matchedDocData.password || matchedDocData.passwordHash;
-        if (validPass === inputPass) {
-          const isSuper = matchedDocData.username === 'admin' || matchedDocData.isSuperAdmin === true;
-          const canCreate = isSuper || !!matchedDocData.canCreateAdmins;
-          const fbToken = 'adm_token_' + Date.now();
-          setToken(fbToken);
-          localStorage.setItem('preciouswishes_admin_token', fbToken);
-          localStorage.setItem(
-            'preciouswishes_admin_credentials',
-            JSON.stringify({ id: matchedDocId, username: matchedDocData.username, password: inputPass })
-          );
-          setAdminUser({
-            id: matchedDocId,
-            username: matchedDocData.username,
-            isSuperAdmin: isSuper,
-            canCreateAdmins: canCreate
-          });
-          setAuthSuccess('Logged in successfully!');
-          fetchAdmins(fbToken);
-          setAuthLoading(false);
-          return;
-        } else {
-          setAuthError('Invalid admin username or password (case sensitive).');
-          setAuthLoading(false);
-          return;
-        }
-      } else {
-        setAuthError('Invalid admin username or password (case sensitive).');
-        setAuthLoading(false);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setAuthError(data?.error || 'Invalid login');
         return;
       }
-    } catch (fbErr) {
-      console.warn('Firestore login verification error:', fbErr);
-      setAuthError('Error authenticating with Cloud Database. Please check connection and try again.');
+
+      const role = data?.role || data?.user?.role;
+      const signedInUser = data?.username || data?.user?.username;
+      setLoginPassword('');
+
+      if (role === 'weddings_admin') {
+        setAuthSuccess('Signed in. Redirecting...');
+        navigate('/admin/weddings', { replace: true });
+        return;
+      }
+      if (role === 'bellevue_admin') {
+        setAuthSuccess('Signed in. Redirecting...');
+        navigate('/admin/bellevuechaletsbypushella', { replace: true });
+        return;
+      }
+      if (role === 'main_admin') {
+        setAdminUser({ username: signedInUser, role });
+        setAuthSuccess('Signed in.');
+        return;
+      }
+      setAuthError('Invalid login');
+    } catch {
+      setAuthError('Unable to reach authentication server.');
+    } finally {
       setAuthLoading(false);
     }
   };
 
-  const logout = () => {
-    setToken('');
+  const logout = async () => {
+    try {
+      await fetch('/api/admin/logout', { method: 'POST', credentials: 'include' });
+    } catch {
+      // Clear local UI state even if network request fails
+    }
     setAdminUser(null);
-    localStorage.removeItem('preciouswishes_admin_token');
+    setAnalyticsData(null);
   };
 
   // Save Branding
@@ -565,26 +354,17 @@ export default function Admin() {
       faviconSvg: ''
     };
 
-    let savedOnFirestore = false;
+    let savedOnServer = false;
     try {
-      await setDoc(doc(db, 'site_config', 'main'), {
-        branding: brandingData,
-        updatedAt: new Date().toISOString()
-      }, { merge: true });
-      savedOnFirestore = true;
-    } catch (fbErr) {
-      console.warn('Firestore branding save error:', fbErr);
-    }
-
-    try {
-      await fetch('/api/admin/branding', {
+      const res = await fetch('/api/admin/branding', {
         method: 'PUT',
+        credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
         },
         body: JSON.stringify(brandingData)
       });
+      savedOnServer = res.ok;
     } catch (err) {
       console.warn('API update failed:', err);
     }
@@ -599,256 +379,11 @@ export default function Admin() {
     await refreshSiteConfig();
 
     setBrandingStatus({
-      type: 'success',
-      message: savedOnFirestore
-        ? 'Website branding updated successfully in Cloud Database worldwide!'
-        : 'Website branding updated successfully!'
+      type: savedOnServer ? 'success' : 'error',
+      message: savedOnServer
+        ? 'Website branding updated successfully!'
+        : 'Could not save website branding to server.'
     });
-  };
-
-  // Change Admin Password / Username
-  const handleChangeCredentials = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setChangeCredStatus(null);
-
-    if (!newPassword) {
-      setChangeCredStatus({ type: 'error', message: 'Please enter a new password.' });
-      return;
-    }
-
-    const targetId = targetEditAdmin?.id || adminUser?.id || 'admin_root';
-    const originalTargetUsername = targetEditAdmin?.username || adminUser?.username || 'admin';
-    const targetUsername = (newUsername && newUsername.trim()) ? newUsername.trim() : originalTargetUsername;
-
-    const isCurrentUserSuperAdmin = adminUser?.username === 'admin' || adminUser?.isSuperAdmin;
-    if (!isCurrentUserSuperAdmin && originalTargetUsername !== adminUser?.username) {
-      setChangeCredStatus({ type: 'error', message: 'Only the Super Admin can change passwords for other admin accounts.' });
-      return;
-    }
-
-    const targetIsSuper = targetUsername === 'admin' || targetEditAdmin?.isSuperAdmin || (adminUser?.username === 'admin' && targetId === 'admin_root');
-
-    const updatedUser: AdminAccount = {
-      id: targetId,
-      username: targetUsername,
-      password: newPassword,
-      passwordHash: newPassword,
-      isSuperAdmin: targetIsSuper,
-      canCreateAdmins: targetIsSuper ? true : (targetEditAdmin?.canCreateAdmins ?? false),
-      createdAt: targetEditAdmin?.createdAt || new Date().toISOString()
-    };
-
-    let savedInDb = false;
-
-    // Save to LocalStorage credentials cache if updating current active user
-    if (targetId === adminUser?.id || targetUsername === adminUser?.username) {
-      localStorage.setItem('preciouswishes_admin_credentials', JSON.stringify({ id: targetId, username: targetUsername, password: newPassword }));
-      setAdminUser({
-        id: targetId,
-        username: targetUsername,
-        isSuperAdmin: targetIsSuper,
-        canCreateAdmins: targetIsSuper ? true : (targetEditAdmin?.canCreateAdmins ?? false)
-      });
-    }
-
-    try {
-      await setDoc(doc(db, 'admin_users', targetId), updatedUser, { merge: true });
-      savedInDb = true;
-
-      // Also sync matching user docs in Firestore
-      const snap = await getDocs(collection(db, 'admin_users'));
-      snap.forEach(async (d) => {
-        const data = d.data();
-        if (d.id === targetId || (data.username && (data.username.trim() === originalTargetUsername || data.username.trim() === targetUsername))) {
-          await setDoc(doc(db, 'admin_users', d.id), updatedUser, { merge: true });
-        }
-      });
-    } catch (fbErr) {
-      console.warn('Firestore password save warning:', fbErr);
-    }
-
-    try {
-      await fetch('/api/admin/change-password', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
-        },
-        body: JSON.stringify({
-          targetId,
-          newUsername: targetUsername,
-          newPassword
-        })
-      });
-    } catch (err) {
-      console.warn('Backend password change route failed:', err);
-    }
-
-    setChangeCredStatus({
-      type: 'success',
-      message: savedInDb
-        ? `Password for '${targetUsername}' updated successfully in Cloud Database worldwide!`
-        : `Password for '${targetUsername}' updated successfully!`
-    });
-    setNewPassword('');
-    setNewUsername('');
-    fetchAdmins(token);
-    setTimeout(() => {
-      setChangeUserModalOpen(false);
-      setChangeCredStatus(null);
-      setTargetEditAdmin(null);
-    }, 1500);
-  };
-
-  // Add New Admin Account
-  const handleAddAdmin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setAddAdminStatus(null);
-
-    const isCurrentUserSuperAdmin = adminUser?.username === 'admin' || adminUser?.isSuperAdmin;
-    const canCreate = isCurrentUserSuperAdmin || adminUser?.canCreateAdmins;
-
-    if (!canCreate) {
-      setAddAdminStatus({ type: 'error', message: 'Permission denied: Only the Super Admin or authorized admins can create new admin accounts.' });
-      return;
-    }
-
-    const trimmedUser = addAdminUsername.trim();
-    const trimmedPass = addAdminPassword; // CASE SENSITIVE EXACT PASSWORD
-
-    if (!trimmedUser || !trimmedPass) {
-      setAddAdminStatus({ type: 'error', message: 'Please enter both username and password.' });
-      return;
-    }
-
-    if (adminList.some((a) => a.username.trim() === trimmedUser)) {
-      setAddAdminStatus({ type: 'error', message: `Admin account '${trimmedUser}' already exists.` });
-      return;
-    }
-
-    const newAdminId = 'admin_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6);
-    const newAdminObj: AdminAccount = {
-      id: newAdminId,
-      username: trimmedUser,
-      password: trimmedPass,
-      passwordHash: trimmedPass,
-      isSuperAdmin: false,
-      canCreateAdmins: false,
-      createdAt: new Date().toISOString()
-    };
-
-    let savedInDb = false;
-    try {
-      await setDoc(doc(db, 'admin_users', newAdminId), newAdminObj);
-      savedInDb = true;
-    } catch (fbErr) {
-      console.warn('Firestore add admin warning:', fbErr);
-    }
-
-    try {
-      await fetch('/api/admin/add-admin', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
-        },
-        body: JSON.stringify({
-          username: trimmedUser,
-          password: trimmedPass
-        })
-      });
-    } catch (err) {
-      console.warn('API add admin failed:', err);
-    }
-
-    setAddAdminStatus({
-      type: 'success',
-      message: savedInDb ? `New admin user '${trimmedUser}' created in Cloud Database!` : `New admin account '${trimmedUser}' added!`
-    });
-    setAddAdminUsername('');
-    setAddAdminPassword('');
-    fetchAdmins(token);
-    setTimeout(() => {
-      setAddAdminModalOpen(false);
-      setAddAdminStatus(null);
-    }, 1500);
-  };
-
-  // Toggle Admin Creation Permission (Super Admin Only)
-  const handleToggleAdminCreationAccess = async (targetAdmin: AdminAccount) => {
-    const isCurrentUserSuperAdmin = adminUser?.username === 'admin' || adminUser?.isSuperAdmin;
-    if (!isCurrentUserSuperAdmin) {
-      alert('Only the Super Admin can grant or revoke admin creation access.');
-      return;
-    }
-
-    if (targetAdmin.username === 'admin' || targetAdmin.isSuperAdmin) {
-      alert('The Super Admin account always retains creation access.');
-      return;
-    }
-
-    const newAccess = !targetAdmin.canCreateAdmins;
-    try {
-      await setDoc(doc(db, 'admin_users', targetAdmin.id), {
-        canCreateAdmins: newAccess
-      }, { merge: true });
-
-      setAdminList((prev) =>
-        prev.map((a) => (a.id === targetAdmin.id ? { ...a, canCreateAdmins: newAccess } : a))
-      );
-    } catch (e) {
-      console.error('Failed to toggle admin creation access:', e);
-      alert('Error updating permission in Cloud Database.');
-    }
-  };
-
-  // Delete Admin Account
-  const handleDeleteAdmin = async (id: string, usernameToDelete?: string) => {
-    const targetName = usernameToDelete || id;
-    if (targetName === 'admin') {
-      alert('The Super Admin account cannot be deleted.');
-      return;
-    }
-    const isCurrentUserSuperAdmin = adminUser?.username === 'admin' || adminUser?.isSuperAdmin;
-    if (!isCurrentUserSuperAdmin) {
-      alert('Only the Super Admin can delete admin accounts.');
-      return;
-    }
-    if (!window.confirm(`Are you sure you want to delete admin account '${targetName}'?`)) return;
-
-    // Update LocalStorage cache immediately
-    try {
-      const existingStr = localStorage.getItem('preciouswishes_admin_users') || '[]';
-      const existing = JSON.parse(existingStr);
-      if (Array.isArray(existing)) {
-        const updated = existing.filter((a: any) => a.id !== id && a.username !== targetName && a.username !== id);
-        localStorage.setItem('preciouswishes_admin_users', JSON.stringify(updated));
-      }
-    } catch (_) {}
-
-    try {
-      await deleteDoc(doc(db, 'admin_users', id));
-      const snap = await getDocs(collection(db, 'admin_users'));
-      snap.forEach(async (d) => {
-        const data = d.data();
-        if (d.id === id || (data && data.username && data.username.toLowerCase() === targetName.toLowerCase())) {
-          await deleteDoc(doc(db, 'admin_users', d.id));
-        }
-      });
-    } catch (e) {
-      console.warn('Firestore delete admin error:', e);
-    }
-
-    try {
-      await fetch(`/api/admin/users/${id}`, {
-        method: 'DELETE',
-        headers: { Authorization: `Bearer ${token}` }
-      });
-    } catch (e) {
-      console.warn('API delete admin error:', e);
-    }
-
-    fetchAdmins(token);
   };
 
   const handleElementImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -1161,9 +696,9 @@ export default function Admin() {
 
       await fetch(url, {
         method,
+        credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
         },
         body: JSON.stringify(newTplObj)
       });
@@ -1214,7 +749,7 @@ export default function Admin() {
     try {
       await fetch(`/api/admin/templates/${id}`, {
         method: 'DELETE',
-        headers: { Authorization: `Bearer ${token}` }
+        credentials: 'include',
       });
     } catch (e) {
       console.warn('API delete error:', e);
@@ -1261,9 +796,9 @@ export default function Admin() {
       try {
         await fetch('/api/admin/elements', {
           method: 'POST',
+          credentials: 'include',
           headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${token}`
           },
           body: JSON.stringify(newElemObj)
         });
@@ -1308,7 +843,7 @@ export default function Admin() {
     try {
       await fetch(`/api/admin/elements/${id}`, {
         method: 'DELETE',
-        headers: { Authorization: `Bearer ${token}` }
+        credentials: 'include',
       });
     } catch (e) {
       console.warn('API element delete error:', e);
@@ -1321,8 +856,17 @@ export default function Admin() {
     await refreshSiteConfig();
   };
 
+  // --- LOADING SESSION CHECK ---
+  if (checkingSession) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-stone-100 text-stone-600 text-xs font-mono">
+        Verifying session...
+      </div>
+    );
+  }
+
   // --- CLEAN UNAUTHENTICATED LOGIN SCREEN ---
-  if (!token || !adminUser) {
+  if (!adminUser) {
     return (
       <div className="min-h-screen flex items-center justify-center px-4 py-12 bg-gradient-to-br from-stone-100 via-amber-50/20 to-stone-200 font-sans">
         <div className="w-full max-w-md bg-white border border-stone-200/90 rounded-3xl p-8 shadow-2xl relative overflow-hidden">
@@ -1471,25 +1015,6 @@ export default function Admin() {
             </button>
 
             <button
-              onClick={() => {
-                setNewUsername(adminUser.username);
-                setChangeUserModalOpen(true);
-              }}
-              className="px-3.5 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 text-xs font-semibold flex items-center gap-1.5 border border-amber-500/30 transition cursor-pointer"
-            >
-              <Key size={13} />
-              <span>Change Password</span>
-            </button>
-
-            <button
-              onClick={() => setAddAdminModalOpen(true)}
-              className="px-3.5 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-white text-xs font-semibold flex items-center gap-1.5 border border-stone-700 transition cursor-pointer"
-            >
-              <UserPlus size={13} className="text-amber-400" />
-              <span>Add Admin</span>
-            </button>
-
-            <button
               onClick={logout}
               className="px-3.5 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 text-xs font-semibold flex items-center gap-1.5 border border-rose-500/30 transition cursor-pointer"
             >
@@ -1580,7 +1105,7 @@ export default function Admin() {
                   </div>
                 </div>
                 <div className="text-3xl font-serif font-bold text-stone-900">
-                  {adminList.length || 1}
+                  Server
                 </div>
                 <p className="text-[11px] text-stone-500 mt-1">Authorized system administrators</p>
               </div>
@@ -2742,154 +2267,31 @@ export default function Admin() {
           </div>
         )}
 
-        {/* TAB 5: ADMIN ACCOUNTS */}
+        {/* TAB 5: ADMIN ACCOUNTS (Server-Managed Only) */}
         {activeTab === 'admins' && (
-          <div className="bg-white border border-stone-200 rounded-3xl p-6 shadow-sm space-y-6 animate-fadeIn">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <h2 className="text-lg font-serif font-bold text-stone-900 flex items-center gap-2">
-                  <span>Admin Account Management</span>
-                  {adminUser?.isSuperAdmin && (
-                    <span className="text-[10px] bg-gradient-to-r from-amber-500 to-amber-600 text-white px-2 py-0.5 rounded-full font-bold shadow-xs uppercase tracking-wider">
-                      Super Admin Mode
-                    </span>
-                  )}
-                </h2>
-                <p className="text-xs text-stone-500 mt-1">
-                  Manage administrator credentials, global access permissions, and roles in real time.
-                </p>
+          <div className="bg-white border border-stone-200 rounded-3xl p-6 shadow-sm space-y-5 animate-fadeIn">
+            <div>
+              <h2 className="text-lg font-serif font-bold text-stone-900 flex items-center gap-2">
+                <ShieldCheck size={20} className="text-amber-600" />
+                <span>Server-Managed Admin Security</span>
+              </h2>
+              <p className="text-xs text-stone-500 mt-1">
+                Admin accounts are managed exclusively on the server using salted scrypt hashes. Browser-side credential reads and account creation are disabled.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-stone-200 bg-stone-50 p-4 text-xs space-y-1.5">
+              <div className="flex items-center justify-between">
+                <span className="font-bold text-stone-600">Signed-in Account</span>
+                <span className="font-mono font-bold text-stone-900">{adminUser.username}</span>
               </div>
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => {
-                    if (adminUser) {
-                      setTargetEditAdmin(adminList.find((a) => a.username === adminUser.username) || { id: adminUser.id || 'admin_root', username: adminUser.username, isSuperAdmin: adminUser.isSuperAdmin });
-                      setNewUsername(adminUser.username);
-                      setChangeUserModalOpen(true);
-                    }
-                  }}
-                  className="px-3.5 py-2 rounded-xl bg-amber-100 text-amber-900 hover:bg-amber-200 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
-                >
-                  <Key size={14} />
-                  <span>My Password</span>
-                </button>
-                {(adminUser?.isSuperAdmin || adminUser?.canCreateAdmins) && (
-                  <button
-                    onClick={() => setAddAdminModalOpen(true)}
-                    className="px-3.5 py-2 rounded-xl bg-stone-900 text-white hover:bg-stone-800 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-sm"
-                  >
-                    <UserPlus size={14} className="text-amber-400" />
-                    <span>Add New Admin</span>
-                  </button>
-                )}
+              <div className="flex items-center justify-between">
+                <span className="font-bold text-stone-600">Assigned Role</span>
+                <span className="font-mono font-bold text-emerald-700">{adminUser.role}</span>
               </div>
             </div>
-
-            {/* Admin Table */}
-            <div className="overflow-x-auto border border-stone-200 rounded-2xl">
-              <table className="w-full text-left text-xs">
-                <thead className="bg-stone-100 text-stone-700 font-bold uppercase tracking-wider text-[10px]">
-                  <tr>
-                    <th className="p-3.5">Username & Role</th>
-                    <th className="p-3.5">Account ID</th>
-                    <th className="p-3.5">Creation Rights</th>
-                    <th className="p-3.5">Created Date</th>
-                    <th className="p-3.5 text-right">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-stone-200">
-                  {adminList.map((usr) => {
-                    const isRowSuper = usr.username === 'admin' || usr.isSuperAdmin;
-                    const isLoggedSuper = adminUser?.username === 'admin' || adminUser?.isSuperAdmin;
-                    return (
-                      <tr key={usr.id} className="hover:bg-stone-50 transition">
-                        <td className="p-3.5 font-bold text-stone-900 flex items-center gap-2">
-                          <User size={14} className={isRowSuper ? "text-amber-600" : "text-stone-500"} />
-                          <span
-                            onClick={() => {
-                              if (isLoggedSuper || usr.username === adminUser?.username) {
-                                setTargetEditAdmin(usr);
-                                setNewUsername(usr.username);
-                                setChangeUserModalOpen(true);
-                              }
-                            }}
-                            className={`font-semibold ${isLoggedSuper ? 'hover:underline cursor-pointer text-amber-900' : ''}`}
-                            title={isLoggedSuper ? `Click to change password for ${usr.username}` : undefined}
-                          >
-                            {usr.username}
-                          </span>
-                          {isRowSuper ? (
-                            <span className="text-[9px] bg-amber-500 text-white px-2 py-0.5 rounded-full font-bold shadow-xs">
-                              Super Admin
-                            </span>
-                          ) : (
-                            <span className="text-[9px] bg-stone-100 text-stone-600 border border-stone-200 px-1.5 py-0.5 rounded font-medium">
-                              Admin
-                            </span>
-                          )}
-                          {usr.username === adminUser?.username && (
-                            <span className="text-[9px] bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded font-bold">
-                              You
-                            </span>
-                          )}
-                        </td>
-                        <td className="p-3.5 font-mono text-[11px] text-stone-500">{usr.id}</td>
-                        <td className="p-3.5">
-                          {isRowSuper ? (
-                            <span className="text-[10px] text-amber-800 font-bold bg-amber-50 px-2 py-1 rounded-lg border border-amber-200">
-                              Full Permission
-                            </span>
-                          ) : isLoggedSuper ? (
-                            <button
-                              onClick={() => handleToggleAdminCreationAccess(usr)}
-                              className={`px-2.5 py-1 rounded-lg font-bold text-[10px] transition cursor-pointer flex items-center gap-1 ${
-                                usr.canCreateAdmins
-                                  ? 'bg-emerald-100 text-emerald-900 hover:bg-emerald-200 border border-emerald-300'
-                                  : 'bg-stone-100 text-stone-600 hover:bg-stone-200 border border-stone-300'
-                              }`}
-                              title="Click to toggle whether this admin can create other admins"
-                            >
-                              <span>{usr.canCreateAdmins ? '✓ Allowed to Add Admins' : '✕ No Creation Rights'}</span>
-                            </button>
-                          ) : (
-                            <span className={`text-[10px] font-semibold px-2 py-0.5 rounded ${usr.canCreateAdmins ? 'bg-emerald-50 text-emerald-800' : 'bg-stone-100 text-stone-500'}`}>
-                              {usr.canCreateAdmins ? 'Allowed' : 'Restricted'}
-                            </span>
-                          )}
-                        </td>
-                        <td className="p-3.5 text-stone-500">
-                          {usr.createdAt ? new Date(usr.createdAt).toLocaleDateString() : 'Initial'}
-                        </td>
-                        <td className="p-3.5 text-right flex items-center justify-end gap-2">
-                          {(isLoggedSuper || usr.username === adminUser?.username) && (
-                            <button
-                              onClick={() => {
-                                setTargetEditAdmin(usr);
-                                setNewUsername(usr.username);
-                                setChangeUserModalOpen(true);
-                              }}
-                              className="px-2.5 py-1 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-[11px] inline-flex items-center gap-1.5 transition cursor-pointer border border-amber-200/60"
-                              title={`Change password for ${usr.username}`}
-                            >
-                              <Key size={13} className="text-amber-600" />
-                              <span>Change Password</span>
-                            </button>
-                          )}
-                          {!isRowSuper && isLoggedSuper && (
-                            <button
-                              onClick={() => handleDeleteAdmin(usr.id, usr.username)}
-                              className="p-1.5 rounded-xl text-rose-600 hover:text-rose-800 hover:bg-rose-50 transition cursor-pointer"
-                              title={`Delete admin account ${usr.username}`}
-                            >
-                              <Trash2 size={14} />
-                            </button>
-                          )}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+            <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900 space-y-1">
+              <p className="font-bold">Account rotation</p>
+              <p>Use the server CLI hash generator locally, update the server registry with the resulting hash only, and restart the server.</p>
             </div>
           </div>
         )}
@@ -3374,183 +2776,6 @@ export default function Admin() {
                 Return to Editor Canvas
               </button>
             </div>
-          </div>
-        </div>
-      )}
-
-      {/* MODAL: Change Credentials */}
-      {changeUserModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
-          <div className="w-full max-w-md bg-white border border-stone-200 rounded-3xl p-6 shadow-2xl space-y-4 animate-fadeIn">
-            <div className="flex items-center justify-between border-b border-stone-200 pb-3">
-              <h3 className="text-base font-serif font-bold text-stone-900 flex items-center gap-2">
-                <Key size={18} className="text-amber-600" />
-                <span>Change Password for '{targetEditAdmin?.username || adminUser?.username || 'Admin'}'</span>
-              </h3>
-              <button
-                onClick={() => setChangeUserModalOpen(false)}
-                className="text-stone-400 hover:text-stone-700 font-bold text-lg cursor-pointer"
-              >
-                ✕
-              </button>
-            </div>
-
-            {changeCredStatus && (
-              <div
-                className={`p-3 rounded-xl text-xs flex items-center gap-2 ${
-                  changeCredStatus.type === 'success'
-                    ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                    : 'bg-red-50 text-red-800 border border-red-200'
-                }`}
-              >
-                {changeCredStatus.type === 'success' ? <CheckCircle2 size={15} /> : <AlertCircle size={15} />}
-                <span>{changeCredStatus.message}</span>
-              </div>
-            )}
-
-            <form onSubmit={handleChangeCredentials} className="space-y-4">
-              <div>
-                <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
-                  Username
-                </label>
-                <input
-                  type="text"
-                  value={newUsername}
-                  onChange={(e) => setNewUsername(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-xs focus:ring-2 focus:ring-amber-500"
-                  placeholder="Keep current or enter new"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
-                  New Password
-                </label>
-                <div className="relative">
-                  <input
-                    type={showNewPassword ? 'text' : 'password'}
-                    required
-                    value={newPassword}
-                    onChange={(e) => setNewPassword(e.target.value)}
-                    className="w-full px-3.5 pr-10 py-2 rounded-xl border border-stone-300 text-xs focus:ring-2 focus:ring-amber-500"
-                    placeholder="Enter new strong password"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowNewPassword(!showNewPassword)}
-                    className="absolute right-3 top-2 text-stone-400 hover:text-stone-700 transition cursor-pointer p-0.5 rounded"
-                    title={showNewPassword ? 'Hide Password' : 'Show Password'}
-                  >
-                    {showNewPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-                  </button>
-                </div>
-              </div>
-
-              <div className="flex justify-end gap-2 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setChangeUserModalOpen(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-stone-600 hover:bg-stone-100 cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-5 py-2 rounded-xl bg-stone-900 text-white hover:bg-stone-800 text-xs font-bold shadow transition cursor-pointer"
-                >
-                  Update Password
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* MODAL: Add New Admin Account */}
-      {addAdminModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
-          <div className="w-full max-w-md bg-white border border-stone-200 rounded-3xl p-6 shadow-2xl space-y-4 animate-fadeIn">
-            <div className="flex items-center justify-between border-b border-stone-200 pb-3">
-              <h3 className="text-base font-serif font-bold text-stone-900 flex items-center gap-2">
-                <UserPlus size={18} className="text-amber-600" />
-                <span>Add New Admin User</span>
-              </h3>
-              <button
-                onClick={() => setAddAdminModalOpen(false)}
-                className="text-stone-400 hover:text-stone-700 font-bold text-lg cursor-pointer"
-              >
-                ✕
-              </button>
-            </div>
-
-            {addAdminStatus && (
-              <div
-                className={`p-3 rounded-xl text-xs flex items-center gap-2 ${
-                  addAdminStatus.type === 'success'
-                    ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                    : 'bg-red-50 text-red-800 border border-red-200'
-                }`}
-              >
-                {addAdminStatus.type === 'success' ? <CheckCircle2 size={15} /> : <AlertCircle size={15} />}
-                <span>{addAdminStatus.message}</span>
-              </div>
-            )}
-
-            <form onSubmit={handleAddAdmin} className="space-y-4">
-              <div>
-                <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
-                  New Admin Username
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={addAdminUsername}
-                  onChange={(e) => setAddAdminUsername(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-xs focus:ring-2 focus:ring-amber-500"
-                  placeholder="e.g. manager"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
-                  Password
-                </label>
-                <div className="relative">
-                  <input
-                    type={showAddAdminPassword ? 'text' : 'password'}
-                    required
-                    value={addAdminPassword}
-                    onChange={(e) => setAddAdminPassword(e.target.value)}
-                    className="w-full px-3.5 pr-10 py-2 rounded-xl border border-stone-300 text-xs focus:ring-2 focus:ring-amber-500"
-                    placeholder="Set password for new admin"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowAddAdminPassword(!showAddAdminPassword)}
-                    className="absolute right-3 top-2 text-stone-400 hover:text-stone-700 transition cursor-pointer p-0.5 rounded"
-                    title={showAddAdminPassword ? 'Hide Password' : 'Show Password'}
-                  >
-                    {showAddAdminPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-                  </button>
-                </div>
-              </div>
-
-              <div className="flex justify-end gap-2 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setAddAdminModalOpen(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-stone-600 hover:bg-stone-100 cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-5 py-2 rounded-xl bg-stone-900 text-white hover:bg-stone-800 text-xs font-bold shadow transition cursor-pointer"
-                >
-                  Create Admin Account
-                </button>
-              </div>
-            </form>
           </div>
         </div>
       )}

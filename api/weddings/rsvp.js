@@ -33,9 +33,18 @@ __export(rsvp_exports, {
 });
 module.exports = __toCommonJS(rsvp_exports);
 
+// src/lib/server/adminSession.ts
+var import_os = __toESM(require("os"), 1);
+var import_path = __toESM(require("path"), 1);
+var ADMIN_SESSION_TTL_MS = 8 * 60 * 60 * 1e3;
+var ADMIN_SESSION_TTL_SECONDS = 8 * 60 * 60;
+var LOCKOUT_DURATION_MS = 15 * 60 * 1e3;
+var SCRYPT_MAX_MEM = 64 * 1024 * 1024;
+var SESSIONS_FILE = import_path.default.join(import_os.default.tmpdir(), "pw_admin_sessions_v2.json");
+
 // src/lib/supabase-wedding.ts
 var import_fs = __toESM(require("fs"), 1);
-var import_path = __toESM(require("path"), 1);
+var import_path2 = __toESM(require("path"), 1);
 var import_supabase_js = require("@supabase/supabase-js");
 var envLoaded = false;
 function ensureWeddingEnvLoaded() {
@@ -45,7 +54,7 @@ function ensureWeddingEnvLoaded() {
   try {
     const cwd = process.cwd();
     for (const fileName of [".env.local", ".env"]) {
-      const fullPath = import_path.default.join(cwd, fileName);
+      const fullPath = import_path2.default.join(cwd, fileName);
       if (!import_fs.default.existsSync(fullPath)) continue;
       const lines = import_fs.default.readFileSync(fullPath, "utf8").split(/\r?\n/);
       for (const rawLine of lines) {
@@ -82,9 +91,6 @@ function getSupabaseWeddingAdmin() {
   });
   return cachedWeddingSupabase;
 }
-
-// src/lib/server/weddingAuth.ts
-var SESSION_TTL_SECONDS = 60 * 60 * 12;
 
 // src/lib/weddingTypes.ts
 var HEX_COLOR_RE = /^#[0-9a-fA-F]{6}$/;
