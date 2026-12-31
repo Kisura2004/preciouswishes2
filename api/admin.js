@@ -1708,7 +1708,16 @@ function readBody(req) {
 }
 function getRoute(req) {
   const raw = req.query?.route;
-  const joined = Array.isArray(raw) ? raw.join("/") : typeof raw === "string" ? raw : "";
+  let joined = Array.isArray(raw) ? raw.join("/") : typeof raw === "string" ? raw : "";
+  try {
+    joined = decodeURIComponent(joined);
+  } catch {
+  }
+  if (!joined) {
+    const rawUrl = String(req.originalUrl || req.url || "").split("?")[0];
+    const m = /^\/api\/admin\/(.+)$/i.exec(rawUrl);
+    if (m) joined = m[1];
+  }
   return joined.replace(/^\/+|\/+$/g, "").toLowerCase();
 }
 async function handler(req, res) {
