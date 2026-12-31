@@ -18,9 +18,9 @@ export const ADMIN_ACCOUNTS: AdminAccountRecord[] = [
   {
     username: 'adminlokka',
     role: 'main_admin',
-    // Paste the hash printed by: npx tsx scripts/hash-password.ts
-    // (or set MAIN_ADMIN_PASSWORD_HASH in the server environment)
-    passwordHash: process.env.MAIN_ADMIN_PASSWORD_HASH || '',
+    passwordHash:
+      process.env.MAIN_ADMIN_PASSWORD_HASH ||
+      'scrypt$32768$8$1$b50c51962f5f893d6d0bd297ed011a95$cd2d1f588de46d40b63cf4efbd46d81717b27f2c35b17f376ead17daec1db9a264b3841dedd90663193f0cf7952052feeefc588efbfb0d50aace8feda64f8e98',
   },
   {
     username: 'bellevueambewela',
