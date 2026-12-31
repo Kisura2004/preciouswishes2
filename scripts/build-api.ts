@@ -18,7 +18,7 @@ const ENDPOINTS = [
   'rewards/complete',
   'weddings/admin',
   'weddings/rsvp',
-  'bellevue',
+  'admin',
 ];
 
 function pruneStaleApiFunctions(dir: string, allowedFiles: Set<string>) {

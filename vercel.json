@@ -286,6 +286,15 @@
       ]
     },
     {
+      "source": "/api/admin(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        }
+      ]
+    },
+    {
       "source": "/api/cards(.*)",
       "headers": [
         {
@@ -330,12 +339,20 @@
       "destination": "/api/card-page?mode=doodles-seo"
     },
     {
+      "source": "/api/admin/bellevue/cards",
+      "destination": "/api/admin?route=admin-bellevue/cards"
+    },
+    {
+      "source": "/api/admin/:path*",
+      "destination": "/api/admin?route=:path*"
+    },
+    {
       "source": "/api/bellevue/admin",
-      "destination": "/api/bellevue?resource=admin"
+      "destination": "/api/admin?route=bellevue/admin"
     },
     {
       "source": "/api/bellevue/cards",
-      "destination": "/api/bellevue?resource=cards"
+      "destination": "/api/admin?route=bellevue/cards"
     },
     {
       "source": "/bellevuechalets/:slug",

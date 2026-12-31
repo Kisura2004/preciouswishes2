@@ -296,7 +296,7 @@ app.get("/api/site-config", (req, res) => {
 app.post("/api/admin/login", async (req, res) => {
   res.setHeader("Cache-Control", "no-store, max-age=0");
   const ip = getRequestClientIp(req);
-  const lock = isLoginLocked(ip);
+  const lock = await isLoginLocked(ip);
   if (lock.locked) {
     if (lock.retryAfterSec) {
       res.setHeader("Retry-After", String(lock.retryAfterSec));
@@ -308,7 +308,7 @@ app.post("/api/admin/login", async (req, res) => {
   const rawPass = typeof req.body?.password === "string" ? req.body.password : "";
 
   if (!rawUser || !rawPass) {
-    recordFailedLogin(ip);
+    await recordFailedLogin(ip);
     return res.status(401).json({ error: "Invalid login" });
   }
 
@@ -323,15 +323,15 @@ app.post("/api/admin/login", async (req, res) => {
   const passwordValid = await verifyScryptHash(rawPass, hashToVerify);
 
   if (!matchedAccount || !matchedAccount.passwordHash || !passwordValid) {
-    const outcome = recordFailedLogin(ip);
+    const outcome = await recordFailedLogin(ip);
     if (outcome.locked) {
       return res.status(429).json({ error: "Too many failed login attempts. Try again later." });
     }
     return res.status(401).json({ error: "Invalid login" });
   }
 
-  clearFailedLogins(ip);
-  const session = createAdminSession(matchedAccount.username, matchedAccount.role);
+  await clearFailedLogins(ip);
+  const session = await createAdminSession(matchedAccount.username, matchedAccount.role);
   setAdminSessionCookie(res, session.id, req);
 
   return res.status(200).json({
@@ -346,18 +346,18 @@ app.post("/api/admin/login", async (req, res) => {
 });
 
 // ADMIN API: Logout (destroy server-side session and clear cookie)
-app.post("/api/admin/logout", (req, res) => {
+app.post("/api/admin/logout", async (req, res) => {
   res.setHeader("Cache-Control", "no-store, max-age=0");
   const cookies = parseCookies(req.headers.cookie);
-  destroyAdminSession(cookies[ADMIN_SESSION_COOKIE]);
+  await destroyAdminSession(cookies[ADMIN_SESSION_COOKIE]);
   clearAdminSessionCookie(res, req);
   return res.status(200).json({ ok: true });
 });
 
 // ADMIN API: Verify current server-side session
-app.get("/api/admin/me", (req, res) => {
+app.get("/api/admin/me", async (req, res) => {
   res.setHeader("Cache-Control", "no-store, max-age=0");
-  const session = getAdminSessionFromRequest(req);
+  const session = await getAdminSessionFromRequest(req);
   if (!session) {
     return res.status(401).json({ authenticated: false, error: "Unauthorized: Please sign in." });
   }
@@ -1336,7 +1336,7 @@ async function run() {
         if (cleanPath === "/admin" || cleanPath.startsWith("/admin/")) {
           res.setHeader("X-Robots-Tag", "noindex, nofollow");
         }
-        if ((cleanPath === "/admin/weddings" || cleanPath.startsWith("/admin/weddings/")) && !getWeddingSessionFromRequest(req)) {
+        if ((cleanPath === "/admin/weddings" || cleanPath.startsWith("/admin/weddings/")) && !(await getWeddingSessionFromRequest(req))) {
           return res.redirect(302, "/admin");
         }
         const indexPath = path.join(process.cwd(), "index.html");
@@ -1443,7 +1443,7 @@ async function run() {
       if (cleanPath === "/admin" || cleanPath.startsWith("/admin/")) {
         res.setHeader("X-Robots-Tag", "noindex, nofollow");
       }
-      if ((cleanPath === "/admin/weddings" || cleanPath.startsWith("/admin/weddings/")) && !getWeddingSessionFromRequest(req)) {
+      if ((cleanPath === "/admin/weddings" || cleanPath.startsWith("/admin/weddings/")) && !(await getWeddingSessionFromRequest(req))) {
         return res.redirect(302, "/admin");
       }
 

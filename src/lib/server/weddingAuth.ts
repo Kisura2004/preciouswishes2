@@ -15,8 +15,10 @@ export interface WeddingSessionInfo {
   username: string;
 }
 
-export function getWeddingSessionFromRequest(req: { headers?: Record<string, any> }): WeddingSessionInfo | null {
-  const session = getAdminSessionFromRequest(req);
+export async function getWeddingSessionFromRequest(
+  req: { headers?: Record<string, any> }
+): Promise<WeddingSessionInfo | null> {
+  const session = await getAdminSessionFromRequest(req);
   if (!session || !hasAllowedRole(session, ['weddings_admin'])) return null;
   return {
     role: session.role,
@@ -24,8 +26,8 @@ export function getWeddingSessionFromRequest(req: { headers?: Record<string, any
   };
 }
 
-export function clearWeddingSession(req: any, res: any): void {
+export async function clearWeddingSession(req: any, res: any): Promise<void> {
   const cookies = parseCookies(req?.headers?.cookie);
-  destroyAdminSession(cookies[ADMIN_SESSION_COOKIE]);
+  await destroyAdminSession(cookies[ADMIN_SESSION_COOKIE]);
   clearAdminSessionCookie(res, req);
 }

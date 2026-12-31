@@ -36,6 +36,11 @@ module.exports = __toCommonJS(rsvp_exports);
 // src/lib/server/adminSession.ts
 var import_os = __toESM(require("os"), 1);
 var import_path = __toESM(require("path"), 1);
+
+// src/lib/server/cardDb.ts
+var import_supabase_js = require("@supabase/supabase-js");
+
+// src/lib/server/adminSession.ts
 var ADMIN_SESSION_TTL_MS = 8 * 60 * 60 * 1e3;
 var ADMIN_SESSION_TTL_SECONDS = 8 * 60 * 60;
 var LOCKOUT_DURATION_MS = 15 * 60 * 1e3;
@@ -45,7 +50,7 @@ var SESSIONS_FILE = import_path.default.join(import_os.default.tmpdir(), "pw_adm
 // src/lib/supabase-wedding.ts
 var import_fs = __toESM(require("fs"), 1);
 var import_path2 = __toESM(require("path"), 1);
-var import_supabase_js = require("@supabase/supabase-js");
+var import_supabase_js2 = require("@supabase/supabase-js");
 var envLoaded = false;
 function ensureWeddingEnvLoaded() {
   if (envLoaded) return;
@@ -86,7 +91,7 @@ function getSupabaseWeddingAdmin() {
       "Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY in server environment."
     );
   }
-  cachedWeddingSupabase = (0, import_supabase_js.createClient)(supabaseUrl, serviceRoleKey, {
+  cachedWeddingSupabase = (0, import_supabase_js2.createClient)(supabaseUrl, serviceRoleKey, {
     auth: { persistSession: false, autoRefreshToken: false }
   });
   return cachedWeddingSupabase;
@@ -434,9 +439,6 @@ async function submitWeddingRsvp(input) {
   }
   return updated;
 }
-
-// src/lib/server/cardDb.ts
-var import_supabase_js2 = require("@supabase/supabase-js");
 
 // src/lib/server/weddingApiHandlers.ts
 function parseBody(req) {

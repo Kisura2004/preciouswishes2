@@ -2,6 +2,7 @@ import crypto from 'crypto';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
+import { getSupabaseAdmin } from './cardDb';
 
 export type AdminRole = 'main_admin' | 'bellevue_admin' | 'weddings_admin';
 
@@ -58,11 +59,8 @@ function persistSessions(): void {
     const obj: Record<string, AdminSession> = {};
     const now = Date.now();
     for (const [id, s] of sessions.entries()) {
-      if (s.expiresAt > now) {
-        obj[id] = s;
-      } else {
-        sessions.delete(id);
-      }
+      if (s.expiresAt > now) obj[id] = s;
+      else sessions.delete(id);
     }
     fs.writeFileSync(SESSIONS_FILE, JSON.stringify(obj), { encoding: 'utf8', mode: 0o600 });
   } catch {
@@ -94,10 +92,34 @@ export function getRequestClientIp(req: any): string {
   return String(req?.socket?.remoteAddress || req?.ip || 'unknown').slice(0, 64);
 }
 
-export function isLoginLocked(ip: string): { locked: boolean; retryAfterSec?: number } {
+export async function isLoginLocked(ip: string): Promise<{ locked: boolean; retryAfterSec?: number }> {
+  const now = Date.now();
+  const supabase = getSupabaseAdmin();
+  if (supabase) {
+    try {
+      const { data, error } = await supabase
+        .from('admin_login_attempts')
+        .select('count, first_attempt_at, locked_until')
+        .eq('ip', ip)
+        .maybeSingle();
+      if (!error && data) {
+        const lockedMs = data.locked_until ? Date.parse(String(data.locked_until)) : 0;
+        if (lockedMs > now) {
+          return { locked: true, retryAfterSec: Math.ceil((lockedMs - now) / 1000) };
+        }
+        if (lockedMs > 0 && lockedMs <= now) {
+          await supabase.from('admin_login_attempts').delete().eq('ip', ip);
+        }
+        return { locked: false };
+      }
+      if (!error) return { locked: false };
+    } catch {
+      // Fall back to in-memory tracker below
+    }
+  }
+
   const rec = failedAttempts.get(ip);
   if (!rec) return { locked: false };
-  const now = Date.now();
   if (rec.lockedUntil > now) {
     return { locked: true, retryAfterSec: Math.ceil((rec.lockedUntil - now) / 1000) };
   }
@@ -107,8 +129,34 @@ export function isLoginLocked(ip: string): { locked: boolean; retryAfterSec?: nu
   return { locked: false };
 }
 
-export function recordFailedLogin(ip: string): { locked: boolean; remaining: number } {
+export async function recordFailedLogin(ip: string): Promise<{ locked: boolean; remaining: number }> {
   const now = Date.now();
+  const supabase = getSupabaseAdmin();
+  if (supabase) {
+    try {
+      const { data, error } = await supabase
+        .from('admin_login_attempts')
+        .select('count, first_attempt_at')
+        .eq('ip', ip)
+        .maybeSingle();
+      if (!error) {
+        const firstMs = data?.first_attempt_at ? Date.parse(String(data.first_attempt_at)) : 0;
+        const resetWindow = !data || !firstMs || now - firstMs > LOCKOUT_DURATION_MS;
+        const nextCount = resetWindow ? 1 : Number(data.count || 0) + 1;
+        const locked = nextCount >= LOCKOUT_MAX_ATTEMPTS;
+        await supabase.from('admin_login_attempts').upsert({
+          ip,
+          count: nextCount,
+          first_attempt_at: resetWindow ? new Date(now).toISOString() : data.first_attempt_at,
+          locked_until: locked ? new Date(now + LOCKOUT_DURATION_MS).toISOString() : null,
+        });
+        return { locked, remaining: Math.max(0, LOCKOUT_MAX_ATTEMPTS - nextCount) };
+      }
+    } catch {
+      // Fall back to in-memory tracker below
+    }
+  }
+
   const existing = failedAttempts.get(ip);
   if (!existing || now - existing.firstAttemptAt > LOCKOUT_DURATION_MS) {
     failedAttempts.set(ip, { count: 1, firstAttemptAt: now, lockedUntil: 0 });
@@ -122,8 +170,16 @@ export function recordFailedLogin(ip: string): { locked: boolean; remaining: num
   return { locked: false, remaining: LOCKOUT_MAX_ATTEMPTS - existing.count };
 }
 
-export function clearFailedLogins(ip: string): void {
+export async function clearFailedLogins(ip: string): Promise<void> {
   failedAttempts.delete(ip);
+  const supabase = getSupabaseAdmin();
+  if (supabase) {
+    try {
+      await supabase.from('admin_login_attempts').delete().eq('ip', ip);
+    } catch {
+      // Non-fatal
+    }
+  }
 }
 
 export function verifyScryptHash(plain: string, storedHash: string): Promise<boolean> {
@@ -176,9 +232,7 @@ export function safeEqualString(a: string, b: string): boolean {
   return crypto.timingSafeEqual(hashA, hashB);
 }
 
-export function createAdminSession(username: string, role: AdminRole): AdminSession {
-  loadSessionsOnce();
-  pruneExpiredSessions();
+export async function createAdminSession(username: string, role: AdminRole): Promise<AdminSession> {
   const now = Date.now();
   const id = crypto.randomBytes(32).toString('hex');
   const session: AdminSession = {
@@ -188,19 +242,79 @@ export function createAdminSession(username: string, role: AdminRole): AdminSess
     createdAt: now,
     expiresAt: now + ADMIN_SESSION_TTL_MS,
   };
+
+  loadSessionsOnce();
+  pruneExpiredSessions();
   sessions.set(id, session);
   persistSessions();
+
+  const supabase = getSupabaseAdmin();
+  if (supabase) {
+    try {
+      await supabase.from('admin_sessions').insert({
+        id,
+        username,
+        role,
+        created_at: new Date(now).toISOString(),
+        expires_at: new Date(session.expiresAt).toISOString(),
+      });
+    } catch (err) {
+      console.warn('[adminSession] Failed to persist session to Supabase:', err);
+    }
+  }
+
   return session;
 }
 
-export function getAdminSessionById(sessionId: string | undefined): AdminSession | null {
+export async function getAdminSessionById(sessionId: string | undefined): Promise<AdminSession | null> {
   if (!sessionId || typeof sessionId !== 'string' || !/^[a-f0-9]{64}$/.test(sessionId)) {
     return null;
   }
+  const now = Date.now();
+
+  const supabase = getSupabaseAdmin();
+  if (supabase) {
+    try {
+      const { data, error } = await supabase
+        .from('admin_sessions')
+        .select('id, username, role, created_at, expires_at')
+        .eq('id', sessionId)
+        .maybeSingle();
+      if (!error) {
+        if (!data) {
+          sessions.delete(sessionId);
+          return null;
+        }
+        const expiresAt = Date.parse(String(data.expires_at));
+        const createdAt = Date.parse(String(data.created_at));
+        if (!Number.isFinite(expiresAt) || expiresAt <= now) {
+          await supabase.from('admin_sessions').delete().eq('id', sessionId);
+          sessions.delete(sessionId);
+          return null;
+        }
+        const validRoles: AdminRole[] = ['main_admin', 'bellevue_admin', 'weddings_admin'];
+        if (!validRoles.includes(data.role as AdminRole)) {
+          return null;
+        }
+        const sess: AdminSession = {
+          id: String(data.id),
+          username: String(data.username),
+          role: data.role as AdminRole,
+          createdAt: Number.isFinite(createdAt) ? createdAt : now,
+          expiresAt,
+        };
+        sessions.set(sess.id, sess);
+        return sess;
+      }
+    } catch {
+      // Fall back to in-memory store
+    }
+  }
+
   loadSessionsOnce();
   const session = sessions.get(sessionId);
   if (!session) return null;
-  if (session.expiresAt <= Date.now()) {
+  if (session.expiresAt <= now) {
     sessions.delete(sessionId);
     persistSessions();
     return null;
@@ -208,11 +322,19 @@ export function getAdminSessionById(sessionId: string | undefined): AdminSession
   return session;
 }
 
-export function destroyAdminSession(sessionId: string | undefined): void {
+export async function destroyAdminSession(sessionId: string | undefined): Promise<void> {
   if (!sessionId) return;
   loadSessionsOnce();
   if (sessions.delete(sessionId)) {
     persistSessions();
+  }
+  const supabase = getSupabaseAdmin();
+  if (supabase) {
+    try {
+      await supabase.from('admin_sessions').delete().eq('id', sessionId);
+    } catch {
+      // Non-fatal
+    }
   }
 }
 
@@ -233,7 +355,7 @@ export function parseCookies(cookieHeader: string | undefined): Record<string, s
   return out;
 }
 
-export function getAdminSessionFromRequest(req: any): AdminSession | null {
+export async function getAdminSessionFromRequest(req: any): Promise<AdminSession | null> {
   const cookies = parseCookies(req?.headers?.cookie);
   return getAdminSessionById(cookies[ADMIN_SESSION_COOKIE]);
 }
@@ -283,15 +405,19 @@ export function hasAllowedRole(session: AdminSession | null, allowedRoles: Admin
 }
 
 export function requireAdminAuth(allowedRoles: AdminRole[]) {
-  return (req: any, res: any, next: any) => {
-    const session = getAdminSessionFromRequest(req);
-    if (!session) {
-      return res.status(401).json({ error: 'Unauthorized: Please sign in.' });
+  return async (req: any, res: any, next: any) => {
+    try {
+      const session = await getAdminSessionFromRequest(req);
+      if (!session) {
+        return res.status(401).json({ error: 'Unauthorized: Please sign in.' });
+      }
+      if (!hasAllowedRole(session, allowedRoles)) {
+        return res.status(403).json({ error: 'Forbidden: Insufficient permissions.' });
+      }
+      req.adminSession = session;
+      next();
+    } catch {
+      return res.status(500).json({ error: 'Session verification failed.' });
     }
-    if (!hasAllowedRole(session, allowedRoles)) {
-      return res.status(403).json({ error: 'Forbidden: Insufficient permissions.' });
-    }
-    req.adminSession = session;
-    next();
   };
 }

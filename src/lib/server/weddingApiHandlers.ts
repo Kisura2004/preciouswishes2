@@ -69,7 +69,7 @@ export async function handleWeddingAdminMe(req: any, res: any) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
 
-  const session = getAdminSessionFromRequest(req);
+  const session = await getAdminSessionFromRequest(req);
   if (!session) {
     return res.status(401).json({ authenticated: false, error: 'Unauthorized' });
   }
@@ -89,7 +89,7 @@ export async function handleWeddingAdminLogout(req: any, res: any) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
-  clearWeddingSession(req, res);
+  await clearWeddingSession(req, res);
   return res.status(200).json({ success: true });
 }
 
@@ -97,7 +97,7 @@ export async function handleWeddingAdminWeddings(req: any, res: any) {
   setNoStoreJsonHeaders(res);
   if (req.method === 'OPTIONS') return res.status(200).end();
 
-  const session = getAdminSessionFromRequest(req);
+  const session = await getAdminSessionFromRequest(req);
   if (!session) {
     return res.status(401).json({ error: 'Unauthorized: Wedding admin session required.' });
   }
@@ -186,7 +186,7 @@ export async function handleWeddingUploadImage(req: any, res: any) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
-  const session = getAdminSessionFromRequest(req);
+  const session = await getAdminSessionFromRequest(req);
   if (!session) {
     return res.status(401).json({ error: 'Unauthorized: Wedding admin session required.' });
   }
@@ -214,7 +214,7 @@ export async function handleCardAnalytics(req: any, res: any) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
 
-  const session = getAdminSessionFromRequest(req);
+  const session = await getAdminSessionFromRequest(req);
   if (!session) {
     return res.status(401).json({ error: 'Unauthorized: Admin session required.' });
   }

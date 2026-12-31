@@ -63,8 +63,8 @@ export interface BellevueCardRecord {
   createdAt: string;
 }
 
-export function isBellevueAuthenticated(req: any): { username: string; role: string } | null {
-  const session = getAdminSessionFromRequest(req);
+export async function isBellevueAuthenticated(req: any): Promise<{ username: string; role: string } | null> {
+  const session = await getAdminSessionFromRequest(req);
   if (!session || !hasAllowedRole(session, ['bellevue_admin'])) return null;
   return { username: session.username, role: session.role };
 }
@@ -139,7 +139,7 @@ export async function handleBellevueAdmin(req: any, res: any) {
   const action = String(req.query?.action || '').toLowerCase();
 
   if (action === 'me') {
-    const session = getAdminSessionFromRequest(req);
+    const session = await getAdminSessionFromRequest(req);
     if (!session) {
       return res.status(401).json({ authenticated: false });
     }
@@ -151,7 +151,7 @@ export async function handleBellevueAdmin(req: any, res: any) {
 
   if (action === 'logout' && req.method === 'POST') {
     const cookies = parseCookies(req?.headers?.cookie);
-    destroyAdminSession(cookies[ADMIN_SESSION_COOKIE]);
+    await destroyAdminSession(cookies[ADMIN_SESSION_COOKIE]);
     clearAdminSessionCookie(res, req);
     return res.status(200).json({ ok: true });
   }
@@ -176,7 +176,7 @@ export async function handleBellevueCards(req: any, res: any) {
   }
 
   // All other operations require Bellevue admin (or main_admin) session
-  const rawSession = getAdminSessionFromRequest(req);
+  const rawSession = await getAdminSessionFromRequest(req);
   if (!rawSession) {
     return res.status(401).json({ error: 'Unauthorized.' });
   }
