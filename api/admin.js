@@ -1832,8 +1832,24 @@ async function handler(req, res) {
   if (route === "analytics") {
     if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
     try {
-      const analytics = await getLiveAnalyticsSummary();
-      return res.status(200).json({ analytics });
+      const summary = await getLiveAnalyticsSummary();
+      const pageViews = {};
+      for (const p of summary.topPages || []) pageViews[p.label] = p.count;
+      const referrers = {};
+      for (const r of summary.referrers || []) referrers[r.label] = r.count;
+      return res.status(200).json({
+        analytics: {
+          ...summary,
+          totalPageViews: summary.visitors.last30d,
+          events: {
+            cardsCreated: summary.cards.totalCards,
+            cardsShared: summary.sharing.totalShared,
+            cardsOpened: summary.sharing.totalOpens
+          },
+          pageViews,
+          referrers
+        }
+      });
     } catch (err) {
       return res.status(500).json({ error: err?.message || "Failed to compute analytics." });
     }

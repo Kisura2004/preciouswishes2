@@ -1271,12 +1271,12 @@ export default function Admin() {
                   </div>
                 </div>
                 <div className="text-3xl font-serif font-bold text-stone-900">
-                  {analyticsData?.totalPageViews ?? 0}
+                  {Number(analyticsData?.totalPageViews ?? analyticsData?.totals?.pageViews ?? analyticsData?.visitors?.last30d ?? 0)}
                 </div>
                 <div className="mt-2 text-[11px] text-stone-600 flex items-center gap-2">
-                  <span>Created: <strong>{analyticsData?.events?.cardsCreated ?? 0}</strong></span>
+                  <span>Created: <strong>{Number(analyticsData?.events?.cardsCreated ?? analyticsData?.totals?.cardsCreated ?? analyticsData?.cards?.totalCards ?? 0)}</strong></span>
                   <span>•</span>
-                  <span>Shared: <strong>{analyticsData?.events?.cardsShared ?? 0}</strong></span>
+                  <span>Shared: <strong>{Number(analyticsData?.events?.cardsShared ?? analyticsData?.totals?.shares ?? analyticsData?.sharing?.totalShared ?? 0)}</strong></span>
                 </div>
                 <div className="mt-2 pt-2 border-t border-stone-100 text-[10px] text-stone-500 font-medium flex items-center gap-1">
                   <ShieldCheck size={11} className="text-stone-400" />
@@ -1512,26 +1512,32 @@ export default function Admin() {
                 </div>
 
                 <div className="space-y-3">
-                  {Object.entries(analyticsData?.pageViews || { '/': 12, '/greeting-card-generator': 4, '/birthday-card-generator': 3, '/wish': 2 }).map(([path, count]: any) => {
-                    const totalViews = Math.max(1, analyticsData?.totalPageViews || 21);
-                    const pct = Math.min(100, Math.round((count / totalViews) * 100));
-                    return (
-                      <div key={path} className="space-y-1">
-                        <div className="flex items-center justify-between text-xs">
-                          <span className="font-mono text-stone-800 font-semibold">{path}</span>
-                          <span className="text-stone-500 font-mono">
-                            {count} views ({pct}%)
-                          </span>
+                  {(() => {
+                    const rawPages = analyticsData?.pageViews ?? analyticsData?.pageViewsByPath ?? analyticsData?.topPages;
+                    const pageEntries: Array<[string, number]> = Array.isArray(rawPages)
+                      ? rawPages.map((p: any) => [String(p?.label || '/'), Number(p?.count || 0)])
+                      : Object.entries(rawPages || { '/': 12, '/greeting-card-generator': 4, '/birthday-card-generator': 3, '/wish': 2 }).map(([k, v]: any) => [k, Number(typeof v === 'object' ? v?.count : v) || 0]);
+                    const totalViews = Math.max(1, Number(analyticsData?.totalPageViews ?? analyticsData?.totals?.pageViews ?? analyticsData?.visitors?.last30d ?? pageEntries.reduce((s, [, c]) => s + c, 0)));
+                    return pageEntries.map(([path, count]) => {
+                      const pct = Math.min(100, Math.round((count / totalViews) * 100));
+                      return (
+                        <div key={path} className="space-y-1">
+                          <div className="flex items-center justify-between text-xs">
+                            <span className="font-mono text-stone-800 font-semibold">{path}</span>
+                            <span className="text-stone-500 font-mono">
+                              {count} views ({pct}%)
+                            </span>
+                          </div>
+                          <div className="w-full h-2 rounded-full bg-stone-100 overflow-hidden">
+                            <div
+                              className="h-full bg-gradient-to-r from-amber-500 to-amber-600 rounded-full transition-all duration-500"
+                              style={{ width: `${pct}%` }}
+                            />
+                          </div>
                         </div>
-                        <div className="w-full h-2 rounded-full bg-stone-100 overflow-hidden">
-                          <div
-                            className="h-full bg-gradient-to-r from-amber-500 to-amber-600 rounded-full transition-all duration-500"
-                            style={{ width: `${pct}%` }}
-                          />
-                        </div>
-                      </div>
-                    );
-                  })}
+                      );
+                    });
+                  })()}
                 </div>
               </div>
 
@@ -1547,14 +1553,20 @@ export default function Admin() {
                   </div>
 
                   <div className="grid grid-cols-2 gap-2 text-xs">
-                    {Object.entries(analyticsData?.referrers || { 'direct': 8, 'google.com': 3, 'bing.com': 1 }).map(([ref, count]: any) => (
-                      <div key={ref} className="p-2.5 rounded-xl bg-stone-50 border border-stone-200/80 flex items-center justify-between">
-                        <span className="capitalize font-medium text-stone-700">{ref}</span>
-                        <span className="font-mono font-bold text-stone-900 bg-white px-2 py-0.5 rounded border border-stone-200 text-[11px]">
-                          {count}
-                        </span>
-                      </div>
-                    ))}
+                    {(() => {
+                      const rawRefs = analyticsData?.referrers;
+                      const refEntries: Array<[string, number]> = Array.isArray(rawRefs)
+                        ? rawRefs.map((r: any) => [String(r?.label || 'Direct'), Number(r?.count || 0)])
+                        : Object.entries(rawRefs || { 'direct': 8, 'google.com': 3, 'bing.com': 1 }).map(([k, v]: any) => [k, Number(typeof v === 'object' ? v?.count : v) || 0]);
+                      return refEntries.map(([ref, count]) => (
+                        <div key={ref} className="p-2.5 rounded-xl bg-stone-50 border border-stone-200/80 flex items-center justify-between">
+                          <span className="capitalize font-medium text-stone-700">{ref}</span>
+                          <span className="font-mono font-bold text-stone-900 bg-white px-2 py-0.5 rounded border border-stone-200 text-[11px]">
+                            {count}
+                          </span>
+                        </div>
+                      ));
+                    })()}
                   </div>
                 </div>
 
@@ -1605,7 +1617,7 @@ export default function Admin() {
                 </span>
               </div>
 
-              {analyticsData?.recentEvents && analyticsData.recentEvents.length > 0 ? (
+              {Array.isArray(analyticsData?.recentEvents) && analyticsData.recentEvents.length > 0 ? (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
@@ -1618,33 +1630,36 @@ export default function Admin() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-stone-100 font-mono text-[11px]">
-                      {analyticsData.recentEvents.slice(0, 15).map((evt: any) => (
-                        <tr key={evt.id} className="hover:bg-stone-50/70">
+                      {analyticsData.recentEvents.slice(0, 15).map((evt: any, idx: number) => {
+                        const evtType = evt?.event || evt?.type || 'page_view';
+                        return (
+                        <tr key={evt?.id || idx} className="hover:bg-stone-50/70">
                           <td className="py-2.5 px-3 font-sans font-semibold text-stone-900">
-                            {evt.event === 'page_view' && (
+                            {(evtType === 'page_view' || evtType === 'pageview') && (
                               <span className="inline-flex items-center gap-1 text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200 text-[10px]">
                                 Page View
                               </span>
                             )}
-                            {evt.event === 'card_create' && (
+                            {(evtType === 'card_create' || evtType === 'card_created') && (
                               <span className="inline-flex items-center gap-1 text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-200 text-[10px]">
                                 Card Created
                               </span>
                             )}
-                            {evt.event === 'card_share' && (
+                            {(evtType === 'card_share' || evtType === 'card_shared') && (
                               <span className="inline-flex items-center gap-1 text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200 text-[10px]">
                                 Link Shared
                               </span>
                             )}
                           </td>
-                          <td className="py-2.5 px-3 text-stone-700">{evt.path || '/'}</td>
-                          <td className="py-2.5 px-3 font-sans text-stone-600 capitalize">{evt.device || 'desktop'}</td>
-                          <td className="py-2.5 px-3 text-stone-500">{evt.referrer || 'direct'}</td>
+                          <td className="py-2.5 px-3 text-stone-700">{evt?.path || '/'}</td>
+                          <td className="py-2.5 px-3 font-sans text-stone-600 capitalize">{evt?.device || 'desktop'}</td>
+                          <td className="py-2.5 px-3 text-stone-500">{evt?.referrer || 'direct'}</td>
                           <td className="py-2.5 px-3 text-right font-sans text-stone-400 text-[10px]">
-                            {new Date(evt.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
+                            {evt?.timestamp ? new Date(evt.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '—'}
                           </td>
                         </tr>
-                      ))}
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>
