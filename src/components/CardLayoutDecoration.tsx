@@ -705,6 +705,120 @@ export const CardLayoutDecoration: React.FC<CardLayoutDecorationProps> = ({
         </div>
       );
 
+    // =========================================================================
+    // NEW YEAR 2027: MIDNIGHT LETTERPRESS (SVG/CSS only, restrained antique gold)
+    // =========================================================================
+
+    case 'midnight-letterpress-2027':
+      return (
+        <div className={`pointer-events-none absolute inset-0 overflow-hidden select-none z-1 ${className}`}>
+          {/* Subtle tactile cotton paper grain via fine repeating stipple (flat navy, no gradients/glows) */}
+          <div
+            className="absolute inset-0 opacity-[0.06]"
+            style={{
+              backgroundImage:
+                'radial-gradient(#E8DEC8 0.55px, transparent 0.55px), radial-gradient(#0A0C18 0.5px, transparent 0.5px)',
+              backgroundSize: '9px 9px, 13px 13px',
+              backgroundPosition: '0 0, 4px 6px',
+            }}
+          />
+
+          {/* Fine 1px antique gold inner border frame */}
+          <div
+            className={`absolute border border-[#B8975A] ${isMini ? 'inset-3' : 'inset-6'}`}
+          />
+          {/* Quiet secondary hairline inside corners */}
+          <div
+            className={`absolute border border-[#B8975A]/30 ${isMini ? 'inset-4' : 'inset-8'}`}
+          />
+
+          {/* Subtle engraved corner ticks */}
+          <div className={`absolute bg-[#B8975A] ${isMini ? 'top-3 left-3 w-2 h-px' : 'top-6 left-6 w-3 h-px'}`} />
+          <div className={`absolute bg-[#B8975A] ${isMini ? 'top-3 right-3 w-2 h-px' : 'top-6 right-6 w-3 h-px'}`} />
+          <div className={`absolute bg-[#B8975A] ${isMini ? 'bottom-3 left-3 w-2 h-px' : 'bottom-6 left-6 w-3 h-px'}`} />
+          <div className={`absolute bg-[#B8975A] ${isMini ? 'bottom-3 right-3 w-2 h-px' : 'bottom-6 right-6 w-3 h-px'}`} />
+
+          {/* Fine horizontal editorial rule beneath header band */}
+          <div
+            className={`absolute left-1/2 -translate-x-1/2 h-px bg-[#B8975A]/55 ${
+              isMini ? 'top-[37%] w-10' : 'top-[36.5%] w-16'
+            }`}
+          />
+
+          {/* Delicate hand-drawn style antique gold line illustration: champagne coupe & fine-line stars */}
+          <svg
+            viewBox="0 0 240 165"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            className={`absolute left-1/2 -translate-x-1/2 ${
+              isMini ? 'bottom-[8%] w-[52%] h-auto' : 'bottom-[10%] w-[50%] h-auto'
+            }`}
+          >
+            {/* Fine-line 4-point stars */}
+            <path d="M48 44 L50 52 L58 54 L50 56 L48 64 L46 56 L38 54 L46 52 Z" stroke="#B8975A" strokeWidth="0.95" strokeLinejoin="round" />
+            <path d="M190 36 L191.5 42 L197.5 43.5 L191.5 45 L190 51 L188.5 45 L182.5 43.5 L188.5 42 Z" stroke="#B8975A" strokeWidth="0.95" strokeLinejoin="round" />
+            <path d="M168 88 L169.1 92.4 L173.5 93.5 L169.1 94.6 L168 99 L166.9 94.6 L162.5 93.5 L166.9 92.4 Z" stroke="#B8975A" strokeWidth="0.85" strokeLinejoin="round" />
+            <path d="M72 98 L73 102 L77 103 L73 104 L72 108 L71 104 L67 103 L71 102 Z" stroke="#B8975A" strokeWidth="0.85" strokeLinejoin="round" />
+            <circle cx="84" cy="36" r="1.2" fill="#B8975A" />
+            <circle cx="158" cy="28" r="1.2" fill="#B8975A" />
+            <circle cx="204" cy="76" r="1" fill="#B8975A" opacity="0.8" />
+            <circle cx="38" cy="84" r="1" fill="#B8975A" opacity="0.8" />
+
+            {/* Subtle rising bubbles above the coupe */}
+            <circle cx="116" cy="40" r="1.6" stroke="#B8975A" strokeWidth="0.85" />
+            <circle cx="124" cy="31" r="1.15" stroke="#B8975A" strokeWidth="0.8" />
+            <circle cx="120" cy="21" r="0.85" fill="#B8975A" opacity="0.9" />
+            <circle cx="128" cy="47" r="1.25" stroke="#B8975A" strokeWidth="0.8" />
+
+            {/* Hand-drawn champagne coupe silhouette */}
+            {/* Top rim ellipse */}
+            <path
+              d="M84 58 C84 53.6 100.1 50 120 50 C139.9 50 156 53.6 156 58 C156 62.4 139.9 66 120 66 C100.1 66 84 62.4 84 58 Z"
+              stroke="#B8975A"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+            />
+            {/* Delicate liquid meniscus curve */}
+            <path
+              d="M88.5 64 C96 68.2 144 68.2 151.5 64"
+              stroke="#B8975A"
+              strokeWidth="0.85"
+              strokeLinecap="round"
+              opacity="0.7"
+            />
+            {/* Shallow bowl tapering into stem */}
+            <path
+              d="M84.4 58.6 C85.5 76 101 89.5 117.5 91.2 C118.2 91.3 118.4 92 118.4 93.2"
+              stroke="#B8975A"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+            />
+            <path
+              d="M155.6 58.6 C154.5 76 139 89.5 122.5 91.2 C121.8 91.3 121.6 92 121.6 93.2"
+              stroke="#B8975A"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+            />
+            {/* Slender double-line stem */}
+            <path d="M118.6 92.8 L119 138.5" stroke="#B8975A" strokeWidth="1.15" strokeLinecap="round" />
+            <path d="M121.4 92.8 L121 138.5" stroke="#B8975A" strokeWidth="1.15" strokeLinecap="round" />
+            {/* Collar knot detail */}
+            <path d="M116.5 92.8 C118.5 94 121.5 94 123.5 92.8" stroke="#B8975A" strokeWidth="0.9" strokeLinecap="round" />
+            {/* Base foot ellipse */}
+            <path
+              d="M99 142 C100.5 139.2 111 137.8 120 137.8 C129 137.8 139.5 139.2 141 142 C141 145 131.6 147 120 147 C108.4 147 99 145 99 142 Z"
+              stroke="#B8975A"
+              strokeWidth="1.15"
+              strokeLinecap="round"
+            />
+            {/* Delicate side flourishes framing base */}
+            <line x1="68" y1="143" x2="88" y2="143" stroke="#B8975A" strokeWidth="0.7" opacity="0.55" />
+            <line x1="152" y1="143" x2="172" y2="143" stroke="#B8975A" strokeWidth="0.7" opacity="0.55" />
+          </svg>
+        </div>
+      );
+
     default:
       return null;
   }

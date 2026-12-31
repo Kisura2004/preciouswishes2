@@ -115,7 +115,7 @@ export const KEYWORD_CONFIGS_SERVER: Record<string, KeywordServerConfig> = {
       { title: "Keep Mobile Reading Comfortable", desc: "Aim for 25 to 70 words of focused, meaningful sentiment so your message can be enjoyed in a single unhurried view on smartphone screens." }
     ],
     faqs: [
-      { q: "Is this greeting card generator free?", a: "Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles unlock via a short sponsor clip, and PreciousWeddings offers bespoke digital wedding invitations at LKR 5,000 for up to 100 guests (more than 100 is negotiable)." },
+      { q: "Is this greeting card generator free?", a: "Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles use a short sponsor clip, and PreciousWeddings offers bespoke digital wedding invitations at LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp." },
       { q: "How do shareable links work for sending greeting cards?", a: "When you finalize your card, we encode your design parameters into an ultra-short link. Anyone who taps the link sees an interactive 3D unboxing envelope animation directly in their browser without installing an app." },
       { q: "Do you store our personal messages or card data?", a: "Shared card data is stored solely to serve your private unlisted share link (marked noindex), is never sold, and is never publicly indexed. Legacy URL-encoded links also continue working directly in the browser." },
       { q: "Can I add custom background music to the card?", a: "Yes! You can choose from our ambient procedural soundscapes or upload your own favorite MP3 audio track to give your card a truly personal soundtrack." }
@@ -201,7 +201,7 @@ export const KEYWORD_CONFIGS_SERVER: Record<string, KeywordServerConfig> = {
     ],
     faqs: [
       { q: "How do I send a quick wish online on PreciousWishes?", a: "Go to PreciousWishes.com/quick, pick a vibe (Birthday, Cheer Up, Good Luck, Daily Sunshine, or Super Proud), customize your message, and copy your instant 3D wish link." },
-      { q: "Is PreciousWishes Quick Wish free and without sign-up?", a: "Yes. Standard cards and Quick Wish are free with no sign-up; Doodles unlock after one short sponsor clip; PreciousWeddings is paid (LKR 5,000 for up to 100 guests, more than 100 is negotiable)." }
+      { q: "Is PreciousWishes Quick Wish free and without sign-up?", a: "Yes. Standard cards and Quick Wish are free with no sign-up, Doodles use one short sponsor clip, and PreciousWeddings is LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp." }
     ]
   },
   "wish-friends": {
@@ -302,8 +302,8 @@ export const KEYWORD_CONFIGS_SERVER: Record<string, KeywordServerConfig> = {
       { title: "Match Theme to Your Ceremony", desc: "Choose Kandyan, Traditional, Western, or Military aesthetics inside PreciousWeddings, or customize free 3D wedding cards in our Studio." }
     ],
     faqs: [
-      { q: "How does the WhatsApp wedding invitation with RSVP work?", a: "PreciousWeddings generates a clean short link you can paste into WhatsApp. Guests open your 3D animated invitation in any browser and submit their RSVP instantly. PreciousWeddings is a paid service at LKR 5,000 for up to 100 guests (more than 100 is negotiable) (see /weddings)." },
-      { q: "Can I also design free 3D wedding greeting cards?", a: "Yes! Wedding greeting cards and congratulations cards in the PreciousWishes Studio are free with zero sign-up, while the full PreciousWeddings invitation, table seating, and RSVP management service on /weddings is LKR 5,000 for up to 100 guests (more than 100 is negotiable)." }
+      { q: "How does the WhatsApp wedding invitation with RSVP work?", a: "PreciousWeddings generates a clean short link you can paste into WhatsApp. Guests open your 3D animated invitation in any browser and submit their RSVP instantly. PreciousWeddings is priced at LKR 2,500 for up to 100 guests on /weddings. More than 100 guests? Message us on WhatsApp." },
+      { q: "Can I also design free 3D wedding greeting cards?", a: "Yes! Wedding greeting cards and congratulations cards in the PreciousWishes Studio are free with zero sign-up, while the full PreciousWeddings invitation, table seating, and RSVP management service on /weddings is LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp." }
     ]
   },
   "anniversary-wishes": {
@@ -329,7 +329,7 @@ export const KEYWORD_CONFIGS_SERVER: Record<string, KeywordServerConfig> = {
   "holiday-cards": {
     badge: "Seasonal, Christmas & New Year 3D E-Cards",
     h1: "Free 3D Holiday E-Cards & Seasonal Cards",
-    subtitle: "Send 3D holiday and New Year e-cards featuring falling snow, festive artwork, acoustic carols, and instant WhatsApp short links. Standard 3D cards and Quick Wish are free with zero sign-up; Doodles unlock via a short sponsor clip; PreciousWeddings invites are LKR 5,000 for up to 100 guests (more than 100 is negotiable).",
+    subtitle: "Send 3D holiday and New Year e-cards featuring falling snow, festive artwork, acoustic carols and instant WhatsApp short links. Standard 3D cards and Quick Wish are free with zero sign-up, Doodles use a short sponsor clip, and PreciousWeddings invites are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.",
     lead: "Bridge distances across cities and time zones with handcrafted 3D holiday and New Year e-cards. Choose winter candlelight, evergreen wreaths, champagne 2027 designs, and falling snow animations paired with festive acoustic melodies.",
     wishes: [
       "Wishing your home warmth, peaceful winter evenings, and joyful moments with everyone you hold dear this holiday season.",
@@ -425,7 +425,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
           Handcrafted Digital Greeting Cards
         </h1>
         <p style="font-size: 17px; color: #57534e; text-align: center; max-width: 800px; margin: 0 auto 36px; font-weight: 300;">
-          PreciousWishes is a greeting card generator and online wish maker. Design personalized 3D folding cards, birthday wishes, congratulations cards, and holiday greetings with gentle ambient music and instant short links. Standard cards are free with zero sign-up; Doodles unlock via a short sponsor clip; PreciousWeddings invites are LKR 5,000 for up to 100 guests (more than 100 is negotiable).
+          PreciousWishes is a greeting card generator and online wish maker. Design personalized 3D folding cards, birthday wishes, congratulations cards and holiday greetings with gentle ambient music and instant short links. Standard cards are free with zero sign-up, Doodles use a short sponsor clip, and PreciousWeddings invites are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.
         </p>
 
         <!-- TOP KEYWORD LANDING SHORTCUTS -->
@@ -508,7 +508,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
           <div style="display: flex; flex-direction: column; gap: 14px; font-size: 14px; color: #44403c;">
             <div>
               <h3 style="font-size: 16px; font-weight: bold; color: #1c1917; margin: 0 0 4px 0;">Is PreciousWishes free to use?</h3>
-              <p style="margin: 0;">Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles are unlocked via a short sponsor clip. PreciousWeddings (/weddings) offers bespoke digital wedding invitations at LKR 5,000 for up to 100 guests (more than 100 is negotiable).</p>
+              <p style="margin: 0;">Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles use a short sponsor clip. PreciousWeddings (/weddings) offers bespoke digital wedding invitations at LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.</p>
             </div>
             <div>
               <h3 style="font-size: 16px; font-weight: bold; color: #1c1917; margin: 0 0 4px 0;">Do recipients need an app or account?</h3>
@@ -554,7 +554,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
 
         <!-- TRUST MARKERS -->
         <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 36px; font-size: 12px; font-weight: bold; color: #15803d;">
-          <span style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 4px 14px; border-radius: 99px;">${kwKey === 'wedding-invitations' ? '✓ LKR 5,000 / 100 guests' : '✓ Free Standard Cards'}</span>
+          <span style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 4px 14px; border-radius: 99px;">${kwKey === 'wedding-invitations' ? '✓ LKR 2,500 for up to 100 guests' : '✓ Free Standard Cards'}</span>
           <span style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 4px 14px; border-radius: 99px;">✓ Instant Shareable Links</span>
           <span style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 4px 14px; border-radius: 99px;">✓ Private Unlisted Links</span>
           <span style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 4px 14px; border-radius: 99px;">✓ No Apps or Sign-Up Needed</span>
@@ -571,7 +571,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
           <div style="margin-bottom: 24px;">
             <span style="font-size: 10px; font-family: monospace; font-weight: bold; text-transform: uppercase; letter-spacing: 0.1em; color: #92400e; background: #fef3c7; padding: 4px 12px; border-radius: 99px;">Seamless Workflow</span>
             <h2 style="font-size: 24px; font-weight: bold; font-family: serif; color: #1c1917; margin-top: 8px; margin-bottom: 6px;">How to Create &amp; Share in 3 Simple Steps</h2>
-            <p style="font-size: 14px; color: #78716c; margin: 0;">${kwKey === 'wedding-invitations' ? 'Simple one-time pricing (LKR 5,000 / 100 guests) — no guest app or login required.' : 'Zero friction, zero paywalls, and zero forced account registration.'}</p>
+            <p style="font-size: 14px; color: #78716c; margin: 0;">${kwKey === 'wedding-invitations' ? 'Simple one-time pricing (LKR 2,500 for up to 100 guests), no guest app or login required.' : 'Zero friction, zero paywalls, and zero forced account registration.'}</p>
           </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
             <div style="background: #fff; padding: 22px; border-radius: 16px; border: 1px solid #e7e5e4;">
@@ -640,7 +640,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
             <tbody>
               <tr style="border-bottom: 1px solid #f5f5f4;">
                 <td style="padding: 12px 16px; font-weight: bold;">Cost</td>
-                <td style="padding: 12px 16px; color: #16a34a; font-weight: bold;">${kwKey === 'wedding-invitations' ? 'LKR 5,000 / 100 guests' : 'Free Standard Cards'}</td>
+                <td style="padding: 12px 16px; color: #16a34a; font-weight: bold;">${kwKey === 'wedding-invitations' ? 'LKR 2,500 / 100 guests' : 'Free Standard Cards'}</td>
                 <td style="padding: 12px 16px; color: #78716c;">$4.99/mo subscription</td>
                 <td style="padding: 12px 16px; color: #78716c;">$5.00–$8.50 per card</td>
               </tr>
@@ -681,8 +681,8 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
 
         <div style="text-align: center; margin-bottom: 40px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
           ${kwKey === 'wedding-invitations'
-        ? `<a href="/weddings" style="display: inline-block; background: #1c1917; color: #fff; padding: 16px 36px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 16px;">Explore PreciousWeddings (LKR 5,000) →</a>
-               <a href="https://wa.me/94783790678?text=Hi%20PreciousWeddings!%20I%20would%20like%20to%20enquire%20about%20a%20digital%20wedding%20invitation%20package%20(LKR%205%2C000%20per%20100%20guest%20entries)." target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #25D366; color: #fff; padding: 16px 32px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 16px;">Enquire on WhatsApp</a>`
+        ? `<a href="/weddings" style="display: inline-block; background: #1c1917; color: #fff; padding: 16px 36px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 16px;">Explore PreciousWeddings (LKR 2,500) →</a>
+               <a href="https://wa.me/94783790678?text=Hi%20PreciousWeddings!%20I%20would%20like%20to%20enquire%20about%20a%20digital%20wedding%20invitation%20package%20(LKR%202%2C500%20for%20up%20to%20100%20guests)." target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #25D366; color: #fff; padding: 16px 32px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 16px;">Enquire on WhatsApp</a>`
         : `<a href="/${kwKey}" style="display: inline-block; background: #1c1917; color: #fff; padding: 16px 36px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 16px;">Launch Free ${kw.h1} Tool Now →</a>`}
         </div>
       </main>
@@ -1049,14 +1049,14 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
       ${headerHtml}
       <main style="max-width: 800px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
         <h1 style="font-size: 36px; font-weight: 300; text-align: center; font-family: serif; margin-bottom: 16px;">Transparent Pricing. Free Cards &amp; Bespoke Weddings.</h1>
-        <p style="font-size: 16px; color: #57534e; text-align: center; margin-bottom: 32px;">Standard 3D greeting cards and Quick Wish are free with no ads and zero sign-up. Optional Doodles unlock via one short sponsor clip per draft. PreciousWeddings bespoke digital wedding invitations are LKR 5,000 for up to 100 guests (more than 100 is negotiable).</p>
+        <p style="font-size: 16px; color: #57534e; text-align: center; margin-bottom: 32px;">Standard 3D greeting cards and Quick Wish are free with no ads and zero sign-up. Optional Doodles use one short sponsor clip per draft. PreciousWeddings bespoke digital wedding invitations are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.</p>
 
         <section style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px;">
           <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 12px;">Pricing Summary</h2>
           <ul style="padding-left: 20px; line-height: 2;">
             <li>Standard 3D Greeting Cards &amp; Quick Wish: Free ($0), no ads, zero sign-up</li>
             <li>Doodles (/doodles): Free after one short sponsor clip per doodle draft</li>
-            <li>PreciousWeddings Digital Wedding Invitations (/weddings): LKR 5,000 for up to 100 guests (more than 100 is negotiable)</li>
+            <li>PreciousWeddings Digital Wedding Invitations (/weddings): LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.</li>
             <li>Shared card data is stored solely to render private unlisted share links (noindex) and never sold</li>
           </ul>
         </section>
@@ -1111,7 +1111,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
         <p>By accessing and using PreciousWishes.com, you agree to comply with these Terms of Service and applicable laws. PreciousWishes provides digital e-card creation tools for personal, non-commercial, non-profit, and celebratory communications.</p>
 
         <h2 style="font-size: 18px; font-weight: bold; margin-top: 20px;">2. Pricing &amp; Advertising Support Model</h2>
-        <p>Standard card templates, audio chimes, and viewing shared cards on PreciousWishes are free of charge with no ads. Optional Doodles are supported by a short third-party sponsor ad shown only when you choose to unlock and publish a doodle. PreciousWeddings digital wedding invitations are LKR 5,000 for up to 100 guests (more than 100 is negotiable).</p>
+        <p>Standard card templates, audio chimes and viewing shared cards on PreciousWishes are free of charge with no ads. Optional Doodles are supported by a short third-party sponsor ad shown only when you choose to share a doodle. PreciousWeddings digital wedding invitations are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.</p>
 
         <h2 style="font-size: 18px; font-weight: bold; margin-top: 20px;">3. Intellectual Property Rights &amp; Limited License</h2>
         <p>All template designs, 3D envelope physics engines, and Web Audio synthesizers are proprietary property of PreciousWishes. User-authored messages remain the intellectual property of the author.</p>
@@ -1257,7 +1257,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
         <a href="/weddings#top" aria-label="PreciousWeddings Home" style="display: inline-flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; text-decoration: none; font-family: Georgia, 'Times New Roman', serif; letter-spacing: -0.028em; line-height: 1; white-space: nowrap; flex-shrink: 0;"><span style="width: 28px; height: 28px; border-radius: 2px; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; background: #1F1B18; border: 1px solid #DDD5C7; flex-shrink: 0;"><img src="/favicon.png" alt="PreciousWeddings logo" width="28" height="28" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.37);" /></span><span style="display: inline-flex; align-items: baseline;"><span style="color: #1D1B18;">Precious</span><span style="color: #A87239; margin-left: -0.045em;">Weddings</span></span></a>
         <nav aria-label="Weddings Navigation" style="display: flex; gap: 10px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; align-items: center; flex-shrink: 0;">
           <a href="/weddings#editions" style="color: #5C564E; text-decoration: none; white-space: nowrap;">Editions</a>
-          <a href="https://wa.me/94783790678?text=Hi%20PreciousWeddings!%20I%20would%20like%20to%20enquire%20about%20a%20digital%20wedding%20invitation%20package%20(LKR%205%2C000%20for%20up%20to%20100%20guests)." target="_blank" rel="noopener noreferrer" style="color: #fff; background: #25D366; padding: 8px 10px; border-radius: 2px; font-weight: 600; text-decoration: none; white-space: nowrap; flex-shrink: 0;">Book Now</a>
+          <a href="https://wa.me/94783790678?text=Hi%20PreciousWeddings!%20I%20would%20like%20to%20enquire%20about%20a%20digital%20wedding%20invitation%20package%20(LKR%202%2C500%20for%20up%20to%20100%20guests)." target="_blank" rel="noopener noreferrer" style="color: #fff; background: #25D366; padding: 8px 10px; border-radius: 2px; font-weight: 600; text-decoration: none; white-space: nowrap; flex-shrink: 0;">Book Now</a>
         </nav>
       </header>
       <main id="top" style="max-width: 1152px; margin: 0 auto; padding: 48px 20px; font-family: sans-serif; color: #1F1B18; line-height: 1.65; background: #F7F3EC; box-sizing: border-box;">
@@ -1266,11 +1266,11 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
           <h1 style="font-size: 38px; font-weight: 400; font-family: Georgia, 'Times New Roman', serif; margin: 16px 0 24px; line-height: 1.05; letter-spacing: -0.01em;">Digital Wedding Invitations for Sri Lankan Ceremonies</h1>
           <p style="font-size: 17px; color: #5C564E; margin-bottom: 24px;">One private link with your chosen edition opening, Nekath schedule, Google Map directions, and name-only guest table RSVP.</p>
           <p style="margin-bottom: 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center;">
-            <a href="https://wa.me/94783790678?text=Hi%20PreciousWeddings!%20I%20would%20like%20to%20enquire%20about%20a%20digital%20wedding%20invitation%20package%20(LKR%205%2C000%20for%20up%20to%20100%20guests)." target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #25D366; color: #fff; padding: 12px 18px; border-radius: 2px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; text-decoration: none;">WhatsApp Enquiry</a>
+            <a href="https://wa.me/94783790678?text=Hi%20PreciousWeddings!%20I%20would%20like%20to%20enquire%20about%20a%20digital%20wedding%20invitation%20package%20(LKR%202%2C500%20for%20up%20to%20100%20guests)." target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #25D366; color: #fff; padding: 12px 18px; border-radius: 2px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; text-decoration: none;">WhatsApp Enquiry</a>
             <a href="/weddings#preview" style="color: #1F1B18; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; text-decoration: underline;">Try Live Opening</a>
           </p>
           <p style="margin-bottom: 28px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 12px; color: #5C564E;">
-            <a href="/weddings#pricing" style="color: #1F1B18; text-transform: uppercase; letter-spacing: 0.12em; text-decoration: underline; font-weight: 500;">LKR 5,000 &middot; Up to 100 Guests</a>
+            <a href="/weddings#pricing" style="color: #1F1B18; text-transform: uppercase; letter-spacing: 0.12em; text-decoration: underline; font-weight: 500;">LKR 2,500 &middot; Up to 100 Guests</a>
             <span style="color: #9A7B45;">&middot;</span>
             <span>Venue Maps &amp; Nekath</span>
             <span style="color: #9A7B45;">&middot;</span>
@@ -1335,26 +1335,26 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
             </div>
           </div>
 
-          <div style="background: #F7F3EC; border: 1px solid #DDD5C7; padding: 32px;">
-            <h2 style="font-size: 36px; font-weight: 400; font-family: Georgia, 'Times New Roman', serif; margin-bottom: 12px;">LKR 5,000</h2>
-            <p style="font-size: 17px; color: #5C564E;">One price for up to 100 guests. More than 100? Message us on WhatsApp and we'll agree a price.</p>
-            <ul style="list-style: none; padding: 0; margin: 20px 0; font-size: 15px; color: #1F1B18; line-height: 2;">
-              <li>&mdash; Custom unlisted link (preciouswishes.com/yourname)</li>
-              <li>&mdash; Up to 100 guest entries from your Excel list</li>
-              <li>&mdash; Nekath schedule, Google Map &amp; calendar export</li>
-              <li>&mdash; Private name-only Table Finder &amp; RSVP sheet</li>
+          <div style="background: #F7F3EC; border: 1px solid #DDD5C7; padding: 32px; text-align: center;">
+            <h2 style="font-size: 44px; font-weight: 400; font-family: Georgia, 'Times New Roman', serif; margin-bottom: 4px;">LKR 2,500</h2>
+            <p style="font-size: 15px; color: #5C564E; margin-top: 0;">up to 100 guests</p>
+            <ul style="list-style: none; padding: 0; margin: 20px auto; max-width: 440px; text-align: left; font-size: 15px; color: #1F1B18; line-height: 2;">
+              <li>Custom unlisted link (preciouswishes.com/yourname)</li>
+              <li>Up to 100 guest entries from your Excel list</li>
+              <li>Nekath schedule, Google Map and calendar export</li>
+              <li>Private name-only Table Finder and RSVP sheet</li>
             </ul>
-            <p style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px;">
-              <a href="https://wa.me/94783790678?text=Hi%20PreciousWeddings!%20I%20would%20like%20to%20enquire%20about%20a%20digital%20wedding%20invitation%20package%20(LKR%205%2C000%20for%20up%20to%20100%20guests)." target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #25D366; color: #fff; padding: 12px 18px; border-radius: 2px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; text-decoration: none;">Reserve Your Date</a>
-              <a href="https://wa.me/94783790678?text=Hi%20PreciousWeddings!%20I%20would%20like%20to%20enquire%20about%20a%20digital%20wedding%20invitation%20package%20(LKR%205%2C000%20for%20up%20to%20100%20guests)." target="_blank" rel="noopener noreferrer" style="display: inline-block; border: 2px solid #25D366; color: #1A8D48; padding: 10px 18px; border-radius: 2px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; text-decoration: none;">WhatsApp Enquiry</a>
+            <p style="margin-top: 16px;">
+              <a href="https://wa.me/94783790678?text=Hi%20PreciousWeddings!%20I%20would%20like%20to%20enquire%20about%20a%20digital%20wedding%20invitation%20package%20(LKR%202%2C500%20for%20up%20to%20100%20guests)." target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #25D366; color: #fff; padding: 12px 24px; border-radius: 2px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; text-decoration: none;">Message Us on WhatsApp</a>
             </p>
+            <p style="font-size: 14px; color: #5C564E; margin-bottom: 0;">More than 100 guests? Message us.</p>
           </div>
         </section>
 
         <section id="faq" style="margin-top: 72px;">
           <h2 style="font-size: 36px; font-weight: 400; font-family: Georgia, 'Times New Roman', serif; margin-bottom: 16px;">Quick Questions</h2>
-          <h3>How does the LKR 5,000 pricing work?</h3>
-          <p>LKR 5,000 covers up to 100 guests, including your unlisted couple URL, 3D opening, ceremony schedule, and Google Map. For more than 100 guests, we agree the price with you on WhatsApp.</p>
+          <h3>How does the LKR 2,500 pricing work?</h3>
+          <p>LKR 2,500 covers up to 100 guests, including your unlisted couple URL, 3D opening, ceremony schedule, and Google Map. More than 100 guests? Message us on WhatsApp.</p>
           <h3>Can we use our own couple photo instead of the pattern cover?</h3>
           <p>Yes. Every URL defaults to a fast Sri Lankan cultural pattern opening, and you can switch anytime to a WebP-optimized couple portrait.</p>
           <h3>Can one link cover both Poruwa and Homecoming?</h3>

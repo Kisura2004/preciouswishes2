@@ -79,7 +79,7 @@ export default function About() {
     {
       icon: <Heart size={20} className="text-rose-600" />,
       title: "Transparent 3-Tier Access",
-      desc: "Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles unlock via a short sponsor clip per draft. PreciousWeddings offers bespoke digital wedding invitations at LKR 5,000 per 100 guest entries."
+      desc: "Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles use a short sponsor clip per draft. PreciousWeddings offers bespoke digital wedding invitations at LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp."
     }
   ];
 

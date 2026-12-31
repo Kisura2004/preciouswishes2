@@ -131,7 +131,9 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
           <div className="space-y-0.5 pr-2 sm:pr-3 min-w-0">
             <div className="flex items-center gap-1.5 sm:gap-2">
               <span className="text-[9px] sm:text-[10px] font-mono font-bold text-amber-800 uppercase tracking-wider bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200/60 shrink-0">
-                {template.id === 'newyear-2027-coupe' || template.occasion === 'new-year'
+                {template.id === 'newyear-2027-letterpress' ||
+                template.id === 'newyear-2027-coupe' ||
+                template.occasion === 'new-year'
                   ? 'New Year 2027'
                   : (template.tag || template.occasion)}
               </span>

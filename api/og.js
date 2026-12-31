@@ -455,7 +455,20 @@ function resolveOgTheme(themeId, occasion, cardType) {
   const occ = (occasion || "").toLowerCase();
   const type = (cardType || "").toLowerCase();
   if (occ === "new-year" || occ === "newyear" || key.includes("newyear") || key.includes("2027")) {
-    return THEME_PALETTES["midnight-gold"];
+    return {
+      ...THEME_PALETTES["midnight-gold"],
+      outerBg: "#14182B",
+      cardBg: "#14182B",
+      cardBorder: "#B8975A",
+      accentColor: "#B8975A",
+      sealColor: "#B8975A",
+      sealTextColor: "#14182B",
+      headlineColor: "#F2E8D5",
+      subtextColor: "#DFD6C3",
+      pillBg: "#1E243D",
+      pillText: "#E2CB99",
+      isDark: true
+    };
   }
   if (type === "christmas" || occ === "christmas" || occ === "holidays-christmas") {
     return {

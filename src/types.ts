@@ -137,7 +137,9 @@ export type CardLayoutVariant =
   | 'celestial-constellation'
   | 'art-deco-arch'
   | 'film-strip-frame'
-  | 'kintsugi-wabi';
+  | 'kintsugi-wabi'
+  // New Year 2027 Letterpress Edition
+  | 'midnight-letterpress-2027';
 
 export type CardTone = 'playful' | 'warm' | 'punchy' | 'formal';
 

@@ -14,6 +14,103 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "why-handwritten-new-year-wishes-matter",
+    title: "Why a Handwritten Wish Still Means More",
+    description: "A handwritten New Year wish says you paused for someone. Here is why it matters, and how to send one that feels personal in 2027.",
+    author: "Kisura N. Wijeweera",
+    date: "December 31, 2026",
+    readTime: "6 min read",
+    category: "New Year & Writing",
+    keywords: "handwritten new year wishes, new year 2027 card messages, what to write in a new year card, personal digital greeting card",
+    content: `
+      <p class="lead">Every December ends in a rush of glowing screens, quick forwards and identical midnight texts. Yet a few slow lines written directly to one person still carry a quiet weight that no broadcast greeting ever matches.</p>
+
+      <h2>A Biscuit Tin in Kandy</h2>
+      <p>Picture a short, imagined scene in the hills of Kandy. A grandmother sits by a wooden window on the last afternoon of the year while rain cools the veranda outside. On her lap rests a faded biscuit tin, its corners softened by decades of careful handling.</p>
+
+      <p>Inside are no valuables that anyone would lock in a safe. There are folded cards from nieces studying abroad, postcards with smudged stamps, and lined notebook pages torn neatly from school exercise books. Each New Year evening, she chooses one note at random, smooths its crease across her knee, and reads it slowly before placing it back under the lid.</p>
+
+      <p>She is not a specific real person, yet almost every family knows someone like her. We all recognise the instinct behind that tin. When someone pauses long enough to put honest words down for us, we find it strangely hard to throw the paper away.</p>
+
+      <h2>Why Handwriting Feels Different</h2>
+      <p>A copied greeting arrives with almost no cost attached. You tap a thumbnail, hit send to twenty chats at once, and forget what you sent five minutes later. The person receiving it feels that speed immediately, even when the picture looks bright and polite.</p>
+
+      <p>Handwritten words move at a completely different pace. You have to stop what you are doing, picture the face of the person reading, and choose phrases that belong only to them. That small pocket of unhurried attention shows through in the finished note.</p>
+
+      <p>Then there are the imperfections. Letters lean slightly when a hand gets tired. A comma sits in an unexpected place, or a sentence ends plainly instead of sounding rehearsed. Those tiny marks prove a human being sat with a pen and thought of you. No polished template can fake a shaky loop on a familiar name or the warmth of a slightly crooked line across a card.</p>
+
+      <p>Think about how differently we treat our pockets of memory. Most people clear old group chats without hesitation, deleting hundreds of seasonal stickers in a single swipe. Letters and personal cards survive moves, cupboards and changing seasons because someone left a small trace of themselves inside them.</p>
+
+      <h2>Who Deserves a Real Note This Year</h2>
+      <p>You do not need to write to everyone in your phone book to make December meaningful. Five honest notes usually matter far more than fifty hurried forwards.</p>
+
+      <p>Start with your parents and grandparents. They often hear our practical updates, what time a flight lands or when dinner starts, far more often than they hear simple gratitude. A line thanking them for one quiet habit they kept alive all year can stay on their bedside table for months.</p>
+
+      <p>Think next of a friend living abroad. Time zones make casual calls awkward, and life abroad can turn quietly lonely during holidays back home. A personal note closes that gap for a few minutes and tells them their seat at the table is still remembered.</p>
+
+      <p>Do not overlook a teacher who stayed patient when you doubted yourself, or a colleague who carried half the load during a hard week when nobody else noticed. People in steady, helpful roles rarely hear that their kindness stuck with someone long after the moment passed.</p>
+
+      <p>Finally, save a card for your partner. When you share groceries, bills and ordinary mornings, tenderness easily gets shortened to quick errands. Writing a few calm sentences before 2027 begins lets them hear how glad you are to keep choosing the same table every day.</p>
+
+      <h2>How to Write One That Lands</h2>
+      <p>Staring at an empty page can make even warm feelings stiffen up. Keep a gentle rhythm in mind instead of chasing poetic sentences.</p>
+
+      <p>Begin with one small memory from the past twelve months. It does not have to be dramatic. A rainy drive, a shared tea stall, a late call when things felt heavy. Naming a real moment proves the note could not have gone to anyone else.</p>
+
+      <p>Next, name one specific thing they did or meant to you. Thank them for listening without rushing you, for remembering an appointment, or for making a long season lighter with dry humour. Specific praise always outlasts vague adjectives.</p>
+
+      <p>Keep it short. Three to five clear sentences fit comfortably on folded paper and on a phone screen alike. Stop while the feeling is still honest instead of padding the bottom line with borrowed proverbs.</p>
+
+      <p>End with one quiet hope tailored to their coming year. Wish them restful mornings, a brave new chapter, or better sleep after a tiring stretch. Here are three short examples you can shape into your own voice.</p>
+
+      <div class="wish-grid">
+        <div class="wish-card">
+          <div class="wish-card-label">For a Parent or Grandparent</div>
+          <p>"I still think about how calm the kitchen felt whenever I came home this year. Thank you for always keeping a chair warm for me. Hoping 2027 brings you slow mornings, good health and plenty of quiet joy."</p>
+        </div>
+        <div class="wish-card">
+          <div class="wish-card-label">For a Friend Living Abroad</div>
+          <p>"We missed your laugh around the table this December, and I still smile at that late voice note you sent in June. I am glad distance has never changed us. Wishing you warm company and bright weekends in 2027."</p>
+        </div>
+        <div class="wish-card">
+          <div class="wish-card-label">For a Colleague Who Helped</div>
+          <p>"Thank you for stepping in so calmly during our busiest week in October. You made hard days feel manageable without asking for credit. I hope 2027 brings you lighter afternoons and projects you genuinely enjoy."</p>
+        </div>
+      </div>
+
+      <h2>When Paper Is Not Possible</h2>
+      <p>Postal envelopes do not always reach distant postcodes before midnight, especially when family is spread between Colombo, Kandy, London, Melbourne and Singapore. Stamps cost money, deadlines slip, and sometimes you simply remember someone dear on the evening of the thirty-first.</p>
+
+      <p>A thoughtful digital card cannot replace the smell of ink on cotton paper, yet it can still hold the same care when you write in your own words. You can browse seasonal ideas inside our <a href="/holiday-cards">New Year and holiday cards</a> collection or explore classic designs across our <a href="/templates/holidays-christmas">holiday and New Year templates</a>.</p>
+
+      <p>If you want something quiet and printed in spirit, try the <a href="/create?template=newyear-2027-letterpress">Midnight Letterpress 2027</a> card, styled in deep midnight navy and fine antique gold line work. Type your own short note, keep it honest, and share the private link on WhatsApp to family in Sri Lanka or abroad with no account required.</p>
+
+      <p>If you prefer a hand-drawn touch, open <a href="/doodles">Doodles</a> and pick Midnight Sketch 2027, a pen-style clock and coupe drawing waiting for your own signature and little scribbles. Write a few crooked lines beneath the dial, draw a tiny star beside their name, and send it straight from your phone.</p>
+
+      <h2>Closing the Lid for Another Year</h2>
+      <p>Back in that quiet room in Kandy, the grandmother presses the lid shut on her biscuit tin until next December rolls around. None of the notes inside were saved because the handwriting looked perfect or the paper cost a fortune. She kept them because somebody paused, reached for a few honest words, and reminded her that she was remembered. Whether your wish for 2027 travels in a stamped envelope or inside a private link at midnight, that pause is still the whole gift.</p>
+    `,
+    faqs: [
+      {
+        question: "What should I write in a New Year card?",
+        answer: "Start with one real memory from the past year, thank them for something specific they did, and close with a simple hope for their 2027. Three to five honest sentences always feel warmer than a copied greeting."
+      },
+      {
+        question: "Is a digital card still personal?",
+        answer: "Yes, when the words are truly yours. A card written specifically for one person, or a hand-drawn sketch sent through a private link, carries the same thoughtfulness even when paper cannot travel across borders in time."
+      },
+      {
+        question: "How long should a New Year message be?",
+        answer: "Three to five short sentences is usually ideal. It gives you room for a memory, a thank you and a warm wish without feeling crowded on a card or rushed on a phone screen."
+      }
+    ],
+    relatedSlugs: [
+      "the-evolution-of-christmas-cards-and-holiday-gifting",
+      "long-distance-christmas-traditions-virtual-celebrations",
+      "why-virtual-keepsakes-beat-text-messages"
+    ]
+  },
+  {
     slug: "christmas-card-wishes-what-to-write-by-recipient",
     title: "What to Write in a Christmas Card: 65+ Heartfelt, Funny & Short Wishes by Recipient",
     description: "Browse 65+ original Christmas wishes sorted by recipient—parents, partners, friends, coworkers, and neighbors—plus a 3-sentence writing formula.",

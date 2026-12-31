@@ -21,7 +21,7 @@ const WEDDINGS_WHATSAPP_NUMBER = (
     ?.VITE_WEDDINGS_WHATSAPP_NUMBER) || '94783790678'
 ).replace(/[^\d]/g, '');
 const WEDDINGS_WHATSAPP_HREF = `https://wa.me/${WEDDINGS_WHATSAPP_NUMBER}?text=${encodeURIComponent(
-  'Hi PreciousWeddings! I would like to enquire about a digital wedding invitation package (LKR 5,000 for up to 100 guests).'
+  'Hi PreciousWeddings! I would like to enquire about a digital wedding invitation package (LKR 2,500 for up to 100 guests).'
 )}`;
 
 interface EditionDisplay {
@@ -95,8 +95,8 @@ const EDITION_DISPLAY: Record<string, EditionDisplay> = {
 
 const SRI_LANKA_FAQS = [
   {
-    q: 'How does the LKR 5,000 pricing work?',
-    a: 'LKR 5,000 covers up to 100 guests, including your unlisted couple URL, 3D opening, ceremony schedule, and Google Map. For more than 100 guests, we agree the price with you on WhatsApp.',
+    q: 'How does the LKR 2,500 pricing work?',
+    a: 'LKR 2,500 covers up to 100 guests, including your unlisted couple URL, 3D opening, ceremony schedule, and Google Map. More than 100 guests? Message us on WhatsApp.',
   },
   {
     q: 'Can we use our own couple photo instead of the pattern cover?',
@@ -180,11 +180,11 @@ const WEDDINGS_STRUCTURED_DATA: Array<Record<string, any>> = [
       'Custom Sri Lankan digital wedding websites across Kandyan Heritage, Traditional Classic, Western Elegance, and Military Honour themes featuring a parting pattern or cover photo opening, ceremony schedule, Google Map directions, calendar saving, and private table RSVP.',
     offers: {
       '@type': 'Offer',
-      price: '5000',
+      price: '2500',
       priceCurrency: 'LKR',
       availability: 'https://schema.org/InStock',
       url: 'https://preciouswishes.com/weddings',
-      description: 'One-time commission covering up to 100 invited guest entries per wedding website',
+      description: 'LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.',
     },
   },
   {
@@ -284,7 +284,7 @@ export default function WeddingsPortal() {
     title: 'Digital Wedding Invitations Sri Lanka | PreciousWeddings',
     rawTitle: true,
     description:
-      'Digital wedding invitations for Kandyan, Traditional, Western & Military weddings in Sri Lanka. Private table RSVP & map—LKR 5,000 for up to 100 guests (more than 100 is negotiable).',
+      'Digital wedding invitations for Kandyan, Traditional, Western and Military weddings in Sri Lanka. Private table RSVP and venue map. LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.',
     rawDescription: true,
     keywords:
       'Sri Lankan wedding invitations, Kandyan wedding website, Poruwa Nekath digital invitation, Sri Lanka wedding RSVP site, military sabre arch wedding invitation',
@@ -402,7 +402,7 @@ export default function WeddingsPortal() {
                   onClick={(e) => scrollToSection(e, 'pricing')}
                   className="uppercase tracking-[0.12em] font-medium text-[#1F1B18] hover:text-[#5A1221] underline underline-offset-4 decoration-1 decoration-[#9A7B45] transition whitespace-nowrap"
                 >
-                  LKR 5,000 · Up to 100 Guests
+                  LKR 2,500 · Up to 100 Guests
                 </a>
                 <span aria-hidden="true" className="text-[#9A7B45]">·</span>
                 <span>Venue Maps &amp; Nekath</span>
@@ -645,59 +645,45 @@ export default function WeddingsPortal() {
 
           {/* Editorial Pricing Panel */}
           <div className="border border-[#DDD5C7] bg-[#F7F3EC] p-7 sm:p-12">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
-              <div className="md:col-span-6 space-y-5 text-left">
-                <span className="block text-[11px] font-semibold uppercase tracking-[0.24em] text-[#5C564E]">
-                  Pricing
-                </span>
-                <div className="text-[44px] sm:text-[56px] font-serif font-normal text-[#1F1B18] leading-none tracking-[-0.01em]">
-                  LKR 5,000
+            <div className="max-w-xl mx-auto space-y-6 text-center">
+              <span className="block text-[11px] font-semibold uppercase tracking-[0.24em] text-[#5C564E]">
+                Pricing
+              </span>
+              <div className="space-y-1.5">
+                <div className="text-[48px] sm:text-[60px] font-serif font-normal text-[#1F1B18] leading-none tracking-[-0.01em]">
+                  LKR 2,500
                 </div>
-                <p className="text-[17px] text-[#5C564E] leading-[1.65]">
-                  One price for up to 100 guests. More than 100? Message us on WhatsApp and we&apos;ll agree a price.
-                </p>
-                <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
-                  <a
-                    href={WEDDINGS_WHATSAPP_HREF}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() =>
-                      trackCustomEvent('weddings_whatsapp_clicked', {
-                        path: '/weddings',
-                        channel: 'whatsapp_reserve',
-                      })
-                    }
-                    className="min-h-[48px] px-4 py-2.5 rounded-[2px] bg-[#25D366] hover:bg-[#20bd5a] text-white text-[12px] font-semibold uppercase tracking-[0.12em] transition inline-flex items-center justify-center whitespace-nowrap"
-                  >
-                    Reserve Your Date
-                  </a>
-                  <a
-                    href={WEDDINGS_WHATSAPP_HREF}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() =>
-                      trackCustomEvent('weddings_whatsapp_clicked', {
-                        path: '/weddings',
-                        channel: 'whatsapp_pricing',
-                      })
-                    }
-                    className="min-h-[48px] px-4 py-2.5 rounded-[2px] bg-transparent border-2 border-[#25D366] text-[#1A8D48] hover:bg-[#25D366] hover:text-white text-[12px] font-semibold uppercase tracking-[0.12em] transition inline-flex items-center justify-center whitespace-nowrap"
-                  >
-                    WhatsApp Enquiry
-                  </a>
+                <div className="text-[15px] text-[#5C564E]">
+                  up to 100 guests
                 </div>
               </div>
-
-              <div className="md:col-span-6 md:border-l border-[#DDD5C7] md:pl-10">
-                <ul className="space-y-4 text-[16px] text-[#1F1B18] leading-relaxed">
-                  {SUITE_INCLUSIONS.map((item) => (
-                    <li key={item} className="flex items-center gap-4">
-                      <span aria-hidden="true" className="w-4 h-px bg-[#9A7B45] shrink-0" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+              <ul className="space-y-3 text-[15px] sm:text-[16px] text-[#1F1B18] leading-relaxed text-left max-w-md mx-auto pt-2 border-t border-[#DDD5C7]">
+                {SUITE_INCLUSIONS.map((item) => (
+                  <li key={item} className="flex items-center gap-3.5">
+                    <span aria-hidden="true" className="w-4 h-px bg-[#9A7B45] shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="pt-2">
+                <a
+                  href={WEDDINGS_WHATSAPP_HREF}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackCustomEvent('weddings_whatsapp_clicked', {
+                      path: '/weddings',
+                      channel: 'whatsapp_pricing',
+                    })
+                  }
+                  className="min-h-[48px] px-7 py-3 rounded-[2px] bg-[#25D366] hover:bg-[#20bd5a] text-white text-[12px] font-semibold uppercase tracking-[0.12em] transition inline-flex items-center justify-center whitespace-nowrap"
+                >
+                  Message Us on WhatsApp
+                </a>
               </div>
+              <p className="text-[14px] text-[#5C564E]">
+                More than 100 guests? Message us.
+              </p>
             </div>
           </div>
         </section>

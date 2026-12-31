@@ -63,6 +63,13 @@ async function prerenderSSG() {
   const spaTemplate = baseTemplate.replace(/(src|href)=["']\.\/assets\//g, '$1="/assets/');
   fs.writeFileSync(path.join(distDir, 'spa.html'), spaTemplate, 'utf8');
 
+  // Preserve a dedicated noindex, nofollow SPA shell for /admin and /admin/* (never in sitemap, no AdSense meta)
+  const adminShellHtml = spaTemplate
+    .replace(/<meta\s+name="google-adsense-account"[^>]*>\s*/i, '')
+    .replace(/<meta\s+name="robots"[^>]*>/i, '<meta name="robots" content="noindex, nofollow" />')
+    .replace(/<title>.*?<\/title>/is, '<title>Studio Admin Portal | PreciousWishes</title>');
+  fs.writeFileSync(path.join(distDir, 'admin-shell.html'), adminShellHtml, 'utf8');
+
   // 1. Fetch all routes from the dynamic sitemap
   const sitemapResult = generateSitemap({
     baseUrl: 'https://preciouswishes.com'

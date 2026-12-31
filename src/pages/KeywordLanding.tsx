@@ -101,7 +101,7 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
     faqs: [
       {
         q: 'Is this greeting card generator free to use?',
-        a: 'Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles unlock via a short sponsor clip, and PreciousWeddings (/weddings) offers bespoke wedding invitations at LKR 5,000 per 100 guest entries.'
+        a: 'Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles use a short sponsor clip, and PreciousWeddings (/weddings) offers bespoke wedding invitations at LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.'
       },
       {
         q: 'How do shareable links work for greeting cards?',
@@ -457,7 +457,7 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
       },
       {
         q: 'Is it completely free with no hidden charges or subscriptions?',
-        a: 'Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles unlock via a short sponsor clip per draft, and PreciousWeddings (/weddings) invites are LKR 5,000 per 100 guest entries.'
+        a: 'Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles use a short sponsor clip per draft, and PreciousWeddings (/weddings) invites are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.'
       }
     ]
   },
@@ -557,7 +557,7 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
       },
       {
         q: 'Can I customize 3D wedding greeting cards for free too?',
-        a: 'Yes! Standard 3D wedding wishes and congratulations greeting cards in the PreciousWishes Studio are free with zero sign-up. The full PreciousWeddings digital invitation suite—with private RSVP, table seating, and venue maps—is a paid service priced at LKR 5,000 per 100 guest entries on /weddings.'
+        a: 'Yes! Standard 3D wedding wishes and congratulations greeting cards in the PreciousWishes Studio are free with zero sign-up. The full PreciousWeddings digital invitation suite, with private RSVP, table seating and venue maps, is priced at LKR 2,500 for up to 100 guests on /weddings. More than 100 guests? Message us on WhatsApp.'
       },
       {
         q: 'Do guests need an app to view the digital wedding invitation?',
@@ -619,7 +619,7 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
     type: 'holiday-cards',
     badge: 'Seasonal, Christmas & New Year 3D E-Cards',
     h1: 'Free 3D Holiday E-Cards & Seasonal Cards',
-    subtitle: 'Send 3D holiday and New Year e-cards featuring falling snow, festive artwork, acoustic carols, and instant WhatsApp short links. Standard 3D cards and Quick Wish are free with zero sign-up; Doodles unlock via a short sponsor clip; PreciousWeddings invites are LKR 5,000 for up to 100 guests (more than 100 is negotiable).',
+    subtitle: 'Send 3D holiday and New Year e-cards featuring falling snow, festive artwork, acoustic carols and instant WhatsApp short links. Standard 3D cards and Quick Wish are free with zero sign-up, Doodles use a short sponsor clip, and PreciousWeddings invites are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.',
     metaTitle: 'Free 3D Holiday E-Cards & Seasonal Cards | PreciousWishes',
     metaDescription: 'Send 3D holiday and New Year e-cards with falling snow, festive acoustic carols, and instant WhatsApp short links.',
     keywords: 'free 3D holiday e-cards, digital seasonal greeting cards, animated Christmas e-cards, winter holiday wishes, free online seasonal cards',
@@ -692,11 +692,12 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
             t.occasion === 'birthday'
         );
         if (config.type === 'holiday-cards') {
-          const nyIdx = list.findIndex((t) => t.id === 'newyear-2027-coupe');
-          if (nyIdx > 0) {
-            const [ny] = list.splice(nyIdx, 1);
-            list.unshift(ny);
-          }
+          const priorityIds = ['newyear-2027-letterpress', 'newyear-2027-coupe'];
+          const picked = list
+            .filter((t) => priorityIds.includes(t.id))
+            .sort((a, b) => priorityIds.indexOf(a.id) - priorityIds.indexOf(b.id));
+          const rest = list.filter((t) => !priorityIds.includes(t.id));
+          return [...picked, ...rest].slice(0, 8);
         }
         return list.slice(0, 8);
       })();
@@ -730,7 +731,7 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
           "description": "Custom 3D digital wedding invitations with WhatsApp sharing, ceremony schedules, Google Map directions, and private guest table RSVP.",
           "offers": {
             "@type": "Offer",
-            "price": "5000",
+            "price": "2500",
             "priceCurrency": "LKR",
             "availability": "https://schema.org/InStock",
             "url": "https://preciouswishes.com/weddings",
@@ -928,7 +929,7 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
                 <CheckCircle2 size={14} className="text-emerald-300" />
                 <span>
                   {config.type === 'wedding-invitations'
-                    ? 'Free Cards • Paid Invites LKR 5,000 / 100 Guests'
+                    ? 'Free Cards • Paid Invites LKR 2,500 / 100 Guests'
                     : 'Free Standard Greeting Cards'}
                 </span>
               </span>
@@ -1165,7 +1166,9 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
                           No. {String(matchingTemplates.indexOf(template) + 1).padStart(2, '0')}
                         </span>
                         <span className="text-stone-400 capitalize">
-                          {template.id === 'newyear-2027-coupe' || template.occasion === 'new-year'
+                          {template.id === 'newyear-2027-letterpress' ||
+                          template.id === 'newyear-2027-coupe' ||
+                          template.occasion === 'new-year'
                             ? 'Happy New Year 2027'
                             : template.occasion}
                         </span>
@@ -1183,7 +1186,12 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
                       onClick={() => navigate(`/create?template=${template.id}`)}
                       className="w-full py-2 bg-amber-400 hover:bg-amber-300 text-stone-950 rounded-xl text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5 shadow-2xs"
                     >
-                      <span>{template.id === 'newyear-2027-coupe' ? 'Use Template' : 'Customize This Card'}</span>
+                      <span>
+                        {template.id === 'newyear-2027-letterpress' ||
+                        template.id === 'newyear-2027-coupe'
+                          ? 'Use Template'
+                          : 'Customize This Card'}
+                      </span>
                       <ArrowRight size={12} />
                     </button>
                   </div>

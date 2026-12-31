@@ -534,7 +534,7 @@ export default function QuickWish() {
                 Is Quick Wish free to send?
               </h4>
               <p className="text-xs text-stone-600 leading-relaxed">
-                Yes. Quick Wish and standard 3D greeting cards are free with zero sign-up. Optional Doodles unlock after one short sponsor clip per draft, and PreciousWeddings (/weddings) invites are LKR 5,000 for up to 100 guests (more than 100 is negotiable).
+                Yes. Quick Wish and standard 3D greeting cards are free with zero sign-up. Optional Doodles use one short sponsor clip per draft, and PreciousWeddings (/weddings) invites are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.
               </p>
             </div>
 

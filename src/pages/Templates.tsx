@@ -62,7 +62,7 @@ export default function Templates() {
             "name": "Is PreciousWishes free to use?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles are unlocked via a short sponsor clip. PreciousWeddings (/weddings) offers bespoke digital wedding invitations at LKR 5,000 per 100 guest entries."
+              "text": "Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles use a short sponsor clip. PreciousWeddings (/weddings) offers bespoke digital wedding invitations at LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp."
             }
           },
           {

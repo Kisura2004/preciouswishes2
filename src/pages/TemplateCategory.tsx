@@ -257,9 +257,20 @@ export default function TemplateCategory() {
 
       {/* MATCHING TEMPLATES SHOWCASE */}
       {(() => {
-        const matching = QUICK_BUILD_TEMPLATES.filter(
+        const rawMatching = QUICK_BUILD_TEMPLATES.filter(
           (t) => t.occasion === occId || t.category === occId || t.keywords.some((kw) => kw.toLowerCase().includes(occId))
         );
+        const matching =
+          occId === 'holidays-christmas'
+            ? (() => {
+                const priorityIds = ['newyear-2027-letterpress', 'newyear-2027-coupe'];
+                const picked = rawMatching
+                  .filter((t) => priorityIds.includes(t.id))
+                  .sort((a, b) => priorityIds.indexOf(a.id) - priorityIds.indexOf(b.id));
+                const rest = rawMatching.filter((t) => !priorityIds.includes(t.id));
+                return [...picked, ...rest];
+              })()
+            : rawMatching;
         if (matching.length === 0) return null;
         return (
           <section className="space-y-6">

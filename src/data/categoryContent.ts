@@ -176,7 +176,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       },
       {
         question: "Is there any cost to create or send a digital birthday card?",
-        answer: "Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles unlock via a short sponsor clip, and PreciousWeddings invites on /weddings are LKR 5,000 per 100 guest entries."
+        answer: "Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles use a short sponsor clip, and PreciousWeddings invites on /weddings are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp."
       },
       {
         question: "Can I customize the birthday music that plays when the card opens?",

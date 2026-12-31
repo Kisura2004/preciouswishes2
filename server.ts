@@ -930,7 +930,7 @@ app.post("/api/cards", async (req, res) => {
       wishesCache[result.slug] = result.card.payload;
       try {
         fs.writeFileSync(WISHES_FILE, JSON.stringify(wishesCache, null, 2), "utf8");
-      } catch {}
+      } catch { }
     }
 
     return res.json({
@@ -952,7 +952,7 @@ app.get("/api/cards/:slug", async (req, res) => {
     if (!card) {
       return res.status(404).json({ error: "Card not found." });
     }
-    incrementCardViews(slug).catch(() => {});
+    incrementCardViews(slug).catch(() => { });
     res.setHeader("Cache-Control", "no-store");
     return res.json({ card });
   } catch (err: any) {
@@ -1144,7 +1144,7 @@ app.post("/api/interactive-wishes", async (req, res) => {
     occasion: wishRecord.occasion,
     themeId: req.body.themeId || req.body.templateId || wishRecord.quickWishType || wishRecord.theme,
     payload: wishRecord,
-  }).catch(() => {});
+  }).catch(() => { });
 
   return res.json(wishRecord);
 });
@@ -1333,15 +1333,18 @@ async function run() {
         return next();
       }
       try {
-        if (cleanPath === "/admin" || cleanPath.startsWith("/admin/")) {
-          res.setHeader("X-Robots-Tag", "noindex, nofollow");
-        }
-        if ((cleanPath === "/admin/weddings" || cleanPath.startsWith("/admin/weddings/")) && !(await getWeddingSessionFromRequest(req))) {
-          return res.redirect(302, "/admin");
-        }
         const indexPath = path.join(process.cwd(), "index.html");
         let template = fs.readFileSync(indexPath, "utf8");
         template = await vite.transformIndexHtml(req.originalUrl, template);
+        if (cleanPath === "/admin" || cleanPath.startsWith("/admin/")) {
+          res.setHeader("X-Robots-Tag", "noindex, nofollow");
+          res.setHeader("Cache-Control", "no-store, max-age=0");
+          const adminHtml = template
+            .replace(/<meta\s+name="google-adsense-account"[^>]*>\s*/i, "")
+            .replace(/<meta\s+name="robots"[^>]*>/i, '<meta name="robots" content="noindex, nofollow" />')
+            .replace(/<title>.*?<\/title>/is, '<title>Studio Admin Portal | PreciousWishes</title>');
+          return res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(adminHtml);
+        }
         const cardMatch = /^\/(?:c|v)\/([A-Za-z0-9_-]{4,32})\/?$/.exec(cleanPath);
         if (cardMatch) {
           const slug = cardMatch[1];
@@ -1442,9 +1445,17 @@ async function run() {
 
       if (cleanPath === "/admin" || cleanPath.startsWith("/admin/")) {
         res.setHeader("X-Robots-Tag", "noindex, nofollow");
-      }
-      if ((cleanPath === "/admin/weddings" || cleanPath.startsWith("/admin/weddings/")) && !(await getWeddingSessionFromRequest(req))) {
-        return res.redirect(302, "/admin");
+        res.setHeader("Cache-Control", "no-store, max-age=0");
+        const adminShellPath = path.join(distPath, "admin-shell.html");
+        if (fs.existsSync(adminShellPath)) {
+          return res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).sendFile(adminShellPath);
+        }
+        const tpl = cachedProdIndexHtml || (fs.existsSync(prodIndexPath) ? fs.readFileSync(prodIndexPath, "utf8") : "");
+        const adminHtml = tpl
+          .replace(/<meta\s+name="google-adsense-account"[^>]*>\s*/i, "")
+          .replace(/<meta\s+name="robots"[^>]*>/i, '<meta name="robots" content="noindex, nofollow" />')
+          .replace(/<title>.*?<\/title>/is, '<title>Studio Admin Portal | PreciousWishes</title>');
+        return res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(adminHtml);
       }
 
       const template = cachedProdIndexHtml || (fs.existsSync(prodIndexPath) ? fs.readFileSync(prodIndexPath, "utf8") : null);
@@ -1480,6 +1491,20 @@ async function run() {
         const weddingHtml = await maybeRenderWeddingHtml(cleanPath, template);
         if (weddingHtml) {
           return res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(weddingHtml);
+        }
+        const relRoute = cleanPath.replace(/^\/+/, "").replace(/\/+$/, "");
+        const isKnownStaticPage =
+          cleanPath === "/" ||
+          (relRoute.length > 0 && fs.existsSync(path.join(distPath, `${relRoute}.html`)));
+        const isKnownDynamicPrefix =
+          /^\/(?:c|v|w|bellevuechalets)\//.test(cleanPath) ||
+          /^\/(?:card|view|open|doodles|create|quick|pricing|faq|wish|weddings|sitemap|curation|editorial-policy|about|contact|privacy-policy|terms-of-service|templates|blog)(?:\/|$)/.test(cleanPath);
+        if (!isKnownStaticPage && !isKnownDynamicPrefix) {
+          const nfPath = path.join(distPath, "404.html");
+          if (fs.existsSync(nfPath)) {
+            return res.status(404).set({ "Content-Type": "text/html; charset=utf-8" }).sendFile(nfPath);
+          }
+          return res.status(404).type("text/plain").send("Not Found");
         }
         const html = renderHtmlWithSeo(cleanPath, template, req.headers.host, siteConfig);
         return res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(html);

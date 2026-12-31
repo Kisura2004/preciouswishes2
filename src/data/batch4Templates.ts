@@ -95,6 +95,82 @@ export const BATCH_4_TEMPLATES: Batch4Template[] = [
     }
   },
 
+  // 2a. newyear-2027-letterpress (SVG/CSS only, Midnight Navy & Antique Gold Letterpress)
+  {
+    id: 'newyear-2027-letterpress',
+    title: 'Midnight Letterpress 2027',
+    category: 'holidays-christmas',
+    occasion: 'new-year',
+    layoutVariant: 'midnight-letterpress-2027',
+    headline: '2027',
+    defaultMessage: 'Here is to the quiet moments, the brave beginnings and the people who make every year worth celebrating. Wishing you a gentle, joyful 2027.',
+    tags: ['New Year 2027', 'Editorial Minimal', 'Dark Gold Foil'],
+    tag: 'New Year 2027',
+    keywords: ['new year', '2027', 'happy new year', 'letterpress', 'midnight', 'navy', 'gold', 'champagne', 'editorial'],
+    description: 'Deep midnight navy letterpress cardstock with a fine antique gold inner border, large Cormorant Garamond 2027 numeral and a hand-drawn line champagne coupe.',
+    design: {
+      occasion: 'new-year',
+      themeId: 'midnight-gold',
+      layoutVariant: 'midnight-letterpress-2027',
+      tone: 'warm',
+      particleEffect: 'none',
+      backgroundColor: '#14182B',
+      aspectRatio: 'portrait',
+      musicTrack: 'festive',
+      musicInstrument: 'chime',
+      coverTitle: '2027',
+      coverSubtitle: 'Happy New Year',
+      coverColor: '#14182B',
+      elements: [
+        {
+          id: 'ny27-lp-eyebrow',
+          type: 'text',
+          x: 50,
+          y: 16,
+          width: 340,
+          rotation: 0,
+          zIndex: 2,
+          text: 'H A P P Y   N E W   Y E A R',
+          fontFamily: 'font-sans',
+          fontSize: 10,
+          color: '#B8975A',
+          align: 'center',
+          bold: false
+        },
+        {
+          id: 'ny27-lp-headline',
+          type: 'text',
+          x: 50,
+          y: 26,
+          width: 360,
+          rotation: 0,
+          zIndex: 2,
+          text: '2027',
+          fontFamily: 'font-serif',
+          fontSize: 64,
+          color: '#F2E8D5',
+          align: 'center',
+          bold: false
+        },
+        {
+          id: 'ny27-lp-message',
+          type: 'text',
+          x: 50,
+          y: 48,
+          width: 344,
+          rotation: 0,
+          zIndex: 2,
+          text: 'Here is to the quiet moments, the brave beginnings and the people who make every year worth celebrating. Wishing you a gentle, joyful 2027.',
+          fontFamily: 'font-serif',
+          fontSize: 15,
+          color: '#DFD6C3',
+          align: 'center',
+          bold: false
+        }
+      ]
+    }
+  },
+
   // 2. newyear-2027-coupe (Layout: numeral-header-photo, Photo)
   {
     id: 'newyear-2027-coupe',
