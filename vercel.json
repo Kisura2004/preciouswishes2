@@ -312,11 +312,15 @@
       ]
     },
     {
-      "source": "/admin-shell.html",
+      "source": "/admin-shell(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
           "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
         }
       ]
     },
@@ -431,11 +435,11 @@
     },
     {
       "source": "/admin",
-      "destination": "/admin-shell.html"
+      "destination": "/admin-shell"
     },
     {
       "source": "/admin/:path*",
-      "destination": "/admin-shell.html"
+      "destination": "/admin-shell"
     },
     {
       "source": "/((?!api/|assets/|.*\\..*).*)",

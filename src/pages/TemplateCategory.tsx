@@ -128,7 +128,7 @@ export default function TemplateCategory() {
     rawPath === '/birthday-wishes'
       ? 'Birthday Wishes & 3D E-Cards Maker | PreciousWishes'
       : rawPath === '/templates/birthday'
-      ? '3D Birthday Card Templates – Free Online E-Cards | PreciousWishes'
+      ? '3D Birthday Card Templates: Free Online E-Cards | PreciousWishes'
       : content.metaTitle;
 
   const resolvedH1 =

@@ -113,19 +113,19 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "christmas-card-wishes-what-to-write-by-recipient",
     title: "What to Write in a Christmas Card: 65+ Heartfelt, Funny & Short Wishes by Recipient",
-    description: "Browse 65+ original Christmas wishes sorted by recipient—parents, partners, friends, coworkers, and neighbors—plus a 3-sentence writing formula.",
+    description: "Browse 65+ original Christmas wishes sorted by recipient (parents, partners, friends, coworkers, and neighbors), plus a 3-sentence writing formula.",
     author: "Kisura N. Wijeweera",
     date: "November 28, 2026",
     readTime: "8 min read",
     category: "Christmas & Holidays",
     keywords: "what to write in a christmas card, christmas card wishes, merry christmas messages by recipient, short christmas card sayings, heartfelt holiday wishes",
     content: `
-      <p class="lead">December arrives faster every year, and even people who care deeply often freeze the moment a blank Christmas card sits open in front of them. Repeating <em>"Merry Christmas and Happy New Year!"</em> twenty times starts to feel mechanical—yet writing something deeply personal should not take half an hour per person.</p>
+      <p class="lead">December arrives faster every year, and even people who care deeply often freeze the moment a blank Christmas card sits open in front of them. Repeating <em>"Merry Christmas and Happy New Year!"</em> twenty times starts to feel mechanical, yet writing something deeply personal should not take half an hour per person.</p>
 
       <p>The secret used by professional stationery writers is surprisingly simple: pair a specific anchor from the past year with an honest blessing for winter rest and the months ahead. Below, you will find a quick three-part writing formula alongside more than 65 customizable messages you can copy directly into our <a href="/templates/holidays-christmas">Christmas Card Studio</a> or <a href="/templates/holidays-christmas">holiday card templates</a>.</p>
 
       <h2>1. The 3-Sentence Formula for Any Unforgettable Christmas Card</h2>
-      <p>Whenever you feel stuck, follow this balanced rhythm—three concise sentences fit cleanly inside both printed envelopes and interactive 3D digital cards:</p>
+      <p>Whenever you feel stuck, follow this balanced rhythm. Three concise sentences fit cleanly inside both printed envelopes and interactive 3D digital cards:</p>
       <div class="editorial-callout">
         <div class="editorial-callout-title">3-Part Holiday Writing Blueprint</div>
         <ol>
@@ -136,7 +136,7 @@ export const BLOG_POSTS: BlogPost[] = [
       </div>
 
       <h2>2. Heartfelt Christmas Wishes for Your Partner or Spouse</h2>
-      <p>Romantic holiday cards work best when they trade Hallmark clichés for quiet noticing—small routines, inside jokes, and gratitude for sharing ordinary Tuesday nights as well as festive mornings.</p>
+      <p>Romantic holiday cards work best when they trade Hallmark clichés for quiet noticing: small routines, inside jokes, and gratitude for sharing ordinary Tuesday nights as well as festive mornings.</p>
       <div class="wish-grid">
         <div class="wish-card">
           <div class="wish-card-label">Quiet &amp; Devoted</div>
@@ -152,16 +152,16 @@ export const BLOG_POSTS: BlogPost[] = [
         </div>
         <div class="wish-card">
           <div class="wish-card-label">New Couple / First Christmas</div>
-          <p>"Here is to our very first Christmas together—and to building traditions that belong completely to us. So grateful this year brought you into my life."</p>
+          <p>"Here is to our very first Christmas together, and to building traditions that belong completely to us. So grateful this year brought you into my life."</p>
         </div>
       </div>
 
       <h2>3. Warm Christmas Messages for Parents, Siblings &amp; Family</h2>
-      <p>Family notes land deepest when they acknowledge effort—meals cooked, advice given, childhood traditions kept alive, or simply the comfort of always having someone in your corner.</p>
+      <p>Family notes land deepest when they acknowledge effort: meals cooked, advice given, childhood traditions kept alive, or simply the comfort of always having someone in your corner.</p>
       <ul>
         <li><strong>For Mom &amp; Dad:</strong> "The older I get, the more I realize how much quiet work you poured into making our childhood Christmases magical. Thank you for still being my favorite place to return to."</li>
         <li><strong>For Parents Far Away:</strong> "Even when miles separate our dinner tables this winter, I carry every holiday memory you built for us. Wishing you crackling warmth, restful nights, and good health all season."</li>
-        <li><strong>For a Sibling:</strong> "Nobody shares as much weird history with me as you do—and honestly, I would not trade a minute of it. Merry Christmas to my built-in lifelong friend."</li>
+        <li><strong>For a Sibling:</strong> "Nobody shares as much weird history with me as you do, and honestly, I would not trade a minute of it. Merry Christmas to my built-in lifelong friend."</li>
         <li><strong>For Grandparents:</strong> "Sending you a big holiday hug and deepest thanks for your stories, warmth, and steady kindness across every generation of our family."</li>
         <li><strong>For Aunts, Uncles &amp; Cousins:</strong> "It never quite feels like the holidays until our whole loud family catches up. Hope your winter is full of good food, deep laughter, and zero dry turkey!"</li>
       </ul>
@@ -183,7 +183,7 @@ export const BLOG_POSTS: BlogPost[] = [
         <ul>
           <li>"Warmest wishes for slow mornings, bright lights, and a joyful New Year."</li>
           <li>"May your home glow with warmth, laughter, and people who adore you."</li>
-          <li>"Thinking of you fondly this winter—wishing you peace and bright days ahead."</li>
+          <li>"Thinking of you fondly this winter and wishing you peace and bright days ahead."</li>
           <li>"Small note, huge affection: Merry Christmas and happiest new beginnings!"</li>
           <li>"Cheers to warm mugs, quiet snowfall, and all the good waiting in 2027."</li>
         </ul>
@@ -194,19 +194,19 @@ export const BLOG_POSTS: BlogPost[] = [
       <ul>
         <li><strong>For a Helpful Coworker:</strong> "Working alongside someone as calm, generous, and sharp as you made every busy deadline lighter this year. Wishing you a genuinely restful holiday break!"</li>
         <li><strong>For Your Manager:</strong> "Thank you for your steady mentorship and trust throughout 2026. Hope you get to unplug completely and recharge with family this December."</li>
-        <li><strong>For Clients &amp; Partners:</strong> "Warmest Season’s Greetings from our entire desk. Collaborating with your team has been a real highlight of our year—wishing you prosperity and joy ahead."</li>
+        <li><strong>For Clients &amp; Partners:</strong> "Warmest Season’s Greetings from our entire desk. Collaborating with your team has been a real highlight of our year. Wishing you prosperity and joy ahead."</li>
       </ul>
 
       <h2>7. Gentle Christmas Wishes When Someone Had a Difficult Year</h2>
       <p>Not everyone feels cheerful in December. When a friend or relative is navigating grief, burnout, illness, or their first Christmas after a loss, forced cheerfulness can feel isolating. Meet them gently instead:</p>
       <ul>
-        <li><strong>First Christmas After Loss:</strong> "Holding you gently in my thoughts this winter. No pressure to feel festive—just know you are deeply loved and never alone as this year closes."</li>
+        <li><strong>First Christmas After Loss:</strong> "Holding you gently in my thoughts this winter. No pressure to feel festive. Just know you are deeply loved and never alone as this year closes."</li>
         <li><strong>Recovery or Hardship:</strong> "Wishing you quiet comfort, small sparks of peace, and gentle days ahead. Sending all the warmth I can pack into one note."</li>
         <li><strong>Simple Presence:</strong> "I know this year asked an awful lot of you. Hoping December gives you space simply to breathe, rest, and be cared for."</li>
       </ul>
 
       <h2>8. Turn Your Words Into a Keepsake in 60 Seconds</h2>
-      <p>Once your message feels honest, give it a setting worth opening. In our <a href="/templates/holidays-christmas">Christmas Card Studio</a>, you can pair your words with drifting snowfall, oxblood and evergreen artwork, gentle music-box chimes, and a tactile golden-bell wax seal—then copy a crisp short <code>/c/</code> link for WhatsApp, iMessage, or email with zero sign-up required. Or learn step-by-step in our guide on <a href="/blog/how-to-make-send-digital-christmas-card-short-link">sending a 3D animated Christmas card online</a>.</p>
+      <p>Once your message feels honest, give it a setting worth opening. In our <a href="/templates/holidays-christmas">Christmas Card Studio</a>, you can pair your words with drifting snowfall, oxblood and evergreen artwork, gentle music-box chimes, and a tactile golden-bell wax seal, then copy a crisp short <code>/c/</code> link for WhatsApp, iMessage, or email with zero sign-up required. Or learn step-by-step in our guide on <a href="/blog/how-to-make-send-digital-christmas-card-short-link">sending a 3D animated Christmas card online</a>.</p>
     `,
     faqs: [
       {
@@ -223,7 +223,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         question: "Can I send a free Christmas card with a short WhatsApp-friendly link?",
-        answer: "Yes. Using the PreciousWishes Christmas Studio, clicking Share Wish creates a short /c/ link with zero query strings and automatic WhatsApp, iMessage, and Slack link previews—free and without any account."
+        answer: "Yes. Using the PreciousWishes Christmas Studio, clicking Share Wish creates a short /c/ link with zero query strings and automatic WhatsApp, iMessage, and Slack link previews, free and without any account."
       }
     ],
     relatedSlugs: [
@@ -235,7 +235,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "how-to-make-send-digital-christmas-card-short-link",
     title: "How to Create & Send a 3D Animated Christmas Card Online in 60 Seconds",
-    description: "Discover how to craft a snowy, music-backed 3D Christmas envelope online without sign-ups or clunky URLs—and share it cleanly over WhatsApp, iMessage, SMS, email, or printed gift QR codes.",
+    description: "Discover how to craft a snowy, music-backed 3D Christmas envelope online without sign-ups or clunky URLs, and share it cleanly over WhatsApp, iMessage, SMS, email, or printed gift QR codes.",
     author: "Kisura N. Wijeweera",
     date: "November 27, 2026",
     readTime: "6 min read",
@@ -250,7 +250,7 @@ export const BLOG_POSTS: BlogPost[] = [
       <ol>
         <li><strong>Open the Studio:</strong> Visit the <a href="/templates/holidays-christmas">Christmas Card Studio</a> (or pick an editorial portrait theme in our <a href="/templates/holidays-christmas">Christmas &amp; Holiday Templates Gallery</a>). Zero sign-up or payment is required.</li>
         <li><strong>Personalize Names (<em>To &amp; From</em>):</strong> Type the recipient's name and your signature. Watch the gold foil typography and envelope crest update instantly on the live canvas.</li>
-        <li><strong>Choose Festive Artwork:</strong> Switch between curated seasonal backdrops—<em>Santa's Holiday Cheer</em> for families and kids, <em>Rudolph &amp; Golden Light</em> for playful warmth, or <em>Evergreen Pines &amp; Candlelight</em> for timeless winter elegance.</li>
+        <li><strong>Choose Festive Artwork:</strong> Switch between curated seasonal backdrops: <em>Santa's Holiday Cheer</em> for families and kids, <em>Rudolph &amp; Golden Light</em> for playful warmth, or <em>Evergreen Pines &amp; Candlelight</em> for timeless winter elegance.</li>
         <li><strong>Write or Customize Your Sentiment:</strong> Paste your personal story or start from a warm preset in our <a href="/blog/christmas-card-wishes-what-to-write-by-recipient">Christmas Card Wishes Guide</a>.</li>
         <li><strong>Preview Both Views:</strong> Toggle between <strong>Live Canvas</strong> (to proof your message) and <strong>3D Envelope</strong> (to test the golden-bell wax seal unboxing and procedural sleigh-bell chime).</li>
         <li><strong>Generate Your Short Share Link:</strong> Tap <strong>Create &amp; Share Wish Link</strong> to mint a clean, short <code>preciouswishes.com/c/...</code> URL ready for one-tap copying.</li>
@@ -297,11 +297,11 @@ export const BLOG_POSTS: BlogPost[] = [
       </table>
 
       <h2>4. Audio, Motion &amp; Accessibility Tips</h2>
-      <p>Web browsers gently block autoplay audio until the recipient taps their screen—which is why our <strong>Tap to Open Card</strong> wax seal doubles as a natural acoustic trigger. When the recipient taps the golden bells seal, the flap lifts smoothly alongside gentle synthesized music-box chimes, working reliably across iPhone Safari, Android Chrome, and desktop browsers with zero plugins.</p>
+      <p>Web browsers gently block autoplay audio until the recipient taps their screen, which is why our <strong>Tap to Open Card</strong> wax seal doubles as a natural acoustic trigger. When the recipient taps the golden bells seal, the flap lifts smoothly alongside gentle synthesized music-box chimes, working reliably across iPhone Safari, Android Chrome, and desktop browsers with zero plugins.</p>
 
       <div class="editorial-callout-warm">
         <div class="editorial-callout-title">Ready to Craft Yours?</div>
-        <p>You can design unlimited personalized holiday cards—one for your grandmother with classic evergreens, another playful Santa keepsake for your niece—without hitting paywalls or watermarks. <a href="/templates/holidays-christmas">Launch the Christmas Card Studio →</a></p>
+        <p>You can design unlimited personalized holiday cards, whether for your grandmother with classic evergreens or a playful Santa keepsake for your niece, without hitting paywalls or watermarks. <a href="/templates/holidays-christmas">Launch the Christmas Card Studio →</a></p>
       </div>
     `,
     faqs: [
@@ -334,13 +334,13 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Christmas & Holidays",
     keywords: "business christmas card etiquette, client holiday wishes, professional christmas card messages, corporate season greetings examples, workplace holiday ecard",
     content: `
-      <p class="lead">In business, December is one of the rare moments on the calendar when you can reach out to clients, mentors, suppliers, and remote teammates without asking for anything in return—no invoice attached, no meeting invite, no sales pitch hidden inside a postscript.</p>
+      <p class="lead">In business, December is one of the rare moments on the calendar when you can reach out to clients, mentors, suppliers, and remote teammates without asking for anything in return: no invoice attached, no meeting invite, no sales pitch hidden inside a postscript.</p>
 
       <p>Yet many corporate holiday cards miss that opportunity entirely. An impersonal newsletter blast stuffed with company logos feels like marketing spam rather than human gratitude. Done well, a concise, personal holiday card reinforces trust going into the new year. Pair these etiquette rules with our <a href="/templates/holidays-christmas">minimalist letterpress holiday cards</a> or <a href="/templates/holidays-christmas">Christmas Card Studio</a>.</p>
 
       <h2>1. Golden Timing Rules for Work &amp; Client Greetings</h2>
       <ul>
-        <li><strong>Best Delivery Window (December 5 – December 18):</strong> Reach clients and partners before holiday PTO calendars thin out around December 20.</li>
+        <li><strong>Best Delivery Window (December 5 to December 18):</strong> Reach clients and partners before holiday PTO calendars thin out around December 20.</li>
         <li><strong>Skip the Sales Pitch:</strong> Never tuck discount codes, Q1 booking links, or promotional banners inside a holiday thank-you card. Pure gratitude leaves the strongest commercial impression.</li>
         <li><strong>Personalize Names &amp; Projects:</strong> Even referencing one real milestone from the past twelve months separates your card from 95% of automated holiday blasts.</li>
       </ul>
@@ -353,7 +353,7 @@ export const BLOG_POSTS: BlogPost[] = [
         </div>
         <div class="wish-card">
           <div class="wish-card-label">Vendors, Freelancers &amp; Suppliers</div>
-          <p>"Thank you for keeping our projects running smoothly—especially during our busiest weeks this autumn. Wishing you and your family warm, unhurried holidays ahead."</p>
+          <p>"Thank you for keeping our projects running smoothly, especially during our busiest weeks this autumn. Wishing you and your family warm, unhurried holidays ahead."</p>
         </div>
         <div class="wish-card">
           <div class="wish-card-label">Direct Reports &amp; Teammates</div>
@@ -361,7 +361,7 @@ export const BLOG_POSTS: BlogPost[] = [
         </div>
         <div class="wish-card">
           <div class="wish-card-label">Mentors &amp; Former Colleagues</div>
-          <p>"Sending warm Season’s Greetings your way—thank you again for your candid advice earlier this year. Wishing you health, good company, and happiness into the new year."</p>
+          <p>"Sending warm Season’s Greetings your way, and thank you again for your candid advice earlier this year. Wishing you health, good company, and happiness into the new year."</p>
         </div>
       </div>
 
@@ -369,12 +369,12 @@ export const BLOG_POSTS: BlogPost[] = [
       <p>When emailing an entire department or an international client base spanning multiple cultures, lean on timeless phrasing such as <strong>"Warmest Season’s Greetings"</strong> or <strong>"Wishing you peaceful holidays and a joyful 2027"</strong>. When sending one-to-one messages to colleagues or clients you personally know celebrate Christmas, a direct <em>"Merry Christmas"</em> always feels warm and attentive. You can also explore general workplace etiquette in our <a href="/blog/professional-and-workplace-greeting-card-etiquette">Workplace Greeting Etiquette Guide</a>.</p>
 
       <h2>4. Choosing Clean Visuals Over Flashy Clipart</h2>
-      <p>Senior executives and design-conscious clients notice aesthetic restraint. Skip neon clip-art animations in favor of quiet architectural typography—ivory linen textures, deep oxblood burgundy, or midnight gold foil accents. Sending an uncluttered <a href="/templates/holidays-christmas">champagne minimalist or pine candlelight digital card</a> communicates taste, attention to detail, and respect for your client's inbox.</p>
+      <p>Senior executives and design-conscious clients notice aesthetic restraint. Skip neon clip-art animations in favor of quiet architectural typography: ivory linen textures, deep oxblood burgundy, or midnight gold foil accents. Sending an uncluttered <a href="/templates/holidays-christmas">champagne minimalist or pine candlelight digital card</a> communicates taste, attention to detail, and respect for your client's inbox.</p>
     `,
     faqs: [
       {
         question: "Is it appropriate to send a digital Christmas card to business clients?",
-        answer: "Yes—especially for distributed, international, or sustainability-minded teams. A minimalist digital holiday card arrives immediately before holiday breaks without paper shipping delays or corporate logo clutter."
+        answer: "Yes, especially for distributed, international, or sustainability-minded teams. A minimalist digital holiday card arrives immediately before holiday breaks without paper shipping delays or corporate logo clutter."
       },
       {
         question: "What should you avoid in a corporate holiday greeting?",
@@ -382,7 +382,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         question: "When is it too late to send a client holiday card?",
-        answer: "If you miss December 22, pivot gracefully to a 'Warm Wishes for a Bright 2027' New Year card sent between January 2 and January 9—recipients often notice New Year notes even more because inboxes are quieter."
+        answer: "If you miss December 22, pivot gracefully to a 'Warm Wishes for a Bright 2027' New Year card sent between January 2 and January 9. Recipients often notice New Year notes even more because inboxes are quieter."
       }
     ],
     relatedSlugs: [
@@ -406,16 +406,16 @@ export const BLOG_POSTS: BlogPost[] = [
       <p>Families who live across London, Toronto, Sydney, Colombo, and New York have quietly mastered simple rituals that turn screens and short links into real presence. Here are nine meaningful traditions that connect homes across time zones without exhausting scheduling.</p>
 
       <h2>1. Turn Digital Cards Into a Timed Eve Opening Ritual</h2>
-      <p>Instead of dropping a one-line text at midnight, send an interactive 3D card via the <a href="/templates/holidays-christmas">Christmas Card Studio</a> a few hours before your loved one's Christmas Eve bedtime. Tell them not to tap open the wax seal until they have poured cocoa or tea—so the music box chime, falling snow, and message unfold as a calm solo ritual.</p>
+      <p>Instead of dropping a one-line text at midnight, send an interactive 3D card via the <a href="/templates/holidays-christmas">Christmas Card Studio</a> a few hours before your loved one's Christmas Eve bedtime. Tell them not to tap open the wax seal until they have poured cocoa or tea, so the music box chime, falling snow, and message unfold as a calm solo ritual.</p>
 
       <h2>2. Record a Three-Minute Morning Coffee Video or Voice Note</h2>
       <p>Pair your short <a href="/quick">Quick Wish</a> link with a relaxed unscripted voice note showing your view outside the window, your tiny tabletop tree, or the mug you are holding. Hearing someone's sleepy morning voice softens thousands of miles instantly.</p>
 
       <h2>3. Swap One Handwritten Recipe Across Kitchens</h2>
-      <p>Ask a parent or sibling to share one childhood holiday side dish or spiced drink recipe, cook it on the same weekend in your respective kitchens, and trade honest photos of both results—burnt crusts included.</p>
+      <p>Ask a parent or sibling to share one childhood holiday side dish or spiced drink recipe, cook it on the same weekend in your respective kitchens, and trade honest photos of both results, burnt crusts included.</p>
 
       <h2>4. Mail Small Flat Tokens + Pair With a Digital Keepsake</h2>
-      <p>Overseas parcel postage easily outpaces the value of small gifts. Mail lightweight flat surprises—pressed bookmarks, family photos, tea sachets—early in November, then deliver your full letter via a private <code>/c/</code> card link right on Christmas morning when it matters.</p>
+      <p>Overseas parcel postage easily outpaces the value of small gifts. Mail lightweight flat surprises (pressed bookmarks, family photos, tea sachets) early in November, then deliver your full letter via a private <code>/c/</code> card link right on Christmas morning when it matters.</p>
 
       <h2>5. Hold a 20-Minute 'Best Moment of 2026' Toast</h2>
       <p>Short, focused video calls beat three-hour chaotic group streams. Agree beforehand that everyone shares just two questions over holiday drinks: <em>"What unexpectedly made you proud this year?"</em> and <em>"What are you looking forward to next spring?"</em></p>
@@ -434,7 +434,7 @@ export const BLOG_POSTS: BlogPost[] = [
       <p>If your sister reaches December 25 twelve hours before you do, let her send the first morning dispatch from 'the future,' and reply with a return card when daylight reaches your window. Let the clock difference feel like a relay baton rather than a barrier.</p>
 
       <h2>9. Plan One Concrete Next Reunion Anchor</h2>
-      <p>Long-distance holidays feel dramatically lighter when both people know when they will next hug in person—even if that weekend is four months away in April. Close your card with something tangible to count down toward together.</p>
+      <p>Long-distance holidays feel dramatically lighter when both people know when they will next hug in person, even if that weekend is four months away in April. Close your card with something tangible to count down toward together.</p>
     `,
     faqs: [
       {
@@ -455,7 +455,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "christmas-card-photo-design-color-typography-guide",
     title: "Holiday Card Aesthetics 2026: Timeless Color Palettes, Wax Seals & Typography That Never Feel Dated",
-    description: "Discover what makes an editorial Christmas greeting card look heirloom-quality instead of noisy clipart—covering Oxblood red, Evergreen linen, champagne gold foil, and serene font pairings.",
+    description: "Discover what makes an editorial Christmas greeting card look heirloom-quality instead of noisy clipart, covering Oxblood red, Evergreen linen, champagne gold foil, and serene font pairings.",
     author: "Kisura N. Wijeweera",
     date: "November 25, 2026",
     readTime: "6 min read",
@@ -464,13 +464,13 @@ export const BLOG_POSTS: BlogPost[] = [
     content: `
       <p class="lead">Flip through any shoebox of old Christmas cards tucked inside a cedar chest, and an unmistakable pattern jumps out: the ones drenched in neon clipart fade immediately, while deep evergreen, candlelit cream, and disciplined typography look timeless decades later.</p>
 
-      <p>Great stationery design—whether printed on cotton rag cardstock or rendered inside a modern digital envelope—follows quiet editorial rules. Here is how to style festive cards that look genuinely crafted in our <a href="/templates/holidays-christmas">Holiday Templates Collection</a> and <a href="/create">Custom 3D Card Studio</a>.</p>
+      <p>Great stationery design, whether printed on cotton rag cardstock or rendered inside a modern digital envelope, follows quiet editorial rules. Here is how to style festive cards that look genuinely crafted in our <a href="/templates/holidays-christmas">Holiday Templates Collection</a> and <a href="/create">Custom 3D Card Studio</a>.</p>
 
       <h2>1. Four Timeless Winter Color Palettes</h2>
       <div class="wish-grid">
         <div class="wish-card">
           <div class="wish-card-label">Oxblood &amp; Taper Candlelight</div>
-          <p>Deep wine burgundy paired with warm parchment cream and antique brass gold. Dramatic yet grown-up—ideal for formal family cards and evening wishes.</p>
+          <p>Deep wine burgundy paired with warm parchment cream and antique brass gold. Dramatic yet grown-up, ideal for formal family cards and evening wishes.</p>
         </div>
         <div class="wish-card">
           <div class="wish-card-label">Nordic Evergreen &amp; Stone Linen</div>
@@ -482,12 +482,12 @@ export const BLOG_POSTS: BlogPost[] = [
         </div>
         <div class="wish-card">
           <div class="wish-card-label">Champagne Coupe Editorial</div>
-          <p>Soft alabaster backgrounds framing celebratory champagne warmth—built for friends welcoming fresh beginnings in late December and early January.</p>
+          <p>Soft alabaster backgrounds framing celebratory champagne warmth, built for friends welcoming fresh beginnings in late December and early January.</p>
         </div>
       </div>
 
       <h2>2. Pairing Serif Headlines With Quiet Script Accents</h2>
-      <p>Too many decorative fonts competing on one card create visual static. Strong stationery design pairs one dignified editorial serif—like <em>Cormorant Garamond</em> or <em>Instrument Serif</em>—for headings and body poetry, reserved alongside a single delicate cursive signature for <em>"With Warmest Love"</em>. Let generous negative margins frame every paragraph so your words breathe.</p>
+      <p>Too many decorative fonts competing on one card create visual static. Strong stationery design pairs one dignified editorial serif (like <em>Cormorant Garamond</em> or <em>Instrument Serif</em>) for headings and body poetry, reserved alongside a single delicate cursive signature for <em>"With Warmest Love"</em>. Let generous negative margins frame every paragraph so your words breathe.</p>
 
       <h2>3. Tactile Rituals: Wax Seals &amp; Unhurried Motion</h2>
       <p>What differentiates an heirloom digital greeting card from an ordinary image attachment is pacing. A 3D embossed golden-bell wax seal invites a single tactile pause before revealing the inside letter, while subtle falling snow and soft winter chimes establish calm without overwhelming the eye.</p>
@@ -496,7 +496,7 @@ export const BLOG_POSTS: BlogPost[] = [
         <div class="editorial-callout-title">Quick Pre-Send Design Checklist</div>
         <ul>
           <li>Check high text contrast (warm dark espresso or ivory ink on opposing paper tones).</li>
-          <li>Trim messages down to 3–5 scannable sentences so mobile screens need zero pinching or zooming.</li>
+          <li>Trim messages down to 3 to 5 scannable sentences so mobile screens need zero pinching or zooming.</li>
           <li>Preview your card in both <strong>Live Canvas</strong> and <strong>3D Envelope</strong> mode inside our <a href="/templates/holidays-christmas">Christmas Card Studio</a> before copying your share link.</li>
         </ul>
       </div>
@@ -520,7 +520,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "the-evolution-of-keepsakes-from-paper-to-digital-ecards",
     title: "Why We Still Keep Old Notes: Memory, Distance, and the Things We Hold Onto",
-    description: "A personal look at why handwritten notes in shoe boxes and unexpected messages from miles away still hit us right in the chest—and how caring for each other never really changed.",
+    description: "A personal look at why handwritten notes in shoe boxes and unexpected messages from miles away still hit us right in the chest, and how caring for each other never really changed.",
     author: "Kisura N. Wijeweera",
     date: "October 18, 2026",
     readTime: "6 min read",
@@ -537,7 +537,7 @@ export const BLOG_POSTS: BlogPost[] = [
       <h2>When Everyone We Love Lives Far Away</h2>
       <p>Think about how different our lives look compared to our grandparents'. Fifty years ago, most of your close circle lived within a thirty-minute drive. You saw them at Sunday dinners, ran into them at the market, or walked past their house on the way home.</p>
       <p>Today, my best friend from college lives in Melbourne, my cousin is in Vancouver, and my former coworker who helped me survive my first job lives in London. We're scattered across time zones, managing different currencies and wildly different schedules. Sending a physical letter across the world is romantic until you realize it takes three weeks, costs twenty dollars in international postage, and might get soaked in rain before it reaches the mailbox.</p>
-      <p>And yet, a two-word text message like "Happy bday!" feels so empty when it's directed at someone who held your hair back in your twenties or stayed on the phone with you when your heart was in pieces. We need ways to reach out across distances that feel warm, deliberate, and personal—without needing three weeks of advance planning.</p>
+      <p>And yet, a two-word text message like "Happy bday!" feels so empty when it's directed at someone who held your hair back in your twenties or stayed on the phone with you when your heart was in pieces. We need ways to reach out across distances that feel warm, deliberate, and personal, without needing three weeks of advance planning.</p>
 
       <h2>It Was Never About the Paper</h2>
       <p>People often get nostalgic about the physical texture of paper cards, but let's be honest: paper was never the magical part. The magic was always the intention. It was knowing that another person paused their busy life, thought about you, and sent something beautiful your way.</p>
@@ -573,7 +573,7 @@ export const BLOG_POSTS: BlogPost[] = [
       <p>If you're stuck, you don't need a four-page essay. A great birthday note only needs three simple beats:</p>
       <ul>
         <li><strong>One specific memory or inside joke:</strong> Remind them of something funny, weird, or sweet you shared recently.</li>
-        <li><strong>One thing you genuinely admire about them:</strong> Not generic compliments like "you're great," but something true—like how calm they stay under pressure, or how hard they laugh at terrible jokes.</li>
+        <li><strong>One thing you genuinely admire about them:</strong> Not generic compliments like "you're great," but something true, like how calm they stay under pressure, or how hard they laugh at terrible jokes.</li>
         <li><strong>One real hope for their next year:</strong> A vacation they've been dreaming about, a project they're working on, or just more quiet Sunday mornings.</li>
       </ul>
 
@@ -596,11 +596,11 @@ export const BLOG_POSTS: BlogPost[] = [
 
       <h3>For a Partner or Spouse</h3>
       <blockquote class="border-l-4 border-rose-500 pl-4 italic my-4 text-stone-700 bg-rose-50/60 p-3 rounded-r-xl">
-        "Happy birthday to my favorite person in the world. Living ordinary life with you—lazy weekend breakfasts, grocery runs, laughing in the car—is the best part of my days. Thank you for your warmth, your patience, and the way you always make our home feel safe. I love you endlessly."
+        "Happy birthday to my favorite person in the world. Living ordinary life with you (lazy weekend breakfasts, grocery runs, laughing in the car) is the best part of my days. Thank you for your warmth, your patience, and the way you always make our home feel safe. I love you endlessly."
       </blockquote>
 
       <h2>3. What to Avoid</h2>
-      <p>Avoid anything that makes them feel old in a depressing way unless they specifically love self-deprecating humor. And please, retire <em>"May all your dreams come true"</em>—it's so overused that our eyes glaze over it without feeling a thing. Write the way you talk when you're relaxed, and it will always land right.</p>
+      <p>Avoid anything that makes them feel old in a depressing way unless they specifically love self-deprecating humor. And please, retire <em>"May all your dreams come true."</em> It's so overused that our eyes glaze over it without feeling a thing. Write the way you talk when you're relaxed, and it will always land right.</p>
     `,
     faqs: [
       {
@@ -657,16 +657,16 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "5 min read",
     category: "Music & Emotion",
     content: `
-      <p class="lead">If you smell cinnamon, you might remember autumn. But if you hear the acoustic guitar riff from that song you listened to during your senior year of high school, you don't just remember it—you feel it in your ribs.</p>
+      <p class="lead">If you smell cinnamon, you might remember autumn. But if you hear the acoustic guitar riff from that song you listened to during your senior year of high school, you don't just remember it, you feel it in your ribs.</p>
 
       <p>Sound bypasses our logical, skeptical brain and hooks directly into the limbic system, where our deepest memories and emotional roots live. That's why pairing music with a message is so potent.</p>
 
       <h2>The Soundtrack to Our Relationships</h2>
       <p>Every long friendship or love story has a soundtrack. It might be a silly pop song you both belted out in a beaten-up Honda Civic, or the quiet piano music you played while studying together in the library, or the festive tunes your family put on every December while rolling out dough.</p>
-      <p>When you send someone words alongside gentle music—whether it's the warm acoustic pluck of a guitar, a quiet felt piano, or the nostalgic chime of a music box—you create an instant emotional room for them to step into. It slows their breathing down. It asks them to put away the hurried rush of their day and just be present for twenty seconds.</p>
+      <p>When you send someone words alongside gentle music, whether it's the warm acoustic pluck of a guitar, a quiet felt piano, or the nostalgic chime of a music box, you create an instant emotional room for them to step into. It slows their breathing down. It asks them to put away the hurried rush of their day and just be present for twenty seconds.</p>
 
       <h2>Keep It Subtle, Not Loud</h2>
-      <p>The biggest mistake people make with music is making it too loud or aggressive. You don't want a marching band blasting through someone's speakers when they open a card. You want something that sounds like afternoon sunlight through sheer curtains—warm, acoustic, comforting, and gentle on the ears.</p>
+      <p>The biggest mistake people make with music is making it too loud or aggressive. You don't want a marching band blasting through someone's speakers when they open a card. You want something that sounds like afternoon sunlight through sheer curtains: warm, acoustic, comforting, and gentle on the ears.</p>
     `,
     faqs: [
       {
@@ -777,7 +777,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "6 min read",
     category: "Support & Care",
     content: `
-      <p class="lead">When someone we care about gets sick, loses someone, or is going through a devastating season, our first instinct is often panic. We freeze. We worry that whatever we say will sound clumsy, so we often say nothing at all—or we fall back on generic clichés like <em>"Everything happens for a reason."</em></p>
+      <p class="lead">When someone we care about gets sick, loses someone, or is going through a devastating season, our first instinct is often panic. We freeze. We worry that whatever we say will sound clumsy, so we often say nothing at all, or we fall back on generic clichés like <em>"Everything happens for a reason."</em></p>
 
       <p>Let's talk honestly about how to show up for people when life is hard.</p>
 
@@ -794,16 +794,16 @@ export const BLOG_POSTS: BlogPost[] = [
 
       <h3>When Someone Is Sick or Recovering</h3>
       <blockquote class="border-l-4 border-emerald-500 pl-4 italic my-4 text-stone-700 bg-emerald-50/60 p-3 rounded-r-xl">
-        "I'm so sorry you're going through this right now. Please don't worry about replying to this—just wanted you to know I'm thinking of you and sending you all my love. I'd love to drop off dinner or groceries this Thursday if that would be helpful."
+        "I'm so sorry you're going through this right now. Please don't worry about replying to this. Just wanted you to know I'm thinking of you and sending you all my love. I'd love to drop off dinner or groceries this Thursday if that would be helpful."
       </blockquote>
 
       <h3>When Someone Is Grieving a Loss</h3>
       <blockquote class="border-l-4 border-stone-600 pl-4 italic my-4 text-stone-700 bg-stone-100 p-3 rounded-r-xl">
-        "I wish I had the right words to make this hurt less, but I know words can't undo this loss. Your mom was such an extraordinary, kind person—I'll never forget how warmly she welcomed me into your home. I am holding you close in my thoughts, and I'm here for you today, next month, and whenever you need a listening ear."
+        "I wish I had the right words to make this hurt less, but I know words can't undo this loss. Your mom was such an extraordinary, kind person. I'll never forget how warmly she welcomed me into your home. I am holding you close in my thoughts, and I'm here for you today, next month, and whenever you need a listening ear."
       </blockquote>
 
       <h2>3. The Practical Offer</h2>
-      <p>Instead of <em>"let me know if you need help,"</em> offer a specific, low-pressure gesture: <em>"I'm ordering dinner tonight—can I send food to your house?"</em> or <em>"I can walk the dogs tomorrow morning if you want to sleep in."</em> Specific help is a lifeline.</p>
+      <p>Instead of <em>"let me know if you need help,"</em> offer a specific, low-pressure gesture: <em>"I'm ordering dinner tonight. Can I send food to your house?"</em> or <em>"I can walk the dogs tomorrow morning if you want to sleep in."</em> Specific help is a lifeline.</p>
     `,
     faqs: [
       {
@@ -905,7 +905,7 @@ export const BLOG_POSTS: BlogPost[] = [
     content: `
       <p class="lead">When a friend lands their dream job, finishes a grueling degree, or buys their first place, sending a message like <em>'Congratulations on your achievement'</em> feels about as warm as an automated receipt from an office printer.</p>
 
-      <p>Big life wins take months—sometimes years—of quiet, invisible struggle. The best congratulations acknowledge the hard work behind the finish line.</p>
+      <p>Big life wins take months, sometimes years, of quiet, invisible struggle. The best congratulations acknowledge the hard work behind the finish line.</p>
 
       <h2>1. Acknowledge What It Took to Get There</h2>
       <p>Behind every promotion or graduation were late nights, moments of self-doubt, and real sacrifice. Acknowledging that effort makes your note deeply touching.</p>
@@ -942,7 +942,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "digital-ecards-vs-traditional-paper-cards",
     title: "Paper Cards vs. Digital Messages: Why It Was Never Really a Competition",
-    description: "An honest comparison of physical stationery and modern online greetings—and why thoughtfulness is the only thing that actually matters.",
+    description: "An honest comparison of physical stationery and modern online greetings, and why thoughtfulness is the only thing that actually matters.",
     author: "Kisura N. Wijeweera",
     date: "August 28, 2026",
     readTime: "5 min read",
@@ -956,7 +956,7 @@ export const BLOG_POSTS: BlogPost[] = [
       <p>If you're sitting at a wedding dinner and handing an envelope directly to your best friend, or slipping a handwritten love letter under someone's pillow, paper has undeniable physical intimacy.</p>
 
       <h2>When Digital Wins Hands Down</h2>
-      <p>When your friend is across the continent, when a milestone happens today and you can't wait two weeks for international post, or when you want to surprise someone with music, photos, and personal memories that paper simply can't hold—digital greetings are a superpower.</p>
+      <p>When your friend is across the continent, when a milestone happens today and you can't wait two weeks for international post, or when you want to surprise someone with music, photos, and personal memories that paper simply can't hold, digital greetings are a superpower.</p>
       <p>At the end of the day, no one remembers the fiber count of the paper. They remember what you said and how you made them feel.</p>
     `,
     faqs: [
@@ -989,7 +989,7 @@ export const BLOG_POSTS: BlogPost[] = [
         <li>Open an online card creator and pick an aesthetic template that matches their personality.</li>
         <li>Write one real sentence acknowledging their day and one compliment.</li>
         <li>Pick a warm acoustic soundtrack.</li>
-        <li>Copy the link and send it directly on WhatsApp, iMessage, or Instagram: <em>'Thinking of you today! Made this for you—hope you have the best evening.'</em></li>
+        <li>Copy the link and send it directly on WhatsApp, iMessage, or Instagram: <em>'Thinking of you today! Made this for you and hope you have the best evening.'</em></li>
       </ol>
       <p>When they tap the link, the envelope opens smoothly on their phone with gentle music and your message. Instead of looking like an afterthought, it looks like you spent the afternoon planning a special surprise.</p>
     `,
@@ -1019,7 +1019,7 @@ export const BLOG_POSTS: BlogPost[] = [
       <p>Being a good friend doesn't require throwing massive parties or spending hundreds of dollars. It comes down to a few small, consistent habits.</p>
 
       <h2>1. The 'No Need to Reply' Rule</h2>
-      <p>When reaching out to someone who is busy, sick, or stressed, always add: <em>"No need to reply to this—just wanted you to know I'm thinking of you."</em> It removes all pressure and gives them pure comfort.</p>
+      <p>When reaching out to someone who is busy, sick, or stressed, always add: <em>"No need to reply to this. Just wanted you to know I'm thinking of you."</em> It removes all pressure and gives them pure comfort.</p>
 
       <h2>2. Mark Big Days on Your Calendar</h2>
       <p>When a friend mentions that their surgery is on Thursday or their big job interview is next Wednesday, put a reminder in your phone right that second. Sending a two-line message on the morning of their big day will mean the world to them.</p>
@@ -1137,7 +1137,7 @@ export const BLOG_POSTS: BlogPost[] = [
     faqs: [
       {
         question: "Should I sign a group office card if I don't know the person well?",
-        answer: "Yes! A simple 'Wishing you all the best in your next adventure! - [Your Name]' is polite, professional, and warmly received."
+        answer: "Yes! A simple 'Wishing you all the best in your next adventure, [Your Name]' is polite, professional, and warmly received."
       },
       {
         question: "Is it appropriate to include humor in a coworker's farewell card?",
@@ -1159,7 +1159,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
       <h2>Meaningful Over Material</h2>
       <p>The goal isn't to stop celebrating; it's to celebrate with intention. Digital keepsakes, shared dinners, thoughtful phone calls, and digital cards allow you to share love and warm wishes without leaving behind piles of trash.</p>
-      <p>When you send someone an interactive card, you give them a moment of joy, music, and appreciation that stays safely in their digital memory box forever—without cutting down a single tree.</p>
+      <p>When you send someone an interactive card, you give them a moment of joy, music, and appreciation that stays safely in their digital memory box forever, without cutting down a single tree.</p>
     `,
     faqs: [
       {
@@ -1200,14 +1200,14 @@ export const BLOG_POSTS: BlogPost[] = [
       <p>A blank line was included at the top for "TO:" and at the bottom for "FROM:". Cole had a thousand copies lithographed at a printing press in London and sold the extras for one shilling each. Without realizing it, Sir Henry Cole had just invented the world's very first commercial Christmas card.</p>
 
       <h2>2. The Penny Post and the Democratization of Connection</h2>
-      <p>The invention of the Christmas card coincided with one of the greatest technological revolutions of the Victorian era: the introduction of the <strong>Uniform Penny Post</strong> in 1840, spearheaded by Sir Rowland Hill. Prior to the Penny Post, sending a letter in Britain was prohibitively expensive—the recipient, not the sender, paid a fee based on the distance traveled and the number of sheets, often costing an entire day's wages for a laborer.</p>
+      <p>The invention of the Christmas card coincided with one of the greatest technological revolutions of the Victorian era: the introduction of the <strong>Uniform Penny Post</strong> in 1840, spearheaded by Sir Rowland Hill. Prior to the Penny Post, sending a letter in Britain was prohibitively expensive. The recipient, not the sender, paid a fee based on the distance traveled and the number of sheets, often costing an entire day's wages for a laborer.</p>
 
       <p>With the Penny Post, anyone could send a letter anywhere within the British Isles for a single pre-paid penny stamp. Suddenly, communication across distances was democratized. As industrialization pulled millions of young men and women from rural farming villages into bustling factory cities like Manchester, Birmingham, and London, the cheap postal system allowed separated families to stay tethered to one another.</p>
 
       <p>The Christmas card became the perfect vessel for this new mobility. For a single penny, a factory clerk in London could send a colorful, warm token of affection back to his parents in the countryside, letting them know that although he could not afford the train fare home, he was thinking of them by the holiday hearth.</p>
 
       <h2>3. From Simple Tokens to Holiday Gifts: How the Traditions Merged</h2>
-      <p>It is easy to assume that lavish Christmas gift-giving has always been with us, but for centuries, Christmas gift exchanges were modest, intimate, and domestic. In early 19th-century households, a child's Christmas gift was often a sweet winter orange tucked into the toe of a knitted woolen stocking—oranges being rare exotic fruits that carried the vibrant color of summer sun in the middle of winter—alongside a handful of roasted hazelnuts, a stick of spiced peppermint, or a small wooden doll whittled by hand.</p>
+      <p>It is easy to assume that lavish Christmas gift-giving has always been with us, but for centuries, Christmas gift exchanges were modest, intimate, and domestic. In early 19th-century households, a child's Christmas gift was often a sweet winter orange tucked into the toe of a knitted woolen stocking (oranges being rare exotic fruits that carried the vibrant color of summer sun in the middle of winter), alongside a handful of roasted hazelnuts, a stick of spiced peppermint, or a small wooden doll whittled by hand.</p>
 
       <p>Adults rarely exchanged wrapped consumer goods. Instead, they exchanged cards containing handwritten poetry, seasonal blessings, or small pressed winter leaves. The card was not an afterthought; it was the primary gift itself.</p>
 
@@ -1218,14 +1218,14 @@ export const BLOG_POSTS: BlogPost[] = [
 
       <p>Prang's cards transformed holiday greetings into high art. Rather than simple line drawings, families received lush paintings of winter robins perched on snow-dusted holly boughs, horse-drawn sleighs cutting through quiet forest paths, and cozy cottage windows glowing with yellow candlelight. American cartoonist Thomas Nast published his iconic illustrations in Harper's Weekly, standardizing the image of a rotund, jovial Santa Claus in a red suit making toys in his North Pole workshop.</p>
 
-      <p>Families began keeping special Victorian scrapbook albums on their parlor tables, carefully pasting in every Christmas card received over the decades. A person's collection of holiday cards served as an emotional archive of their life—a visual record of who loved them, who remembered them, and who shared their journey.</p>
+      <p>Families began keeping special Victorian scrapbook albums on their parlor tables, carefully pasting in every Christmas card received over the decades. A person's collection of holiday cards served as an emotional archive of their life, a visual record of who loved them, who remembered them, and who shared their journey.</p>
 
       <h2>5. When Miles Separate Us: The Shift to Digital Keepsakes</h2>
       <p>In the twenty-first century, our relationships look vastly different from Victorian London or 19th-century Boston. Today, a single family might have siblings living in Sydney, parents in London, and childhood friends scattered between Singapore and San Francisco. We are more globally connected than any generation in human history, yet geographical distance makes traditional holiday postal mail difficult.</p>
 
-      <p>An international paper envelope posted in early December often takes weeks to arrive, costs substantial postage, and might be delayed until well into the New Year. Worse, hurried digital communication—like a two-word text message saying "Merry Christmas!" sent amidst a flurry of notifications—can feel hollow and disposable.</p>
+      <p>An international paper envelope posted in early December often takes weeks to arrive, costs substantial postage, and might be delayed until well into the New Year. Worse, hurried digital communication, like a two-word text message saying "Merry Christmas!" sent amidst a flurry of notifications, can feel hollow and disposable.</p>
 
-      <p>This is where modern digital keepsakes have reimagined the tradition. Digital cards today are not the spammy, noisy popup ecards of the early 2000s. Contemporary platforms combine the tactile elegance of physical greetings—realistic 3D folding envelopes, golden wax seals, gentle procedural music box chimes, and soft snowfall particles—with the speed and intimacy of instant messaging. A person in New York can send an animated holiday keepsake to a friend in Tokyo, knowing they can unwrap it on their phone with full visual splendor on Christmas Eve.</p>
+      <p>This is where modern digital keepsakes have reimagined the tradition. Digital cards today are not the spammy, noisy popup ecards of the early 2000s. Contemporary platforms combine the tactile elegance of physical greetings (realistic 3D folding envelopes, golden wax seals, gentle procedural music box chimes, and soft snowfall particles) with the speed and intimacy of instant messaging. A person in New York can send an animated holiday keepsake to a friend in Tokyo, knowing they can unwrap it on their phone with full visual splendor on Christmas Eve.</p>
 
       <h2>6. Why the Sentiment Always Matters More Than the Price Tag</h2>
       <p>Every holiday season brings commercial pressure to buy more, spend more, and outdo last year's presents. Yet when you ask people what they truly remember from Christmases past, it is almost never the expensive gadget or the generic department-store sweater.</p>
@@ -1245,7 +1245,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         question: "Why do people still send holiday cards in the digital age?",
-        answer: "While instant text messages are quick, they often feel transactional and disposable. A dedicated greeting card—whether paper or an interactive digital 3D keepsake—signals deliberate time, care, and emotional intentionality."
+        answer: "While instant text messages are quick, they often feel transactional and disposable. A dedicated greeting card, whether paper or an interactive digital 3D keepsake, signals deliberate time, care, and emotional intentionality."
       },
       {
         question: "What makes modern digital keepsakes different from early ecards?",

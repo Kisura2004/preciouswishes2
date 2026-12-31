@@ -246,7 +246,7 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
     noindex: true
   },
   '/birthday-cards': {
-    title: '3D Birthday Card Templates – Free Online E-Cards',
+    title: '3D Birthday Card Templates: Free Online E-Cards',
     description: 'Create personalized birthday greeting cards with 3D envelope unboxing, cheerful melody chimes, and cake stamps. Customize and send your birthday card now!',
     canonicalPath: '/templates/birthday',
     noindex: true
@@ -522,7 +522,7 @@ export function getMetadataForPath(rawPath: string): ResolvedMetadata {
       ogImageWidth: entry.ogImageWidth || 1200,
       ogImageHeight: entry.ogImageHeight || 630,
       ogImageType: entry.ogImageType || 'image/png',
-      ogImageAlt: entry.ogImageAlt || `${entry.title} - PreciousWishes`,
+      ogImageAlt: entry.ogImageAlt || `${entry.title} | PreciousWishes`,
       siteName: entry.siteName || SEO_BRAND_NAME,
       twitterCard: 'summary_large_image',
       noindex: entry.noindex || false
@@ -555,7 +555,7 @@ export function getMetadataForPath(rawPath: string): ResolvedMetadata {
       ogImageWidth: 1200,
       ogImageHeight: 630,
       ogImageType: 'image/png',
-      ogImageAlt: `${cat.title} - PreciousWishes`,
+      ogImageAlt: `${cat.title} | PreciousWishes`,
       siteName: SEO_BRAND_NAME,
       twitterCard: 'summary_large_image',
       noindex: isAlias
@@ -600,7 +600,7 @@ export function getMetadataForPath(rawPath: string): ResolvedMetadata {
       ogImageWidth: 1200,
       ogImageHeight: 630,
       ogImageType: 'image/png',
-      ogImageAlt: 'Admin Control Center - PreciousWishes',
+      ogImageAlt: 'Admin Control Center | PreciousWishes',
       siteName: SEO_BRAND_NAME,
       twitterCard: 'summary_large_image',
       noindex: true
@@ -658,7 +658,7 @@ export function getMetadataForPath(rawPath: string): ResolvedMetadata {
     ogImageWidth: 1200,
     ogImageHeight: 630,
     ogImageType: 'image/png',
-    ogImageAlt: 'PreciousWishes - Free E-Card Generator & Wish Maker',
+    ogImageAlt: 'PreciousWishes: Free E-Card Generator and Wish Maker',
     siteName: SEO_BRAND_NAME,
     twitterCard: 'summary_large_image',
     noindex: true
@@ -882,7 +882,7 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
       "@context": "https://schema.org",
       "@type": "Service",
       "@id": `${weddingsUrl}#service`,
-      "name": "PreciousWeddings — Custom Digital Wedding Invitations",
+      "name": "PreciousWeddings: Custom Digital Wedding Invitations",
       "url": weddingsUrl,
       "serviceType": "Digital Wedding Stationery & Guest Table RSVP Portal",
       "provider": {
@@ -1244,7 +1244,7 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
     schemas.push({
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      "name": `${pageName} - Free Online E-Cards`,
+      "name": `${pageName}: Free Online E-Cards`,
       "description": "Create, customize, and deliver bespoke digital greeting cards with music, 3D animations, and short shareable links.",
       "image": `${BASE_APEX_URL}/preview-banner.png`,
       "applicationCategory": "DesignApplication",
@@ -1296,7 +1296,7 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
       "@context": "https://schema.org",
       "@type": "WebApplication",
       "@id": `${BASE_APEX_URL}/doodles#webapp`,
-      "name": "PreciousWishes Doodles — Cheerful Drawing Card Maker",
+      "name": "PreciousWishes Doodles: Cheerful Drawing Card Maker",
       "url": `${BASE_APEX_URL}/doodles`,
       "image": `${BASE_APEX_URL}/og-doodles.png`,
       "description": "Draw cheerful doodles, cute sketches, and sweet notes with an optional MP3 song, then share a private reveal link on WhatsApp after a short sponsor clip unlock.",
@@ -1424,7 +1424,7 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
     schemas.push({
       "@context": "https://schema.org",
       "@type": "Service",
-      "name": "PreciousWeddings — Digital Wedding Invitations",
+      "name": "PreciousWeddings: Digital Wedding Invitations",
       "url": `${BASE_APEX_URL}/weddings`,
       "serviceType": "Digital Wedding Stationery & Guest Table RSVP Portal",
       "provider": {

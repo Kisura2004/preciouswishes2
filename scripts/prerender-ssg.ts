@@ -69,6 +69,10 @@ async function prerenderSSG() {
     .replace(/<meta\s+name="robots"[^>]*>/i, '<meta name="robots" content="noindex, nofollow" />')
     .replace(/<title>.*?<\/title>/is, '<title>Studio Admin Portal | PreciousWishes</title>');
   fs.writeFileSync(path.join(distDir, 'admin-shell.html'), adminShellHtml, 'utf8');
+  fs.writeFileSync(path.join(distDir, 'admin.html'), adminShellHtml, 'utf8');
+  fs.mkdirSync(path.join(distDir, 'admin'), { recursive: true });
+  fs.writeFileSync(path.join(distDir, 'admin', 'weddings.html'), adminShellHtml, 'utf8');
+  fs.writeFileSync(path.join(distDir, 'admin', 'bellevuechaletsbypushella.html'), adminShellHtml, 'utf8');
 
   // 1. Fetch all routes from the dynamic sitemap
   const sitemapResult = generateSitemap({

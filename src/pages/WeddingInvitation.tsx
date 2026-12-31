@@ -335,7 +335,7 @@ export default function WeddingInvitation() {
 
   useDocumentMetadata({
     title: wedding
-      ? `${wedding.couple_names} — Wedding Invitation`
+      ? `${wedding.couple_names}: Wedding Invitation`
       : 'Private Wedding Invitation',
     rawTitle: true,
     description: wedding
@@ -349,7 +349,7 @@ export default function WeddingInvitation() {
     ogImageHeight: hasCustomCoverOg ? 0 : 896,
     ogImageType: hasCustomCoverOg ? inferImageMimeType(resolvedOgImage) : 'image/webp',
     ogImageAlt: wedding
-      ? `${wedding.couple_names} — Wedding Invitation`
+      ? `${wedding.couple_names}: Wedding Invitation`
       : 'Private Wedding Invitation',
     siteName: 'PreciousWeddings',
     author: 'PreciousWeddings',
@@ -543,7 +543,7 @@ export default function WeddingInvitation() {
 
   const calendarRange = parseWeddingCalendarRange(wedding.event_date, wedding.event_time);
   const eventLocation = [wedding.venue_name, wedding.venue_address].filter(Boolean).join(', ');
-  const calendarTitle = `${wedding.couple_names} — Wedding Celebration`;
+  const calendarTitle = `${wedding.couple_names}: Wedding Celebration`;
   const calendarDetails = [
     wedding.welcome_message,
     wedding.dress_code ? `Dress Code: ${wedding.dress_code}` : '',

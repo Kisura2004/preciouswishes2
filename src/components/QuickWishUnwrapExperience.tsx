@@ -231,7 +231,7 @@ export const QUICK_WISH_THEMES_CONFIG: Record<QuickWishData['quickWishType'], {
     ribbonColor: 'bg-yellow-300',
     accentColor: 'text-indigo-700',
     bgGradient: 'from-blue-50 via-indigo-50/70 to-stone-50',
-    defaultMessage: 'Look at you go! Huge congrats on this milestone—you put in the work and made it happen. So incredibly proud of you!',
+    defaultMessage: 'Look at you go! Huge congrats on this milestone. You put in the work and made it happen. So incredibly proud of you!',
     soundType: 'horns',
     icon: 'star'
   }

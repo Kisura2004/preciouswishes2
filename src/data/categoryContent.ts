@@ -35,7 +35,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     metaDescription: "Design custom birthday cards with 3D envelope unboxing, cake stamps, and ambient chimes. Explore 30+ curated birthday wishes for friends and family.",
     keywords: "free birthday cards, birthday card maker, online birthday wishes, birthday ecard with music, happy birthday card generator, milestone birthday wishes",
     editorialIntro: [
-      "A birthday is fundamentally a celebration of presence—an annual pause in our hurried lives to say to another human being: 'I am so glad you exist in this world.' While human beings have celebrated anniversaries since ancient times, the modern tradition of exchanging birthday greetings gained momentum in nineteenth-century Britain and Germany, transforming from royal court declarations into intimate, democratic tokens of affection.",
+      "A birthday is fundamentally a celebration of presence, an annual pause in our hurried lives to say to another human being: 'I am so glad you exist in this world.' While human beings have celebrated anniversaries since ancient times, the modern tradition of exchanging birthday greetings gained momentum in nineteenth-century Britain and Germany, transforming from royal court declarations into intimate, democratic tokens of affection.",
       "In our digital era, where standard messaging apps often reduce celebrations to a fleeting emoji or a hurried two-word text, an interactive birthday keepsake restores reverence to the day. The simple act of opening an envelope, hearing harmonic music chimes, and reading thoughtful typography creates an emotional sanctuary that a text message can never replicate.",
       "Whether you are celebrating a child's milestone, a friend's thirtieth chapter, or a grandparent's golden jubilee, the following curated collection of birthday wishes, etiquette guidelines, and aesthetic templates will help you craft an unforgettable token of love."
     ],
@@ -98,7 +98,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       {
         id: "b_pl_3",
         tone: "playful",
-        text: "You aren't getting older—you're just leveling up, increasing your wisdom stats, and becoming a certified vintage classic. Have a blast today!"
+        text: "You aren't getting older. You're just leveling up, increasing your wisdom stats, and becoming a certified vintage classic. Have a blast today!"
       },
       {
         id: "b_pl_4",
@@ -140,7 +140,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       {
         id: "b_po_1",
         tone: "poetic",
-        text: "May the year ahead unfold like a quiet dawn—soft with promise, rich with golden light, and opening into endless, beautiful horizons. Happy Birthday."
+        text: "May the year ahead unfold like a quiet dawn, soft with promise, rich with golden light, and opening into endless, beautiful horizons. Happy Birthday."
       },
       {
         id: "b_po_2",
@@ -180,7 +180,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       },
       {
         question: "Can I customize the birthday music that plays when the card opens?",
-        answer: "Yes! You can choose from our ambient multi-instrument synthesizer tracks—including Happy Birthday music box chimes, Grand Piano chords, acoustic guitar melodies, and orchestral fanfares."
+        answer: "Yes! You can choose from our ambient multi-instrument synthesizer tracks, including Happy Birthday music box chimes, Grand Piano chords, acoustic guitar melodies, and orchestral fanfares."
       },
       {
         question: "Can the recipient save or download their birthday card?",
@@ -198,7 +198,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     keywords: "wedding cards, free wedding ecard, wedding congratulations card, marriage wishes, wedding blessing card, romantic card maker, free wedding card generator",
     editorialIntro: [
       "A wedding represents the sacred intertwining of two distinct life stories into a single shared voyage. Unlike any other celebration, a wedding honors not merely a single day of flowers, vows, and banquet toasts, but the lifelong daily commitment to patience, mutual forgiveness, and quiet companionship through sunshine and storm.",
-      "Historically, wedding correspondence called for pristine parchment, wax seals, and formal calligraphy to match the gravity of the sacrament. In our modern era of destination weddings and far-flung families, digital wedding stationery bridges thousands of miles with timeless elegance—allowing well-wishers to deliver bespoke sentiment directly to the couple's reception table or morning suite.",
+      "Historically, wedding correspondence called for pristine parchment, wax seals, and formal calligraphy to match the gravity of the sacrament. In our modern era of destination weddings and far-flung families, digital wedding stationery bridges thousands of miles with timeless elegance, allowing well-wishers to deliver bespoke sentiment directly to the couple's reception table or morning suite.",
       "Writing for a wedding requires holding space for both joy and reverence. Below, explore our comprehensive wedding etiquette guide and curated blessings across romantic, playful, and traditional tones."
     ],
     etiquetteTips: [
@@ -263,7 +263,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       {
         id: "w_po_1",
         tone: "poetic",
-        text: "May your love be like a deep river—calm at the surface, steady in the current, and endlessly carving a path of beauty through the years. Congratulations on your union."
+        text: "May your love be like a deep river, calm at the surface, steady in the current, and endlessly carving a path of beauty through the years. Congratulations on your union."
       },
       {
         id: "w_po_2",
@@ -303,7 +303,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     etiquetteTips: [
       {
         title: "Honor the Specific Milestone",
-        description: "Traditional milestones—paper for 1st, tin for 10th, silver for 25th, gold for 50th—symbolize how relationships become more durable over time. Weave these metaphors into your blessings."
+        description: "Traditional milestones (paper for 1st, tin for 10th, silver for 25th, gold for 50th) symbolize how relationships become more durable over time. Weave these metaphors into your blessings."
       },
       {
         title: "Validate Both Laughter and Resilience",
@@ -363,7 +363,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     keywords: "thank you cards, free thank you ecard, gratitude card maker, appreciation cards online, thank you note generator, send thank you card",
     editorialIntro: [
       "Psychological research has consistently confirmed that expressing gratitude is one of the most powerful catalysts for human happiness, strengthening neural pathways associated with empathy and contentment. Yet in the flurry of daily notifications, a sincere 'Thank you' is too frequently reduced to a hasty email sign-off.",
-      "A dedicated gratitude card represents a deliberate pause. It communicates to the recipient that their generosity, advice, or presence did not go unnoticed—that their effort reverberated in your life and left a lasting imprint of warmth.",
+      "A dedicated gratitude card represents a deliberate pause. It communicates to the recipient that their generosity, advice, or presence did not go unnoticed, and that their effort left a lasting imprint of warmth.",
       "Whether you are thanking a host for warm hospitality, expressing gratitude to a mentor for career guidance, or thanking friends for standing by you during a difficult season, our curated templates and messages will help you communicate authentic appreciation."
     ],
     etiquetteTips: [
@@ -414,14 +414,14 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     metaDescription: "Comfort loved ones with gentle get well cards. Calming natural landscapes, soothing chime audio, and compassionate recovery wishes with no pressure.",
     keywords: "get well soon cards, free get well ecard, healing wishes, recovery greeting cards, comforting card maker, get well message ideas",
     editorialIntro: [
-      "Illness, surgical recovery, and chronic pain are uniquely vulnerable experiences. When someone we care for is bedridden or navigating treatment, standard text messages can paradoxically feel overwhelming—demanding mental energy to reply or create conversational banter.",
+      "Illness, surgical recovery, and chronic pain are uniquely vulnerable experiences. When someone we care for is bedridden or navigating treatment, standard text messages can paradoxically feel overwhelming, demanding mental energy to reply or create conversational banter.",
       "A get well e-card is a digital embrace that arrives without conversational pressure. It tells the recipient: 'I am holding space for you. You do not need to reply, explain your prognosis, or entertain me. Simply rest and know you are cherished.'",
       "Our get well stationery pairs soothing forest pine and meadow watercolors with gentle 432 Hz procedural chimes designed to calm overstimulated senses and foster restful recovery."
     ],
     etiquetteTips: [
       {
         title: "Remove All Pressure to Reply",
-        description: "Always explicitly state: 'No need to reply to this—just wanted you to know I am thinking of you.' This relieves the sick person of the mental burden of correspondence."
+        description: "Always explicitly state: 'No need to reply to this. Just wanted you to know I am thinking of you.' This relieves the sick person of the mental burden of correspondence."
       },
       {
         title: "Offer Specific, Practical Help",
@@ -470,7 +470,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     metaDescription: "Honor achievements with celebratory fanfare music, golden confetti, and custom congratulations cards. Perfect for promotions, new homes, and victories.",
     keywords: "congratulations cards, free congratulations ecard, achievement card maker, congrats ecard with sound, celebrate victory online",
     editorialIntro: [
-      "Accomplishing a major goal—landing a dream job, completing a grueling degree, purchasing a first home, or launching a creative enterprise—requires months or years of quiet, invisible discipline. When victory finally arrives, celebrating that triumph with friends and family validates the sacrifices made along the way.",
+      "Accomplishing a major goal, such as landing a dream job, completing a grueling degree, purchasing a first home, or launching a creative enterprise, requires months or years of quiet, invisible discipline. When victory finally arrives, celebrating that triumph with friends and family validates the sacrifices made along the way.",
       "A congratulations card captures the electrifying thrill of achievement. With triumphant brass fanfare soundscapes, sparkling golden borders, and proud typography, PreciousWishes lets you send a digital standing ovation directly to their smartphone.",
       "Explore inspiring congratulations wishes below to applaud the hard work, courage, and grit of the achievers in your life."
     ],
@@ -524,7 +524,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     editorialIntro: [
       "Grief is not a problem to be solved; it is the natural, aching shadow cast by deep love. When someone loses a parent, spouse, child, sibling, or beloved companion, the world around them becomes disorienting and heavy.",
       "Many people hesitate to reach out because they fear saying the wrong thing. Yet grief counselors universally affirm that silence is far more painful than imperfect, sincere words. A gentle condolence card communicates: 'I see your pain. I am not looking away. You are not alone in the dark.'",
-      "Our sympathy stationery uses muted, natural palettes—misty lakes, white peace doves, and subtle linen textures—accompanied by slow, breathy cello and wooden flute tones that offer quiet dignity without dramatic fanfare."
+      "Our sympathy stationery uses muted, natural palettes of misty lakes, white peace doves, and subtle linen textures, accompanied by slow, breathy cello and wooden flute tones that offer quiet dignity without dramatic fanfare."
     ],
     etiquetteTips: [
       {
@@ -578,7 +578,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     metaDescription: "Send inspirational good luck cards for exams, job interviews, competitions, and new adventures. Ambient starry horizons and energizing music soundscapes.",
     keywords: "good luck cards, free good luck ecard, best wishes card, good luck for exams, interview good luck message, digital good luck card maker",
     editorialIntro: [
-      "Every new beginning—stepping into an interview room, sitting down for a life-defining board exam, relocating to a new city, or taking the stage—carries a mixture of thrilling anticipation and quiet butterflies.",
+      "Every new beginning, whether stepping into an interview room, sitting down for a life-defining board exam, relocating to a new city, or taking the stage, carries a mixture of thrilling anticipation and quiet butterflies.",
       "Sending a good luck card at that pivotal moment acts as a psychological talisman. It reminds the recipient that they have done the work, that their talent is real, and that people who love them are cheering for them from the sidelines.",
       "Choose from celestial starlight backdrops, four-leaf clover emblems, and energizing fanfare melodies to send a burst of confidence right when they need it most."
     ],
@@ -678,7 +678,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     keywords: "mothers day cards, free mothers day ecard, mom cards online, mothers day wishes, send mothers day card, card maker for mom",
     editorialIntro: [
       "Mothers shape the foundational architecture of our hearts. From the earliest scraped knees and midnight fevers to adult advice and unwavering cheerleading, maternal love is the quiet harbor we return to throughout life's storms.",
-      "Mother's Day is an annual opportunity to make that gratitude visible. A beautiful floral card with soft harp chimes and personalized words celebrates the women—mothers, grandmothers, stepmothers, aunts, and maternal mentors—who poured life, warmth, and strength into our journeys.",
+      "Mother's Day is an annual opportunity to make that gratitude visible. A beautiful floral card with soft harp chimes and personalized words celebrates the women (mothers, grandmothers, stepmothers, aunts, and maternal mentors) who poured life, warmth, and strength into our journeys.",
       "Explore curated messages from deeply emotional tributes to lighthearted smiles below."
     ],
     etiquetteTips: [
@@ -732,7 +732,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     etiquetteTips: [
       {
         title: "Focus on Character, Not Just Grades",
-        description: "Praise their resilience, curiosity, and adaptability—qualities that will serve them for decades beyond any single test score."
+        description: "Praise their resilience, curiosity, and adaptability, qualities that will serve them for decades beyond any single test score."
       }
     ],
     wishes: [

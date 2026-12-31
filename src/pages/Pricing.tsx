@@ -41,7 +41,7 @@ export default function Pricing() {
       feature: "Cost Per Greeting Card",
       precious: "Standard cards free ($0.00); Doodles via short sponsor clip; Weddings LKR 2,500 for up to 100 guests",
       competitorApp: "$4.99/month or $1.99/card",
-      paperCard: "$4.50 – $8.00 per card"
+      paperCard: "$4.50 to $8.00 per card"
     },
     {
       feature: "Account Registration",
@@ -170,7 +170,7 @@ export default function Pricing() {
               </li>
               <li className="flex items-center gap-2">
                 <Check size={14} className="text-emerald-600 shrink-0" />
-                <span>Shared card data stored solely to render private noindex share links — never sold</span>
+                <span>Shared card data stored solely to render private noindex share links, and never sold</span>
               </li>
             </ul>
           </div>

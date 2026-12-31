@@ -161,7 +161,7 @@ export default function LiveAnalyticsDashboard() {
             </span>
           </div>
           <p className="text-xs text-stone-500 mt-1">
-            Tracks anonymized visits, cards created, shares sent, and card opens — zero personal names, messages, or cookies stored.
+            Tracks anonymized visits, cards created, shares sent, and card opens. Zero personal names, messages, or cookies stored.
           </p>
         </div>
         <button

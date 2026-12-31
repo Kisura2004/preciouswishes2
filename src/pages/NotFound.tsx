@@ -23,7 +23,7 @@ export default function NotFound() {
   const [searchQuery, setSearchQuery] = useState('');
 
   useDocumentMetadata({
-    title: "Page Not Found (404) - Explore Free Greeting Cards",
+    title: "Page Not Found (404): Explore Free Greeting Cards",
     description: "The page you are looking for has moved or does not exist. Browse our free digital greeting cards, 3D birthday wishes, and heartfelt e-cards.",
     noindex: true // Google guidelines recommend 404 pages not be indexed as content
   });
@@ -99,7 +99,7 @@ export default function NotFound() {
             Looks Like This Card Has Flown Away
           </h1>
           <p className="text-xs sm:text-sm text-stone-550 leading-relaxed font-light">
-            We couldn't locate the exact page you requested. It might have been updated, relocated, or expired. Don't worry — all our greeting card studios, presets, and wishes are right here.
+            We couldn't locate the exact page you requested. It might have been updated, relocated, or expired. Don't worry, all our greeting card studios, presets, and wishes are right here.
           </p>
         </div>
 

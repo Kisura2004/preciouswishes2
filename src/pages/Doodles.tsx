@@ -284,7 +284,7 @@ export default function Doodles() {
             '@context': 'https://schema.org',
             '@type': 'WebApplication',
             '@id': 'https://preciouswishes.com/doodles#webapp',
-            name: 'PreciousWishes Doodles — Cheerful Drawing Card Maker',
+            name: 'PreciousWishes Doodles: Cheerful Drawing Card Maker',
             url: 'https://preciouswishes.com/doodles',
             image: 'https://preciouswishes.com/og-doodles.png',
             description:

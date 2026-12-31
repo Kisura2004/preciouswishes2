@@ -417,7 +417,7 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
     sampleWishes: [
       'Hey bestie, I know things feel heavy right now, but you are so strong, resilient, and deeply loved. Always here for you no matter what!',
       'Sending you a giant virtual hug and an extra dose of golden sunshine today. Keep your chin up, my wonderful friend!',
-      'You are doing so much better than you think you are. Be gentle with yourself today — brighter moments and big belly laughs are right around the corner.',
+      'You are doing so much better than you think you are. Be gentle with yourself today. Brighter moments and big belly laughs are right around the corner.',
       'Just a reminder that you survived 100% of your worst days so far, and you will get through this one too! Rooting for you always.',
       'Order your favorite takeout, curl up in your softest blanket, and let me know when you want to vent or just sit in peaceful silence together.',
       'The world needs your smile, but it is okay to not be okay today. I am in your corner through the storms just as much as the sunshine.',
@@ -473,14 +473,14 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
     icon: <Trophy size={24} className="text-yellow-400" />,
     heroGradient: 'from-emerald-600 via-teal-500 to-cyan-600',
     sampleWishes: [
-      'Sending you total confidence, razor-sharp focus, and unstoppable good luck! You have worked so hard — go crush it!',
+      'Sending you total confidence, razor-sharp focus, and unstoppable good luck! You have worked so hard, so go crush it!',
       'Believe in yourself as much as I believe in you! Walk into that room with your head held high and own the moment. You\'ve got this!',
       'Wishing you the absolute best of luck today! May all your preparation, discipline, and talent shine brilliantly!',
       'Take a deep breath and trust your preparation. You are more than ready for this test. Go show them what you are capable of!',
       'Here is to knocking it out of the park! Sending positive vibes, good fortune, and enthusiastic cheers for your big presentation!',
       'Best of luck on your new job interview! Remember to speak with confidence and let your authentic brilliance shine through.',
       'May fortune smile on you today, every question fall into your wheelhouse, and every opportunity open its door wide!',
-      'Cheering you on at the top of our lungs! You have trained for this moment — trust your instincts and enjoy the triumph!'
+      'Cheering you on at the top of our lungs! You have trained for this moment. Trust your instincts and enjoy the triumph!'
     ],
     etiquetteTips: [
       {
@@ -489,7 +489,7 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
       },
       {
         title: 'Time Your Delivery Strategically',
-        advice: 'Send your card the morning of the exam or interview—or the evening prior—so they read your encouraging words right before stepping onto the stage.'
+        advice: 'Send your card the morning of the exam or interview, or the evening prior, so they read your encouraging words right before stepping onto the stage.'
       },
       {
         title: 'Calm Performance Anxiety',
@@ -528,7 +528,7 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
     heroGradient: 'from-stone-900 via-amber-900 to-stone-800',
     sampleWishes: [
       'Together with our families, we joyfully invite you to share in our celebration of love, vows, and new beginnings.',
-      'Your presence is the greatest blessing on our wedding day—tap to open your invitation and confirm your seat.',
+      'Your presence is the greatest blessing on our wedding day. Tap to open your invitation and confirm your seat.',
       'Save the date and join us for an unforgettable evening of music, warmth, and cherished memories.',
       'With hearts full of gratitude, we welcome you to witness the start of our forever together.'
     ],
@@ -561,7 +561,7 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
       },
       {
         q: 'Do guests need an app to view the digital wedding invitation?',
-        a: 'No app or login is required—every invitation opens smoothly in mobile and desktop browsers.'
+        a: 'No app or login is required. Every invitation opens smoothly in mobile and desktop browsers.'
       }
     ]
   },
@@ -585,7 +585,7 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
     etiquetteTips: [
       {
         title: 'Recall One Specific Shared Moment',
-        advice: 'Anchor your anniversary note in a real memory from the past year—a quiet trip, milestone, or small kindness—rather than broad clichés.'
+        advice: 'Anchor your anniversary note in a real memory from the past year, such as a quiet trip, milestone, or small kindness, rather than broad clichés.'
       },
       {
         title: 'Use Warm Typography & Evening Hues',
@@ -627,7 +627,7 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
     icon: <Star size={24} className="text-amber-300" />,
     heroGradient: 'from-emerald-950 via-red-950 to-stone-900',
     sampleWishes: [
-      'Happy New Year 2027 — wishing you fresh beginnings, good health, and joyful days worth remembering.',
+      'Happy New Year 2027! Wishing you fresh beginnings, good health, and joyful days worth remembering.',
       'Wishing your home warmth, peaceful winter evenings, and joyful moments with everyone you hold dear this holiday season.',
       'May your holidays sparkle with laughter, heartfelt gratitude, and bright hopes for the New Year ahead.',
       'Warmest holiday wishes to you and your family! Thank you for making this past year so memorable.'
@@ -718,7 +718,7 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
         {
           "@context": "https://schema.org",
           "@type": "Service",
-          "name": "PreciousWeddings — Digital Wedding Invitations",
+          "name": "PreciousWeddings: Digital Wedding Invitations",
           "url": "https://preciouswishes.com/weddings",
           "serviceType": "Digital Wedding Stationery & Guest Table RSVP Portal",
           "provider": {

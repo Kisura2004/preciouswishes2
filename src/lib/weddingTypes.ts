@@ -238,7 +238,7 @@ export const WEDDING_THEMES: WeddingThemeMeta[] = [
     name: 'Kandyan Heritage',
     subtitle: 'Crimson Velvet, Antique Gold & Nekath Precision',
     description:
-      'Rooted in Kandyan royal court attire—deep maroon velvet and hand-gilded gold accents designed around Poruwa rituals and auspicious Nekath timings.',
+      'Rooted in Kandyan royal court attire, with deep maroon velvet and hand-gilded gold accents designed around Poruwa rituals and auspicious Nekath timings.',
     traditionNote:
       'Guided by astrologically timed Nekath milestones, Magul Bera drummers welcome the groom before ascending the carved Poruwa right foot first for betel offerings, Ran Nulsulan finger-binding, and Jayamangala Gatha.',
     attireGuide: 'Kandyan Osariya with Nalalpata / Nilame Mulunduma or National Dress',
@@ -297,7 +297,7 @@ export const WEDDING_THEMES: WeddingThemeMeta[] = [
     description:
       'Distinguished midnight navy and ceremonial brass accents crafted for Sri Lanka Army, Navy, and Air Force commissioned officer weddings.',
     traditionNote:
-      'Combines morning Poruwa or civil registration with the grand Sabre Arch (Guard of Honour)—where fellow officers raise crossed swords over the couple through the final blade salute and sword cake-cutting.',
+      'Combines morning Poruwa or civil registration with the grand Sabre Arch (Guard of Honour), where fellow officers raise crossed swords over the couple through the final blade salute and sword cake-cutting.',
     attireGuide: 'No. 1 Ceremonial Uniform, Service Dress, Lounge Suit, or Evening Saree',
     scheduleHighlights: [
       'Morning Poruwa / ceremony arrival',

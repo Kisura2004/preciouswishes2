@@ -163,7 +163,7 @@ const WEDDINGS_STRUCTURED_DATA: Array<Record<string, any>> = [
     '@context': 'https://schema.org',
     '@type': 'Service',
     '@id': 'https://preciouswishes.com/weddings#service',
-    name: 'PreciousWeddings — Custom Digital Wedding Invitations',
+    name: 'PreciousWeddings: Custom Digital Wedding Invitations',
     url: 'https://preciouswishes.com/weddings',
     serviceType: 'Digital Wedding Stationery & Guest Table RSVP Portal',
     provider: {
@@ -293,7 +293,7 @@ export default function WeddingsPortal() {
     ogImageWidth: 1200,
     ogImageHeight: 630,
     ogImageType: 'image/jpeg',
-    ogImageAlt: 'Sri Lankan Digital Wedding Invitations — Kandyan, Traditional, Western & Military | PreciousWeddings',
+    ogImageAlt: 'Sri Lankan Digital Wedding Invitations: Kandyan, Traditional, Western and Military | PreciousWeddings',
     siteName: 'PreciousWeddings',
     author: 'PreciousWeddings',
     structuredData: WEDDINGS_STRUCTURED_DATA,

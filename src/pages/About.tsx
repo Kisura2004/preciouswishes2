@@ -109,7 +109,7 @@ export default function About() {
           The physical greeting card is an ancient, cherished medium of human connection. It holds physical texture, is sealed in an envelope with anticipation, and represents deliberate, personal effort. Unfortunately, traditional web e-cards often turned this meaningful ritual into spam-heavy pages cluttered with invasive popups, tracking databases, and flat low-resolution graphics.
         </p>
         <p className="text-sm font-light text-stone-600 leading-relaxed">
-          PreciousWishes was born out of a desire to restore genuine craftsmanship to online greetings. By combining high-fidelity 3D skeuomorphic envelope opening physics with gentle procedural synthesizer melodies, we created an intimate digital space that matches the warmth and emotional weight of physical delivery — delivered instantly anywhere in the world.
+          PreciousWishes was born out of a desire to restore genuine craftsmanship to online greetings. By combining high-fidelity 3D skeuomorphic envelope opening physics with gentle procedural synthesizer melodies, we created an intimate digital space that matches the warmth and emotional weight of physical delivery, delivered instantly anywhere in the world.
         </p>
       </section>
 

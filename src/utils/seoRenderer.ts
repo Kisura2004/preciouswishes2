@@ -192,11 +192,11 @@ export const KEYWORD_CONFIGS_SERVER: Record<string, KeywordServerConfig> = {
     wishes: [
       "Sending you a quick wish full of positive energy, sunshine, and smiles today!",
       "Quick reminder that you are doing amazingly well and someone is cheering you on today!",
-      "Wishing you the happiest day ahead—unwrap this little burst of confetti just for you!",
+      "Wishing you the happiest day ahead. Unwrap this little burst of confetti just for you!",
       "Good luck today! Sending bright energy, confidence, and victory confetti your way."
     ],
     etiquette: [
-      { title: "One-Screen Instant Flow", desc: "Names are completely optional—pick a vibe, personalize your wish, and copy a clean link immediately without logging in." },
+      { title: "One-Screen Instant Flow", desc: "Names are completely optional. Pick a vibe, personalize your wish, and copy a clean link immediately without logging in." },
       { title: "Built for Messaging Apps", desc: "Links open smoothly on iOS, Android, and desktop directly from WhatsApp, iMessage, SMS, Telegram, or Slack." }
     ],
     faqs: [
@@ -253,7 +253,7 @@ export const KEYWORD_CONFIGS_SERVER: Record<string, KeywordServerConfig> = {
     wishes: [
       "Hey bestie, I know things feel heavy right now, but you are so strong, resilient, and deeply loved. Always here for you no matter what!",
       "Sending you a giant virtual hug and an extra dose of golden sunshine today. Keep your chin up, my wonderful friend!",
-      "You are doing so much better than you think you are. Be gentle with yourself today — brighter moments and big belly laughs are right around the corner.",
+      "You are doing so much better than you think you are. Be gentle with yourself today. Brighter moments and big belly laughs are right around the corner.",
       "Just a reminder that you survived 100% of your worst days so far, and you will get through this one too! Rooting for you always."
     ],
     etiquette: [
@@ -270,9 +270,9 @@ export const KEYWORD_CONFIGS_SERVER: Record<string, KeywordServerConfig> = {
     badge: "Good Luck & Victory Horns",
     h1: "Good Luck Wishes with Blasting Confetti & Fanfare Horns",
     subtitle: "Wish someone the best of luck for exams, job interviews, competitions, and new beginnings. High-energy celebratory brass horns and confetti cannons in 5 seconds. Free on preciouswishes.com.",
-    lead: "Big milestones—such as board exams, career interviews, auditions, or athletic tournaments—call for bold encouragement. Boost their confidence with celebratory brass fanfare and energetic good-luck blessings.",
+    lead: "Big milestones, such as board exams, career interviews, auditions, or athletic tournaments, call for bold encouragement. Boost their confidence with celebratory brass fanfare and energetic good-luck blessings.",
     wishes: [
-      "Sending you total confidence, razor-sharp focus, and unstoppable good luck! You have worked so hard — go crush it!",
+      "Sending you total confidence, razor-sharp focus, and unstoppable good luck! You have worked so hard, so go crush it!",
       "Believe in yourself as much as I believe in you! Walk into that room with your head held high and own the moment. You've got this!",
       "Wishing you the absolute best of luck today! May all your preparation, discipline, and talent shine brilliantly!",
       "Take a deep breath and trust your preparation. You are more than ready for this test. Go show them what you are capable of!"
@@ -293,7 +293,7 @@ export const KEYWORD_CONFIGS_SERVER: Record<string, KeywordServerConfig> = {
     lead: "Modern couples deserve digital wedding invitations that feel just as ceremonial as engraved cotton stationery. With PreciousWeddings, guests tap your short WhatsApp link to break an animated wax seal, experience cultural or Western artwork, read ceremony timings, locate venues on Google Maps, and confirm their RSVP with seat tracking in seconds.",
     wishes: [
       "Together with our families, we joyfully invite you to share in our celebration of love, vows, and new beginnings.",
-      "Your presence is the greatest blessing on our wedding day—tap to open your invitation and confirm your seat.",
+      "Your presence is the greatest blessing on our wedding day. Tap to open your invitation and confirm your seat.",
       "Save the date and join us for an unforgettable evening of music, warmth, and cherished memories.",
       "With hearts full of gratitude, we welcome you to witness the start of our forever together."
     ],
@@ -318,7 +318,7 @@ export const KEYWORD_CONFIGS_SERVER: Record<string, KeywordServerConfig> = {
       "Here is to another year of shared inside jokes, patient love, and building a life we adore."
     ],
     etiquette: [
-      { title: "Recall One Specific Shared Moment", desc: "Mention a real memory from the past year—a favorite trip, quiet evening, or small kindness—to make your card feel deeply personal." },
+      { title: "Recall One Specific Shared Moment", desc: "Mention a real memory from the past year, such as a favorite trip, quiet evening, or small kindness, to make your card feel deeply personal." },
       { title: "Pair Romance with Gentle Acoustics", desc: "Match twilight indigo or botanical ivory stationery with warm string or chime melodies for an unforgettable envelope reveal." }
     ],
     faqs: [
@@ -334,7 +334,7 @@ export const KEYWORD_CONFIGS_SERVER: Record<string, KeywordServerConfig> = {
     wishes: [
       "Wishing your home warmth, peaceful winter evenings, and joyful moments with everyone you hold dear this holiday season.",
       "May your holidays sparkle with laughter, heartfelt gratitude, and bright hopes for the New Year ahead.",
-      "Sending cozy seasonal greetings across the miles—may peace, health, and happiness fill your coming year.",
+      "Sending cozy seasonal greetings across the miles. May peace, health, and happiness fill your coming year.",
       "Warmest holiday wishes to you and your family! Thank you for making this past year so memorable."
     ],
     etiquette: [
@@ -432,7 +432,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
         <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 40px;">
           <a href="/quick" style="display: block; padding: 20px; background: #fff; border: 1px solid #f59e0b; border-radius: 16px; text-decoration: none; color: inherit;">
             <h2 style="font-size: 17px; font-weight: bold; color: #b45309; margin-bottom: 6px;">🎁 Send a Quick Wish (10 Seconds)</h2>
-            <p style="font-size: 13px; color: #78716c;">Send an instant 3D gift-box wish with party confetti, horns, and music—no sign-up needed.</p>
+            <p style="font-size: 13px; color: #78716c;">Send an instant 3D gift-box wish with party confetti, horns, and music. No sign-up needed.</p>
           </a>
           <a href="/greeting-card-generator" style="display: block; padding: 20px; background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; text-decoration: none; color: inherit;">
             <h2 style="font-size: 17px; font-weight: bold; color: #d97706; margin-bottom: 6px;">💌 Greeting Card Generator</h2>
@@ -642,13 +642,13 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
                 <td style="padding: 12px 16px; font-weight: bold;">Cost</td>
                 <td style="padding: 12px 16px; color: #16a34a; font-weight: bold;">${kwKey === 'wedding-invitations' ? 'LKR 2,500 / 100 guests' : 'Free Standard Cards'}</td>
                 <td style="padding: 12px 16px; color: #78716c;">$4.99/mo subscription</td>
-                <td style="padding: 12px 16px; color: #78716c;">$5.00–$8.50 per card</td>
+                <td style="padding: 12px 16px; color: #78716c;">$5.00 to $8.50 per card</td>
               </tr>
               <tr style="border-bottom: 1px solid #f5f5f4;">
                 <td style="padding: 12px 16px; font-weight: bold;">Delivery Speed</td>
                 <td style="padding: 12px 16px; color: #16a34a; font-weight: bold;">Instant (&lt; 1s via Link)</td>
                 <td style="padding: 12px 16px; color: #78716c;">Requires app install</td>
-                <td style="padding: 12px 16px; color: #78716c;">3–7 days mail transit</td>
+                <td style="padding: 12px 16px; color: #78716c;">3 to 7 days mail transit</td>
               </tr>
               <tr style="border-bottom: 1px solid #f5f5f4;">
                 <td style="padding: 12px 16px; font-weight: bold;">Privacy</td>
@@ -1207,7 +1207,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
           </article>
           <article style="background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 20px;">
             <h2 style="font-size: 18px; font-weight: bold; font-family: serif; margin-bottom: 8px;">Encouragement &amp; Comfort</h2>
-            <p style="font-size: 14px; color: #57534e;">"Take every hour at your own gentle pace. You are never walking through a heavy season alone—sending strength, patience, and sincere care across the distance."</p>
+            <p style="font-size: 14px; color: #57534e;">"Take every hour at your own gentle pace. You are never walking through a heavy season alone. Sending strength, patience, and sincere care across the distance."</p>
             <a href="/templates/get-well" style="font-size: 12px; color: #047857; font-weight: bold;">Browse Get Well Cards →</a>
           </article>
         </section>

@@ -226,7 +226,7 @@ export default function BlogPost() {
           <p className="text-xs text-stone-300 font-light leading-relaxed">
             {isHolidayGuide
               ? 'Pick Santa, Rudolph, or Evergreen Pines, customize your heartfelt wish, and share a crisp /c/ short link over WhatsApp, iMessage, or SMS.'
-              : 'Craft an interactive greeting card with tactile wax seals, gentle music, and instant short links—100% free with zero sign-up.'}
+              : 'Craft an interactive greeting card with tactile wax seals, gentle music, and instant short links. Free with zero sign-up.'}
           </p>
         </div>
         <div className="flex flex-wrap gap-2.5 shrink-0">

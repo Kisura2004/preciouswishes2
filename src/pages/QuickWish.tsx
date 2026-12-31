@@ -174,7 +174,7 @@ export default function QuickWish() {
             Send a Quick Wish Online Free
           </h1>
           <p className="text-xs sm:text-sm text-stone-500 font-light max-w-lg mx-auto leading-relaxed">
-            Pick a celebration vibe, choose a design, and share an instant 3D gift-box wish with music and confetti—no sign-up needed.
+            Pick a celebration vibe, choose a design, and share an instant 3D gift-box wish with music and confetti. No sign-up needed.
           </p>
         </div>
       </section>
@@ -192,7 +192,7 @@ export default function QuickWish() {
                   <span className="w-5 h-5 rounded-md bg-stone-900 text-white flex items-center justify-center text-[10px] font-bold">1</span>
                   <span>Names</span>
                 </span>
-                <span className="text-[11px] text-stone-400 font-light">Both optional — leave blank to send anonymously</span>
+                <span className="text-[11px] text-stone-400 font-light">Both optional, leave blank to send anonymously</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

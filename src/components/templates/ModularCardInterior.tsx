@@ -950,7 +950,7 @@ export const ModularCardInterior: React.FC<ModularCardInteriorProps> = ({
               2027
             </h1>
             <p className={`font-serif text-stone-600 font-light tracking-wide pt-1 pb-2 sm:pb-3 ${isMini ? 'text-[5px] line-clamp-1' : 'text-[8px] sm:text-xs'}`}>
-              {activeHeadline} — {activeMessage}
+              {activeHeadline}: {activeMessage}
             </p>
           </div>
 

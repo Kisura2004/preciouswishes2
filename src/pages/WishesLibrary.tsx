@@ -140,7 +140,7 @@ const WISHES_DATABASE: WishQuote[] = [
     occasionLabel: 'Birthday',
     tone: 'humorous',
     title: 'Aged to Absolute Perfection',
-    message: 'Happy Birthday! Don’t think of it as getting older — think of it as leveling up in life with maximum charisma and minimum patience for nonsense! Cheers to another year of unforgettable adventures!'
+    message: 'Happy Birthday! Don’t think of it as getting older. Think of it as leveling up in life with maximum charisma and minimum patience for nonsense! Cheers to another year of unforgettable adventures!'
   },
   {
     id: 'bday_3',

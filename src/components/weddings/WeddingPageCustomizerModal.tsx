@@ -231,7 +231,7 @@ export default function WeddingPageCustomizerModal({
         <div className="px-5 py-3.5 border-b border-stone-200 flex items-center justify-between gap-4 bg-[#FAF8F4] shrink-0">
           <div className="min-w-0">
             <h3 className="text-base sm:text-lg font-serif font-bold text-stone-900 truncate">
-              Customize Wedding Page — {coupleNames || wedding.couple_names}
+              Customize Wedding Page: {coupleNames || wedding.couple_names}
             </h3>
             <p className="text-[11px] text-stone-500 font-mono truncate">
               /{wedding.slug} • Changes appear live in the preview

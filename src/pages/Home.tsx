@@ -396,7 +396,7 @@ export default function Home() {
               </h1>
               
               <p className="text-sm sm:text-base text-stone-200/90 font-light max-w-xl mx-auto leading-relaxed">
-                Pick a template or send a 10-second gift box with 3D envelope physics, gentle music, and a short share link—free with zero sign-up.
+                Pick a template or send a 10-second gift box with 3D envelope physics, gentle music, and a short share link. Free with zero sign-up.
               </p>
             </div>
             
@@ -466,7 +466,7 @@ export default function Home() {
             <div className="space-y-1">
               <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-800">2. Fastest (10s)</span>
               <h2 className="text-base font-serif font-bold text-stone-900 group-hover:text-amber-800 transition">10-Second Quick Wish</h2>
-              <p className="text-xs text-stone-500 font-light leading-relaxed">No canvas editor—pick a vibe, type a note, and share a 3D gift box.</p>
+              <p className="text-xs text-stone-500 font-light leading-relaxed">No canvas editor. Pick a vibe, type a note, and share a 3D gift box.</p>
             </div>
             <ArrowRight size={16} className="text-stone-400 group-hover:text-amber-700 mt-1 shrink-0" />
           </Link>
@@ -779,7 +779,7 @@ export default function Home() {
               Digital Stationery Made to Feel Personal
             </h2>
             <p className="text-xs sm:text-sm text-stone-600 font-light leading-relaxed max-w-2xl">
-              PreciousWishes pairs portrait stationery, 3D wax-seal envelopes, and gentle melodies into lightweight links that open directly in any browser&mdash;free and private with no login required.
+              PreciousWishes pairs portrait stationery, 3D wax-seal envelopes, and gentle melodies into lightweight links that open directly in any browser, free and private with no login required.
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-2 text-xs font-bold">
               <Link to="/templates" className="text-amber-800 hover:text-amber-950 underline">

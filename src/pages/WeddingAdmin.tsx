@@ -415,7 +415,7 @@ export default function WeddingAdmin() {
 
       // Sheet 1: Summary & Analytics
       const summaryRows: Array<Array<string | number>> = [
-        ['PreciousWeddings — RSVP Summary & Analytics', ''],
+        ['PreciousWeddings: RSVP Summary and Analytics', ''],
         ['Couple', wedding.couple_names],
         ['Event Date', wedding.event_date || ''],
         ['Venue', wedding.venue_name || ''],
@@ -789,7 +789,7 @@ export default function WeddingAdmin() {
                 <span>Wedding Invitation System Published</span>
               </div>
               <h2 className="text-xl font-serif font-bold">
-                {createdBanner.couple_names} — {createdBanner.stats.totalGuests} Guests ({createdBanner.stats.totalReservedSeats} Reserved Seats)
+                {createdBanner.couple_names}: {createdBanner.stats.totalGuests} Guests ({createdBanner.stats.totalReservedSeats} Reserved Seats)
               </h2>
               <p className="text-xs text-[#D5DFDA] font-mono">
                 {typeof window !== 'undefined' ? window.location.origin : 'https://preciouswishes.com'}/{createdBanner.slug}
@@ -865,7 +865,7 @@ export default function WeddingAdmin() {
                     Card Creation Analytics
                   </h2>
                   <p className="text-[11px] text-stone-500">
-                    Aggregate totals only — private messages, names, and links are never displayed.
+                    Aggregate totals only. Private messages, names, and links are never displayed.
                   </p>
                 </div>
                 <button
@@ -1570,7 +1570,7 @@ export default function WeddingAdmin() {
                         Ornamental Pattern Reveal (Default)
                       </div>
                       <p className="text-[11px] text-stone-500 leading-relaxed">
-                        Parting cultural filigree doors matching the chosen theme. Zero image payload — instant load on all mobile networks.
+                        Parting cultural filigree doors matching the chosen theme. Zero image payload, instant load on all mobile networks.
                       </p>
                     </div>
                   </button>
@@ -1707,7 +1707,7 @@ export default function WeddingAdmin() {
                 </div>
                 <div className="text-sm font-semibold text-stone-900">
                   {uploadedFileName
-                    ? `Loaded "${uploadedFileName}" — Drop another file to replace`
+                    ? `Loaded "${uploadedFileName}". Drop another file to replace`
                     : 'Drop Excel or CSV file here, or click to browse'}
                 </div>
                 <p className="text-xs text-stone-500 mt-1">
@@ -1779,7 +1779,7 @@ export default function WeddingAdmin() {
             <div className="px-6 py-4 border-b border-stone-200 flex items-center justify-between gap-4">
               <div>
                 <h3 className="text-lg font-serif font-bold text-stone-900">
-                  {inspectModal.wedding.couple_names} — Guest List &amp; Seating
+                  {inspectModal.wedding.couple_names}: Guest List &amp; Seating
                 </h3>
                 <p className="text-xs text-stone-500">
                   {inspectModal.wedding.stats.attendingHeads} confirmed seats • {inspectModal.guests.length} parties

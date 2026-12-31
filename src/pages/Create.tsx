@@ -326,7 +326,7 @@ export default function Create() {
         {
           "@context": "https://schema.org",
           "@type": "SoftwareApplication",
-          "name": "Card Studio Builder - Free Online E-Cards",
+          "name": "Card Studio Builder: Free Online E-Cards",
           "description": "Create, customize, and deliver bespoke digital greeting cards with music and 3D animations.",
           "image": "https://preciouswishes.com/preview-banner.png",
           "applicationCategory": "DesignApplication",
@@ -1854,7 +1854,7 @@ export default function Create() {
                         Personalize Your Card
                       </h4>
                       <p className="text-[11px] text-stone-500 font-normal mt-0.5 leading-relaxed">
-                        Type your names, headline, and message below—updates appear live on the card. Click any text or photo on the card to drag or restyle.
+                        Type your names, headline, and message below. Updates appear live on the card. Click any text or photo on the card to drag or restyle.
                       </p>
                     </div>
 
@@ -2019,7 +2019,7 @@ export default function Create() {
                                 ensureStudioFontsLoaded();
                                 setDesign(prev => applyCuratedThemeToDesign(prev, theme.id as CuratedThemeId));
                               }}
-                              title={`${theme.name} — ${theme.tagline}`}
+                              title={`${theme.name}: ${theme.tagline}`}
                               className={`flex flex-col items-center gap-1 p-1.5 rounded-xl border transition cursor-pointer ${isSelected
                                 ? 'border-amber-600 bg-white ring-2 ring-amber-400/50 shadow-xs'
                                 : 'border-stone-200 bg-white/70 hover:border-stone-300'
