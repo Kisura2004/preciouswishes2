@@ -73,10 +73,10 @@ export default function TermsOfService() {
           <span>2. Pricing &amp; Advertising Support Model</span>
         </h2>
         <p className="text-xs text-stone-700 font-light leading-relaxed">
-          Standard card templates, audio chimes, and viewing shared cards on PreciousWishes are <strong>100% free of charge with no ads</strong>. We do not require payment or credit card registration for personal greetings. Optional Doodles are supported by a short third-party sponsor ad shown only when you choose to unlock and publish a doodle.
+          Standard card templates, audio chimes, Doodles and viewing shared cards on PreciousWishes are <strong>free of charge with no ads on shared card pages</strong>. We do not require payment or credit card registration for personal greetings.
         </p>
         <p className="text-xs text-stone-700 font-light leading-relaxed">
-          Standard templates, wedding invitations, and opened greeting cards remain ad-free. You acknowledge and agree that opting into the ad-supported Doodles unlock flow involves loading a third-party sponsor clip or link under that partner&apos;s own terms and privacy practices.
+          PreciousWeddings wedding invitations on <code>/weddings</code> remain ad-free. Public pages may display Google AdSense advertising to support free cards, as described in our Privacy Policy.
         </p>
       </section>
 

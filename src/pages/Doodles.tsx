@@ -209,7 +209,7 @@ const DOODLE_FAQS = [
   },
   {
     q: 'Is Doodles free to share?',
-    a: 'Yes. Drawing is free. Watch one short sponsor clip per doodle draft to unlock and generate your private share link.',
+    a: 'Yes. Drawing and sharing a doodle are free with no sign-up required.',
   },
   {
     q: 'Are shared doodle links private?',
@@ -282,7 +282,7 @@ export default function Doodles() {
             url: 'https://preciouswishes.com/doodles',
             image: 'https://preciouswishes.com/og-doodles.png',
             description:
-              'Draw cheerful doodles, cute sketches, and sweet notes with an optional MP3 song, then share a private reveal link on WhatsApp after a short sponsor clip unlock.',
+              'Draw cheerful doodles, cute sketches, and sweet notes with an optional MP3 song, then share a private reveal link on WhatsApp.',
             applicationCategory: 'DesignApplication',
             operatingSystem: 'Web Browser',
             isAccessibleForFree: true,
@@ -298,7 +298,7 @@ export default function Doodles() {
               priceCurrency: 'USD',
               availability: 'https://schema.org/InStock',
               description:
-                'Free to draw; private share link unlocked via a short sponsor clip per doodle draft.',
+                'Free to draw and share with no sign-up required.',
             },
           },
           {
@@ -360,7 +360,7 @@ export default function Doodles() {
   const [shareError, setShareError] = useState<string>('');
   const [copied, setCopied] = useState<boolean>(false);
 
-  // Rewarded ad unlock state (persisted per draftId so users watch only once per doodle)
+  // Confirm-to-publish unlock state (persisted per draftId so users confirm only once per doodle)
   const [draftId] = useState<string>(() => getOrCreateDraftId());
   const [isUnlocked, setIsUnlocked] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
@@ -909,7 +909,7 @@ export default function Doodles() {
           </span>
           {!sharedSlug && (
             <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border border-amber-300 bg-amber-100 text-amber-900">
-              {isUnlocked ? 'Unlocked' : 'Free • Short Ad'}
+              {isUnlocked ? 'Ready' : 'Free'}
             </span>
           )}
         </div>

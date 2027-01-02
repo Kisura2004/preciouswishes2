@@ -50,7 +50,7 @@ export default function Footer() {
               </span>
             </Link>
             <p className="text-xs text-stone-500 font-light leading-relaxed max-w-sm">
-              Handcrafted 3D digital greeting cards and Quick Wish are free with zero sign-up. Doodles unlock via a short sponsor clip, and PreciousWeddings offers bespoke digital wedding invitations.
+              Handcrafted 3D digital greeting cards, Quick Wish and Doodles are free with zero sign-up and no ads on shared card pages. PreciousWeddings offers bespoke digital wedding invitations.
             </p>
           </div>
 

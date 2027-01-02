@@ -158,17 +158,17 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
   },
   '/quick': {
     title: 'Send a Quick Wish Online Free',
-    description: 'Send a quick wish with a celebratory vibe, short note, and instant 3D gift-box link on WhatsApp or SMS. Standard cards & Quick Wish are free with no sign-up; Doodles unlock after one short sponsor clip; PreciousWeddings is paid.'
+    description: 'Send a quick wish with a celebratory vibe, short note and instant 3D gift-box link on WhatsApp or SMS. Standard cards, Quick Wish and Doodles are free with no sign-up.'
   },
   '/quick-wish': {
     title: 'Send a Quick Wish Online Free',
-    description: 'Send a quick wish with a celebratory vibe, short note, and instant 3D gift-box link on WhatsApp or SMS. Standard cards & Quick Wish are free with no sign-up; Doodles unlock after one short sponsor clip; PreciousWeddings is paid.',
+    description: 'Send a quick wish with a celebratory vibe, short note and instant 3D gift-box link on WhatsApp or SMS. Standard cards, Quick Wish and Doodles are free with no sign-up.',
     canonicalPath: '/quick',
     noindex: true
   },
   '/send-wish': {
     title: 'Send a Quick Wish Online Free',
-    description: 'Send a quick wish with a celebratory vibe, short note, and instant 3D gift-box link on WhatsApp or SMS. Standard cards & Quick Wish are free with no sign-up; Doodles unlock after one short sponsor clip; PreciousWeddings is paid.',
+    description: 'Send a quick wish with a celebratory vibe, short note and instant 3D gift-box link on WhatsApp or SMS. Standard cards, Quick Wish and Doodles are free with no sign-up.',
     canonicalPath: '/quick',
     noindex: true
   },
@@ -397,7 +397,7 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
   },
   '/pricing': {
     title: 'Pricing: Free Cards & PreciousWeddings',
-    description: 'Standard 3D greeting cards and Quick Wish are free with no ads. Doodles use one short sponsor clip. PreciousWeddings invites are LKR 2,500 for up to 100 guests.',
+    description: 'Standard 3D greeting cards, Quick Wish and Doodles are free with no ads on shared card pages. PreciousWeddings invites are LKR 2,500 for up to 100 guests.',
     noindex: true
   },
   '/about': {
@@ -712,7 +712,7 @@ export function getBlogSeoTitle(slug: string, fallbackTitle: string): string {
 const COMMON_FAQS = [
   {
     q: "Is PreciousWishes free to use?",
-    a: "Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles use a short sponsor clip. PreciousWeddings (/weddings) offers bespoke digital wedding invitations at LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp."
+    a: "Standard 3D greeting cards, Quick Wish and Doodles are free with zero sign-up and no ads on shared card pages. PreciousWeddings (/weddings) offers bespoke digital wedding invitations at LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp."
   },
   {
     q: "Do recipients need an app or account?",
@@ -752,7 +752,7 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
           "height": 192
         },
         "image": `${BASE_APEX_URL}/preview-banner.png`,
-        "description": "PreciousWishes offers free 3D greeting cards and Quick Wish with zero sign-up, Doodles via a short sponsor clip, and PreciousWeddings digital wedding invitations at LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.",
+        "description": "PreciousWishes offers free 3D greeting cards, Quick Wish and Doodles with zero sign-up, and PreciousWeddings digital wedding invitations at LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.",
         "contactPoint": {
           "@type": "ContactPoint",
           "email": "hello@preciouswishes.com",
@@ -1310,7 +1310,7 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
       "name": "PreciousWishes Doodles: Cheerful Drawing Card Maker",
       "url": `${BASE_APEX_URL}/doodles`,
       "image": `${BASE_APEX_URL}/og-doodles.png`,
-      "description": "Draw cheerful doodles, cute sketches, and sweet notes with an optional MP3 song, then share a private reveal link on WhatsApp after a short sponsor clip unlock.",
+      "description": "Draw cheerful doodles, cute sketches, and sweet notes with an optional MP3 song, then share a private reveal link on WhatsApp.",
       "applicationCategory": "DesignApplication",
       "operatingSystem": "Web Browser",
       "isAccessibleForFree": true,
@@ -1321,7 +1321,7 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
         "price": "0",
         "priceCurrency": "USD",
         "availability": "https://schema.org/InStock",
-        "description": "Free to draw; private share link unlocked via a short sponsor clip per doodle draft."
+        "description": "Free to draw and share with no sign-up required."
       }
     });
     schemas.push({
@@ -1357,7 +1357,7 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
           "name": "Is Doodles free to share?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Drawing is free. Watch one short sponsor clip per doodle draft to unlock and generate your private share link."
+            "text": "Yes. Drawing and sharing a doodle are free with no sign-up required."
           }
         },
         {
@@ -1415,7 +1415,7 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
           "name": "Is the hand written card free to share?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Creating your card is free. Watch one short sponsor clip per card draft to unlock and generate your private share link."
+            "text": "Yes. Creating and sharing your card are free with no sign-up required."
           }
         },
         {
@@ -1487,7 +1487,7 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
           "name": "How much does PreciousWishes cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Standard 3D greeting cards and Quick Wish are free with no ads and zero sign-up. Doodles use one short sponsor clip per draft. PreciousWeddings digital wedding invitations on /weddings are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp."
+            "text": "Standard 3D greeting cards, Quick Wish and Doodles are free with zero sign-up and no ads on shared card pages. PreciousWeddings digital wedding invitations on /weddings are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp."
           }
         },
         {

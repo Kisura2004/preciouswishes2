@@ -117,7 +117,7 @@ export const KEYWORD_CONFIGS_SERVER: Record<string, KeywordServerConfig> = {
       { title: "Keep Mobile Reading Comfortable", desc: "Aim for 25 to 70 words of focused, meaningful sentiment so your message can be enjoyed in a single unhurried view on smartphone screens." }
     ],
     faqs: [
-      { q: "Is this greeting card generator free?", a: "Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles use a short sponsor clip, and PreciousWeddings offers bespoke digital wedding invitations at LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp." },
+      { q: "Is this greeting card generator free?", a: "Standard 3D greeting cards, Quick Wish and Doodles are free with zero sign-up and no ads on shared card pages. PreciousWeddings offers bespoke digital wedding invitations at LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp." },
       { q: "How do shareable links work for sending greeting cards?", a: "When you finalize your card, we encode your design parameters into an ultra-short link. Anyone who taps the link sees an interactive 3D unboxing envelope animation directly in their browser without installing an app." },
       { q: "Do you store our personal messages or card data?", a: "Shared card data is stored solely to serve your private unlisted share link (marked noindex), is never sold, and is never publicly indexed. Legacy URL-encoded links also continue working directly in the browser." },
       { q: "Can I add custom background music to the card?", a: "Yes! You can choose from our ambient procedural soundscapes or upload your own favorite MP3 audio track to give your card a truly personal soundtrack." }
@@ -189,7 +189,7 @@ export const KEYWORD_CONFIGS_SERVER: Record<string, KeywordServerConfig> = {
   "quick": {
     badge: "Instant Quick Wish Sender • Zero Sign-Up",
     h1: "Send a Quick Wish Online Free",
-    subtitle: "Want to send a quick wish in 10 seconds? Pick a celebratory vibe, add a short note, and get an instant 3D gift-box link for WhatsApp, iMessage, or SMS. Standard cards and Quick Wish are free with no sign-up; Doodles unlock after one short sponsor clip; PreciousWeddings is paid.",
+    subtitle: "Want to send a quick wish in 10 seconds? Pick a celebratory vibe, add a short note, and get an instant 3D gift-box link for WhatsApp, iMessage, or SMS. Standard cards, Quick Wish and Doodles are free with no sign-up.",
     lead: "PreciousWishes Quick Wish is built for spontaneous kindness. Celebrate birthdays with party horns, send good-luck confetti, or brighten a friend's afternoon with a 3D unwrapping gift box they can open right in their mobile browser.",
     wishes: [
       "Sending you a quick wish full of positive energy, sunshine, and smiles today!",
@@ -203,7 +203,7 @@ export const KEYWORD_CONFIGS_SERVER: Record<string, KeywordServerConfig> = {
     ],
     faqs: [
       { q: "How do I send a quick wish online on PreciousWishes?", a: "Go to PreciousWishes.com/quick, pick a vibe (Birthday, Cheer Up, Good Luck, Daily Sunshine, or Super Proud), customize your message, and copy your instant 3D wish link." },
-      { q: "Is PreciousWishes Quick Wish free and without sign-up?", a: "Yes. Standard cards and Quick Wish are free with no sign-up, Doodles use one short sponsor clip, and PreciousWeddings is LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp." }
+      { q: "Is PreciousWishes Quick Wish free and without sign-up?", a: "Yes. Standard cards, Quick Wish and Doodles are free with no sign-up, and PreciousWeddings is LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp." }
     ]
   },
   "wish-friends": {
@@ -331,7 +331,7 @@ export const KEYWORD_CONFIGS_SERVER: Record<string, KeywordServerConfig> = {
   "holiday-cards": {
     badge: "New Year 2027 and Seasonal Cards",
     h1: "Free Seasonal and New Year E-Cards",
-    subtitle: "Send New Year 2027 and seasonal e-cards with animated wax-seal envelopes, calm melodies and instant WhatsApp short links. Standard 3D cards and Quick Wish are free with zero sign-up, Doodles use a short sponsor clip, and PreciousWeddings invites are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.",
+    subtitle: "Send New Year 2027 and seasonal e-cards with animated wax-seal envelopes, calm melodies and instant WhatsApp short links. Standard 3D cards, Quick Wish and Doodles are free with zero sign-up, and PreciousWeddings invites are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.",
     lead: "Bridge distances across cities and time zones with New Year 2027 and seasonal greeting cards. Choose midnight navy letterpress or warm cotton ivory cardstock paired with calm chimes.",
     wishes: [
       "Happy New Year 2027. Wishing you fresh beginnings, good health and joyful days worth remembering.",
@@ -390,7 +390,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
       <div style="max-width: 1000px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px;">
         <div>
           <h3 style="color: #1c1917; font-size: 16px; font-weight: bold; margin-bottom: 8px;">PreciousWishes</h3>
-          <p style="max-width: 320px; font-size: 12px; line-height: 1.6;">Standard 3D digital greeting cards and Quick Wish are free with zero sign-up. Doodles unlock via a short sponsor clip, and PreciousWeddings offers bespoke digital wedding invitations.</p>
+          <p style="max-width: 320px; font-size: 12px; line-height: 1.6;">Handcrafted 3D digital greeting cards, Quick Wish and Doodles are free with zero sign-up and no ads on shared card pages. PreciousWeddings offers bespoke digital wedding invitations.</p>
         </div>
         <div>
           <h4 style="color: #1c1917; font-size: 13px; font-weight: bold; margin-bottom: 8px;">Quick Links</h4>
@@ -427,7 +427,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
           Handcrafted Digital Greeting Cards
         </h1>
         <p style="font-size: 17px; color: #57534e; text-align: center; max-width: 800px; margin: 0 auto 36px; font-weight: 300;">
-          PreciousWishes is a greeting card generator and online wish maker. Design personalized 3D folding cards, birthday wishes, congratulations cards and holiday greetings with gentle ambient music and instant short links. Standard cards are free with zero sign-up, Doodles use a short sponsor clip, and PreciousWeddings invites are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.
+          PreciousWishes is a greeting card generator and online wish maker. Design personalized 3D folding cards, birthday wishes, congratulations cards and seasonal greetings with gentle ambient music and instant short links. Standard cards, Quick Wish and Doodles are free with zero sign-up, and PreciousWeddings invites are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.
         </p>
 
         <!-- TOP KEYWORD LANDING SHORTCUTS -->
@@ -510,7 +510,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
           <div style="display: flex; flex-direction: column; gap: 14px; font-size: 14px; color: #44403c;">
             <div>
               <h3 style="font-size: 16px; font-weight: bold; color: #1c1917; margin: 0 0 4px 0;">Is PreciousWishes free to use?</h3>
-              <p style="margin: 0;">Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles use a short sponsor clip. PreciousWeddings (/weddings) offers bespoke digital wedding invitations at LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.</p>
+              <p style="margin: 0;">Standard 3D greeting cards, Quick Wish and Doodles are free with zero sign-up and no ads on shared card pages. PreciousWeddings (/weddings) offers bespoke digital wedding invitations at LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.</p>
             </div>
             <div>
               <h3 style="font-size: 16px; font-weight: bold; color: #1c1917; margin: 0 0 4px 0;">Do recipients need an app or account?</h3>
@@ -698,22 +698,45 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
       ${headerHtml}
       <main style="max-width: 800px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
         <h1 style="font-size: 36px; font-weight: 300; text-align: center; font-family: serif; margin-bottom: 16px;">About PreciousWishes</h1>
-        <p style="font-size: 16px; color: #57534e; text-align: center; margin-bottom: 32px;">Reimagining digital greetings through beautiful physical-style physics, bespoke typography, and peaceful musical landscapes.</p>
+        <p style="font-size: 16px; color: #57534e; text-align: center; margin-bottom: 32px;">Restoring warmth, tactile craft and simple private sharing to online greeting cards.</p>
 
         <section style="margin-bottom: 32px;">
-          <h2 style="font-size: 22px; font-weight: bold; font-family: serif; margin-bottom: 12px;">Our Mission & Design Philosophy</h2>
-          <p>The physical greeting card is an ancient and precious piece of human interaction. It holds texture, is sealed in an envelope, and represents deliberate offline effort. Early web electronic cards turned this beautiful art into spam-ridden pages full of trackers and low-resolution graphics.</p>
-          <p>PreciousWishes was born out of a simple desire to restore craftsmanship to online greetings. By combining high-fidelity 3D skeuomorphic envelope opening physics with gentle background synthesizer melodies, we create an intimate digital space that matches the emotion and weight of physical delivery.</p>
+          <h2 style="font-size: 22px; font-weight: bold; font-family: serif; margin-bottom: 12px;">Our Story &amp; Philosophy</h2>
+          <p>The physical greeting card is a cherished way to mark birthdays, anniversaries, gratitude and hard days. Online cards often lost that feeling behind popups, accounts and crowded pages. PreciousWishes combines 3D envelope physics, gentle browser-generated audio and clean private links so sending a note online feels deliberate and personal.</p>
         </section>
 
         <section style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px; margin-bottom: 32px;">
-          <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 16px;">Our Core Pillars</h2>
+          <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 16px;">Core Pillars</h2>
           <ul style="padding-left: 20px; line-height: 2;">
-            <li><strong>Privacy First:</strong> Zero forced registration, private unlisted share links (noindex), and third-party cookies only on optional Doodles.</li>
-            <li><strong>No Aggressive Ads:</strong> Clean, high-contrast layouts that honor the emotional dignity of your written wishes.</li>
-            <li><strong>Procedural Web Audio Soundscapes:</strong> Dynamic ambient chimes and piano chords that encourage unhurried focus.</li>
-            <li><strong>Universal Device Support:</strong> Native WebGL and HTML5 execution across iOS, Android, macOS, Windows, and Linux.</li>
+            <li><strong>Zero-Signup Privacy:</strong> No user accounts required. Shared card links stay unlisted and marked noindex, nofollow.</li>
+            <li><strong>Three.js 3D Envelope Physics:</strong> Folding card and wax seal opening rendered in the browser with no app download.</li>
+            <li><strong>Procedural Web Audio:</strong> Gentle chimes and melodies generated directly in the browser with no audio trackers.</li>
+            <li><strong>Simple Access:</strong> Standard cards, Quick Wish and Doodles are free. PreciousWeddings invitations on /weddings are LKR 2,500 for up to 100 guests.</li>
           </ul>
+        </section>
+
+        <section id="creator" style="background: #ffffff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 28px; margin-bottom: 32px;">
+          <h2 style="font-size: 24px; font-weight: bold; font-family: serif; margin-bottom: 8px;">About the Creator</h2>
+          <p style="font-size: 13px; color: #57534e; margin-top: 0;"><strong>Kisura N. Wijeweera</strong> · Independent Software Developer &amp; Designer · [KISURA: add your city], Sri Lanka</p>
+
+          <h3 style="font-size: 18px; font-weight: bold; font-family: serif; margin-top: 20px; margin-bottom: 8px;">Who runs PreciousWishes</h3>
+          <p>My name is <strong>Kisura N. Wijeweera</strong>, and I am an independent software developer and designer living in [KISURA: add your city], Sri Lanka. PreciousWishes is a solo project. There is no large agency, investor board or separate editorial department behind it. I design the card layouts, write the code, publish the articles, test the mobile experience and answer reader messages myself.</p>
+          <p>[KISURA: add 2 or 3 sentences about your background, what you study or work on, and what led you to build web tools.]</p>
+
+          <h3 style="font-size: 18px; font-weight: bold; font-family: serif; margin-top: 20px; margin-bottom: 8px;">Why I built it</h3>
+          <p>Sending a greeting card online often felt frustrating. Many card sites asked people to register an account, hand over contact lists or click through noisy popups just to say happy birthday or thank you. PreciousWishes started as a simpler alternative where anyone can open the page, write a genuine note, pick a thoughtful design and share a private link on WhatsApp, iMessage or SMS within a minute.</p>
+          <p>[KISURA: add your story here about the first card, person or moment that inspired PreciousWishes.]</p>
+
+          <h3 style="font-size: 18px; font-weight: bold; font-family: serif; margin-top: 20px; margin-bottom: 8px;">How templates and articles are made</h3>
+          <p>Every card template is built directly in code using React, TypeScript, Tailwind CSS and custom SVG and CSS styling. The envelope opening motion uses real-time 3D rendering with Three.js, and the chimes and background melodies are generated in the browser with the Web Audio API rather than heavy external audio trackers. Before a new card goes live, I check how the typography, margins, contrast and buttons look on narrow phones and wider desktop screens.</p>
+          <p>The articles and wording guides in the blog are written from scratch by me. That includes English wishes alongside Sri Lankan occasion pages in Sinhala and Tamil, such as Avurudu, Vesak and Thai Pongal notes. I aim for plain, warm language that reads like something a real person would actually send to family or a friend. [KISURA: add anything about how you draft or double-check Sinhala, Tamil or English wording.]</p>
+
+          <h3 style="font-size: 18px; font-weight: bold; font-family: serif; margin-top: 20px; margin-bottom: 8px;">How sharing and privacy work</h3>
+          <p>You do not need an account, password or email address to make or open a standard card. When you finish a card, PreciousWishes creates a short, unlisted <code>/c/</code> link. Shared card pages carry <code>noindex, nofollow</code> instructions in both HTML meta tags and HTTP headers so search engines keep personal notes out of public results. Legacy URL-encoded links also continue working directly in the browser.</p>
+          <p>Shared card data is stored solely to render your private link and is never sold. There are no ads on shared card pages, and PreciousWeddings invitations on <code>/weddings</code> remain ad-free. Public browsing pages may show Google AdSense ads to help cover hosting and keep the card studio free for everyone. Read the full details on our <a href="/privacy-policy" style="color: #92400e; font-weight: bold;">Privacy Policy</a> page.</p>
+
+          <h3 style="font-size: 18px; font-weight: bold; font-family: serif; margin-top: 20px; margin-bottom: 8px;">How to get in touch</h3>
+          <p>If you spot a bug, want to suggest a template or language, need help with a PreciousWeddings invitation or have a privacy question, email me directly at <a href="mailto:hello@preciouswishes.com" style="color: #92400e; font-weight: bold;">hello@preciouswishes.com</a>, message me on WhatsApp at <a href="https://wa.me/94783790678" target="_blank" rel="noopener noreferrer" style="color: #92400e; font-weight: bold;">+94 78 379 0678</a>, or find my public work on <a href="https://github.com/Kisura2004" target="_blank" rel="noopener noreferrer" style="color: #92400e; font-weight: bold;">GitHub</a>. You can also visit the <a href="/contact" style="color: #92400e; font-weight: bold;">Contact page</a> for more details.</p>
         </section>
       </main>
       ${footerHtml}
@@ -762,7 +785,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
             </h1>
             <p style="font-size: 15px; color: #57534e; margin-bottom: 14px;">${currentPost.description}</p>
             <div style="font-size: 13px; color: #78716c; margin-bottom: 24px; border-bottom: 1px solid #e7e5e4; padding-bottom: 16px;">
-              By <strong>${currentPost.author}</strong> • ${currentPost.date} • ${currentPost.readTime}
+              By <a href="/editorial-policy#author-bio" style="color: #92400e; font-weight: bold; text-decoration: underline;">${currentPost.author}</a> • ${currentPost.date} • ${currentPost.readTime}
             </div>
 
             ${headings.length >= 2 ? `
@@ -780,8 +803,8 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
 
             <!-- AUTHOR BIO BOX -->
             <div style="margin-top: 40px; padding: 24px; background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 16px;">
-              <h3 style="font-size: 15px; font-weight: bold; color: #1c1917; margin: 0 0 6px 0;">Written by ${currentPost.author}</h3>
-              <p style="font-size: 13px; color: #6b7280; margin: 0; line-height: 1.6;">Contributing Writer &amp; Researcher at the PreciousWishes Editorial Desk. Dedicated to interpersonal communication, digital keepsake craftsmanship, and emotional well-being across life's milestones.</p>
+              <h3 style="font-size: 15px; font-weight: bold; color: #1c1917; margin: 0 0 6px 0;">Written by <a href="/editorial-policy#author-bio" style="color: #92400e; text-decoration: underline;">${currentPost.author}</a></h3>
+              <p style="font-size: 13px; color: #6b7280; margin: 0; line-height: 1.6;">Independent software developer and designer in Sri Lanka who builds PreciousWishes, designs its card templates and writes its guides. <a href="/editorial-policy#author-bio" style="color: #92400e; font-weight: 600; text-decoration: underline;">Read full bio and editorial policy.</a></p>
             </div>
 
             ${currentPost.faqs && currentPost.faqs.length > 0 ? `
@@ -1033,13 +1056,30 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
       ${headerHtml}
       <main style="max-width: 800px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
         <h1 style="font-size: 36px; font-weight: 300; text-align: center; font-family: serif; margin-bottom: 16px;">Get in Touch</h1>
-        <p style="font-size: 16px; color: #57534e; text-align: center; margin-bottom: 32px;">Have questions, feature suggestions, or need assistance with digital e-cards? We are here to help.</p>
+        <p style="font-size: 16px; color: #57534e; text-align: center; margin-bottom: 32px;">PreciousWishes is run directly by Kisura N. Wijeweera in Sri Lanka. Whether you have a question about a card link, want to report a technical problem or need a PreciousWeddings invitation, you can email or message on WhatsApp.</p>
 
-        <section style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px;">
-          <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 12px;">Get in Touch</h2>
-          <p>Email Support: <strong>hello@preciouswishes.com</strong></p>
-          <p>Response SLA: We respond to user queries within 24 business hours.</p>
-          <p>Topics: Card Customization, Template Requests, Link Sharing, Technical Support, Privacy Queries.</p>
+        <section style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px; margin-bottom: 24px;">
+          <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 12px;">Contact Details</h2>
+          <p><strong>Email:</strong> <a href="mailto:hello@preciouswishes.com" style="color: #92400e; font-weight: bold;">hello@preciouswishes.com</a></p>
+          <p><strong>WhatsApp &amp; Phone:</strong> <a href="https://wa.me/94783790678" target="_blank" rel="noopener noreferrer" style="color: #92400e; font-weight: bold;">+94 78 379 0678</a></p>
+          <p><strong>Location:</strong> [KISURA: add your city], Sri Lanka (Sri Lanka Standard Time, UTC+5:30)</p>
+          <p><strong>Usual Response Time:</strong> [KISURA: confirm your usual reply time, for example 1 to 2 business days]</p>
+        </section>
+
+        <section style="background: #ffffff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px; margin-bottom: 24px;">
+          <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 12px;">How I Can Help</h2>
+          <p>Every message goes directly to the person who builds and maintains the site. There is no automated ticket wall or outsourced call centre. I am happy to hear from readers, senders and couples planning a celebration.</p>
+          <ul style="padding-left: 20px; line-height: 1.9;">
+            <li>Questions about creating, saving or opening a shared <code>/c/</code> card link</li>
+            <li>Bug reports, audio issues or layout glitches on phones and desktops</li>
+            <li>Suggestions for new templates, stickers, music tracks or Sinhala and Tamil wishes</li>
+            <li>PreciousWeddings digital wedding invitation enquiries (LKR 2,500 for up to 100 guests, or custom guest counts on WhatsApp)</li>
+            <li>Corrections to articles or wishes, privacy questions and link removal requests</li>
+            <li>Direct advertising or partnership enquiries</li>
+          </ul>
+          <p>When writing about a technical problem or a card link, please mention your device, browser and the approximate time it happened so I can reproduce and fix it faster. If you want to delete a specific shared card, include the exact <code>/c/</code> link in your message.</p>
+          <p>For PreciousWeddings enquiries, share your wedding date, preferred invitation style (Kandyan, Traditional, Western or Military) and approximate guest count. You can also browse our <a href="/weddings" style="color: #92400e; font-weight: bold;">PreciousWeddings page</a> first to see how invitations and private RSVP work. For general policy details, visit our <a href="/privacy-policy" style="color: #92400e; font-weight: bold;">Privacy Policy</a> or <a href="/editorial-policy" style="color: #92400e; font-weight: bold;">Editorial Policy</a>.</p>
+          <p>For quick answers about free cards, audio uploads and wedding pricing, visit the <a href="/faq" style="color: #92400e; font-weight: bold;">FAQ page</a>.</p>
         </section>
       </main>
       ${footerHtml}
@@ -1052,13 +1092,13 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
       ${headerHtml}
       <main style="max-width: 800px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
         <h1 style="font-size: 36px; font-weight: 300; text-align: center; font-family: serif; margin-bottom: 16px;">Transparent Pricing. Free Cards &amp; Bespoke Weddings.</h1>
-        <p style="font-size: 16px; color: #57534e; text-align: center; margin-bottom: 32px;">Standard 3D greeting cards and Quick Wish are free with no ads and zero sign-up. Optional Doodles use one short sponsor clip per draft. PreciousWeddings bespoke digital wedding invitations are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.</p>
+        <p style="font-size: 16px; color: #57534e; text-align: center; margin-bottom: 32px;">Standard 3D greeting cards, Quick Wish and Doodles are free with zero sign-up and no ads on shared card pages. PreciousWeddings bespoke digital wedding invitations are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.</p>
 
         <section style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px;">
           <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 12px;">Pricing Summary</h2>
           <ul style="padding-left: 20px; line-height: 2;">
-            <li>Standard 3D Greeting Cards &amp; Quick Wish: Free ($0), no ads, zero sign-up</li>
-            <li>Doodles (/doodles): Free after one short sponsor clip per doodle draft</li>
+            <li>Standard 3D Greeting Cards &amp; Quick Wish: Free ($0), zero sign-up, no ads on shared card pages</li>
+            <li>Doodles (/doodles): Free to draw and share with zero sign-up</li>
             <li>PreciousWeddings Digital Wedding Invitations (/weddings): LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.</li>
             <li>Shared card data is stored solely to render private unlisted share links (noindex) and never sold</li>
           </ul>
@@ -1074,22 +1114,22 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
       ${headerHtml}
       <main style="max-width: 800px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8; font-size: 14px;">
         <h1 style="font-size: 32px; font-weight: 300; font-family: serif; margin-bottom: 16px;">Privacy Policy &amp; Cookie Disclosures</h1>
-        <p style="font-size: 12px; color: #78716c; margin-bottom: 24px;">Last Updated: December 21, 2026 • Applies to: preciouswishes.com</p>
+        <p style="font-size: 12px; color: #78716c; margin-bottom: 24px;">Last Updated: January 2, 2027 • Applies to: preciouswishes.com</p>
 
         <div style="background: #fef3c7; border: 1px solid #fde68a; border-radius: 12px; padding: 16px; margin-bottom: 24px;">
           <strong style="color: #92400e; font-size: 13px;">Our Core Privacy Commitment:</strong>
-          <p style="font-size: 12px; color: #78350f; margin: 4px 0 0 0; line-height: 1.5;">PreciousWishes requires no accounts and never sells personal information. Shared card data is stored solely to render your private unlisted share link (noindex) and is never publicly indexed. Standard templates, wedding pages, and opened greetings are ad-free; third-party advertising scripts apply only to the optional Doodles unlock feature.</p>
+          <p style="font-size: 12px; color: #78350f; margin: 4px 0 0 0; line-height: 1.5;">PreciousWishes requires no accounts and never sells personal information. Shared card data is stored solely to render your private unlisted share link (noindex) and is never publicly indexed. There are no ads on shared card pages, and PreciousWeddings invitations are ad-free.</p>
         </div>
 
         <h2 style="font-size: 18px; font-weight: bold; margin-top: 24px; color: #1c1917;">1. Zero Registration &amp; Private Share Links</h2>
-        <p>PreciousWishes does not require registration, passwords, or personal profiles. When you generate a short share link, card data is stored solely to render that private, unlisted link (marked noindex so search engines exclude it), is never sold, and is never publicly indexed. Anonymous, non-personal unlock tokens and timestamps are temporarily stored in Supabase solely to verify Doodles unlocks.</p>
+        <p>PreciousWishes does not require registration, passwords, or personal profiles. When you generate a short share link, card data is stored solely to render that private, unlisted link (marked noindex so search engines exclude it), is never sold, and is never publicly indexed. Anonymous, non-personal confirmation tokens and timestamps are temporarily stored in Supabase solely to verify Doodles share requests.</p>
 
-        <h2 style="font-size: 18px; font-weight: bold; margin-top: 24px; color: #1c1917;">2. Third-Party Advertising Partners (Doodles Only)</h2>
-        <p>Standard greeting cards, /weddings pages, and opened shared cards have no ads. Optional third-party advertising partners (such as HilltopAds Video VAST / Direct Link) are loaded solely inside the Doodles unlock feature:</p>
+        <h2 style="font-size: 18px; font-weight: bold; margin-top: 24px; color: #1c1917;">2. Google AdSense and advertising cookies</h2>
+        <p>There are no ads on shared card pages, and PreciousWeddings invitations on /weddings are ad-free. On public pages where advertising is enabled, the following applies:</p>
         <ul style="padding-left: 20px; line-height: 1.8;">
-          <li>Third-party advertising cookies or scripts load only when you choose to unlock Doodles.</li>
-          <li>When opened, the advertising partner may set cookies or receive standard technical signals such as your IP address and browser user agent.</li>
-          <li>You may control cookies in your browser settings or opt out through <a href="https://optout.aboutads.info/" target="_blank" rel="noopener noreferrer" style="color: #d97706; font-weight: bold;">AboutAds.info Choices Portal</a> or the <a href="https://www.networkadvertising.org/choices/" target="_blank" rel="noopener noreferrer" style="color: #d97706; font-weight: bold;">Network Advertising Initiative (NAI)</a>.</li>
+          <li>Third party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites.</li>
+          <li>Google's use of advertising cookies enables it and its partners to serve ads based on visits to this site and other sites.</li>
+          <li>Users can opt out of personalised advertising at <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" style="color: #b45309; font-weight: bold;">https://adssettings.google.com</a> or <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer" style="color: #b45309; font-weight: bold;">www.aboutads.info</a>.</li>
         </ul>
 
         <h2 style="font-size: 18px; font-weight: bold; margin-top: 24px; color: #1c1917;">3. European GDPR &amp; California CCPA Rights</h2>
@@ -1108,13 +1148,13 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
       ${headerHtml}
       <main style="min-height: 75vh; max-width: 800px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8; font-size: 14px;">
         <h1 style="font-size: 32px; font-weight: 300; font-family: serif; margin-bottom: 16px;">Terms of Service &amp; User Agreement</h1>
-        <p style="font-size: 12px; color: #78716c; margin-bottom: 24px;">Last Updated: December 21, 2026</p>
+        <p style="font-size: 12px; color: #78716c; margin-bottom: 24px;">Last Updated: January 2, 2027</p>
 
         <h2 style="font-size: 18px; font-weight: bold; margin-top: 20px;">1. Agreement to Terms</h2>
         <p>By accessing and using PreciousWishes.com, you agree to comply with these Terms of Service and applicable laws. PreciousWishes provides digital e-card creation tools for personal, non-commercial, non-profit, and celebratory communications.</p>
 
         <h2 style="font-size: 18px; font-weight: bold; margin-top: 20px;">2. Pricing &amp; Advertising Support Model</h2>
-        <p>Standard card templates, audio chimes and viewing shared cards on PreciousWishes are free of charge with no ads. Optional Doodles are supported by a short third-party sponsor ad shown only when you choose to share a doodle. PreciousWeddings digital wedding invitations are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.</p>
+        <p>Standard card templates, audio chimes, Doodles and viewing shared cards on PreciousWishes are free of charge with no ads on shared card pages. PreciousWeddings digital wedding invitations are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.</p>
 
         <h2 style="font-size: 18px; font-weight: bold; margin-top: 20px;">3. Intellectual Property Rights &amp; Limited License</h2>
         <p>All template designs, 3D envelope physics engines, and Web Audio synthesizers are proprietary property of PreciousWishes. User-authored messages remain the intellectual property of the author.</p>
@@ -1129,14 +1169,39 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
       ${headerHtml}
       <main style="max-width: 800px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8; font-size: 14px;">
         <h1 style="font-size: 32px; font-weight: 300; font-family: serif; margin-bottom: 16px;">Editorial Policy &amp; Content Curation Standards</h1>
-        <p style="font-size: 12px; color: #78716c; margin-bottom: 24px;">Last Reviewed: December 2026 • Editorial Version 2.8.0</p>
+        <p style="font-size: 12px; color: #78716c; margin-bottom: 24px;">Last Reviewed: January 2027 • Editorial Version 2.9</p>
 
-        <p>PreciousWishes was established to provide thoughtful, beautifully crafted, and culturally resonant digital stationery that elevates how human beings share milestone well-wishes across distances.</p>
+        <section id="author-bio" style="background: #ffffff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px; margin-bottom: 28px;">
+          <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin: 0 0 6px 0;">Author Bio: Kisura N. Wijeweera</h2>
+          <p style="font-size: 12px; color: #78716c; margin: 0 0 10px 0;">Founder, Developer &amp; Writer · [KISURA: add your city], Sri Lanka</p>
+          <p>Kisura N. Wijeweera is an independent software developer and designer in Sri Lanka who builds PreciousWishes, designs its card templates and writes the blog guides and wishes libraries. [KISURA: add 2 or 3 personal details about your background, studies or interests.]</p>
+          <p style="font-size: 13px; margin-bottom: 0;"><a href="/about#creator" style="color: #92400e; font-weight: bold;">Read more on About</a> · <a href="https://github.com/Kisura2004" target="_blank" rel="noopener noreferrer" style="color: #44403c;">GitHub</a> · <a href="mailto:hello@preciouswishes.com" style="color: #44403c;">hello@preciouswishes.com</a></p>
+        </section>
 
-        <h2 style="font-size: 18px; font-weight: bold; margin-top: 20px;">Ongoing Curation &amp; Structural Maintenance</h2>
-        <p>Our editorial and engineering team maintains a strict weekly audit protocol covering browser audio synthesis, 3D envelope kinematics, broken link elimination, and seasonal holiday template refreshes.</p>
+        <h2 style="font-size: 18px; font-weight: bold; margin-top: 20px;">1. Who Writes and Maintains PreciousWishes</h2>
+        <p>PreciousWishes is written, designed and maintained by one person: Kisura N. Wijeweera. There is no anonymous content farm or invented editorial staff. Every article, template, wish library and wording guide on the site is published directly by Kisura, with a focus on clear, warm, practical writing that sounds like something you would genuinely send to someone you care about.</p>
+        <p>For cultural and multilingual pages, such as the English, Sinhala and Tamil wishes libraries, clarity and natural phrasing matter more than word count. [KISURA: add a line on who helps double-check Sinhala or Tamil wording, if anyone, or say if you review it yourself.]</p>
 
-        <h2 style="font-size: 18px; font-weight: bold; margin-top: 20px;">Public Curation Log (Active Maintenance)</h2>
+        <h2 style="font-size: 18px; font-weight: bold; margin-top: 20px;">2. How Content Is Checked Before Publishing</h2>
+        <p>Before a new article, wish page or card template goes live, it goes through a straightforward manual checklist:</p>
+        <ul style="padding-left: 20px; line-height: 1.9;">
+          <li><strong>Originality and plain wording:</strong> Articles and example messages are written from scratch without copying copyrighted poems or recycled text.</li>
+          <li><strong>Accuracy of dates, links and facts:</strong> Occasion dates, pricing notes (such as PreciousWeddings at LKR 2,500 for up to 100 guests), and internal links are checked before release. No fake statistics, studies or invented testimonials are added.</li>
+          <li><strong>Respect for sensitive occasions:</strong> Messages for sympathy, illness, gratitude and family milestones are reviewed for tone so they stay considerate, grounded and appropriate across cultures.</li>
+          <li><strong>Device and link testing:</strong> Templates and shared <code>/c/</code> pages are tested on phone and desktop widths so text stays readable and audio and envelope animations work properly.</li>
+        </ul>
+
+        <h2 style="font-size: 18px; font-weight: bold; margin-top: 20px;">3. How Often Content Is Updated</h2>
+        <p>PreciousWishes is updated regularly rather than left static. Seasonal designs and guides are refreshed ahead of major occasions including New Year, Sinhala and Tamil New Year, Vesak, Thai Pongal, birthdays and wedding seasons. Outdated references, broken links and pricing changes are fixed when spotted or reported by readers.</p>
+        <p>[KISURA: confirm your real update schedule, for example how often you audit articles or publish new templates.]</p>
+
+        <h2 style="font-size: 18px; font-weight: bold; margin-top: 20px;">4. Advertising Independence</h2>
+        <p>There are no ads on shared card pages, and PreciousWeddings invitations on <code>/weddings</code> remain ad-free. Public pages may display Google AdSense ads to support the free tools. Advertisers have no influence over card designs, wishes or editorial guidance.</p>
+
+        <h2 style="font-size: 18px; font-weight: bold; margin-top: 20px;">5. Corrections and Reader Feedback</h2>
+        <p>If you find a spelling error, an awkward translation, a broken link or outdated information, email <a href="mailto:hello@preciouswishes.com?subject=Editorial%20Correction" style="color: #92400e; font-weight: bold;">hello@preciouswishes.com</a>. Valid corrections are reviewed and updated on the page directly.</p>
+
+        <h2 style="font-size: 18px; font-weight: bold; margin-top: 24px;">6. Public Curation &amp; Maintenance Log</h2>
         <ul style="padding-left: 20px; line-height: 1.9;">
           <li><strong>December 2026 (v2.8.0):</strong> Published Batch 8 (Pinterest Editorial Atelier Collection featuring Pressed Herbarium, Vinyl &amp; Espresso, Amalfi Majolica, Art Deco Emerald, Celestial Midnight Foil, Scandi Hygge, Kintsugi Solace, and Parisian Linen cards), simplified the Studio Canvas to a 6-tab layout with click-to-type inline text editing, added homepage SSR pre-rendering, and completed route crawl hygiene audits.</li>
           <li><strong>November 2026 (v2.7.0):</strong> Deep precision canvas zoom, realistic acoustic multi-instrument synthesis with procedural convolution reverb, standardized short /w/:id links, and comprehensive category content expansion across occasions.</li>
@@ -1172,7 +1237,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
           <h3 style="font-size: 15px; font-weight: bold; margin-bottom: 4px;">Does it work smoothly on phones and computers?</h3>
           <p style="font-size: 14px; color: #57534e; margin-bottom: 12px;">Yes. Draw with a finger, stylus, or mouse, and recipients open your doodle right inside any browser with no app or account needed.</p>
           <h3 style="font-size: 15px; font-weight: bold; margin-bottom: 4px;">Is Doodles free to share?</h3>
-          <p style="font-size: 14px; color: #57534e; margin-bottom: 12px;">Yes. Drawing is free. Watch one short sponsor clip per doodle draft to unlock and generate your private share link.</p>
+          <p style="font-size: 14px; color: #57534e; margin-bottom: 12px;">Yes. Drawing and sharing a doodle are free with no sign-up required.</p>
           <h3 style="font-size: 15px; font-weight: bold; margin-bottom: 4px;">Are shared doodle links private?</h3>
           <p style="font-size: 14px; color: #57534e; margin-bottom: 0;">Yes. Shared doodle links carry noindex tags so search engines exclude your personal drawings.</p>
           <p style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 16px;">

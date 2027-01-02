@@ -2,7 +2,7 @@ import crypto from 'crypto';
 import { getSupabaseAdmin } from './cardDb';
 
 export const ALLOWED_REWARD_FEATURES = new Set(['doodles', 'handwritten_card']);
-export const MIN_REWARD_WATCH_MS = 9000;
+export const MIN_REWARD_WATCH_MS = 0;
 export const MAX_INIT_REQUESTS_PER_HOUR = 15;
 export const INIT_RATE_WINDOW_MS = 60 * 60 * 1000;
 
@@ -134,7 +134,7 @@ export async function initRewardUnlock(
     feature_key: featureKey,
     claim_nonce: claimNonce,
     status: 'pending',
-    provider: 'hilltop_vast',
+    provider: 'free_confirm',
   });
 
   if (error) {

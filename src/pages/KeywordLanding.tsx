@@ -101,7 +101,7 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
     faqs: [
       {
         q: 'Is this greeting card generator free to use?',
-        a: 'Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles use a short sponsor clip, and PreciousWeddings (/weddings) offers bespoke wedding invitations at LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.'
+        a: 'Standard 3D greeting cards, Quick Wish and Doodles are free with zero sign-up and no ads on shared card pages. PreciousWeddings (/weddings) offers bespoke wedding invitations at LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.'
       },
       {
         q: 'How do shareable links work for greeting cards?',
@@ -457,7 +457,7 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
       },
       {
         q: 'Is it completely free with no hidden charges or subscriptions?',
-        a: 'Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles use a short sponsor clip per draft, and PreciousWeddings (/weddings) invites are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.'
+        a: 'Standard 3D greeting cards, Quick Wish and Doodles are free with zero sign-up and no ads on shared card pages. PreciousWeddings (/weddings) invites are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.'
       }
     ]
   },
@@ -619,7 +619,7 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
     type: 'holiday-cards',
     badge: 'New Year 2027 and Seasonal Cards',
     h1: 'Free Seasonal and New Year E-Cards',
-    subtitle: 'Send New Year 2027 and seasonal e-cards with animated wax-seal envelopes, calm melodies and instant WhatsApp short links. Standard 3D cards and Quick Wish are free with zero sign-up, Doodles use a short sponsor clip, and PreciousWeddings invites are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.',
+    subtitle: 'Send New Year 2027 and seasonal e-cards with animated wax-seal envelopes, calm melodies and instant WhatsApp short links. Standard 3D cards, Quick Wish and Doodles are free with zero sign-up, and PreciousWeddings invites are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.',
     metaTitle: 'Free Seasonal and New Year 2027 E-Cards | PreciousWishes',
     metaDescription: 'Send New Year 2027 and seasonal greeting cards with animated envelopes, gentle chimes and instant WhatsApp short links.',
     keywords: 'free seasonal e-cards, New Year 2027 greeting cards, digital holiday cards, seasonal wishes online',

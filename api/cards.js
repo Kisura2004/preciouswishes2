@@ -348,7 +348,7 @@ async function handler(req, res) {
       const unlocked = draftId ? await hasUnlockedReward(draftId, "doodles") : false;
       if (!unlocked) {
         return res.status(403).json({
-          error: "Unlock required: complete the sponsor unlock to publish a doodle.",
+          error: "Unlock required: confirm to publish a doodle.",
           code: "UNLOCK_REQUIRED",
           featureKey: "doodles"
         });

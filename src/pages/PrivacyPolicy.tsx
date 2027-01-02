@@ -3,7 +3,7 @@ import { Shield, Lock, Globe, FileText, ExternalLink } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 
 export default function PrivacyPolicy() {
-  const lastUpdated = "December 21, 2026";
+  const lastUpdated = "January 2, 2027";
   const effectiveDate = "January 1, 2026";
 
   const structuredData = [
@@ -11,7 +11,7 @@ export default function PrivacyPolicy() {
       "@context": "https://schema.org",
       "@type": "WebPage",
       "name": "Privacy Policy | PreciousWishes",
-      "description": "Comprehensive privacy policy for PreciousWishes, detailing private non-indexed share links, optional Doodles third-party ad disclosures, GDPR, and CCPA compliance.",
+      "description": "Privacy Policy for PreciousWishes, detailing private non-indexed share links, Google AdSense advertising cookie disclosures, GDPR, and CCPA compliance.",
       "url": "https://preciouswishes.com/privacy-policy"
     },
     {
@@ -26,7 +26,7 @@ export default function PrivacyPolicy() {
 
   useDocumentMetadata({
     title: "Privacy Policy & Cookie Disclosures",
-    description: "Read the PreciousWishes Privacy Policy. Standard cards are ad-free, with clear third-party disclosures for optional Doodles, GDPR, and CCPA.",
+    description: "Read the PreciousWishes Privacy Policy. No ads on shared card pages, clear Google AdSense and cookie disclosures, GDPR and CCPA rights.",
     keywords: "privacy policy, zero data collection, third-party ad disclosures, gdpr compliant ecard, ccpa privacy, safe digital greeting cards",
     canonicalUrl: "https://preciouswishes.com/privacy-policy",
     structuredData
@@ -60,7 +60,7 @@ export default function PrivacyPolicy() {
           <span>At a Glance: Our Privacy Commitment</span>
         </h2>
         <p className="text-xs text-stone-700 leading-relaxed font-light">
-          PreciousWishes requires <strong>no user accounts</strong> and never sells personal information. Standard card templates, wedding invitations, and opened greetings are ad-free. Shared card data is stored solely to render your private unlisted share link (<code>noindex</code>) and is never publicly indexed. Optional third-party advertising partners load only when you choose to unlock Doodles.
+          PreciousWishes requires <strong>no user accounts</strong> and never sells personal information. There are no ads on shared card pages, and PreciousWeddings invitations are ad-free. Shared card data is stored solely to render your private unlisted share link (<code>noindex</code>) and is never publicly indexed.
         </p>
       </div>
 
@@ -91,7 +91,7 @@ export default function PrivacyPolicy() {
           <li><strong>No Recipient Email Tracking:</strong> When you share a card, you transmit the direct link via your chosen messenger (WhatsApp, iMessage, SMS, or email). We do not collect or monitor who opens your card.</li>
         </ul>
         <p className="text-xs text-stone-600 font-light leading-relaxed">
-          To prevent abuse of the optional Doodles unlock flow, anonymous, non-personal unlock tokens and timestamps are temporarily stored in Supabase solely to verify that a Doodles unlock completed.
+          To prevent abuse of the Doodles share flow, anonymous, non-personal confirmation tokens and timestamps are temporarily stored in Supabase solely to verify that a link request was confirmed.
         </p>
       </section>
 
@@ -109,30 +109,37 @@ export default function PrivacyPolicy() {
         </ul>
       </section>
 
-      {/* SECTION 4: THIRD-PARTY ADVERTISING & DOODLES UNLOCKS */}
+      {/* SECTION 4: GOOGLE ADSENSE AND ADVERTISING COOKIES */}
       <section className="space-y-4 rounded-2xl bg-stone-50 p-6 border border-stone-200">
         <div className="flex items-center gap-2">
           <Globe size={18} className="text-amber-700" />
           <h2 className="text-base font-serif font-bold text-stone-900">
-            4. Third-Party Advertising Partners &amp; Doodles Cookies
+            4. Google AdSense and advertising cookies
           </h2>
         </div>
-        <p className="text-xs text-stone-600 font-light leading-relaxed">
-          Standard greeting card templates, <code>/weddings</code> pages, and opened shared cards do not display ads. Optional third-party advertising scripts and cookies are used solely when you choose to watch a short sponsor clip or open a sponsor link to unlock Doodles (via partners such as <strong>HilltopAds Video VAST / Direct Link</strong>).
+        <p className="text-xs text-stone-700 font-light leading-relaxed">
+          There are no ads on shared card pages, and PreciousWeddings invitations on <code>/weddings</code> are ad-free. On public pages where advertising is enabled, the following applies:
         </p>
-        <ul className="space-y-2 text-xs text-stone-600 font-light list-disc pl-5">
+        <ul className="space-y-2 text-xs text-stone-700 font-light list-disc pl-5">
           <li>
-            <strong>Scope of Third-Party Ads:</strong> Third-party advertising scripts load only inside the Doodles unlock dialog after you choose to proceed.
+            Third party vendors, including Google, use cookies to serve ads based on a user&apos;s prior visits to this website or other websites.
           </li>
           <li>
-            <strong>Cookies &amp; Technical Signals:</strong> When an optional sponsor video or Direct Link opens, the advertising partner may set cookies or receive standard technical signals such as your IP address and browser user agent to deliver and measure the ad.
+            Google&apos;s use of advertising cookies enables it and its partners to serve ads based on visits to this site and other sites.
           </li>
           <li>
-            <strong>Opt-Out Choices:</strong> You may control or disable third-party cookies in your browser settings, or opt out of interest-based advertising through the <a href="https://optout.aboutads.info/" target="_blank" rel="noreferrer" className="text-amber-700 font-semibold underline inline-flex items-center gap-1">AboutAds.info Choices Portal <ExternalLink size={10} /></a> or the <a href="https://www.networkadvertising.org/choices/" target="_blank" rel="noreferrer" className="text-amber-700 font-semibold underline inline-flex items-center gap-1">Network Advertising Initiative Opt-Out Page <ExternalLink size={10} /></a>.
+            Users can opt out of personalised advertising at{' '}
+            <a href="https://adssettings.google.com" target="_blank" rel="noreferrer" className="text-amber-700 font-semibold underline inline-flex items-center gap-1">
+              https://adssettings.google.com <ExternalLink size={10} />
+            </a>{' '}
+            or{' '}
+            <a href="https://www.aboutads.info" target="_blank" rel="noreferrer" className="text-amber-700 font-semibold underline inline-flex items-center gap-1">
+              www.aboutads.info <ExternalLink size={10} />
+            </a>.
           </li>
         </ul>
         <p className="text-xs text-stone-600 font-light leading-relaxed">
-          PreciousWishes has no access to or control over cookies set by third-party advertising partners.
+          PreciousWishes has no access to or control over cookies set by third party advertising partners.
         </p>
       </section>
 

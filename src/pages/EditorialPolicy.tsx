@@ -1,5 +1,6 @@
 import React from 'react';
-import { RefreshCw, Award } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { RefreshCw, Award, User } from 'lucide-react';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 
 export default function EditorialPolicy() {
@@ -34,102 +35,99 @@ export default function EditorialPolicy() {
           Editorial Policy &amp; Content Curation Standards
         </h1>
         <p className="text-xs text-stone-500 font-mono">
-          Last Curated &amp; Reviewed: December 2026 · Editorial Version 2.8 · <a href="/curation" className="underline font-semibold text-stone-700 hover:text-amber-800">View Chronological Curation Log &rarr;</a>
+          Last Curated &amp; Reviewed: January 2027 · Editorial Version 2.9 · <a href="/curation" className="underline font-semibold text-stone-700 hover:text-amber-800">View Chronological Curation Log &rarr;</a>
         </p>
       </div>
 
-      {/* CORE MISSION */}
-      <section className="space-y-4">
-        <h2 className="text-lg font-serif font-bold text-stone-900">
-          1. Our Publishing Mission
-        </h2>
-        <p className="text-xs text-stone-600 font-light leading-relaxed">
-          PreciousWishes was established to provide thoughtful, beautifully crafted, and culturally resonant digital stationery that elevates how human beings share milestone well-wishes across distances. We hold our content to the highest standards of emotional sincerity, literary refinement, visual elegance, and ethical integrity.
+      {/* AUTHOR BIO */}
+      <section id="author-bio" className="rounded-3xl bg-white border border-stone-200 p-6 sm:p-8 space-y-4 scroll-mt-24 shadow-xs">
+        <div className="flex items-center gap-3.5 border-b border-stone-100 pb-4">
+          <div className="w-12 h-12 rounded-2xl bg-amber-100 border border-amber-300 flex items-center justify-center text-amber-900 font-serif font-bold text-lg shrink-0">
+            KW
+          </div>
+          <div>
+            <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-amber-800 font-bold">
+              <User size={11} />
+              <span>Author Bio</span>
+            </div>
+            <h2 className="text-lg font-serif font-bold text-stone-900">Kisura N. Wijeweera</h2>
+            <p className="text-xs text-stone-500 font-mono">Founder, Developer &amp; Writer · [KISURA: add your city], Sri Lanka</p>
+          </div>
+        </div>
+        <p className="text-sm text-stone-700 font-light leading-relaxed">
+          Kisura N. Wijeweera is an independent software developer and designer in Sri Lanka who builds PreciousWishes, designs its card templates and writes the blog guides and wishes libraries. [KISURA: add 2 or 3 personal details about your background, studies or interests.]
         </p>
-        <p className="text-xs text-stone-600 font-light leading-relaxed">
-          Every template, greeting message, audio soundscape, and educational article published on PreciousWishes is created and curated by human designers and writers passionate about interpersonal communication.
+        <div className="flex flex-wrap gap-3 text-xs font-mono">
+          <Link to="/about#creator" className="text-amber-800 font-semibold underline hover:text-amber-950">Read more on About</Link>
+          <span aria-hidden="true" className="text-stone-300">·</span>
+          <a href="https://github.com/Kisura2004" target="_blank" rel="noopener noreferrer" className="text-stone-700 font-semibold underline hover:text-stone-950">GitHub</a>
+          <span aria-hidden="true" className="text-stone-300">·</span>
+          <a href="mailto:hello@preciouswishes.com" className="text-stone-700 font-semibold underline hover:text-stone-950">hello@preciouswishes.com</a>
+        </div>
+      </section>
+
+      {/* WHO WRITES */}
+      <section className="space-y-3">
+        <h2 className="text-lg font-serif font-bold text-stone-900">
+          1. Who Writes and Maintains PreciousWishes
+        </h2>
+        <p className="text-sm text-stone-700 font-light leading-relaxed">
+          PreciousWishes is written, designed and maintained by one person: Kisura N. Wijeweera. There is no anonymous content farm or invented editorial staff. Every article, template, wish library and wording guide on the site is published directly by Kisura, with a focus on clear, warm, practical writing that sounds like something you would genuinely send to someone you care about.
+        </p>
+        <p className="text-sm text-stone-700 font-light leading-relaxed">
+          For cultural and multilingual pages, such as the English, Sinhala and Tamil wishes libraries, clarity and natural phrasing matter more than word count. [KISURA: add a line on who helps double-check Sinhala or Tamil wording, if anyone, or say if you review it yourself.]
         </p>
       </section>
 
-      {/* ONGOING CURATION & STRUCTURAL MAINTENANCE */}
-      <section className="rounded-3xl bg-amber-50/70 border border-amber-200/80 p-8 space-y-4">
+      {/* HOW CONTENT IS CHECKED */}
+      <section className="rounded-3xl bg-amber-50/70 border border-amber-200/80 p-6 sm:p-8 space-y-4">
         <div className="flex items-center gap-2">
           <RefreshCw size={18} className="text-amber-700" />
           <h2 className="text-base font-serif font-bold text-stone-900">
-            2. Ongoing Curation &amp; Structural Maintenance Protocol
+            2. How Content Is Checked Before Publishing
           </h2>
         </div>
-        <p className="text-xs text-stone-700 font-light leading-relaxed">
-          To ensure an active, trusted, and up-to-date web presence, our editorial and engineering team maintains a structured maintenance schedule:
+        <p className="text-sm text-stone-700 font-light leading-relaxed">
+          Before a new article, wish page or card template goes live, it goes through a straightforward manual checklist:
         </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-          <div className="p-4 rounded-2xl bg-white border border-amber-200/60 space-y-1.5">
-            <h4 className="font-bold text-stone-900">Weekly Quality Audits</h4>
-            <p className="text-stone-600 font-light text-[11px] leading-relaxed">
-              We routinely test all 3D envelope physics, Web Audio synthesizer compatibility across modern browsers, link serialization, and responsiveness on mobile viewports.
-            </p>
-          </div>
-          <div className="p-4 rounded-2xl bg-white border border-amber-200/60 space-y-1.5">
-            <h4 className="font-bold text-stone-900">Seasonal Holiday Refreshes</h4>
-            <p className="text-stone-600 font-light text-[11px] leading-relaxed">
-              30 days prior to global celebrations (Christmas, New Year, Mother&apos;s Day, Valentine&apos;s Day), our team designs fresh seasonal templates, curated wish messages, and ambient music tracks.
-            </p>
-          </div>
-          <div className="p-4 rounded-2xl bg-white border border-amber-200/60 space-y-1.5">
-            <h4 className="font-bold text-stone-900">Broken Link &amp; Asset Checks</h4>
-            <p className="text-stone-600 font-light text-[11px] leading-relaxed">
-              We monitor automated site crawler logs to prevent 404 errors, dead external citations, or deprecated code assets, maintaining a pristine user experience.
-            </p>
-          </div>
-          <div className="p-4 rounded-2xl bg-white border border-amber-200/60 space-y-1.5">
-            <h4 className="font-bold text-stone-900">Community Feedback Integration</h4>
-            <p className="text-stone-600 font-light text-[11px] leading-relaxed">
-              Suggestions submitted via our Contact portal are reviewed weekly by our lead designer to expand stickers, fonts, and occasion categories.
-            </p>
-          </div>
-        </div>
+        <ul className="list-disc pl-5 space-y-2 text-sm text-stone-700 font-light leading-relaxed">
+          <li><strong>Originality and plain wording:</strong> Articles and example messages are written from scratch without copying copyrighted poems or recycled text.</li>
+          <li><strong>Accuracy of dates, links and facts:</strong> Occasion dates, pricing notes (such as PreciousWeddings at LKR 2,500 for up to 100 guests), and internal links are checked before release. No fake statistics, studies or invented testimonials are added.</li>
+          <li><strong>Respect for sensitive occasions:</strong> Messages for sympathy, illness, gratitude and family milestones are reviewed for tone so they stay considerate, grounded and appropriate across cultures.</li>
+          <li><strong>Device and link testing:</strong> Templates and shared <code>/c/</code> pages are tested on phone and desktop widths so text stays readable and audio and envelope animations work properly.</li>
+        </ul>
       </section>
 
-      {/* ORIGINALITY & ANTI-PLAGIARISM */}
+      {/* HOW OFTEN IT IS UPDATED */}
       <section className="space-y-3">
         <h2 className="text-lg font-serif font-bold text-stone-900">
-          3. Originality &amp; Anti-Plagiarism Standards
+          3. How Often Content Is Updated
         </h2>
-        <p className="text-xs text-stone-600 font-light leading-relaxed">
-          All editorial articles, greeting card text inspirations, and guides are written from scratch with original research and practical experience. We do not aggregate low-quality scraped web text or reproduce third-party copyrighted poems without appropriate attribution or fair use rights.
+        <p className="text-sm text-stone-700 font-light leading-relaxed">
+          PreciousWishes is updated regularly rather than left static. Seasonal designs and guides are refreshed ahead of major occasions including New Year, Sinhala and Tamil New Year, Vesak, Thai Pongal, birthdays and wedding seasons. Outdated references, broken links and pricing changes are fixed when spotted or reported by readers.
         </p>
-      </section>
-
-      {/* INCLUSIVITY & CULTURAL RESPECT */}
-      <section className="space-y-3">
-        <h2 className="text-lg font-serif font-bold text-stone-900">
-          4. Cultural Inclusivity &amp; Sensitive Occasions
-        </h2>
-        <p className="text-xs text-stone-600 font-light leading-relaxed">
-          Greetings encompass deeply sensitive human moments, such as sympathy, bereavement, chronic illness, and major life transitions. Our editorial team writes with respect, empathy, and cultural consciousness, avoiding toxic positivity, insensitive phrasing, or harmful stereotypes.
+        <p className="text-sm text-stone-700 font-light leading-relaxed">
+          [KISURA: confirm your real update schedule, for example how often you audit articles or publish new templates.]
         </p>
       </section>
 
       {/* ADVERTISING & COMMERCIAL TRANSPARENCY */}
       <section className="space-y-3">
         <h2 className="text-lg font-serif font-bold text-stone-900">
-          5. Advertising Independence &amp; Commercial Ethics
+          4. Advertising Independence
         </h2>
-        <p className="text-xs text-stone-600 font-light leading-relaxed">
-          Optional third-party sponsor ads appear only inside the Doodles unlock feature. Standard card templates, wedding pages, and opened greeting cards remain ad-free. Our editorial team operates independently from any advertising partners; advertisers have zero influence over our card designs, etiquette advice, or article conclusions. We never accept payment in exchange for positive reviews or deceptive sponsored links.
+        <p className="text-sm text-stone-700 font-light leading-relaxed">
+          There are no ads on shared card pages, and PreciousWeddings invitations on <code>/weddings</code> remain ad-free. Public pages may display Google AdSense ads to support the free tools. Advertisers have no influence over card designs, wishes or editorial guidance.
         </p>
       </section>
 
       {/* CORRECTIONS POLICY */}
       <section className="space-y-3">
         <h2 className="text-lg font-serif font-bold text-stone-900">
-          6. Corrections &amp; Feedback Policy
+          5. Corrections and Reader Feedback
         </h2>
-        <p className="text-xs text-stone-600 font-light leading-relaxed">
-          We welcome reader corrections regarding factual errors, historical milestone dates, or technical glitches. When an error is identified, we promptly update the affected article with transparent revision notes.
-        </p>
-        <p className="text-xs text-stone-600 font-light">
-          To submit a correction or suggest an occasion template, please contact our editorial desk at <a href="mailto:hello@preciouswishes.com?subject=Editorial%20Correction" className="text-amber-700 font-semibold underline">hello@preciouswishes.com</a>.
+        <p className="text-sm text-stone-700 font-light leading-relaxed">
+          If you find a spelling error, an awkward translation, a broken link or outdated information, email <a href="mailto:hello@preciouswishes.com?subject=Editorial%20Correction" className="text-amber-800 font-semibold underline">hello@preciouswishes.com</a>. Valid corrections are reviewed and updated on the page directly.
         </p>
       </section>
 
@@ -138,11 +136,11 @@ export default function EditorialPolicy() {
         <div className="flex items-center gap-2">
           <RefreshCw size={18} className="text-amber-700" />
           <h2 className="text-lg font-serif font-bold text-stone-900">
-            7. Public Curation &amp; Structural Maintenance Log (2026)
+            6. Public Curation &amp; Maintenance Log
           </h2>
         </div>
         <p className="text-xs text-stone-600 font-light leading-relaxed">
-          We document all active site updates, template refreshes, accessibility audits, and editorial additions to demonstrate transparent, ongoing stewardship of the PreciousWishes digital ecosystem:
+          Major updates to templates, guides and policies are recorded below:
         </p>
 
         <div className="space-y-3 text-xs">

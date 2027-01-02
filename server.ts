@@ -859,7 +859,7 @@ app.delete("/api/admin/elements/:id", requireMainAdmin, (req, res) => {
 // API: Save shared card layout and get short sharing ID
 app.get("/gallery", (_req, res) => res.redirect(301, "/templates"));
 
-// REWARDED VIDEO UNLOCK API (matches Vercel serverless /api/rewards/*)
+// CONFIRM-TO-PUBLISH UNLOCK API (matches Vercel serverless /api/rewards/*)
 app.post("/api/rewards/init", async (req, res) => {
   res.setHeader("Cache-Control", "no-store, max-age=0");
   const rate = checkInitRateLimit(getClientIp(req));
@@ -919,7 +919,7 @@ app.post("/api/cards", async (req, res) => {
       const unlocked = draftId ? await hasUnlockedReward(draftId, "doodles") : false;
       if (!unlocked) {
         return res.status(403).json({
-          error: "Unlock required: complete the sponsor unlock to publish a doodle.",
+          error: "Unlock required: confirm to publish a doodle.",
           code: "UNLOCK_REQUIRED",
           featureKey: "doodles",
         });

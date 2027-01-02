@@ -10,7 +10,7 @@ export default function Pricing() {
       "@context": "https://schema.org",
       "@type": "WebPage",
       "name": "Transparent Pricing | PreciousWishes",
-      "description": "Standard 3D greeting cards and Quick Wish are free with no ads. Optional Doodles use one short sponsor clip. PreciousWeddings digital wedding invitations are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.",
+      "description": "Standard 3D greeting cards, Quick Wish and Doodles are free with no ads on shared card pages. PreciousWeddings digital wedding invitations are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.",
       "url": "https://preciouswishes.com/pricing"
     },
     {
@@ -29,7 +29,7 @@ export default function Pricing() {
 
   useDocumentMetadata({
     title: "Pricing: Free Cards & PreciousWeddings",
-    description: "Standard 3D greeting cards and Quick Wish are free with no ads. Doodles use one short sponsor clip. PreciousWeddings invites are LKR 2,500 for up to 100 guests.",
+    description: "Standard 3D greeting cards, Quick Wish and Doodles are free with no ads on shared card pages. PreciousWeddings invites are LKR 2,500 for up to 100 guests.",
     keywords: "free greeting cards, free e cards no subscription, free wish maker, no paywall ecard generator, free birthday card online",
     canonicalUrl: "https://preciouswishes.com/pricing",
     noindex: true,
@@ -39,7 +39,7 @@ export default function Pricing() {
   const comparisonRows = [
     {
       feature: "Cost Per Greeting Card",
-      precious: "Standard cards free ($0.00); Doodles via short sponsor clip; Weddings LKR 2,500 for up to 100 guests",
+      precious: "Standard cards, Quick Wish and Doodles free ($0.00); Weddings LKR 2,500 for up to 100 guests",
       competitorApp: "$4.99/month or $1.99/card",
       paperCard: "$4.50 to $8.00 per card"
     },
@@ -101,7 +101,7 @@ export default function Pricing() {
           <span className="italic font-light text-amber-700">Free Cards &amp; Bespoke Weddings.</span>
         </h1>
         <p className="text-sm font-light text-stone-600 leading-relaxed max-w-xl mx-auto">
-          Standard 3D greeting cards and Quick Wish are free with zero sign-up and no ads. Doodles use a short sponsor clip per draft, and bespoke PreciousWeddings invitations are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.
+          Standard 3D greeting cards, Quick Wish and Doodles are free with zero sign-up and no ads on shared card pages. Bespoke PreciousWeddings invitations are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.
         </p>
       </div>
 
@@ -122,7 +122,7 @@ export default function Pricing() {
               <span className="text-xs text-stone-500 font-mono font-bold uppercase">/ Standard 3D Cards &amp; Quick Wish</span>
             </div>
             <p className="text-xs text-stone-600 leading-relaxed font-light">
-              Standard 3D greeting cards and Quick Wish are free with zero sign-up and no ads. Doodles use a short sponsor clip per draft. Bespoke PreciousWeddings digital wedding invitations are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.
+              Standard 3D greeting cards, Quick Wish and Doodles are free with zero sign-up and no ads on shared card pages. Bespoke PreciousWeddings digital wedding invitations are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.
             </p>
 
             <div className="pt-2 flex flex-wrap gap-2">
@@ -150,11 +150,11 @@ export default function Pricing() {
             <ul className="space-y-2.5 text-xs text-stone-700 font-light">
               <li className="flex items-center gap-2">
                 <Check size={14} className="text-emerald-600 shrink-0" />
-                <span><strong>Standard 3D Cards &amp; Quick Wish:</strong> Free with zero sign-up and no ads</span>
+                <span><strong>Standard 3D Cards &amp; Quick Wish:</strong> Free with zero sign-up and no ads on shared card pages</span>
               </li>
               <li className="flex items-center gap-2">
                 <Check size={14} className="text-emerald-600 shrink-0" />
-                <span><strong>Doodles:</strong> Free to draw, unlocked via a short sponsor clip per draft</span>
+                <span><strong>Doodles:</strong> Free to draw and share with zero sign-up</span>
               </li>
               <li className="flex items-center gap-2">
                 <Check size={14} className="text-emerald-600 shrink-0" />
@@ -184,13 +184,13 @@ export default function Pricing() {
           <span>How Does PreciousWishes Support Free Cards?</span>
         </h3>
         <p className="text-stone-700 font-light">
-          Standard 3D greeting cards and Quick Wish are free with no ads and zero sign-up. Optional Doodles use one short sponsor clip per draft, and bespoke PreciousWeddings digital wedding websites on <Link to="/weddings" className="text-amber-800 underline font-medium">/weddings</Link> are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.
+          Standard 3D greeting cards, Quick Wish and Doodles are free with zero sign-up and no ads on shared card pages. Bespoke PreciousWeddings digital wedding websites on <Link to="/weddings" className="text-amber-800 underline font-medium">/weddings</Link> are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
           <div className="p-4 rounded-2xl bg-white border border-amber-200/60 space-y-2">
-            <h4 className="font-bold text-stone-900 text-xs">Optional Sponsor Unlock on Doodles</h4>
+            <h4 className="font-bold text-stone-900 text-xs">No Ads on Shared Cards</h4>
             <p className="text-stone-600 font-light text-[11px] leading-relaxed">
-              Standard templates, wedding pages, and opened greeting cards stay ad-free. Optional third-party sponsor ads appear only when you choose to unlock and share Doodles.
+              Shared card pages and PreciousWeddings invitations stay ad-free. Public pages may carry Google AdSense to help keep the tools free.
             </p>
           </div>
           <div className="p-4 rounded-2xl bg-white border border-amber-200/60 space-y-2">
@@ -246,7 +246,7 @@ export default function Pricing() {
           <div className="p-5 rounded-2xl bg-white border border-stone-200 space-y-1.5">
             <h4 className="font-bold text-stone-900">Will PreciousWishes ever start charging?</h4>
             <p className="text-stone-600 font-light leading-relaxed">
-              No. Sending standard digital greeting cards is free and ad-free for personal use. Optional Doodles remain free through a short third-party sponsor unlock per doodle draft.
+              No. Standard digital greeting cards, Quick Wish and Doodles are free with no ads on shared card pages. Public pages may display Google AdSense ads to support the free tools.
             </p>
           </div>
           <div className="p-5 rounded-2xl bg-white border border-stone-200 space-y-1.5">

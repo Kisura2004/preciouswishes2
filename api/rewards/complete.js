@@ -80,7 +80,7 @@ function getSupabaseAdmin() {
 }
 
 // src/lib/server/rewardUnlocks.ts
-var MIN_REWARD_WATCH_MS = 9e3;
+var MIN_REWARD_WATCH_MS = 0;
 var INIT_RATE_WINDOW_MS = 60 * 60 * 1e3;
 function isValidClaimNonce(raw) {
   return typeof raw === "string" && /^[0-9a-f]{32}$/i.test(raw.trim());

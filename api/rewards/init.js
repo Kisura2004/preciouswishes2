@@ -155,7 +155,7 @@ async function initRewardUnlock(draftId, featureKey) {
     feature_key: featureKey,
     claim_nonce: claimNonce,
     status: "pending",
-    provider: "hilltop_vast"
+    provider: "free_confirm"
   });
   if (error) {
     throw new Error(`Failed to create unlock session: ${error.message}`);

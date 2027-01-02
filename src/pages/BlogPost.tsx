@@ -49,7 +49,7 @@ export default function BlogPost() {
     "author": {
       "@type": "Person",
       "name": post.author,
-      "url": "https://preciouswishes.com/about"
+      "url": "https://preciouswishes.com/editorial-policy#author-bio"
     },
     "publisher": {
       "@type": "Organization",
@@ -160,7 +160,9 @@ export default function BlogPost() {
         <div className="flex flex-wrap items-center gap-4 text-xs text-stone-500 font-light pt-1">
           <div className="flex items-center gap-1.5">
             <User size={13} className="text-stone-400" />
-            <span>{post.author}</span>
+            <Link to="/editorial-policy#author-bio" className="hover:text-amber-800 underline underline-offset-2 decoration-stone-300 transition">
+              {post.author}
+            </Link>
           </div>
           <span className="text-stone-300">•</span>
           <div className="flex items-center gap-1.5">
@@ -255,7 +257,11 @@ export default function BlogPost() {
             </div>
             <div>
               <span className="text-[10px] font-mono uppercase tracking-wider text-amber-800 font-bold block">Authored by</span>
-              <h4 className="text-sm font-bold text-stone-900 font-serif leading-tight">{post.author}</h4>
+              <h4 className="text-sm font-bold text-stone-900 font-serif leading-tight">
+                <Link to="/editorial-policy#author-bio" className="hover:text-amber-800 underline underline-offset-2 decoration-amber-300">
+                  {post.author}
+                </Link>
+              </h4>
             </div>
           </div>
           <div className="flex items-center gap-1.5 text-xs text-stone-600 font-mono">
@@ -265,12 +271,12 @@ export default function BlogPost() {
         </div>
 
         <p className="text-xs text-stone-600 font-light leading-relaxed">
-          PreciousWishes publishes original etiquette guides, seasonal tradition essays, and card design tutorials created by human writers and stationery designers. Our team conducts regular monthly updates to maintain cultural authenticity and practical accuracy.
+          Written and maintained by Kisura N. Wijeweera in Sri Lanka. Articles and wishes are reviewed for clarity, cultural respect and practical usefulness before publication.
         </p>
 
         <div className="flex flex-wrap items-center gap-3 text-xs text-stone-500 font-mono pt-1">
-          <Link to="/editorial-policy" className="text-amber-800 font-semibold underline hover:text-amber-950">
-            Read Editorial Policy &rarr;
+          <Link to="/editorial-policy#author-bio" className="text-amber-800 font-semibold underline hover:text-amber-950">
+            Author Bio &amp; Editorial Policy &rarr;
           </Link>
           <span aria-hidden="true">·</span>
           <Link to="/curation" className="text-stone-700 font-semibold underline hover:text-stone-950">

@@ -257,7 +257,7 @@ export default function Home() {
           "height": 192
         },
         "image": "https://preciouswishes.com/preview-banner.png",
-        "description": "PreciousWishes offers free 3D greeting cards and Quick Wish with zero sign-up, Doodles via a short sponsor clip, and PreciousWeddings digital wedding invitations at LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.",
+        "description": "PreciousWishes offers free 3D greeting cards, Quick Wish and Doodles with zero sign-up, and PreciousWeddings digital wedding invitations at LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.",
         "contactPoint": {
           "@type": "ContactPoint",
           "email": "hello@preciouswishes.com",
@@ -319,7 +319,7 @@ export default function Home() {
             "name": "Is PreciousWishes free to use?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles use a short sponsor clip. PreciousWeddings (/weddings) offers bespoke digital wedding invitations at LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp."
+              "text": "Standard 3D greeting cards, Quick Wish and Doodles are free with zero sign-up and no ads on shared card pages. PreciousWeddings (/weddings) offers bespoke digital wedding invitations at LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp."
             }
           },
           {
@@ -480,7 +480,7 @@ export default function Home() {
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-rose-700">3. Draw &amp; Send</span>
-                <span className="px-2 py-0.5 rounded-full bg-amber-100 border border-amber-300/70 text-amber-900 text-[9px] font-bold uppercase tracking-wider">Free • Short Ad</span>
+                <span className="px-2 py-0.5 rounded-full bg-amber-100 border border-amber-300/70 text-amber-900 text-[9px] font-bold uppercase tracking-wider">Free</span>
               </div>
               <h2 className="text-base font-serif font-bold text-stone-900 group-hover:text-rose-700 transition">Doodles</h2>
               <p className="text-xs text-stone-600 font-light leading-relaxed">Sketch a cheerful doodle for someone you love, add a song, and share a private link.</p>
@@ -810,7 +810,7 @@ export default function Home() {
                 <span className="text-stone-400 group-open:rotate-180 transition-transform text-xs">&#9662;</span>
               </summary>
               <p className="text-xs text-stone-600 font-light leading-relaxed pt-2">
-                Standard 3D greeting cards and Quick Wish are free with zero sign-up. Doodles use a short sponsor clip. PreciousWeddings (/weddings) offers bespoke digital wedding invitations at LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.
+                Standard 3D greeting cards, Quick Wish and Doodles are free with zero sign-up and no ads on shared card pages. PreciousWeddings (/weddings) offers bespoke digital wedding invitations at LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.
               </p>
             </details>
 
