@@ -19,12 +19,6 @@ import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { trackCustomEvent } from '../hooks/usePageTracker';
 import { createShortCard, fetchCardBySlug } from '../lib/cardApi';
 import RewardedAdModal from '../components/RewardedAdModal';
-import {
-  MIDNIGHT_SKETCH_ID,
-  MIDNIGHT_SKETCH_TITLE,
-  MidnightSketchThumbnail,
-  getMidnightSketchDataUrl,
-} from '../components/doodles/MidnightSketchDoodle';
 
 const DOODLE_DRAFT_KEY = 'pw_doodle_draft_id';
 const doodleUnlockKey = (draftId: string) => `pw_doodle_unlocked_${draftId}`;
@@ -345,9 +339,6 @@ export default function Doodles() {
   const [penSize, setPenSize] = useState<number>(PEN_SIZES[1].value);
   const [isErasing, setIsErasing] = useState<boolean>(false);
   const [eraserCursor, setEraserCursor] = useState<{ x: number; y: number; size: number } | null>(null);
-  const [selectedPreset, setSelectedPreset] = useState<string | null>(MIDNIGHT_SKETCH_ID);
-  const presetImgRef = useRef<HTMLImageElement | null>(null);
-  const [presetImgReady, setPresetImgReady] = useState<boolean>(false);
 
   // Canvas panning state (two-finger drag on touch, right-click drag on PC)
   const [pan, setPan] = useState<StrokePoint>({ x: 0, y: 0 });
@@ -510,28 +501,7 @@ export default function Doodles() {
     };
   }, [sharedSlug, sharedImageUrl, sharedAudioSrc, loadingShared, imageReady, audioReady]);
 
-  // Preload the Midnight Sketch 2027 SVG sheet whenever selected
-  useEffect(() => {
-    if (sharedSlug) return;
-    if (selectedPreset !== MIDNIGHT_SKETCH_ID) {
-      presetImgRef.current = null;
-      setPresetImgReady(false);
-      return;
-    }
-    let cancelled = false;
-    const img = new Image();
-    img.onload = () => {
-      if (cancelled) return;
-      presetImgRef.current = img;
-      setPresetImgReady(true);
-    };
-    img.src = getMidnightSketchDataUrl();
-    return () => {
-      cancelled = true;
-    };
-  }, [selectedPreset, sharedSlug]);
-
-  // Draw the cheerful cream dot-grid sketchbook sheet (or selected Midnight Sketch SVG) + offscreen ink layer
+  // Draw the cheerful cream dot-grid sketchbook sheet + offscreen ink layer
   const redrawCanvas = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -541,26 +511,22 @@ export default function Doodles() {
     ctx.save();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
 
-    if (selectedPreset === MIDNIGHT_SKETCH_ID && presetImgRef.current && presetImgReady) {
-      ctx.drawImage(presetImgRef.current, 0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
-    } else {
-      // Warm cheerful paper background
-      ctx.fillStyle = CARD_BG;
-      ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+    // Warm cheerful paper background
+    ctx.fillStyle = CARD_BG;
+    ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 
-      // Soft sunny rounded sketchbook frame
-      ctx.strokeStyle = 'rgba(244, 114, 182, 0.28)';
-      ctx.lineWidth = 4;
-      ctx.strokeRect(20, 20, CANVAS_WIDTH - 40, CANVAS_HEIGHT - 40);
+    // Soft sunny rounded sketchbook frame
+    ctx.strokeStyle = 'rgba(244, 114, 182, 0.28)';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(20, 20, CANVAS_WIDTH - 40, CANVAS_HEIGHT - 40);
 
-      // Gentle pastel dot grid so erasing never wipes the paper guide
-      ctx.fillStyle = 'rgba(217, 119, 6, 0.16)';
-      for (let y = 76; y < CANVAS_HEIGHT - 44; y += 52) {
-        for (let x = 64; x < CANVAS_WIDTH - 44; x += 52) {
-          ctx.beginPath();
-          ctx.arc(x, y, 2.2, 0, Math.PI * 2);
-          ctx.fill();
-        }
+    // Gentle pastel dot grid so erasing never wipes the paper guide
+    ctx.fillStyle = 'rgba(217, 119, 6, 0.16)';
+    for (let y = 76; y < CANVAS_HEIGHT - 44; y += 52) {
+      for (let x = 64; x < CANVAS_WIDTH - 44; x += 52) {
+        ctx.beginPath();
+        ctx.arc(x, y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
       }
     }
 
@@ -616,7 +582,7 @@ export default function Doodles() {
     }
 
     ctx.restore();
-  }, [selectedPreset, presetImgReady]);
+  }, []);
 
   useEffect(() => {
     if (sharedSlug) return;
@@ -821,7 +787,7 @@ export default function Doodles() {
   };
 
   const handleCreateShareLink = async (bypassLocalCheck = false) => {
-    const hasContent = hasInk || Boolean(selectedPreset);
+    const hasContent = hasInk;
     if (!hasContent || !canvasRef.current) return;
 
     let finalTrack = audioDataOrUrl;
@@ -848,27 +814,21 @@ export default function Doodles() {
         imageDataUrl = canvasRef.current.toDataURL('image/jpeg', 0.76);
       }
 
-      const isMidnightSketch = selectedPreset === MIDNIGHT_SKETCH_ID;
       const payload: Record<string, string> = {
         mode: 'doodles',
         imageDataUrl,
         draftId,
       };
-      if (isMidnightSketch) {
-        payload.doodleTitle = MIDNIGHT_SKETCH_TITLE;
-      }
       if (finalTrack) {
         payload.trackUrl = finalTrack;
       }
 
       const result = await createShortCard({
         cardType: 'doodles',
-        title: isMidnightSketch ? MIDNIGHT_SKETCH_TITLE : 'Doodle',
-        message: isMidnightSketch
-          ? 'Someone sent you the Midnight Sketch 2027 New Year doodle.'
-          : 'Someone drew a cheerful doodle for you.',
-        occasion: isMidnightSketch ? 'new-year' : 'doodles',
-        themeId: isMidnightSketch ? MIDNIGHT_SKETCH_ID : 'doodles',
+        title: 'Doodle',
+        message: 'Someone drew a cheerful doodle for you.',
+        occasion: 'doodles',
+        themeId: 'doodles',
         draftId,
         featureKey: 'doodles',
         payload,
@@ -1058,62 +1018,8 @@ export default function Doodles() {
                 Draw a Cheerful Doodle
               </h1>
               <p className="text-xs sm:text-sm text-stone-600">
-                Start with Midnight Sketch 2027 or a blank sheet, add your own note and share a private link.
+                Sketch on the dot-grid sheet, add an optional song and share a private link.
               </p>
-            </div>
-
-            {/* Starter Sketch Picker (Midnight Sketch 2027 shown first during New Year) */}
-            <div className="w-full grid grid-cols-2 gap-3 max-w-[560px]">
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedPreset(MIDNIGHT_SKETCH_ID);
-                  setInkColor('#1B2542');
-                  setShareUrl('');
-                }}
-                className={`flex items-center gap-3 p-2.5 rounded-2xl border text-left transition cursor-pointer bg-[#FFFDF5] ${
-                  selectedPreset === MIDNIGHT_SKETCH_ID
-                    ? 'border-[#1B2542] ring-1 ring-[#B8975A]'
-                    : 'border-amber-200/80 hover:border-[#B8975A]'
-                }`}
-              >
-                <MidnightSketchThumbnail className="w-12 h-14 shrink-0 border border-[#1B2542]/15 rounded-md" />
-                <div className="min-w-0">
-                  <span className="block text-[10px] font-bold uppercase tracking-wider text-[#B8975A]">
-                    New Year 2027
-                  </span>
-                  <span className="block font-serif text-sm font-semibold text-[#1B2542] leading-snug">
-                    {MIDNIGHT_SKETCH_TITLE}
-                  </span>
-                </div>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedPreset(null);
-                  setShareUrl('');
-                }}
-                className={`flex items-center gap-3 p-2.5 rounded-2xl border text-left transition cursor-pointer bg-[#FFFDF9] ${
-                  selectedPreset === null
-                    ? 'border-stone-900 ring-1 ring-amber-300'
-                    : 'border-amber-200/80 hover:border-amber-400'
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className="w-12 h-14 shrink-0 rounded-md border border-amber-200 bg-[#FFFDF9] flex items-center justify-center text-[10px] font-mono text-stone-400"
-                >
-                  DOT
-                </span>
-                <div className="min-w-0">
-                  <span className="block text-[10px] font-bold uppercase tracking-wider text-stone-500">
-                    Classic
-                  </span>
-                  <span className="block font-serif text-sm font-semibold text-stone-900 leading-snug">
-                    Blank Dot Grid
-                  </span>
-                </div>
-              </button>
             </div>
 
             {/* Playful Simple Toolbar */}
@@ -1306,7 +1212,7 @@ export default function Doodles() {
               <button
                 type="button"
                 onClick={() => handleCreateShareLink(false)}
-                disabled={(!hasInk && !selectedPreset) || saving || compressingAudio}
+                disabled={!hasInk || saving || compressingAudio}
                 className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 hover:from-amber-300 hover:to-rose-300 text-stone-950 text-xs font-extrabold uppercase tracking-wider shadow-lg transition disabled:opacity-45 cursor-pointer"
               >
                 <Share2 size={15} />

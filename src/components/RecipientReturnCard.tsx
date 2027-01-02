@@ -19,26 +19,67 @@ interface RecipientReturnCardProps {
   defaultOccasion?: string;
 }
 
+const FESTIVAL_OCCASIONS = new Set([
+  'new-year',
+  'newyear',
+  'holidays',
+  'holiday',
+  'holidays-christmas',
+  'christmas',
+  'avurudu',
+  'vesak',
+  'pongal',
+  'diwali',
+  'deepawali',
+  'eid',
+  'ramadan',
+  'halloween',
+  'valentines',
+]);
+
+function isFestivalOccasion(occasion?: string | null): boolean {
+  const norm = (occasion || '').toLowerCase().trim();
+  return FESTIVAL_OCCASIONS.has(norm);
+}
+
 function findMatchingTemplateId(design?: CardDesign | null, defaultOccasion?: string): {
   templateId?: string;
   baseDesign: CardDesign;
+  isSameFestivalReply: boolean;
 } {
-  // 1. Explicit saved templateId on the received card
+  const occ = design?.occasion || defaultOccasion || '';
+  const isFestival = isFestivalOccasion(occ);
+
+  // Non-festival occasions (birthday, wedding, anniversary, congratulations, etc.) reply with a Thank You card
+  if (!isFestival) {
+    const thankYouTpl = getDefaultTemplateForOccasion('thank-you');
+    return {
+      templateId: thankYouTpl.id,
+      baseDesign: {
+        ...JSON.parse(JSON.stringify(thankYouTpl.design)),
+        templateId: thankYouTpl.id,
+        occasion: 'thank-you',
+        musicTrack: thankYouTpl.design.musicTrack || 'thankyou',
+      },
+      isSameFestivalReply: false,
+    };
+  }
+
+  // Festivals keep the exact same card design, colours and music
   if (design?.templateId) {
     const byId = findTemplateById(design.templateId);
     if (byId) {
-      return { templateId: byId.id, baseDesign: design };
+      return { templateId: byId.id, baseDesign: design, isSameFestivalReply: true };
     }
   }
 
-  // 2. Match legacy/older card by backgroundImage or layoutVariant + occasion
   if (design) {
     if (design.backgroundImage) {
       const byBg = ALL_TEMPLATES_INCLUDING_LEGACY.find(
         (t) => t.design.backgroundImage === design.backgroundImage
       );
       if (byBg) {
-        return { templateId: byBg.id, baseDesign: design };
+        return { templateId: byBg.id, baseDesign: design, isSameFestivalReply: true };
       }
     }
 
@@ -49,7 +90,7 @@ function findMatchingTemplateId(design?: CardDesign | null, defaultOccasion?: st
           t.occasion === design.occasion
       );
       if (byVariant) {
-        return { templateId: byVariant.id, baseDesign: design };
+        return { templateId: byVariant.id, baseDesign: design, isSameFestivalReply: true };
       }
     }
 
@@ -58,13 +99,13 @@ function findMatchingTemplateId(design?: CardDesign | null, defaultOccasion?: st
         (t) => t.design.layoutVariant === design.layoutVariant
       );
       if (byVariantOnly) {
-        return { templateId: byVariantOnly.id, baseDesign: design };
+        return { templateId: byVariantOnly.id, baseDesign: design, isSameFestivalReply: true };
       }
     }
   }
 
-  // 3. Fallback: same occasion's default active template (never Christmas)
-  const fallback = getDefaultTemplateForOccasion(design?.occasion || defaultOccasion);
+  // Fallback: same occasion's default active template (never Christmas)
+  const fallback = getDefaultTemplateForOccasion(occ);
   return {
     templateId: fallback.id,
     baseDesign: design
@@ -85,6 +126,7 @@ function findMatchingTemplateId(design?: CardDesign | null, defaultOccasion?: st
               : fallback.design.elements,
         }
       : fallback.design,
+    isSameFestivalReply: true,
   };
 }
 
@@ -170,7 +212,7 @@ export default function RecipientReturnCard({
       : 'your friend';
   const cleanOriginalRecipient = (recipientName || originalDesign?.recipientName || '').trim();
 
-  const { templateId: matchedTemplateId, baseDesign } = useMemo(
+  const { templateId: matchedTemplateId, baseDesign, isSameFestivalReply } = useMemo(
     () => findMatchingTemplateId(originalDesign, defaultOccasion),
     [originalDesign, defaultOccasion]
   );
@@ -179,7 +221,9 @@ export default function RecipientReturnCard({
   // Swap names by default: reply "To" = original sender, reply "From" = original recipient
   const [toName, setToName] = useState(cleanOriginalSender);
   const [fromName, setFromName] = useState(cleanOriginalRecipient);
-  const [returnMessage, setReturnMessage] = useState('');
+  const [returnMessage, setReturnMessage] = useState(
+    isSameFestivalReply ? '' : 'Thank you so much for your thoughtful card. It truly made my day.'
+  );
   const [isGenerating, setIsGenerating] = useState(false);
   const [generatedLink, setGeneratedLink] = useState('');
   const [saveError, setSaveError] = useState('');
@@ -294,7 +338,9 @@ export default function RecipientReturnCard({
     trackCustomEvent('card_shared', { path: '/return-card', channel: 'whatsapp' });
     const targetName = toName.trim() || displaySender;
     const text = encodeURIComponent(
-      `Hi ${targetName}, I sent the same card back to you on PreciousWishes. Open it here: ${generatedLink}`
+      isSameFestivalReply
+        ? `Hi ${targetName}, I sent the same card back to you on PreciousWishes. Open it here: ${generatedLink}`
+        : `Hi ${targetName}, I sent a thank you card back to you on PreciousWishes. Open it here: ${generatedLink}`
     );
     window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
   };
@@ -308,13 +354,17 @@ export default function RecipientReturnCard({
         <div className="p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
           <div className="space-y-1 text-left">
             <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#8C7350]">
-              Reply in kind
+              {isSameFestivalReply ? 'Reply in kind' : 'Say thank you'}
             </p>
             <h2 className="text-lg sm:text-xl font-serif font-medium text-[#181615] leading-snug">
-              Send the same card back to {displaySender}
+              {isSameFestivalReply
+                ? `Send the same card back to ${displaySender}`
+                : `Send a thank you card back to ${displaySender}`}
             </h2>
             <p className="text-xs text-[#6B6257] leading-relaxed">
-              Same design, colours and music. Just write your own note.
+              {isSameFestivalReply
+                ? 'Same design, colours and music. Just write your own note.'
+                : 'Send a warm thank you card back with your own note.'}
             </p>
           </div>
 
@@ -338,10 +388,12 @@ export default function RecipientReturnCard({
           <div className="flex items-start justify-between gap-4 border-b border-[#EAE3D5] pb-4">
             <div className="space-y-0.5 text-left">
               <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#8C7350]">
-                Reply with the same design
+                {isSameFestivalReply ? 'Reply with the same design' : 'Thank you reply'}
               </p>
               <h2 className="text-xl sm:text-2xl font-serif font-medium text-[#181615]">
-                Send the same card back to {displaySender}
+                {isSameFestivalReply
+                  ? `Send the same card back to ${displaySender}`
+                  : `Send a thank you card back to ${displaySender}`}
               </h2>
             </div>
             <button

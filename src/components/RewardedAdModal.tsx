@@ -21,6 +21,7 @@ const DEFAULT_HILLTOP_VAST_URL =
   'https://smugtone.com/demoFazpd.GtN/vEZvG/UO/weWmx9/uAZoUMlfkZPyTkc/3/NGjRAz1_NCD/EmtcNZzXc/2bMFDLU/0iNAQU';
 const DEFAULT_HILLTOP_DIRECT_LINK_URL = 'https://joint-line.com/mOJwL6';
 const MIN_WATCH_SECONDS = 10;
+const MAX_AD_SECONDS = 15;
 const VAST_WATCHDOG_MS = 4000;
 const BLANK_VIDEO_SRC = '/blank-1s.mp4';
 
@@ -62,6 +63,8 @@ export default function RewardedAdModal({
   const completingRef = useRef<boolean>(false);
   const watchdogTimerRef = useRef<number | null>(null);
   const adPollTimerRef = useRef<number | null>(null);
+  const adCountdownTimerRef = useRef<number | null>(null);
+  const adPlayStartedAtRef = useRef<number>(0);
   const initAbortRef = useRef<AbortController | null>(null);
   const initTimeoutRef = useRef<number | null>(null);
   const mountedRef = useRef<boolean>(true);
@@ -77,6 +80,10 @@ export default function RewardedAdModal({
     if (adPollTimerRef.current !== null) {
       window.clearInterval(adPollTimerRef.current);
       adPollTimerRef.current = null;
+    }
+    if (adCountdownTimerRef.current !== null) {
+      window.clearInterval(adCountdownTimerRef.current);
+      adCountdownTimerRef.current = null;
     }
     if (initTimeoutRef.current !== null) {
       window.clearTimeout(initTimeoutRef.current);
@@ -328,7 +335,7 @@ export default function RewardedAdModal({
             adClickable: false,
             allowVpaid: false,
             vastTimeout: 3800,
-            maxAllowedVastTagRedirects: 5,
+            maxAllowedVastTagRedirects: 2,
             vastAdvanced: {
               vastLoadedCallback: () => {
                 if (!cancelled && mountedRef.current) {
@@ -345,10 +352,19 @@ export default function RewardedAdModal({
               },
               vastVideoEndedCallback: () => {
                 if (cancelled || !mountedRef.current) return;
-                setStatusText('Status: VAST ended');
                 adEndedRef.current = true;
                 clearTimers();
-                void finalizeUnlock(activeNonceRef.current);
+                const refStart = serverCreatedAtRef.current || Date.now();
+                const remaining = Math.max(0, Math.ceil((MIN_WATCH_SECONDS * 1000 - (Date.now() - refStart)) / 1000));
+                if (remaining > 0) {
+                  setSecondsLeft(remaining);
+                  countdownStartedAtRef.current = Date.now() - (MIN_WATCH_SECONDS - remaining) * 1000;
+                  setStatusText(`Finishing unlock in ${remaining}s`);
+                  setPhase('direct_countdown');
+                } else {
+                  setStatusText('Verifying unlock');
+                  void finalizeUnlock(activeNonceRef.current);
+                }
               },
             },
           },
@@ -371,7 +387,9 @@ export default function RewardedAdModal({
         adPollTimerRef.current = window.setInterval(() => {
           if (detectAdPlaybackStarted()) {
             adPlayingRef.current = true;
-            setStatusText('Status: VAST playing');
+            adPlayStartedAtRef.current = Date.now();
+            setSecondsLeft(MIN_WATCH_SECONDS);
+            setStatusText(`Sponsor clip playing (${MIN_WATCH_SECONDS}s)`);
             if (watchdogTimerRef.current !== null) {
               window.clearTimeout(watchdogTimerRef.current);
               watchdogTimerRef.current = null;
@@ -380,6 +398,19 @@ export default function RewardedAdModal({
               window.clearInterval(adPollTimerRef.current);
               adPollTimerRef.current = null;
             }
+            // Enforce a predictable countdown and cap long or stalled third-party VAST clips at 15s
+            adCountdownTimerRef.current = window.setInterval(() => {
+              if (cancelled || !mountedRef.current || adEndedRef.current || completingRef.current) return;
+              const elapsedSec = Math.floor((Date.now() - adPlayStartedAtRef.current) / 1000);
+              const left = Math.max(0, MAX_AD_SECONDS - elapsedSec);
+              setSecondsLeft(left);
+              setStatusText(left > 0 ? `Finishing in ${left}s` : 'Verifying unlock');
+              if (elapsedSec >= MAX_AD_SECONDS) {
+                adEndedRef.current = true;
+                clearTimers();
+                void finalizeUnlock(activeNonceRef.current);
+              }
+            }, 250);
           }
         }, 250);
       } catch (err: any) {
@@ -531,7 +562,10 @@ export default function RewardedAdModal({
         .pw-reward-player .fluid_control_video_source,
         .pw-reward-player .fluid_control_playback_rate,
         .pw-reward-player .skip_button,
-        .pw-reward-player .vast_skip_button {
+        .pw-reward-player .vast_skip_button,
+        .pw-reward-player .vast_click_through,
+        .pw-reward-player .fluid_ad_cta,
+        .pw-reward-player a[href] {
           display: none !important;
           pointer-events: none !important;
         }
@@ -623,6 +657,13 @@ export default function RewardedAdModal({
 
               <div
                 ref={containerRef}
+                onClickCapture={(ev) => {
+                  const target = ev.target as HTMLElement | null;
+                  if (target?.closest('a, .vast_click_through, .fluid_ad_cta, .vast_video_loading')) {
+                    ev.preventDefault();
+                    ev.stopPropagation();
+                  }
+                }}
                 className="pw-reward-player w-full aspect-video rounded-2xl overflow-hidden bg-stone-950 border border-[#C5A467]/40"
               />
             </div>
@@ -702,9 +743,13 @@ export default function RewardedAdModal({
           )}
         </div>
 
-        {/* Temporary diagnostic status line */}
+        {/* Calm status line */}
         <div className="px-6 py-2.5 bg-stone-900/5 border-t border-[#C5A467]/20 text-center">
-          <p className="text-[11px] font-mono text-stone-500 break-words">{statusText}</p>
+          <p className="text-[11px] font-mono text-stone-600 break-words">
+            {phase === 'playing' || phase === 'direct_countdown'
+              ? `${statusText}. Your doodle stays saved right here.`
+              : 'Your doodle stays saved right here.'}
+          </p>
         </div>
       </div>
     </div>
