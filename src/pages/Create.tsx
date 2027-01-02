@@ -378,18 +378,56 @@ export default function Create() {
     }
 
     const templateId = searchParams.get('template');
-    const occasionParam = searchParams.get('occasion');
+    const occasionParam = searchParams.get('occasion') || searchParams.get('occ');
     const toParam = searchParams.get('to');
     const fromParam = searchParams.get('from');
+    const msgParam = searchParams.get('msg');
+    const titleParam = searchParams.get('title');
+
+    const applyQueryOverrides = (base: CardDesign): CardDesign => {
+      const next: CardDesign = JSON.parse(JSON.stringify(base));
+      next.aspectRatio = 'portrait';
+      if (toParam) next.recipientName = toParam;
+      if (fromParam) next.senderName = fromParam;
+      if (msgParam && Array.isArray(next.elements)) {
+        const textEls = next.elements.filter((el) => el.type === 'text');
+        const msgEl =
+          textEls.find((el) => /msg|message|body/i.test(el.id)) ||
+          textEls.find((el) => (el.text || '').length > 28) ||
+          textEls[textEls.length - 1];
+        if (msgEl) {
+          msgEl.text = msgParam;
+          if (/[\u0D80-\u0DFF\u0B80-\u0BFF]/.test(msgParam)) {
+            msgEl.fontFamily = 'font-sans';
+          }
+        } else {
+          next.elements.push({
+            id: 'init_msg',
+            type: 'text',
+            x: 50,
+            y: 55,
+            width: 360,
+            rotation: 0,
+            zIndex: next.elements.length + 1,
+            text: msgParam,
+            fontFamily: 'font-sans',
+            fontSize: 16,
+            color: '#292524',
+            align: 'center',
+          });
+        }
+      }
+      if (titleParam && Array.isArray(next.elements)) {
+        const titleEl = next.elements.find((el) => el.type === 'text' && (/title|headline|hl/i.test(el.id) || el.bold));
+        if (titleEl && !msgParam) titleEl.text = titleParam;
+      }
+      return next;
+    };
 
     if (templateId) {
       const match = findTemplateById(templateId);
       if (match) {
-        const loadedDesign = JSON.parse(JSON.stringify(match.design));
-        loadedDesign.aspectRatio = 'portrait';
-        loadedDesign.templateId = match.id;
-        if (toParam) loadedDesign.recipientName = toParam;
-        if (fromParam) loadedDesign.senderName = fromParam;
+        const loadedDesign = applyQueryOverrides({ ...match.design, templateId: match.id });
         setDesignState(loadedDesign);
         window.scrollTo({ top: 0, behavior: 'instant' });
         return;
@@ -400,19 +438,12 @@ export default function Create() {
       const normOcc = normalizeOccasionKey(occasionParam);
       const templatesForOccasion = QUICK_BUILD_TEMPLATES.filter(t => normalizeOccasionKey(t.occasion) === normOcc || normalizeOccasionKey(t.category) === normOcc);
       if (templatesForOccasion.length > 0) {
-        const loadedDesign = JSON.parse(JSON.stringify(templatesForOccasion[0].design));
-        loadedDesign.aspectRatio = 'portrait';
-        loadedDesign.templateId = templatesForOccasion[0].id;
-        if (toParam) loadedDesign.recipientName = toParam;
-        if (fromParam) loadedDesign.senderName = fromParam;
+        const loadedDesign = applyQueryOverrides({ ...templatesForOccasion[0].design, templateId: templatesForOccasion[0].id });
         setDesignState(loadedDesign);
       } else {
-        setDesignState(prev => ({
+        setDesignState(prev => applyQueryOverrides({
           ...prev,
           occasion: occasionParam as CardOccasion,
-          aspectRatio: 'portrait',
-          ...(toParam ? { recipientName: toParam } : {}),
-          ...(fromParam ? { senderName: fromParam } : {}),
         }));
       }
       window.scrollTo({ top: 0, behavior: 'instant' });

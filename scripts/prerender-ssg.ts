@@ -89,7 +89,7 @@ async function prerenderSSG() {
   }
 
   // Add essential static pages that should have static HTML (preserve empty #root on '/' to guarantee 0 CLS on mobile LCP while pre-rendering rich HTML on canonical subpages)
-  const auxiliaryRoutes = ['/editorial-policy', '/create', '/pricing', '/curation', '/sitemap', '/wish', '/404'];
+  const auxiliaryRoutes = ['/editorial-policy', '/create', '/pricing', '/curation', '/sitemap', '/404'];
   for (const route of auxiliaryRoutes) {
     routesToRender.add(route);
   }

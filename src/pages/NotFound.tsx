@@ -52,7 +52,7 @@ export default function NotFound() {
     },
     {
       title: 'Cheer Up a Friend',
-      slug: '/cheerup-a-friend',
+      slug: '/quick',
       description: 'Comforting sunshine vibes, peaceful chimes, and virtual hugs.',
       icon: <Sun size={20} className="text-amber-400" />
     },

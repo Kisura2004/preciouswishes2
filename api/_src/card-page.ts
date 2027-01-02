@@ -212,6 +212,7 @@ export default async function handler(req: any, res: any) {
         );
     }
 
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.setHeader('Cache-Control', 'no-cache, s-maxage=60, stale-while-revalidate=300');
     return res.status(200).send(finalHtml);

@@ -1,6 +1,8 @@
 import { CATEGORY_CONTENT } from "../data/categoryContent";
 import { BLOG_POSTS } from "../data/blogPosts";
 import { FAQ_ITEMS } from "../data/faqItems";
+import { ENGLISH_WISHES_DATABASE, ENGLISH_WISH_GROUPS } from "../data/wishesLibraryData";
+import { SINHALA_WISHES, SINHALA_WISH_GROUPS, TAMIL_WISHES, TAMIL_WISH_GROUPS } from "../data/regionalWishes";
 import { getMetadataForPath, ROUTE_METADATA, getStructuredDataForPath } from "./seoMetadata";
 import { extractAndAnchorHeadings, isChristmasArticle } from "./articleUtils";
 
@@ -434,33 +436,33 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
             <h2 style="font-size: 17px; font-weight: bold; color: #b45309; margin-bottom: 6px;">🎁 Send a Quick Wish (10 Seconds)</h2>
             <p style="font-size: 13px; color: #78716c;">Send an instant 3D gift-box wish with party confetti, horns, and music. No sign-up needed.</p>
           </a>
-          <a href="/greeting-card-generator" style="display: block; padding: 20px; background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; text-decoration: none; color: inherit;">
-            <h2 style="font-size: 17px; font-weight: bold; color: #d97706; margin-bottom: 6px;">💌 Greeting Card Generator</h2>
-            <p style="font-size: 13px; color: #78716c;">Universal digital card maker with custom Google fonts, stickers, and shareable links.</p>
+          <a href="/wishes" style="display: block; padding: 20px; background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; text-decoration: none; color: inherit;">
+            <h2 style="font-size: 17px; font-weight: bold; color: #b45309; margin-bottom: 6px;">English Wishes Hub</h2>
+            <p style="font-size: 13px; color: #78716c;">Browse 44 ready-to-use English messages for birthdays, thank you notes, anniversaries and New Year.</p>
           </a>
-          <a href="/birthday-card-generator" style="display: block; padding: 20px; background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; text-decoration: none; color: inherit;">
-            <h2 style="font-size: 17px; font-weight: bold; color: #e11d48; margin-bottom: 6px;">🎂 Birthday Card Generator</h2>
-            <p style="font-size: 13px; color: #78716c;">Celebrate milestone birthdays with happy birthday melody chimes and cake stamps.</p>
+          <a href="/wishes/sinhala" style="display: block; padding: 20px; background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; text-decoration: none; color: inherit;">
+            <h2 style="font-size: 17px; font-weight: bold; color: #1c1917; margin-bottom: 6px;">Sinhala Wishes Hub</h2>
+            <p style="font-size: 13px; color: #78716c;">Avurudu, Vesak, birthday, wedding and thank you wishes in Sinhala script with English meanings.</p>
           </a>
-          <a href="/congratulations-card-generator" style="display: block; padding: 20px; background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; text-decoration: none; color: inherit;">
-            <h2 style="font-size: 17px; font-weight: bold; color: #0284c7; margin-bottom: 6px;">🎉 Congratulations Card Generator</h2>
-            <p style="font-size: 13px; color: #78716c;">Honor weddings, graduations, and promotions with celebratory fanfare music.</p>
+          <a href="/wishes/tamil" style="display: block; padding: 20px; background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; text-decoration: none; color: inherit;">
+            <h2 style="font-size: 17px; font-weight: bold; color: #1c1917; margin-bottom: 6px;">Tamil Wishes Hub</h2>
+            <p style="font-size: 13px; color: #78716c;">Thai Pongal, Tamil New Year, birthday and wedding wishes in Tamil script with English meanings.</p>
           </a>
-          <a href="/wish-generator" style="display: block; padding: 20px; background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; text-decoration: none; color: inherit;">
-            <h2 style="font-size: 17px; font-weight: bold; color: #9333ea; margin-bottom: 6px;">✨ Free Online Wish Maker</h2>
-            <p style="font-size: 13px; color: #78716c;">Make wishes online with 5-second unboxing envelopes and instant WhatsApp sharing.</p>
+          <a href="/templates/birthday" style="display: block; padding: 20px; background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; text-decoration: none; color: inherit;">
+            <h2 style="font-size: 17px; font-weight: bold; color: #be123c; margin-bottom: 6px;">Birthday Card Templates</h2>
+            <p style="font-size: 13px; color: #78716c;">Customize portrait birthday cards with gentle chimes and private share links.</p>
           </a>
-          <a href="/wish-friends" style="display: block; padding: 20px; background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; text-decoration: none; color: inherit;">
-            <h2 style="font-size: 17px; font-weight: bold; color: #059669; margin-bottom: 6px;">💚 Wish Friends Online</h2>
-            <p style="font-size: 13px; color: #78716c;">Send warm friendship cards and daily smiles with confetti and acoustic music.</p>
+          <a href="/templates/good-luck" style="display: block; padding: 20px; background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; text-decoration: none; color: inherit;">
+            <h2 style="font-size: 17px; font-weight: bold; color: #047857; margin-bottom: 6px;">Good Luck Cards</h2>
+            <p style="font-size: 13px; color: #78716c;">Send encouragement for exams, interviews and new chapters.</p>
           </a>
-          <a href="/good-luck-wishes" style="display: block; padding: 20px; background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; text-decoration: none; color: inherit;">
-            <h2 style="font-size: 17px; font-weight: bold; color: #ca8a04; margin-bottom: 6px;">🍀 Good Luck Wishes</h2>
-            <p style="font-size: 13px; color: #78716c;">Celebrate exams, interviews, and bold new beginnings with encouraging 3D cards.</p>
+          <a href="/templates/holidays" style="display: block; padding: 20px; background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; text-decoration: none; color: inherit;">
+            <h2 style="font-size: 17px; font-weight: bold; color: #1c1917; margin-bottom: 6px;">Seasonal and New Year Cards</h2>
+            <p style="font-size: 13px; color: #78716c;">Explore the Midnight Letterpress 2027 card and seasonal designs.</p>
           </a>
-          <a href="/cheer-people" style="display: block; padding: 20px; background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; text-decoration: none; color: inherit;">
-            <h2 style="font-size: 17px; font-weight: bold; color: #e11d48; margin-bottom: 6px;">☀️ Cheer Someone Up</h2>
-            <p style="font-size: 13px; color: #78716c;">Brighten a friend&apos;s day with uplifting notes, warm melodies, and cheerful 3D cards.</p>
+          <a href="/weddings" style="display: block; padding: 20px; background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; text-decoration: none; color: inherit;">
+            <h2 style="font-size: 17px; font-weight: bold; color: #855522; margin-bottom: 6px;">PreciousWeddings</h2>
+            <p style="font-size: 13px; color: #78716c;">Digital Sri Lankan wedding invitations with RSVP and venue maps, LKR 2,500 for up to 100 guests.</p>
           </a>
         </section>
 
@@ -989,13 +991,13 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
     }).join('')}
         </div>
         <div style="margin-top: 24px; text-align: center; font-size: 13px; color: #57534e; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;">
-          <a href="/greeting-card-generator" style="color: #44403c;">Greeting Card Generator</a>
-          <a href="/birthday-card-generator" style="color: #44403c;">Birthday Card Generator</a>
-          <a href="/congratulations-card-generator" style="color: #44403c;">Congratulations Card Generator</a>
-          <a href="/wish-generator" style="color: #44403c;">Wish Generator</a>
-          <a href="/wish-friends" style="color: #44403c;">Wish Friends</a>
-          <a href="/good-luck-wishes" style="color: #44403c;">Good Luck Wishes</a>
-          <a href="/cheer-people" style="color: #44403c;">Cheer People Up</a>
+          <a href="/wishes" style="color: #44403c;">English Wishes Hub</a>
+          <a href="/wishes/sinhala" style="color: #44403c;">Sinhala Wishes</a>
+          <a href="/wishes/tamil" style="color: #44403c;">Tamil Wishes</a>
+          <a href="/templates/birthday" style="color: #44403c;">Birthday Cards</a>
+          <a href="/templates/good-luck" style="color: #44403c;">Good Luck Cards</a>
+          <a href="/templates/holidays" style="color: #44403c;">Seasonal Cards</a>
+          <a href="/quick" style="color: #44403c;">Quick Wish</a>
         </div>
       </main>
       ${footerHtml}
@@ -1183,44 +1185,98 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
     `;
   }
 
-  // WISHES LIBRARY ROUTE
+  // WISHES LIBRARY ROUTE (Full 42 English wishes SSR)
   if (p === "/wishes") {
+    const sectionsHtml = ENGLISH_WISH_GROUPS.map((group) => {
+      const items = ENGLISH_WISHES_DATABASE.filter((w) => w.occasion === group.id);
+      const cards = items.map((w) => {
+        const occParam = w.occasion === 'thankyou' ? 'thank-you' : w.occasion === 'getwell' ? 'get-well' : w.occasion;
+        const msgHref = `/create?msg=${encodeURIComponent(w.message)}&title=${encodeURIComponent(w.title)}&occ=${encodeURIComponent(occParam)}`;
+        return `<article style="background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 20px;">
+          <h3 style="font-size: 16px; font-weight: bold; font-family: serif; margin-bottom: 6px; color: #1c1917;">${w.title}</h3>
+          <p style="font-size: 14px; color: #44403c; margin-bottom: 10px;">&ldquo;${w.message}&rdquo;${w.source ? ` <span>(${w.source})</span>` : ''}</p>
+          <a href="${msgHref}" style="font-size: 12px; color: #b45309; font-weight: bold; text-decoration: none;">Create Card with This</a>
+        </article>`;
+      }).join('\n');
+      return `<section id="${group.id}" style="margin-bottom: 36px;">
+        <h2 style="font-size: 24px; font-weight: 500; font-family: serif; border-bottom: 1px solid #e7e5e4; padding-bottom: 8px; margin-bottom: 16px;">${group.label}</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">${cards}</div>
+      </section>`;
+    }).join('\n');
     return `
       ${headerHtml}
-      <main style="max-width: 960px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
-        <h1 style="font-size: 36px; font-weight: 300; font-family: serif; margin-bottom: 14px;">Greeting Card Wishes &amp; Messages</h1>
-        <p style="font-size: 16px; color: #57534e; margin-bottom: 24px;">Browse thoughtfully written greeting card messages for birthdays, anniversaries, weddings, Christmas, graduations, sympathy notes, and everyday encouragement. Copy any wish verbatim or open it inside a customizable 3D card.</p>
-        <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 28px;">
-          <article style="background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 20px;">
-            <h2 style="font-size: 18px; font-weight: bold; font-family: serif; margin-bottom: 8px;">Warm Birthday Wishes</h2>
-            <p style="font-size: 14px; color: #57534e;">"Wishing you a year filled with calm mornings, memorable adventures, and people who appreciate every ounce of kindness you bring into their lives. Happy Birthday!"</p>
-            <a href="/templates/birthday" style="font-size: 12px; color: #b45309; font-weight: bold;">Browse Birthday Cards →</a>
-          </article>
-          <article style="background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 20px;">
-            <h2 style="font-size: 18px; font-weight: bold; font-family: serif; margin-bottom: 8px;">Thank You &amp; Gratitude</h2>
-            <p style="font-size: 14px; color: #57534e;">"Your patience and generosity made a lasting difference this week. Thank you for always showing up with warmth, grace, and practical wisdom."</p>
-            <a href="/templates/thank-you" style="font-size: 12px; color: #b45309; font-weight: bold;">Browse Thank You Cards →</a>
-          </article>
-          <article style="background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 20px;">
-            <h2 style="font-size: 18px; font-weight: bold; font-family: serif; margin-bottom: 8px;">New Year &amp; Seasonal Warmth</h2>
-            <p style="font-size: 14px; color: #57534e;">"Here is to the quiet moments, the brave beginnings and the people who make every year worth celebrating. Wishing you a gentle, joyful 2027."</p>
-            <a href="/templates/holidays" style="font-size: 12px; color: #b45309; font-weight: bold;">Browse Seasonal Cards →</a>
-          </article>
-          <article style="background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 20px;">
-            <h2 style="font-size: 18px; font-weight: bold; font-family: serif; margin-bottom: 8px;">Encouragement &amp; Comfort</h2>
-            <p style="font-size: 14px; color: #57534e;">"Take every hour at your own gentle pace. You are never walking through a heavy season alone. Sending strength, patience, and sincere care across the distance."</p>
-            <a href="/templates/get-well" style="font-size: 12px; color: #047857; font-weight: bold;">Browse Get Well Cards →</a>
-          </article>
-        </section>
-        <div style="text-align: center; font-size: 13px; color: #57534e; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-bottom: 16px;">
-          <a href="/greeting-card-generator" style="color: #44403c;">Greeting Card Generator</a>
-          <a href="/birthday-card-generator" style="color: #44403c;">Birthday Card Generator</a>
-          <a href="/congratulations-card-generator" style="color: #44403c;">Congratulations Card Generator</a>
-          <a href="/wish-generator" style="color: #44403c;">Wish Generator</a>
-          <a href="/wish-friends" style="color: #44403c;">Wish Friends</a>
-          <a href="/good-luck-wishes" style="color: #44403c;">Good Luck Wishes</a>
-          <a href="/cheer-people" style="color: #44403c;">Cheer People Up</a>
-        </div>
+      <main style="max-width: 1040px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.75;">
+        <h1 style="font-size: 36px; font-weight: 300; font-family: serif; margin-bottom: 12px;">Greeting Card Wishes and Messages</h1>
+        <p style="font-size: 16px; color: #57534e; margin-bottom: 20px;">Browse ${ENGLISH_WISHES_DATABASE.length} English greeting card messages for birthdays, thank you notes, congratulations, get well wishes, anniversaries and New Year. Copy any message or open it directly in our free card studio.</p>
+        <nav style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px;">
+          <a href="/wishes/sinhala" style="padding: 8px 16px; border: 1px solid #d6d3d1; border-radius: 99px; font-size: 13px; color: #1c1917; text-decoration: none; font-weight: 600;">Sinhala Wishes Hub</a>
+          <a href="/wishes/tamil" style="padding: 8px 16px; border: 1px solid #d6d3d1; border-radius: 99px; font-size: 13px; color: #1c1917; text-decoration: none; font-weight: 600;">Tamil Wishes Hub</a>
+        </nav>
+        ${sectionsHtml}
+      </main>
+      ${footerHtml}
+    `;
+  }
+
+  // SINHALA WISHES HUB (Full 42 Sinhala wishes SSR)
+  if (p === "/wishes/sinhala") {
+    const sectionsHtml = SINHALA_WISH_GROUPS.map((group) => {
+      const items = SINHALA_WISHES.filter((w) => w.occasion === group.id);
+      const cards = items.map((w) => {
+        const msgHref = `/create?msg=${encodeURIComponent(w.text)}&occ=${encodeURIComponent(w.createOccasion)}&lang=si`;
+        return `<article style="background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 20px;">
+          <p lang="si" style="font-size: 17px; color: #1c1917; margin-bottom: 8px; line-height: 1.75;">${w.text}</p>
+          <p lang="en" style="font-size: 13px; color: #57534e; margin-bottom: 10px;">${w.english}</p>
+          <a href="${msgHref}" style="font-size: 12px; color: #1c1917; font-weight: 600; text-decoration: underline;">Send this as a card</a>
+        </article>`;
+      }).join('\n');
+      return `<section id="${group.id}" style="margin-bottom: 36px;">
+        <h2 style="font-size: 24px; font-weight: 500; font-family: serif; border-bottom: 1px solid #e7e5e4; padding-bottom: 8px; margin-bottom: 16px;">${group.englishLabel} <span lang="si" style="font-size: 18px; color: #57534e;">${group.label}</span></h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">${cards}</div>
+      </section>`;
+    }).join('\n');
+    return `
+      ${headerHtml}
+      <main lang="si" style="max-width: 1040px; margin: 0 auto; padding: 40px 20px; font-family: 'Noto Sans Sinhala', 'Iskoola Pota', 'Nirmala UI', sans-serif; color: #1c1917; line-height: 1.75;">
+        <h1 style="font-size: 36px; font-weight: 500; font-family: serif; margin-bottom: 12px;">Sinhala Wishes for Avurudu, Vesak and Birthdays</h1>
+        <p lang="en" style="font-size: 16px; color: #57534e; margin-bottom: 20px;">Natural Sinhala greetings written in Sinhala script for Avurudu, Vesak, birthdays, weddings and thank you notes, each with a short English meaning underneath.</p>
+        <nav lang="en" style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px;">
+          <a href="/wishes" style="color: #44403c; font-size: 13px;">English Wishes Hub</a>
+          <a href="/wishes/tamil" style="color: #44403c; font-size: 13px;">Tamil Wishes Hub</a>
+        </nav>
+        ${sectionsHtml}
+      </main>
+      ${footerHtml}
+    `;
+  }
+
+  // TAMIL WISHES HUB (Full 40 Tamil wishes SSR)
+  if (p === "/wishes/tamil") {
+    const sectionsHtml = TAMIL_WISH_GROUPS.map((group) => {
+      const items = TAMIL_WISHES.filter((w) => w.occasion === group.id);
+      const cards = items.map((w) => {
+        const msgHref = `/create?msg=${encodeURIComponent(w.text)}&occ=${encodeURIComponent(w.createOccasion)}&lang=ta`;
+        return `<article style="background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 20px;">
+          <p lang="ta" style="font-size: 17px; color: #1c1917; margin-bottom: 8px; line-height: 1.75;">${w.text}</p>
+          <p lang="en" style="font-size: 13px; color: #57534e; margin-bottom: 10px;">${w.english}</p>
+          <a href="${msgHref}" style="font-size: 12px; color: #1c1917; font-weight: 600; text-decoration: underline;">Send this as a card</a>
+        </article>`;
+      }).join('\n');
+      return `<section id="${group.id}" style="margin-bottom: 36px;">
+        <h2 style="font-size: 24px; font-weight: 500; font-family: serif; border-bottom: 1px solid #e7e5e4; padding-bottom: 8px; margin-bottom: 16px;">${group.englishLabel} <span lang="ta" style="font-size: 18px; color: #57534e;">${group.label}</span></h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">${cards}</div>
+      </section>`;
+    }).join('\n');
+    return `
+      ${headerHtml}
+      <main lang="ta" style="max-width: 1040px; margin: 0 auto; padding: 40px 20px; font-family: 'Noto Sans Tamil', 'Latha', 'Nirmala UI', sans-serif; color: #1c1917; line-height: 1.75;">
+        <h1 style="font-size: 36px; font-weight: 500; font-family: serif; margin-bottom: 12px;">Tamil Wishes for Pongal, New Year and Birthdays</h1>
+        <p lang="en" style="font-size: 16px; color: #57534e; margin-bottom: 20px;">Natural Tamil greetings written in Tamil script for Thai Pongal, Tamil New Year, birthdays and weddings, each with a short English meaning underneath.</p>
+        <nav lang="en" style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px;">
+          <a href="/wishes" style="color: #44403c; font-size: 13px;">English Wishes Hub</a>
+          <a href="/wishes/sinhala" style="color: #44403c; font-size: 13px;">Sinhala Wishes Hub</a>
+        </nav>
+        ${sectionsHtml}
       </main>
       ${footerHtml}
     `;
@@ -1255,7 +1311,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
   if (p === "/weddings") {
     return `
       <header style="height: 64px; border-bottom: 1px solid #DDD5C7; padding: 0 12px; background: #F7F3EC; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: sans-serif; box-sizing: border-box;">
-        <a href="/weddings#top" aria-label="PreciousWeddings Home" style="display: inline-flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; text-decoration: none; font-family: Georgia, 'Times New Roman', serif; letter-spacing: -0.028em; line-height: 1; white-space: nowrap; flex-shrink: 0;"><span style="width: 28px; height: 28px; border-radius: 2px; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; background: #1F1B18; border: 1px solid #DDD5C7; flex-shrink: 0;"><img src="/favicon.png" alt="PreciousWeddings logo" width="28" height="28" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.37);" /></span><span style="display: inline-flex; align-items: baseline;"><span style="color: #1D1B18;">Precious</span><span style="color: #A87239; margin-left: -0.045em;">Weddings</span></span></a>
+        <a href="/weddings#top" aria-label="PreciousWeddings Home" style="display: inline-flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; text-decoration: none; font-family: Georgia, 'Times New Roman', serif; letter-spacing: -0.028em; line-height: 1; white-space: nowrap; flex-shrink: 0;"><span style="width: 28px; height: 28px; border-radius: 2px; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; background: #1F1B18; border: 1px solid #DDD5C7; flex-shrink: 0;"><img src="/favicon.png" alt="PreciousWeddings logo" width="28" height="28" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.37);" /></span><span style="display: inline-flex; align-items: baseline;"><span style="color: #1D1B18;">Precious</span><span style="color: #855522; margin-left: -0.045em;">Weddings</span></span></a>
         <nav aria-label="Weddings Navigation" style="display: flex; gap: 10px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; align-items: center; flex-shrink: 0;">
           <a href="/weddings#editions" style="color: #5C564E; text-decoration: none; white-space: nowrap;">Editions</a>
           <a href="https://wa.me/94783790678?text=Hi%20PreciousWeddings!%20I%20would%20like%20to%20enquire%20about%20a%20digital%20wedding%20invitation%20package%20(LKR%202%2C500%20for%20up%20to%20100%20guests)." target="_blank" rel="noopener noreferrer" style="color: #fff; background: #25D366; padding: 8px 10px; border-radius: 2px; font-weight: 600; text-decoration: none; white-space: nowrap; flex-shrink: 0;">Book Now</a>
@@ -1365,7 +1421,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
         </section>
       </main>
       <footer style="border-top: 1px solid #dfd7c8; padding: 24px; background: #fbf9f4; text-align: center; font-size: 12px; color: #57534e; font-family: sans-serif;">
-        <span style="display: inline-flex; align-items: center; gap: 8px; vertical-align: middle;"><span style="width: 24px; height: 24px; border-radius: 6px; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; background: #131214; border: 1px solid #dfd7c8; flex-shrink: 0;"><img src="/favicon.png" alt="PreciousWeddings logo" width="24" height="24" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.37);" /></span><span style="font-family: Georgia, 'Times New Roman', serif; font-weight: 600; letter-spacing: -0.028em;"><span style="color: #1D1B18;">Precious</span><span style="color: #A87239; margin-left: -0.045em;">Weddings</span></span></span> &bull; <a href="mailto:hello@preciouswishes.com" style="color: #5A1221;">hello@preciouswishes.com</a>
+        <span style="display: inline-flex; align-items: center; gap: 8px; vertical-align: middle;"><span style="width: 24px; height: 24px; border-radius: 6px; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; background: #131214; border: 1px solid #dfd7c8; flex-shrink: 0;"><img src="/favicon.png" alt="PreciousWeddings logo" width="24" height="24" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.37);" /></span><span style="font-family: Georgia, 'Times New Roman', serif; font-weight: 600; letter-spacing: -0.028em;"><span style="color: #1D1B18;">Precious</span><span style="color: #855522; margin-left: -0.045em;">Weddings</span></span></span> &bull; <a href="mailto:hello@preciouswishes.com" style="color: #5A1221;">hello@preciouswishes.com</a>
       </footer>
     `;
   }
@@ -1659,6 +1715,13 @@ export function renderHtmlWithSeo(reqPath: string, rawHtml: string, hostHeader?:
     if (!html.includes('application/rss+xml')) {
       html = html.replace('</head>', `\n    <link rel="alternate" type="application/rss+xml" title="PreciousWishes Blog" href="https://preciouswishes.com/rss.xml" />\n  </head>`);
     }
+  }
+
+  // Set exact html lang attribute for Sinhala and Tamil hubs
+  if ((cleanPath || "/") === "/wishes/sinhala") {
+    html = html.replace(/<html\b([^>]*?)\blang="[^"]*"/i, '<html$1lang="si"');
+  } else if ((cleanPath || "/") === "/wishes/tamil") {
+    html = html.replace(/<html\b([^>]*?)\blang="[^"]*"/i, '<html$1lang="ta"');
   }
 
   // Pre-render HTML body into <div id="root"> using balanced tag matching so nested <div>s never leak outside #root

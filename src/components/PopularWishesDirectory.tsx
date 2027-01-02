@@ -39,7 +39,7 @@ export const POPULAR_OCCASIONS_DIRECTORY: DirectoryItem[] = [
     id: 'cheerup',
     title: 'Cheer Up a Friend & Virtual Sunshine Hugs',
     category: 'Encouragement',
-    slug: '/cheer-people',
+    slug: '/quick',
     anchorText: 'Cheer Up a Friend with Comforting Wishes',
     description: 'Deliver comforting sunshine vibes, peaceful acoustic chimes, and virtual hugs across the miles when loved ones need it most.',
     icon: <OccasionIcon id="cheerup" size={18} strokeWidth={1.5} />,
@@ -86,7 +86,7 @@ export const POPULAR_OCCASIONS_DIRECTORY: DirectoryItem[] = [
     id: 'goodluck',
     title: 'Good Luck & Daily Victory Affirmations',
     category: 'Encouragement',
-    slug: '/good-luck-wishes',
+    slug: '/templates/good-luck',
     anchorText: 'Wish Friends Good Luck & Victory',
     description: 'Victory horns, sparkling golden laurels, and motivating affirmations for job interviews, exams, and new adventures.',
     icon: <OccasionIcon id="goodluck" size={18} strokeWidth={1.5} />
@@ -97,17 +97,17 @@ export const POPULAR_OCCASIONS_DIRECTORY: DirectoryItem[] = [
     category: 'Resources',
     slug: '/wishes',
     anchorText: 'Explore Curated Wishes & Sentiments Library',
-    description: 'Over 200+ human-crafted messages, literary quotes from Emily Dickinson and Mark Twain, and message length analyzer.',
+    description: '44 English greeting card messages for birthdays, thank you notes, congratulations, get well wishes, anniversaries and New Year.',
     icon: <OccasionIcon id="wishes-library" size={18} strokeWidth={1.5} />,
     badge: 'Encyclopedia'
   },
   {
-    id: 'wish-generator',
-    title: 'Free Online Wish Maker & Generator',
-    category: 'Instant Tools',
-    slug: '/wish-generator',
-    anchorText: 'Make Free Online Wishes in 5 Seconds',
-    description: 'The effortless way to send daily love online. Pick an energetic vibe, enter recipient names, and share a 3D gift box instantly.',
+    id: 'wishes-sinhala',
+    title: 'Sinhala Wishes Hub',
+    category: 'Languages',
+    slug: '/wishes/sinhala',
+    anchorText: 'Browse Sinhala Wishes in Sinhala Script',
+    description: '42 Sinhala wishes for Avurudu, Vesak, birthdays, weddings and thank you notes, with English meanings and instant card links.',
     icon: <OccasionIcon id="custom" size={18} strokeWidth={1.5} />
   },
   {

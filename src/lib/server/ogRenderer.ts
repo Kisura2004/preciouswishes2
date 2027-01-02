@@ -339,15 +339,20 @@ export async function renderOgImagePng(input: OgRenderInput): Promise<Buffer> {
   const fonts = loadFonts();
   const theme = resolveOgTheme(input.themeId, input.occasion, input.cardType);
 
-  const recipient = (input.recipientName || '').trim();
-  const sender = (input.senderName || '').trim();
+  const recipientRaw = (input.recipientName || '').trim();
+  const senderRaw = (input.senderName || '').trim();
+  const nonLatinScriptRe = /[\u0D80-\u0DFF\u0B80-\u0BFF]/;
+  const recipient = nonLatinScriptRe.test(recipientRaw) ? '' : recipientRaw;
+  const sender = nonLatinScriptRe.test(senderRaw) ? '' : senderRaw;
   const occasionKey = (input.occasion || 'birthday').toLowerCase();
   const occasionLabel = OCCASION_LABELS[occasionKey] || theme.label;
   const sealInitial = (sender[0] || recipient[0] || 'PW').toUpperCase();
 
   const mainTitle = recipient
     ? `For ${recipient}`
-    : 'A note just for you';
+    : nonLatinScriptRe.test(recipientRaw) || nonLatinScriptRe.test(senderRaw)
+      ? occasionLabel
+      : 'A note just for you';
 
   const subLine = sender
     ? `With warm wishes from ${sender}`

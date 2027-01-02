@@ -1,5 +1,4 @@
 import React, { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { Check, Copy, ArrowRight, MessageCircle } from 'lucide-react';
 import type { CardDesign, CardElement } from '../types';
 import { createShortCard } from '../lib/cardApi';
@@ -438,12 +437,12 @@ export default function RecipientReturnCard({
                 </button>
 
                 <div className="text-center">
-                  <Link
-                    to={chooseDifferentDesignUrl}
+                  <a
+                    href={chooseDifferentDesignUrl}
                     className="inline-block text-xs font-medium text-[#6B6257] hover:text-[#181615] underline underline-offset-4 transition"
                   >
                     Choose a different design
-                  </Link>
+                  </a>
                 </div>
               </div>
 

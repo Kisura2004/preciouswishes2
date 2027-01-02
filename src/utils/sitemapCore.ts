@@ -45,16 +45,9 @@ export const STATIC_SITE_ROUTES = [
   '/weddings',
   '/doodles',
   '/quick',
-  '/greeting-card-generator',
-  '/birthday-card-generator',
-  '/congratulations-card-generator',
-  '/wish-generator',
-  '/wish-friends',
-  '/cheer-people',
-  '/good-luck-wishes',
-  '/wedding-invitations',
-  '/holiday-cards',
   '/wishes',
+  '/wishes/sinhala',
+  '/wishes/tamil',
   '/editorial-policy',
   '/about',
   '/contact',
@@ -202,11 +195,20 @@ export function buildIndexableRoutes(
     /^\/open(\/.*)?$/,            // Dynamic shared views
     /:wishId/,                    // Parameterized routes
     /^\/w$/,
-    /^\/wish$/,                   // Tool alias
-    /^\/gallery$/,                // Redirect alias
+    /^\/wish$/,                   // Merged to /quick
+    /^\/wish-generator$/,         // Merged to /quick
+    /^\/wish-friends$/,           // Merged to /quick
+    /^\/cheer-people$/,           // Merged to /quick
+    /^\/cheerup-a-friend$/,       // Merged to /quick
     /^\/quick-wish$/,             // Synonym of /quick
     /^\/send-wish$/,              // Synonym of /quick
-    /^\/cheerup-a-friend$/,       // Synonym of /cheer-people
+    /^\/greeting-card-generator$/,       // Merged to /templates
+    /^\/congratulations-card-generator$/, // Merged to /templates
+    /^\/birthday-card-generator$/,       // Merged to /templates/birthday
+    /^\/good-luck-wishes$/,       // Merged to /templates/good-luck
+    /^\/holiday-cards$/,          // Merged to /templates/holidays
+    /^\/wedding-invitations$/,    // Merged to /weddings
+    /^\/gallery$/,                // Redirect alias
     /^\/xmas$/,
     /^\/christmas(\/.*)?$/,
     /^\/christmas-(card|cards|wish)$/,
@@ -225,11 +227,7 @@ export function buildIndexableRoutes(
   // Combine provided routes and static routes
   const combined = Array.from(new Set([...sourceRoutes, ...(options.extraRoutes || [])]));
 
-  const explicitlyIncluded = new Set([
-    '/good-luck-wishes',
-    '/wedding-invitations',
-    '/holiday-cards',
-  ]);
+  const explicitlyIncluded = new Set<string>([]);
 
   for (const route of combined) {
     if (!explicitlyIncluded.has(route) && excludedPatterns.some((pattern) => pattern.test(route))) {

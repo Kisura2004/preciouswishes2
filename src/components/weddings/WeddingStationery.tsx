@@ -626,7 +626,7 @@ export function PreciousWeddingsWordmark({
   className?: string;
 }) {
   const primaryColor = variant === 'dark' ? 'text-white' : 'text-[#1D1B18]';
-  const weddingBronze = variant === 'dark' ? 'text-[#C48F56]' : 'text-[#A87239]';
+  const weddingBronze = variant === 'dark' ? 'text-[#C48F56]' : 'text-[#855522]';
   return (
     <span
       className={`inline-flex items-baseline font-serif font-semibold tracking-[-0.028em] leading-none select-none ${className}`}

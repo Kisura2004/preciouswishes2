@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import {
   Play,
   Pause,
@@ -33,6 +33,161 @@ import { BESPOKE_STICKER_ASSETS, BESPOKE_ASSETS_MAP } from '../data/bespokeStick
 import { CardLayoutDecoration } from './CardLayoutDecoration';
 import { ModularCardInterior, isModularLayoutVariant } from './templates/ModularCardInterior';
 import { FONT_PAIRINGS, resolveCardTheme, ensureStudioFontsLoaded } from '../data/curatedThemes';
+
+const LOTUS_PETALS = [
+  { id: 'c', rotate: 0, delay: 0.36, scale: 1, opacity: 0.94 },
+  { id: 'l1', rotate: -26, delay: 0.46, scale: 0.92, opacity: 0.88 },
+  { id: 'r1', rotate: 26, delay: 0.46, scale: 0.92, opacity: 0.88 },
+  { id: 'l2', rotate: -52, delay: 0.56, scale: 0.84, opacity: 0.8 },
+  { id: 'r2', rotate: 52, delay: 0.56, scale: 0.84, opacity: 0.8 },
+  { id: 'l3', rotate: -74, delay: 0.66, scale: 0.72, opacity: 0.7 },
+  { id: 'r3', rotate: 74, delay: 0.66, scale: 0.72, opacity: 0.7 },
+];
+
+const LOTUS_DRIFTING = [
+  { id: 'd1', x: -30, yEnd: 88, driftX: -18, rot: -40, delay: 0.84, dur: 0.62, scale: 0.86 },
+  { id: 'd2', x: 26, yEnd: 96, driftX: 20, rot: 46, delay: 0.9, dur: 0.64, scale: 0.76 },
+  { id: 'd3', x: -8, yEnd: 102, driftX: -10, rot: 58, delay: 0.98, dur: 0.58, scale: 0.68 },
+  { id: 'd4', x: 16, yEnd: 84, driftX: 14, rot: -32, delay: 1.04, dur: 0.54, scale: 0.8 },
+];
+
+function OpeningLotusAnimation({
+  isOpen,
+  isDarkPaper,
+  strokeColor,
+  accentColor,
+}: {
+  isOpen: boolean;
+  isDarkPaper: boolean;
+  strokeColor: string;
+  accentColor: string;
+}) {
+  const prefersReducedMotion = useReducedMotion();
+  if (!isOpen) return null;
+
+  const petalPath = 'M 100 108 C 84 90, 82 60, 100 36 C 118 60, 116 90, 100 108 Z';
+  const fillColor = isDarkPaper ? 'rgba(200, 169, 106, 0.08)' : 'rgba(143, 67, 84, 0.06)';
+
+  if (prefersReducedMotion) {
+    return (
+      <motion.div
+        data-testid="opening-lotus-bloom"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 0.92 }}
+        transition={{ duration: 0.35 }}
+        className="pointer-events-none select-none flex items-center justify-center"
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 200 205" className="w-24 h-24 sm:w-28 sm:h-28 overflow-visible" fill="none">
+          <path d="M 100 194 C 99 170, 101 142, 100 108" stroke={strokeColor} strokeWidth="1.25" strokeLinecap="round" />
+          <path d="M 100 160 C 84 154, 70 146, 60 136 C 76 136, 90 144, 100 154" stroke={strokeColor} strokeWidth="1.05" strokeLinejoin="round" fill={fillColor} />
+          <path d="M 100 150 C 115 145, 128 138, 138 128 C 122 128, 109 136, 100 146" stroke={strokeColor} strokeWidth="1.05" strokeLinejoin="round" fill={fillColor} />
+          {LOTUS_PETALS.slice().reverse().map((p) => (
+            <g
+              key={p.id}
+              style={{
+                transformOrigin: '100px 108px',
+                transform: `rotate(${p.rotate}deg) scale(${p.scale})`,
+                opacity: p.opacity,
+              }}
+            >
+              <path d={petalPath} stroke={strokeColor} strokeWidth="1.2" strokeLinejoin="round" fill={fillColor} />
+            </g>
+          ))}
+          <circle cx="100" cy="100" r="2.1" fill={accentColor} opacity="0.85" />
+          <circle cx="94" cy="96" r="1.3" fill={accentColor} opacity="0.7" />
+          <circle cx="106" cy="96" r="1.3" fill={accentColor} opacity="0.7" />
+        </svg>
+      </motion.div>
+    );
+  }
+
+  return (
+    <motion.div
+      data-testid="opening-lotus-bloom"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: [0, 1, 1, 0.9] }}
+      transition={{ duration: 1.45, times: [0, 0.1, 0.72, 1], ease: 'easeOut' }}
+      className="relative pointer-events-none select-none flex items-center justify-center w-24 h-24 sm:w-28 sm:h-28"
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 200 205" className="w-full h-full overflow-visible" fill="none">
+        <motion.path
+          d="M 100 194 C 99 170, 101 142, 100 108"
+          stroke={strokeColor}
+          strokeWidth="1.25"
+          strokeLinecap="round"
+          initial={{ pathLength: 0, opacity: 0.35 }}
+          animate={{ pathLength: 1, opacity: 1 }}
+          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+        />
+        <motion.path
+          d="M 100 160 C 84 154, 70 146, 60 136 C 76 136, 90 144, 100 154"
+          stroke={strokeColor}
+          strokeWidth="1.05"
+          strokeLinejoin="round"
+          fill={fillColor}
+          initial={{ pathLength: 0, opacity: 0 }}
+          animate={{ pathLength: 1, opacity: 0.88 }}
+          transition={{ duration: 0.34, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+        />
+        <motion.path
+          d="M 100 150 C 115 145, 128 138, 138 128 C 122 128, 109 136, 100 146"
+          stroke={strokeColor}
+          strokeWidth="1.05"
+          strokeLinejoin="round"
+          fill={fillColor}
+          initial={{ pathLength: 0, opacity: 0 }}
+          animate={{ pathLength: 1, opacity: 0.88 }}
+          transition={{ duration: 0.34, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+        />
+        {LOTUS_PETALS.slice().reverse().map((p) => (
+          <motion.g
+            key={p.id}
+            style={{ transformOrigin: '100px 108px', willChange: 'transform, opacity' }}
+            initial={{ scale: 0.16, rotate: p.rotate * 0.16, opacity: 0 }}
+            animate={{ scale: p.scale, rotate: p.rotate, opacity: p.opacity }}
+            transition={{ duration: 0.56, delay: p.delay, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <path d={petalPath} stroke={strokeColor} strokeWidth="1.2" strokeLinejoin="round" fill={fillColor} />
+          </motion.g>
+        ))}
+        <motion.g
+          style={{ transformOrigin: '100px 104px', willChange: 'transform, opacity' }}
+          initial={{ scale: 0.4, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.36, delay: 0.72, ease: 'easeOut' }}
+        >
+          <path d="M 92 108 Q 100 112 108 108" stroke={strokeColor} strokeWidth="1.15" strokeLinecap="round" />
+          <circle cx="100" cy="99" r="2.1" fill={accentColor} opacity="0.9" />
+          <circle cx="94" cy="95.5" r="1.3" fill={accentColor} opacity="0.72" />
+          <circle cx="106" cy="95.5" r="1.3" fill={accentColor} opacity="0.72" />
+        </motion.g>
+      </svg>
+
+      {LOTUS_DRIFTING.map((fp) => (
+        <motion.svg
+          key={fp.id}
+          viewBox="0 0 18 24"
+          className="absolute left-1/2 top-[34%] w-3 h-4 -ml-1.5 pointer-events-none"
+          style={{ willChange: 'transform, opacity' }}
+          fill="none"
+          initial={{ x: fp.x, y: -10, rotate: 0, scale: fp.scale * 0.7, opacity: 0 }}
+          animate={{
+            x: [fp.x, fp.x + fp.driftX * 0.65, fp.x + fp.driftX],
+            y: [-10, fp.yEnd * 0.52, fp.yEnd],
+            rotate: [0, fp.rot * 0.6, fp.rot],
+            scale: fp.scale,
+            opacity: [0, 0.85, 0.5, 0],
+          }}
+          transition={{ duration: fp.dur, delay: fp.delay, times: [0, 0.25, 0.72, 1], ease: 'easeOut' }}
+        >
+          <path d="M 9 22 C 2 16, 2 7, 9 2 C 16 7, 16 16, 9 22 Z" stroke={strokeColor} strokeWidth="1.15" fill={fillColor} strokeLinejoin="round" />
+        </motion.svg>
+      ))}
+    </motion.div>
+  );
+}
 
 interface CardOpeningSimulationProps {
   design: CardDesign;
@@ -394,131 +549,13 @@ export default function CardOpeningSimulation({
     };
   }, []);
 
-  // Full-screen theme particles animator
+  // Floating emoji particles replaced by inline SVG OpeningLotusAnimation
   useEffect(() => {
-    if (!isOpen || design.particleEffect === 'none') {
-      setScreenParticles([]);
-      return;
-    }
+    setScreenParticles([]);
+  }, [isOpen]);
 
-    // Determine characters based on particleEffect or fallback theme/occasion
-    const effect = design.particleEffect;
-    let candidates: string[] = ['⭐', '💫', '🪄'];
-
-    if (effect === 'petals') {
-      candidates = ['🌸', '🌺', '🌹', '🪷', '🍃', '💮'];
-    } else if (effect === 'sparks') {
-      candidates = ['✨', '⚡', '💫', '🌟', '✦', '⭐'];
-    } else if (effect === 'fireflies') {
-      candidates = ['✨', '🟡', '💡', '🌟', '🔆'];
-    } else if (effect === 'confetti') {
-      candidates = ['🎉', '🎊', '✨', '⭐', '🎈'];
-    } else {
-      const theme = (design.occasion || 'birthday').toLowerCase();
-      if (theme === 'christmas') {
-        candidates = ['❄️', '❄', '🌨️', '✧'];
-      } else if (theme === 'birthday') {
-        candidates = ['🎉', '🎈', '🎂', '🥳', '🎁'];
-      } else if (theme === 'wedding' || theme === 'anniversary') {
-        candidates = ['💖', '❤️', '💝', '💕', '🌹'];
-      } else if (theme === 'congratulations') {
-        candidates = ['⭐', '🎉', '🏆', '👏', '🌟'];
-      } else if (theme === 'goodluck') {
-        candidates = ['🍀', '⭐', '🌟', '🪙', '🐞'];
-      } else if (theme === 'getwell' || theme === 'thankyou') {
-        candidates = ['🌸', '🌼', '💐', '💕', '🌿'];
-      } else if (theme === 'graduation') {
-        candidates = ['🎓', '⭐', '📜', '🌟', '🎉'];
-      } else if (theme === 'apology') {
-        candidates = ['🥺', '❤️', '🙏', '🌸', '✨'];
-      } else if (theme === 'custom') {
-        candidates = ['✨', '⭐', '💖', '🌈', '🎨'];
-      }
-    }
-
-    const theme = (design.occasion || 'birthday').toLowerCase();
-    const isPetals = effect === 'petals';
-    const isFireflies = effect === 'fireflies';
-
-    // Interval to spawn new particles
-    const spawnTimer = setInterval(() => {
-      const numToSpawn = theme === 'christmas' ? 3 : (isPetals ? 2 : (isFireflies ? 1 : 2));
-      const newSpawn: typeof screenParticles = [];
-      for (let i = 0; i < numToSpawn; i++) {
-        const char = candidates[Math.floor(Math.random() * candidates.length)];
-        const size = theme === 'christmas'
-          ? 14 + Math.random() * 24
-          : (char === '🎈' ? 24 + Math.random() * 16 : 14 + Math.random() * 18);
-
-        const speedY = isFireflies
-          ? 0.4 + Math.random() * 0.6
-          : (isPetals
-            ? 0.8 + Math.random() * 1.0
-            : (theme === 'christmas' ? 0.8 + Math.random() * 1.2 : 1.5 + Math.random() * 2.5));
-
-        newSpawn.push({
-          id: screenParticleIdRef.current++,
-          x: Math.random() * 100,
-          y: -15,
-          size,
-          char,
-          speedY,
-          speedX: isFireflies ? -0.8 + Math.random() * 1.6 : -0.6 + Math.random() * 1.2,
-          rotation: Math.random() * 360,
-          rotSpeed: isFireflies ? -1 + Math.random() * 2 : -3 + Math.random() * 6,
-          opacity: 0.6 + Math.random() * 0.4
-        });
-      }
-      setScreenParticles(prev => [...prev.slice(-80), ...newSpawn]);
-    }, theme === 'christmas' ? 180 : (isFireflies ? 300 : 250));
-
-    // Continuous physics frame update
-    let animId: number;
-    const tick = () => {
-      setScreenParticles(prev => {
-        if (prev.length === 0) return prev;
-        return prev
-          .map(p => ({
-            ...p,
-            y: p.y + (p.speedY * 0.5), // gentle drift multiplier
-            x: p.x + (p.speedX * 0.5) + (isPetals ? Math.sin(p.y * 0.08 + p.id) * 0.25 : (theme === 'christmas' ? Math.sin(p.y * 0.05 + p.id) * 0.1 : 0)), // sway
-            rotation: p.rotation + p.rotSpeed,
-          }))
-          .filter(p => p.y < 115);
-      });
-      animId = requestAnimationFrame(tick);
-    };
-    animId = requestAnimationFrame(tick);
-
-    return () => {
-      clearInterval(spawnTimer);
-      cancelAnimationFrame(animId);
-    };
-  }, [isOpen, design.occasion, design.particleEffect]);
-
-  // Confetti trigger
-  const spawnConfetti = () => {
-    if (design.particleEffect === 'none') return;
-    const colors = ['#f472b6', '#fb7185', '#f43f5e', '#fb923c', '#fbbf24', '#34d399', '#60a5fa', '#c084fc'];
-    const shapes: ('circle' | 'heart' | 'star')[] = ['circle', 'heart', 'star'];
-    const list: typeof particles = [];
-
-    for (let i = 0; i < 40; i++) {
-      list.push({
-        id: particleIdRef.current++,
-        x: 25 + Math.random() * 50,
-        y: -10 - Math.random() * 12,
-        size: 6 + Math.random() * 12,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        speedY: 2 + Math.random() * 4,
-        speedX: -2.0 + Math.random() * 4.0,
-        rotation: Math.random() * 360,
-        rotSpeed: -6 + Math.random() * 12,
-        shape: shapes[Math.floor(Math.random() * shapes.length)]
-      });
-    }
-    setParticles(prev => [...prev, ...list]);
-  };
+  // Confetti burst replaced by inline SVG OpeningLotusAnimation
+  const spawnConfetti = () => {};
 
   // Envelope opening
   const handleOpenCardToggle = () => {
@@ -1373,6 +1410,18 @@ export default function CardOpeningSimulation({
           </div>
         </div>
 
+        {/* Inline SVG lotus reveal timed with card opening */}
+        {isOpen && (
+          <div className="pointer-events-none flex justify-center -mb-2 mt-2 z-30">
+            <OpeningLotusAnimation
+              isOpen={isOpen}
+              isDarkPaper={activeTheme.isDarkPaper}
+              strokeColor={activeTheme.isDarkPaper ? activeTheme.accentColor || '#C8A96A' : activeTheme.waxColor || '#8F4354'}
+              accentColor={activeTheme.isDarkPaper ? '#F2E8D5' : activeTheme.frameColor || '#5E4246'}
+            />
+          </div>
+        )}
+
         {/* Envelope toggle actions */}
         <div className="flex flex-col items-center gap-2 mt-6 z-20">
           <motion.button
@@ -1828,27 +1877,7 @@ export default function CardOpeningSimulation({
         </div>
       )}
 
-      {/* Full-screen Theme Screen Effect Container */}
-      {isOpen && screenParticles.length > 0 && (
-        <div className="fixed inset-0 pointer-events-none z-55 overflow-hidden select-none">
-          {screenParticles.map((p) => (
-            <div
-              key={p.id}
-              className="absolute select-none pointer-events-none transition-transform duration-75"
-              style={{
-                left: `${p.x}vw`,
-                top: `${p.y}vh`,
-                transform: `translate3d(0, 0, 0) rotate(${p.rotation}deg)`,
-                fontSize: `${p.size}px`,
-                opacity: p.opacity,
-                filter: p.char === '❄️' || p.char === '❄' ? 'drop-shadow(0 2px 4px rgba(255,255,255,0.4))' : 'none'
-              }}
-            >
-              {p.char}
-            </div>
-          ))}
-        </div>
-      )}
+      {/* Floating emoji particle overlay removed in favor of inline SVG lotus reveal */}
 
       {/* HIGH-RES CARD DOWNLOAD MODAL (Bypasses all iframe sandbox restrictions) */}
       {downloadModalUrl && (

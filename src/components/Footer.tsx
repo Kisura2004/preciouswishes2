@@ -14,13 +14,15 @@ export default function Footer() {
     { label: 'Quick Wish Maker', path: '/quick' },
     { label: 'Card Design Studio', path: '/create' },
     { label: 'Wishes Library', path: '/wishes' },
+    { label: 'Sinhala Wishes', path: '/wishes/sinhala' },
+    { label: 'Tamil Wishes', path: '/wishes/tamil' },
   ];
 
   const occasionLinks = [
     { label: 'Birthday Cards', path: '/templates/birthday' },
-    { label: 'Wedding Invitations', path: '/wedding-invitations' },
+    { label: 'Wedding Invitations', path: '/weddings' },
     { label: 'Anniversary Wishes', path: '/templates/anniversary' },
-    { label: 'Seasonal Cards', path: '/holiday-cards' },
+    { label: 'Seasonal Cards', path: '/templates/holidays' },
     { label: 'Congratulations', path: '/templates/congratulations' },
     { label: 'Thank You Notes', path: '/templates/thank-you' },
     { label: 'Get Well Soon', path: '/templates/get-well' },

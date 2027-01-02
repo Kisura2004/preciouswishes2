@@ -18,17 +18,6 @@ export interface RobotsResult {
 export const CORE_KEYWORD_LANDING_PAGES = [
   '/quick',
   '/doodles',
-  '/wedding-invitations',
-  '/anniversary-wishes',
-  '/holiday-cards',
-  '/birthday-wishes',
-  '/wish-friends',
-  '/cheer-people',
-  '/good-luck-wishes',
-  '/greeting-card-generator',
-  '/birthday-card-generator',
-  '/congratulations-card-generator',
-  '/wish-generator',
   '/templates/holidays',
   '/templates/birthday',
   '/templates/thank-you',
@@ -42,6 +31,8 @@ export const CORE_KEYWORD_LANDING_PAGES = [
   '/templates/family-days',
   '/templates',
   '/wishes',
+  '/wishes/sinhala',
+  '/wishes/tamil',
   '/blog'
 ];
 
@@ -56,8 +47,6 @@ export const DISALLOWED_ROUTES = [
   '/admin/*',
   '/weddings/login',
   '/weddings/login/*',
-  '/c/',
-  '/c/*',
   '/v/',
   '/v/*',
   '/w/',

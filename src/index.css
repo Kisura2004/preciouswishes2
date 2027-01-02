@@ -2,14 +2,24 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-serif: "Cormorant Garamond", "Instrument Serif", Georgia, serif;
-  --font-instrument: "Instrument Serif", serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-cinzel: "Cinzel", serif;
-  --font-vibes: "Great Vibes", cursive;
-  --font-dancing: "Dancing Script", cursive;
-  --font-josefin: "Josefin Sans", sans-serif;
-  --font-caveat: "Caveat", cursive;
+  --font-serif: "Cormorant Garamond", "Instrument Serif", "Noto Sans Sinhala", "Iskoola Pota", "Noto Sans Tamil", "Latha", "Nirmala UI", Georgia, serif;
+  --font-instrument: "Instrument Serif", "Noto Sans Sinhala", "Noto Sans Tamil", "Nirmala UI", serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Sinhala", "Iskoola Pota", "Noto Sans Tamil", "Latha", "Nirmala UI", system-ui, sans-serif;
+  --font-cinzel: "Cinzel", "Noto Sans Sinhala", "Noto Sans Tamil", "Nirmala UI", serif;
+  --font-vibes: "Great Vibes", "Noto Sans Sinhala", "Noto Sans Tamil", "Nirmala UI", cursive;
+  --font-dancing: "Dancing Script", "Noto Sans Sinhala", "Noto Sans Tamil", "Nirmala UI", cursive;
+  --font-josefin: "Josefin Sans", "Noto Sans Sinhala", "Noto Sans Tamil", "Nirmala UI", sans-serif;
+  --font-caveat: "Caveat", "Noto Sans Sinhala", "Noto Sans Tamil", "Nirmala UI", cursive;
+}
+
+:lang(si) {
+  font-family: "Noto Sans Sinhala", "Iskoola Pota", "Nirmala UI", "Plus Jakarta Sans", system-ui, sans-serif;
+  line-height: 1.7;
+}
+
+:lang(ta) {
+  font-family: "Noto Sans Tamil", "Latha", "Nirmala UI", "Plus Jakarta Sans", system-ui, sans-serif;
+  line-height: 1.75;
 }
 
 html,

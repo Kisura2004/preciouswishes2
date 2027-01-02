@@ -69,6 +69,71 @@
       "permanent": true
     },
     {
+      "source": "/wish-generator",
+      "destination": "/quick",
+      "permanent": true
+    },
+    {
+      "source": "/wish-friends",
+      "destination": "/quick",
+      "permanent": true
+    },
+    {
+      "source": "/cheer-people",
+      "destination": "/quick",
+      "permanent": true
+    },
+    {
+      "source": "/cheerup-a-friend",
+      "destination": "/quick",
+      "permanent": true
+    },
+    {
+      "source": "/send-wish",
+      "destination": "/quick",
+      "permanent": true
+    },
+    {
+      "source": "/quick-wish",
+      "destination": "/quick",
+      "permanent": true
+    },
+    {
+      "source": "/wish",
+      "destination": "/quick",
+      "permanent": true
+    },
+    {
+      "source": "/greeting-card-generator",
+      "destination": "/templates",
+      "permanent": true
+    },
+    {
+      "source": "/congratulations-card-generator",
+      "destination": "/templates",
+      "permanent": true
+    },
+    {
+      "source": "/birthday-card-generator",
+      "destination": "/templates/birthday",
+      "permanent": true
+    },
+    {
+      "source": "/good-luck-wishes",
+      "destination": "/templates/good-luck",
+      "permanent": true
+    },
+    {
+      "source": "/holiday-cards",
+      "destination": "/templates/holidays",
+      "permanent": true
+    },
+    {
+      "source": "/wedding-invitations",
+      "destination": "/weddings",
+      "permanent": true
+    },
+    {
       "source": "/christmas/handwritten",
       "destination": "/doodles",
       "permanent": true
@@ -251,6 +316,27 @@
   ],
   "headers": [
     {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
       "source": "/assets/(.*)\\.map",
       "headers": [
         {
@@ -282,6 +368,15 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/c/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
         }
       ]
     },

@@ -81,7 +81,7 @@ export const BLOG_POSTS: BlogPost[] = [
       <h2>When Paper Is Not Possible</h2>
       <p>Postal envelopes do not always reach distant postcodes before midnight, especially when family is spread between Colombo, Kandy, London, Melbourne and Singapore. Stamps cost money, deadlines slip, and sometimes you simply remember someone dear on the evening of the thirty-first.</p>
 
-      <p>A thoughtful digital card cannot replace the smell of ink on cotton paper, yet it can still hold the same care when you write in your own words. You can browse seasonal ideas inside our <a href="/holiday-cards">New Year and holiday cards</a> collection or explore classic designs across our <a href="/templates/holidays">holiday and New Year templates</a>.</p>
+      <p>A thoughtful digital card cannot replace the smell of ink on cotton paper, yet it can still hold the same care when you write in your own words. You can browse seasonal ideas inside our <a href="/templates/holidays">New Year and holiday cards</a> collection or explore classic designs across our <a href="/templates/holidays">holiday and New Year templates</a>.</p>
 
       <p>If you want something quiet and printed in spirit, try the <a href="/create?template=newyear-2027-letterpress">Midnight Letterpress 2027</a> card, styled in deep midnight navy and fine antique gold line work. Type your own short note, keep it honest, and share the private link on WhatsApp to family in Sri Lanka or abroad with no account required.</p>
 
@@ -859,28 +859,127 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "8 min read",
     category: "Birthday",
     content: `
-      <p class="lead">We've all had that moment of staring at our phone screen trying to come up with something better than <em>'HBD!'</em>. Here is an honest, warm collection of messages you can copy, tweak, and make your own.</p>
+      <p class="lead">Staring at a blank card and trying to write something warmer than a quick text happens to everyone. Here are 100 natural birthday wishes grouped by relationship, each ready to copy or open inside a free card.</p>
 
-      <h2>Short & Sweet (Perfect for Quick Messages)</h2>
-      <ul>
-        <li>"Happy birthday! I hope your day is slow, sunny, and filled with great food."</li>
-        <li>"Cheers to another year of you making the world a brighter, funnier place."</li>
-        <li>"Happy birthday to someone who deserves the absolute best day ever!"</li>
-        <li>"So glad you were born. The world would be boring without you."</li>
-      </ul>
+      <h2>Short and Sweet (1 to 20)</h2>
+      <ol>
+        <li>"Happy birthday. I hope your day is slow, sunny and filled with great food." <a href="/create?occasion=birthday&amp;msg=Happy%20birthday.%20I%20hope%20your%20day%20is%20slow%2C%20sunny%20and%20filled%20with%20great%20food.">Send this as a card</a></li>
+        <li>"Cheers to another year of making every room warmer and funnier." <a href="/create?occasion=birthday&amp;msg=Cheers%20to%20another%20year%20of%20making%20every%20room%20warmer%20and%20funnier.">Send this as a card</a></li>
+        <li>"Wishing you good health, calm mornings and a very happy birthday." <a href="/create?occasion=birthday&amp;msg=Wishing%20you%20good%20health%2C%20calm%20mornings%20and%20a%20very%20happy%20birthday.">Send this as a card</a></li>
+        <li>"So glad you were born. Life is better with you in it." <a href="/create?occasion=birthday&amp;msg=So%20glad%20you%20were%20born.%20Life%20is%20better%20with%20you%20in%20it.">Send this as a card</a></li>
+        <li>"Happy birthday. Save a generous slice of cake for yourself." <a href="/create?occasion=birthday&amp;msg=Happy%20birthday.%20Save%20a%20generous%20slice%20of%20cake%20for%20yourself.">Send this as a card</a></li>
+        <li>"May today bring you quiet joy and zero unnecessary errands." <a href="/create?occasion=birthday&amp;msg=May%20today%20bring%20you%20quiet%20joy%20and%20zero%20unnecessary%20errands.">Send this as a card</a></li>
+        <li>"Sending warm wishes for a bright birthday and a gentle year ahead." <a href="/create?occasion=birthday&amp;msg=Sending%20warm%20wishes%20for%20a%20bright%20birthday%20and%20a%20gentle%20year%20ahead.">Send this as a card</a></li>
+        <li>"Happy birthday to someone who deserves the easiest day of the year." <a href="/create?occasion=birthday&amp;msg=Happy%20birthday%20to%20someone%20who%20deserves%20the%20easiest%20day%20of%20the%20year.">Send this as a card</a></li>
+        <li>"Here is to new stories, good company and another strong lap around the sun." <a href="/create?occasion=birthday&amp;msg=Here%20is%20to%20new%20stories%2C%20good%20company%20and%20another%20strong%20lap%20around%20the%20sun.">Send this as a card</a></li>
+        <li>"Hope your birthday feels unhurried, warm and completely yours." <a href="/create?occasion=birthday&amp;msg=Hope%20your%20birthday%20feels%20unhurried%2C%20warm%20and%20completely%20yours.">Send this as a card</a></li>
+        <li>"Wishing you laughter that lasts well past dinner tonight." <a href="/create?occasion=birthday&amp;msg=Wishing%20you%20laughter%20that%20lasts%20well%20past%20dinner%20tonight.">Send this as a card</a></li>
+        <li>"Happy birthday. May the coming year treat you as kindly as you treat others." <a href="/create?occasion=birthday&amp;msg=Happy%20birthday.%20May%20the%20coming%20year%20treat%20you%20as%20kindly%20as%20you%20treat%20others.">Send this as a card</a></li>
+        <li>"One more year wiser, kinder and still fun to sit beside." <a href="/create?occasion=birthday&amp;msg=One%20more%20year%20wiser%2C%20kinder%20and%20still%20fun%20to%20sit%20beside.">Send this as a card</a></li>
+        <li>"Sending love and bright wishes on your special day." <a href="/create?occasion=birthday&amp;msg=Sending%20love%20and%20bright%20wishes%20on%20your%20special%20day.">Send this as a card</a></li>
+        <li>"Happy birthday. May your favourite song play twice today." <a href="/create?occasion=birthday&amp;msg=Happy%20birthday.%20May%20your%20favourite%20song%20play%20twice%20today.">Send this as a card</a></li>
+        <li>"Hope the year ahead brings good news when you least expect it." <a href="/create?occasion=birthday&amp;msg=Hope%20the%20year%20ahead%20brings%20good%20news%20when%20you%20least%20expect%20it.">Send this as a card</a></li>
+        <li>"Wishing you a calm morning, a loud dinner and a restful night." <a href="/create?occasion=birthday&amp;msg=Wishing%20you%20a%20calm%20morning%2C%20a%20loud%20dinner%20and%20a%20restful%20night.">Send this as a card</a></li>
+        <li>"Happy birthday to a truly steady, thoughtful soul." <a href="/create?occasion=birthday&amp;msg=Happy%20birthday%20to%20a%20truly%20steady%2C%20thoughtful%20soul.">Send this as a card</a></li>
+        <li>"May your table be full and your worries stay small today." <a href="/create?occasion=birthday&amp;msg=May%20your%20table%20be%20full%20and%20your%20worries%20stay%20small%20today.">Send this as a card</a></li>
+        <li>"Raising a cup to you today. Have a wonderful birthday." <a href="/create?occasion=birthday&amp;msg=Raising%20a%20cup%20to%20you%20today.%20Have%20a%20wonderful%20birthday.">Send this as a card</a></li>
+      </ol>
 
-      <h2>Funny & Playful (For Close Friends)</h2>
-      <ul>
-        <li>"Happy birthday! I'm so glad we're getting older together, but let the record show I'm still younger."</li>
-        <li>"Happy birthday to the person I'd definitely share my apocalypse bunker with."</li>
-        <li>"May your day be filled with cake, wine, and zero unwanted phone calls."</li>
-      </ul>
+      <h2>For Best Friends (21 to 40)</h2>
+      <ol>
+        <li>"Happy birthday to my favourite person to talk with about everything and nothing." <a href="/create?occasion=birthday&amp;msg=Happy%20birthday%20to%20my%20favourite%20person%20to%20talk%20with%20about%20everything%20and%20nothing.">Send this as a card</a></li>
+        <li>"Thank you for answering late calls, sharing honest advice and laughing at old jokes. Happy birthday." <a href="/create?occasion=birthday&amp;msg=Thank%20you%20for%20answering%20late%20calls%2C%20sharing%20honest%20advice%20and%20laughing%20at%20old%20jokes.%20Happy%20birthday.">Send this as a card</a></li>
+        <li>"I am genuinely grateful we ended up in the same corner of the world. Happy birthday, friend." <a href="/create?occasion=birthday&amp;msg=I%20am%20genuinely%20grateful%20we%20ended%20up%20in%20the%20same%20corner%20of%20the%20world.%20Happy%20birthday%2C%20friend.">Send this as a card</a></li>
+        <li>"Another year of friendship, shared coffee and stories we promised never to tell. Cheers to you." <a href="/create?occasion=birthday&amp;msg=Another%20year%20of%20friendship%2C%20shared%20coffee%20and%20stories%20we%20promised%20never%20to%20tell.%20Cheers%20to%20you.">Send this as a card</a></li>
+        <li>"You make ordinary weeks feel lighter just by being around. Happy birthday." <a href="/create?occasion=birthday&amp;msg=You%20make%20ordinary%20weeks%20feel%20lighter%20just%20by%20being%20around.%20Happy%20birthday.">Send this as a card</a></li>
+        <li>"Here is to every road trip, quiet walk and long dinner still ahead of us." <a href="/create?occasion=birthday&amp;msg=Here%20is%20to%20every%20road%20trip%2C%20quiet%20walk%20and%20long%20dinner%20still%20ahead%20of%20us.">Send this as a card</a></li>
+        <li>"Happy birthday to the friend who notices when something feels off before anyone else does." <a href="/create?occasion=birthday&amp;msg=Happy%20birthday%20to%20the%20friend%20who%20notices%20when%20something%20feels%20off%20before%20anyone%20else%20does.">Send this as a card</a></li>
+        <li>"I hope this year gives you half the comfort and loyalty you give to all of us." <a href="/create?occasion=birthday&amp;msg=I%20hope%20this%20year%20gives%20you%20half%20the%20comfort%20and%20loyalty%20you%20give%20to%20all%20of%20us.">Send this as a card</a></li>
+        <li>"Still so proud of how far you have come and how kind you stayed along the way." <a href="/create?occasion=birthday&amp;msg=Still%20so%20proud%20of%20how%20far%20you%20have%20come%20and%20how%20kind%20you%20stayed%20along%20the%20way.">Send this as a card</a></li>
+        <li>"Happy birthday. May we keep celebrating these milestones side by side for decades." <a href="/create?occasion=birthday&amp;msg=Happy%20birthday.%20May%20we%20keep%20celebrating%20these%20milestones%20side%20by%20side%20for%20decades.">Send this as a card</a></li>
+        <li>"Thank you for always reminding me not to take hard days too seriously." <a href="/create?occasion=birthday&amp;msg=Thank%20you%20for%20always%20reminding%20me%20not%20to%20take%20hard%20days%20too%20seriously.">Send this as a card</a></li>
+        <li>"No matter how busy the calendar gets, you always feel like home. Happy birthday." <a href="/create?occasion=birthday&amp;msg=No%20matter%20how%20busy%20the%20calendar%20gets%2C%20you%20always%20feel%20like%20home.%20Happy%20birthday.">Send this as a card</a></li>
+        <li>"Wishing you brave choices, peaceful weekends and great music all year long." <a href="/create?occasion=birthday&amp;msg=Wishing%20you%20brave%20choices%2C%20peaceful%20weekends%20and%20great%20music%20all%20year%20long.">Send this as a card</a></li>
+        <li>"Happy birthday to the friend I would trust with my house keys and my biggest news." <a href="/create?occasion=birthday&amp;msg=Happy%20birthday%20to%20the%20friend%20I%20would%20trust%20with%20my%20house%20keys%20and%20my%20biggest%20news.">Send this as a card</a></li>
+        <li>"So glad I get to cheer for you in another new year of life." <a href="/create?occasion=birthday&amp;msg=So%20glad%20I%20get%20to%20cheer%20for%20you%20in%20another%20new%20year%20of%20life.">Send this as a card</a></li>
+        <li>"May your birthday feel just as supportive and bright as your friendship." <a href="/create?occasion=birthday&amp;msg=May%20your%20birthday%20feel%20just%20as%20supportive%20and%20bright%20as%20your%20friendship.">Send this as a card</a></li>
+        <li>"Here is to fewer stressed Mondays and more long Sunday lunches together." <a href="/create?occasion=birthday&amp;msg=Here%20is%20to%20fewer%20stressed%20Mondays%20and%20more%20long%20Sunday%20lunches%20together.">Send this as a card</a></li>
+        <li>"Happy birthday. Thank you for remembering the small things that matter." <a href="/create?occasion=birthday&amp;msg=Happy%20birthday.%20Thank%20you%20for%20remembering%20the%20small%20things%20that%20matter.">Send this as a card</a></li>
+        <li>"Life would be noticeably quieter and much less interesting without you." <a href="/create?occasion=birthday&amp;msg=Life%20would%20be%20noticeably%20quieter%20and%20much%20less%20interesting%20without%20you.">Send this as a card</a></li>
+        <li>"Wishing my oldest and best friend a year worth framing." <a href="/create?occasion=birthday&amp;msg=Wishing%20my%20oldest%20and%20best%20friend%20a%20year%20worth%20framing.">Send this as a card</a></li>
+      </ol>
 
-      <h2>Heartfelt & Deep (For Parents and Loved Ones)</h2>
-      <ul>
-        <li>"Thank you for being my constant anchor through every storm. Everything good in me started with your kindness. Happy birthday."</li>
-        <li>"You have the rarest, warmest heart of anyone I know. I hope this year returns all the love you give to others tenfold."</li>
-      </ul>
+      <h2>Funny and Playful (41 to 60)</h2>
+      <ol>
+        <li>"Happy birthday. I am glad we are getting older together, though I am clearly handling it better." <a href="/create?occasion=birthday&amp;msg=Happy%20birthday.%20I%20am%20glad%20we%20are%20getting%20older%20together%2C%20though%20I%20am%20clearly%20handling%20it%20better.">Send this as a card</a></li>
+        <li>"May your day hold good cake, warm company and zero unwanted phone calls." <a href="/create?occasion=birthday&amp;msg=May%20your%20day%20hold%20good%20cake%2C%20warm%20company%20and%20zero%20unwanted%20phone%20calls.">Send this as a card</a></li>
+        <li>"Happy birthday. Remember that candles are just tiny heaters for frosting." <a href="/create?occasion=birthday&amp;msg=Happy%20birthday.%20Remember%20that%20candles%20are%20just%20tiny%20heaters%20for%20frosting.">Send this as a card</a></li>
+        <li>"Congratulations on surviving another full year of passwords and software updates." <a href="/create?occasion=birthday&amp;msg=Congratulations%20on%20surviving%20another%20full%20year%20of%20passwords%20and%20software%20updates.">Send this as a card</a></li>
+        <li>"Think of today as a gentle reminder that you are still the best person in our group chat." <a href="/create?occasion=birthday&amp;msg=Think%20of%20today%20as%20a%20gentle%20reminder%20that%20you%20are%20still%20the%20best%20person%20in%20our%20group%20chat.">Send this as a card</a></li>
+        <li>"Happy birthday. Your secret about your real age is safe with me, mostly." <a href="/create?occasion=birthday&amp;msg=Happy%20birthday.%20Your%20secret%20about%20your%20real%20age%20is%20safe%20with%20me%2C%20mostly.">Send this as a card</a></li>
+        <li>"Wishing you a birthday where someone else handles the dishes." <a href="/create?occasion=birthday&amp;msg=Wishing%20you%20a%20birthday%20where%20someone%20else%20handles%20the%20dishes.">Send this as a card</a></li>
+        <li>"Another year older means better excuses to go home early from parties." <a href="/create?occasion=birthday&amp;msg=Another%20year%20older%20means%20better%20excuses%20to%20go%20home%20early%20from%20parties.">Send this as a card</a></li>
+        <li>"Happy birthday to the person I would still share my snacks with." <a href="/create?occasion=birthday&amp;msg=Happy%20birthday%20to%20the%20person%20I%20would%20still%20share%20my%20snacks%20with.">Send this as a card</a></li>
+        <li>"May your inbox stay quiet and your coffee stay hot all day." <a href="/create?occasion=birthday&amp;msg=May%20your%20inbox%20stay%20quiet%20and%20your%20coffee%20stay%20hot%20all%20day.">Send this as a card</a></li>
+        <li>"You do not look a day older than your best recent photograph." <a href="/create?occasion=birthday&amp;msg=You%20do%20not%20look%20a%20day%20older%20than%20your%20best%20recent%20photograph.">Send this as a card</a></li>
+        <li>"Happy birthday. Let us agree to count only the weekends this year." <a href="/create?occasion=birthday&amp;msg=Happy%20birthday.%20Let%20us%20agree%20to%20count%20only%20the%20weekends%20this%20year.">Send this as a card</a></li>
+        <li>"Wishing you calories that take the day off in honour of your birthday." <a href="/create?occasion=birthday&amp;msg=Wishing%20you%20calories%20that%20take%20the%20day%20off%20in%20honour%20of%20your%20birthday.">Send this as a card</a></li>
+        <li>"Cheer up. You are still younger than you will be next Tuesday." <a href="/create?occasion=birthday&amp;msg=Cheer%20up.%20You%20are%20still%20younger%20than%20you%20will%20be%20next%20Tuesday.">Send this as a card</a></li>
+        <li>"Happy birthday to someone who can still turn a quick errand into a two hour story." <a href="/create?occasion=birthday&amp;msg=Happy%20birthday%20to%20someone%20who%20can%20still%20turn%20a%20quick%20errand%20into%20a%20two%20hour%20story.">Send this as a card</a></li>
+        <li>"Here is to ageing gracefully, or at least with good snacks." <a href="/create?occasion=birthday&amp;msg=Here%20is%20to%20ageing%20gracefully%2C%20or%20at%20least%20with%20good%20snacks.">Send this as a card</a></li>
+        <li>"May your birthday gifts require zero assembly and zero batteries." <a href="/create?occasion=birthday&amp;msg=May%20your%20birthday%20gifts%20require%20zero%20assembly%20and%20zero%20batteries.">Send this as a card</a></li>
+        <li>"Happy birthday. You have officially reached the age where a good mattress feels exciting." <a href="/create?occasion=birthday&amp;msg=Happy%20birthday.%20You%20have%20officially%20reached%20the%20age%20where%20a%20good%20mattress%20feels%20exciting.">Send this as a card</a></li>
+        <li>"Wishing you great weather and zero advice you did not ask for." <a href="/create?occasion=birthday&amp;msg=Wishing%20you%20great%20weather%20and%20zero%20advice%20you%20did%20not%20ask%20for.">Send this as a card</a></li>
+        <li>"One more year of claiming you are just fashionably late." <a href="/create?occasion=birthday&amp;msg=One%20more%20year%20of%20claiming%20you%20are%20just%20fashionably%20late.">Send this as a card</a></li>
+      </ol>
+
+      <h2>For Parents and Family (61 to 80)</h2>
+      <ol>
+        <li>"Everything steady and good in my life began with your care. Happy birthday." <a href="/create?occasion=birthday&amp;msg=Everything%20steady%20and%20good%20in%20my%20life%20began%20with%20your%20care.%20Happy%20birthday.">Send this as a card</a></li>
+        <li>"Thank you for being a calm harbour through every hard season. Wishing you a peaceful birthday." <a href="/create?occasion=birthday&amp;msg=Thank%20you%20for%20being%20a%20calm%20harbour%20through%20every%20hard%20season.%20Wishing%20you%20a%20peaceful%20birthday.">Send this as a card</a></li>
+        <li>"You have the warmest, most generous heart in our family. Happy birthday." <a href="/create?occasion=birthday&amp;msg=You%20have%20the%20warmest%2C%20most%20generous%20heart%20in%20our%20family.%20Happy%20birthday.">Send this as a card</a></li>
+        <li>"Wishing you good health, quiet mornings and a birthday where you get to sit back and rest." <a href="/create?occasion=birthday&amp;msg=Wishing%20you%20good%20health%2C%20quiet%20mornings%20and%20a%20birthday%20where%20you%20get%20to%20sit%20back%20and%20rest.">Send this as a card</a></li>
+        <li>"Thank you for the patience you showed even when I made things difficult. Happy birthday." <a href="/create?occasion=birthday&amp;msg=Thank%20you%20for%20the%20patience%20you%20showed%20even%20when%20I%20made%20things%20difficult.%20Happy%20birthday.">Send this as a card</a></li>
+        <li>"Home still feels like home because of you. Sending all my love on your birthday." <a href="/create?occasion=birthday&amp;msg=Home%20still%20feels%20like%20home%20because%20of%20you.%20Sending%20all%20my%20love%20on%20your%20birthday.">Send this as a card</a></li>
+        <li>"Happy birthday to the person who taught me how to be kind without asking for credit." <a href="/create?occasion=birthday&amp;msg=Happy%20birthday%20to%20the%20person%20who%20taught%20me%20how%20to%20be%20kind%20without%20asking%20for%20credit.">Send this as a card</a></li>
+        <li>"May this year bring gentle days, happy visits and laughter around our table." <a href="/create?occasion=birthday&amp;msg=May%20this%20year%20bring%20gentle%20days%2C%20happy%20visits%20and%20laughter%20around%20our%20table.">Send this as a card</a></li>
+        <li>"I am endlessly proud to call you family. Wishing you a bright birthday." <a href="/create?occasion=birthday&amp;msg=I%20am%20endlessly%20proud%20to%20call%20you%20family.%20Wishing%20you%20a%20bright%20birthday.">Send this as a card</a></li>
+        <li>"Thank you for every meal, every phone call and every steady word of encouragement." <a href="/create?occasion=birthday&amp;msg=Thank%20you%20for%20every%20meal%2C%20every%20phone%20call%20and%20every%20steady%20word%20of%20encouragement.">Send this as a card</a></li>
+        <li>"Wishing dear Mum a birthday filled with rest, flowers and everyone spoiling her properly." <a href="/create?occasion=birthday&amp;msg=Wishing%20dear%20Mum%20a%20birthday%20filled%20with%20rest%2C%20flowers%20and%20everyone%20spoiling%20her%20properly.">Send this as a card</a></li>
+        <li>"Wishing dear Dad a birthday full of good stories, calm hours and his favourite tea." <a href="/create?occasion=birthday&amp;msg=Wishing%20dear%20Dad%20a%20birthday%20full%20of%20good%20stories%2C%20calm%20hours%20and%20his%20favourite%20tea.">Send this as a card</a></li>
+        <li>"Happy birthday to my sibling, my earliest teammate and the one who remembers our childhood best." <a href="/create?occasion=birthday&amp;msg=Happy%20birthday%20to%20my%20sibling%2C%20my%20earliest%20teammate%20and%20the%20one%20who%20remembers%20our%20childhood%20best.">Send this as a card</a></li>
+        <li>"Even when we are miles apart, you are always close in my thoughts. Happy birthday." <a href="/create?occasion=birthday&amp;msg=Even%20when%20we%20are%20miles%20apart%2C%20you%20are%20always%20close%20in%20my%20thoughts.%20Happy%20birthday.">Send this as a card</a></li>
+        <li>"May your coming year be rich in health, peace and small everyday joys." <a href="/create?occasion=birthday&amp;msg=May%20your%20coming%20year%20be%20rich%20in%20health%2C%20peace%20and%20small%20everyday%20joys.">Send this as a card</a></li>
+        <li>"Thank you for making our family gatherings feel warm and welcoming every single time." <a href="/create?occasion=birthday&amp;msg=Thank%20you%20for%20making%20our%20family%20gatherings%20feel%20warm%20and%20welcoming%20every%20single%20time.">Send this as a card</a></li>
+        <li>"Happy birthday. I hope you feel deeply loved and appreciated today." <a href="/create?occasion=birthday&amp;msg=Happy%20birthday.%20I%20hope%20you%20feel%20deeply%20loved%20and%20appreciated%20today.">Send this as a card</a></li>
+        <li>"Your wisdom and humour still guide our whole family. Wishing you the very best year." <a href="/create?occasion=birthday&amp;msg=Your%20wisdom%20and%20humour%20still%20guide%20our%20whole%20family.%20Wishing%20you%20the%20very%20best%20year.">Send this as a card</a></li>
+        <li>"May the years ahead give you time for every book, garden and trip you have dreamed about." <a href="/create?occasion=birthday&amp;msg=May%20the%20years%20ahead%20give%20you%20time%20for%20every%20book%2C%20garden%20and%20trip%20you%20have%20dreamed%20about.">Send this as a card</a></li>
+        <li>"Happy birthday with love and deep gratitude from all of us." <a href="/create?occasion=birthday&amp;msg=Happy%20birthday%20with%20love%20and%20deep%20gratitude%20from%20all%20of%20us.">Send this as a card</a></li>
+      </ol>
+
+      <h2>For Colleagues, Mentors and Milestones (81 to 100)</h2>
+      <ol>
+        <li>"Warmest birthday wishes to a thoughtful colleague. Wishing you a rewarding year ahead." <a href="/create?occasion=birthday&amp;msg=Warmest%20birthday%20wishes%20to%20a%20thoughtful%20colleague.%20Wishing%20you%20a%20rewarding%20year%20ahead.">Send this as a card</a></li>
+        <li>"Thank you for making even busy weeks calmer and better organised. Happy birthday." <a href="/create?occasion=birthday&amp;msg=Thank%20you%20for%20making%20even%20busy%20weeks%20calmer%20and%20better%20organised.%20Happy%20birthday.">Send this as a card</a></li>
+        <li>"Wishing you continued success, good health and plenty of time away from your desk today." <a href="/create?occasion=birthday&amp;msg=Wishing%20you%20continued%20success%2C%20good%20health%20and%20plenty%20of%20time%20away%20from%20your%20desk%20today.">Send this as a card</a></li>
+        <li>"Happy birthday to a leader who listens carefully and treats everyone fairly." <a href="/create?occasion=birthday&amp;msg=Happy%20birthday%20to%20a%20leader%20who%20listens%20carefully%20and%20treats%20everyone%20fairly.">Send this as a card</a></li>
+        <li>"It is a real pleasure working beside you. Hope you enjoy a well earned celebration." <a href="/create?occasion=birthday&amp;msg=It%20is%20a%20real%20pleasure%20working%20beside%20you.%20Hope%20you%20enjoy%20a%20well%20earned%20celebration.">Send this as a card</a></li>
+        <li>"Warm wishes for a restful birthday and a bright year of fresh opportunities." <a href="/create?occasion=birthday&amp;msg=Warm%20wishes%20for%20a%20restful%20birthday%20and%20a%20bright%20year%20of%20fresh%20opportunities.">Send this as a card</a></li>
+        <li>"Thank you for the guidance and patience you bring to our team every week. Happy birthday." <a href="/create?occasion=birthday&amp;msg=Thank%20you%20for%20the%20guidance%20and%20patience%20you%20bring%20to%20our%20team%20every%20week.%20Happy%20birthday.">Send this as a card</a></li>
+        <li>"May your birthday mark the start of your calmest and happiest year yet." <a href="/create?occasion=birthday&amp;msg=May%20your%20birthday%20mark%20the%20start%20of%20your%20calmest%20and%20happiest%20year%20yet.">Send this as a card</a></li>
+        <li>"Happy birthday. Wishing you steady progress on every goal that matters to you." <a href="/create?occasion=birthday&amp;msg=Happy%20birthday.%20Wishing%20you%20steady%20progress%20on%20every%20goal%20that%20matters%20to%20you.">Send this as a card</a></li>
+        <li>"Cheers to a colleague whose sense of humour keeps meetings human." <a href="/create?occasion=birthday&amp;msg=Cheers%20to%20a%20colleague%20whose%20sense%20of%20humour%20keeps%20meetings%20human.">Send this as a card</a></li>
+        <li>"Turning a new decade looks remarkably natural on you. Happy milestone birthday." <a href="/create?occasion=birthday&amp;msg=Turning%20a%20new%20decade%20looks%20remarkably%20natural%20on%20you.%20Happy%20milestone%20birthday.">Send this as a card</a></li>
+        <li>"Here is to every chapter that brought you here and every good page still unwritten." <a href="/create?occasion=birthday&amp;msg=Here%20is%20to%20every%20chapter%20that%20brought%20you%20here%20and%20every%20good%20page%20still%20unwritten.">Send this as a card</a></li>
+        <li>"Happy birthday. You have built a life full of kindness, curiosity and courage." <a href="/create?occasion=birthday&amp;msg=Happy%20birthday.%20You%20have%20built%20a%20life%20full%20of%20kindness%2C%20curiosity%20and%20courage.">Send this as a card</a></li>
+        <li>"May this milestone year bring clear focus, strong health and honest joy." <a href="/create?occasion=birthday&amp;msg=May%20this%20milestone%20year%20bring%20clear%20focus%2C%20strong%20health%20and%20honest%20joy.">Send this as a card</a></li>
+        <li>"Congratulations on another year of learning, growing and lifting people around you." <a href="/create?occasion=birthday&amp;msg=Congratulations%20on%20another%20year%20of%20learning%2C%20growing%20and%20lifting%20people%20around%20you.">Send this as a card</a></li>
+        <li>"Happy birthday to someone whose advice has helped more people than you probably realise." <a href="/create?occasion=birthday&amp;msg=Happy%20birthday%20to%20someone%20whose%20advice%20has%20helped%20more%20people%20than%20you%20probably%20realise.">Send this as a card</a></li>
+        <li>"Wishing you the confidence to say yes to new adventures and no to unnecessary stress." <a href="/create?occasion=birthday&amp;msg=Wishing%20you%20the%20confidence%20to%20say%20yes%20to%20new%20adventures%20and%20no%20to%20unnecessary%20stress.">Send this as a card</a></li>
+        <li>"May your birthday feel like a pause to appreciate how far you have come." <a href="/create?occasion=birthday&amp;msg=May%20your%20birthday%20feel%20like%20a%20pause%20to%20appreciate%20how%20far%20you%20have%20come.">Send this as a card</a></li>
+        <li>"Sending respectful and warm wishes for a joyful birthday and healthy year ahead." <a href="/create?occasion=birthday&amp;msg=Sending%20respectful%20and%20warm%20wishes%20for%20a%20joyful%20birthday%20and%20healthy%20year%20ahead.">Send this as a card</a></li>
+        <li>"Happy birthday. May the year ahead surprise you in the very best ways." <a href="/create?occasion=birthday&amp;msg=Happy%20birthday.%20May%20the%20year%20ahead%20surprise%20you%20in%20the%20very%20best%20ways.">Send this as a card</a></li>
+      </ol>
     `,
     faqs: [
       {

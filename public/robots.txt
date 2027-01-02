@@ -22,8 +22,6 @@ Disallow: /admin
 Disallow: /admin/*
 Disallow: /weddings/login
 Disallow: /weddings/login/*
-Disallow: /c/
-Disallow: /c/*
 Disallow: /v/
 Disallow: /v/*
 Disallow: /w/
@@ -56,8 +54,6 @@ Disallow: /admin
 Disallow: /admin/*
 Disallow: /weddings/login
 Disallow: /weddings/login/*
-Disallow: /c/
-Disallow: /c/*
 Disallow: /v/
 Disallow: /v/*
 Disallow: /w/
@@ -92,8 +88,6 @@ Disallow: /admin
 Disallow: /admin/*
 Disallow: /weddings/login
 Disallow: /weddings/login/*
-Disallow: /c/
-Disallow: /c/*
 Disallow: /v/
 Disallow: /v/*
 Disallow: /w/
@@ -127,8 +121,6 @@ Disallow: /admin
 Disallow: /admin/*
 Disallow: /weddings/login
 Disallow: /weddings/login/*
-Disallow: /c/
-Disallow: /c/*
 Disallow: /v/
 Disallow: /v/*
 Disallow: /w/
@@ -162,8 +154,6 @@ Disallow: /admin
 Disallow: /admin/*
 Disallow: /weddings/login
 Disallow: /weddings/login/*
-Disallow: /c/
-Disallow: /c/*
 Disallow: /v/
 Disallow: /v/*
 Disallow: /w/
@@ -197,8 +187,6 @@ Disallow: /admin
 Disallow: /admin/*
 Disallow: /weddings/login
 Disallow: /weddings/login/*
-Disallow: /c/
-Disallow: /c/*
 Disallow: /v/
 Disallow: /v/*
 Disallow: /w/
@@ -232,8 +220,6 @@ Disallow: /admin
 Disallow: /admin/*
 Disallow: /weddings/login
 Disallow: /weddings/login/*
-Disallow: /c/
-Disallow: /c/*
 Disallow: /v/
 Disallow: /v/*
 Disallow: /w/
@@ -267,8 +253,6 @@ Disallow: /admin
 Disallow: /admin/*
 Disallow: /weddings/login
 Disallow: /weddings/login/*
-Disallow: /c/
-Disallow: /c/*
 Disallow: /v/
 Disallow: /v/*
 Disallow: /w/
@@ -302,8 +286,6 @@ Disallow: /admin
 Disallow: /admin/*
 Disallow: /weddings/login
 Disallow: /weddings/login/*
-Disallow: /c/
-Disallow: /c/*
 Disallow: /v/
 Disallow: /v/*
 Disallow: /w/
@@ -337,8 +319,6 @@ Disallow: /admin
 Disallow: /admin/*
 Disallow: /weddings/login
 Disallow: /weddings/login/*
-Disallow: /c/
-Disallow: /c/*
 Disallow: /v/
 Disallow: /v/*
 Disallow: /w/
@@ -372,8 +352,6 @@ Disallow: /admin
 Disallow: /admin/*
 Disallow: /weddings/login
 Disallow: /weddings/login/*
-Disallow: /c/
-Disallow: /c/*
 Disallow: /v/
 Disallow: /v/*
 Disallow: /w/

@@ -347,7 +347,7 @@ export default function WeddingsPortal() {
                   channel: 'whatsapp_header',
                 })
               }
-              className="min-h-[38px] sm:min-h-[40px] px-2.5 sm:px-4 py-2 inline-flex items-center justify-center rounded-[2px] bg-[#25D366] hover:bg-[#20bd5a] text-white text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.08em] sm:tracking-[0.12em] transition whitespace-nowrap shrink-0"
+              className="min-h-[38px] sm:min-h-[40px] px-2.5 sm:px-4 py-2 inline-flex items-center justify-center rounded-[2px] bg-[#14532D] hover:bg-[#0F3D21] text-white text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.08em] sm:tracking-[0.12em] transition whitespace-nowrap shrink-0"
             >
               Book Now
             </a>
@@ -383,7 +383,7 @@ export default function WeddingsPortal() {
                       channel: 'whatsapp_hero',
                     })
                   }
-                  className="min-h-[48px] px-4 py-2.5 rounded-[2px] bg-[#25D366] hover:bg-[#20bd5a] text-white text-[12px] font-semibold uppercase tracking-[0.12em] transition inline-flex items-center justify-center whitespace-nowrap"
+                  className="min-h-[48px] px-4 py-2.5 rounded-[2px] bg-[#14532D] hover:bg-[#0F3D21] text-white text-[12px] font-semibold uppercase tracking-[0.12em] transition inline-flex items-center justify-center whitespace-nowrap"
                 >
                   WhatsApp Enquiry
                 </a>
@@ -396,7 +396,7 @@ export default function WeddingsPortal() {
                 </a>
               </div>
 
-              <div className="pt-1 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px] text-[#5C564E]">
+              <div className="pt-1 flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-2 text-[12px] text-[#5C564E]">
                 <a
                   href="/weddings#pricing"
                   onClick={(e) => scrollToSection(e, 'pricing')}
@@ -404,10 +404,10 @@ export default function WeddingsPortal() {
                 >
                   LKR 2,500 · Up to 100 Guests
                 </a>
-                <span aria-hidden="true" className="text-[#9A7B45]">·</span>
-                <span>Venue Maps &amp; Nekath</span>
-                <span aria-hidden="true" className="text-[#9A7B45]">·</span>
-                <span>Private &amp; Ad-Free</span>
+                <span aria-hidden="true" className="hidden sm:inline text-[#9A7B45]">·</span>
+                <span className="whitespace-nowrap">Venue Maps &amp; Nekath</span>
+                <span aria-hidden="true" className="hidden sm:inline text-[#9A7B45]">·</span>
+                <span className="whitespace-nowrap">Private &amp; Ad-Free</span>
               </div>
             </div>
 
@@ -660,7 +660,7 @@ export default function WeddingsPortal() {
               <ul className="space-y-3 text-[15px] sm:text-[16px] text-[#1F1B18] leading-relaxed text-left max-w-md mx-auto pt-2 border-t border-[#DDD5C7]">
                 {SUITE_INCLUSIONS.map((item) => (
                   <li key={item} className="flex items-center gap-3.5">
-                    <span aria-hidden="true" className="w-4 h-px bg-[#9A7B45] shrink-0" />
+                    <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#9A7B45] shrink-0" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -676,7 +676,7 @@ export default function WeddingsPortal() {
                       channel: 'whatsapp_pricing',
                     })
                   }
-                  className="min-h-[48px] px-7 py-3 rounded-[2px] bg-[#25D366] hover:bg-[#20bd5a] text-white text-[12px] font-semibold uppercase tracking-[0.12em] transition inline-flex items-center justify-center whitespace-nowrap"
+                  className="min-h-[48px] px-7 py-3 rounded-[2px] bg-[#14532D] hover:bg-[#0F3D21] text-white text-[12px] font-semibold uppercase tracking-[0.12em] transition inline-flex items-center justify-center whitespace-nowrap"
                 >
                   Message Us on WhatsApp
                 </a>

@@ -32,6 +32,7 @@ const BellevueAdmin = lazy(() => import('./pages/BellevueAdmin'));
 const BellevueGuestCard = lazy(() => import('./pages/BellevueGuestCard'));
 const WishCard = lazy(() => import('./pages/WishCard'));
 const WishesLibrary = lazy(() => import('./pages/WishesLibrary'));
+const RegionalWishes = lazy(() => import('./pages/RegionalWishes'));
 const EditorialPolicy = lazy(() => import('./pages/EditorialPolicy'));
 const CurationLog = lazy(() => import('./pages/CurationLog'));
 const KeywordLanding = lazy(() => import('./pages/KeywordLanding'));
@@ -721,6 +722,8 @@ function AppRouterShell() {
 
               {/* CURATED WISHES & EDITORIAL HUBS */}
               <Route path="/wishes" element={<WishesLibrary />} />
+              <Route path="/wishes/sinhala" element={<RegionalWishes lang="si" />} />
+              <Route path="/wishes/tamil" element={<RegionalWishes lang="ta" />} />
               <Route path="/editorial-policy" element={<EditorialPolicy />} />
 
               <Route path="/pricing" element={<Pricing />} />

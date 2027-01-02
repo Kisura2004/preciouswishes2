@@ -98,7 +98,7 @@ export function injectCardSeoHtml(
   origin: string
 ): string {
   const meta = buildCardOgMetadata(slug, card, origin);
-  let html = rawHtml;
+  let html = rawHtml.replace(/<meta\s+name="google-adsense-account"[^>]*>\s*/i, '');
 
   if (!html.includes('<base href="')) {
     html = html.replace('<head>', '<head>\n    <base href="/" />');
@@ -132,12 +132,13 @@ export function injectCardSeoHtml(
   html = replaceOrInsertMeta(html, 'property', 'og:image:type', 'image/jpeg');
   html = replaceOrInsertMeta(html, 'property', 'og:image:alt', meta.title);
 
-  html = replaceOrInsertMeta(html, 'property', 'twitter:card', 'summary_large_image');
-  html = replaceOrInsertMeta(html, 'property', 'twitter:url', meta.canonicalUrl);
-  html = replaceOrInsertMeta(html, 'property', 'twitter:title', meta.title);
-  html = replaceOrInsertMeta(html, 'property', 'twitter:description', meta.description);
-  html = replaceOrInsertMeta(html, 'property', 'twitter:image', meta.ogImage);
-  html = replaceOrInsertMeta(html, 'property', 'twitter:image:alt', meta.title);
+  html = html.replace(/<meta\s+property="twitter:[^"]*"[^>]*>\s*/gi, '');
+  html = replaceOrInsertMeta(html, 'name', 'twitter:card', 'summary_large_image');
+  html = replaceOrInsertMeta(html, 'name', 'twitter:url', meta.canonicalUrl);
+  html = replaceOrInsertMeta(html, 'name', 'twitter:title', meta.title);
+  html = replaceOrInsertMeta(html, 'name', 'twitter:description', meta.description);
+  html = replaceOrInsertMeta(html, 'name', 'twitter:image', meta.ogImage);
+  html = replaceOrInsertMeta(html, 'name', 'twitter:image:alt', meta.title);
 
   if (card) {
     // Escape '<' cleanly so inline JSON cannot break out of <script>

@@ -706,7 +706,7 @@ export default function WeddingAdmin() {
             </span>
             <div>
               <div className="text-sm font-serif font-bold tracking-tight text-stone-900">
-                Precious<span className="text-[#A87239]">Weddings</span> Atelier
+                Precious<span className="text-[#855522]">Weddings</span> Atelier
               </div>
               <div className="text-[11px] text-stone-500">
                 Private E-Invitation &amp; Guest Table Concierge

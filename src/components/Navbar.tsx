@@ -53,7 +53,7 @@ export default function Navbar() {
             {siteName.includes('Wishes') ? (
               <>
                 {siteName.replace('Wishes', '')}
-                <span className="font-light italic text-amber-600">Wishes</span>
+                <span className="font-light italic text-amber-700">Wishes</span>
               </>
             ) : (
               siteName

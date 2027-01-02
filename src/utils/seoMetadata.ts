@@ -382,8 +382,18 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
     description: 'Experience our interactive 3D envelope unboxing with custom animated confetti, party horns, and sound effects. Create and share your interactive card now!'
   },
   '/wishes': {
-    title: 'Greeting Card Wishes & Messages',
-    description: 'Browse 150+ curated greeting card messages for birthdays, weddings, milestones, and holidays. Copy any wish or launch it into a 3D card right now!'
+    title: 'Greeting Card Wishes and Messages',
+    description: 'Browse 44 English greeting card messages for birthdays, thank you notes, congratulations, get well wishes, anniversaries and New Year. Copy or send as a free card.'
+  },
+  '/wishes/sinhala': {
+    title: 'Sinhala Wishes for Avurudu, Vesak and Birthdays',
+    description: 'Browse 42 Sinhala wishes in Sinhala script for Avurudu, Vesak, birthdays, weddings and thank you notes, with English meanings and instant card links.',
+    keywords: 'Sinhala wishes, Avurudu wishes Sinhala, Vesak wishes Sinhala, Sinhala birthday wishes, Sinhala wedding wishes, Sinhala thank you messages'
+  },
+  '/wishes/tamil': {
+    title: 'Tamil Wishes for Pongal, New Year and Birthdays',
+    description: 'Browse 40 Tamil wishes in Tamil script for Thai Pongal, Tamil New Year, birthdays and weddings, with English meanings and instant card links.',
+    keywords: 'Tamil wishes, Thai Pongal wishes Tamil, Tamil New Year wishes, Tamil birthday wishes, Tamil wedding wishes'
   },
   '/pricing': {
     title: 'Pricing: Free Cards & PreciousWeddings',
@@ -1181,8 +1191,8 @@ export function getStructuredDataForPath(cleanPath: string): object[] {
     schemas.push({
       "@context": "https://schema.org",
       "@type": "CollectionPage",
-      "name": "Greeting Card Wishes & Messages Library",
-      "description": "Curated collection of over 150 heartwarming wishes for birthdays, weddings, anniversaries, and holidays.",
+      "name": "Greeting Card Wishes and Messages Library",
+      "description": "Curated collection of 44 English wishes for birthdays, thank you notes, congratulations, get well wishes, anniversaries and New Year.",
       "url": canonicalUrl
     });
 

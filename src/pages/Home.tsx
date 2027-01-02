@@ -794,12 +794,12 @@ export default function Home() {
               </Link>
             </div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 text-[11px] font-medium text-stone-600">
-              <Link to="/greeting-card-generator" className="hover:text-stone-950 underline underline-offset-2">Greeting Card Generator</Link>
-              <Link to="/birthday-card-generator" className="hover:text-stone-950 underline underline-offset-2">Birthday Card Generator</Link>
-              <Link to="/congratulations-card-generator" className="hover:text-stone-950 underline underline-offset-2">Congratulations Card Generator</Link>
-              <Link to="/wish-generator" className="hover:text-stone-950 underline underline-offset-2">Wish Generator</Link>
-              <Link to="/wish-friends" className="hover:text-stone-950 underline underline-offset-2">Wish Friends</Link>
-              <Link to="/good-luck-wishes" className="hover:text-stone-950 underline underline-offset-2">Good Luck Wishes</Link>
+              <Link to="/wishes" className="hover:text-stone-950 underline underline-offset-2">English Wishes Hub</Link>
+              <Link to="/wishes/sinhala" className="hover:text-stone-950 underline underline-offset-2">Sinhala Wishes</Link>
+              <Link to="/wishes/tamil" className="hover:text-stone-950 underline underline-offset-2">Tamil Wishes</Link>
+              <Link to="/templates/birthday" className="hover:text-stone-950 underline underline-offset-2">Birthday Cards</Link>
+              <Link to="/templates/good-luck" className="hover:text-stone-950 underline underline-offset-2">Good Luck Cards</Link>
+              <Link to="/templates/holidays" className="hover:text-stone-950 underline underline-offset-2">Seasonal Cards</Link>
             </div>
           </div>
 

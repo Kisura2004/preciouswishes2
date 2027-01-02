@@ -67,8 +67,12 @@ const PORT = Number(process.env.PORT) || 3000;
 app.use(express.json({ limit: "50mb" }));
 app.use(express.urlencoded({ limit: "50mb", extended: true }));
 
-// Enable CORS for all origins and headers (ensures preview and hosted domains work seamlessly)
+// Enable CORS and security headers for all routes
 app.use((req, res, next) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("X-Frame-Options", "SAMEORIGIN");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Requested-With");
@@ -116,6 +120,19 @@ app.use((req, res, next) => {
     '/templates/christmas': '/templates/holidays',
     '/templates/holiday': '/templates/holidays',
     '/christmas-cards': '/templates/holidays',
+    '/wish-generator': '/quick',
+    '/wish-friends': '/quick',
+    '/cheer-people': '/quick',
+    '/cheerup-a-friend': '/quick',
+    '/send-wish': '/quick',
+    '/quick-wish': '/quick',
+    '/wish': '/quick',
+    '/greeting-card-generator': '/templates',
+    '/congratulations-card-generator': '/templates',
+    '/birthday-card-generator': '/templates/birthday',
+    '/good-luck-wishes': '/templates/good-luck',
+    '/holiday-cards': '/templates/holidays',
+    '/wedding-invitations': '/weddings',
     '/templates/mothersday': '/templates/family-days',
     '/templates/mothers-day': '/templates/family-days',
     '/templates/mother-day': '/templates/family-days',
@@ -1355,6 +1372,7 @@ async function run() {
             req.headers["x-forwarded-proto"] as string | undefined
           );
           const html = injectCardSeoHtml(template, slug, card, origin);
+          res.setHeader("X-Robots-Tag", "noindex, nofollow");
           return res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(html);
         }
         const rawQueryC = typeof req.query?.c === "string" ? req.query.c.trim() : "";
@@ -1372,6 +1390,7 @@ async function run() {
           html = html
             .replace(/<meta\s+name="robots"[^>]*>/i, '<meta name="robots" content="noindex, nofollow" />')
             .replace(/<title>.*?<\/title>/is, '<title>Someone sent you a Doodle | PreciousWishes</title>');
+          res.setHeader("X-Robots-Tag", "noindex, nofollow");
           return res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(html);
         }
         const weddingHtml = await maybeRenderWeddingHtml(cleanPath, template);
@@ -1470,6 +1489,7 @@ async function run() {
             req.headers["x-forwarded-proto"] as string | undefined
           );
           const html = injectCardSeoHtml(template, slug, card, origin);
+          res.setHeader("X-Robots-Tag", "noindex, nofollow");
           return res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(html);
         }
         const rawQueryC = typeof req.query?.c === "string" ? req.query.c.trim() : "";
@@ -1487,6 +1507,7 @@ async function run() {
           html = html
             .replace(/<meta\s+name="robots"[^>]*>/i, '<meta name="robots" content="noindex, nofollow" />')
             .replace(/<title>.*?<\/title>/is, '<title>Someone sent you a Doodle | PreciousWishes</title>');
+          res.setHeader("X-Robots-Tag", "noindex, nofollow");
           return res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(html);
         }
         const weddingHtml = await maybeRenderWeddingHtml(cleanPath, template);

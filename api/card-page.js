@@ -496,7 +496,7 @@ function replaceOrInsertMeta(html, attrName, attrVal, content) {
 }
 function injectCardSeoHtml(rawHtml, slug, card, origin) {
   const meta = buildCardOgMetadata(slug, card, origin);
-  let html = rawHtml;
+  let html = rawHtml.replace(/<meta\s+name="google-adsense-account"[^>]*>\s*/i, "");
   if (!html.includes('<base href="')) {
     html = html.replace("<head>", '<head>\n    <base href="/" />');
   }
@@ -526,12 +526,13 @@ function injectCardSeoHtml(rawHtml, slug, card, origin) {
   html = replaceOrInsertMeta(html, "property", "og:image:height", "630");
   html = replaceOrInsertMeta(html, "property", "og:image:type", "image/jpeg");
   html = replaceOrInsertMeta(html, "property", "og:image:alt", meta.title);
-  html = replaceOrInsertMeta(html, "property", "twitter:card", "summary_large_image");
-  html = replaceOrInsertMeta(html, "property", "twitter:url", meta.canonicalUrl);
-  html = replaceOrInsertMeta(html, "property", "twitter:title", meta.title);
-  html = replaceOrInsertMeta(html, "property", "twitter:description", meta.description);
-  html = replaceOrInsertMeta(html, "property", "twitter:image", meta.ogImage);
-  html = replaceOrInsertMeta(html, "property", "twitter:image:alt", meta.title);
+  html = html.replace(/<meta\s+property="twitter:[^"]*"[^>]*>\s*/gi, "");
+  html = replaceOrInsertMeta(html, "name", "twitter:card", "summary_large_image");
+  html = replaceOrInsertMeta(html, "name", "twitter:url", meta.canonicalUrl);
+  html = replaceOrInsertMeta(html, "name", "twitter:title", meta.title);
+  html = replaceOrInsertMeta(html, "name", "twitter:description", meta.description);
+  html = replaceOrInsertMeta(html, "name", "twitter:image", meta.ogImage);
+  html = replaceOrInsertMeta(html, "name", "twitter:image:alt", meta.title);
   if (card) {
     const safeJson = JSON.stringify(card).replace(/</g, "\\u003c");
     const preloadScript = `
@@ -725,6 +726,7 @@ async function handler(req, res) {
         '<meta property="og:description" content="Tap to reveal this cheerful doodle and song." />'
       );
     }
+    res.setHeader("X-Robots-Tag", "noindex, nofollow");
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.setHeader("Cache-Control", "no-cache, s-maxage=60, stale-while-revalidate=300");
     return res.status(200).send(finalHtml);
