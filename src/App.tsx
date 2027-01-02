@@ -76,7 +76,8 @@ function RecipientReceiverView({
   canvasOption,
   customAlert,
   setCustomAlert,
-  shareId
+  shareId,
+  cardRecord
 }: {
   design: CardDesign;
   setDesign: React.Dispatch<React.SetStateAction<CardDesign>>;
@@ -84,6 +85,7 @@ function RecipientReceiverView({
   customAlert: { message: string; title?: string } | null;
   setCustomAlert: React.Dispatch<React.SetStateAction<{ message: string; title?: string } | null>>;
   shareId?: string | null;
+  cardRecord?: StoredCardRecord | null;
 }) {
   const recipientName = ((design?.recipientName || '') as string).trim();
   const senderName = (((design as any)?.senderName || (design as any)?.title || '') as string).trim();
@@ -152,24 +154,30 @@ function RecipientReceiverView({
 
           {/* Quick Return Wish Generator for the Recipient */}
           <RecipientReturnCard 
-            senderName={(design as any).senderName || (design as any).title || 'Your Friend'} 
-            defaultOccasion={design.occasion || 'general'} 
+            originalDesign={design}
+            originalCardType={cardRecord?.cardType}
+            senderName={cardRecord?.senderName || (design as any).senderName || ''}
+            recipientName={cardRecord?.recipientName || design.recipientName || ''}
+            defaultOccasion={design.occasion || cardRecord?.occasion || 'birthday'} 
           />
         </Suspense>
 
-        {/* Direct CTA back to main app */}
-        <div className="mt-8 text-center">
+        {/* Direct CTA to make a new free card */}
+        <div className="mt-8 text-center space-y-2">
           <a
-            href="/"
+            href="/create"
             onClick={(e) => {
               e.preventDefault();
-              window.location.href = window.location.origin + '/';
+              window.location.href = window.location.origin + '/create';
             }}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-stone-50 text-stone-800 text-xs font-bold shadow-xs border border-stone-200 hover:border-amber-400 transition cursor-pointer"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#181615] hover:bg-[#2C2825] text-[#FAF7F2] text-xs font-semibold tracking-wide shadow-sm transition cursor-pointer"
           >
             <CatHeartLogo size={18} />
-            <span>Create your own card on PreciousWishes &rarr;</span>
+            <span>Make your own free card</span>
           </a>
+          <p className="text-[11px] text-stone-500">
+            Free, no sign up, sent on WhatsApp.
+          </p>
         </div>
       </main>
 
@@ -481,6 +489,7 @@ export default function App() {
         customAlert={customAlert}
         setCustomAlert={setCustomAlert}
         shareId={resolvedShareId}
+        cardRecord={loadedCardRecord}
       />
     );
   }

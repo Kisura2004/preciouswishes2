@@ -102,7 +102,8 @@ export default function Templates() {
       selectedOccasionFilter === 'all' ||
       (selectedOccasionFilter === 'pinterest-atelier' && tpl.id.startsWith('pinterest-')) ||
       tpl.occasion === selectedOccasionFilter ||
-      tpl.category === selectedOccasionFilter;
+      tpl.category === selectedOccasionFilter ||
+      (selectedOccasionFilter === 'holidays' && (tpl.occasion === 'new-year' || tpl.category === 'holidays-christmas'));
 
     const searchableText = [
       tpl.title || '',
@@ -179,7 +180,7 @@ export default function Templates() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search occasions or styles (e.g. birthday, christmas, minimal, floral)..."
+                placeholder="Search occasions or styles (e.g. birthday, new year, minimal, floral)..."
                 className="w-full pl-10 pr-10 py-3 bg-stone-50 border border-stone-200 rounded-2xl text-xs text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-1 focus:ring-stone-400 focus:bg-white transition"
               />
               {searchQuery && (

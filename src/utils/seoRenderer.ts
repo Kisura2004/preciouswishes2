@@ -327,23 +327,23 @@ export const KEYWORD_CONFIGS_SERVER: Record<string, KeywordServerConfig> = {
     ]
   },
   "holiday-cards": {
-    badge: "Seasonal, Christmas & New Year 3D E-Cards",
-    h1: "Free 3D Holiday E-Cards & Seasonal Cards",
-    subtitle: "Send 3D holiday and New Year e-cards featuring falling snow, festive artwork, acoustic carols and instant WhatsApp short links. Standard 3D cards and Quick Wish are free with zero sign-up, Doodles use a short sponsor clip, and PreciousWeddings invites are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.",
-    lead: "Bridge distances across cities and time zones with handcrafted 3D holiday and New Year e-cards. Choose winter candlelight, evergreen wreaths, champagne 2027 designs, and falling snow animations paired with festive acoustic melodies.",
+    badge: "New Year 2027 and Seasonal Cards",
+    h1: "Free Seasonal and New Year E-Cards",
+    subtitle: "Send New Year 2027 and seasonal e-cards with animated wax-seal envelopes, calm melodies and instant WhatsApp short links. Standard 3D cards and Quick Wish are free with zero sign-up, Doodles use a short sponsor clip, and PreciousWeddings invites are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.",
+    lead: "Bridge distances across cities and time zones with New Year 2027 and seasonal greeting cards. Choose midnight navy letterpress or warm cotton ivory cardstock paired with calm chimes.",
     wishes: [
-      "Wishing your home warmth, peaceful winter evenings, and joyful moments with everyone you hold dear this holiday season.",
-      "May your holidays sparkle with laughter, heartfelt gratitude, and bright hopes for the New Year ahead.",
-      "Sending cozy seasonal greetings across the miles. May peace, health, and happiness fill your coming year.",
-      "Warmest holiday wishes to you and your family! Thank you for making this past year so memorable."
+      "Happy New Year 2027. Wishing you fresh beginnings, good health and joyful days worth remembering.",
+      "Here is to the quiet moments, the brave beginnings and the people who make every year worth celebrating.",
+      "Sending warm wishes across the miles for a peaceful, bright season ahead.",
+      "Thank you for making this past year so memorable. Wishing you every good thing in 2027."
     ],
     etiquette: [
-      { title: "Send Across Time Zones Without Delays", desc: "Digital seasonal greeting cards arrive immediately on WhatsApp, iMessage, or email with zero postage delays." },
-      { title: "Try the Dedicated Christmas & New Year Studio", desc: "Customize New Year 2027 champagne keepsakes, pine tree, and cozy hearth scenes with falling snow and festive chimes." }
+      { title: "Send Across Time Zones Without Delays", desc: "Digital seasonal greeting cards arrive immediately on WhatsApp, iMessage or email with zero postage delays." },
+      { title: "Explore the New Year 2027 Collection", desc: "Customize the Midnight Letterpress 2027 card and seasonal designs with calm chimes and animated wax seals." }
     ],
     faqs: [
-      { q: "Are your 3D holiday and Christmas e-cards free?", a: "Yes! Design and share unlimited 3D holiday e-cards and digital seasonal greeting cards for free with zero sign-up." },
-      { q: "Do seasonal cards include snow and music?", a: "Yes, seasonal templates include gentle snowfall particles, wax-seal envelope physics, and festive acoustic chimes." }
+      { q: "Are New Year and seasonal e-cards free?", a: "Yes. Design and share unlimited seasonal and New Year greeting cards for free with zero sign-up." },
+      { q: "Do seasonal cards include animation and music?", a: "Yes, every card opens with an animated wax seal envelope and calm chimes." }
     ]
   }
 };
@@ -394,7 +394,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
           <h4 style="color: #1c1917; font-size: 13px; font-weight: bold; margin-bottom: 8px;">Quick Links</h4>
           <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
             ${footerQuickLinks}
-            <li><a href="/templates/holidays-christmas" style="color: #57534e;">Holiday Card Templates</a></li>
+            <li><a href="/templates/holidays" style="color: #57534e;">Seasonal Card Templates</a></li>
           </ul>
         </div>
         <div>
@@ -483,9 +483,9 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
               <a href="/templates/wedding" style="font-size: 12px; color: #0284c7; font-weight: bold; text-decoration: none;">Browse Wedding Cards →</a>
             </div>
             <div style="background: #fff; padding: 16px; border-radius: 12px; border: 1px solid #f5f5f4;">
-              <h3 style="font-size: 16px; color: #b91c1c; margin-bottom: 6px;">🎄 Christmas &amp; Holiday E-Cards</h3>
-              <p style="font-size: 13px; color: #78716c;">Send animated Christmas wishes with falling snow, Santa and evergreen pine art, 3D envelopes, and short shareable links.</p>
-              <a href="/doodles" style="font-size: 12px; color: #be123c; font-weight: bold; text-decoration: none;">Open Doodles →</a>
+              <h3 style="font-size: 16px; color: #1c1917; margin-bottom: 6px;">New Year 2027 &amp; Seasonal Cards</h3>
+              <p style="font-size: 13px; color: #78716c;">Send Midnight Letterpress 2027 and seasonal greeting cards with calm chimes and instant short links.</p>
+              <a href="/templates/holidays" style="font-size: 12px; color: #b45309; font-weight: bold; text-decoration: none;">Browse Seasonal Cards →</a>
             </div>
           </div>
         </section>
@@ -795,7 +795,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
             ` : ''}
 
             <div style="margin-top: 36px; text-align: center;">
-              <a href="${isHolidayGuide ? '/templates/holidays-christmas' : '/create'}" style="display: inline-block; background: #1c1917; color: #fff; padding: 14px 32px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 15px;">${isHolidayGuide ? 'Browse Holiday Templates →' : 'Create a Free 3D E-Card Now →'}</a>
+              <a href="${isHolidayGuide ? '/templates/holidays' : '/create'}" style="display: inline-block; background: #1c1917; color: #fff; padding: 14px 32px; border-radius: 99px; text-decoration: none; font-weight: bold; font-size: 15px;">${isHolidayGuide ? 'Browse Seasonal Cards →' : 'Create a Free 3D E-Card Now →'}</a>
             </div>
           </main>
           ${footerHtml}
@@ -947,7 +947,8 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
       thankyou: 'thank-you',
       getwell: 'get-well',
       goodluck: 'good-luck',
-      christmas: 'holidays-christmas',
+      christmas: 'holidays',
+      'holidays-christmas': 'holidays',
       mothersday: 'family-days',
       baby: 'congratulations',
       girlfriend: 'anniversary',
@@ -1201,9 +1202,9 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
             <a href="/templates/thank-you" style="font-size: 12px; color: #b45309; font-weight: bold;">Browse Thank You Cards →</a>
           </article>
           <article style="background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 20px;">
-            <h2 style="font-size: 18px; font-weight: bold; font-family: serif; margin-bottom: 8px;">Christmas &amp; Holiday Warmth</h2>
-            <p style="font-size: 14px; color: #57534e;">"Wishing your home quiet peace, bright candlelight, and joyful gatherings this Christmas season and all throughout the coming year."</p>
-            <a href="/templates/holidays-christmas" style="font-size: 12px; color: #b91c1c; font-weight: bold;">Browse Holiday Templates →</a>
+            <h2 style="font-size: 18px; font-weight: bold; font-family: serif; margin-bottom: 8px;">New Year &amp; Seasonal Warmth</h2>
+            <p style="font-size: 14px; color: #57534e;">"Here is to the quiet moments, the brave beginnings and the people who make every year worth celebrating. Wishing you a gentle, joyful 2027."</p>
+            <a href="/templates/holidays" style="font-size: 12px; color: #b45309; font-weight: bold;">Browse Seasonal Cards →</a>
           </article>
           <article style="background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 20px;">
             <h2 style="font-size: 18px; font-weight: bold; font-family: serif; margin-bottom: 8px;">Encouragement &amp; Comfort</h2>

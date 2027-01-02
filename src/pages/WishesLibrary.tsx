@@ -311,22 +311,22 @@ const WISHES_DATABASE: WishQuote[] = [
     message: 'May the tender memories of your loved one bring you comfort and steady peace during this profound loss. Please know that our thoughts are with you and your family.'
   },
 
-  // --- CHRISTMAS & HOLIDAYS ---
+  // --- NEW YEAR & SEASONAL ---
   {
-    id: 'xmas_1',
-    occasion: 'christmas',
-    occasionLabel: 'Christmas & Holiday',
+    id: 'ny_1',
+    occasion: 'holidays',
+    occasionLabel: 'New Year & Seasonal',
     tone: 'heartfelt',
-    title: 'Warm Hearth & Christmas Peace',
-    message: 'May the quiet wonder of Christmas fill your home with radiant warmth, harmonious music, and gentle peace. Wishing you and your loved ones a blessed holiday season and an inspiring New Year.'
+    title: 'Quiet Hope for the Year Ahead',
+    message: 'Here is to quiet mornings, brave beginnings and the people who make every year worth celebrating. Wishing you a gentle, joyful 2027.'
   },
   {
-    id: 'xmas_2',
-    occasion: 'christmas',
-    occasionLabel: 'Christmas & Holiday',
+    id: 'ny_2',
+    occasion: 'holidays',
+    occasionLabel: 'New Year & Seasonal',
     tone: 'short',
-    title: 'Merry & Bright',
-    message: 'Warmest holiday wishes from our hearth to yours! May your days be merry, cozy, and bright!'
+    title: 'Warm New Year Note',
+    message: 'Wishing you fresh beginnings, good health and bright days throughout 2027.'
   }
 ];
 
@@ -444,7 +444,7 @@ export default function WishesLibrary() {
             { id: 'thankyou', label: 'Thank You' },
             { id: 'getwell', label: 'Get Well Soon' },
             { id: 'sympathy', label: 'Sympathy' },
-            { id: 'christmas', label: 'Christmas' }
+            { id: 'holidays', label: 'New Year & Seasonal' }
           ].map((cat) => (
             <button
               key={cat.id}

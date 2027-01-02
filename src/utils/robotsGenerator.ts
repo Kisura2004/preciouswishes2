@@ -29,7 +29,7 @@ export const CORE_KEYWORD_LANDING_PAGES = [
   '/birthday-card-generator',
   '/congratulations-card-generator',
   '/wish-generator',
-  '/templates/holidays-christmas',
+  '/templates/holidays',
   '/templates/birthday',
   '/templates/thank-you',
   '/templates/congratulations',

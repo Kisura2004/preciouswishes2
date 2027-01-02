@@ -485,10 +485,10 @@ export const STOCK_PHOTOS_GALLERY: StockPhoto[] = [
     thumb: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=300&q=80'
   },
   {
-    id: 'sp_xmas_lights',
-    title: 'Festive Twinkle Lights',
-    category: 'Holidays',
-    keywords: ['christmas', 'holidays', 'twinkle lights', 'sparkle', 'warmth', 'winter'],
+    id: 'sp_festive_lights',
+    title: 'Warm Evening Lights',
+    category: 'Party',
+    keywords: ['celebration', 'new year', 'twinkle lights', 'sparkle', 'warmth', 'evening'],
     url: 'https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=1000&q=80',
     thumb: 'https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=300&q=80'
   },

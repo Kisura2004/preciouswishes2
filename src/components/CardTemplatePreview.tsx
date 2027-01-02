@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { CardDesign } from '../types';
-import { FONTS_LIST, QUICK_BUILD_TEMPLATES } from '../data/templatesCatalog';
+import { FONTS_LIST, ALL_TEMPLATES_INCLUDING_LEGACY } from '../data/templatesCatalog';
 import { BlurUpImage } from './BlurUpImage';
 import EmojiImage from './EmojiImage';
 import { Eye } from 'lucide-react';
@@ -98,7 +98,7 @@ export const CardTemplatePreview: React.FC<CardTemplatePreviewProps> = ({
     return () => window.cancelAnimationFrame(rafId);
   }, []);
 
-  const matchedTemplate = QUICK_BUILD_TEMPLATES.find(
+  const matchedTemplate = ALL_TEMPLATES_INCLUDING_LEGACY.find(
     (t) => (templateId && t.id === templateId) || (title && t.title === title) || t.design === design
   );
 

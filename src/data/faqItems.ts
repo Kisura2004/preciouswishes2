@@ -18,7 +18,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     cat: 'General',
     q: 'What occasions are supported on PreciousWishes?',
-    a: "We support Birthdays, Weddings, Anniversaries, Christmas and Holidays, Graduations, Get Well Soon, Thank You notes, Congratulations, Good Luck, Sympathy, Family Days, and custom personal milestones.",
+    a: "We support Birthdays, Weddings, Anniversaries, New Year and Seasonal Holidays, Graduations, Get Well Soon, Thank You notes, Congratulations, Good Luck, Sympathy, Family Days, and custom personal milestones.",
   },
   {
     cat: 'Customization',

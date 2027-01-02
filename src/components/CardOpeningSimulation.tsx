@@ -1521,7 +1521,7 @@ export default function CardOpeningSimulation({
                       >
                         <span>Silent</span>
                       </button>
-                      {Object.entries(MELODIES).map(([id, melody]) => (
+                      {Object.entries(MELODIES).filter(([id]) => id !== 'christmas').map(([id, melody]) => (
                         <button
                           key={id}
                           onClick={() => {

@@ -61,6 +61,7 @@ import {
   TEXT_GRADIENTS,
   STOCK_PHOTOS_GALLERY
 } from '../constants';
+import { findTemplateById } from '../data/templatesCatalog';
 import { MELODIES, globalSynth } from '../utils/audioSynth';
 import CardWorkspace from '../components/CardWorkspace';
 import CardOpeningSimulation from '../components/CardOpeningSimulation';
@@ -378,12 +379,17 @@ export default function Create() {
 
     const templateId = searchParams.get('template');
     const occasionParam = searchParams.get('occasion');
+    const toParam = searchParams.get('to');
+    const fromParam = searchParams.get('from');
 
     if (templateId) {
-      const match = QUICK_BUILD_TEMPLATES.find(t => t.id === templateId);
+      const match = findTemplateById(templateId);
       if (match) {
         const loadedDesign = JSON.parse(JSON.stringify(match.design));
         loadedDesign.aspectRatio = 'portrait';
+        loadedDesign.templateId = match.id;
+        if (toParam) loadedDesign.recipientName = toParam;
+        if (fromParam) loadedDesign.senderName = fromParam;
         setDesignState(loadedDesign);
         window.scrollTo({ top: 0, behavior: 'instant' });
         return;
@@ -391,13 +397,23 @@ export default function Create() {
     }
 
     if (occasionParam) {
-      const templatesForOccasion = QUICK_BUILD_TEMPLATES.filter(t => t.occasion === occasionParam);
+      const normOcc = normalizeOccasionKey(occasionParam);
+      const templatesForOccasion = QUICK_BUILD_TEMPLATES.filter(t => normalizeOccasionKey(t.occasion) === normOcc || normalizeOccasionKey(t.category) === normOcc);
       if (templatesForOccasion.length > 0) {
         const loadedDesign = JSON.parse(JSON.stringify(templatesForOccasion[0].design));
         loadedDesign.aspectRatio = 'portrait';
+        loadedDesign.templateId = templatesForOccasion[0].id;
+        if (toParam) loadedDesign.recipientName = toParam;
+        if (fromParam) loadedDesign.senderName = fromParam;
         setDesignState(loadedDesign);
       } else {
-        setDesignState(prev => ({ ...prev, occasion: occasionParam as CardOccasion, aspectRatio: 'portrait' }));
+        setDesignState(prev => ({
+          ...prev,
+          occasion: occasionParam as CardOccasion,
+          aspectRatio: 'portrait',
+          ...(toParam ? { recipientName: toParam } : {}),
+          ...(fromParam ? { senderName: fromParam } : {}),
+        }));
       }
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
@@ -409,6 +425,7 @@ export default function Create() {
     if (key === 'thankyou' || key === 'thank-you') return 'thank-you';
     if (key === 'getwell' || key === 'get-well') return 'get-well';
     if (key === 'goodluck' || key === 'good-luck') return 'good-luck';
+    if (key === 'holidays' || key === 'holiday' || key === 'holidays-christmas' || key === 'new-year' || key === 'newyear') return 'holidays';
     return key;
   };
 
@@ -425,6 +442,7 @@ export default function Create() {
   const handleApplyTemplate = (tpl: (typeof QUICK_BUILD_TEMPLATES)[number]) => {
     const copy = JSON.parse(JSON.stringify(tpl.design));
     copy.aspectRatio = copy.aspectRatio || 'portrait';
+    copy.templateId = tpl.id;
     setDesign(copy, true);
     setSelectedElementId(null);
     setActivePanelTab('inspector');
@@ -769,7 +787,7 @@ export default function Create() {
   // Occasion info
   const currentOccasionObj =
     design.occasion === 'new-year'
-      ? { id: 'new-year', label: 'New Year', icon: 'christmas', description: 'Cheers to fresh beginnings & New Year 2027' }
+      ? { id: 'new-year', label: 'New Year', icon: 'new-year', description: 'Cheers to fresh beginnings & New Year 2027' }
       : OCCASIONS_LIST.find(o => o.id === design.occasion) || OCCASIONS_LIST[0];
 
   return (
@@ -2307,7 +2325,7 @@ export default function Create() {
                         { id: 'nature', label: 'Nature & Floral' },
                         { id: 'congratulations', label: 'Congratulations' },
                         { id: 'getwell', label: 'Healing & Solace' },
-                        { id: 'christmas', label: 'Christmas & Holiday' }
+                        { id: 'holidays', label: 'Seasonal' }
                       ].map((cat) => (
                         <button
                           key={cat.id}
@@ -2332,6 +2350,8 @@ export default function Create() {
                             matchCat = bg.occasion === 'wedding' || bg.occasion === 'romance' || bg.occasion === 'mothersday' || bg.keywords.some(k => ['wedding', 'love', 'romance', 'vows', 'rose'].includes(k.toLowerCase()));
                           } else if (templateBgOccasion === 'goodluck') {
                             matchCat = bg.occasion === 'goodluck' || bg.occasion === 'graduation' || bg.keywords.some(k => ['celestial', 'starlight', 'stars', 'aurora', 'cosmic', 'sky'].includes(k.toLowerCase()));
+                          } else if (templateBgOccasion === 'holidays') {
+                            matchCat = bg.occasion === 'new-year' || bg.occasion === 'holidays';
                           } else {
                             matchCat = bg.occasion.toLowerCase() === templateBgOccasion.toLowerCase();
                           }
@@ -2714,7 +2734,7 @@ export default function Create() {
                 </div>
 
                 <div className="space-y-2">
-                  {Object.entries(MELODIES).map(([id, melody]) => {
+                  {Object.entries(MELODIES).filter(([id]) => id !== 'christmas').map(([id, melody]) => {
                     const isSelected = (design.musicTrack || 'birthday') === id;
                     const isPreviewing = previewingTrackId === id;
 
@@ -2799,7 +2819,7 @@ export default function Create() {
                     { id: 'graduation', label: 'Graduation' },
                     { id: 'get-well', label: 'Get Well' },
                     { id: 'sympathy', label: 'Sympathy' },
-                    { id: 'holidays-christmas', label: 'Holiday' },
+                    { id: 'holidays', label: 'Seasonal' },
                   ].map((occ) => (
                     <button
                       key={occ.id}

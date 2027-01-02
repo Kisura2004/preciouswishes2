@@ -51,10 +51,10 @@ export default function TemplateCategory() {
     apology: 'sympathy',
     'good-luck': 'good-luck',
     goodluck: 'good-luck',
-    'holidays-christmas': 'holidays-christmas',
-    christmas: 'holidays-christmas',
-    holiday: 'holidays-christmas',
-    holidays: 'holidays-christmas',
+    'holidays-christmas': 'holidays',
+    christmas: 'holidays',
+    holiday: 'holidays',
+    holidays: 'holidays',
     'family-days': 'family-days',
     mothersday: 'family-days',
     'mothers-day': 'family-days',
@@ -257,11 +257,23 @@ export default function TemplateCategory() {
 
       {/* MATCHING TEMPLATES SHOWCASE */}
       {(() => {
-        const rawMatching = QUICK_BUILD_TEMPLATES.filter(
-          (t) => t.occasion === occId || t.category === occId || t.keywords.some((kw) => kw.toLowerCase().includes(occId))
-        );
+        const rawMatching = QUICK_BUILD_TEMPLATES.filter((t) => {
+          if (occId === 'holidays') {
+            return (
+              t.occasion === 'new-year' ||
+              t.occasion === 'holidays' ||
+              t.category === 'holidays-christmas' ||
+              t.category === 'holidays'
+            );
+          }
+          return (
+            t.occasion === occId ||
+            t.category === occId ||
+            t.keywords.some((kw) => kw.toLowerCase().includes(occId))
+          );
+        });
         const matching =
-          occId === 'holidays-christmas'
+          occId === 'holidays'
             ? (() => {
                 const priorityIds = ['newyear-2027-letterpress', 'newyear-2027-coupe'];
                 const picked = rawMatching

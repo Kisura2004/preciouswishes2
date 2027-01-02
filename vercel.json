@@ -39,33 +39,33 @@
       "permanent": true
     },
     {
+      "source": "/templates/holidays-christmas",
+      "destination": "/templates/holidays",
+      "permanent": true
+    },
+    {
       "source": "/templates/christmas",
-      "destination": "/templates/holidays-christmas",
+      "destination": "/templates/holidays",
       "permanent": true
     },
     {
       "source": "/templates/holiday",
-      "destination": "/templates/holidays-christmas",
-      "permanent": true
-    },
-    {
-      "source": "/templates/holidays",
-      "destination": "/templates/holidays-christmas",
+      "destination": "/templates/holidays",
       "permanent": true
     },
     {
       "source": "/christmas",
-      "destination": "/templates/holidays-christmas",
+      "destination": "/templates/holidays",
       "permanent": true
     },
     {
       "source": "/christmas/",
-      "destination": "/templates/holidays-christmas",
+      "destination": "/templates/holidays",
       "permanent": true
     },
     {
       "source": "/christmas-cards",
-      "destination": "/templates/holidays-christmas",
+      "destination": "/templates/holidays",
       "permanent": true
     },
     {

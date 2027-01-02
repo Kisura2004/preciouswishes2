@@ -617,51 +617,51 @@ const KEYWORD_CONFIGS: Record<KeywordPageType, KeywordConfig> = {
   },
   'holiday-cards': {
     type: 'holiday-cards',
-    badge: 'Seasonal, Christmas & New Year 3D E-Cards',
-    h1: 'Free 3D Holiday E-Cards & Seasonal Cards',
-    subtitle: 'Send 3D holiday and New Year e-cards featuring falling snow, festive artwork, acoustic carols and instant WhatsApp short links. Standard 3D cards and Quick Wish are free with zero sign-up, Doodles use a short sponsor clip, and PreciousWeddings invites are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.',
-    metaTitle: 'Free 3D Holiday E-Cards & Seasonal Cards | PreciousWishes',
-    metaDescription: 'Send 3D holiday and New Year e-cards with falling snow, festive acoustic carols, and instant WhatsApp short links.',
-    keywords: 'free 3D holiday e-cards, digital seasonal greeting cards, animated Christmas e-cards, winter holiday wishes, free online seasonal cards',
-    occasionFilter: 'holidays-christmas',
+    badge: 'New Year 2027 and Seasonal Cards',
+    h1: 'Free Seasonal and New Year E-Cards',
+    subtitle: 'Send New Year 2027 and seasonal e-cards with animated wax-seal envelopes, calm melodies and instant WhatsApp short links. Standard 3D cards and Quick Wish are free with zero sign-up, Doodles use a short sponsor clip, and PreciousWeddings invites are LKR 2,500 for up to 100 guests. More than 100 guests? Message us on WhatsApp.',
+    metaTitle: 'Free Seasonal and New Year 2027 E-Cards | PreciousWishes',
+    metaDescription: 'Send New Year 2027 and seasonal greeting cards with animated envelopes, gentle chimes and instant WhatsApp short links.',
+    keywords: 'free seasonal e-cards, New Year 2027 greeting cards, digital holiday cards, seasonal wishes online',
+    occasionFilter: 'holidays',
     icon: <Star size={24} className="text-amber-300" />,
-    heroGradient: 'from-emerald-950 via-red-950 to-stone-900',
+    heroGradient: 'from-slate-950 via-stone-900 to-stone-950',
     sampleWishes: [
-      'Happy New Year 2027! Wishing you fresh beginnings, good health, and joyful days worth remembering.',
-      'Wishing your home warmth, peaceful winter evenings, and joyful moments with everyone you hold dear this holiday season.',
-      'May your holidays sparkle with laughter, heartfelt gratitude, and bright hopes for the New Year ahead.',
-      'Warmest holiday wishes to you and your family! Thank you for making this past year so memorable.'
+      'Happy New Year 2027. Wishing you fresh beginnings, good health and joyful days worth remembering.',
+      'Here is to the quiet moments, the brave beginnings and the people who make every year worth celebrating.',
+      'Sending warm wishes across the miles for a peaceful, bright season ahead.',
+      'Thank you for making this past year so memorable. Wishing you every good thing in 2027.'
     ],
     etiquetteTips: [
       {
-        title: 'Send Seasonal Cards Across Time Zones Effortlessly',
-        advice: 'Digital holiday e-cards arrive instantly without postal delays, making them ideal for distant relatives, overseas friends, and remote teams.'
+        title: 'Send Seasonal Cards Across Time Zones',
+        advice: 'Digital seasonal cards arrive instantly without postal delays, making them ideal for family abroad, overseas friends and remote teams.'
       },
       {
-        title: 'Pair Winter Visuals with Festive Carols',
-        advice: 'Combine pine candlelight, velvet ribbon stationery, or snowfall scenes with gentle chime carols for an immersive 3D reveal.'
+        title: 'Pair Clean Stationery with Gentle Chimes',
+        advice: 'Choose midnight navy letterpress or warm cotton ivory cardstock paired with calm chimes for a restrained, thoughtful reveal.'
       },
       {
-        title: 'Keep Messages Inclusive & Sincere',
-        advice: 'For colleagues and diverse friend groups, focus on warmth, rest, gratitude, and bright wishes for the New Year.'
+        title: 'Keep Messages Inclusive and Sincere',
+        advice: 'For colleagues and wider friend groups, focus on warmth, rest, gratitude and bright wishes for the year ahead.'
       },
       {
-        title: 'Try the Dedicated Christmas & New Year Studio',
-        advice: 'Visit our festive Christmas & New Year 3D Card Studio for New Year 2027 champagne keepsakes, pine tree, and golden bell cards.'
+        title: 'Explore the New Year 2027 Collection',
+        advice: 'Visit our Holiday and Seasonal Cards gallery for the Midnight Letterpress 2027 card and upcoming seasonal occasions.'
       }
     ],
     faqs: [
       {
-        q: 'Are your 3D holiday and Christmas e-cards free?',
-        a: 'Yes! You can design and share unlimited 3D holiday e-cards and seasonal greeting cards for free with zero sign-up.'
+        q: 'Are New Year and seasonal e-cards free?',
+        a: 'Yes. You can design and share unlimited seasonal and New Year greeting cards for free with zero sign-up.'
       },
       {
-        q: 'Do seasonal cards include snow animations and music?',
-        a: 'Yes. Select holiday templates feature falling snow particles, wax-seal envelope physics, and warm seasonal chimes.'
+        q: 'Do seasonal cards include animation and music?',
+        a: 'Yes. Every card opens with an animated wax seal envelope and gentle chimes.'
       },
       {
-        q: 'Can I share one holiday card link with family groups?',
-        a: 'Yes, copy your short link and share it directly in family WhatsApp chats, iMessage, or email newsletters.'
+        q: 'Can I share one seasonal card link with family groups?',
+        a: 'Yes, copy your short link and share it directly in family WhatsApp chats, iMessage or email.'
       }
     ]
   }
@@ -1099,10 +1099,10 @@ export default function KeywordLanding({ pageType }: { pageType: KeywordPageType
               )}
               {config.type === 'holiday-cards' && (
                 <Link
-                  to="/templates/holidays-christmas"
-                  className="text-xs text-red-800 hover:underline font-bold inline-flex items-center gap-1"
+                  to="/templates/holidays"
+                  className="text-xs text-stone-900 hover:text-amber-700 hover:underline font-bold inline-flex items-center gap-1"
                 >
-                  <span>Open Christmas &amp; New Year 3D Studio</span>
+                  <span>Browse Holiday and Seasonal Cards</span>
                   <ArrowRight size={12} />
                 </Link>
               )}

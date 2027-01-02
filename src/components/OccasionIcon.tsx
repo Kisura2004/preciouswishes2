@@ -35,10 +35,20 @@ export function OccasionIcon({
 
   const renderGlyph = () => {
     switch (norm) {
+      case 'new-year':
+      case 'newyear':
+      case 'holidays':
+      case 'holiday':
+        return (
+          <>
+            <path d="M12 3.2V20.8M3.2 12H20.8" />
+            <path d="M7.2 7.2L16.8 16.8M16.8 7.2L7.2 16.8" />
+            <circle cx="12" cy="12" r="2.1" />
+          </>
+        );
+
       case 'christmas':
       case 'holidays-christmas':
-      case 'holiday':
-      case 'holidays':
         return (
           <>
             <path d="M12 2.1V4.3M10.9 3.2H13.1" />

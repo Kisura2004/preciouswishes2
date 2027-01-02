@@ -1028,12 +1028,25 @@ export default function Doodles() {
                   />
                 </div>
 
-                <Link
-                  to="/doodles"
-                  className="inline-flex items-center px-6 py-3 rounded-full bg-gradient-to-r from-amber-400 to-rose-400 hover:from-amber-300 hover:to-rose-300 text-stone-950 text-xs font-bold transition shadow-md"
-                >
-                  Draw One Back
-                </Link>
+                <div className="flex flex-col items-center gap-3 pt-1">
+                  <Link
+                    to="/doodles"
+                    className="inline-flex items-center px-6 py-3 rounded-full bg-gradient-to-r from-amber-400 to-rose-400 hover:from-amber-300 hover:to-rose-300 text-stone-950 text-xs font-bold transition shadow-md"
+                  >
+                    Draw One Back
+                  </Link>
+                  <div className="text-center space-y-1.5">
+                    <Link
+                      to="/create"
+                      className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-[#181615] hover:bg-[#2C2825] text-[#FAF7F2] text-xs font-semibold tracking-wide transition shadow-sm"
+                    >
+                      Make your own free card
+                    </Link>
+                    <p className="text-[11px] text-stone-500">
+                      Free, no sign up, sent on WhatsApp.
+                    </p>
+                  </div>
+                </div>
               </>
             )}
           </div>

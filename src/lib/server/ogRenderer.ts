@@ -109,6 +109,7 @@ const OCCASION_LABELS: Record<string, string> = {
   graduation: 'Graduation Keepsake',
   christmas: 'Holiday Greeting',
   'holidays-christmas': 'Holiday Greeting',
+  holidays: 'Seasonal Greeting',
   'new-year': 'New Year 2027',
   newyear: 'New Year 2027',
   'get-well': 'Thinking of You',

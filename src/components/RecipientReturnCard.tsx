@@ -1,69 +1,284 @@
-import React, { useState } from 'react';
-import { Check, Heart, ArrowRight } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Check, Copy, ArrowRight, MessageCircle } from 'lucide-react';
+import type { CardDesign, CardElement } from '../types';
 import { createShortCard } from '../lib/cardApi';
 import { trackCustomEvent } from '../hooks/usePageTracker';
 import { globalSynth } from '../utils/audioSynth';
-import { CatHeartLogo } from './CatHeartLogo';
+import {
+  ALL_TEMPLATES_INCLUDING_LEGACY,
+  findTemplateById,
+  getDefaultTemplateForOccasion,
+} from '../data/templatesCatalog';
+import { CardTemplatePreview } from './CardTemplatePreview';
 
 interface RecipientReturnCardProps {
+  originalDesign?: CardDesign | null;
+  originalCardType?: string;
   senderName?: string;
+  recipientName?: string;
   defaultOccasion?: string;
 }
 
-const QUICK_RETURN_MESSAGES = [
-  'Thank you so much! Your card brought the biggest smile to my face today!',
-  'Happy holidays to you too! Wishing you endless warmth, cozy nights, and sweet celebrations!',
-  'So grateful for our friendship and your thoughtful wishes! Wishing you all the best!',
-  'A huge thank you for thinking of me! Hope you have an incredible celebration!'
-];
+function findMatchingTemplateId(design?: CardDesign | null, defaultOccasion?: string): {
+  templateId?: string;
+  baseDesign: CardDesign;
+} {
+  // 1. Explicit saved templateId on the received card
+  if (design?.templateId) {
+    const byId = findTemplateById(design.templateId);
+    if (byId) {
+      return { templateId: byId.id, baseDesign: design };
+    }
+  }
 
-export default function RecipientReturnCard({ senderName = 'Friend', defaultOccasion = 'general' }: RecipientReturnCardProps) {
+  // 2. Match legacy/older card by backgroundImage or layoutVariant + occasion
+  if (design) {
+    if (design.backgroundImage) {
+      const byBg = ALL_TEMPLATES_INCLUDING_LEGACY.find(
+        (t) => t.design.backgroundImage === design.backgroundImage
+      );
+      if (byBg) {
+        return { templateId: byBg.id, baseDesign: design };
+      }
+    }
+
+    if (design.layoutVariant && design.occasion) {
+      const byVariant = ALL_TEMPLATES_INCLUDING_LEGACY.find(
+        (t) =>
+          t.design.layoutVariant === design.layoutVariant &&
+          t.occasion === design.occasion
+      );
+      if (byVariant) {
+        return { templateId: byVariant.id, baseDesign: design };
+      }
+    }
+
+    if (design.layoutVariant) {
+      const byVariantOnly = ALL_TEMPLATES_INCLUDING_LEGACY.find(
+        (t) => t.design.layoutVariant === design.layoutVariant
+      );
+      if (byVariantOnly) {
+        return { templateId: byVariantOnly.id, baseDesign: design };
+      }
+    }
+  }
+
+  // 3. Fallback: same occasion's default active template (never Christmas)
+  const fallback = getDefaultTemplateForOccasion(design?.occasion || defaultOccasion);
+  return {
+    templateId: fallback.id,
+    baseDesign: design
+      ? {
+          ...fallback.design,
+          ...design,
+          occasion:
+            design.occasion === 'christmas' || design.occasion === 'holidays-christmas'
+              ? fallback.design.occasion
+              : design.occasion || fallback.design.occasion,
+          musicTrack:
+            design.musicTrack && design.musicTrack !== 'christmas'
+              ? design.musicTrack
+              : fallback.design.musicTrack,
+          elements:
+            Array.isArray(design.elements) && design.elements.length > 0
+              ? design.elements
+              : fallback.design.elements,
+        }
+      : fallback.design,
+  };
+}
+
+function updateMessageInElements(
+  elements: CardElement[],
+  newMessage: string,
+  fromName: string,
+  toName: string
+): CardElement[] {
+  const cloned: CardElement[] = JSON.parse(JSON.stringify(elements || []));
+  const textEls = cloned.filter((el) => el.type === 'text');
+
+  if (textEls.length === 0) {
+    if (newMessage.trim()) {
+      cloned.push({
+        id: 'reply_msg',
+        type: 'text',
+        x: 50,
+        y: 52,
+        width: 360,
+        rotation: 0,
+        zIndex: 4,
+        text: newMessage,
+        fontFamily: 'font-serif',
+        fontSize: 16,
+        color: '#292524',
+        align: 'center',
+      });
+    }
+    return cloned;
+  }
+
+  // Identify the body/message element carefully so headlines like "2027" stay intact
+  let msgEl =
+    textEls.find((el) => /msg|message|body/i.test(el.id)) ||
+    textEls.find(
+      (el) =>
+        (el.text || '').length > 28 &&
+        !/happy new year|merry christmas|season.?s greetings/i.test((el.text || '').trim())
+    );
+
+  if (!msgEl) {
+    const largestFont = Math.max(...textEls.map((el) => el.fontSize || 0));
+    msgEl =
+      textEls.find((el) => (el.fontSize || 0) < largestFont && (el.text || '').length > 8) ||
+      textEls[textEls.length - 1];
+  }
+
+  if (msgEl) {
+    msgEl.text = newMessage.trim() || 'Write your reply note here.';
+  }
+
+  // Gently refresh a signature line if one exists
+  const signEl = textEls.find(
+    (el) => el !== msgEl && /sign/i.test(el.id)
+  );
+  if (signEl && fromName.trim()) {
+    signEl.text = `With warmth, ${fromName.trim()}`;
+  }
+
+  // Keep recipient greeting line crisp if one explicitly starts with Dear/For
+  const greetEl = textEls.find(
+    (el) => el !== msgEl && /^(dear|dearest|for)\s+/i.test((el.text || '').trim())
+  );
+  if (greetEl && toName.trim()) {
+    greetEl.text = `For ${toName.trim()}`;
+  }
+
+  return cloned;
+}
+
+export default function RecipientReturnCard({
+  originalDesign,
+  originalCardType,
+  senderName,
+  recipientName,
+  defaultOccasion = 'birthday',
+}: RecipientReturnCardProps) {
+  const cleanOriginalSender = (senderName || originalDesign?.senderName || '').trim();
+  const displaySender =
+    cleanOriginalSender && cleanOriginalSender !== 'Untitled Card' && cleanOriginalSender !== 'Someone'
+      ? cleanOriginalSender
+      : 'your friend';
+  const cleanOriginalRecipient = (recipientName || originalDesign?.recipientName || '').trim();
+
+  const { templateId: matchedTemplateId, baseDesign } = useMemo(
+    () => findMatchingTemplateId(originalDesign, defaultOccasion),
+    [originalDesign, defaultOccasion]
+  );
+
   const [isOpen, setIsOpen] = useState(false);
-  const [recipientName, setRecipientName] = useState(senderName);
-  const [mySenderName, setMySenderName] = useState('');
-  const [returnMessage, setReturnMessage] = useState(QUICK_RETURN_MESSAGES[0]);
-  const [selectedTheme, setSelectedTheme] = useState<'birthday' | 'thankyou' | 'holiday'>('thankyou');
+  // Swap names by default: reply "To" = original sender, reply "From" = original recipient
+  const [toName, setToName] = useState(cleanOriginalSender);
+  const [fromName, setFromName] = useState(cleanOriginalRecipient);
+  const [returnMessage, setReturnMessage] = useState('');
   const [isGenerating, setIsGenerating] = useState(false);
   const [generatedLink, setGeneratedLink] = useState('');
+  const [saveError, setSaveError] = useState('');
   const [isCopied, setIsCopied] = useState(false);
+
+  const replyPreviewDesign = useMemo<CardDesign>(() => {
+    const fallbackNote = returnMessage.trim()
+      ? returnMessage
+      : 'Your reply message will appear right here on the card.';
+    const clonedBase: CardDesign = JSON.parse(JSON.stringify(baseDesign));
+    return {
+      ...clonedBase,
+      templateId: matchedTemplateId || clonedBase.templateId,
+      senderName: fromName.trim() || undefined,
+      recipientName: toName.trim() || undefined,
+      coverTitle: clonedBase.coverTitle,
+      coverSubtitle: fromName.trim()
+        ? `A note back from ${fromName.trim()}`
+        : clonedBase.coverSubtitle,
+      elements: updateMessageInElements(
+        clonedBase.elements || [],
+        fallbackNote,
+        fromName,
+        toName
+      ),
+    };
+  }, [baseDesign, matchedTemplateId, fromName, toName, returnMessage]);
+
+  const chooseDifferentDesignUrl = useMemo(() => {
+    const params = new URLSearchParams();
+    if (matchedTemplateId) params.set('template', matchedTemplateId);
+    if (toName.trim()) params.set('to', toName.trim());
+    if (fromName.trim()) params.set('from', fromName.trim());
+    const qs = params.toString();
+    return qs ? `/create?${qs}` : '/create';
+  }, [matchedTemplateId, toName, fromName]);
 
   const handleCreateReturnCard = async (e: React.FormEvent) => {
     e.preventDefault();
-    const myName = mySenderName.trim() || 'A Grateful Friend';
-    const forName = recipientName.trim() || senderName;
+    const cleanMessage = returnMessage.trim();
+    if (!cleanMessage) return;
+
+    const finalFrom = fromName.trim() || 'A friend';
+    const finalTo = toName.trim() || (cleanOriginalSender || 'Friend');
 
     setIsGenerating(true);
+    setSaveError('');
 
-    const payload = {
-      id: 'pending',
-      senderName: myName,
-      recipientName: forName,
-      customMessage: returnMessage,
-      theme: 'christmas',
-      occasion: selectedTheme,
-      createdAt: new Date().toISOString()
+    const finalDesign: CardDesign = {
+      ...replyPreviewDesign,
+      senderName: finalFrom,
+      recipientName: finalTo,
+      elements: updateMessageInElements(
+        baseDesign.elements || [],
+        cleanMessage,
+        finalFrom,
+        finalTo
+      ),
     };
 
-    const cardType = 'christmas';
+    const resolvedCardType =
+      originalCardType && originalCardType !== 'christmas' ? originalCardType : 'studio';
+
     const result = await createShortCard({
-      cardType,
-      recipientName: forName,
-      senderName: myName,
-      message: returnMessage,
-      occasion: selectedTheme,
-      themeId: selectedTheme,
-      payload,
+      cardType: resolvedCardType as any,
+      recipientName: finalTo,
+      senderName: finalFrom,
+      title: finalDesign.coverTitle,
+      message: cleanMessage,
+      occasion: finalDesign.occasion,
+      themeId: finalDesign.themeId || finalDesign.layoutVariant,
+      fontPairing: finalDesign.fontPairing,
+      mediaUrls: finalDesign.mediaUrls,
+      design: finalDesign,
     });
 
-    setGeneratedLink(result.url);
-    if (result.savedRemotely) {
-      trackCustomEvent('card_created', { path: '/return-card', cardId: result.slug, channel: 'return_card' });
+    if (!result.savedRemotely) {
+      setSaveError('We could not save your reply card right now. Please check your connection and try again.');
+      setIsGenerating(false);
+      return;
     }
+
+    setGeneratedLink(result.url);
+    trackCustomEvent('card_created', {
+      path: '/return-card',
+      cardId: result.slug,
+      channel: 'return_card',
+    });
     setIsGenerating(false);
 
-    try {
-      globalSynth.playMelody('christmas', 'celeste');
-    } catch { }
+    if (finalDesign.musicTrack && finalDesign.musicTrack !== 'none' && finalDesign.musicTrack !== 'custom') {
+      try {
+        globalSynth.playMelody(
+          finalDesign.musicTrack as any,
+          (finalDesign.musicInstrument || 'celeste') as any
+        );
+      } catch {}
+    }
   };
 
   const copyLink = () => {
@@ -78,184 +293,198 @@ export default function RecipientReturnCard({ senderName = 'Friend', defaultOcca
   const shareWhatsApp = () => {
     if (!generatedLink) return;
     trackCustomEvent('card_shared', { path: '/return-card', channel: 'whatsapp' });
-    const forName = recipientName.trim() || senderName;
-    const text = encodeURIComponent(`Hi ${forName}! I sent you a greeting card back on PreciousWishes! Open your card here: ${generatedLink}`);
+    const targetName = toName.trim() || displaySender;
+    const text = encodeURIComponent(
+      `Hi ${targetName}, I sent the same card back to you on PreciousWishes. Open it here: ${generatedLink}`
+    );
     window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
   };
 
   return (
-    <div className="w-full max-w-xl mx-auto mt-8 border border-stone-200/80 bg-white/95 rounded-3xl p-6 shadow-md text-stone-900 font-sans">
-
+    <section
+      aria-label="Send a card back"
+      className="w-full max-w-3xl mx-auto mt-10 rounded-3xl border border-[#DFD8CA] bg-[#FFFDF9] shadow-[0_18px_48px_-24px_rgba(24,22,21,0.22)] text-[#181615] font-sans overflow-hidden"
+    >
       {!isOpen ? (
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200/80 flex items-center justify-center text-amber-700 shrink-0">
-              <Heart size={22} className="text-amber-600 animate-pulse" />
-            </div>
-            <div>
-              <h4 className="text-sm font-serif font-bold text-stone-950">
-                Send a Card Back to {senderName}
-              </h4>
-              <p className="text-xs text-stone-500 font-light">
-                Send a personalized reciprocal wish in 10 seconds.
-              </p>
-            </div>
+        <div className="p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+          <div className="space-y-1 text-left">
+            <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#8C7350]">
+              Reply in kind
+            </p>
+            <h2 className="text-lg sm:text-xl font-serif font-medium text-[#181615] leading-snug">
+              Send the same card back to {displaySender}
+            </h2>
+            <p className="text-xs text-[#6B6257] leading-relaxed">
+              Same design, colours and music. Just write your own note.
+            </p>
           </div>
 
           <button
             type="button"
             onClick={() => {
-              trackCustomEvent('return_card_clicked', { path: window.location.pathname, channel: 'card_view' });
+              trackCustomEvent('return_card_clicked', {
+                path: window.location.pathname,
+                channel: 'card_view',
+              });
               setIsOpen(true);
             }}
-            className="w-full sm:w-auto px-5 py-2.5 rounded-full bg-stone-950 hover:bg-stone-850 text-white font-bold text-xs transition cursor-pointer shrink-0 shadow-sm flex items-center justify-center gap-1.5"
+            className="w-full sm:w-auto px-6 py-3 rounded-full bg-[#181615] hover:bg-[#2C2825] text-[#FAF7F2] font-semibold text-xs tracking-wide transition cursor-pointer shrink-0 inline-flex items-center justify-center gap-2 shadow-xs"
           >
-            <span>Send a Card Back</span>
+            <span>Send it back</span>
             <ArrowRight size={13} />
           </button>
         </div>
       ) : (
-        <form onSubmit={handleCreateReturnCard} className="space-y-4 text-left animate-fadeIn">
-          <div className="flex items-center justify-between border-b border-stone-100 pb-3">
-            <div className="flex items-center gap-2">
-              <CatHeartLogo size={22} />
-              <h4 className="text-sm font-serif font-bold text-stone-950">
-                Send a Greeting Back
-              </h4>
+        <div className="p-5 sm:p-7 lg:p-8 space-y-6 animate-fadeIn">
+          <div className="flex items-start justify-between gap-4 border-b border-[#EAE3D5] pb-4">
+            <div className="space-y-0.5 text-left">
+              <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#8C7350]">
+                Reply with the same design
+              </p>
+              <h2 className="text-xl sm:text-2xl font-serif font-medium text-[#181615]">
+                Send the same card back to {displaySender}
+              </h2>
             </div>
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="text-xs text-stone-400 hover:text-stone-700"
+              className="text-xs font-medium text-[#6B6257] hover:text-[#181615] transition cursor-pointer pt-1"
             >
               Close
             </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label className="text-[11px] font-bold text-stone-700 block mb-1">
-                Your Name (Sender)
-              </label>
-              <input
-                type="text"
-                required
-                value={mySenderName}
-                onChange={(e) => setMySenderName(e.target.value)}
-                placeholder="e.g. Maya"
-                className="w-full px-3 py-2 text-xs bg-stone-50 border border-stone-200 rounded-xl text-stone-900 focus:outline-none focus:border-amber-500"
-              />
-            </div>
-            <div>
-              <label className="text-[11px] font-bold text-stone-700 block mb-1">
-                Recipient's Name
-              </label>
-              <input
-                type="text"
-                value={recipientName}
-                onChange={(e) => setRecipientName(e.target.value)}
-                placeholder={senderName}
-                className="w-full px-3 py-2 text-xs bg-stone-50 border border-stone-200 rounded-xl text-stone-900 focus:outline-none focus:border-amber-500"
-              />
-            </div>
-          </div>
-
-          {/* Theme selector */}
-          <div>
-            <label className="text-[11px] font-bold text-stone-700 block mb-1">
-              Choose Card Theme
-            </label>
-            <div className="grid grid-cols-3 gap-2">
-              {[
-                { id: 'thankyou', label: 'Thank You' },
-                { id: 'birthday', label: 'Birthday' },
-                { id: 'holiday', label: 'Holiday' }
-              ].map(t => (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => setSelectedTheme(t.id as any)}
-                  className={`py-1.5 px-2 rounded-xl text-[11px] font-bold border transition ${selectedTheme === t.id
-                    ? 'bg-amber-100 border-amber-400 text-amber-950'
-                    : 'bg-stone-50 border-stone-200 text-stone-600 hover:bg-stone-100'
-                    }`}
-                >
-                  {t.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Preset responses */}
-          <div>
-            <label className="text-[11px] font-bold text-stone-700 block mb-1">
-              Select or Customize Your Reply Message
-            </label>
-            <div className="space-y-1.5 mb-2">
-              {QUICK_RETURN_MESSAGES.map((msg, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={() => setReturnMessage(msg)}
-                  className={`w-full text-left text-xs p-2 rounded-xl border transition ${returnMessage === msg
-                    ? 'bg-amber-50 border-amber-400 text-stone-900 font-medium'
-                    : 'bg-stone-50/70 border-stone-150 text-stone-600 hover:bg-stone-50'
-                    }`}
-                >
-                  "{msg}"
-                </button>
-              ))}
-            </div>
-            <textarea
-              rows={2}
-              value={returnMessage}
-              onChange={(e) => setReturnMessage(e.target.value)}
-              className="w-full px-3 py-2 text-xs bg-stone-50 border border-stone-200 rounded-xl text-stone-900 focus:outline-none focus:border-amber-500"
-              placeholder="Custom wish message..."
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={isGenerating || !mySenderName.trim()}
-            className="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-xs transition cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-50"
-          >
-            {isGenerating ? <span>Generating Your Card...</span> : <span>Send Card Back &rarr;</span>}
-          </button>
-
-          {generatedLink && (
-            <div className="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-300 text-xs space-y-2 mt-3 animate-fadeIn">
-              <span className="font-bold text-amber-950 flex items-center gap-1">
-                <Check size={14} className="text-emerald-600" />
-                <span>Your Card is Ready to Share!</span>
-              </span>
-              <div className="flex gap-2">
-                <input
-                  type="text"
-                  readOnly
-                  value={generatedLink}
-                  className="w-full px-2 py-1.5 bg-white border border-stone-300 rounded-lg text-xs font-mono"
+          {/* Preview on top (mobile), beside form (desktop) */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
+            <div className="md:col-span-5 flex flex-col items-center">
+              <div className="w-full max-w-[260px] rounded-2xl overflow-hidden border border-[#DFD8CA] shadow-[0_14px_34px_-16px_rgba(24,22,21,0.3)] bg-white">
+                <CardTemplatePreview
+                  design={replyPreviewDesign}
+                  templateId={matchedTemplateId}
+                  fullPreview={true}
+                  fullResolution={true}
+                  showHoverOverlay={false}
+                  showTitleOverlay={false}
+                  className="rounded-none border-0 shadow-none hover:shadow-none cursor-default"
                 />
-                <button
-                  type="button"
-                  onClick={copyLink}
-                  className="px-3 py-1.5 bg-stone-900 text-white font-bold rounded-lg text-xs shrink-0"
-                >
-                  {isCopied ? 'Copied!' : 'Copy'}
-                </button>
-                <button
-                  type="button"
-                  onClick={shareWhatsApp}
-                  className="px-3 py-1.5 bg-[#25D366] text-white font-bold rounded-lg text-xs shrink-0"
-                >
-                  WhatsApp
-                </button>
               </div>
+              <p className="mt-2.5 text-[11px] text-[#6B6257] text-center">
+                Live preview of the card {toName.trim() || displaySender} will receive
+              </p>
             </div>
-          )}
-        </form>
-      )}
 
-    </div>
+            <form onSubmit={handleCreateReturnCard} className="md:col-span-7 space-y-4 text-left">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div className="space-y-1">
+                  <label htmlFor="return-card-to" className="text-[11px] font-semibold text-[#3C352E] block">
+                    To
+                  </label>
+                  <input
+                    id="return-card-to"
+                    type="text"
+                    value={toName}
+                    onChange={(e) => setToName(e.target.value)}
+                    placeholder={displaySender}
+                    maxLength={60}
+                    className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#D8CFC0] rounded-xl text-[#181615] placeholder-[#9B9185] focus:outline-none focus:border-[#181615] transition"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label htmlFor="return-card-from" className="text-[11px] font-semibold text-[#3C352E] block">
+                    From
+                  </label>
+                  <input
+                    id="return-card-from"
+                    type="text"
+                    value={fromName}
+                    onChange={(e) => setFromName(e.target.value)}
+                    placeholder="Your name"
+                    maxLength={60}
+                    className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#D8CFC0] rounded-xl text-[#181615] placeholder-[#9B9185] focus:outline-none focus:border-[#181615] transition"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-1">
+                <label htmlFor="return-card-message" className="text-[11px] font-semibold text-[#3C352E] block">
+                  Your message
+                </label>
+                <textarea
+                  id="return-card-message"
+                  rows={4}
+                  required
+                  value={returnMessage}
+                  onChange={(e) => setReturnMessage(e.target.value)}
+                  maxLength={400}
+                  placeholder={`Write a note back to ${toName.trim() || displaySender}...`}
+                  className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#D8CFC0] rounded-xl text-[#181615] placeholder-[#9B9185] focus:outline-none focus:border-[#181615] transition leading-relaxed resize-none"
+                />
+              </div>
+
+              {saveError && (
+                <p className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5">
+                  {saveError}
+                </p>
+              )}
+
+              <div className="space-y-2.5 pt-1">
+                <button
+                  type="submit"
+                  disabled={isGenerating || !returnMessage.trim()}
+                  className="w-full py-3 rounded-full bg-[#181615] hover:bg-[#2C2825] text-[#FAF7F2] font-semibold text-xs tracking-wide transition cursor-pointer inline-flex items-center justify-center gap-2 disabled:opacity-45 disabled:cursor-not-allowed shadow-xs"
+                >
+                  <span>{isGenerating ? 'Saving your card...' : 'Send it back'}</span>
+                  {!isGenerating && <ArrowRight size={13} />}
+                </button>
+
+                <div className="text-center">
+                  <Link
+                    to={chooseDifferentDesignUrl}
+                    className="inline-block text-xs font-medium text-[#6B6257] hover:text-[#181615] underline underline-offset-4 transition"
+                  >
+                    Choose a different design
+                  </Link>
+                </div>
+              </div>
+
+              {generatedLink && (
+                <div className="p-4 rounded-2xl bg-[#F6F2EA] border border-[#DFD8CA] space-y-3 mt-2 animate-fadeIn">
+                  <p className="text-xs font-semibold text-[#181615] flex items-center gap-1.5">
+                    <Check size={14} className="text-emerald-700" />
+                    <span>Your reply card is ready to share</span>
+                  </p>
+                  <div className="flex flex-col sm:flex-row gap-2">
+                    <input
+                      type="text"
+                      readOnly
+                      value={generatedLink}
+                      className="flex-1 min-w-0 px-3 py-2 bg-white border border-[#D8CFC0] rounded-xl text-xs font-mono text-[#181615] select-all"
+                    />
+                    <div className="flex gap-2 shrink-0">
+                      <button
+                        type="button"
+                        onClick={copyLink}
+                        className="px-3.5 py-2 bg-[#181615] hover:bg-[#2C2825] text-white font-semibold rounded-xl text-xs inline-flex items-center gap-1.5 cursor-pointer transition"
+                      >
+                        {isCopied ? <Check size={13} /> : <Copy size={13} />}
+                        <span>{isCopied ? 'Copied' : 'Copy'}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={shareWhatsApp}
+                        className="px-3.5 py-2 bg-[#25D366] hover:bg-[#20ba5a] text-stone-950 font-semibold rounded-xl text-xs inline-flex items-center gap-1.5 cursor-pointer transition"
+                      >
+                        <MessageCircle size={13} />
+                        <span>WhatsApp</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </form>
+          </div>
+        </div>
+      )}
+    </section>
   );
 }

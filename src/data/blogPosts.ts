@@ -81,7 +81,7 @@ export const BLOG_POSTS: BlogPost[] = [
       <h2>When Paper Is Not Possible</h2>
       <p>Postal envelopes do not always reach distant postcodes before midnight, especially when family is spread between Colombo, Kandy, London, Melbourne and Singapore. Stamps cost money, deadlines slip, and sometimes you simply remember someone dear on the evening of the thirty-first.</p>
 
-      <p>A thoughtful digital card cannot replace the smell of ink on cotton paper, yet it can still hold the same care when you write in your own words. You can browse seasonal ideas inside our <a href="/holiday-cards">New Year and holiday cards</a> collection or explore classic designs across our <a href="/templates/holidays-christmas">holiday and New Year templates</a>.</p>
+      <p>A thoughtful digital card cannot replace the smell of ink on cotton paper, yet it can still hold the same care when you write in your own words. You can browse seasonal ideas inside our <a href="/holiday-cards">New Year and holiday cards</a> collection or explore classic designs across our <a href="/templates/holidays">holiday and New Year templates</a>.</p>
 
       <p>If you want something quiet and printed in spirit, try the <a href="/create?template=newyear-2027-letterpress">Midnight Letterpress 2027</a> card, styled in deep midnight navy and fine antique gold line work. Type your own short note, keep it honest, and share the private link on WhatsApp to family in Sri Lanka or abroad with no account required.</p>
 
@@ -122,7 +122,7 @@ export const BLOG_POSTS: BlogPost[] = [
     content: `
       <p class="lead">December arrives faster every year, and even people who care deeply often freeze the moment a blank Christmas card sits open in front of them. Repeating <em>"Merry Christmas and Happy New Year!"</em> twenty times starts to feel mechanical, yet writing something deeply personal should not take half an hour per person.</p>
 
-      <p>The secret used by professional stationery writers is surprisingly simple: pair a specific anchor from the past year with an honest blessing for winter rest and the months ahead. Below, you will find a quick three-part writing formula alongside more than 65 customizable messages you can copy directly into our <a href="/templates/holidays-christmas">Christmas Card Studio</a> or <a href="/templates/holidays-christmas">holiday card templates</a>.</p>
+      <p>The secret used by professional stationery writers is surprisingly simple: pair a specific anchor from the past year with an honest blessing for winter rest and the months ahead. Below, you will find a quick three-part writing formula alongside more than 65 customizable messages you can copy directly into our <a href="/templates/holidays">Christmas Card Studio</a> or <a href="/templates/holidays">holiday card templates</a>.</p>
 
       <h2>1. The 3-Sentence Formula for Any Unforgettable Christmas Card</h2>
       <p>Whenever you feel stuck, follow this balanced rhythm. Three concise sentences fit cleanly inside both printed envelopes and interactive 3D digital cards:</p>
@@ -206,7 +206,7 @@ export const BLOG_POSTS: BlogPost[] = [
       </ul>
 
       <h2>8. Turn Your Words Into a Keepsake in 60 Seconds</h2>
-      <p>Once your message feels honest, give it a setting worth opening. In our <a href="/templates/holidays-christmas">Christmas Card Studio</a>, you can pair your words with drifting snowfall, oxblood and evergreen artwork, gentle music-box chimes, and a tactile golden-bell wax seal, then copy a crisp short <code>/c/</code> link for WhatsApp, iMessage, or email with zero sign-up required. Or learn step-by-step in our guide on <a href="/blog/how-to-make-send-digital-christmas-card-short-link">sending a 3D animated Christmas card online</a>.</p>
+      <p>Once your message feels honest, give it a setting worth opening. In our <a href="/templates/holidays">Christmas Card Studio</a>, you can pair your words with drifting snowfall, oxblood and evergreen artwork, gentle music-box chimes, and a tactile golden-bell wax seal, then copy a crisp short <code>/c/</code> link for WhatsApp, iMessage, or email with zero sign-up required. Or learn step-by-step in our guide on <a href="/blog/how-to-make-send-digital-christmas-card-short-link">sending a 3D animated Christmas card online</a>.</p>
     `,
     faqs: [
       {
@@ -244,11 +244,11 @@ export const BLOG_POSTS: BlogPost[] = [
     content: `
       <p class="lead">Early e-cards often felt awkward to send: spammy ads, flashing banners, mandatory email registrations, and messy URLs stretched across five lines in a text bubble. Today, sending an animated holiday card should feel effortless for you and magical for the person tapping it open.</p>
 
-      <p>Whether you are sending wishes across oceans or tucking a last-minute note onto Christmas morning, this walkthrough explains how to build a snowy 3D keepsake in our <a href="/templates/holidays-christmas">Christmas Card Studio</a> and share it cleanly via an instant short link.</p>
+      <p>Whether you are sending wishes across oceans or tucking a last-minute note onto Christmas morning, this walkthrough explains how to build a snowy 3D keepsake in our <a href="/templates/holidays">Christmas Card Studio</a> and share it cleanly via an instant short link.</p>
 
       <h2>1. Step-by-Step: Crafting Your 3D Christmas Card</h2>
       <ol>
-        <li><strong>Open the Studio:</strong> Visit the <a href="/templates/holidays-christmas">Christmas Card Studio</a> (or pick an editorial portrait theme in our <a href="/templates/holidays-christmas">Christmas &amp; Holiday Templates Gallery</a>). Zero sign-up or payment is required.</li>
+        <li><strong>Open the Studio:</strong> Visit the <a href="/templates/holidays">Christmas Card Studio</a> (or pick an editorial portrait theme in our <a href="/templates/holidays">Christmas &amp; Holiday Templates Gallery</a>). Zero sign-up or payment is required.</li>
         <li><strong>Personalize Names (<em>To &amp; From</em>):</strong> Type the recipient's name and your signature. Watch the gold foil typography and envelope crest update instantly on the live canvas.</li>
         <li><strong>Choose Festive Artwork:</strong> Switch between curated seasonal backdrops: <em>Santa's Holiday Cheer</em> for families and kids, <em>Rudolph &amp; Golden Light</em> for playful warmth, or <em>Evergreen Pines &amp; Candlelight</em> for timeless winter elegance.</li>
         <li><strong>Write or Customize Your Sentiment:</strong> Paste your personal story or start from a warm preset in our <a href="/blog/christmas-card-wishes-what-to-write-by-recipient">Christmas Card Wishes Guide</a>.</li>
@@ -301,7 +301,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
       <div class="editorial-callout-warm">
         <div class="editorial-callout-title">Ready to Craft Yours?</div>
-        <p>You can design unlimited personalized holiday cards, whether for your grandmother with classic evergreens or a playful Santa keepsake for your niece, without hitting paywalls or watermarks. <a href="/templates/holidays-christmas">Launch the Christmas Card Studio →</a></p>
+        <p>You can design unlimited personalized holiday cards, whether for your grandmother with classic evergreens or a playful Santa keepsake for your niece, without hitting paywalls or watermarks. <a href="/templates/holidays">Launch the Christmas Card Studio →</a></p>
       </div>
     `,
     faqs: [
@@ -336,7 +336,7 @@ export const BLOG_POSTS: BlogPost[] = [
     content: `
       <p class="lead">In business, December is one of the rare moments on the calendar when you can reach out to clients, mentors, suppliers, and remote teammates without asking for anything in return: no invoice attached, no meeting invite, no sales pitch hidden inside a postscript.</p>
 
-      <p>Yet many corporate holiday cards miss that opportunity entirely. An impersonal newsletter blast stuffed with company logos feels like marketing spam rather than human gratitude. Done well, a concise, personal holiday card reinforces trust going into the new year. Pair these etiquette rules with our <a href="/templates/holidays-christmas">minimalist letterpress holiday cards</a> or <a href="/templates/holidays-christmas">Christmas Card Studio</a>.</p>
+      <p>Yet many corporate holiday cards miss that opportunity entirely. An impersonal newsletter blast stuffed with company logos feels like marketing spam rather than human gratitude. Done well, a concise, personal holiday card reinforces trust going into the new year. Pair these etiquette rules with our <a href="/templates/holidays">minimalist letterpress holiday cards</a> or <a href="/templates/holidays">Christmas Card Studio</a>.</p>
 
       <h2>1. Golden Timing Rules for Work &amp; Client Greetings</h2>
       <ul>
@@ -369,7 +369,7 @@ export const BLOG_POSTS: BlogPost[] = [
       <p>When emailing an entire department or an international client base spanning multiple cultures, lean on timeless phrasing such as <strong>"Warmest Season’s Greetings"</strong> or <strong>"Wishing you peaceful holidays and a joyful 2027"</strong>. When sending one-to-one messages to colleagues or clients you personally know celebrate Christmas, a direct <em>"Merry Christmas"</em> always feels warm and attentive. You can also explore general workplace etiquette in our <a href="/blog/professional-and-workplace-greeting-card-etiquette">Workplace Greeting Etiquette Guide</a>.</p>
 
       <h2>4. Choosing Clean Visuals Over Flashy Clipart</h2>
-      <p>Senior executives and design-conscious clients notice aesthetic restraint. Skip neon clip-art animations in favor of quiet architectural typography: ivory linen textures, deep oxblood burgundy, or midnight gold foil accents. Sending an uncluttered <a href="/templates/holidays-christmas">champagne minimalist or pine candlelight digital card</a> communicates taste, attention to detail, and respect for your client's inbox.</p>
+      <p>Senior executives and design-conscious clients notice aesthetic restraint. Skip neon clip-art animations in favor of quiet architectural typography: ivory linen textures, deep oxblood burgundy, or midnight gold foil accents. Sending an uncluttered <a href="/templates/holidays">champagne minimalist or pine candlelight digital card</a> communicates taste, attention to detail, and respect for your client's inbox.</p>
     `,
     faqs: [
       {
@@ -406,7 +406,7 @@ export const BLOG_POSTS: BlogPost[] = [
       <p>Families who live across London, Toronto, Sydney, Colombo, and New York have quietly mastered simple rituals that turn screens and short links into real presence. Here are nine meaningful traditions that connect homes across time zones without exhausting scheduling.</p>
 
       <h2>1. Turn Digital Cards Into a Timed Eve Opening Ritual</h2>
-      <p>Instead of dropping a one-line text at midnight, send an interactive 3D card via the <a href="/templates/holidays-christmas">Christmas Card Studio</a> a few hours before your loved one's Christmas Eve bedtime. Tell them not to tap open the wax seal until they have poured cocoa or tea, so the music box chime, falling snow, and message unfold as a calm solo ritual.</p>
+      <p>Instead of dropping a one-line text at midnight, send an interactive 3D card via the <a href="/templates/holidays">Christmas Card Studio</a> a few hours before your loved one's Christmas Eve bedtime. Tell them not to tap open the wax seal until they have poured cocoa or tea, so the music box chime, falling snow, and message unfold as a calm solo ritual.</p>
 
       <h2>2. Record a Three-Minute Morning Coffee Video or Voice Note</h2>
       <p>Pair your short <a href="/quick">Quick Wish</a> link with a relaxed unscripted voice note showing your view outside the window, your tiny tabletop tree, or the mug you are holding. Hearing someone's sleepy morning voice softens thousands of miles instantly.</p>
@@ -464,7 +464,7 @@ export const BLOG_POSTS: BlogPost[] = [
     content: `
       <p class="lead">Flip through any shoebox of old Christmas cards tucked inside a cedar chest, and an unmistakable pattern jumps out: the ones drenched in neon clipart fade immediately, while deep evergreen, candlelit cream, and disciplined typography look timeless decades later.</p>
 
-      <p>Great stationery design, whether printed on cotton rag cardstock or rendered inside a modern digital envelope, follows quiet editorial rules. Here is how to style festive cards that look genuinely crafted in our <a href="/templates/holidays-christmas">Holiday Templates Collection</a> and <a href="/create">Custom 3D Card Studio</a>.</p>
+      <p>Great stationery design, whether printed on cotton rag cardstock or rendered inside a modern digital envelope, follows quiet editorial rules. Here is how to style festive cards that look genuinely crafted in our <a href="/templates/holidays">Holiday Templates Collection</a> and <a href="/create">Custom 3D Card Studio</a>.</p>
 
       <h2>1. Four Timeless Winter Color Palettes</h2>
       <div class="wish-grid">
@@ -497,7 +497,7 @@ export const BLOG_POSTS: BlogPost[] = [
         <ul>
           <li>Check high text contrast (warm dark espresso or ivory ink on opposing paper tones).</li>
           <li>Trim messages down to 3 to 5 scannable sentences so mobile screens need zero pinching or zooming.</li>
-          <li>Preview your card in both <strong>Live Canvas</strong> and <strong>3D Envelope</strong> mode inside our <a href="/templates/holidays-christmas">Christmas Card Studio</a> before copying your share link.</li>
+          <li>Preview your card in both <strong>Live Canvas</strong> and <strong>3D Envelope</strong> mode inside our <a href="/templates/holidays">Christmas Card Studio</a> before copying your share link.</li>
         </ul>
       </div>
     `,

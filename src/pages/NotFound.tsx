@@ -63,10 +63,10 @@ export default function NotFound() {
       icon: <Heart size={20} className="text-rose-500" />
     },
     {
-      title: 'Christmas & Holiday Cards',
-      slug: '/doodles',
-      description: 'Festive Santa, reindeer, pine candlelight artwork, falling snow, and cozy holiday chimes.',
-      icon: <Gift size={20} className="text-red-600" />
+      title: 'Holiday and Seasonal Cards',
+      slug: '/templates/holidays',
+      description: 'New Year 2027 letterpress stationery and seasonal designs with gentle chimes.',
+      icon: <Gift size={20} className="text-amber-700" />
     },
     {
       title: 'Thank You & Appreciation',

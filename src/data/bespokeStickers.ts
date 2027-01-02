@@ -281,36 +281,6 @@ export const BESPOKE_STICKER_ASSETS: BespokeAsset[] = [
     defaultHeight: 52
   },
   {
-    id: "celebration_christmas_tree",
-    label: "Decorated Holiday Christmas Tree",
-    category: "celebrations",
-    dataUri: "/assets/graphics/celebrations/celebrations_icon_25.png",
-    src: "/assets/graphics/celebrations/celebrations_icon_25.png",
-    tags: ["christmas","tree","holiday","ornaments","xmas","winter","festive"],
-    defaultWidth: 52,
-    defaultHeight: 52
-  },
-  {
-    id: "celebration_santa_hat",
-    label: "Cozy Santa Claus Hat",
-    category: "celebrations",
-    dataUri: "/assets/graphics/celebrations/celebrations_icon_26.png",
-    src: "/assets/graphics/celebrations/celebrations_icon_26.png",
-    tags: ["santa","hat","christmas","xmas","holiday","winter","claus"],
-    defaultWidth: 52,
-    defaultHeight: 52
-  },
-  {
-    id: "celebration_holiday_bells",
-    label: "Golden Holiday Jingle Bells",
-    category: "celebrations",
-    dataUri: "/assets/graphics/celebrations/celebrations_icon_27.png",
-    src: "/assets/graphics/celebrations/celebrations_icon_27.png",
-    tags: ["bells","jingle","christmas","holiday","gold","holly"],
-    defaultWidth: 52,
-    defaultHeight: 52
-  },
-  {
     id: "celebration_love_letter_envelope",
     label: "Pink Love Letter Envelope with Heart",
     category: "celebrations",

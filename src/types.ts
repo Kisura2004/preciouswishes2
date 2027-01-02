@@ -173,6 +173,7 @@ export interface StoredCardRecord {
 }
 
 export interface CardDesign {
+  templateId?: string;
   occasion: CardOccasion;
   aspectRatio?: 'landscape' | 'portrait' | 'square';
   layoutVariant?: CardLayoutVariant;

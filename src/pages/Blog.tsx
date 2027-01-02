@@ -1,16 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BookOpen, Calendar, Clock, ArrowRight, Sparkles } from 'lucide-react';
+import { BookOpen, Calendar, Clock, ArrowRight } from 'lucide-react';
 import { BLOG_POSTS, BlogPost } from '../data/blogPosts';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
-import { isChristmasArticle, parseHumanDateToIso } from '../utils/articleUtils';
+import { parseHumanDateToIso } from '../utils/articleUtils';
 
-type BlogFilterKey = 'all' | 'christmas' | 'birthdays' | 'etiquette' | 'guides';
+type BlogFilterKey = 'all' | 'birthdays' | 'etiquette' | 'guides';
 
 const BLOG_FILTERS: { key: BlogFilterKey; label: string; matches: (p: BlogPost) => boolean }[] = [
   { key: 'all', label: 'All Articles', matches: () => true },
-  { key: 'christmas', label: 'Christmas & Holidays', matches: (p) => isChristmasArticle(p) },
   {
     key: 'birthdays',
     label: 'Birthdays & Celebrations',
@@ -49,7 +48,7 @@ export default function Blog() {
       "@context": "https://schema.org",
       "@type": "Blog",
       "name": "The PreciousWishes Blog",
-      "description": "Read creative insights, Christmas card wording guides, sentiment etiquette, and digital stationery tutorials authored by Kisura N. Wijeweera.",
+      "description": "Read creative insights, card wording guides, sentiment etiquette, and digital stationery tutorials authored by Kisura N. Wijeweera.",
       "url": "https://preciouswishes.com/blog",
       "blogPost": BLOG_POSTS.map(post => ({
         "@type": "BlogPosting",
@@ -86,7 +85,7 @@ export default function Blog() {
   useDocumentMetadata({
     title: "PreciousWishes Blog: Wishes & Stories",
     description: "Read stories, seasonal writing inspiration, birthday messages, and digital card etiquette on the PreciousWishes blog. Explore our latest guides today!",
-    keywords: "christmas card wishes guide, ecard blog, holiday greeting card etiquette, birthday wishes guide, how to write card wish, digital ecard tips",
+    keywords: "card wishes guide, ecard blog, greeting card etiquette, birthday wishes guide, how to write card wish, digital ecard tips",
     canonicalUrl: "https://preciouswishes.com/blog",
     structuredData
   });
@@ -98,13 +97,13 @@ export default function Blog() {
       <div className="text-center space-y-3 max-w-2xl mx-auto">
         <div className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3 py-1 text-[9px] font-mono font-bold uppercase tracking-widest text-stone-600 border border-stone-200/60">
           <BookOpen size={10} className="text-amber-700" />
-          <span>PreciousWishes Blog &amp; Holiday Stories</span>
+          <span>PreciousWishes Blog &amp; Writing Guides</span>
         </div>
         <h1 className="text-4xl sm:text-5xl font-extralight tracking-tight text-stone-900 leading-tight font-sans">
           The PreciousWishes <span className="font-serif italic font-light text-stone-950">Blog</span>
         </h1>
         <p className="text-sm font-light text-stone-600 leading-relaxed">
-          Practical wording frameworks, Christmas stationery craftsmanship, sound design notes, and modern greeting etiquette written by real humans.
+          Practical wording frameworks, stationery craftsmanship, sound design notes, and modern greeting etiquette written by real humans.
         </p>
       </div>
 
@@ -121,13 +120,10 @@ export default function Blog() {
               onClick={() => setActiveFilter(filter.key)}
               className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer border ${
                 isSelected
-                  ? filter.key === 'christmas'
-                    ? 'bg-red-800 text-white border-red-900 shadow-xs'
-                    : 'bg-stone-900 text-white border-stone-900 shadow-xs'
+                  ? 'bg-stone-900 text-white border-stone-900 shadow-xs'
                   : 'bg-white text-stone-600 border-stone-200 hover:border-stone-300 hover:text-stone-900'
               }`}
             >
-              {filter.key === 'christmas' && <Sparkles size={11} className={isSelected ? 'text-amber-300' : 'text-red-700'} />}
               <span>{filter.label}</span>
             </button>
           );
@@ -137,7 +133,6 @@ export default function Blog() {
       {/* ARTICLES GRID */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
         {visibleBlogPosts.map((post) => {
-          const isHoliday = isChristmasArticle(post);
           return (
             <article 
               key={post.slug} 
@@ -146,11 +141,7 @@ export default function Blog() {
               <div className="space-y-3.5 w-full">
                 {/* Meta row */}
                 <div className="flex flex-wrap items-center gap-2.5 text-[10px] font-mono text-stone-500">
-                  <span className={`px-2.5 py-0.5 rounded-full font-bold uppercase border ${
-                    isHoliday
-                      ? 'bg-red-50 border-red-200 text-red-800'
-                      : 'bg-stone-100 border-stone-200 text-stone-700'
-                  }`}>
+                  <span className="px-2.5 py-0.5 rounded-full font-bold uppercase border bg-stone-100 border-stone-200 text-stone-700">
                     {post.category}
                   </span>
                   <span className="flex items-center gap-1">

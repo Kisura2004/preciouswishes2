@@ -24,7 +24,7 @@ export interface SitemapResult {
 
 // Known canonical template categories to expand for /templates/:category (no alias duplicates)
 export const EXPANDABLE_TEMPLATE_CATEGORIES = [
-  'holidays-christmas',
+  'holidays',
   'birthday',
   'thank-you',
   'congratulations',

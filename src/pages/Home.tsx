@@ -194,7 +194,8 @@ export default function Home() {
       const matchesOccasion = 
         selectedOccasionFilter === 'all' || 
         tpl.occasion === selectedOccasionFilter || 
-        tpl.category === selectedOccasionFilter;
+        tpl.category === selectedOccasionFilter ||
+        (selectedOccasionFilter === 'holidays' && (tpl.occasion === 'new-year' || tpl.category === 'holidays-christmas'));
       
       if (!searchQuery.trim()) {
         return matchesOccasion;
@@ -345,7 +346,7 @@ export default function Home() {
   useDocumentMetadata({
     title: "Free Greeting Card & Wish Maker Online",
     description: "Create custom birthday cards, congratulations wishes, and 3D folding greeting cards with music. Design and share your personalized digital card now!",
-    keywords: "digital greeting cards, christmas cards, holiday cards, celebration wishes, e-cards with music, send birthday wishes, online greetings, wedding wishes, animated greeting cards",
+    keywords: "digital greeting cards, new year cards, holiday cards, celebration wishes, e-cards with music, send birthday wishes, online greetings, wedding wishes, animated greeting cards",
     structuredData: homeSchema
   });
 

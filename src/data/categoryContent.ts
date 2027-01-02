@@ -617,6 +617,62 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     ]
   },
 
+  holidays: {
+    id: "holidays",
+    title: "Holiday and Seasonal Cards",
+    tagline: "Mark New Year 2027 and the seasons ahead with calm stationery, gentle chimes and personal words",
+    metaTitle: "Holiday and Seasonal Cards | PreciousWishes",
+    metaDescription: "Send New Year 2027 and seasonal greeting cards with animated wax-seal envelopes, calm melodies and instant WhatsApp share links.",
+    keywords: "holiday and seasonal cards, new year 2027 cards, seasonal e-cards, free online greeting cards",
+    editorialIntro: [
+      "The calendar turns quietly each season. Whether you are welcoming 2027, marking a family gathering or writing to someone who lives far away, a thoughtful card gives you a calm space to pause and say what matters.",
+      "Our seasonal collection pairs restrained typography and textured digital paper with a tactile envelope reveal and gentle chimes. Every card opens cleanly in the browser on WhatsApp, iMessage or email with no app and no account required.",
+      "Start with the Midnight Letterpress 2027 card or browse upcoming seasonal designs below. Write in your own voice, add a calm melody and send your link in under a minute."
+    ],
+    etiquetteTips: [
+      {
+        title: "Name One Specific Moment",
+        description: "Instead of a generic seasonal line, mention a shared meal, a kind message or a moment from the past year that stayed with you."
+      },
+      {
+        title: "Send Across Time Zones With Care",
+        description: "Digital seasonal links arrive immediately without postal delays, so friends and family abroad can open your note right when the new season begins."
+      }
+    ],
+    wishes: [
+      {
+        id: "hs_hf_1",
+        tone: "heartfelt",
+        text: "Here is to the quiet moments, the brave beginnings and the people who make every year worth celebrating. Wishing you a gentle, joyful 2027."
+      },
+      {
+        id: "hs_hf_2",
+        tone: "heartfelt",
+        text: "Thank you for being steady and kind through this past year. Wishing you rest, good health and bright mornings ahead."
+      },
+      {
+        id: "hs_pl_1",
+        tone: "playful",
+        text: "Here is to fresh calendars, slower weekends and fewer unread messages in 2027. Wishing you a very good year ahead."
+      },
+      {
+        id: "hs_sh_1",
+        tone: "short",
+        text: "Wishing you fresh beginnings, peace and bright days throughout 2027."
+      }
+    ],
+    faqs: [
+      {
+        question: "Can I send one seasonal card to several family members?",
+        answer: "Yes. After creating your card, copy the short link and share it in a family group chat or send it individually. Each person opens the same animated envelope directly in their browser."
+      },
+      {
+        question: "Are New Year 2027 and seasonal cards free?",
+        answer: "Yes. Standard 3D greeting cards on PreciousWishes are free with zero sign-up and no ads on shared card pages."
+      }
+    ]
+  },
+
   christmas: {
     id: "christmas",
     title: "Christmas & Holiday Greeting Cards",
@@ -884,7 +940,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
 CATEGORY_CONTENT['thank-you'] = CATEGORY_CONTENT.thankyou;
 CATEGORY_CONTENT['get-well'] = CATEGORY_CONTENT.getwell;
 CATEGORY_CONTENT['good-luck'] = CATEGORY_CONTENT.goodluck;
-CATEGORY_CONTENT['holidays-christmas'] = CATEGORY_CONTENT.christmas;
+CATEGORY_CONTENT['holidays-christmas'] = CATEGORY_CONTENT.holidays;
 CATEGORY_CONTENT['family-days'] = CATEGORY_CONTENT.mothersday;
 
 

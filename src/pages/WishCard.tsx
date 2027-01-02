@@ -57,7 +57,7 @@ export default function WishCard({ defaultTheme, initialCard }: WishCardProps = 
   const computedInitialTheme: 'christmas' | 'newyear' | 'holiday' =
     defaultTheme ||
     (themeFromUrl && ['christmas', 'newyear', 'holiday'].includes(themeFromUrl) ? themeFromUrl : null) ||
-    'christmas';
+    'newyear';
 
   // Input state for creating own card
   const [senderName, setSenderName] = useState<string>('');
@@ -83,13 +83,15 @@ export default function WishCard({ defaultTheme, initialCard }: WishCardProps = 
   // Names
   const currentRecipient = activeWish?.recipientName || (recipientFromUrl ? decodeURIComponent(recipientFromUrl) : '');
 
-  // Audio helper
+  // Audio helper (legacy saved Christmas cards still play their saved melody; default is festive chime)
   const toggleMusic = () => {
     if (isMusicPlaying) {
       globalSynth.stop();
       setIsMusicPlaying(false);
     } else {
-      globalSynth.playMelody('christmas', 'celeste');
+      const track = selectedTheme === 'christmas' ? 'christmas' : 'festive';
+      const inst = selectedTheme === 'christmas' ? 'celeste' : 'chime';
+      globalSynth.playMelody(track, inst);
       setIsMusicPlaying(true);
     }
   };
@@ -202,11 +204,11 @@ export default function WishCard({ defaultTheme, initialCard }: WishCardProps = 
         return;
       }
 
-      // 3. Default state
+      // 3. Default state (neutral warm / New Year 2027, no Santa or Christmas default)
       setActiveWish({
         id: 'default',
-        senderName: selectedTheme === 'newyear' ? 'PreciousWishes' : 'Santa & PreciousWishes',
-        theme: 'christmas'
+        senderName: 'PreciousWishes',
+        theme: computedInitialTheme
       });
       setSelectedTheme(computedInitialTheme);
       setIsLoading(false);
@@ -232,7 +234,7 @@ export default function WishCard({ defaultTheme, initialCard }: WishCardProps = 
     };
 
     const result = await createShortCard({
-      cardType: selectedTheme === 'newyear' ? 'new-year' : 'christmas',
+      cardType: selectedTheme === 'christmas' ? 'christmas' : 'new-year',
       senderName: cleanName,
       message: customWishMessage.trim() || undefined,
       occasion: selectedTheme,
@@ -250,7 +252,9 @@ export default function WishCard({ defaultTheme, initialCard }: WishCardProps = 
 
     // Auto-start melody
     try {
-      globalSynth.playMelody('christmas', 'celeste');
+      const track = selectedTheme === 'christmas' ? 'christmas' : 'festive';
+      const inst = selectedTheme === 'christmas' ? 'celeste' : 'chime';
+      globalSynth.playMelody(track, inst);
       setIsMusicPlaying(true);
     } catch {
       // Audio autoplay policy fallback
@@ -279,9 +283,9 @@ export default function WishCard({ defaultTheme, initialCard }: WishCardProps = 
   };
 
   const currentDisplayName =
-    selectedTheme === 'newyear' && activeWish?.senderName === 'Santa & PreciousWishes'
-      ? 'PreciousWishes'
-      : activeWish?.senderName || 'Someone special';
+    activeWish?.senderName && activeWish.senderName !== 'Santa & PreciousWishes'
+      ? activeWish.senderName
+      : 'Someone special';
 
   const isSharedRecipientCard = Boolean(activeWish && activeWish.id !== 'default');
 
@@ -294,17 +298,17 @@ export default function WishCard({ defaultTheme, initialCard }: WishCardProps = 
             : currentDisplayName && currentDisplayName !== 'A Caring Friend'
               ? `You received a 3D musical card from ${currentDisplayName}`
               : `A special card just for you`)
-      : (selectedTheme === 'newyear' ? "Happy New Year 2027 Wishes & Cards" : "Free Holiday Cards & Celebration Wishes"),
+      : (selectedTheme === 'newyear' ? "Happy New Year 2027 Wishes & Cards" : "Send a Warm Seasonal Wish Card"),
     description: isSharedRecipientCard
       ? (selectedTheme === 'newyear'
           ? `Tap to open this Happy New Year 2027 wish from ${currentDisplayName}.`
           : "Tap to break the wax seal and open your animated greeting card.")
       : (selectedTheme === 'newyear'
           ? "Create and send Happy New Year 2027 digital greeting cards with instant share links."
-          : "Create and send warm, interactive celebration greeting wish cards. Tap to open the envelope and send your own wish!"),
-    keywords: "christmas wish card, merry christmas wish, new year 2027 card, interactive holiday card, free wish sender",
+          : "Create and send warm, interactive seasonal greeting wish cards. Tap to open the envelope and share your own wish."),
+    keywords: "new year 2027 card, seasonal wish card, interactive greeting card, free wish sender",
     ogImage: initialCard
-      ? `https://preciouswishes.com/api/og?slug=${encodeURIComponent(initialCard.slug)}&r=${encodeURIComponent(currentRecipient || '')}&s=${encodeURIComponent(currentDisplayName || '')}&theme=${selectedTheme === 'newyear' ? 'newyear' : 'christmas'}&occ=${selectedTheme === 'newyear' ? 'newyear' : 'christmas'}`
+      ? `https://preciouswishes.com/api/og?slug=${encodeURIComponent(initialCard.slug)}&r=${encodeURIComponent(currentRecipient || '')}&s=${encodeURIComponent(currentDisplayName || '')}&theme=${selectedTheme === 'christmas' ? 'christmas' : 'newyear'}&occ=${selectedTheme === 'christmas' ? 'christmas' : 'new-year'}`
       : 'https://preciouswishes.com/og-envelope.png',
     noindex: isSharedRecipientCard
   });
@@ -377,16 +381,38 @@ export default function WishCard({ defaultTheme, initialCard }: WishCardProps = 
       );
     }
 
+    if (selectedTheme === 'christmas') {
+      return (
+        <div className="relative flex flex-col items-center justify-center py-2 animate-fadeIn">
+          {/* Legacy saved Christmas wish centerpiece */}
+          <HighQualityChristmasTreeSvg size={156} twinkle={true} />
+          <div className="flex items-center justify-center gap-3 pt-3">
+            <ChristmasHollySvg size={24} />
+            <span className="text-[11px] font-mono tracking-widest text-amber-300 uppercase font-bold">
+              Warm Season's Blessings {festivalYear}
+            </span>
+            <ChristmasHollySvg size={24} />
+          </div>
+        </div>
+      );
+    }
+
     return (
-      <div className="relative flex flex-col items-center justify-center py-2 animate-fadeIn">
-        {/* High-Quality Christmas Tree Centerpiece with Glowing Baubles and Star */}
-        <HighQualityChristmasTreeSvg size={156} twinkle={true} />
-        <div className="flex items-center justify-center gap-3 pt-3">
-          <ChristmasHollySvg size={24} />
+      <div className="relative flex flex-col items-center justify-center py-4 animate-fadeIn">
+        <svg width="140" height="110" viewBox="0 0 140 110" fill="none" aria-label="Fine line botanical wish illustration">
+          <path d="M70 98 C70 76 70 58 70 36" stroke="#C8A96A" strokeWidth="1.2" strokeLinecap="round" />
+          <path d="M70 74 C56 70 46 62 40 54 C52 54 62 60 70 68" stroke="#C8A96A" strokeWidth="1.1" strokeLinejoin="round" />
+          <path d="M70 68 C84 64 94 56 100 48 C88 48 78 54 70 62" stroke="#C8A96A" strokeWidth="1.1" strokeLinejoin="round" />
+          <path d="M70 38 C60 28 60 16 70 8 C80 16 80 28 70 38 Z" stroke="#F2E8D5" strokeWidth="1.2" fill="rgba(200,169,106,0.12)" />
+          <path d="M70 38 C54 34 44 26 42 16 C54 18 64 26 70 38 Z" stroke="#C8A96A" strokeWidth="1.1" fill="rgba(200,169,106,0.08)" />
+          <path d="M70 38 C86 34 96 26 98 16 C86 18 76 26 70 38 Z" stroke="#C8A96A" strokeWidth="1.1" fill="rgba(200,169,106,0.08)" />
+        </svg>
+        <div className="flex items-center justify-center gap-3 pt-2">
+          <span className="w-6 h-px bg-amber-300/60" />
           <span className="text-[11px] font-mono tracking-widest text-amber-300 uppercase font-bold">
-            Warm Season's Blessings {festivalYear}
+            Warm Seasonal Wishes {festivalYear}
           </span>
-          <ChristmasHollySvg size={24} />
+          <span className="w-6 h-px bg-amber-300/60" />
         </div>
       </div>
     );
@@ -500,10 +526,12 @@ export default function WishCard({ defaultTheme, initialCard }: WishCardProps = 
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-bold text-white tracking-tight drop-shadow-md">
                 <span className="text-amber-300">{currentDisplayName}</span>
                 <br />
-                <span className="bg-gradient-to-r from-red-400 via-amber-200 to-green-300 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-amber-200 via-stone-100 to-amber-300 bg-clip-text text-transparent">
                   {selectedTheme === 'newyear'
-                    ? 'Wished You a Happy New Year 2027!'
-                    : 'Wished You Merry Christmas!'}
+                    ? 'Wished You a Happy New Year 2027'
+                    : selectedTheme === 'christmas'
+                      ? 'Wished You Merry Christmas'
+                      : 'Someone wished you something special'}
                 </span>
               </h1>
               
@@ -527,7 +555,9 @@ export default function WishCard({ defaultTheme, initialCard }: WishCardProps = 
                     setIsOpened(true);
                     if (!isMusicPlaying) {
                       try {
-                        globalSynth.playMelody('christmas', 'celeste');
+                        const track = selectedTheme === 'christmas' ? 'christmas' : 'festive';
+                        const inst = selectedTheme === 'christmas' ? 'celeste' : 'chime';
+                        globalSynth.playMelody(track, inst);
                         setIsMusicPlaying(true);
                       } catch {}
                     }
@@ -540,19 +570,19 @@ export default function WishCard({ defaultTheme, initialCard }: WishCardProps = 
                   {/* Envelope Body */}
                   <div className="relative bg-gradient-to-b from-[#851818] via-[#630f14] to-[#40080c] border-amber-400/50 border-2 rounded-3xl p-8 sm:p-12 shadow-2xl overflow-hidden flex flex-col items-center justify-center min-h-[380px] text-center">
                     
-                    {selectedTheme === 'newyear' ? (
-                      <>
-                        <div className="absolute top-5 left-5 w-2 h-2 rounded-full bg-amber-300/80" />
-                        <div className="absolute top-5 right-5 w-2 h-2 rounded-full bg-amber-300/80" />
-                        <div className="absolute bottom-5 left-6 w-2 h-2 rounded-full bg-amber-300/60" />
-                        <div className="absolute bottom-5 right-6 w-2 h-2 rounded-full bg-amber-300/60" />
-                      </>
-                    ) : (
+                    {selectedTheme === 'christmas' ? (
                       <>
                         <div className="absolute top-4 left-4 select-none opacity-90"><GoldenBellClusterSvg size={28} /></div>
                         <div className="absolute top-4 right-4 select-none opacity-90"><ChristmasHollySvg size={26} /></div>
                         <div className="absolute bottom-4 left-6 select-none opacity-90"><HighQualityChristmasTreeSvg size={44} twinkle={false} /></div>
                         <div className="absolute bottom-4 right-6 select-none opacity-90"><GoldenBellClusterSvg size={28} /></div>
+                      </>
+                    ) : (
+                      <>
+                        <div className="absolute top-5 left-5 w-1.5 h-1.5 rounded-full bg-amber-300/70" />
+                        <div className="absolute top-5 right-5 w-1.5 h-1.5 rounded-full bg-amber-300/70" />
+                        <div className="absolute bottom-5 left-6 w-1.5 h-1.5 rounded-full bg-amber-300/50" />
+                        <div className="absolute bottom-5 right-6 w-1.5 h-1.5 rounded-full bg-amber-300/50" />
                       </>
                     )}
 
@@ -626,8 +656,10 @@ export default function WishCard({ defaultTheme, initialCard }: WishCardProps = 
                       
                       <h3 className="text-2xl sm:text-3xl font-serif text-white font-bold leading-snug">
                         {selectedTheme === 'newyear'
-                          ? `"${currentDisplayName} wished you a joyful, bright & blessed Happy New Year 2027!"`
-                          : `"${currentDisplayName} wished you a warm, joyful & blessed Merry Christmas!"`}
+                          ? `"${currentDisplayName} wished you a joyful, bright and blessed Happy New Year 2027."`
+                          : selectedTheme === 'christmas'
+                            ? `"${currentDisplayName} wished you a warm, joyful and blessed Merry Christmas."`
+                            : `"Someone wished you something special."`}
                       </h3>
 
                       <p className="text-xs sm:text-sm text-stone-200 font-light leading-relaxed max-w-md mx-auto pt-1">
@@ -728,7 +760,8 @@ export default function WishCard({ defaultTheme, initialCard }: WishCardProps = 
             <div className="w-full max-w-xl mx-auto pt-2">
               <RecipientReturnCard 
                 senderName={currentDisplayName}
-                defaultOccasion="holiday"
+                recipientName={currentRecipient}
+                defaultOccasion={selectedTheme === 'christmas' ? 'new-year' : selectedTheme}
               />
             </div>
 
@@ -784,9 +817,8 @@ export default function WishCard({ defaultTheme, initialCard }: WishCardProps = 
                       </label>
                       <div className="grid grid-cols-2 gap-2">
                         {[
-                          { id: 'christmas', label: 'Christmas', desc: 'Merry Christmas' },
                           { id: 'newyear', label: 'New Year', desc: 'Happy 2027' },
-                          { id: 'holiday', label: 'Winter Joy', desc: 'Warm Holidays' },
+                          { id: 'holiday', label: 'Seasonal', desc: 'Warm wishes' },
                         ].map((t) => (
                           <button
                             key={t.id}

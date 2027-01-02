@@ -56,7 +56,7 @@ import { CardDesign, CardElement } from '../types';
 const AUDIO_TRACKS = [
   { id: 'birthday', title: 'Happy Birthday Melody', category: 'Birthday' },
   { id: 'wedding', title: 'Romantic Wedding Canon', category: 'Wedding' },
-  { id: 'christmas', title: 'Jingle Bells Sparkle', category: 'Holidays' },
+  { id: 'festive', title: 'New Year Celebration Chime', category: 'Seasonal' },
   { id: 'anniversary', title: 'Sweet Anniversary Chime', category: 'Anniversary' },
   { id: 'thankyou', title: 'Gentle Gratitude Acoustic', category: 'Thank You' },
   { id: 'congratulations', title: 'Triumphant Celebration', category: 'Milestones' },

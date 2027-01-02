@@ -55,14 +55,14 @@ export const POPULAR_OCCASIONS_DIRECTORY: DirectoryItem[] = [
     icon: <OccasionIcon id="wedding" size={18} strokeWidth={1.5} />
   },
   {
-    id: 'christmas',
-    title: 'Christmas & Festive Holiday Cards',
-    category: 'Seasonal Special',
-    slug: '/templates/holidays-christmas',
-    anchorText: 'Send Animated Christmas Cards',
-    description: 'Snowy 3D holiday envelopes, pine candlelight artwork, golden bells, and warm holiday melodies sent with short share links.',
-    icon: <OccasionIcon id="christmas" size={18} strokeWidth={1.5} />,
-    badge: 'Christmas Special'
+    id: 'holidays',
+    title: 'Holiday and Seasonal Cards',
+    category: 'Seasonal',
+    slug: '/templates/holidays',
+    anchorText: 'Browse Holiday and Seasonal Cards',
+    description: 'New Year 2027 letterpress keepsakes and seasonal greeting cards sent with short share links.',
+    icon: <OccasionIcon id="new-year" size={18} strokeWidth={1.5} />,
+    badge: 'New Year 2027'
   },
   {
     id: 'thankyou',

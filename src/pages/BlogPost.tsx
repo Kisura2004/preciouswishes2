@@ -216,29 +216,29 @@ export default function BlogPost() {
         <div className="space-y-1.5 max-w-lg">
           <div className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-widest text-amber-300">
             <Sparkles size={12} />
-            <span>{isHolidayGuide ? 'Free Christmas Card Studio' : 'Zero-Signup 3D Cards'}</span>
+            <span>{isHolidayGuide ? 'Seasonal Card Studio' : 'Zero-Signup 3D Cards'}</span>
           </div>
           <h3 className="text-lg sm:text-xl font-serif font-normal text-white">
             {isHolidayGuide
-              ? 'Send a Snowy 3D Christmas Card in 60 Seconds'
+              ? 'Send a Seasonal Card in 60 Seconds'
               : 'Turn These Words Into an Interactive 3D Keepsake'}
           </h3>
           <p className="text-xs text-stone-300 font-light leading-relaxed">
             {isHolidayGuide
-              ? 'Pick Santa, Rudolph, or Evergreen Pines, customize your heartfelt wish, and share a crisp /c/ short link over WhatsApp, iMessage, or SMS.'
+              ? 'Choose a New Year or seasonal design, write your own message and share a short link over WhatsApp, iMessage or SMS.'
               : 'Craft an interactive greeting card with tactile wax seals, gentle music, and instant short links. Free with zero sign-up.'}
           </p>
         </div>
         <div className="flex flex-wrap gap-2.5 shrink-0">
           <Link
-            to={isHolidayGuide ? '/templates/holidays-christmas' : '/create'}
+            to={isHolidayGuide ? '/templates/holidays' : '/create'}
             className="inline-flex items-center gap-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-stone-950 px-5 py-2.5 text-xs font-bold transition shadow-md"
           >
-            <span>{isHolidayGuide ? 'Open Christmas Studio' : 'Open Card Studio'}</span>
+            <span>{isHolidayGuide ? 'Browse Seasonal Cards' : 'Open Card Studio'}</span>
             <ArrowRight size={13} />
           </Link>
           <Link
-            to={isHolidayGuide ? '/templates/holidays-christmas' : '/quick'}
+            to={isHolidayGuide ? '/templates/holidays' : '/quick'}
             className="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white px-4 py-2.5 text-xs font-semibold transition border border-white/15"
           >
             <span>{isHolidayGuide ? 'Holiday Templates' : '10-Second Quick Wish'}</span>

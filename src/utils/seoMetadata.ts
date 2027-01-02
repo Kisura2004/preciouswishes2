@@ -224,9 +224,9 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
     keywords: 'free 3D anniversary cards online, interactive anniversary wishes maker, digital anniversary card, romantic wedding anniversary wishes'
   },
   '/holiday-cards': {
-    title: 'Free 3D Holiday E-Cards & Seasonal Cards',
-    description: 'Send free 3D holiday e-cards and digital seasonal greeting cards with falling snow, festive acoustic carols, and instant WhatsApp short links today.',
-    keywords: 'free 3D holiday e-cards, digital seasonal greeting cards, animated Christmas e-cards, winter holiday wishes, free online seasonal cards'
+    title: 'Free Seasonal and New Year 2027 E-Cards',
+    description: 'Send New Year 2027 and seasonal greeting cards with animated wax-seal envelopes, calm melodies and instant WhatsApp short links.',
+    keywords: 'free seasonal e-cards, New Year 2027 greeting cards, digital holiday cards, seasonal wishes online'
   },
   '/doodles': {
     title: 'Send Cheerful Doodles to Loved Ones',
@@ -240,9 +240,9 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
     ogImageAlt: 'Draw and send cheerful doodles with music on PreciousWishes'
   },
   '/christmas-cards': {
-    title: 'Christmas Cards & Holiday Greetings',
-    description: 'Send festive Christmas greeting cards with falling snow, cozy ambient music, wax seals, and instant short links. Create your free holiday e-card today!',
-    canonicalPath: '/templates/holidays-christmas',
+    title: 'Holiday and Seasonal Cards',
+    description: 'Send New Year 2027 and seasonal greeting cards with animated envelopes, calm chimes and instant WhatsApp short links.',
+    canonicalPath: '/templates/holidays',
     noindex: true
   },
   '/birthday-cards': {
@@ -537,7 +537,8 @@ export function getMetadataForPath(rawPath: string): ResolvedMetadata {
       thankyou: 'thank-you',
       getwell: 'get-well',
       goodluck: 'good-luck',
-      christmas: 'holidays-christmas',
+      christmas: 'holidays',
+      'holidays-christmas': 'holidays',
       mothersday: 'family-days',
       baby: 'congratulations',
       girlfriend: 'anniversary',

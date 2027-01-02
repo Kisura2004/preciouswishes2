@@ -112,9 +112,10 @@ app.use((req, res, next) => {
     '/templates/thankyou': '/templates/thank-you',
     '/templates/getwell': '/templates/get-well',
     '/templates/goodluck': '/templates/good-luck',
-    '/templates/christmas': '/templates/holidays-christmas',
-    '/templates/holiday': '/templates/holidays-christmas',
-    '/templates/holidays': '/templates/holidays-christmas',
+    '/templates/holidays-christmas': '/templates/holidays',
+    '/templates/christmas': '/templates/holidays',
+    '/templates/holiday': '/templates/holidays',
+    '/christmas-cards': '/templates/holidays',
     '/templates/mothersday': '/templates/family-days',
     '/templates/mothers-day': '/templates/family-days',
     '/templates/mother-day': '/templates/family-days',
@@ -134,10 +135,10 @@ app.use((req, res, next) => {
     return res.redirect(301, targetCategoryRedirect + query);
   }
 
-  // Redirect /christmas and /christmas/ directly with HTTP 308 before trailing-slash normalization
+  // Redirect /christmas and /christmas/ directly in ONE hop with HTTP 301 straight to /templates/holidays
   if (req.path.toLowerCase() === '/christmas' || req.path.toLowerCase() === '/christmas/') {
     const query = req.url.slice(req.path.length);
-    return res.redirect(308, '/templates/holidays-christmas' + query);
+    return res.redirect(301, '/templates/holidays' + query);
   }
 
   // 4. Trailing slash normalization for non-root paths (e.g. /about/ -> /about)
