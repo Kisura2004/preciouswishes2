@@ -34,6 +34,27 @@ const CONFIG = {
     copyLabel: 'Copy',
     copiedLabel: 'Copied',
     sendLabel: 'Send this as a card',
+    guidanceHeading: 'Notes on Avurudu, Vesak and Addressing Elders in Sinhala',
+    guidanceIntro:
+      'Choosing the right tone in Sinhala matters, especially when writing to parents, grandparents, teachers or neighbours. Use the sections below as a guide while you pick or adapt a message.',
+    guidanceSections: [
+      {
+        title: 'Avurudu (Sinhala and Tamil New Year)',
+        text: '[KISURA: write 100 to 150 words on Avurudu greeting traditions in Sinhala, such as timing around the Nekath, offering betel leaves (bulath) to elders, and which wishes fit family versus friends.]',
+      },
+      {
+        title: 'Vesak',
+        text: '[KISURA: write 100 to 150 words on respectful Vesak wishes in Sinhala, keeping the tone calm and thoughtful, and what phrases feel natural for family, temples and colleagues.]',
+      },
+      {
+        title: 'Thai Pongal and shared Sri Lankan festivals',
+        text: '[KISURA: write 60 to 100 words on sending warm Thai Pongal wishes to Tamil friends and neighbours in Sri Lanka with sincerity and respect.]',
+      },
+      {
+        title: 'How to address elders politely',
+        text: '[KISURA: write 100 to 150 words on respectful Sinhala forms of address for parents, grandparents, aunts, uncles and teachers, and how younger friends greet each other differently.]',
+      },
+    ],
   },
   ta: {
     path: '/wishes/tamil',
@@ -53,6 +74,27 @@ const CONFIG = {
     copyLabel: 'Copy',
     copiedLabel: 'Copied',
     sendLabel: 'Send this as a card',
+    guidanceHeading: 'Notes on Pongal, Tamil New Year and Addressing Elders in Tamil',
+    guidanceIntro:
+      'Tone and respect matter deeply in Tamil greetings, particularly when writing to elders, parents, teachers or family abroad. Use these notes to choose wording that fits the occasion and relationship.',
+    guidanceSections: [
+      {
+        title: 'Thai Pongal',
+        text: '[KISURA: write 100 to 150 words on Thai Pongal traditions and natural Tamil wishes for harvest, gratitude and family peace, and how to adapt them for friends and colleagues.]',
+      },
+      {
+        title: 'Tamil New Year (Puthandu) and Avurudu',
+        text: '[KISURA: write 100 to 150 words on Tamil New Year wishes, greeting relatives in Sri Lanka or abroad, and respectful phrases for shared April celebrations.]',
+      },
+      {
+        title: 'Vesak greetings to Buddhist friends and neighbours',
+        text: '[KISURA: write 60 to 100 words on sharing thoughtful, peaceful Vesak wishes across communities in Sri Lanka.]',
+      },
+      {
+        title: 'How to address elders politely',
+        text: '[KISURA: write 100 to 150 words on respectful Tamil forms of address such as adding proper honorifics and plural pronouns for parents, grandparents, aunts, uncles and teachers.]',
+      },
+    ],
   },
 } as const;
 
@@ -224,6 +266,26 @@ export default function RegionalWishes({ lang }: RegionalWishesProps) {
           </section>
         ))}
       </div>
+
+      {/* CULTURAL GUIDANCE & ADDRESSING ELDERS (300 TO 500 WORD SECTION WITH PLACEHOLDERS) */}
+      <section lang="en" className="rounded-3xl bg-amber-50/60 border border-amber-200/80 p-6 sm:p-8 space-y-5">
+        <div className="border-b border-amber-200/80 pb-3 space-y-1">
+          <h2 className="text-xl sm:text-2xl font-serif font-medium text-stone-950">
+            {cfg.guidanceHeading}
+          </h2>
+          <p className="text-xs sm:text-sm text-stone-700 font-light leading-relaxed">
+            {cfg.guidanceIntro}
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {cfg.guidanceSections.map((sec) => (
+            <div key={sec.title} className="rounded-2xl bg-white border border-amber-200/70 p-4 space-y-1.5">
+              <h3 className="text-sm font-serif font-bold text-stone-900">{sec.title}</h3>
+              <p className="text-xs text-stone-700 leading-relaxed font-light">{sec.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

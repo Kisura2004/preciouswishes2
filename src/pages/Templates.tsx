@@ -421,13 +421,13 @@ export default function Templates() {
           })}
         </div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-3 border-t border-stone-100 text-xs text-stone-600">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-stone-400">Generators:</span>
-          <Link to="/greeting-card-generator" className="hover:text-stone-950 underline underline-offset-2">Greeting Card Generator</Link>
-          <Link to="/birthday-card-generator" className="hover:text-stone-950 underline underline-offset-2">Birthday Card Generator</Link>
-          <Link to="/congratulations-card-generator" className="hover:text-stone-950 underline underline-offset-2">Congratulations Card Generator</Link>
-          <Link to="/wish-generator" className="hover:text-stone-950 underline underline-offset-2">Wish Generator</Link>
-          <Link to="/wish-friends" className="hover:text-stone-950 underline underline-offset-2">Wish Friends</Link>
-          <Link to="/good-luck-wishes" className="hover:text-stone-950 underline underline-offset-2">Good Luck Wishes</Link>
+          <span className="font-mono text-[10px] uppercase tracking-wider text-stone-400">Popular:</span>
+          <Link to="/templates" className="hover:text-stone-950 underline underline-offset-2">All Card Templates</Link>
+          <Link to="/templates/birthday" className="hover:text-stone-950 underline underline-offset-2">Birthday Cards</Link>
+          <Link to="/templates/congratulations" className="hover:text-stone-950 underline underline-offset-2">Congratulations Cards</Link>
+          <Link to="/quick" className="hover:text-stone-950 underline underline-offset-2">Quick Wish</Link>
+          <Link to="/wishes" className="hover:text-stone-950 underline underline-offset-2">Wishes Library</Link>
+          <Link to="/templates/good-luck" className="hover:text-stone-950 underline underline-offset-2">Good Luck Cards</Link>
         </div>
       </div>
 

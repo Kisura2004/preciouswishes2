@@ -25,6 +25,7 @@ interface MetadataProps {
   rawTitle?: boolean;
   rawDescription?: boolean;
   noindex?: boolean;
+  robots?: string;
 }
 
 function setOrCreateMeta(selector: string, attrName: string, attrVal: string, content: string) {
@@ -68,7 +69,8 @@ export function useDocumentMetadata({
   author = SEO_BRAND_NAME,
   rawTitle = false,
   rawDescription = false,
-  noindex = false
+  noindex = false,
+  robots
 }: MetadataProps) {
   useEffect(() => {
     // 1. Format Title (preserve exact title when requested for standalone sub-sites like /weddings)
@@ -79,7 +81,7 @@ export function useDocumentMetadata({
     const finalDescription = rawDescription ? description : formatSeoDescription(description);
 
     // 3. Set Robots Directive
-    setOrCreateMeta('meta[name="robots"]', 'name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow');
+    setOrCreateMeta('meta[name="robots"]', 'name', 'robots', robots || (noindex ? 'noindex, nofollow' : 'index, follow'));
 
     // 4. Set Meta Description & Keywords
     setOrCreateMeta('meta[name="description"]', 'name', 'description', finalDescription);
@@ -176,5 +178,5 @@ export function useDocumentMetadata({
     return () => {
       cancelled = true;
     };
-  }, [title, description, keywords, canonicalUrl, structuredData, ogImage, ogImageWidth, ogImageHeight, ogImageType, ogImageAlt, ogType, siteName, author, rawTitle, rawDescription, noindex]);
+  }, [title, description, keywords, canonicalUrl, structuredData, ogImage, ogImageWidth, ogImageHeight, ogImageType, ogImageAlt, ogType, siteName, author, rawTitle, rawDescription, noindex, robots]);
 }

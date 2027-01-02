@@ -40,7 +40,6 @@ export const EXPANDABLE_TEMPLATE_CATEGORIES = [
 // Baseline canonical indexable routes in PreciousWishes (high-value editorial & unique pages only)
 export const STATIC_SITE_ROUTES = [
   '/',
-  '/create',
   '/templates',
   '/weddings',
   '/doodles',
@@ -146,7 +145,33 @@ export function getRouteMetadata(routePath: string): {
 }
 
 // Accurate release/modification date for core routes
-export const STATIC_CONTENT_RELEASE_DATE = '2026-12-26';
+export const STATIC_CONTENT_RELEASE_DATE = '2027-01-02';
+
+// Routes updated during the 2027-01-02 SEO, privacy, Doodles, About/Contact/Editorial and blog internal-link passes
+const UPDATED_ON_2027_01_02 = new Set<string>([
+  '/',
+  '/about',
+  '/contact',
+  '/editorial-policy',
+  '/privacy-policy',
+  '/terms-of-service',
+  '/faq',
+  '/doodles',
+  '/quick',
+  '/templates',
+  '/templates/anniversary',
+  '/templates/congratulations',
+  '/templates/family-days',
+  '/templates/get-well',
+  '/templates/good-luck',
+  '/templates/graduation',
+  '/templates/holidays',
+  '/templates/sympathy',
+  '/templates/thank-you',
+  '/wishes',
+  '/wishes/sinhala',
+  '/wishes/tamil',
+]);
 
 function parsePostDateToIso(dateStr: string): string {
   try {
@@ -185,6 +210,7 @@ export function buildIndexableRoutes(
   const excludedPatterns = [
     /^\*$/,                       // 404 wildcard
     /^\/admin(\/.*)?$/,           // Admin & Weddings Admin Studio
+    /^\/create(\/.*)?$/,          // Interactive card studio canvas (noindex, follow)
     /^\/weddings\/.+/,            // Weddings login & subpaths stay private
     /:coupleSlug/,                // Private couple wedding invitation URLs
     /^\/c(\/.*)?$/,               // Private recipient short links
@@ -305,7 +331,9 @@ export function buildIndexableRoutes(
     return {
       path: cleanPath,
       loc,
-      lastmod: blogDateMap[cleanPath] || defaultLastmod,
+      lastmod: routePath.startsWith('/blog/') || UPDATED_ON_2027_01_02.has(cleanPath)
+        ? '2027-01-02'
+        : blogDateMap[cleanPath] || defaultLastmod,
       changefreq: meta.changefreq,
       priority: meta.priority,
       category: meta.category

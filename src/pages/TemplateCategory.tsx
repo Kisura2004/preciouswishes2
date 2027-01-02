@@ -229,7 +229,7 @@ export default function TemplateCategory() {
               href="#wishes-library"
               className="py-2.5 px-5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 font-bold text-xs transition border border-stone-200/80 cursor-pointer"
             >
-              Browse 30+ Wishes
+              Browse {content.wishes.length} Wishes
             </a>
           </div>
         </div>
@@ -477,7 +477,7 @@ export default function TemplateCategory() {
             {occasionData.label} Etiquette &amp; Writing Protocol
           </h2>
           <p className="text-xs text-stone-500 font-light">
-            Follow these professional etiquette standards curated by our stationery editors:
+            Follow these practical guidelines for writing a thoughtful {occasionData.label.toLowerCase()} note:
           </p>
         </div>
 
@@ -497,6 +497,28 @@ export default function TemplateCategory() {
           ))}
         </div>
       </section>
+
+      {/* OCCASION-SPECIFIC GUIDANCE (700 TO 900 WORD EDITORIAL SECTION WITH PLACEHOLDERS) */}
+      {content.extendedGuide && (
+        <section className="bg-white border border-stone-200/90 rounded-3xl p-6 sm:p-8 space-y-5">
+          <div className="border-b border-stone-200 pb-3 space-y-1">
+            <h2 className="text-xl font-serif font-bold text-stone-950">
+              {content.extendedGuide.heading}
+            </h2>
+            <p className="text-xs text-stone-600 font-light leading-relaxed">
+              {content.extendedGuide.intro}
+            </p>
+          </div>
+          <div className="space-y-4">
+            {content.extendedGuide.sections.map((sec, idx) => (
+              <div key={idx} className="p-4 rounded-2xl bg-amber-50/50 border border-amber-200/70 space-y-1.5">
+                <h3 className="text-sm font-serif font-bold text-stone-900">{sec.title}</h3>
+                <p className="text-xs text-stone-700 leading-relaxed font-light">{sec.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* FREQUENTLY ASKED QUESTIONS (FAQ) ACCORDION */}
       <section className="space-y-4">

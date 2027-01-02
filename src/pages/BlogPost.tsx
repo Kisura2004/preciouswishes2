@@ -4,7 +4,7 @@ import { Calendar, Clock, ArrowLeft, ArrowRight, User, HelpCircle, ChevronDown, 
 import { BLOG_POSTS } from '../data/blogPosts';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { PopularWishesDirectory } from '../components/PopularWishesDirectory';
-import { extractAndAnchorHeadings, isChristmasArticle, parseHumanDateToIso } from '../utils/articleUtils';
+import { extractAndAnchorHeadings, getMatchingOccasionLink, isChristmasArticle, parseHumanDateToIso } from '../utils/articleUtils';
 import { getBlogSeoTitle } from '../utils/seoMetadata';
 import NotFound from './NotFound';
 
@@ -127,7 +127,8 @@ export default function BlogPost() {
     structuredData
   });
 
-  const relatedPosts = BLOG_POSTS.filter(p => post.relatedSlugs.includes(p.slug));
+  const relatedPosts = BLOG_POSTS.filter(p => post.relatedSlugs.includes(p.slug)).slice(0, 4);
+  const matchingPage = getMatchingOccasionLink(post);
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 font-sans animate-fadeIn">
@@ -331,12 +332,21 @@ export default function BlogPost() {
         </section>
       )}
 
-      {/* RELATED POSTS SECTION */}
+      {/* RELATED ARTICLES SECTION */}
       {relatedPosts.length > 0 && (
         <section className="border-t border-stone-200 pt-10 space-y-6">
-          <h2 className="text-sm font-bold text-stone-950 uppercase tracking-wider font-mono">
-            Related Insights
-          </h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-sm font-bold text-stone-950 uppercase tracking-wider font-mono">
+              Related articles
+            </h2>
+            <Link
+              to={matchingPage.href}
+              className="text-xs font-bold text-amber-800 hover:text-amber-950 underline underline-offset-4 inline-flex items-center gap-1"
+            >
+              <span>{matchingPage.label}</span>
+              <ArrowRight size={11} />
+            </Link>
+          </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {relatedPosts.map((rel) => (

@@ -152,6 +152,21 @@ app.use((req, res, next) => {
     return res.redirect(301, targetCategoryRedirect + query);
   }
 
+  // Prepared blog merge redirects — intentionally switched OFF until Kisura confirms the merged articles are written.
+  const ENABLE_MERGED_BLOG_REDIRECTS = false;
+  const MERGED_BLOG_REDIRECTS: Record<string, string> = {
+    '/blog/why-virtual-keepsakes-beat-text-messages': '/blog/the-evolution-of-keepsakes-from-paper-to-digital-ecards',
+    '/blog/how-to-send-digital-greeting-card-instantly': '/blog/complete-guide-to-free-greeting-card-generator',
+    '/blog/the-environmental-cost-of-paper-cards-vs-zero-waste-ecards': '/blog/digital-ecards-vs-traditional-paper-cards',
+  };
+  if (ENABLE_MERGED_BLOG_REDIRECTS) {
+    const mergedTarget = MERGED_BLOG_REDIRECTS[req.path.toLowerCase()];
+    if (mergedTarget) {
+      const query = req.url.slice(req.path.length);
+      return res.redirect(301, mergedTarget + query);
+    }
+  }
+
   // Redirect /christmas and /christmas/ directly in ONE hop with HTTP 301 straight to /templates/holidays
   if (req.path.toLowerCase() === '/christmas' || req.path.toLowerCase() === '/christmas/') {
     const query = req.url.slice(req.path.length);

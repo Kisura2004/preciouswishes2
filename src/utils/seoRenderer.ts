@@ -4,7 +4,7 @@ import { FAQ_ITEMS } from "../data/faqItems";
 import { ENGLISH_WISHES_DATABASE, ENGLISH_WISH_GROUPS } from "../data/wishesLibraryData";
 import { SINHALA_WISHES, SINHALA_WISH_GROUPS, TAMIL_WISHES, TAMIL_WISH_GROUPS } from "../data/regionalWishes";
 import { getMetadataForPath, ROUTE_METADATA, getStructuredDataForPath } from "./seoMetadata";
-import { extractAndAnchorHeadings, isChristmasArticle } from "./articleUtils";
+import { extractAndAnchorHeadings, getMatchingOccasionLink, isChristmasArticle } from "./articleUtils";
 
 export interface SiteConfigFeatures {
   interactiveWishCardEnabled?: boolean;
@@ -571,7 +571,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
         <!-- HOW IT WORKS IN 3 STEPS -->
         <section style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 24px; padding: 36px; margin-bottom: 40px;">
           <div style="margin-bottom: 24px;">
-            <span style="font-size: 10px; font-family: monospace; font-weight: bold; text-transform: uppercase; letter-spacing: 0.1em; color: #92400e; background: #fef3c7; padding: 4px 12px; border-radius: 99px;">Seamless Workflow</span>
+            <span style="font-size: 10px; font-family: monospace; font-weight: bold; text-transform: uppercase; letter-spacing: 0.1em; color: #92400e; background: #fef3c7; padding: 4px 12px; border-radius: 99px;">Simple 3-Step Flow</span>
             <h2 style="font-size: 24px; font-weight: bold; font-family: serif; color: #1c1917; margin-top: 8px; margin-bottom: 6px;">How to Create &amp; Share in 3 Simple Steps</h2>
             <p style="font-size: 14px; color: #78716c; margin: 0;">${kwKey === 'wedding-invitations' ? 'Simple one-time pricing (LKR 2,500 for up to 100 guests), no guest app or login required.' : 'Zero friction, zero paywalls, and zero forced account registration.'}</p>
           </div>
@@ -753,6 +753,8 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
       if (currentPost) {
         const { htmlWithAnchors, headings } = extractAndAnchorHeadings(currentPost.content);
         const isHolidayGuide = isChristmasArticle(currentPost);
+        const relatedPosts = BLOG_POSTS.filter((p) => currentPost.relatedSlugs.includes(p.slug)).slice(0, 4);
+        const matchingPage = getMatchingOccasionLink(currentPost);
         return `
           ${headerHtml}
 
@@ -806,6 +808,23 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
               <h3 style="font-size: 15px; font-weight: bold; color: #1c1917; margin: 0 0 6px 0;">Written by <a href="/editorial-policy#author-bio" style="color: #92400e; text-decoration: underline;">${currentPost.author}</a></h3>
               <p style="font-size: 13px; color: #6b7280; margin: 0; line-height: 1.6;">Independent software developer and designer in Sri Lanka who builds PreciousWishes, designs its card templates and writes its guides. <a href="/editorial-policy#author-bio" style="color: #92400e; font-weight: 600; text-decoration: underline;">Read full bio and editorial policy.</a></p>
             </div>
+
+            ${relatedPosts.length > 0 ? `
+              <section style="margin-top: 36px; border-top: 1px solid #e7e5e4; padding-top: 28px;">
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 16px;">
+                  <h2 style="font-size: 18px; font-weight: bold; font-family: serif; color: #1c1917; margin: 0;">Related articles</h2>
+                  <a href="${matchingPage.href}" style="font-size: 13px; color: #92400e; font-weight: bold; text-decoration: underline;">${matchingPage.label} &rarr;</a>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px;">
+                  ${relatedPosts.map(rel => `
+                    <a href="/blog/${rel.slug}" style="display: block; padding: 16px; background: #fff; border: 1px solid #e7e5e4; border-radius: 14px; text-decoration: none; color: inherit;">
+                      <div style="font-size: 10px; font-family: monospace; font-weight: bold; text-transform: uppercase; color: #78716c; margin-bottom: 4px;">${rel.category}</div>
+                      <div style="font-size: 14px; font-weight: bold; color: #1c1917; line-height: 1.4;">${rel.title}</div>
+                    </a>
+                  `).join('')}
+                </div>
+              </section>
+            ` : ''}
 
             ${currentPost.faqs && currentPost.faqs.length > 0 ? `
               <section style="margin-top: 40px; background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 28px;">
@@ -927,7 +946,7 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
         <section style="background: #fff; border: 1px solid #e7e5e4; border-radius: 24px; padding: 36px; margin-bottom: 40px;">
           <div style="margin-bottom: 24px;">
             <span style="font-size: 10px; font-family: monospace; font-weight: bold; text-transform: uppercase; letter-spacing: 0.1em; color: #ea580c; background: #fff7ed; padding: 4px 12px; border-radius: 99px;">Message Library</span>
-            <h2 style="font-size: 24px; font-weight: bold; font-family: serif; color: #1c1917; margin-top: 8px; margin-bottom: 6px;">30+ Curated Wishes &amp; Quotes for ${catData.title}</h2>
+            <h2 style="font-size: 24px; font-weight: bold; font-family: serif; color: #1c1917; margin-top: 8px; margin-bottom: 6px;">${catData.wishes.length} Curated Wishes &amp; Quotes for ${catData.title}</h2>
             <p style="font-size: 14px; color: #78716c; margin: 0;">Browse our curated sentiments across heartfelt, playful, poetic, and professional tones:</p>
           </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;">
@@ -944,6 +963,22 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
             `).join('')}
           </div>
         </section>
+
+        ${catData.extendedGuide ? `
+        <!-- OCCASION-SPECIFIC GUIDANCE (700 TO 900 WORD EDITORIAL SECTION WITH PLACEHOLDERS) -->
+        <section style="background: #fff; border: 1px solid #e7e5e4; border-radius: 24px; padding: 36px; margin-bottom: 40px;">
+          <h2 style="font-size: 24px; font-weight: bold; font-family: serif; color: #1c1917; margin-bottom: 8px;">${catData.extendedGuide.heading}</h2>
+          <p style="font-size: 14px; color: #57534e; margin: 0 0 20px 0; line-height: 1.7;">${catData.extendedGuide.intro}</p>
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            ${catData.extendedGuide.sections.map(sec => `
+              <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 16px; padding: 20px;">
+                <h3 style="font-size: 16px; font-weight: bold; font-family: serif; color: #1c1917; margin: 0 0 6px 0;">${sec.title}</h3>
+                <p style="font-size: 14px; color: #44403c; margin: 0; line-height: 1.7;">${sec.body}</p>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+        ` : ''}
 
         <!-- FAQS SECTION -->
         <section style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 24px; padding: 36px; margin-bottom: 40px;">
@@ -1219,27 +1254,52 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
       <main style="min-height: 75vh; max-width: 960px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #1c1917; line-height: 1.8;">
         <h1 style="font-size: 36px; font-weight: bold; font-family: serif; margin-bottom: 14px;">Draw a Cheerful Doodle</h1>
         <p style="font-size: 16px; color: #57534e; margin-bottom: 24px;">Sketch cute smiley faces, hearts, inside jokes, or sweet notes for someone you love. Add an optional MP3 song and send a private link that reveals slowly from top to bottom inside any browser.</p>
+
+        <section style="background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px; margin-bottom: 24px;">
+          <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 10px;">How Doodles Works</h2>
+          <p style="font-size: 14px; color: #57534e; margin-bottom: 14px;">Doodles is a free browser sketchbook for quick, personal drawings that feel warmer than a plain text message. Every shared link plays back as a slow top-to-bottom reveal so the recipient watches your sketch unfold.</p>
+          <ol style="padding-left: 20px; font-size: 14px; color: #44403c; line-height: 1.8;">
+            <li><strong>Draw on the canvas:</strong> Use a finger, stylus or mouse to sketch on the paper board. Pick pen colours, adjust brush size, undo mistakes or switch to the eraser whenever you want to refine a line.</li>
+            <li><strong>Add an optional song:</strong> Attach a favourite MP3 file from your device or paste a direct MP3 link. Your track plays automatically when the recipient taps to watch the drawing reveal.</li>
+            <li><strong>Confirm and share the link:</strong> Tap Create Share Link and confirm once. PreciousWishes generates a private /doodles?c= link ready to paste into WhatsApp, iMessage or SMS with no sign-up required.</li>
+          </ol>
+        </section>
+
         <section style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 16px; padding: 24px; margin-bottom: 24px;">
           <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 12px;">Fun Ways to Use Doodles</h2>
           <ul style="padding-left: 20px; font-size: 14px; color: #57534e;">
-            <li><strong>Sweet morning smiles:</strong> Sketch a tiny sun or heart so your favorite person wakes up smiling.</li>
+            <li><strong>Sweet morning smiles:</strong> Sketch a tiny sun, coffee cup or goofy heart so your favorite person wakes up smiling.</li>
             <li><strong>Soft little apologies:</strong> Say sorry with a cute drawing and a song that means something to both of you.</li>
-            <li><strong>Inside jokes and giggles:</strong> Turn a silly memory into a shareable surprise on WhatsApp.</li>
+            <li><strong>Inside jokes and giggles:</strong> Turn a silly memory or stick figure moment into a shareable surprise on WhatsApp.</li>
             <li><strong>Long distance hugs:</strong> Send a warm doodle across the miles whenever a plain text feels too small.</li>
           </ul>
         </section>
+
+        <section style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px; margin-bottom: 24px;">
+          <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 12px;">Simple Drawing Tips &amp; Example Notes</h2>
+          <ul style="padding-left: 20px; font-size: 14px; color: #44403c; margin-bottom: 14px;">
+            <li>Keep strokes bold and clear so small faces, hearts and handwriting stay easy to read on narrow phone screens.</li>
+            <li>Use strong colour contrast, such as dark navy, forest green or deep rose ink against the cream paper background.</li>
+            <li>Leave a little margin around the edges so your drawing frames neatly inside the slow top-to-bottom reveal.</li>
+            <li>Pair a short written word like &ldquo;Miss you&rdquo; or &ldquo;Thank you&rdquo; with a tiny sketch if you are unsure what to draw.</li>
+          </ul>
+          <p style="font-size: 14px; color: #44403c; margin-bottom: 6px;"><strong>Morning check-in:</strong> A small smiling sun with the note &ldquo;Hope today treats you gently. Good luck with the meeting!&rdquo;</p>
+          <p style="font-size: 14px; color: #44403c; margin-bottom: 6px;"><strong>Simple thank you:</strong> Two mugs of tea or coffee beside &ldquo;Thanks for listening last night. You made a hard week lighter.&rdquo;</p>
+          <p style="font-size: 14px; color: #44403c; margin-bottom: 0;"><strong>Small apology:</strong> A tiny folded paper boat or umbrella with &ldquo;I am sorry for being rushed earlier. Let us catch up properly soon.&rdquo;</p>
+        </section>
+
         <section style="background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 24px; margin-bottom: 24px;">
           <h2 style="font-size: 20px; font-weight: bold; font-family: serif; margin-bottom: 12px;">Quick Questions</h2>
           <h3 style="font-size: 15px; font-weight: bold; margin-bottom: 4px;">What can I draw and send with Doodles?</h3>
-          <p style="font-size: 14px; color: #57534e; margin-bottom: 12px;">Sketch silly smiley faces, little hearts, flowers, inside jokes, quick apologies, or sweet love notes and send them as a cheerful private link.</p>
+          <p style="font-size: 14px; color: #57534e; margin-bottom: 12px;">Sketch smiley faces, hearts, flowers, inside jokes, quick apologies or sweet notes and send them as a private link.</p>
           <h3 style="font-size: 15px; font-weight: bold; margin-bottom: 4px;">Can I attach a song to my doodle?</h3>
           <p style="font-size: 14px; color: #57534e; margin-bottom: 12px;">Yes. Upload an MP3 file or paste a direct MP3 link. Your song plays as the doodle slowly reveals from top to bottom.</p>
-          <h3 style="font-size: 15px; font-weight: bold; margin-bottom: 4px;">Does it work smoothly on phones and computers?</h3>
-          <p style="font-size: 14px; color: #57534e; margin-bottom: 12px;">Yes. Draw with a finger, stylus, or mouse, and recipients open your doodle right inside any browser with no app or account needed.</p>
+          <h3 style="font-size: 15px; font-weight: bold; margin-bottom: 4px;">Does it work on phones and computers?</h3>
+          <p style="font-size: 14px; color: #57534e; margin-bottom: 12px;">Yes. Draw with a finger, stylus or mouse, and recipients open your doodle directly in any browser with no app or account needed.</p>
           <h3 style="font-size: 15px; font-weight: bold; margin-bottom: 4px;">Is Doodles free to share?</h3>
-          <p style="font-size: 14px; color: #57534e; margin-bottom: 12px;">Yes. Drawing and sharing a doodle are free with no sign-up required.</p>
+          <p style="font-size: 14px; color: #57534e; margin-bottom: 12px;">Yes. Drawing and sharing a doodle are free with no sign-up required and no ads on shared doodle pages.</p>
           <h3 style="font-size: 15px; font-weight: bold; margin-bottom: 4px;">Are shared doodle links private?</h3>
-          <p style="font-size: 14px; color: #57534e; margin-bottom: 0;">Yes. Shared doodle links carry noindex tags so search engines exclude your personal drawings.</p>
+          <p style="font-size: 14px; color: #57534e; margin-bottom: 0;">Yes. Shared doodle links carry noindex tags so search engines exclude your personal drawings from public search results.</p>
           <p style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 16px;">
             <a href="/templates" style="color: #be123c; font-weight: bold;">Browse Card Templates</a>
             <a href="/quick" style="color: #44403c; font-weight: bold;">Send a 10s Quick Wish</a>
@@ -1310,6 +1370,18 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
           <a href="/wishes/tamil" style="color: #44403c; font-size: 13px;">Tamil Wishes Hub</a>
         </nav>
         ${sectionsHtml}
+        <section lang="en" style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 20px; padding: 28px; margin-top: 32px;">
+          <h2 style="font-size: 22px; font-weight: bold; font-family: serif; margin: 0 0 8px 0;">Notes on Avurudu, Vesak and Addressing Elders in Sinhala</h2>
+          <p style="font-size: 14px; color: #57534e; margin: 0 0 18px 0;">Choosing the right tone in Sinhala matters, especially when writing to parents, grandparents, teachers or neighbours. Use the sections below as a guide while you pick or adapt a message.</p>
+          <h3 style="font-size: 16px; font-weight: bold; font-family: serif; margin: 14px 0 4px 0;">Avurudu (Sinhala and Tamil New Year)</h3>
+          <p style="font-size: 14px; color: #44403c; margin: 0 0 12px 0;">[KISURA: write 100 to 150 words on Avurudu greeting traditions in Sinhala, such as timing around the Nekath, offering betel leaves (bulath) to elders, and which wishes fit family versus friends.]</p>
+          <h3 style="font-size: 16px; font-weight: bold; font-family: serif; margin: 14px 0 4px 0;">Vesak</h3>
+          <p style="font-size: 14px; color: #44403c; margin: 0 0 12px 0;">[KISURA: write 100 to 150 words on respectful Vesak wishes in Sinhala, keeping the tone calm and thoughtful, and what phrases feel natural for family, temples and colleagues.]</p>
+          <h3 style="font-size: 16px; font-weight: bold; font-family: serif; margin: 14px 0 4px 0;">Thai Pongal and shared Sri Lankan festivals</h3>
+          <p style="font-size: 14px; color: #44403c; margin: 0 0 12px 0;">[KISURA: write 60 to 100 words on sending warm Thai Pongal wishes to Tamil friends and neighbours in Sri Lanka with sincerity and respect.]</p>
+          <h3 style="font-size: 16px; font-weight: bold; font-family: serif; margin: 14px 0 4px 0;">How to address elders politely</h3>
+          <p style="font-size: 14px; color: #44403c; margin: 0;">[KISURA: write 100 to 150 words on respectful Sinhala forms of address for parents, grandparents, aunts, uncles and teachers, and how younger friends greet each other differently.]</p>
+        </section>
       </main>
       ${footerHtml}
     `;
@@ -1342,6 +1414,18 @@ export function getPreRenderedBodyHtml(cleanPath: string, _features?: SiteConfig
           <a href="/wishes/sinhala" style="color: #44403c; font-size: 13px;">Sinhala Wishes Hub</a>
         </nav>
         ${sectionsHtml}
+        <section lang="en" style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 20px; padding: 28px; margin-top: 32px;">
+          <h2 style="font-size: 22px; font-weight: bold; font-family: serif; margin: 0 0 8px 0;">Notes on Pongal, Tamil New Year and Addressing Elders in Tamil</h2>
+          <p style="font-size: 14px; color: #57534e; margin: 0 0 18px 0;">Tone and respect matter deeply in Tamil greetings, particularly when writing to elders, parents, teachers or family abroad. Use these notes to choose wording that fits the occasion and relationship.</p>
+          <h3 style="font-size: 16px; font-weight: bold; font-family: serif; margin: 14px 0 4px 0;">Thai Pongal</h3>
+          <p style="font-size: 14px; color: #44403c; margin: 0 0 12px 0;">[KISURA: write 100 to 150 words on Thai Pongal traditions and natural Tamil wishes for harvest, gratitude and family peace, and how to adapt them for friends and colleagues.]</p>
+          <h3 style="font-size: 16px; font-weight: bold; font-family: serif; margin: 14px 0 4px 0;">Tamil New Year (Puthandu) and Avurudu</h3>
+          <p style="font-size: 14px; color: #44403c; margin: 0 0 12px 0;">[KISURA: write 100 to 150 words on Tamil New Year wishes, greeting relatives in Sri Lanka or abroad, and respectful phrases for shared April celebrations.]</p>
+          <h3 style="font-size: 16px; font-weight: bold; font-family: serif; margin: 14px 0 4px 0;">Vesak greetings to Buddhist friends and neighbours</h3>
+          <p style="font-size: 14px; color: #44403c; margin: 0 0 12px 0;">[KISURA: write 60 to 100 words on sharing thoughtful, peaceful Vesak wishes across communities in Sri Lanka.]</p>
+          <h3 style="font-size: 16px; font-weight: bold; font-family: serif; margin: 14px 0 4px 0;">How to address elders politely</h3>
+          <p style="font-size: 14px; color: #44403c; margin: 0;">[KISURA: write 100 to 150 words on respectful Tamil forms of address such as adding proper honorifics and plural pronouns for parents, grandparents, aunts, uncles and teachers.]</p>
+        </section>
       </main>
       ${footerHtml}
     `;
@@ -1753,12 +1837,13 @@ export function renderHtmlWithSeo(reqPath: string, rawHtml: string, hostHeader?:
     html = html.replace("</head>", `${preloadedConfigScript}\n  </head>`);
   }
 
-  // Respect canonical & noindex flags resolved per-route so crawlers never see self-referential doorway pages
-  if (meta.noindex) {
+  // Respect canonical, explicit robots directive & noindex flags resolved per-route
+  if (meta.robots || meta.noindex) {
+    const robotsValue = meta.robots || 'noindex, nofollow';
     if (html.includes('name="robots"')) {
-      html = html.replace(/<meta name="robots" content=".*?" \/>/s, `<meta name="robots" content="noindex, nofollow" />`);
+      html = html.replace(/<meta name="robots" content=".*?" \/>/s, `<meta name="robots" content="${robotsValue}" />`);
     } else {
-      html = html.replace('</head>', `\n    <meta name="robots" content="noindex, nofollow" />\n  </head>`);
+      html = html.replace('</head>', `\n    <meta name="robots" content="${robotsValue}" />\n  </head>`);
     }
   }
 

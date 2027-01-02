@@ -312,7 +312,7 @@ export default function Create() {
     description: "Design personalized digital greeting cards with 3D envelope unboxing, custom text, stickers, and music. Start creating your free custom e-card today!",
     keywords: "card editor, greeting card studio, custom ecard designer, birthday card maker",
     canonicalUrl: "https://preciouswishes.com/create",
-    noindex: isParameterized,
+    robots: "noindex, follow",
     structuredData: isParameterized
       ? undefined
       : [

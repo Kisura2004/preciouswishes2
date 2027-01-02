@@ -10,6 +10,15 @@ export interface CategoryFaq {
   answer: string;
 }
 
+export interface CategoryExtendedGuide {
+  heading: string;
+  intro: string;
+  sections: {
+    title: string;
+    body: string;
+  }[];
+}
+
 export interface CategoryContent {
   id: string;
   title: string;
@@ -22,6 +31,7 @@ export interface CategoryContent {
     title: string;
     description: string;
   }[];
+  extendedGuide?: CategoryExtendedGuide;
   wishes: WishItem[];
   faqs: CategoryFaq[];
 }
@@ -351,7 +361,25 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
         question: "Can I add photos of our wedding or travels to the anniversary card?",
         answer: "Yes! In the PreciousWishes card editor, navigate to the 'Photos' tab to upload your favorite couple memories, resize them, and position them anywhere on your card canvas."
       }
-    ]
+    ],
+    extendedGuide: {
+      heading: "Anniversary Writing Guide and Additional Wishes",
+      intro: "Use the outline below to expand this page with 700 to 900 words of practical anniversary advice, milestone ideas and original wishes for partners, parents and friends.",
+      sections: [
+        {
+          title: "First, milestone and everyday anniversaries",
+          body: "[KISURA: write 200 to 250 words covering what feels appropriate for a 1st anniversary, a 10th, a 25th silver or 50th gold anniversary, and how to write honestly even if you are short on words.]"
+        },
+        {
+          title: "Writing to a spouse or partner versus parents or friends",
+          body: "[KISURA: write 200 to 250 words comparing an intimate note for a partner, a grateful note to parents on their wedding anniversary, and a warm message for close friends.]"
+        },
+        {
+          title: "Additional original anniversary wishes",
+          body: "[KISURA: write 250 to 350 words of original anniversary wishes grouped by partner, parents, friends and short WhatsApp notes.]"
+        }
+      ]
+    }
   },
 
   thankyou: {
@@ -359,7 +387,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     title: "Thank You & Gratitude Greeting Cards",
     tagline: "Express profound appreciation for kindness, hospitality, mentorship, and generous gifts",
     metaTitle: "Free Thank You Cards Online: Custom Gratitude E-Cards",
-    metaDescription: "Send heartfelt thank you cards online with botanical stationery, soothing ambient audio, and 20+ authentic gratitude messages for kindness.",
+    metaDescription: "Send heartfelt thank you cards online with botanical stationery, soothing ambient audio, and 4 authentic gratitude messages for kindness.",
     keywords: "thank you cards, free thank you ecard, gratitude card maker, appreciation cards online, thank you note generator, send thank you card",
     editorialIntro: [
       "Psychological research has consistently confirmed that expressing gratitude is one of the most powerful catalysts for human happiness, strengthening neural pathways associated with empathy and contentment. Yet in the flurry of daily notifications, a sincere 'Thank you' is too frequently reduced to a hasty email sign-off.",
@@ -403,7 +431,25 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
         question: "How soon after receiving a gift or favor should I send a thank you card?",
         answer: "Etiquette recommends sending thank-you correspondence within 48 to 72 hours for everyday favors and hospitality, and within two weeks for major wedding gifts or corporate mentorship."
       }
-    ]
+    ],
+    extendedGuide: {
+      heading: "Thank You Note Guide and Additional Wishes",
+      intro: "Use the outline below to expand this page with 700 to 900 words covering real thank you note etiquette, timing and original gratitude examples.",
+      sections: [
+        {
+          title: "Simple structure for a sincere thank you note",
+          body: "[KISURA: write 200 to 250 words walking through a plain four-line thank you structure: greeting, specific kindness, how it helped, and warm closing.]"
+        },
+        {
+          title: "Thanking hosts, teachers, colleagues and family",
+          body: "[KISURA: write 200 to 250 words with practical guidance on tone and timing for wedding gifts, hospital visits, mentorship, hospitality and everyday favours.]"
+        },
+        {
+          title: "Additional original thank you messages",
+          body: "[KISURA: write 250 to 350 words of original thank you wishes across family, friends, teachers, colleagues and short replies.]"
+        }
+      ]
+    }
   },
 
   getwell: {
@@ -459,7 +505,25 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
         question: "Is it okay to send humor in a get well card?",
         answer: "Humor is great for minor ailments (broken bones, mild flu, routine sprains) among close friends. For serious diagnoses, surgery, or chronic conditions, lead with gentle empathy, practical offers of help, and quiet comfort."
       }
-    ]
+    ],
+    extendedGuide: {
+      heading: "Get Well Soon Guidance and Additional Wishes",
+      intro: "Use the outline below to expand this page with 700 to 900 words on writing supportive recovery messages with care and without pressure.",
+      sections: [
+        {
+          title: "What helps and what to avoid when someone is unwell",
+          body: "[KISURA: write 200 to 250 words on keeping get well notes gentle, avoiding unsolicited medical advice, and making it clear there is no need to reply.]"
+        },
+        {
+          title: "Adjusting tone for short recovery versus serious illness",
+          body: "[KISURA: write 200 to 250 words contrasting lighthearted wishes for a cold or sprain with calm, steady messages for surgery, hospital stays or long-term recovery.]"
+        },
+        {
+          title: "Additional original get well wishes",
+          body: "[KISURA: write 250 to 350 words of original get well messages for family, friends, coworkers and elders.]"
+        }
+      ]
+    }
   },
 
   congratulations: {
@@ -511,7 +575,25 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
         question: "Can I add custom stickers and celebratory badges to the card?",
         answer: "Yes! Choose from champions trophies, golden laurel wreaths, party balloons, and champagne flutes directly inside our stickers library."
       }
-    ]
+    ],
+    extendedGuide: {
+      heading: "Congratulations Writing Guide and Additional Wishes",
+      intro: "Use the outline below to expand this page with 700 to 900 words covering promotions, new homes, business launches, exams and personal wins.",
+      sections: [
+        {
+          title: "Naming the effort behind the achievement",
+          body: "[KISURA: write 200 to 250 words on why acknowledging hard work and consistency lands better than generic praise, with concrete phrasing tips.]"
+        },
+        {
+          title: "Professional versus personal congratulations notes",
+          body: "[KISURA: write 200 to 250 words comparing notes for a coworker or manager, a close friend starting a business, and family celebrating a new home or new baby.]"
+        },
+        {
+          title: "Additional original congratulations wishes",
+          body: "[KISURA: write 250 to 350 words of original congratulations messages for jobs, promotions, new homes, engagements and creative milestones.]"
+        }
+      ]
+    }
   },
 
   sympathy: {
@@ -567,7 +649,25 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
         question: "Is it appropriate to send an e-card for a funeral or loss?",
         answer: "Yes, particularly when distance or timing prevents physical attendance. A quiet, tasteful digital sympathy card ensures the family feels your immediate support as they navigate the difficult first days of bereavement."
       }
-    ]
+    ],
+    extendedGuide: {
+      heading: "Sympathy Card Etiquette and Additional Messages",
+      intro: "Use the outline below to expand this page with 700 to 900 words on writing respectful, honest condolence notes when someone is grieving.",
+      sections: [
+        {
+          title: "Sympathy card etiquette and what not to say",
+          body: "[KISURA: write 200 to 250 words on sympathy card etiquette, keeping sentences gentle and plain, avoiding clichés that minimise grief, and removing pressure to reply.]"
+        },
+        {
+          title: "Remembering the person and offering practical help",
+          body: "[KISURA: write 200 to 250 words on sharing a short real memory of the person who passed away and offering concrete support such as meals, errands or a quiet check-in.]"
+        },
+        {
+          title: "Additional original sympathy and condolence messages",
+          body: "[KISURA: write 250 to 350 words of original condolence notes for losing a parent, spouse, friend, colleague or distant relative.]"
+        }
+      ]
+    }
   },
 
   goodluck: {
@@ -614,7 +714,25 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
         question: "When should I send a good luck card for an exam or interview?",
         answer: "Send your card the evening before or early on the morning of their event so they read your encouraging words right before stepping out the door."
       }
-    ]
+    ],
+    extendedGuide: {
+      heading: "Good Luck Writing Guide and Additional Wishes",
+      intro: "Use the outline below to expand this page with 700 to 900 words on encouraging friends and family before exams, interviews, travel and new starts.",
+      sections: [
+        {
+          title: "Encouragement that eases pressure instead of adding it",
+          body: "[KISURA: write 200 to 250 words on reminding someone of their preparation and character rather than piling on expectations about the outcome.]"
+        },
+        {
+          title: "Tailoring notes for exams, job interviews, moving and performances",
+          body: "[KISURA: write 200 to 250 words on timing and tone for students, job seekers, people relocating abroad and performers or athletes.]"
+        },
+        {
+          title: "Additional original good luck wishes",
+          body: "[KISURA: write 250 to 350 words of original good luck messages across school, work, travel and new chapters.]"
+        }
+      ]
+    }
   },
 
   holidays: {
@@ -670,7 +788,25 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
         question: "Are New Year 2027 and seasonal cards free?",
         answer: "Yes. Standard 3D greeting cards on PreciousWishes are free with zero sign-up and no ads on shared card pages."
       }
-    ]
+    ],
+    extendedGuide: {
+      heading: "Seasonal and New Year 2027 Writing Guide",
+      intro: "Use the outline below to expand this page with 700 to 900 words covering New Year 2027, seasonal traditions and thoughtful messages for family at home and abroad.",
+      sections: [
+        {
+          title: "Writing seasonal wishes that feel personal, not copied",
+          body: "[KISURA: write 200 to 250 words on naming a real memory from the past year, keeping seasonal wishes grounded, and adapting tone across cultures.]"
+        },
+        {
+          title: "New Year 2027 and Sri Lankan seasonal calendar",
+          body: "[KISURA: write 200 to 250 words linking New Year 2027 greetings with family notes for Avurudu, Vesak, Thai Pongal and relatives living overseas.]"
+        },
+        {
+          title: "Additional original seasonal and New Year wishes",
+          body: "[KISURA: write 250 to 350 words of original seasonal and New Year 2027 wishes for parents, friends, teachers and colleagues.]"
+        }
+      ]
+    }
   },
 
   christmas: {
@@ -730,7 +866,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     title: "Mother's Day Cards & Heartfelt Mom Wishes",
     tagline: "Honor maternal grace, selfless sacrifice, and unconditional love with floral stationery",
     metaTitle: "Mother's Day & Family Cards",
-    metaDescription: "Design touching Mother's Day cards with blush floral botanicals, gentle harp melodies, and 20+ heartfelt messages honoring moms, grandmothers, and mentors.",
+    metaDescription: "Design touching Mother's Day cards with blush floral botanicals, gentle harp melodies, and 4 heartfelt messages honoring moms, grandmothers, and mentors.",
     keywords: "mothers day cards, free mothers day ecard, mom cards online, mothers day wishes, send mothers day card, card maker for mom",
     editorialIntro: [
       "Mothers shape the foundational architecture of our hearts. From the earliest scraped knees and midnight fevers to adult advice and unwavering cheerleading, maternal love is the quiet harbor we return to throughout life's storms.",
@@ -770,7 +906,25 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
         question: "Can I customize a card for grandmothers or mother figures?",
         answer: "Yes! In the editor canvas, you can customize all text fields to say 'Happy Mother's Day, Grandma,' 'To my wonderful Stepmom,' or 'To my second Mom.'"
       }
-    ]
+    ],
+    extendedGuide: {
+      heading: "Family Days Writing Guide and Additional Wishes",
+      intro: "Use the outline below to expand this page with 700 to 900 words covering Mother's Day, Father's Day, grandparents and chosen family mentors.",
+      sections: [
+        {
+          title: "Honouring parents, grandparents and family figures sincerely",
+          body: "[KISURA: write 200 to 250 words on writing concrete, grounded gratitude for parents, stepparents, grandparents, aunts, uncles and mentors.]"
+        },
+        {
+          title: "Handling complicated or bittersweet family days with care",
+          body: "[KISURA: write 200 to 250 words on thoughtful wording for someone who is grieving a parent, living far from home or thanking a mentor who stepped in.]"
+        },
+        {
+          title: "Additional original family day wishes",
+          body: "[KISURA: write 250 to 350 words of original Mother's Day, Father's Day and grandparents wishes across warm, short and playful tones.]"
+        }
+      ]
+    }
   },
 
   graduation: {
@@ -813,7 +967,25 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
         question: "Can I include career advice in a graduation card?",
         answer: "Keep advice brief, inspiring, and focused on courage, curiosity, and being kind to themselves as they navigate their early career chapters."
       }
-    ]
+    ],
+    extendedGuide: {
+      heading: "Graduation Writing Guide and Additional Wishes",
+      intro: "Use the outline below to expand this page with 700 to 900 words for school leavers, university graduates and postgraduate milestones.",
+      sections: [
+        {
+          title: "Celebrating character and persistence beyond grades",
+          body: "[KISURA: write 200 to 250 words on acknowledging late nights, setbacks overcome and personal growth rather than only talking about salaries or next degrees.]"
+        },
+        {
+          title: "Writing as a parent, sibling, friend or teacher",
+          body: "[KISURA: write 200 to 250 words comparing proud family messages, funny sibling or friend lines, and thoughtful notes from lecturers or mentors.]"
+        },
+        {
+          title: "Additional original graduation wishes",
+          body: "[KISURA: write 250 to 350 words of original graduation messages for high school, university, postgraduate and short WhatsApp greetings.]"
+        }
+      ]
+    }
   },
 
   girlfriend: {

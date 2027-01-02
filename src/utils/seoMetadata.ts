@@ -18,6 +18,7 @@ export interface RouteMetadata {
   ogImageType?: string;
   ogImageAlt?: string;
   noindex?: boolean;
+  robots?: string;
 }
 
 export interface ResolvedMetadata {
@@ -34,6 +35,7 @@ export interface ResolvedMetadata {
   siteName: string;
   twitterCard: 'summary_large_image';
   noindex?: boolean;
+  robots?: string;
 }
 
 export const SEO_BRAND_NAME = 'PreciousWishes';
@@ -129,7 +131,8 @@ export const ROUTE_METADATA: Record<string, RouteMetadata> = {
   },
   '/create': {
     title: 'Create Digital Greeting Cards & Wishes',
-    description: 'Design personalized digital greeting cards with 3D envelope unboxing, custom text, stickers, and music. Start creating your free custom e-card today!'
+    description: 'Design personalized digital greeting cards with 3D envelope unboxing, custom text, stickers, and music. Start creating your free custom e-card today!',
+    robots: 'noindex, follow'
   },
   '/templates': {
     title: 'Free Greeting Card Templates Gallery',
@@ -535,7 +538,8 @@ export function getMetadataForPath(rawPath: string): ResolvedMetadata {
       ogImageAlt: entry.ogImageAlt || `${entry.title} | PreciousWishes`,
       siteName: entry.siteName || SEO_BRAND_NAME,
       twitterCard: 'summary_large_image',
-      noindex: entry.noindex || false
+      noindex: entry.noindex || false,
+      robots: entry.robots
     };
   }
 

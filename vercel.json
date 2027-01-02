@@ -56,12 +56,12 @@
     {
       "source": "/christmas",
       "destination": "/templates/holidays",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/christmas/",
       "destination": "/templates/holidays",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/christmas-cards",
@@ -281,21 +281,6 @@
     {
       "source": "/sympathy-wishes",
       "destination": "/templates/sympathy",
-      "permanent": true
-    },
-    {
-      "source": "/quick-wish",
-      "destination": "/quick",
-      "permanent": true
-    },
-    {
-      "source": "/send-wish",
-      "destination": "/quick",
-      "permanent": true
-    },
-    {
-      "source": "/cheerup-a-friend",
-      "destination": "/cheer-people",
       "permanent": true
     },
     {

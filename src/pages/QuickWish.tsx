@@ -522,6 +522,42 @@ export default function QuickWish() {
           </div>
         </div>
 
+        {/* HOW IT WORKS, TIPS & EXAMPLES */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-stone-600 leading-relaxed">
+          <div className="p-6 rounded-2xl bg-white border border-stone-200/80 space-y-3">
+            <h3 className="text-base font-serif font-bold text-stone-950">How Quick Wish Works</h3>
+            <ol className="list-decimal pl-4 space-y-1.5">
+              <li>Pick one of five vibes: Birthday, Cheer Up, Good Luck, Daily Sunshine or Super Proud.</li>
+              <li>Optionally add your name, the recipient&apos;s name and edit the short message so it sounds like you.</li>
+              <li>Preview the 3D gift-box opening right on screen, then generate your private <code>/c/</code> link to send on WhatsApp, iMessage or SMS.</li>
+            </ol>
+            <h4 className="text-xs font-bold text-stone-900 pt-2">Quick Tips</h4>
+            <ul className="list-disc pl-4 space-y-1">
+              <li>One specific detail (an exam, a new job or a tough week) beats a generic line.</li>
+              <li>Keep messages under three short sentences so they fit neatly inside the gift-box reveal on phones.</li>
+              <li>Send early on the day of a birthday, interview or presentation.</li>
+            </ul>
+          </div>
+
+          <div className="p-6 rounded-2xl bg-white border border-stone-200/80 space-y-3">
+            <h3 className="text-base font-serif font-bold text-stone-950">Example Quick Wishes</h3>
+            <div className="space-y-2.5">
+              <div className="p-3 rounded-xl bg-stone-50 border border-stone-200/60">
+                <p className="text-[10px] font-mono font-bold uppercase text-amber-800">Birthday</p>
+                <p>&quot;Happy birthday! Hope today brings good food, real rest and plenty of laughs. Wishing you a steady, joyful year ahead.&quot;</p>
+              </div>
+              <div className="p-3 rounded-xl bg-stone-50 border border-stone-200/60">
+                <p className="text-[10px] font-mono font-bold uppercase text-amber-800">Good Luck</p>
+                <p>&quot;Good luck with your interview today. You prepared well and you know your work. I am cheering for you from here.&quot;</p>
+              </div>
+              <div className="p-3 rounded-xl bg-stone-50 border border-stone-200/60">
+                <p className="text-[10px] font-mono font-bold uppercase text-amber-800">Cheer Up</p>
+                <p>&quot;Thinking of you this week. No need to reply to this, just wanted to send a small reminder that I am in your corner.&quot;</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* FREQUENTLY ASKED QUESTIONS */}
         <div className="space-y-4">
           <h3 className="text-xl font-serif font-bold text-stone-950">
@@ -543,7 +579,7 @@ export default function QuickWish() {
                 Does the person receiving the wish need to download an app?
               </h4>
               <p className="text-xs text-stone-600 leading-relaxed">
-                Not at all. The link opens seamlessly in any modern smartphone or desktop browser (Safari, Chrome, Firefox, Edge) with full 3D animations, music playback, and confetti effects.
+                Not at all. The link opens directly in any modern smartphone or desktop browser (Safari, Chrome, Firefox or Edge) with 3D animations, music playback and confetti effects.
               </p>
             </div>
 

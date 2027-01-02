@@ -194,26 +194,66 @@ function sanitizeAudioSource(raw: string): string {
   return '';
 }
 
+const DOODLE_STEPS = [
+  {
+    step: '01',
+    title: 'Draw on the canvas',
+    text: 'Use a finger, stylus or mouse to sketch on the paper board. Pick pen colours, adjust brush size, undo mistakes or switch to the eraser whenever you want to refine a line.',
+  },
+  {
+    step: '02',
+    title: 'Add an optional song',
+    text: 'Attach a favourite MP3 file from your device or paste a direct MP3 link. Your track plays automatically when the recipient taps to watch the drawing reveal.',
+  },
+  {
+    step: '03',
+    title: 'Confirm and share the link',
+    text: 'Tap Create Share Link and confirm once. PreciousWishes generates a private /doodles?c= link ready to paste into WhatsApp, iMessage or SMS with no sign-up required.',
+  },
+];
+
+const DOODLE_TIPS = [
+  'Keep strokes bold and clear so small faces, hearts and handwriting stay easy to read on narrow phone screens.',
+  'Use strong colour contrast, such as dark navy, forest green or deep rose ink against the cream paper background.',
+  'Leave a little margin around the edges so your drawing frames neatly inside the slow top-to-bottom reveal.',
+  'Pair a short written word like "Miss you" or "Thank you" with a tiny sketch if you are unsure what to draw.',
+];
+
+const DOODLE_EXAMPLES = [
+  {
+    title: 'Morning check-in',
+    text: 'A small smiling sun with the note "Hope today treats you gently. Good luck with the meeting!"',
+  },
+  {
+    title: 'Simple thank you',
+    text: 'Two mugs of tea or coffee beside "Thanks for listening last night. You made a hard week lighter."',
+  },
+  {
+    title: 'Small apology',
+    text: 'A tiny folded paper boat or umbrella with "I am sorry for being rushed earlier. Let us catch up properly soon."',
+  },
+];
+
 const DOODLE_FAQS = [
   {
     q: 'What can I draw and send with Doodles?',
-    a: 'Sketch silly smiley faces, little hearts, flowers, inside jokes, quick apologies, or sweet love notes and send them as a cheerful private link.',
+    a: 'Sketch smiley faces, hearts, flowers, inside jokes, quick apologies or sweet notes and send them as a private link.',
   },
   {
     q: 'Can I attach a song to my doodle?',
     a: 'Yes. Upload an MP3 file or paste a direct MP3 link. Your song plays as the doodle slowly reveals from top to bottom.',
   },
   {
-    q: 'Does it work smoothly on phones and computers?',
-    a: 'Yes. Draw with a finger, stylus, or mouse, and recipients open your doodle right inside any browser with no app or account needed.',
+    q: 'Does it work on phones and computers?',
+    a: 'Yes. Draw with a finger, stylus or mouse, and recipients open your doodle directly in any browser with no app or account needed.',
   },
   {
     q: 'Is Doodles free to share?',
-    a: 'Yes. Drawing and sharing a doodle are free with no sign-up required.',
+    a: 'Yes. Drawing and sharing a doodle are free with no sign-up required and no ads on shared doodle pages.',
   },
   {
     q: 'Are shared doodle links private?',
-    a: 'Yes. Shared doodle links carry noindex tags so search engines exclude your personal drawings.',
+    a: 'Yes. Shared doodle links carry noindex tags so search engines exclude your personal drawings from public search results.',
   },
 ];
 
@@ -1258,6 +1298,22 @@ export default function Doodles() {
 
       {!sharedSlug && (
         <section className="relative z-10 w-full max-w-3xl mx-auto px-4 pb-16 pt-6 space-y-8 text-stone-800">
+          <div className="rounded-2xl border border-amber-200/80 bg-white/85 p-6 space-y-4 shadow-2xs">
+            <h2 className="font-serif text-xl font-bold text-stone-900">How Doodles Works</h2>
+            <p className="text-xs text-stone-600 leading-relaxed">
+              Doodles is a free browser sketchbook for quick, personal drawings that feel warmer than a plain text message. Every shared link plays back as a slow top-to-bottom reveal so the recipient watches your sketch unfold.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {DOODLE_STEPS.map((item) => (
+                <div key={item.step} className="rounded-xl bg-amber-50/60 border border-amber-200/70 p-4 space-y-1.5">
+                  <span className="text-[10px] font-mono font-bold text-amber-800">{item.step}</span>
+                  <h3 className="text-sm font-bold text-stone-900">{item.title}</h3>
+                  <p className="text-xs text-stone-600 leading-relaxed">{item.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {DOODLE_IDEAS.map((idea) => (
               <div
@@ -1268,6 +1324,28 @@ export default function Doodles() {
                 <p className="text-xs text-stone-600 leading-relaxed">{idea.text}</p>
               </div>
             ))}
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="rounded-2xl border border-amber-200/80 bg-white/85 p-6 space-y-3 shadow-2xs">
+              <h2 className="font-serif text-lg font-bold text-stone-900">Simple Drawing Tips</h2>
+              <ul className="list-disc pl-4 space-y-2 text-xs text-stone-600 leading-relaxed">
+                {DOODLE_TIPS.map((tip) => (
+                  <li key={tip}>{tip}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-2xl border border-amber-200/80 bg-white/85 p-6 space-y-3 shadow-2xs">
+              <h2 className="font-serif text-lg font-bold text-stone-900">Example Doodle Notes</h2>
+              <div className="space-y-2.5">
+                {DOODLE_EXAMPLES.map((ex) => (
+                  <div key={ex.title} className="space-y-0.5">
+                    <h3 className="text-xs font-bold text-stone-900">{ex.title}</h3>
+                    <p className="text-xs text-stone-600 leading-relaxed">{ex.text}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
 
           <div className="rounded-2xl border border-amber-200/80 bg-white/85 p-6 space-y-4 shadow-2xs">

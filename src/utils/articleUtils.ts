@@ -100,3 +100,26 @@ export function isChristmasArticle(post: { slug?: string; category?: string }): 
   const text = `${post.slug || ''} ${post.category || ''}`.toLowerCase();
   return text.includes('christmas') || text.includes('holiday');
 }
+
+/** Returns the best matching template category or wishes hub for a blog post. */
+export function getMatchingOccasionLink(post: { slug?: string; category?: string }): { href: string; label: string } {
+  const text = `${post.slug || ''} ${post.category || ''}`.toLowerCase();
+  if (text.includes('birthday')) return { href: '/templates/birthday', label: 'Browse Birthday Cards' };
+  if (text.includes('wedding') || text.includes('anniversary') || text.includes('girlfriend')) {
+    return { href: '/templates/anniversary', label: 'Browse Anniversary & Romance Cards' };
+  }
+  if (text.includes('sympathy') || text.includes('get-well') || text.includes('support')) {
+    return { href: '/templates/get-well', label: 'Browse Get Well Cards' };
+  }
+  if (text.includes('congratulation') || text.includes('graduation')) {
+    return { href: '/templates/congratulations', label: 'Browse Congratulations Cards' };
+  }
+  if (text.includes('workplace') || text.includes('corporate') || text.includes('thank')) {
+    return { href: '/templates/thank-you', label: 'Browse Thank You Cards' };
+  }
+  if (text.includes('new-year') || text.includes('holiday') || text.includes('christmas')) {
+    return { href: '/templates/holidays', label: 'Browse Holiday & Seasonal Cards' };
+  }
+  if (text.includes('good-luck')) return { href: '/templates/good-luck', label: 'Browse Good Luck Cards' };
+  return { href: '/wishes', label: 'Browse Wishes Library' };
+}
